@@ -8,7 +8,7 @@ from pytest_given import given, scenario, then, when
 from pytest_given.delta import DeltaData, suggestions
 from pytest_given.delta.build import DeltaInputs, DeltaResult, build_delta
 from pytest_given.delta.schema import IdentityPair, Suggestion
-from pytest_given.model import ParameterTable, ReportData, Scenario, Step
+from pytest_given.model import ParameterTable, ReportData, Scenario, Step, Tool
 from tests.ubiquitous_language import pg
 from tests.unit.delta.builders import (
     glossary_of,
@@ -35,7 +35,7 @@ def _built(before: ReportData, after: ReportData) -> DeltaResult:
         DeltaInputs(
             before=before,
             after=after,
-            plugin_version='0.9.0',
+            tools=(Tool(role='builder', name='pytest-given', version='0.9.0'),),
             timestamp='2026-10-31T00:00:00+00:00',
         )
     )

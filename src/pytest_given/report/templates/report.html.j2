@@ -29,8 +29,9 @@
     </nav>
     {% endif %}
     <div class="topbar-meta">
-      <span class="topbar-version">pytest {{ metadata.pytest_version }}</span>
-      <span class="topbar-version">pytest-given {{ metadata.plugin_version }}</span>
+      {%- for tool in metadata.tools if tool.role != 'language' %}
+      <span class="topbar-version">{{ tool }}</span>
+      {%- endfor %}
       <span x-text="formattedTimestamp"></span>
       {{ theme_toggle() }}
     </div>

@@ -33,6 +33,7 @@ from pytest_given.model import (
     Story,
     StoryId,
     TermId,
+    Tool,
     report_from_dict,
     report_to_dict,
 )
@@ -45,7 +46,15 @@ def _round_trip(report):
 
 
 def _meta():
-    return Metadata(project='p', timestamp='t', pytest_version='8', plugin_version='0')
+    return Metadata(
+        project='p',
+        timestamp='t',
+        tools=(
+            Tool(role='language', name='Python', version='3.14.0'),
+            Tool(role='runner', name='pytest', version='8'),
+            Tool(role='recorder', name='pytest-given', version='0'),
+        ),
+    )
 
 
 def _restored(scenario: Scenario) -> Scenario:
@@ -56,8 +65,11 @@ def _dummy_metadata() -> Metadata:
     return Metadata(
         project='p',
         timestamp='2026-06-18T00:00:00+00:00',
-        pytest_version='8.0',
-        plugin_version='0.1.0',
+        tools=(
+            Tool(role='language', name='Python', version='3.14.0'),
+            Tool(role='runner', name='pytest', version='8.0'),
+            Tool(role='recorder', name='pytest-given', version='0.1.0'),
+        ),
         commit_sha=None,
     )
 
@@ -103,8 +115,11 @@ def _minimal_metadata_dict() -> dict:
     return {
         'project': 'p',
         'timestamp': 't',
-        'pytest_version': '9',
-        'plugin_version': '0.1',
+        'tools': [
+            {'role': 'language', 'name': 'Python', 'version': '3.14.0'},
+            {'role': 'runner', 'name': 'pytest', 'version': '9'},
+            {'role': 'recorder', 'name': 'pytest-given', 'version': '0.1'},
+        ],
         'schema_version': REPORT_SCHEMA_VERSION,
     }
 
@@ -456,8 +471,11 @@ def test_round_trip_via_to_dict() -> None:
         metadata=Metadata(
             project='p',
             timestamp='t',
-            pytest_version='9',
-            plugin_version='0.1',
+            tools=(
+                Tool(role='language', name='Python', version='3.14.0'),
+                Tool(role='runner', name='pytest', version='9'),
+                Tool(role='recorder', name='pytest-given', version='0.1'),
+            ),
             commit_sha='deadbeef',
         ),
         scenarios=[
@@ -698,7 +716,13 @@ def test_story_source_roundtrips() -> None:
     )
     report = ReportData(
         metadata=Metadata(
-            project='p', timestamp='t', pytest_version='9', plugin_version='0.1'
+            project='p',
+            timestamp='t',
+            tools=(
+                Tool(role='language', name='Python', version='3.14.0'),
+                Tool(role='runner', name='pytest', version='9'),
+                Tool(role='recorder', name='pytest-given', version='0.1'),
+            ),
         ),
         stories=[story],
     )
@@ -788,7 +812,13 @@ def test_glossary_term_source_roundtrips() -> None:
     )
     report = ReportData(
         metadata=Metadata(
-            project='p', timestamp='t', pytest_version='9', plugin_version='0.1'
+            project='p',
+            timestamp='t',
+            tools=(
+                Tool(role='language', name='Python', version='3.14.0'),
+                Tool(role='runner', name='pytest', version='9'),
+                Tool(role='recorder', name='pytest-given', version='0.1'),
+            ),
         ),
         glossary=g,
     )
@@ -889,8 +919,11 @@ def test_report_url_round_trips() -> None:
         metadata=Metadata(
             project='p',
             timestamp='t',
-            pytest_version='9',
-            plugin_version='0',
+            tools=(
+                Tool(role='language', name='Python', version='3.14.0'),
+                Tool(role='runner', name='pytest', version='9'),
+                Tool(role='recorder', name='pytest-given', version='0'),
+            ),
             report_url='https://example.org/report.html',
         )
     )

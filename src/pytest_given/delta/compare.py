@@ -5,7 +5,7 @@ from importlib.metadata import version
 from pathlib import Path, PurePosixPath
 
 from ..git import tags_by_commit
-from ..model import JsonObject, report_from_dict
+from ..model import JsonObject, Tool, report_from_dict
 from .build import DeltaInputs, DeltaResult, build_delta
 from .check import check_schema_versions, version_warnings
 from .renames import read_rename_log
@@ -49,7 +49,11 @@ def compare_reports(
             before_file=PurePosixPath(before_source).name,
             after_file=PurePosixPath(after_source).name,
             title=title,
-            plugin_version=version('pytest-given'),
+            tools=(
+                Tool(
+                    role='builder', name='pytest-given', version=version('pytest-given')
+                ),
+            ),
             timestamp=datetime.now(tz=UTC).isoformat(),
         )
     )

@@ -25,6 +25,7 @@ from pytest_given.model import (
     JsonObject,
     NodeId,
     PytestGivenError,
+    Tool,
     is_delta_dict,
     report_to_dict,
 )
@@ -65,7 +66,7 @@ def test_a_delta_with_nothing_in_it_round_trips() -> None:
         metadata=DeltaMetadata(
             before=DeltaSide(metadata=meta()),
             after=DeltaSide(metadata=meta()),
-            plugin_version='0.2.0',
+            tools=(Tool(role='builder', name='pytest-given', version='0.2.0'),),
             timestamp='t',
         )
     )

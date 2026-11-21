@@ -43,12 +43,14 @@
             {{- tip_row('Run', side.ran_at) }}
             {%- if side.report_file %}{{ tip_row('File', side.report_file) }}{% endif %}
             {{- tip_row('Report', side.report_title ~ ', ' ~ side.scenario_count ~ (' scenario' if side.scenario_count == 1 else ' scenarios')) }}
-            {{- tip_row('Tools', 'pytest ' ~ side.pytest_version ~ ', pytest-given ' ~ side.plugin_version) }}
+            {{- tip_row('Tools', side.tools) }}
           {#- -#}</span>
         {#- -#}</span>
         {%- endfor %}
       </p>
-      <span class="topbar-version">pytest-given {{ plugin_version }}</span>
+      {%- for tool in tools %}
+      <span class="topbar-version">{{ tool }}</span>
+      {%- endfor %}
       {{ theme_toggle() }}
     </div>
   </header>

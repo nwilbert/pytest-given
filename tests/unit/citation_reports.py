@@ -20,6 +20,7 @@ from pytest_given.model import (
     Story,
     StoryId,
     TermId,
+    Tool,
     narration_of,
     param_id,
 )
@@ -117,8 +118,11 @@ def report_(
         metadata=Metadata(
             project='p',
             timestamp='t',
-            pytest_version='9',
-            plugin_version='0',
+            tools=(
+                Tool(role='language', name='Python', version='3.14.0'),
+                Tool(role='runner', name='pytest', version='9'),
+                Tool(role='recorder', name='pytest-given', version='0'),
+            ),
             report_url=report_url,
         ),
         scenarios=list(scenarios),

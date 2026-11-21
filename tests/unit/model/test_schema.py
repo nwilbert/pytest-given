@@ -32,6 +32,7 @@ from pytest_given.model import (
     Story,
     StoryId,
     TermId,
+    Tool,
     TracebackFrame,
     avoided_word,
     case_id,
@@ -153,8 +154,11 @@ def test_metadata() -> None:
     m = Metadata(
         project='coffee-shop',
         timestamp='2026-04-09T14:30:00Z',
-        pytest_version='9.0',
-        plugin_version='0.1.0',
+        tools=(
+            Tool(role='language', name='Python', version='3.14.0'),
+            Tool(role='runner', name='pytest', version='9.0'),
+            Tool(role='recorder', name='pytest-given', version='0.1.0'),
+        ),
     )
     assert m.project == 'coffee-shop'
 
@@ -164,8 +168,11 @@ def test_report_data() -> None:
         metadata=Metadata(
             project='test',
             timestamp='now',
-            pytest_version='9',
-            plugin_version='0.1',
+            tools=(
+                Tool(role='language', name='Python', version='3.14.0'),
+                Tool(role='runner', name='pytest', version='9'),
+                Tool(role='recorder', name='pytest-given', version='0.1'),
+            ),
         ),
         scenarios=[],
     )
@@ -250,7 +257,15 @@ def test_glossary_term_carries_source_location() -> None:
 
 
 def test_metadata_commit_sha_defaults_to_none() -> None:
-    m = Metadata(project='p', timestamp='t', pytest_version='9', plugin_version='0.1')
+    m = Metadata(
+        project='p',
+        timestamp='t',
+        tools=(
+            Tool(role='language', name='Python', version='3.14.0'),
+            Tool(role='runner', name='pytest', version='9'),
+            Tool(role='recorder', name='pytest-given', version='0.1'),
+        ),
+    )
     assert m.commit_sha is None
 
 
@@ -392,8 +407,11 @@ def _meta() -> Metadata:
     return Metadata(
         project='proj',
         timestamp='now',
-        pytest_version='8',
-        plugin_version='0.1.0',
+        tools=(
+            Tool(role='language', name='Python', version='3.14.0'),
+            Tool(role='runner', name='pytest', version='8'),
+            Tool(role='recorder', name='pytest-given', version='0.1.0'),
+        ),
     )
 
 

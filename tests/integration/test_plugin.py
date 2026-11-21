@@ -1,5 +1,7 @@
 import json
+import platform
 import textwrap
+from importlib.metadata import version
 from pathlib import Path
 
 import pytest
@@ -88,6 +90,33 @@ def test_the_json_report_records_its_kind_and_schema_version(pytester, tmp_path)
             'report',
             REPORT_SCHEMA_VERSION,
         )
+
+
+def test_report_metadata_lists_python_pytest_and_pytest_given(pytester, tmp_path):
+    pytester.makepyfile(
+        """
+        from pytest_given import scenario, when
+
+        @scenario("Runs")
+        def test_runs():
+            with when("it runs"):
+                pass
+        """
+    )
+    json_path = tmp_path / 'report.json'
+
+    pytester.runpytest(f'--given-json={json_path}').assert_outcomes(passed=1)
+
+    metadata = json.loads(json_path.read_text())['metadata']
+    assert metadata['tools'] == [
+        {'role': 'language', 'name': 'Python', 'version': platform.python_version()},
+        {'role': 'runner', 'name': 'pytest', 'version': pytest.__version__},
+        {
+            'role': 'recorder',
+            'name': 'pytest-given',
+            'version': version('pytest-given'),
+        },
+    ]
 
 
 def test_nested_steps(pytester, tmp_path):

@@ -23,6 +23,7 @@ from pytest_given.model import (
     Status,
     Step,
     TermId,
+    Tool,
     narration_text,
 )
 from pytest_given.report.delta.attachments import LineRow
@@ -71,7 +72,10 @@ def test_a_removed_and_an_added_scenario_sharing_a_node_id_have_a_fragment_each(
     side = DeltaSide(metadata=meta(), modules=('t',))
     delta = DeltaData(
         metadata=DeltaMetadata(
-            before=side, after=side, plugin_version='0.1.0', timestamp='now'
+            before=side,
+            after=side,
+            tools=(Tool(role='builder', name='pytest-given', version='0.1.0'),),
+            timestamp='now',
         ),
         scenarios=(
             ScenarioDelta(change='removed', before=scn('t.py::test_x', 'Old')),
@@ -334,7 +338,7 @@ def test_a_changed_term_reads_each_side_with_only_its_own_changes_marked():
             before=before,
             after=after,
             renames=parse_rename_log('[[term]]\nold = "room"\nnew = "suite"\n', 'log'),
-            plugin_version='0.1.0',
+            tools=(Tool(role='builder', name='pytest-given', version='0.1.0'),),
             timestamp='now',
         )
     ).delta

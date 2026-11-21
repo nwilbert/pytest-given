@@ -27,6 +27,7 @@ from pytest_given.model import (
     Status,
     Step,
     TermId,
+    Tool,
     TracebackFrame,
     report_to_dict,
 )
@@ -46,8 +47,11 @@ def _report(
         metadata=Metadata(
             project=project,
             timestamp='t',
-            pytest_version='9',
-            plugin_version='0.1',
+            tools=(
+                Tool(role='language', name='Python', version='3.14.0'),
+                Tool(role='runner', name='pytest', version='9'),
+                Tool(role='recorder', name='pytest-given', version='0.1'),
+            ),
             title=title,
         ),
         scenarios=list(scenarios),

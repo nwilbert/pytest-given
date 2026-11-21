@@ -13,7 +13,7 @@ from pytest_given.report import DEFAULT_DELTA_HTML_PATH, DEFAULT_DELTA_JSON_PATH
 from pytest_given.report.delta.html_renderer import delta_render_context
 from tests.git_repo import GitRepo
 from tests.ubiquitous_language import pg
-from tests.unit.delta.builders import meta, report, scn, step, term
+from tests.unit.delta.builders import meta, python_tools, report, scn, step, term
 
 
 def _write_report(path: Path, data: ReportData) -> Path:
@@ -168,9 +168,13 @@ def test_version_warnings_go_to_stderr(
 ) -> None:
     monkeypatch.chdir(tmp_path)
     with given(t'a before {pg["Report"].l} written by pytest-given 0.1.0'):
-        before = ReportData(metadata=meta(plugin_version='0.1.0'), scenarios=[])
+        before = ReportData(
+            metadata=meta(tools=python_tools(pytest_given='0.1.0')), scenarios=[]
+        )
     with given(t'an after {pg["Report"].l} written by pytest-given 0.2.0'):
-        after = ReportData(metadata=meta(plugin_version='0.2.0'), scenarios=[])
+        after = ReportData(
+            metadata=meta(tools=python_tools(pytest_given='0.2.0')), scenarios=[]
+        )
     with when('`pytest-given delta` compares them'):
         exit_code = main(['delta', *_write_pair(before, after)])
     with then('it still exits 0'):

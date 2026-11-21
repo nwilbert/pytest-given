@@ -4,6 +4,7 @@ On the way in, rootdir and the capture globals; on the way out, the grouped
 report, the sinks, the lint, and the terminal summary.
 """
 
+import platform
 import warnings
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -32,6 +33,7 @@ from ..model import (
     PytestGivenWarning,
     ReportData,
     Story,
+    Tool,
     iter_steps,
     report_to_dict,
 )
@@ -260,8 +262,19 @@ def _build_report(
             metadata=Metadata(
                 project=config.rootpath.name,
                 timestamp=datetime.now(tz=UTC).isoformat(),
-                pytest_version=pytest.__version__,
-                plugin_version=version('pytest-given'),
+                tools=(
+                    Tool(
+                        role='language',
+                        name='Python',
+                        version=platform.python_version(),
+                    ),
+                    Tool(role='runner', name='pytest', version=pytest.__version__),
+                    Tool(
+                        role='recorder',
+                        name='pytest-given',
+                        version=version('pytest-given'),
+                    ),
+                ),
                 commit_sha=detect_commit_sha(),
                 title=given.title,
                 report_url=given.report_url,

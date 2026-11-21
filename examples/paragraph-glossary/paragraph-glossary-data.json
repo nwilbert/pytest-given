@@ -2,10 +2,25 @@
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json",
   "metadata": {
     "project": "pytest-given",
-    "timestamp": "2026-11-19T19:25:31.857846+00:00",
-    "pytest_version": "9.2.0",
-    "plugin_version": "0.5.2",
-    "commit_sha": "8fe8f2b1ad2934799cdcb9c640f2b32825fc322d",
+    "timestamp": "2026-11-21T21:21:15.470959+00:00",
+    "tools": [
+      {
+        "role": "language",
+        "name": "Python",
+        "version": "3.14.10"
+      },
+      {
+        "role": "runner",
+        "name": "pytest",
+        "version": "9.2.0"
+      },
+      {
+        "role": "recorder",
+        "name": "pytest-given",
+        "version": "0.6.0"
+      }
+    ],
+    "commit_sha": "0de8d45e7b814c29366964758cd691129de70345",
     "title": "Paragraph Glossary Example",
     "report_url": "https://nwilbert.github.io/pytest-given/dev/examples/paragraph-glossary.html",
     "kind": "report",

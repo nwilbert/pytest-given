@@ -11,6 +11,7 @@ from ..model import (
     ReportData,
     Scenario,
     ScenarioIdentity,
+    Tool,
     case_id,
     case_node_id,
     case_suffix,
@@ -74,7 +75,7 @@ class DeltaInputs:
     before_file: str | None = None
     after_file: str | None = None
     title: str | None = None
-    plugin_version: str
+    tools: tuple[Tool, ...]
     timestamp: str
 
 
@@ -135,11 +136,11 @@ def build_delta(inputs: DeltaInputs) -> DeltaResult:
     suggested = suggest(listed, terms.delta, before_reading, after_reading)
     delta = DeltaData(
         metadata=DeltaMetadata(
+            timestamp=inputs.timestamp,
+            tools=inputs.tools,
+            title=inputs.title,
             before=_side(before, inputs.before_label, inputs.before_file),
             after=_side(after, inputs.after_label, inputs.after_file),
-            plugin_version=inputs.plugin_version,
-            timestamp=inputs.timestamp,
-            title=inputs.title,
         ),
         scenarios=tuple(listed),
         unchanged=tuple(unchanged),

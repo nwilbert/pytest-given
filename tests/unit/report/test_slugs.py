@@ -1,11 +1,19 @@
 """The URL-fragment slug each scenario is addressed by."""
 
-from pytest_given.model import Metadata, Narration, NodeId, ReportData, Scenario
+from pytest_given.model import Metadata, Narration, NodeId, ReportData, Scenario, Tool
 from pytest_given.report.slugs import build_scenario_slug_index
 
 
 def _meta() -> Metadata:
-    return Metadata(project='p', timestamp='t', pytest_version='8', plugin_version='0')
+    return Metadata(
+        project='p',
+        timestamp='t',
+        tools=(
+            Tool(role='language', name='Python', version='3.14.0'),
+            Tool(role='runner', name='pytest', version='8'),
+            Tool(role='recorder', name='pytest-given', version='0'),
+        ),
+    )
 
 
 def _scn(node_id: str) -> Scenario:

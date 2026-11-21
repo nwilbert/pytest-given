@@ -25,8 +25,11 @@ def _write_report(
                 'metadata': {
                     'project': 'p',
                     'timestamp': 't',
-                    'pytest_version': '9',
-                    'plugin_version': '0',
+                    'tools': [
+                        {'role': 'language', 'name': 'Python', 'version': '3.14.0'},
+                        {'role': 'runner', 'name': 'pytest', 'version': '9'},
+                        {'role': 'recorder', 'name': 'pytest-given', 'version': '0'},
+                    ],
                     'schema_version': REPORT_SCHEMA_VERSION,
                     'report_url': report_url,
                 },

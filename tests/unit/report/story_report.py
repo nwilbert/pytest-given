@@ -14,6 +14,7 @@ from pytest_given.model import (
     Story,
     StoryId,
     TermId,
+    Tool,
 )
 
 
@@ -64,7 +65,13 @@ def story_report() -> ReportData:
     )
     return ReportData(
         metadata=Metadata(
-            project='p', timestamp='t', pytest_version='8', plugin_version='0'
+            project='p',
+            timestamp='t',
+            tools=(
+                Tool(role='language', name='Python', version='3.14.0'),
+                Tool(role='runner', name='pytest', version='8'),
+                Tool(role='recorder', name='pytest-given', version='0'),
+            ),
         ),
         scenarios=[
             Scenario(

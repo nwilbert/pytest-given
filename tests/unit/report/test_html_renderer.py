@@ -37,6 +37,7 @@ from pytest_given.model import (
     Story,
     StoryId,
     TermId,
+    Tool,
     narration_of,
     param_id,
     report_from_dict,
@@ -77,8 +78,11 @@ from tests.unit.report.term_refs import referenced_ids, term_refs
 _DEFAULT_METADATA = {
     'project': 'p',
     'timestamp': 't',
-    'pytest_version': '9',
-    'plugin_version': '0.1',
+    'tools': [
+        {'role': 'language', 'name': 'Python', 'version': '3.14.0'},
+        {'role': 'runner', 'name': 'pytest', 'version': '9'},
+        {'role': 'recorder', 'name': 'pytest-given', 'version': '0.1'},
+    ],
     'schema_version': REPORT_SCHEMA_VERSION,
 }
 
@@ -251,8 +255,11 @@ def test_render_produces_html_file(tmp_path: Path) -> None:
         'metadata': {
             'project': 'test-proj',
             'timestamp': '2026-04-09T00:00:00Z',
-            'pytest_version': '9.0',
-            'plugin_version': '0.1.0',
+            'tools': [
+                {'role': 'language', 'name': 'Python', 'version': '3.14.0'},
+                {'role': 'runner', 'name': 'pytest', 'version': '9.0'},
+                {'role': 'recorder', 'name': 'pytest-given', 'version': '0.1.0'},
+            ],
         },
         'scenarios': [],
     }
@@ -935,8 +942,11 @@ def test_renderer_emits_source_links_when_template_set(tmp_path: Path) -> None:
         'metadata': {
             'project': 'p',
             'timestamp': 't',
-            'pytest_version': '9',
-            'plugin_version': '0.1',
+            'tools': [
+                {'role': 'language', 'name': 'Python', 'version': '3.14.0'},
+                {'role': 'runner', 'name': 'pytest', 'version': '9'},
+                {'role': 'recorder', 'name': 'pytest-given', 'version': '0.1'},
+            ],
             'commit_sha': None,
         },
         'scenarios': [
@@ -1421,7 +1431,13 @@ def test_a_term_ref_points_at_its_term_rather_than_repeating_it() -> None:
 
     report = ReportData(
         metadata=Metadata(
-            project='p', timestamp='t', pytest_version='9', plugin_version='0.1'
+            project='p',
+            timestamp='t',
+            tools=(
+                Tool(role='language', name='Python', version='3.14.0'),
+                Tool(role='runner', name='pytest', version='9'),
+                Tool(role='recorder', name='pytest-given', version='0.1'),
+            ),
         ),
         scenarios=[],
         glossary=g,
@@ -1752,7 +1768,13 @@ def test_render_round_trips_glossary_through_serde(tmp_path: Path) -> None:
     )
     report = ReportData(
         metadata=Metadata(
-            project='p', timestamp='t', pytest_version='9', plugin_version='0.1'
+            project='p',
+            timestamp='t',
+            tools=(
+                Tool(role='language', name='Python', version='3.14.0'),
+                Tool(role='runner', name='pytest', version='9'),
+                Tool(role='recorder', name='pytest-given', version='0.1'),
+            ),
         ),
         scenarios=[scenario],
         stories=[story],
@@ -2210,8 +2232,11 @@ def _citable_report(report_url: str | None) -> ReportData:
         metadata=Metadata(
             project='p',
             timestamp='t',
-            pytest_version='9',
-            plugin_version='0',
+            tools=(
+                Tool(role='language', name='Python', version='3.14.0'),
+                Tool(role='runner', name='pytest', version='9'),
+                Tool(role='recorder', name='pytest-given', version='0'),
+            ),
             report_url=report_url,
         ),
         scenarios=[
@@ -2386,7 +2411,13 @@ def test_the_search_box_matches_a_title_as_it_shows() -> None:
     )
     report = ReportData(
         metadata=Metadata(
-            project='p', timestamp='t', pytest_version='9', plugin_version='0'
+            project='p',
+            timestamp='t',
+            tools=(
+                Tool(role='language', name='Python', version='3.14.0'),
+                Tool(role='runner', name='pytest', version='9'),
+                Tool(role='recorder', name='pytest-given', version='0'),
+            ),
         ),
         scenarios=[
             Scenario(id=NodeId('t.py::test_x'), narration=narration, module='m')

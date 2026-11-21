@@ -1,12 +1,36 @@
 {
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/delta-v1.schema.json",
   "metadata": {
+    "timestamp": "2026-11-21T07:45:15.170008+00:00",
+    "tools": [
+      {
+        "role": "builder",
+        "name": "pytest-given",
+        "version": "0.6.0"
+      }
+    ],
+    "title": "pytest-given changes for v0.6.0",
     "before": {
       "metadata": {
         "project": "pytest-given",
         "timestamp": "2026-11-21T07:42:39.681107+00:00",
-        "pytest_version": "9.2.0",
-        "plugin_version": "0.5.2",
+        "tools": [
+          {
+            "role": "language",
+            "name": "Python",
+            "version": "3.14.10"
+          },
+          {
+            "role": "runner",
+            "name": "pytest",
+            "version": "9.2.0"
+          },
+          {
+            "role": "recorder",
+            "name": "pytest-given",
+            "version": "0.5.2"
+          }
+        ],
         "commit_sha": "c2ff4565c82bc67521297055d6d4ce7e792eab0b",
         "title": "pytest-given Self-Report",
         "report_url": "https://nwilbert.github.io/pytest-given/dev/examples/self-report.html",
@@ -49,8 +73,23 @@
       "metadata": {
         "project": "pytest-given",
         "timestamp": "2026-11-21T07:42:41.835756+00:00",
-        "pytest_version": "9.2.0",
-        "plugin_version": "0.6.0",
+        "tools": [
+          {
+            "role": "language",
+            "name": "Python",
+            "version": "3.14.10"
+          },
+          {
+            "role": "runner",
+            "name": "pytest",
+            "version": "9.2.0"
+          },
+          {
+            "role": "recorder",
+            "name": "pytest-given",
+            "version": "0.6.0"
+          }
+        ],
         "commit_sha": "aa7e95e479146d3930573d3d8e2f953c397a0912",
         "title": "pytest-given Self-Report",
         "report_url": "https://nwilbert.github.io/pytest-given/dev/examples/self-report.html",
@@ -91,9 +130,6 @@
       ],
       "report_file": "after.json"
     },
-    "plugin_version": "0.6.0",
-    "timestamp": "2026-11-21T07:45:15.170008+00:00",
-    "title": "pytest-given changes for v0.6.0",
     "kind": "delta",
     "schema_version": 1
   },

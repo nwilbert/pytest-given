@@ -25,6 +25,7 @@ from pytest_given.model import (
     Story,
     StoryId,
     TermId,
+    Tool,
 )
 from pytest_given.report.coverage import build_coverage_map
 from pytest_given.report.html_renderer import TabVisibility, tab_visibility
@@ -52,7 +53,15 @@ def _g() -> Glossary:
 
 
 def _meta() -> Metadata:
-    return Metadata(project='p', timestamp='t', pytest_version='8', plugin_version='0')
+    return Metadata(
+        project='p',
+        timestamp='t',
+        tools=(
+            Tool(role='language', name='Python', version='3.14.0'),
+            Tool(role='runner', name='pytest', version='8'),
+            Tool(role='recorder', name='pytest-given', version='0'),
+        ),
+    )
 
 
 def test_tab_visibility_keeps_scenarios_when_nothing_else_shows() -> None:

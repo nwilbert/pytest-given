@@ -35,6 +35,7 @@ from pytest_given.model import (
     SourceLocation,
     Step,
     StoryId,
+    Tool,
     report_to_dict,
     scenario_identity,
 )
@@ -44,6 +45,7 @@ from tests.unit.delta.builders import (
     meta,
     narr,
     ph,
+    python_tools,
     ref,
     report,
     scn,
@@ -65,7 +67,7 @@ def _delta(
             after=after,
             renames=RenameLog(entries=moves),
             before_label=before_label,
-            plugin_version='0.9.0',
+            tools=(Tool(role='builder', name='pytest-given', version='0.9.0'),),
             timestamp='2026-10-31T00:00:00+00:00',
         )
     )
@@ -571,18 +573,51 @@ def test_matching_versions_warn_about_nothing() -> None:
     assert version_warnings(current, current, 'a.json', 'b.json') == ()
 
 
-def test_different_plugin_and_pytest_versions_each_warn_naming_both() -> None:
+def test_a_changed_runner_and_recorder_each_warn_once_naming_both_versions() -> None:
     before = _versioned(REPORT_SCHEMA_VERSION)
     after = _versioned(
-        REPORT_SCHEMA_VERSION, plugin_version='0.2.0', pytest_version='9.2.0'
+        REPORT_SCHEMA_VERSION, tools=python_tools(pytest='9.2.0', pytest_given='0.2.0')
     )
 
-    plugin, pytest_warning = version_warnings(before, after, 'a.json', 'b.json')
+    runner, recorder = version_warnings(before, after, 'a.json', 'b.json')
 
-    assert '0.1.0' in plugin
-    assert '0.2.0' in plugin
-    assert '9.0.0' in pytest_warning
-    assert '9.2.0' in pytest_warning
+    assert 'a.json comes from pytest 9.0.0 and b.json from pytest 9.2.0' in runner
+    assert (
+        'a.json comes from pytest-given 0.1.0 and b.json from pytest-given 0.2.0'
+        in recorder
+    )
+
+
+def _csharp_tools(given_net: str, pytest_given: str) -> tuple[Tool, ...]:
+    return (
+        Tool(role='language', name='C#', version='14.0'),
+        Tool(role='runner', name='xunit.v3', version='4.0.2'),
+        Tool(role='recorder', name='GivenNet', version=given_net),
+        Tool(role='builder', name='pytest-given', version=pytest_given),
+    )
+
+
+def test_a_recorder_and_the_pytest_given_that_built_the_report_warn_apart() -> None:
+    before = _versioned(REPORT_SCHEMA_VERSION, tools=_csharp_tools('0.1.0', '0.1.0'))
+    after = _versioned(REPORT_SCHEMA_VERSION, tools=_csharp_tools('0.2.0', '0.2.0'))
+
+    recorder, builder = version_warnings(before, after, 'a.json', 'b.json')
+
+    assert 'GivenNet 0.1.0' in recorder
+    assert 'pytest-given 0.2.0' in builder
+
+
+def test_another_language_version_alone_warns_nothing() -> None:
+    before = _versioned(REPORT_SCHEMA_VERSION)
+    after = _versioned(
+        REPORT_SCHEMA_VERSION,
+        tools=(
+            Tool(role='language', name='Python', version='3.15.0'),
+            *python_tools()[1:],
+        ),
+    )
+
+    assert version_warnings(before, after, 'a.json', 'b.json') == ()
 
 
 def test_identical_reports_list_nothing_and_keep_every_pair_unchanged() -> None:
@@ -892,8 +927,8 @@ def test_each_side_carries_its_metadata_label_and_modules_in_order() -> None:
     assert metadata.before.metadata == before.metadata
     assert (metadata.before.label, metadata.before.modules) == ('v1', ('b', 'a'))
     assert (metadata.after.label, metadata.after.modules) == (None, ('c',))
-    assert (metadata.plugin_version, metadata.timestamp) == (
-        '0.9.0',
+    assert (metadata.tools, metadata.timestamp) == (
+        (Tool(role='builder', name='pytest-given', version='0.9.0'),),
         '2026-10-31T00:00:00+00:00',
     )
 

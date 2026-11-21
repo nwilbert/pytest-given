@@ -21,6 +21,7 @@ from ..model import (
     SchemaDoc,
     StepPath,
     TermId,
+    Tool,
     schema_file_name,
 )
 
@@ -357,11 +358,14 @@ class DeltaSide:
 
 @dataclass(frozen=True, kw_only=True)
 class DeltaMetadata:
+    timestamp: Annotated[str, SchemaDoc(format='date-time')]
+    tools: Annotated[
+        tuple[Tool, ...],
+        SchemaDoc('The pytest-given that built the delta, as its builder.'),
+    ]
+    title: str | None = None
     before: DeltaSide
     after: DeltaSide
-    plugin_version: str
-    timestamp: Annotated[str, SchemaDoc(format='date-time')]
-    title: str | None = None
     kind: Literal['delta'] = 'delta'
     schema_version: DeltaSchemaVersion = DELTA_SCHEMA_VERSION
 

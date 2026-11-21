@@ -84,8 +84,8 @@ def delta_render_context(
     return {
         'title': delta.metadata.title or after.title or after.project,
         'range': (range_side(delta, 'before'), range_side(delta, 'after')),
-        # The version that built the delta: each side's run has its own.
-        'plugin_version': delta.metadata.plugin_version,
+        # What built the delta: each side's run lists its own.
+        'tools': delta.metadata.tools,
         'listed': listed,
         'change_counts': change_counts(item.change for item in listed),
         # A scenario counts under each part it changed in.
@@ -120,8 +120,7 @@ class RangeSide(NamedTuple):
     report_file: str | None
     report_title: str
     scenario_count: int
-    pytest_version: str
-    plugin_version: str
+    tools: str
 
 
 def range_side(delta: DeltaData, side: Side) -> RangeSide:
@@ -141,8 +140,7 @@ def range_side(delta: DeltaData, side: Side) -> RangeSide:
         # Every scenario of the side is listed or unchanged.
         scenario_count=len(delta.unchanged)
         + sum(item.on(side) is not None for item in delta.scenarios),
-        pytest_version=metadata.pytest_version,
-        plugin_version=metadata.plugin_version,
+        tools=', '.join(map(str, metadata.tools)),
     )
 
 

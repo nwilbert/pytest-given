@@ -307,8 +307,11 @@ def _metadata(project: str) -> dict:
     return {
         'project': project,
         'timestamp': '2026-04-09',
-        'pytest_version': '9',
-        'plugin_version': '0.1',
+        'tools': [
+            {'role': 'language', 'name': 'Python', 'version': '3.14.0'},
+            {'role': 'runner', 'name': 'pytest', 'version': '9'},
+            {'role': 'recorder', 'name': 'pytest-given', 'version': '0.1'},
+        ],
         'schema_version': REPORT_SCHEMA_VERSION,
     }
 

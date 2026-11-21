@@ -53,6 +53,7 @@ from pytest_given.model import (
     Story,
     StoryId,
     TermId,
+    Tool,
     TracebackFrame,
 )
 from tests.unit.delta.builders import (
@@ -193,8 +194,11 @@ def every_field_populated() -> ReportData:
         metadata=Metadata(
             project='p',
             timestamp='2026-09-02',
-            pytest_version='9',
-            plugin_version='0.1',
+            tools=(
+                Tool(role='language', name='Python', version='3.14.0'),
+                Tool(role='runner', name='pytest', version='9'),
+                Tool(role='recorder', name='pytest-given', version='0.1'),
+            ),
             commit_sha='abc123',
             title='A title',
         ),
@@ -325,7 +329,7 @@ def full_delta() -> DeltaData:
         metadata=DeltaMetadata(
             before=DeltaSide(metadata=meta('aaa'), label='v1', modules=('m.a',)),
             after=DeltaSide(metadata=meta('bbb'), modules=('m.a', 'm.b')),
-            plugin_version='0.2.0',
+            tools=(Tool(role='builder', name='pytest-given', version='0.2.0'),),
             timestamp='2026-02-02T00:00:00+00:00',
             title='Coffee changes for v2',
         ),

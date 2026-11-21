@@ -4,7 +4,13 @@ blocks and marked words the delta page renders, never the markup."""
 from pytest_given.delta import DiffSegment, ScenarioDelta, Side
 from pytest_given.delta.build import DeltaInputs, build_delta
 from pytest_given.delta.renames import parse_rename_log
-from pytest_given.model import Glossary, NarrationTermRef, Scenario, narration_text
+from pytest_given.model import (
+    Glossary,
+    NarrationTermRef,
+    Scenario,
+    Tool,
+    narration_text,
+)
 from pytest_given.report.delta.steps import (
     MarkedRun,
     StepRow,
@@ -29,7 +35,7 @@ def _scenario_delta(
             before=report(before, glossary=before_glossary),
             after=report(after, glossary=after_glossary),
             renames=parse_rename_log(renames, 'log'),
-            plugin_version='0.1.0',
+            tools=(Tool(role='builder', name='pytest-given', version='0.1.0'),),
             timestamp='now',
         )
     ).delta.scenarios

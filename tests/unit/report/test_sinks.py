@@ -20,6 +20,7 @@ from pytest_given.model import (
     Scenario,
     SourceLocation,
     TermId,
+    Tool,
     report_to_dict,
 )
 from pytest_given.report import sinks
@@ -112,7 +113,13 @@ def _report_dict() -> dict[str, object]:
     return report_to_dict(
         ReportData(
             metadata=Metadata(
-                project='p', timestamp='t', pytest_version='9', plugin_version='0.1'
+                project='p',
+                timestamp='t',
+                tools=(
+                    Tool(role='language', name='Python', version='3.14.0'),
+                    Tool(role='runner', name='pytest', version='9'),
+                    Tool(role='recorder', name='pytest-given', version='0.1'),
+                ),
             ),
             scenarios=[],
         )
@@ -189,7 +196,13 @@ def test_md_source_reads_the_test_files_under_the_source_root(tmp_path: Path) ->
     )
     report = ReportData(
         metadata=Metadata(
-            project='p', timestamp='t', pytest_version='9', plugin_version='0'
+            project='p',
+            timestamp='t',
+            tools=(
+                Tool(role='language', name='Python', version='3.14.0'),
+                Tool(role='runner', name='pytest', version='9'),
+                Tool(role='recorder', name='pytest-given', version='0'),
+            ),
         ),
         scenarios=[
             Scenario(

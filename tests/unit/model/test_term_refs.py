@@ -19,6 +19,7 @@ from pytest_given.model import (
     StoryId,
     TermCrossRefs,
     TermId,
+    Tool,
     build_term_crossrefs,
     report_to_dict,
 )
@@ -42,7 +43,15 @@ def _g() -> Glossary:
 
 
 def _meta() -> Metadata:
-    return Metadata(project='p', timestamp='t', pytest_version='8', plugin_version='0')
+    return Metadata(
+        project='p',
+        timestamp='t',
+        tools=(
+            Tool(role='language', name='Python', version='3.14.0'),
+            Tool(role='runner', name='pytest', version='8'),
+            Tool(role='recorder', name='pytest-given', version='0'),
+        ),
+    )
 
 
 def _crossrefs(report: ReportData) -> TermCrossRefs:

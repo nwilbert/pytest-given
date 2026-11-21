@@ -26,6 +26,7 @@ form `## [x.y.z] - YYYY-MM-DD`.
 - **Breaking.** The JSON report has no top-level `coverage` section. Read story coverage from `pytest-given coverage report.json` instead.
 - **Breaking.** A scenario's `skip_reason` and `xfail_reason` in the JSON report are now one `reason`, which its `status` says is a skip's or an expected failure's. A script must read `.reason` instead.
 - **Breaking.** A story clause's parts in the JSON report are now the narration's literal and term ref parts, so a bare word reads `.value` instead of `.text`.
+- **Breaking.** The JSON report's `metadata.pytest_version` and `metadata.plugin_version` are now one `metadata.tools` list, naming the language, the runner and the recorder with their roles and versions. A script reads the pytest version as `.metadata.tools[] | select(.role == "runner") | .version`, and pytest-given's with `.role == "recorder"`.
 - The HTML report's browser tab and the Markdown report's heading show only the report's title, without "pytest-given".
 - `pytest-given report` now removes the previous output when its input can't be read, as it already did when rendering failed.
 - The `pytest-given-authoring` skill asks for attachment content that is the same on every run.

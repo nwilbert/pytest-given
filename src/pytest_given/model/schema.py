@@ -603,12 +603,33 @@ class Scenario[S: Step = Step]:
 type CapturedScenario = Scenario[CapturedStep]
 
 
+# What a tool did for a report or delta: the language its tests are written
+# in, the runner that ran them, the library that recorded their narration, and
+# the pytest-given that built the document when that is not the recorder.
+type ToolRole = Literal['language', 'runner', 'recorder', 'builder']
+
+
+@dataclass(frozen=True, kw_only=True)
+class Tool:
+    role: ToolRole
+    name: str
+    version: str
+
+    def __str__(self) -> str:
+        return f'{self.name} {self.version}'
+
+
 @dataclass(frozen=True)
 class Metadata:
     project: str
     timestamp: Annotated[str, SchemaDoc(format='date-time')]
-    pytest_version: str
-    plugin_version: str
+    tools: Annotated[
+        tuple[Tool, ...],
+        SchemaDoc(
+            'The language, the runner and the recorder, each once. pytest-given '
+            'is the recorder on a pytest run, and otherwise the builder, last.'
+        ),
+    ]
     commit_sha: str | None = None
     # Display name for the report. `project` stays the rootdir name because it
     # also feeds the `{project}` source-link variable; renderers fall back to it
@@ -620,6 +641,14 @@ class Metadata:
     report_url: Annotated[ReportUrl, SchemaDoc(format='uri')] | None = None
     kind: Literal['report'] = 'report'
     schema_version: ReportSchemaVersion = REPORT_SCHEMA_VERSION
+
+    def tool(self, role: ToolRole) -> Tool | None:
+        return next((tool for tool in self.tools if tool.role == role), None)
+
+    @property
+    def builder(self) -> Tool | None:
+        """The pytest-given that built the report: on a pytest run, the recorder."""
+        return self.tool('builder') or self.tool('recorder')
 
 
 @dataclass(frozen=True)

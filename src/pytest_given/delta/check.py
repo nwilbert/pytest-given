@@ -5,6 +5,7 @@ from ..model import (
     JsonObject,
     PytestGivenError,
     ReportData,
+    Tool,
     is_delta_dict,
     is_schema_version,
     schema_version,
@@ -39,27 +40,38 @@ def version_warnings(
 ) -> tuple[str, ...]:
     """Warns when the versions that narrate the suite differ."""
     warnings: list[str] = []
-    for name, what, before_value, after_value in (
+    old, new = before.metadata, after.metadata
+    # On a pytest run the recorder is the builder: one warning for both.
+    warned: set[tuple[Tool | None, Tool | None]] = set()
+    for what, before_tool, after_tool in (
         (
-            'pytest-given',
-            'a newer one can narrate the same test differently',
-            before.metadata.plugin_version,
-            after.metadata.plugin_version,
+            'another one can generate other case IDs for the same values',
+            old.tool('runner'),
+            new.tool('runner'),
         ),
         (
-            'pytest',
-            'a newer one can generate other case IDs for the same values',
-            before.metadata.pytest_version,
-            after.metadata.pytest_version,
+            'another one can narrate the same test differently',
+            old.tool('recorder'),
+            new.tool('recorder'),
+        ),
+        (
+            'another one can build the same scenarios differently',
+            old.builder,
+            new.builder,
         ),
     ):
-        if before_value != after_value:
+        if before_tool != after_tool and (before_tool, after_tool) not in warned:
+            warned.add((before_tool, after_tool))
             warnings.append(
-                f'{before_source} comes from {name} {before_value} and '
-                f'{after_source} from {name} {after_value}: {what}, which the '
+                f'{before_source} comes from {_named(before_tool)} and '
+                f'{after_source} from {_named(after_tool)}: {what}, which the '
                 'delta reads as a change'
             )
     return tuple(warnings)
+
+
+def _named(tool: Tool | None) -> str:
+    return 'none' if tool is None else str(tool)
 
 
 def _version(version: object) -> str:

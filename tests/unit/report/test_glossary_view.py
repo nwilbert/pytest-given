@@ -19,6 +19,7 @@ from pytest_given.model import (
     Story,
     StoryId,
     TermId,
+    Tool,
 )
 from pytest_given.report.glossary_view import (
     OTHER_SECTION,
@@ -40,7 +41,15 @@ def _g() -> Glossary:
 
 
 def _meta() -> Metadata:
-    return Metadata(project='p', timestamp='t', pytest_version='8', plugin_version='0')
+    return Metadata(
+        project='p',
+        timestamp='t',
+        tools=(
+            Tool(role='language', name='Python', version='3.14.0'),
+            Tool(role='runner', name='pytest', version='8'),
+            Tool(role='recorder', name='pytest-given', version='0'),
+        ),
+    )
 
 
 def test_a_term_summary_counts_its_other_forms_whatever_its_kind() -> None:

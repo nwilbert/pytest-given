@@ -29,18 +29,28 @@ from pytest_given.model import (
     Step,
     TermId,
     TermKind,
+    Tool,
     narration_of,
 )
 
 type CaseSpec = tuple[str, list[CellValue]] | tuple[str, list[CellValue], Status]
 
 
+def python_tools(
+    pytest: str = '9.0.0', pytest_given: str = '0.1.0'
+) -> tuple[Tool, ...]:
+    return (
+        Tool(role='language', name='Python', version='3.14.0'),
+        Tool(role='runner', name='pytest', version=pytest),
+        Tool(role='recorder', name='pytest-given', version=pytest_given),
+    )
+
+
 def meta(sha: str | None = None, **overrides: object) -> Metadata:
     base = Metadata(
         project='project',
         timestamp='2026-01-01T00:00:00+00:00',
-        pytest_version='9.0.0',
-        plugin_version='0.1.0',
+        tools=python_tools(),
         commit_sha=sha,
     )
     return dataclasses.replace(base, **overrides)
@@ -163,7 +173,7 @@ def built_delta(
             after=after,
             before_label=before_label,
             after_label=after_label,
-            plugin_version='0.1.0',
+            tools=(Tool(role='builder', name='pytest-given', version='0.1.0'),),
             timestamp='2026-01-02T00:00:00+00:00',
         )
     ).delta

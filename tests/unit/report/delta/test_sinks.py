@@ -7,7 +7,13 @@ from pathlib import Path
 import pytest
 
 from pytest_given.delta import DeltaData, delta_from_dict, delta_to_dict
-from pytest_given.model import Glossary, PytestGivenError, ReportData, SourceLocation
+from pytest_given.model import (
+    Glossary,
+    PytestGivenError,
+    ReportData,
+    SourceLocation,
+    Tool,
+)
 from pytest_given.report.delta import sinks as delta_sinks
 from pytest_given.report.delta.html_renderer import (
     ListedScenario,
@@ -84,8 +90,7 @@ def test_a_range_side_s_tooltip_holds_its_run_in_full() -> None:
         report_file=None,
         report_title='Shop',
         scenario_count=1,
-        pytest_version='9.0.0',
-        plugin_version='0.1.0',
+        tools='Python 3.14.0, pytest 9.0.0, pytest-given 0.1.0',
     )
     assert range_side(delta, 'before').report_title == 'project'
     assert range_side(delta, 'before').scenario_count == 2
@@ -97,7 +102,9 @@ def test_the_header_shows_the_range_the_delta_s_version_and_the_after_title() ->
     context = delta_render_context(built_delta(before, after, after_label='v2'))
     assert isinstance(context['range'], tuple)
     assert [side.name for side in context['range']] == ['a1b2c3d', 'v2']
-    assert context['plugin_version'] == '0.1.0'
+    assert context['tools'] == (
+        Tool(role='builder', name='pytest-given', version='0.1.0'),
+    )
     assert context['title'] == 'Shop'
 
 

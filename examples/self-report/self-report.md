@@ -4264,8 +4264,23 @@
           "metadata": {
             "project": "p",
             "timestamp": "t",
-            "pytest_version": "8",
-            "plugin_version": "0",
+            "tools": [
+              {
+                "role": "language",
+                "name": "Python",
+                "version": "3.14.0"
+              },
+              {
+                "role": "runner",
+                "name": "pytest",
+                "version": "8"
+              },
+              {
+                "role": "recorder",
+                "name": "pytest-given",
+                "version": "0"
+              }
+            ],
             "commit_sha": null,
             "title": null,
             "report_url": null,
