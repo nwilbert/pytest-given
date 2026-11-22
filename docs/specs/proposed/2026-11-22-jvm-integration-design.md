@@ -13,8 +13,9 @@ inference, the runtime half of the narration lint, citations and every renderer 
 
 The JVM's established code-first BDD tool is JGiven. It narrates tests too, but through stage
 classes whose method names become the step text, and it carries no glossary, stories, citations,
-delta or lint (see [JGiven](#jgiven)). Cucumber covers Gherkin. Neither narrates a plain test body
-inline.
+delta or lint (see [JGiven](#jgiven)). Allure, the JVM's most widely used test report, records
+steps inside plain test bodies, but as finished strings with no phases (see [Allure](#allure)).
+Cucumber covers Gherkin. None of them narrates a plain test body inline with phases.
 
 The .NET spec argues that once the capture file and `ingest` exist, each further platform costs one
 thin capture layer. This design is the second such layer. Building it also tests that claim: the
@@ -57,7 +58,8 @@ which lands first.
 
 ## Approaches
 
-Three ways of bringing pytest-given to the JVM were weighed, given that JGiven is already there.
+Four ways of bringing pytest-given to the JVM were weighed, given that JGiven and Allure are already
+there.
 
 - **An own JVM recorder** (chosen). Java and Kotlin libraries on JUnit Jupiter capture inline
   narration and write the capture file. This is the only approach that brings inline narration,
@@ -70,6 +72,12 @@ Three ways of bringing pytest-given to the JVM were weighed, given that JGiven i
   JGiven internals, and it keeps JGiven's stage authoring, which inline narration exists to
   replace. Worth revisiting if JGiven publishes a listener API. Its issue #468 asks for a defined
   public API.
+- **Reading Allure's steps** (rejected). Allure has a public listener API
+  (`io.qameta.allure.listener.StepLifecycleListener`, loaded through `ServiceLoader`), so a module
+  could write a capture file from the steps a suite already records with `Allure.step` and `@Step`.
+  But an Allure step is a finished string with no phase, and a `@Step`'s parameters are listed
+  beside its name rather than placed in it. The capture would have no phases, no holes for grouping
+  to match and no term refs.
 - **Importing JGiven's JSON** (an option, not in the phases). `pytest-given ingest` reads the JSON
   JGiven writes and builds a report from it. It costs Python code only and asks nothing of a JGiven
   user, but brings over none of what JGiven lacks. [Option: importing JGiven reports](#option-importing-jgiven-reports)
@@ -93,6 +101,57 @@ why it cannot tell a column from a coincidence. This design matches by the name 
 hole, so a JGiven user moving over gains tables that are checked. And JGiven's reach across JUnit 4,
 JUnit 5/6, TestNG and Spock came one module at a time, which is why this design starts with one
 framework and keeps the framework-specific code to one extension class.
+
+One strength of JGiven's is lost by inline steps. A JGiven step's text is written once, in its stage
+method, so every scenario that calls it reads the same, and renaming the method renames the step
+everywhere. Inline steps lose that. A helper that opens its own step (see [Helpers](#helpers))
+gets it back for a step that recurs, and the lint catches a step's text and body drifting apart
+for one that does not.
+
+### Moving from JGiven
+
+| JGiven | This design |
+|---|---|
+| A stage class | A plain class of helper methods, or helpers on the test class. No `Stage<SELF>` and no proxies. |
+| A stage method, its snake_case name the step text | A helper that opens its own step: `void aMachineWith(int coffees) { try (var _ = given("a coffee machine with {coffees} coffees", coffees)) { … } }`, in Kotlin `fun aMachineWith(coffees: Int) = Given("a coffee machine with $coffees coffees") { … }`. |
+| `$` and `@As` | A template placeholder, `{coffees}`, naming the parameter. |
+| `given()`, `when()`, `then()` and the intro words `and()` and `but()` | The step's phase: `given`, `when` or `then`. |
+| `@ProvidedScenarioState` and `@ExpectedScenarioState` | A helper's return value, or a field of the helper class. |
+| `@ScenarioStage` | A field or constructor parameter holding the helper class. |
+| `@BeforeStage`, `@AfterStage`, `@ScenarioRule` | Jupiter's lifecycle methods and extensions. |
+| `@NestedSteps` | A step opened inside a step of the same phase. |
+| `@Hidden` | Code outside any step. |
+| `@Pending` | `@Disabled`, or `Assumptions.abort` where the step is not written yet. Both report `skipped`. |
+| `@IsTag` annotations | JUnit `@Tag`s, and glossary terms for the domain vocabulary. |
+| `@Format` and `@Formatf` | A `{name:%…}` spec. |
+| `@Table` arguments | `attach` or `attachJson`. |
+
+## Allure
+
+JVM teams that publish a test report beyond JUnit's own output most often use Allure (allure-java,
+rendered by the Allure 2 or Allure 3 command-line tool). Its authoring is closer to this design than
+JGiven's: steps run inside ordinary test methods.
+
+| | Allure | This design |
+|---|---|---|
+| Authoring | `Allure.step("text", () -> …)` inside a test method, returning the body's value, with a `StepContext` overload for adding parameters. Or a helper method annotated `@Step("I insert {amount} coins")`, which AspectJ weaves at run time through a `-javaagent`. | Try-with-resources blocks or `run`, with no weaving. A helper opens its own step. |
+| Step text | A lambda step's name is a plain string the caller formats. A `@Step` template's placeholders name the method's parameters, and the report shows the formatted name with the argument values listed beside it as step parameters. | A template whose holes stay in the record, each naming the value it shows. |
+| Phases | None. A step is a name and a status. | `given`, `when` and `then`, checked at build and at run time. |
+| Parameterized tests | One result per invocation, its arguments listed as parameters. | One scenario with a parameter table. |
+| Domain vocabulary | Labels: `@Epic`, `@Feature`, `@Story` (a user story, not a domain story), `@Owner`, `@Severity`, and links to issues and test cases. | Glossary, term refs, stories and pins, and JUnit's own `@Tag`s as tags. |
+| Report | A results directory with one JSON file per test, rendered by the Allure CLI, with history, trends and retries across runs. Adapters exist for most languages and runners. | The pytest-given report, with source links, the delta, citations and story coverage. |
+| Lint | None. | Static rules in a javac plugin, runtime rules in `ingest`. |
+
+Two lessons carry over. Allure's Java lambda steps cannot assign a local the test reads afterwards,
+which is why this design's primary shape is the try-with-resources block, with `run` for one-liners.
+And Allure's `@Step` needs a Java agent on the test JVM, which this design avoids by having a helper
+open its own step. The `{name}` placeholders match `@Step`'s, so an Allure user already knows the
+template syntax. Allure's `io.qameta.allure.Story` annotation and this design's `Story` class share
+a simple name, so a test class using both writes one of them by its qualified name.
+
+Many teams feed Allure's results into dashboards or Allure TestOps, and would not give that up to
+adopt this design. [Option: forwarding steps to Allure](#option-forwarding-steps-to-allure) lets
+them keep it.
 
 ## Architecture
 
@@ -232,7 +291,14 @@ pytest-given's tag forms such as `spec/language-neutral-schema` intact.
 **The title** may be left out. It then comes from the method's `@DisplayName`, or from a Kotlin
 function name written in backticks that contains a space, such as
 ``fun `buying a coffee takes one from the machine`()``. A scenario with neither is an error
-(`GIVEN005`).
+(`GIVEN005`). So is a method with both a `@Scenario` title and a `@DisplayName` (`GIVEN006`),
+since the IDE would show one title and the report another.
+
+**The IDE shows scenario titles.** `GivenDisplayNameGenerator` names a scenario method by its title
+and leaves every other name to JUnit's standard generator, so the IDE's and Gradle's test trees read
+like the report. Term refs show their display text. Parameter placeholders stay as written, since
+the invocations of a parameterized test share their method's name. The build plugins set it as
+`junit.jupiter.displayname.generator.default` unless the project sets its own generator there.
 
 **Titles are template-shaped.** An annotation element must be a compile-time constant, so a title,
 a `@GivenFixture` label and a `@Given` parameter label read the grammar of the .NET spec's attribute
@@ -376,7 +442,8 @@ private void insertCoins(int amount) {
 ```
 
 That replaces both Python helper decorators and their `Template`. Calling a helper of another phase
-inside an open step raises, as in Python.
+inside an open step raises, as in Python. A step that recurs across tests belongs in a helper, so
+its text is written once.
 
 ## Authoring in Kotlin
 
@@ -549,7 +616,8 @@ receives for that test, so the two meet without any matching heuristics.
 ### Recorders
 
 One recorder per running test lives in a `ConcurrentHashMap` keyed by unique ID, created lazily by
-the first step call. The open steps live in a thread-local of immutable nodes, each pointing at its
+the first step call and emptied whenever its test starts (`TestInstancePreConstructCallback`, or
+`BeforeEachCallback` under `@TestInstance(PER_CLASS)`), so a retry records afresh. The open steps live in a thread-local of immutable nodes, each pointing at its
 parent, as the .NET design keeps them in an `AsyncLocal`. JUnit's parallel execution runs each test
 on one thread, so concurrent tests do not see each other's steps.
 
@@ -582,6 +650,15 @@ A result is a scenario when its `MethodSource` names a method carrying `@Scenari
 `testPlanExecutionFinished` the listener turns every scenario result into a case, with the recorder
 for its unique ID if one exists and an empty step list otherwise, so a scenario that narrates
 nothing still appears. Then it writes the capture file.
+
+**Retries** record their last attempt, by the schema spec's rule for
+[retries](2026-11-22-language-neutral-schema-design.md#statuses). Surefire's
+`rerunFailingTestsCount` reruns a failed test as a second test plan in the same JVM, under the same
+unique ID. So the listener keeps its results across test plans, a later result replacing an earlier
+one, and rewrites the JVM's capture file at the end of each plan. Gradle's test-retry plugin reruns
+a failed test in a later round, usually in another fork, so the retry lands in another capture file
+under the same node ID. `ingest` keeps, for each node ID, the case from the latest capture, by the
+.NET spec's [`pytest-given ingest`](2026-11-10-dotnet-integration-design.md#pytest-given-ingest).
 
 ### Tracebacks
 
@@ -672,6 +749,7 @@ class silences a rule there, replacing `given_lint_ignore` for these rules.
 | `GIVEN003` | error | A step of one phase nested lexically inside a step of another. |
 | `GIVEN004` | error | `@Scenario` on a method that is not a `@Test` or a `@ParameterizedTest`. |
 | `GIVEN005` | error | A scenario with no title, no `@DisplayName` and no backticked Kotlin name. |
+| `GIVEN006` | error | A scenario with both a `@Scenario` title and a `@DisplayName`. |
 | `GIVEN010` | error | A constant template whose placeholder count differs from its argument count, a placeholder that is not a bare identifier, a malformed spec, or an annotation placeholder naming no parameter. |
 | `GIVEN011` | error | A `{@Term}` token or `Pg.term("…")` naming no glossary term. |
 | `GIVEN012` | error | A `java.util.Formatter` conversion with a width. |
@@ -710,6 +788,12 @@ through the command in `GIVEN_INGEST_COMMAND`, defaulting to
 `uvx pytest-given==<lowest compatible version> ingest`, writing
 `build/reports/given/index.html`. A missing `uvx` is a warning with the manual command printed,
 never a failed build. Maven gets `mvn test -Dgiven.capture` and the `given:report` goal.
+
+Captures stay in the capture directory after a run, so the test task clears it before it starts.
+Gradle's test-retry plugin runs its retry rounds inside the same task, after the clearing. With
+`given.capture` set, the Maven plugin clears it in `process-test-classes`, before Surefire starts.
+Surefire's reruns and forks all come after that, and the plugin never clears before
+`integration-test`, where it would delete the captures Surefire wrote earlier in `mvn verify`.
 
 Outputs are opt-in, as with pytest-given: a bare `./gradlew test` writes nothing. Without a build
 plugin, the JUnit configuration parameter `given.capture.dir` switches capture on, in
@@ -759,6 +843,32 @@ existing JGiven suite in days, and it gives a JGiven team a reason to try the re
 rewriting any test. It also adds a second input contract that JGiven controls and may change
 without notice.
 
+## Option: forwarding steps to Allure
+
+Not part of the phases. A team already on Allure keeps its Allure report and dashboards while
+adopting this design, with no second set of steps.
+
+`given-allure` forwards every step to Allure's public lifecycle API in `allure-java-commons`,
+alongside the team's `allure-junit5`. `given-core` gains a step listener interface, loaded through
+`ServiceLoader`, and `given-allure` is its one implementation, so the module is picked up by being
+on the test class path.
+
+| This design | Allure |
+|---|---|
+| a step opens | `AllureLifecycle.startStep`, named by the phase and the rendered text (`When I pay 2 €`), under the innermost open step or the test |
+| a value hole | a step parameter, the hole's name with its rendering |
+| a term ref | its display text in the name |
+| a step closes | `updateStep` with `passed`, `failed` for an `AssertionError` or `broken` for any other exception, as Allure's own steps record them, then `stopStep` |
+| `attach`, `attachJson` | an Allure attachment on the open step |
+
+Allure keeps reporting each parameterized invocation as its own result, and its labels stay its
+own: `@Scenario` titles, tags, term refs and stories reach only the pytest-given report.
+
+Whether to build it: it takes one small module and removes the most likely reason a JVM team would
+not try this design. It also ties a module to Allure's lifecycle API. A spike checks that a step in
+a constructor or a `@BeforeEach` method reaches the Allure test result, which `allure-junit5`
+starts from the platform listener.
+
 ## Repository layout and testing
 
 The JVM code lives in this repository under `jvm/`, a Gradle multi-project build, so a change to
@@ -786,15 +896,15 @@ spellings.
 1. **Spikes** (below).
 2. **Java MVP.** Core, the extension and the listener, steps in both shapes, templates with values
    and phrases, `attach`, `@Scenario` with JUnit tags, parameterized tests with case IDs and
-   renderings, the capture writer, the javac plugin's index, the Gradle plugin with `givenReport`.
-   On the Python side, `ingest` and the rendering seam if the .NET work has not built them, and the
-   Java dialect. Term refs through `Pg.term("Guest")` against a Markdown glossary.
+   renderings, retries, the capture writer, the javac plugin's index, the Gradle plugin with
+   `givenReport`. On the Python side, `ingest` and the rendering seam if the .NET work has not built
+   them, and the Java dialect. Term refs through `Pg.term("Guest")` against a Markdown glossary.
 3. **Domain model.** Generated glossary constants, code glossaries, stories and pins,
    `@GivenFixture`, `@Given` parameters, the `GIVEN0xx` checks.
 4. **Kotlin.** The step functions, the compiler plugin, the Kotlin glossary and story spellings,
    `GivenContext`.
-5. **Lint and polish.** The `GIVEN1xx` checks, the capture's `lint` object, the Maven plugin, the
-   skill.
+5. **Lint and polish.** The `GIVEN1xx` checks, the capture's `lint` object, the display name
+   generator, the Maven plugin, the skill.
 
 ## Spikes
 
@@ -815,6 +925,10 @@ spellings.
 7. **Listener registration** through `ServiceLoader` under Gradle, Surefire and IntelliJ's runner,
    and one capture per fork.
 8. **Coroutines.** `GivenContext` under `runTest` with `withContext(Dispatchers.IO)` inside a step.
+9. **Retries.** Does Surefire's rerun keep the unique IDs of the first run and call
+   `testPlanExecutionFinished` once per plan? Where does Gradle's test-retry plugin run a retry?
+10. **The display name generator.** Does IntelliJ's runner show the names it gives, and does it
+    compose with a project's own `@DisplayNameGeneration`?
 
 ## Risks
 
@@ -842,6 +956,7 @@ spellings.
   shows in the report. A `tags` element on `@Scenario` would keep the two apart.
 - **A literal hole**, shared with the .NET spec: Java and Kotlin have no `!r` either.
 - **The JGiven import**: whether, and when.
+- **The Allure bridge**: whether, and when.
 
 ## Left to the builder
 

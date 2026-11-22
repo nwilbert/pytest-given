@@ -504,6 +504,17 @@ At session finish it walks every result. A result whose method carries `[Scenari
 case, with the recorder for its key if one exists and an empty step list otherwise, so a scenario
 that narrates nothing still appears, as in Python. Then it writes the capture file.
 
+**Retries** record their last attempt, by the schema spec's rule for
+[retries](2026-11-22-language-neutral-schema-design.md#statuses). MTP's retry extension
+(`--retry-failed-tests`) reruns the failed tests in a new test host process, which writes a capture
+of its own, so a capture file is named per process and an attempt never overwrites the one before
+it (see [The capture file](#the-capture-file)). `ingest` keeps, for each node ID, the case from the
+latest capture. A retry attribute that reruns a test inside one process, such as xRetry's
+`[RetryFact]`, may reuse the test's key, so the recorder would hold every attempt's steps. A step
+call that sees a test class instance other than the one its recorder started with
+(`TestContext.Current.TestClassInstance`) therefore empties the recorder first. Spike 9 checks that
+signal.
+
 Two facts need a spike before this is final (see [Spikes](#spikes)): that the key `ICurrentTest`
 returns equals the `TestNode.Uid` the platform reports for the same test, and that xUnit puts a
 real `Exception` on its failed state rather than a synthesized one. The fallback for the first is
@@ -570,8 +581,9 @@ C# writer's tests validate their output against it. The C# package documents the
 It is not the session capture a pytest-xdist worker sends, which holds scenarios already grouped,
 is never written to disk and carries no version.
 
-One file per test assembly, written at session finish to `--given-capture` (default
-`TestResults/given/<assembly>.capture.json`). A sketch:
+One file per test host process, written at session finish into the `--given-capture` directory
+(default `TestResults/given/`) as `<assembly>-<random suffix>.capture.json`. A run of one assembly
+writes one file, and each retry attempt adds one. A sketch:
 
 ```json
 {
@@ -637,11 +649,14 @@ pytest-given ingest CAPTURE.json [CAPTURE.json …] [-o OUTPUT] [--format json|h
                     [--source-link …] [--theme …] [--lines …] [--report-url …] [--lint]
 ```
 
-It reads every capture file through `load_document` and turns each into the `SessionCapture` the
-plugin's session finish builds: `group_parametrized` over its cases, then `session_glossary`,
-which infers kinds and resolves definition refs. A solution with several test projects writes one
-capture per assembly and gets one report: `merge_captures` joins the assemblies' captures as it
-joins pytest-xdist workers'. Two captures that name different glossaries fail first, as two
+It reads every capture file through `load_document`. Before grouping, it pools the cases of all
+captures by node ID and keeps, for each node ID, the case from the capture with the latest
+`metadata.timestamp`, so a retried test records its last attempt (see
+[Outcomes, from the platform](#outcomes-from-the-platform)). Then it builds what the plugin's
+session finish builds: `group_parametrized` over each test's cases, whichever captures they came
+from, then `session_glossary`, which infers kinds and resolves definition refs. A solution with
+several test projects writes captures per assembly and gets one report: `merge_captures` joins the
+assemblies' captures as it joins pytest-xdist workers'. Two captures that name different glossaries fail first, as two
 glossaries in one pytest suite do, since `merge_captures` keeps the first capture's. From there it
 makes the slugs unique (see [Source locations, identities, suites and slugs](#source-locations-identities-suites-and-slugs))
 and runs what the plugin runs after its capture: the undeclared-story warning, `ReportData`, and
@@ -731,9 +746,13 @@ dotnet test -- --given-capture
 uvx pytest-given ingest TestResults/given/*.capture.json -o report.html
 ```
 
-The MTP extension adds `--given-capture [PATH]` and `--given-report PATH`. The second writes the
-capture and then runs `ingest` itself, through the command in `GIVEN_INGEST_COMMAND`, defaulting to
-`uvx pytest-given==<lowest compatible version> ingest`. A missing `uvx` is a warning with the
+The MTP extension adds `--given-capture [DIR]` and `--given-report PATH`. The second writes the
+capture and then runs `ingest` itself over every capture in the directory, through the command in
+`GIVEN_INGEST_COMMAND`, defaulting to `uvx pytest-given==<lowest compatible version> ingest`. Under
+`--retry-failed-tests` every attempt rewrites the report, and the last attempt's report is the
+complete one. Captures stay in the directory after a run, so the first test host process of a run
+clears the captures an earlier run left there. Spike 9 finds how a process tells that it is the
+first attempt. A missing `uvx` is a warning with the
 manual command printed, never a failed test run. Settings that belong to the build
 (`GivenSourceRoot`, `GivenTitle`, `GivenReportUrl`) are MSBuild properties, and options that
 belong to a run go on the command line or into MTP's `testconfig.json`.
@@ -767,7 +786,7 @@ spellings and shares the reviewing skill's rubrics.
 1. **Spikes**, in a throwaway xUnit v3 project (below).
 2. **MVP.** Core, the xUnit adapter and the platform extension. Steps in both shapes, the handler
    with values and phrase specs, `Attach`, `[Scenario]` with tags, theories with case ids and
-   renderings, the capture writer. On the Python side `ingest` and the rendering seam.
+   renderings, retries, the capture writer. On the Python side `ingest` and the rendering seam.
    Term refs through `Pg["Guest"]` against a Markdown glossary.
 3. **Domain model.** The glossary generator, code glossaries, stories and pins, `[GivenFixture]`,
    `[Given]` parameters, and the `GIVEN0xx` analyzers.
@@ -799,6 +818,10 @@ says no.
    `InitializeAsync` or a class fixture, and does TUnit's before-test hook failure differ? This
    decides how much of the `error` mapping the platform gives for free and how much the recorder
    has to infer.
+9. **Retries.** How does a test host process under MTP's `--retry-failed-tests` tell whether it
+   runs the first attempt, and can the extension run in the retry orchestrator instead, to clear
+   the captures before the first attempt and run `--given-report` once after the last? Does xRetry's
+   `[RetryFact]` reuse the test's key, and does each attempt get a new test class instance?
 
 ## Risks
 
