@@ -37,24 +37,27 @@ The rule this design enforces: **no reader of the JSON parses pytest or Python s
 | Field | Holds | pytest value |
 |---|---|---|
 | `Scenario.id` | The test's identity: what a citation, the rename log and the delta key a scenario on. For a grouped scenario, the identity all its cases share. | The node ID without its parametrize tail: `tests/test_x.py::test_y`. |
-| `Scenario.case_id` | Only on a per-case scenario: its case's ID. `null` otherwise. | `touching-edges` |
-| `Scenario.node_id` | Only on a per-case scenario: the runner's own ID of its one case, the exact string the runner accepts and prints. It names the case by its case ID, never by its position. Where the runner has no such ID, or its ID counts positions or can repeat, the recorder builds one from `id` and the case ID. `null` otherwise. | `tests/test_x.py::test_y[touching-edges]` |
+| `Scenario.case_identity` | Only on a per-case scenario: its one case, a `CaseIdentity`. `null` otherwise. | `{"id": "touching-edges", "node_id": "tests/test_x.py::test_y[touching-edges]"}` |
+| `CaseIdentity.id` | The case's ID. | `touching-edges` |
+| `CaseIdentity.node_id` | The runner's own ID of the case, the exact string the runner accepts and prints. It names the case by its case ID, never by its position. Where the runner has no such ID, or its ID counts positions or can repeat, the recorder builds one from the scenario's `id` and the case ID. | `tests/test_x.py::test_y[touching-edges]` |
 | `ParameterCase.id` | The case's ID, as the runner shows it, unique within its table. | `touching-edges` |
-| `ParameterCase.node_id` | The runner's own ID of that case, or one the recorder builds, as for `Scenario.node_id`. | `tests/test_x.py::test_y[touching-edges]` |
+| `ParameterCase.node_id` | The runner's own ID of that case, or one the recorder builds, as for `CaseIdentity.node_id`. | `tests/test_x.py::test_y[touching-edges]` |
 
-A plain (unparametrized) scenario's `id` already is its runner ID, so it carries no `node_id`.
+A plain (unparametrized) scenario's `id` already is its runner ID, so it has no `case_identity`.
 
-**Case IDs are unique within a table, and a `node_id` names its case by its case ID**, because the delta pairs cases on them and a per-case scenario's identity is its `node_id`. A runner's own ID that counts positions would pair the wrong cases once the rows are reordered: JUnit's unique ID ends in `[test-template-invocation:#2]`. One that repeats would make two scenarios one identity: xUnit gives two rows with equal values the same display name. The [JVM](2026-11-22-jvm-integration-design.md) and [.NET](2026-11-10-dotnet-integration-design.md) recorders therefore build their `node_id`s. A recorder makes repeated case IDs unique with a numeric suffix, as pytest does, and reading a report refuses a table whose case IDs repeat. *My call.*
+**The case ID and node ID share one object** because they are set together. The schema then rules out a scenario with one and not the other, and a per-case scenario's `case_identity` has the identity fields a `ParameterCase` has. *My call.*
+
+**Case IDs are unique within a table, and a `node_id` names its case by its case ID**, because the delta pairs cases on them and a per-case scenario's identity is its `case_identity.node_id`. A runner's own ID that counts positions would pair the wrong cases once the rows are reordered: JUnit's unique ID ends in `[test-template-invocation:#2]`. One that repeats would make two scenarios one identity: xUnit gives two rows with equal values the same display name. The [JVM](2026-11-22-jvm-integration-design.md) and [.NET](2026-11-10-dotnet-integration-design.md) recorders therefore build their `node_id`s. A recorder makes repeated case IDs unique with a numeric suffix, as pytest does, and reading a report refuses a table whose case IDs repeat. *My call.*
 
 The delta's `CasePair.before` and `after` name a case by its case ID (`ParameterCase.id`), in a new `CaseId` type in place of `NodeId`. Today they hold the full node ID, which `ParameterCase.id` no longer is.
 
 A grouped scenario's `id` no longer comes from its first case. For pytest it changes from `tests/test_x.py::test_y[1-False]` to `tests/test_x.py::test_y`. This is a **Breaking.** entry: a script that matched on a prefix of `.id` can now match on equality.
 
-`ScenarioIdentity` stays a string. A per-case scenario's identity is its `node_id`, and any other scenario's is its `id`. Reading a report refuses two scenarios with the same identity, as it refuses two with the same slug, so every reader that keys on it can rely on it being unique. The delta's tolerance of a repeated identity, and its tests, go. *My call*, from the builder check. The delta pairs and lists identities exactly as today, and no reader builds one by formatting. Inside `pytest-given delta`, where the rename log rewrites a per-case scenario's case, the identity is handled as the pair `(id, case_id)` and never formatted back into a node ID.
+`ScenarioIdentity` stays a string. A per-case scenario's identity is its `case_identity.node_id`, and any other scenario's is its `id`. Reading a report refuses two scenarios with the same identity, as it refuses two with the same slug, so every reader that keys on it can rely on it being unique. The delta's tolerance of a repeated identity, and its tests, go. *My call*, from the builder check. The delta pairs and lists identities exactly as today, and no reader builds one by formatting. Inside `pytest-given delta`, where the rename log rewrites a per-case scenario's case, the identity is handled as the pair `(id, case_identity.id)` and never formatted back into a node ID.
 
 ### The per-case title
 
-A per-case scenario's `narration` is its title as authored, without the case ID. One shared helper gives a scenario's *shown title*: the narration, with ` [case_id]` appended on a per-case scenario. Every place that shows or matches a title today goes through it, so each behaves as it does now:
+A per-case scenario's `narration` is its title as authored, without the case ID. One shared helper gives a scenario's *shown title*: the narration, with ` [case_identity.id]` appended on a per-case scenario. Every place that shows or matches a title today goes through it, so each behaves as it does now:
 
 - the HTML and Markdown renderers, the HTML's search text (`app_data.py`) and its copy-citation buttons;
 - `report/citation_index.py`, whose title becomes a citation's link text in users' documents, and title matching in `citations/targets.py`, so no existing citation is flagged;
@@ -67,7 +70,7 @@ Where the delta compares the titles of two already paired scenarios, it compares
 
 Each of these reads the new fields instead:
 
-- `delta/build.py` and `delta/table.py`: `node_base`, `case_suffix`, `case_id`, `case_node_id` give way to `id`, `case_id` and the case's `id`. `is_per_case` reads `case_id is not None`.
+- `delta/build.py` and `delta/table.py`: `node_base`, `case_suffix`, `case_id`, `case_node_id` give way to `id`, `case_identity.id` and the parameter case's `id`. `is_per_case` reads `case_identity is not None`.
 - `citations/targets.py` and `citations/check.py`: a citation naming a case's node ID resolves to its scenario through an index of every `node_id` in the report, not by cutting the tail.
 - `app.js`: `#scenario=<value>` resolves a case's node ID through the same index, written into the page data, and `nodeBase` goes away.
 - `report/md_renderer.py`: the case column and the heading read `case.id` and `scenario.id`.
@@ -81,7 +84,7 @@ Each of these reads the new fields instead:
 
 The pytest recorder computes slugs as `report/slugs.py` does today, at session finish, after grouping and before writing. The algorithm moves into the pytest recorder, since it parses node IDs.
 
-It runs on each scenario's identity: a per-case scenario's `node_id`, so its tail still separates it from its siblings, and any other scenario's new `id`, which for a grouped scenario no longer ends in its first case. That changes no slug except where a grouped scenario's short slug collides with another's. A grouped `tests/a/test_x.py::test_y[1]` beside a plain `tests/b/test_x.py::test_y` gets `x/y[1]` and `x/y` today, and `a/x/y` and `b/x/y` from now on. Every other slug a pytest user's documents hold stays valid. The CHANGELOG's **Breaking.** entry for identity names the collision case.
+It runs on each scenario's identity: a per-case scenario's `case_identity.node_id`, so its tail still separates it from its siblings, and any other scenario's new `id`, which for a grouped scenario no longer ends in its first case. That changes no slug except where a grouped scenario's short slug collides with another's. A grouped `tests/a/test_x.py::test_y[1]` beside a plain `tests/b/test_x.py::test_y` gets `x/y[1]` and `x/y` today, and `a/x/y` and `b/x/y` from now on. Every other slug a pytest user's documents hold stays valid. The CHANGELOG's **Breaking.** entry for identity names the collision case.
 
 Readers take `scenario.slug` as given: the HTML report, the delta page and `pytest-given citations`.
 
@@ -246,7 +249,7 @@ In the same commit as the point that changes each:
 |---|---|
 | Node ID | The runner's own ID of a test or case, or one the recorder builds when the runner has none, or one that counts positions or repeats. A case's node ID names it by its case ID. The pytest example stays. |
 | Case ID | A case's ID as its runner shows it, unique within its table, without the pytest-specific wording. The *custom* sentence follows `custom_id`'s new description. |
-| Scenario identity | A per-case scenario's `node_id`, any other scenario's `id`. |
+| Scenario identity | A per-case scenario's `case_identity.node_id`, any other scenario's `id`. |
 | Per-case scenario | Carries a case ID and node ID and no parameter table, instead of "has a parametrize tail". |
 | Group | Cases group when they share a scenario `id`. |
 | Suite (new) | Where a scenario sits in its suite, as segments, outermost first. |

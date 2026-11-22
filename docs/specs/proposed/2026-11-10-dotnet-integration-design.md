@@ -554,8 +554,8 @@ The identity fields take what a .NET developer already sees:
 | Field | Value | Example |
 |---|---|---|
 | `id` | The test method's fully qualified name, what `dotnet test --filter FullyQualifiedName=…` takes. A nested class reads `Outer+Inner`, as .NET writes it. | `Shop.Tests.CoffeeTests.Paying` |
-| `case_id` | The case ID (see [Theories and parameter tables](#theories-and-parameter-tables)). | `2, True` |
-| `node_id` | Built from `id` and the case ID, since two rows with equal values share a display name. | `Shop.Tests.CoffeeTests.Paying[2, True]` |
+| `case_identity.id` | The case ID (see [Theories and parameter tables](#theories-and-parameter-tables)). | `2, True` |
+| `case_identity.node_id` | Built from `id` and the case ID, since two rows with equal values share a display name. | `Shop.Tests.CoffeeTests.Paying[2, True]` |
 | `suite` | The namespace's segments, then the class, then each nested class. | `["Shop", "Tests", "CoffeeTests"]` |
 | `slug` | The class and method: see below. | `CoffeeTests/Paying` |
 
@@ -608,8 +608,8 @@ writes one file, and each retry attempt adds one. A sketch:
   "cases": [
     {
       "scenario": {"id": "Shop.Tests.CoffeeTests.Paying",
-                   "case_id": "2, True",
-                   "node_id": "Shop.Tests.CoffeeTests.Paying[2, True]",
+                   "case_identity": {"id": "2, True",
+                                     "node_id": "Shop.Tests.CoffeeTests.Paying[2, True]"},
                    "slug": "CoffeeTests/Paying",
                    "narration": {"text": "Paying for a coffee", "parts": []},
                    "suite": ["Shop", "Tests", "CoffeeTests"], "tags": ["pricing"],
@@ -629,8 +629,9 @@ writes one file, and each retry attempt adds one. A sketch:
   later whether it is read. The schema's dataclasses stay the single source of truth for the
   shape.
 - **`scenario.id`** is the test's identity, shared by its cases, and grouping groups the cases
-  that share it. Every case carries `case_id` and `node_id`, which grouping moves onto the
-  parameter table's cases, or keeps on a per-case scenario.
+  that share it. Every case of a theory carries a `case_identity` with its case ID and node ID, which
+  grouping moves onto the parameter table's cases, or keeps on a per-case scenario. A fact's
+  `case_identity` is `null`.
 - **`cases`** are in discovery order. The report lists scenarios in the order of each one's first
   case, so `ingest` needs no ordering of its own: report ordering by node ID stays in the pytest
   recorder.

@@ -526,8 +526,8 @@ print a full name, and ` › ` as Playwright does:
 | Field | Value | Example |
 |---|---|---|
 | `id` | The file relative to the project root, each `describe` title, and the scenario's title as declared, joined as the runner joins them. | `tests/coffee.test.ts > Coffee machine > Paying for a coffee` |
-| `case_id` | The case ID (see [Parameterized scenarios](#parameterized-scenarios-and-parameter-tables)). | `2, true` |
-| `node_id` | The case's full name as the runner prints it, with the project first in Playwright. It ends in the case ID, so it is unique and never positional. | `tests/coffee.test.ts > Coffee machine > Paying for a coffee [2, true]` |
+| `case_identity.id` | The case ID (see [Parameterized scenarios](#parameterized-scenarios-and-parameter-tables)). | `2, true` |
+| `case_identity.node_id` | The case's full name as the runner prints it, with the project first in Playwright. It ends in the case ID, so it is unique and never positional. | `tests/coffee.test.ts > Coffee machine > Paying for a coffee [2, true]` |
 | `suite` | The file's directory segments, the file name, then each `describe` title. | `["tests", "coffee.test.ts", "Coffee machine"]` |
 | `slug` | The file name without its test suffix and extension, and the title folded to lowercase words joined by `-`. | `coffee/paying-for-a-coffee` |
 

@@ -693,8 +693,8 @@ The identity fields take what a JVM developer already sees:
 | Field | Value | Example |
 |---|---|---|
 | `id` | The method as JUnit's method selector writes it: the binary class name, `#` and the method name, with the parameter types only when the class overloads that name. A nested class reads `Outer$Inner`. | `shop.CoffeeTest#paying` |
-| `case_id` | The case ID (see [Parameterized tests and parameter tables](#parameterized-tests-and-parameter-tables)). | `2, true` |
-| `node_id` | Built from `id` and the case ID. The invocation's JUnit unique ID ends in its position (`[test-template-invocation:#2]`), which would pair the wrong cases once rows are reordered. | `shop.CoffeeTest#paying[2, true]` |
+| `case_identity.id` | The case ID (see [Parameterized tests and parameter tables](#parameterized-tests-and-parameter-tables)). | `2, true` |
+| `case_identity.node_id` | Built from `id` and the case ID. The invocation's JUnit unique ID ends in its position (`[test-template-invocation:#2]`), which would pair the wrong cases once rows are reordered. | `shop.CoffeeTest#paying[2, true]` |
 | `suite` | The package's segments, then the class, then each nested class. | `["shop", "CoffeeTest"]` |
 | `slug` | The class and method, as the .NET spec makes slugs. | `CoffeeTest/paying` |
 
