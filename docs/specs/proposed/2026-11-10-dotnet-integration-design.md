@@ -641,6 +641,17 @@ writes one file, and each retry attempt adds one. A sketch:
   [Theories and parameter tables](#theories-and-parameter-tables) describes. Grouping's rule that
   a cell reads the way its hole rendered goes through `renderings`, never through the cell.
 
+**A field with a default may be left out.** Every recorder in another language writes the capture
+by hand, so it need not spell out each empty list and `null`. The capture schema is therefore
+generated in validation mode, where a field with a default is not required. The report and delta
+schemas stay in serialization mode, with every field required, since their readers want one shape.
+An absent field takes the report model's default: `null` for a nullable field, an empty list for a
+list, `false` for a flag. That keeps `null` and empty apart where they mean different things: an
+absent `pins` is `null` (no pins of the scenario's own), never `[]` (explicitly none). One
+exception: `status` has no default in the capture, since a recorder that forgot it would report a
+pass. `ingest` builds the same report whether a recorder writes a default or leaves it out. The
+JVM and TypeScript recorders write the same capture file, so the rule holds for them too.
+
 ## Python-side changes
 
 ### `pytest-given ingest`
