@@ -512,8 +512,9 @@ The recorder builds `ErrorInfo` from the error the runner reports:
   is the source line.
 - **`is_internal`** is true for frames under `node_modules`, in `node:` modules, and in the
   `@given` packages.
-- **`error_tail`** is `Name: message`, as V8 prints it. The runner's diff of expected and actual
-  values goes into `message`.
+- **`message`** is the error's `message`, without its name.
+- **`error_tail`** is `Name: message`, as V8 prints it, then the runner's diff of expected and
+  actual values, so the diff shows below the frames rather than as the headline.
 - **Causes** come from `error.cause`, root first, where the runner hands it over. The connector
   reads "The error above caused the one below." An `AggregateError`'s inner errors are left out, as
   the JVM leaves out suppressed exceptions.

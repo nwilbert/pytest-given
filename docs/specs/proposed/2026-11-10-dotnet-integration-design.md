@@ -532,6 +532,7 @@ localizes the "at … in …:line N" wording, so parsing it would break on a Ger
   disk while tests run. Paths go through the same relativization as source locations.
 - **`is_internal`** is true for frames in the `GivenNet`, `Xunit`, `TUnit`, `System` and
   `Microsoft` namespaces, and for methods marked `[StackTraceHidden]`.
+- **`message`** is the exception's `Message`.
 - **`error_tail`** is `ExceptionType: message`.
 - **Causes** come from `InnerException`, root first, as pytest prints chained exceptions. The
   connector reads "The exception above caused the one below." `TargetInvocationException` and a

@@ -670,6 +670,7 @@ The recorder builds `ErrorInfo` from the `Throwable`:
 - **`is_internal`** is true for frames in the `given`, `org.junit`, `org.opentest4j`, `java`,
   `jdk`, `sun`, `kotlin` and `kotlinx.coroutines` packages, and for frames whose class the index
   does not know.
+- **`message`** is `getMessage()`, empty where it is `null`.
 - **`error_tail`** is `ExceptionClass: message`, with the fully qualified class name, as the JVM
   prints it.
 - **Causes** come from `getCause()`, root first. `InvocationTargetException`, `ExecutionException`
@@ -823,7 +824,7 @@ redo it. Everything after grouping runs as for a capture.
 | several cases without `casesAsTable` | a per-case scenario per case, its case ID the case's `description` when set, else its `explicitArguments` joined with `, `, and its node ID `class#method[<case ID>]` |
 | `SUCCESS`, `FAILED`, `ABORTED` | `passed`, `failed`, `skipped` |
 | `SCENARIO_PENDING`, `SOME_STEPS_PENDING` | `skipped`, with the reason `pending` |
-| `errorMessage` + `stackTrace` | `ErrorInfo`: the message as `error_tail`, frames parsed from the `at pkg.Class.method(File.java:12)` lines. An importer is a recorder, so it may parse what its runner wrote. |
+| `errorMessage` + `stackTrace` | `ErrorInfo`: `errorMessage` as `message`, the stack trace's lines before its first `at` line, which name the exception, as `error_tail` (`null` where there are none), frames parsed from the `at pkg.Class.method(File.java:12)` lines. An importer is a recorder, so it may parse what its runner wrote. |
 | `durationInNanos` | `duration_ms` |
 | text and JSON attachments | attachments |
 | PNG, JPEG, GIF, WebP and SVG attachments | image attachments, decoded from base64 into the report's folder |

@@ -259,6 +259,7 @@ The capture file of the [.NET](2026-11-10-dotnet-integration-design.md), [JVM](2
 - **A grouped scenario's `reason`** becomes `null`, as its `error` is, since its cases each hold their own. Today it holds the reason its cases of the rolled-up status share. The renderers show a reason that every case shares beside the scenario's status, read from the cases. This is a **Breaking.** entry: a script reads a grouped scenario's reasons from `.parameters.cases[].reason`.
 - **`CasePair.status_changed`** is true where the two cases' status or reason differs, as the `status` changed part covers a scenario's reason. The delta adds no `reason_changed` to `CasePair`, and with a grouped scenario's `reason` `null`, a case's changed reason counts under the `parameters` part alone, never under `status` as well. *My call.*
 - **Descriptions** in the schema and the docstrings that become schema text say "the runner's test ID" instead of "the pytest node ID", and "the project root" instead of "pytest's rootdir" (`SourceLocation`). `Metadata.project` is described as the project's name, which the pytest recorder takes from the rootdir. `TracebackFrame` is "one frame of the error's traceback" rather than "a parsed pytest short-style traceback", and `is_internal` marks "frames of the runner, the recorder and the language's own libraries, which the UI hides by default" rather than pluggy and `_pytest` frames. `ErrorCause.connector` is "the sentence that joins this exception to the next one of the chain, as the recorder's language words it".
+- **`ErrorInfo.message` and `error_tail`** get descriptions that say which text goes where, since a recorder could put the same text in either. `message` is "the error's own message, without its type: the headline a reader sees first, and empty where the error has none". `error_tail`, on `ErrorInfo` and `ErrorCause`, is "what the language or runner prints below the frames: the exception's type and message, then any detail such as an assertion diff". The HTML shows `message` above the frames and `error_tail` below them, and the Markdown report shows the first line of `message`, so a diff in `message` would become the headline. The pytest recorder already fills both this way: `str()` of the exception, and pytest's `E` lines.
 - **`Step.fixture_name`** stays. A fixture is general xUnit vocabulary.
 
 ## Glossary
@@ -267,7 +268,7 @@ In the same commit as the point that changes each:
 
 | Row | Change |
 |---|---|
-| Node ID | The runner's own ID of a test or case, or one the recorder builds when the runner has none, or one that counts positions or repeats. A case's node ID names it by its case ID. The pytest example stays. |
+| Node ID | The runner's own ID of a test or case, or one the recorder builds where the runner has none, or where the runner's own ID counts positions or can repeat. A case's node ID names it by its case ID. The pytest example stays. |
 | Case ID | A case's ID as its runner shows it, unique within its table, without the pytest-specific wording. The *custom* sentence follows `custom_id`'s new description. |
 | Scenario identity | A per-case scenario's `case_identity.node_id`, any other scenario's `id`. |
 | Per-case scenario | Carries a case ID and node ID and no parameter table, instead of "has a parametrize tail". |
