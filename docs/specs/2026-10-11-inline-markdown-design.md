@@ -11,7 +11,7 @@ output. The rules follow CommonMark for the forms authors actually write, and gi
 corner cases.
 
 This spec is implemented before [Case Ids in Parameter
-Tables](proposed/2026-10-10-parameter-table-case-ids-design.md), whose id column is written through the
+Tables](2026-10-10-parameter-table-case-ids-design.md), whose id column is written through the
 Markdown writer below.
 
 ## Background
