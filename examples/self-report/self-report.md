@@ -495,8 +495,8 @@
 - **then** the run fails, saying no report was written
 - **then** neither the stale pair nor a half-written new one survives
 
-## ✓ A fixture failing in teardown fails its finished «scenario»
-`tests/integration/test_plugin.py::test_fixture_teardown_failure_fails_the_scenario`
+## ✓ A fixture failing in teardown records an error on its finished «scenario»
+`tests/integration/test_plugin.py::test_teardown_failure_records_error` · spec/language-neutral-schema
 
 - **given** a «scenario» whose fixture raises after its yield
     - 📎 suite:
@@ -518,7 +518,7 @@
         ```
 - **when** the suite runs with --given-json
 - **then** pytest counts the test passed and its teardown an error
-- **then** the «report» marks the «scenario» failed with the teardown error
+- **then** the «report» marks the «scenario» an error with the teardown error
 
 ## ✓ A «step fixture» refuses «steps» and «attachments» in its teardown · 2 cases
 `tests/integration/test_plugin.py::test_step_fixture_teardown_refuses_steps_and_attachments` · validation
@@ -4261,7 +4261,7 @@
     - 📎 error:
         ```
         r.json is not a valid pytest-given report:
-          scenarios.0.status: Input should be 'passed', 'failed', 'skipped' or 'xfailed'
+          scenarios.0.status: Input should be 'passed', 'failed', 'error', 'skipped' or 'xfailed'
           scenarios.0.stauts: Unexpected keyword argument
         ```
 - **then** it names the status's path and the statuses it allows

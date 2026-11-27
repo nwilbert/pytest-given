@@ -10,7 +10,7 @@ pytest-given groups all cases of a parametrized test into one scenario with a pa
 
 A cell shows its value as `str()` prints it, and a Boolean as `true` or `false`.
 
-The group fails if any case failed. Otherwise it is an expected failure (`xfailed`) if any case is one, skipped if every case was skipped, and passed if not. When the cases differ in status, the table gets a status column that shows which case is which.
+The group fails if any case failed. Otherwise it is an `error` if any case is one, an expected failure (`xfailed`) if any case is one, skipped if every case was skipped, and passed if not. When the cases differ in status, the table gets a status column that shows which case is which.
 
 When you give any case a custom ID, with `pytest.param(..., id=...)` or with `ids=` on a mark or a fixture, the table starts with a `case ID` column. It shows each case's ID as pytest prints it, so `test_overlap[touching-edges]` in a failure summary points straight at its row. Without any custom ID, the column is left out, since generated IDs only repeat the values.
 

@@ -105,11 +105,12 @@ The run must include every scenario a document cites, because the commands can't
 |---|---|
 | ✅ | passed |
 | ❌ | failed |
+| ⚠️ | error: setup or teardown raised |
 | 🟠 | skipped — or, for a story or term, no scenario yet |
 | 🔵 | expected failure |
 | ❓ | not in the report |
 
-A tag, story or term reads `❌` if any of its scenarios failed, else `🔵` if any is an expected failure, else `✅` if any passed, else `🟠`.
+A tag, story or term reads `❌` if any of its scenarios failed, else `⚠️` if any is an error, else `🔵` if any is an expected failure, else `✅` if any passed, else `🟠`.
 
 Its summary counts its scenarios per status, as in `(5 ✅ · 2 🔵)`, or reads `(no scenarios)` for a story nothing covers yet or a term no scenario uses. A tag counts the scenarios below it too, as its link opens them: `spec` counts those tagged `spec/citations`. A term counts the scenarios the Glossary view lists for it: those with a term ref to it in their title or steps. A term ref in a story's sentence does not count. A scenario citation has no summary.
 

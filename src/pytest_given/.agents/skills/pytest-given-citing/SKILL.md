@@ -5,7 +5,7 @@ description: Use when `pytest-given citations check` reports a citation finding,
 
 # Citing pytest-given scenarios
 
-A **citation** is a Markdown link into the HTML report, led by a status glyph — `✅` passed, `❌` failed, `🟠` skipped (for a story or term: no scenario yet), `🔵` xfailed, `❓` not in the report — and, for a tag, story or term, followed by a summary:
+A **citation** is a Markdown link into the HTML report, led by a status glyph — `✅` passed, `❌` failed, `⚠️` error, `🟠` skipped (for a story or term: no scenario yet), `🔵` xfailed, `❓` not in the report — and, for a tag, story or term, followed by a summary:
 
     ✅ [A renamed test keeps its citation](https://example.org/report.html#scenario=tests/test_x.py::test_y)
     🔵 [spec/checkout](https://example.org/report.html#tag=spec/checkout) (5 ✅ · 2 🔵)

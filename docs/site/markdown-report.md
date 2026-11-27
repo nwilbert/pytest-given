@@ -15,7 +15,7 @@ To render it from a saved JSON report instead, without running the tests, use th
 
 ## Reading it
 
-- **The heading** is the scenario title, led by its status: ✓ passed, ✗ failed, ○ skipped, ⊗ expected failure. A [parametrized scenario](guide/parametrized.md) adds its number of cases.
+- **The heading** is the scenario title, led by its status: ✓ passed, ✗ failed, ⚠ error, ○ skipped, ⊗ expected failure. A [parametrized scenario](guide/parametrized.md) adds its number of cases.
 - **The line below it** points at the test as `file.py:line::test_name`, then lists the scenario's tags and any skip or xfail reason. The examples are rendered with `given_md_lines = false`, so their anchors carry no line (see [Diffs](#diffs)).
 - **Steps** are a list, each led by its phase in bold. Steps recorded inside another step, like those of a helper function, are nested under it. A [term ref](guide/glossary.md) shows in guillemets, like `«room»`.
 - **Attachments** follow their step after a 📎. A short one sits on the same line, and a longer one goes in a code block below it.

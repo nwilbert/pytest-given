@@ -233,9 +233,12 @@ class Collector:
         overhead past setup, not the scenario's own work.
         """
         assert self._current_scenario is not None
-        self._current_scenario.status = status
+        if self._current_scenario.status != 'error':
+            # pytest reports a setup exception as a failed setup phase; `fail`
+            # has already recorded it as the error it is.
+            self._current_scenario.status = status
+            self._current_scenario.reason = reason
         self._current_scenario.duration_ms = self._elapsed_ms()
-        self._current_scenario.reason = reason
         scenario = self._current_scenario
         self._scenarios[NodeId(scenario_identity(scenario))] = scenario
         self._current_scenario = None
@@ -431,8 +434,15 @@ class Collector:
         """
         return self.active_scenario_id == node_id or node_id in self._scenarios
 
-    def fail(self, node_id: NodeId, error: ErrorInfo) -> None:
-        """Mark `node_id`'s scenario failed, open or finished.
+    def fail(
+        self,
+        node_id: NodeId,
+        error: ErrorInfo,
+        *,
+        status: Literal['failed', 'error'] = 'failed',
+    ) -> None:
+        """Mark `node_id`'s scenario failed, or an error for an exception
+        outside the test body, open or finished.
 
         Both are one operation: a fixture raising past its `yield` errors after
         the call report already ran `finish_scenario`, so there is no active
@@ -442,15 +452,18 @@ class Collector:
 
         The first error wins: a call-phase failure is what the reader opened
         the scenario for, and a teardown error after it is the lesser story.
-        A failed scenario was neither skipped nor expected to fail, so it keeps
-        no reason.
+        An expected failure's error was no error, so a teardown error replaces
+        it. A failed scenario was neither skipped nor expected to fail, so it
+        keeps no reason, and neither does an error.
         """
         scenario = self._scenario_for(node_id)
         assert scenario is not None, node_id
-        scenario.status = 'failed'
-        scenario.reason = None
+        if scenario.status not in ('failed', 'error'):
+            scenario.status = status
+            scenario.error = None
         if scenario.error is None:
             scenario.error = error
+        scenario.reason = None
 
     def fail_as_expected(
         self, node_id: NodeId, error: ErrorInfo | None, reason: str | None
@@ -467,7 +480,7 @@ class Collector:
         assert scenario is not None, node_id
         if scenario.error is None:
             scenario.error = error
-        if scenario.status == 'failed':
+        if scenario.status in ('failed', 'error'):
             return
         if scenario.xfail_reason is None:
             scenario.reason = reason

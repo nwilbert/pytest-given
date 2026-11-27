@@ -471,6 +471,23 @@ def test_a_cited_failure_stays_a_finding_with_its_glyph_written(tmp_path: Path) 
     assert [f.kind for f in result.remaining] == ['failed']
 
 
+def test_a_cited_error_is_a_finding_with_its_glyph_written(tmp_path: Path) -> None:
+    """An error reached no verdict on the cited behavior, so the citation
+    cannot vouch for it either; `⚠` from the Markdown report reads as its
+    glyph."""
+    report = report_(scenario_('t.py::test_pay', 'Pay by card', status='error'))
+    result, written = _run(
+        tmp_path,
+        f'⚠ [Pay by card]({URL}#scenario=t.py::test_pay)\n',
+        report,
+        update=True,
+    )
+    assert written == f'⚠️ [Pay by card]({URL}#scenario=t.py::test_pay)\n'
+    assert [(f.kind, f.message) for f in result.remaining] == [
+        ('failed', 'cited scenario errors: Pay by card')
+    ]
+
+
 def test_a_glyph_led_link_with_another_fragment_is_a_mistyped_citation(
     tmp_path: Path,
 ) -> None:

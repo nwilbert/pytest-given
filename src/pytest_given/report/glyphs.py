@@ -8,12 +8,14 @@ from ..model import Status
 STATUS_GLYPH: dict[Status, str] = {
     'passed': '✓',
     'failed': '✗',
+    'error': '⚠',
     'skipped': '○',
     'xfailed': '⊗',
 }
 STATUS_LABEL: dict[Status, str] = {
     'passed': 'passed',
     'failed': 'failed',
+    'error': 'error',
     'skipped': 'skipped',
     'xfailed': 'expected failure',
 }
@@ -27,6 +29,7 @@ type CitationState = Status | Literal['missing']
 CITATION_GLYPH: dict[CitationState, str] = {
     'passed': '✅',
     'failed': '❌',
+    'error': '⚠️',
     'skipped': '🟠',
     'xfailed': '🔵',
     'missing': '❓',

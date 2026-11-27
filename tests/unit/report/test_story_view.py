@@ -396,6 +396,30 @@ def test_a_story_lists_the_cases_of_an_ungrouped_parametrize() -> None:
     assert html.count('data-clone-of=') == 2
 
 
+def test_sentence_covered_only_by_error_counts_failing() -> None:
+    sentence = Sentence(
+        id=SentenceId(1),
+        clauses=(
+            Clause(
+                parts=(
+                    _ent('guest', 'Guest'),
+                    _activity_part('search'),
+                    _ent('room', 'Room'),
+                )
+            ),
+        ),
+    )
+    story = Story(id=StoryId('book'), title='Book', sentences=(sentence,))
+    rd = ReportData(
+        metadata=_meta(),
+        scenarios=[_covering_scn('test::a', 'error')],
+        stories=[story],
+        glossary=_g(),
+    )
+    cov = build_story_rollups(rd, build_coverage_map(rd))[StoryId('book')]
+    assert cov.per_sentence[SentenceId(1)].failed == 1
+
+
 @scenario(
     t'A {pg["Scenario"].l} bound to two {pg["Story"].l.s} is listed under each',
 )

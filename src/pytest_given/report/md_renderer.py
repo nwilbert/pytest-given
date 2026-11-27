@@ -90,7 +90,7 @@ def _scenario_md(
     # A grouped scenario counts its cases instead: an all-skipped group has
     # nothing else to say, but one xfailed row is what its status column shows.
     if scenario.status == 'skipped' or (
-        scenario.status == 'xfailed' and scenario.parameters is None
+        scenario.status in ('error', 'xfailed') and scenario.parameters is None
     ):
         suffix = f' · {STATUS_LABEL[scenario.status]}'
     elif scenario.parameters is not None:

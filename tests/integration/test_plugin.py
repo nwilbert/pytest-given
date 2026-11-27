@@ -1141,9 +1141,9 @@ def test_full_html_report_generation(pytester, tmp_path):
 
 
 def test_fixture_setup_failure_appears_in_report(pytester, tmp_path):
-    """A scenario whose fixture errors during setup still appears as failed,
-    not silently dropped — pytest_runtest_logreport must finish the scenario
-    at the setup phase when no call phase will run."""
+    """A scenario whose fixture errors during setup still appears, as an
+    error, not silently dropped — pytest_runtest_logreport must finish the
+    scenario at the setup phase when no call phase will run."""
     pytester.makepyfile(
         """
         import pytest
@@ -1165,14 +1165,19 @@ def test_fixture_setup_failure_appears_in_report(pytester, tmp_path):
     assert len(data['scenarios']) == 1
     s = data['scenarios'][0]
     assert s['narration']['text'] == 'Setup-failed'
-    assert s['status'] == 'failed'
+    assert s['status'] == 'error'
     assert s['error'] is not None
     assert 'fixture boom' in s['error']['message']
 
 
-@scenario(t'A fixture failing in teardown fails its finished {pg["Scenario"].l}')
-def test_fixture_teardown_failure_fails_the_scenario(pytester, tmp_path):
-    """A scenario whose fixture errors *after* its yield must not stay green.
+@scenario(
+    t'A fixture failing in teardown records an error on its finished '
+    t'{pg["Scenario"].l}',
+    tags=['spec/language-neutral-schema'],
+)
+def test_teardown_failure_records_error(pytester, tmp_path):
+    """A scenario whose fixture errors *after* its yield must not stay green,
+    and did not fail the behavior it checks either.
 
     The teardown report arrives once `finish_scenario` has already cleared the
     active scenario, so without an explicit teardown path the error is dropped
@@ -1203,12 +1208,12 @@ def test_fixture_teardown_failure_fails_the_scenario(pytester, tmp_path):
     with then('pytest counts the test passed and its teardown an error'):
         result.assert_outcomes(passed=1, errors=1)
     with then(
-        t'the {pg["Report"].l} marks the {pg["Scenario"].l} failed with the '
+        t'the {pg["Report"].l} marks the {pg["Scenario"].l} an error with the '
         t'teardown error'
     ):
         data = json.loads(json_path.read_text())
         s = data['scenarios'][0]
-        assert s['status'] == 'failed'
+        assert s['status'] == 'error'
         assert s['error'] is not None
         assert 'teardown boom' in s['error']['message']
 
@@ -2158,7 +2163,7 @@ def test_teardown_error_after_a_strict_xpass_stays_failed(pytester, tmp_path):
     assert s['error']['message'].startswith('[XPASS(strict)]')
 
 
-def test_teardown_error_after_an_imperative_xfail_is_failed(pytester, tmp_path):
+def test_teardown_error_after_an_imperative_xfail_is_an_error(pytester, tmp_path):
     result, s = _run_one_scenario(
         pytester,
         tmp_path,
@@ -2170,9 +2175,90 @@ def test_teardown_error_after_an_imperative_xfail_is_failed(pytester, tmp_path):
         fixtures=_TEARDOWN_BOOM,
     )
     result.assert_outcomes(xfailed=1, errors=1)
-    assert s['status'] == 'failed'
+    assert s['status'] == 'error'
     assert s['reason'] is None
     assert 'teardown boom' in s['error']['message']
+
+
+_SETUP_BOOM = """
+    @pytest.fixture
+    def broken():
+        raise RuntimeError("setup boom")
+"""
+
+
+def test_setup_error_under_the_mark_is_xfailed(pytester, tmp_path):
+    """pytest counts it as the expected failure, and so does the report."""
+    result, s = _run_one_scenario(
+        pytester,
+        tmp_path,
+        """
+        @scenario("X")
+        @pytest.mark.xfail(reason="planned")
+        def test_x(broken):
+            pass
+        """,
+        fixtures=_SETUP_BOOM,
+    )
+    result.assert_outcomes(xfailed=1)
+    assert s['status'] == 'xfailed'
+    assert 'setup boom' in s['error']['message']
+
+
+def test_teardown_error_after_a_passing_call_carries_the_teardown_traceback(
+    pytester, tmp_path
+):
+    result, s = _run_one_scenario(
+        pytester,
+        tmp_path,
+        """
+        @scenario("X")
+        def test_x(boom):
+            pass
+        """,
+        fixtures=_TEARDOWN_BOOM,
+    )
+    result.assert_outcomes(passed=1, errors=1)
+    assert s['status'] == 'error'
+    assert (
+        s['error']['frames'][-1]['code'].strip()
+        == 'raise RuntimeError("teardown boom")'
+    )
+
+
+def test_teardown_error_after_a_skip_is_an_error_without_a_reason(pytester, tmp_path):
+    result, s = _run_one_scenario(
+        pytester,
+        tmp_path,
+        """
+        @scenario("X")
+        def test_x(boom):
+            pytest.skip("not today")
+        """,
+        fixtures=_TEARDOWN_BOOM,
+    )
+    result.assert_outcomes(skipped=1, errors=1)
+    assert s['status'] == 'error'
+    assert s['reason'] is None
+    assert 'teardown boom' in s['error']['message']
+
+
+def test_teardown_error_after_a_failing_call_stays_failed_with_the_calls_traceback(
+    pytester, tmp_path
+):
+    result, s = _run_one_scenario(
+        pytester,
+        tmp_path,
+        """
+        @scenario("X")
+        def test_x(boom):
+            assert 1 == 2
+        """,
+        fixtures=_TEARDOWN_BOOM,
+    )
+    result.assert_outcomes(failed=1, errors=1)
+    assert s['status'] == 'failed'
+    assert '1 == 2' in s['error']['message']
 
 
 def test_parametrized_group_with_one_xfailed_row_is_xfailed(pytester, tmp_path):

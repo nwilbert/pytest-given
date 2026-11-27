@@ -155,6 +155,10 @@ def test_sold_out(machine):
 
 The body runs as the `when` step. The `then` step is recorded after the body finishes without an error (here: after `pytest.raises` catches the exception). If an exception escapes the body, only the `when` is recorded, and the exception propagates as usual.
 
+## Errors
+
+A scenario whose fixture raises in setup or teardown gets the status `error` (⚠): the test reached no verdict on the behavior it checks. A failure in the test body stays `failed`, even when a teardown raises after it. A retried test, as with pytest-rerunfailures, reports its last attempt.
+
 ## Expected failures
 
 A scenario that fails as expected gets the status `xfailed`. That covers `@pytest.mark.xfail`, a `pytest.param(..., marks=pytest.mark.xfail)` row of a parametrized test, and `pytest.xfail()` in the body. The report keeps its steps up to where it broke, the error that broke it and the reason, and does not count it as failing.

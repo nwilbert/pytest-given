@@ -19,12 +19,14 @@ form `## [x.y.z] - YYYY-MM-DD`.
 - The `pytest-given-delta` agent skill: building a delta between two commits or for a pull request, and recording renames in `given-renames.toml`.
 - `pytest-given coverage` prints which scenarios cover each story sentence of a JSON report, and exits 1 when a tracked sentence has none.
 - JSON Schemas for the report and the delta are published on the documentation site, and every written report and delta names its schema under a top-level `$schema` key.
+- A scenario whose setup or teardown raised gets the new status `error` (⚠), with its own sidebar filter and the citation glyph ⚠️, and `pytest-given citations check` reports a cited one as it does a failure.
 
 ### Changed
 
 - **Breaking.** `pytest-given report` and `pytest-given citations` refuse a JSON report of another schema version, which includes every report written by 0.6.0 or earlier, and name the path and reason of each problem in a malformed one. Regenerate the report under the current pytest-given.
 - **Breaking.** The JSON report has no top-level `coverage` section. Read story coverage from `pytest-given coverage report.json` instead.
 - **Breaking.** A scenario's `skip_reason` and `xfail_reason` in the JSON report are now one `reason`, which its `status` says is a skip's or an expected failure's. A script must read `.reason` instead.
+- **Breaking.** A scenario whose fixture raised in setup or teardown is now `error` in the JSON report instead of `failed`, so a script selecting failures reads `.status == "failed" or .status == "error"`.
 - **Breaking.** A story clause's parts in the JSON report are now the narration's literal and term ref parts, so a bare word reads `.value` instead of `.text`.
 - **Breaking.** The JSON report's `metadata.pytest_version` and `metadata.plugin_version` are now one `metadata.tools` list, naming the language, the runner and the recorder with their roles and versions. A script reads the pytest version as `.metadata.tools[] | select(.role == "runner") | .version`, and pytest-given's with `.role == "recorder"`.
 - **Breaking.** A scenario's `id` in the JSON report names its test without any case, a `group_parametrized=False` scenario names its case in `case_identity` (`{id, node_id}`) and records its title without the case ID, and a parameter table's case holds its case `id` and its `node_id`. A script matches a grouped scenario's `.id` by equality instead of by prefix, and reads a case's node ID from `.node_id`.

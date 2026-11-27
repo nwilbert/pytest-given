@@ -166,7 +166,8 @@ def pytest_runtest_makereport(
     if report.skipped and wasxfail is not None:
         collector.fail_as_expected(node_id, error, _xfail_reason(wasxfail))
     elif error is not None:
-        collector.fail(node_id, error)
+        outside_the_body = call.when in ('setup', 'teardown')
+        collector.fail(node_id, error, status='error' if outside_the_body else 'failed')
     elif (
         call.when == 'call'
         and report.failed

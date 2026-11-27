@@ -9,10 +9,12 @@ body.delta {
   --color-passed: var(--text-muted);
   --color-failed: var(--text-muted);
   --color-skipped: var(--text-muted);
+  --color-error: var(--text-muted);
   --color-xfailed: var(--text-muted);
   --color-passed-tint: var(--bg-page);
   --color-failed-tint: var(--bg-page);
   --color-skipped-tint: var(--bg-page);
+  --color-error-tint: var(--bg-page);
   --color-xfailed-tint: var(--bg-page);
   /* The dark theme's traceback ground is the failed tint. */
   --bg-traceback: var(--bg-page);

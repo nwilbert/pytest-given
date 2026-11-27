@@ -406,11 +406,11 @@ PHASES: tuple[Phase, ...] = ('given', 'when', 'then')
 
 # How a scenario or one parametrize case came out. A `str` here would let a
 # typo ('pass') through every comparison site.
-type Status = Literal['passed', 'failed', 'skipped', 'xfailed']
+type Status = Literal['passed', 'failed', 'error', 'skipped', 'xfailed']
 
-STATUSES: tuple[Status, ...] = ('passed', 'failed', 'skipped', 'xfailed')
+STATUSES: tuple[Status, ...] = ('passed', 'failed', 'error', 'skipped', 'xfailed')
 
-_ROLLUP_PRECEDENCE: tuple[Status, ...] = ('failed', 'xfailed', 'passed')
+_ROLLUP_PRECEDENCE: tuple[Status, ...] = ('failed', 'error', 'xfailed', 'passed')
 
 
 def rolled_up_status(statuses: Iterable[Status]) -> Status:
@@ -647,7 +647,21 @@ class Scenario[S: Step = Step]:
         ),
     ] = ''
     tags: list[str] = field(default_factory=list)
-    status: Status = 'passed'
+    status: Annotated[
+        Status,
+        SchemaDoc(
+            'How the scenario came out. `error` means the test could not reach '
+            'a verdict on the behavior it checks, such as a fixture failing '
+            'outside the test body. A runner maps its own outcomes onto these: '
+            'a JUnit XML `<error>`, an NUnit `Error`, a Playwright `interrupted` '
+            'and a failing `beforeAll` or `beforeEach` hook are `error`; a '
+            'timeout is `failed`; a Jest `todo`, a Mocha `pending`, a Playwright '
+            '`fixme`, a JUnit `@Disabled` and an aborted JUnit test are '
+            '`skipped`; a Jest `test.failing`, a Vitest `test.fails`, a '
+            'Playwright `test.fail()` or an RSpec `pending` that fails is '
+            '`xfailed`. A retried test records its last attempt.'
+        ),
+    ] = 'passed'
     duration_ms: Annotated[int, Ge(0)] = 0
     steps: list[S] = field(default_factory=list)
     parameters: ParameterTable | None = None

@@ -452,6 +452,46 @@ def test_finish_scenario_skip_reason_defaults_to_none() -> None:
     assert s.skip_reason is None
 
 
+def test_rerun_records_last_attempt() -> None:
+    """A retried test documents its behavior once: the attempt that ended the
+    run, with its status, error and steps."""
+    c = Collector()
+    c.start_scenario(NodeId('t::x'), title='x', module='m', tags=[])
+    c.push_step('given', _n('first try'))
+    c.pop_step()
+    c.fail(NodeId('t::x'), _error('flaky'))
+    c.finish_scenario(status='failed')
+    c.start_scenario(NodeId('t::x'), title='x', module='m', tags=[])
+    c.push_step('given', _n('second try'))
+    c.pop_step()
+    c.finish_scenario(status='passed')
+
+    [scenario] = c.scenarios
+    assert scenario.status == 'passed'
+    assert scenario.error is None
+    assert [step.narration.text for step in scenario.steps] == ['second try']
+
+
+def test_an_error_outside_the_body_survives_finishing() -> None:
+    c = Collector()
+    c.start_scenario(NodeId('t::x'), title='x', module='m', tags=[])
+    c.fail(NodeId('t::x'), _error('fixture boom'), status='error')
+    s = c.finish_scenario(status='failed')
+    assert s.status == 'error'
+    assert s.error == _error('fixture boom')
+
+
+def test_a_failed_scenario_stays_failed_under_a_later_error() -> None:
+    c = Collector()
+    c.start_scenario(NodeId('t::x'), title='x', module='m', tags=[])
+    c.fail(NodeId('t::x'), _error('assert'))
+    c.finish_scenario(status='failed')
+    c.fail(NodeId('t::x'), _error('teardown'), status='error')
+    [s] = c.scenarios
+    assert s.status == 'failed'
+    assert s.error == _error('assert')
+
+
 def test_start_scenario_stores_source() -> None:
     collector = Collector()
     src = SourceLocation(relpath='tests/test_x.py', line=5)

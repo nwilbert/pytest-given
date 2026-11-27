@@ -514,8 +514,8 @@ def test_round_trip_via_to_dict() -> None:
         (
             lambda d: d['scenarios'][0].update(status='errored'),
             (
-                "scenarios.0.status: Input should be 'passed', 'failed', 'skipped' "
-                "or 'xfailed'"
+                "scenarios.0.status: Input should be 'passed', 'failed', 'error', "
+                "'skipped' or 'xfailed'"
             ),
         ),
         (
@@ -1017,8 +1017,8 @@ def test_a_malformed_report_lists_the_path_and_reason_of_each_problem():
         assert message.startswith('r.json is not a valid pytest-given report:')
     with then("it names the status's path and the statuses it allows"):
         assert (
-            "scenarios.0.status: Input should be 'passed', 'failed', 'skipped' or "
-            "'xfailed'" in message
+            "scenarios.0.status: Input should be 'passed', 'failed', 'error', "
+            "'skipped' or 'xfailed'" in message
         )
     with then("it names the misspelled key's path as unexpected"):
         assert 'scenarios.0.stauts: Unexpected keyword argument' in message

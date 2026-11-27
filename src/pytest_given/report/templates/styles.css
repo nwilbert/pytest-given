@@ -53,6 +53,8 @@
   --color-skipped-tint: #fbecd5;
   --color-xfailed: #3d5f86;
   --color-xfailed-tint: #e3ebf4;
+  --color-error: #8e3a8a;
+  --color-error-tint: #f6e6f4;
 
   /* Term kinds: the line underlines a term ref (see the term-ref comment
      further down) and marks the kind in the glossary — entry bar and sidebar
@@ -113,6 +115,8 @@
   --color-skipped-tint: #40332f;
   --color-xfailed: #8fb4dc;
   --color-xfailed-tint: #283240;
+  --color-error: #d79ad2;
+  --color-error-tint: #3a2c3c;
 
   --term-actor-ink: #f5b47a;    --term-actor-line: #cb773e;
   --term-object-ink: #7fded0;   --term-object-line: #53a397;
@@ -362,6 +366,7 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
 .status-pill.active-passed { background: var(--color-passed-tint); color: var(--color-passed); border-color: var(--color-passed); }
 .status-pill.active-failed { background: var(--color-failed-tint); color: var(--color-failed); border-color: var(--color-failed); }
 .status-pill.active-skipped { background: var(--color-skipped-tint); color: var(--color-skipped); border-color: var(--color-skipped); }
+.status-pill.active-error { background: var(--color-error-tint); color: var(--color-error); border-color: var(--color-error); }
 .status-pill.active-xfailed { background: var(--color-xfailed-tint); color: var(--color-xfailed); border-color: var(--color-xfailed); }
 /* Off reads as excluded by the strike alone, at full muted contrast. */
 .status-pill:not([class*="active-"]) { text-decoration: line-through; }
@@ -626,6 +631,7 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
 }
 .scenario.failed::before { background: var(--color-failed); }
 .scenario.skipped::before { background: var(--color-skipped); }
+.scenario.error::before { background: var(--color-error); }
 .scenario.xfailed::before { background: var(--color-xfailed); }
 /* A grouped scenario with several cases: a thinner, shorter bar behind the
    status mark, a second card under the first. The mark itself keeps its full
@@ -645,6 +651,7 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
 }
 .scenario.multi-case.failed > .scenario-header::before { background: var(--color-failed); }
 .scenario.multi-case.skipped > .scenario-header::before { background: var(--color-skipped); }
+.scenario.multi-case.error > .scenario-header::before { background: var(--color-error); }
 .scenario.multi-case.xfailed > .scenario-header::before { background: var(--color-xfailed); }
 .scenario-header {
   display: flex;
@@ -728,6 +735,7 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
 .scenario-status.passed { color: var(--color-passed); }
 .scenario-status.failed { color: var(--color-failed); }
 .scenario-status.skipped { color: var(--color-skipped); }
+.scenario-status.error { color: var(--color-error); }
 .scenario-status.xfailed { color: var(--color-xfailed); }
 
 /* Narration: the keyword sits in a fixed left gutter, in the ink at medium
@@ -883,11 +891,12 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   border-top: 1px solid var(--border);
 }
 .param-table tr.failed-row { background: var(--color-failed-tint); }
+.param-table tr.error-row { background: var(--color-error-tint); }
 .param-table tr.xfailed-row { background: var(--color-xfailed-tint); }
 .param-table tbody tr { transition: background-color 120ms ease-out; }
 /* A payload panel is not a case: it carries no cells to highlight and no row
    to substitute from, so hovering it must not look like hovering a case row. */
-.param-table tbody tr:hover:not(.failed-row):not(.xfailed-row):not(.attachment-panel-row) { background: var(--color-accent-tint); }
+.param-table tbody tr:hover:not(.failed-row):not(.error-row):not(.xfailed-row):not(.attachment-panel-row) { background: var(--color-accent-tint); }
 
 /* Crosshair: hovering a th/td highlights the column header, every cell in the
    column, and any narration placeholder bound to that parameter. */
@@ -915,6 +924,7 @@ span.param-highlight {
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
   padding: var(--space-md);
 }
+.error-block.error { --error-ink: var(--color-error); }
 .error-block.xfailed { --error-ink: var(--color-xfailed); --error-ground: var(--bg-page); }
 .error-message { color: var(--error-ink); font-family: var(--font-mono); font-weight: 600; font-size: var(--font-size-sm); margin-bottom: var(--space-xs); white-space: pre-wrap; }
 .error-toggle {
@@ -1068,6 +1078,7 @@ span.param-highlight {
 .dot-passed { color: var(--color-passed); }
 .dot-failed { color: var(--color-failed); }
 .dot-skipped { color: var(--color-skipped); }
+.dot-error { color: var(--color-error); }
 .dot-xfailed { color: var(--color-xfailed); }
 
 /* Parameter colors. Each column's color is generated per report (see

@@ -29,6 +29,7 @@ from pytest_given.model import (
     Sentence,
     SentenceId,
     SourceLocation,
+    Status,
     Step,
     Story,
     StoryId,
@@ -36,6 +37,7 @@ from pytest_given.model import (
     Tool,
     TracebackFrame,
     avoided_word,
+    rolled_up_status,
 )
 from tests.unit.citation_reports import term_
 
@@ -581,3 +583,19 @@ def test_avoided_word_unbalanced_note_is_kept_as_word() -> None:
 
 def test_avoided_word_unmatched_closing_parenthesis_is_kept() -> None:
     assert avoided_word('a)') == 'a)'
+
+
+@pytest.mark.parametrize(
+    ('statuses', 'rolled_up'),
+    [
+        (['error', 'failed', 'passed'], 'failed'),
+        (['passed', 'error', 'xfailed'], 'error'),
+        (['skipped', 'error'], 'error'),
+    ],
+)
+def test_rollup_failed_outranks_error(
+    statuses: list[Status], rolled_up: Status
+) -> None:
+    """A regression in behavior outranks a broken fixture, which outranks an
+    expected failure."""
+    assert rolled_up_status(statuses) == rolled_up

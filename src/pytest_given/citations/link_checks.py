@@ -235,14 +235,15 @@ class _LinkCheck[L: _CitingLink](ABC):
                 f'{written_title} → {shown}',
             )
         self._check_summary(citation)
-        if citation.state == 'failed':
+        if citation.state in ('failed', 'error'):
             # A term itself cannot fail.
             failing = (
                 'a scenario using cited term'
                 if target.kind == 'term'
                 else f'cited {target.kind}'
             )
-            self._find('failed', f'{failing} fails: {citation.title_text}')
+            verb = 'fails' if citation.state == 'failed' else 'errors'
+            self._find('failed', f'{failing} {verb}: {citation.title_text}')
 
     def _check_summary(self, citation: Citation) -> None:
         match citation.summary, self._written_summary():
