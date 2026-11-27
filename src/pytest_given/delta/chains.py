@@ -65,11 +65,11 @@ def undo_case_merges[K: Hashable](
     names: Sequence[str],
     starts: Sequence[K],
     ends: Sequence[K],
-    shown: Callable[[K], str] | None = None,
+    shown: Callable[[K], str],
 ) -> tuple[list[K], list[str]]:
     """`ends`, the rewritten keys of the cases `names`, with each merge the
     `cases` maps make undone, and a warning for each, naming the key as
-    `shown` words it, quoted by default. Where distinct cases would end at one
+    `shown` words it. Where distinct cases would end at one
     key, each moved there stays at its start instead, which can make another
     merge, so to a fixpoint."""
     current = list(ends)
@@ -85,10 +85,7 @@ def undo_case_merges[K: Hashable](
         ]
         if undone == current:
             return current, warnings
-        warnings += [
-            _merge_message(group, (shown or _quoted)(end))
-            for end, group in merged.items()
-        ]
+        warnings += [_merge_message(group, shown(end)) for end, group in merged.items()]
         current = undone
 
 

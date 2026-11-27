@@ -1954,9 +1954,10 @@ def test_render_emits_short_scenario_slug_anchor_and_global(tmp_path: Path) -> N
     # The copy button carries the scenario's slug, not its ID.
     assert 'scenario=booking/make' in content
     assert 'scenario=pkg/test_booking.py::test_make' not in content
-    # The app data resolves slug -> node ID.
-    slugs = embedded_app_data(content)['scenario_slugs']
-    assert slugs['booking/make'] == 'pkg/test_booking.py::test_make'
+    # The app data resolves the slug, and the ID itself, to the scenario.
+    names = embedded_app_data(content)['scenario_names']
+    assert names['booking/make'] == 'pkg/test_booking.py::test_make'
+    assert names['pkg/test_booking.py::test_make'] == 'pkg/test_booking.py::test_make'
 
 
 # ---------------------------------------------------------------------------
@@ -2377,7 +2378,18 @@ def test_citation_data_carries_a_row_per_term() -> None:
 
 def test_a_grouped_scenarios_case_node_id_opens_it() -> None:
     data = embedded_app_data(render_html_string(_citable_report(None), None))
-    assert data['case_node_ids'] == {'t.py::test_pour[water]': 't.py::test_pour'}
+    assert data['scenario_names']['t.py::test_pour[water]'] == 't.py::test_pour'
+
+
+def test_an_identity_opens_its_own_scenario_over_a_slug_spelled_the_same() -> None:
+    # As `citations check` resolves it, so the page and the check agree.
+    report = _citable_report(None)
+    [pour] = report.scenarios
+    other = replace(pour, id=NodeId('t.py::test_other'), slug='t.py::test_pour')
+    data = embedded_app_data(
+        render_html_string(replace(report, scenarios=[pour, other]), None)
+    )
+    assert data['scenario_names']['t.py::test_pour'] == 't.py::test_pour'
 
 
 class _PhrasesParser(HTMLParser):

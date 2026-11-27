@@ -19,7 +19,6 @@ from ...delta import (
 from ...model import (
     Glossary,
     GlossaryTerm,
-    NodeId,
     TermId,
     build_term_crossrefs,
     plural,
@@ -142,7 +141,7 @@ def term_reach(delta: DeltaData, listed: list[ListedScenario]) -> TermReach:
     reach: TermReach = {}
     for side, glossary in sides:
         read = {
-            NodeId(scenario_identity(scenario)): (scenario, item)
+            scenario_identity(scenario): (scenario, item)
             for item in listed
             if (scenario := item.delta.on(side)) is not None
         }

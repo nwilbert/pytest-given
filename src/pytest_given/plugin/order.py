@@ -4,7 +4,7 @@ neither the run order nor how pytest-xdist spread the tests changes it."""
 from collections.abc import Iterable, Mapping
 from pathlib import PurePosixPath
 
-from ..model import CapturedScenario, NodeId, Scenario, Step
+from ..model import CapturedScenario, NodeId, Scenario, Step, case_node_ids
 
 type _SortKey = tuple[tuple[str, ...], bool, int, int]
 
@@ -37,8 +37,4 @@ def in_report_order(
 def collected_as[S: Step](scenario: Scenario[S]) -> NodeId:
     """The node ID pytest collected the scenario under: a grouped scenario's
     first case's."""
-    if scenario.case_identity is not None:
-        return scenario.case_identity.node_id
-    if scenario.parameters is not None and scenario.parameters.cases:
-        return scenario.parameters.cases[0].node_id
-    return scenario.id
+    return next(iter(case_node_ids(scenario)), scenario.id)

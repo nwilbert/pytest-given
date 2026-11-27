@@ -27,6 +27,7 @@ from ...delta import (
 )
 from ...markdown import definition_html
 from ...model import (
+    SUITE_SEP,
     GlossaryTerm,
     Narration,
     SourceLocation,
@@ -184,6 +185,7 @@ def _app_data(
     by."""
     return {
         'status_labels': STATUS_LABEL,
+        'suite_sep': SUITE_SEP,
         'views': ['scenarios', 'glossary'] if glossary_view.listed else ['scenarios'],
         'glossary': {
             'terms': [{**term_app_data(term), 'id': key} for key, term in tips.items()]

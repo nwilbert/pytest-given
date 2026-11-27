@@ -12,8 +12,8 @@ from .schema import (
     GlossaryTerm,
     Narration,
     NarrationTermRef,
-    NodeId,
     Scenario,
+    ScenarioIdentity,
     Story,
     StoryId,
     TermId,
@@ -66,7 +66,7 @@ class TermCrossRefs:
     """
 
     aggregations: dict[TermId, GlossaryAggregation]
-    term_scenarios: dict[TermId, list[NodeId]]
+    term_scenarios: dict[TermId, list[ScenarioIdentity]]
 
 
 def build_term_crossrefs(
@@ -83,7 +83,7 @@ def build_term_crossrefs(
     if glossary is None:
         return TermCrossRefs(aggregations={}, term_scenarios={})
     index = _GlossaryIndex(glossary)
-    term_scenarios: dict[TermId, list[NodeId]] = {}
+    term_scenarios: dict[TermId, list[ScenarioIdentity]] = {}
     for scenario in scenarios:
         seen: set[TermId] = set()
         for narration, fixture_name in _scenario_narrations(scenario):
@@ -100,7 +100,7 @@ def build_term_crossrefs(
                 if part.term_id not in seen:
                     seen.add(part.term_id)
                     term_scenarios.setdefault(part.term_id, []).append(
-                        NodeId(scenario_identity(scenario))
+                        scenario_identity(scenario)
                     )
     for story in stories:
         for ref in _story_term_refs(story):

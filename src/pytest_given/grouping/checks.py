@@ -29,7 +29,6 @@ from ..model import (
     Pin,
     PytestGivenError,
     StepPath,
-    boolean_phrases,
     iter_narrations,
     location_suffix,
     phrase_value_mismatch,
@@ -159,7 +158,7 @@ def _varying_str_error(step: CapturedStep, group: Group) -> PytestGivenError:
     """
     return _grouping_error(
         group,
-        f'step narration in {_test_name(group.anchor)!r} varies across '
+        f'step narration in {group.anchor.id!r} varies across '
         f'parametrize cases but records no parts — a plain str bakes case '
         f"{_case(group.baseline)}'s values (an f-string is the usual "
         f'cause). Use a t-string: {step.phase}(t"…"), or '
@@ -171,7 +170,7 @@ def _varying_str_error(step: CapturedStep, group: Group) -> PytestGivenError:
 def _varying_pins_error(case: CapturedScenario, group: Group) -> PytestGivenError:
     return _grouping_error(
         group,
-        f'case {_case(case)} of {_test_name(group.anchor)!r} gives a '
+        f'case {_case(case)} of {group.anchor.id!r} gives a '
         f'step different pins= than case {_case(group.baseline)} (a '
         f'different sentence, or pins=[], which turns narration matching off, '
         f'against no pins=) — the grouped tree keeps one step, and story '
@@ -186,7 +185,7 @@ def _divergence_error(
 ) -> PytestGivenError:
     return _grouping_error(
         group,
-        f'case {_case(case)} of {_test_name(group.anchor)!r} narrates '
+        f'case {_case(case)} of {group.anchor.id!r} narrates '
         f'{difference} than case {_case(group.baseline)} — a grouped '
         f'scenario renders one tree for every row, so the cases cannot be '
         f'merged honestly. Use @scenario(..., group_parametrized=False) to '
@@ -213,7 +212,7 @@ def check_promotable_expression(
     slot_format = _written_format(part.conversion, part.format_spec)
     raise _grouping_error(
         group,
-        f'{part.expression!r} in {_test_name(group.anchor)!r} varies across '
+        f'{part.expression!r} in {group.anchor.id!r} varies across '
         f'parametrize cases — {fix}: '
         f'value = {part.expression}; {phase}(t"… {{value{slot_format}}} …").',
     )
@@ -257,7 +256,7 @@ def _check_case_params(scenario: CapturedScenario, group: Group) -> None:
                 continue
             raise _grouping_error(
                 group,
-                f'{part.expression!r} in {_test_name(group.anchor)!r} matches a '
+                f'{part.expression!r} in {group.anchor.id!r} matches a '
                 f'parametrize column but narrates a value that column does not '
                 f'hold (case {_case(scenario)} narrates '
                 f'{part.rendered!r}) — the cell and the step would disagree, '
@@ -311,8 +310,7 @@ def _phrase_slots(case: CapturedScenario) -> list[CapturedPlaceholder]:
         part
         for narration in iter_narrations(case)
         for part in narration.parts
-        if isinstance(part, CapturedPlaceholder)
-        and boolean_phrases(part.format_spec) is not None
+        if isinstance(part, CapturedPlaceholder) and part.phrases is not None
     ]
 
 
@@ -326,7 +324,7 @@ def _check_phrase_value(
         return
     raise PytestGivenError(
         f'{{{part.name}{_written_format(part.conversion, part.format_spec)}}} in '
-        f'{_test_name(case)!r} is a phrase spec, which words a Boolean, so '
+        f'{case.id!r} is a phrase spec, which words a Boolean, so '
         f'it takes a bool and no conversion, but case {_case(case)} binds '
         f'it to {got}. Parametrize a Boolean, or drop the phrase spec and let the '
         f'column hold the value.{location_suffix(case.source)}'
@@ -354,7 +352,7 @@ def check_attachment_labels(
             continue
         raise _grouping_error(
             group,
-            f'attachment label {differing[0]!r} in {_test_name(group.anchor)!r} is '
+            f'attachment label {differing[0]!r} in {group.anchor.id!r} is '
             f'attached in case {_case(case)} but not case '
             f'{_case(group.baseline)} (or the other way round) — a label '
             f'names the payload and must read the same in every case. Use a '
@@ -380,7 +378,7 @@ def check_constant_term_ref(
         raise _grouping_error(
             group,
             f'glossary term ref {{{part.expression or part.display}}} in '
-            f'{_test_name(group.anchor)!r} varies across parametrize '
+            f'{group.anchor.id!r} varies across parametrize '
             f'cases — a term ref must name the same term and read the '
             f'same in every case. Split the term ref from the value: '
             f'{site.phase}(t"{{pg[\'Term\']}} {{value}} …"), or use @scenario(..., '
@@ -409,10 +407,6 @@ def _grouping_error(group: Group, body: str) -> PytestGivenError:
     when lint is enabled, and these rules must hold with lint off.
     """
     return PytestGivenError(f'{body}{location_suffix(group.anchor.source)}')
-
-
-def _test_name(scenario: CapturedScenario) -> str:
-    return scenario.id
 
 
 def _case(scenario: CapturedScenario) -> str:
@@ -475,7 +469,7 @@ def part_key(part: CapturedPart) -> PartKey:
         case CapturedValue(
             expression=expression, conversion=conversion, format_spec=format_spec
         ):
-            return PartKey('value', expression or '', (conversion, format_spec))
+            return PartKey('value', expression, (conversion, format_spec))
         case CapturedPlaceholder(
             name=name, conversion=conversion, format_spec=format_spec
         ):

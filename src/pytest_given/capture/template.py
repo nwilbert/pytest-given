@@ -77,10 +77,11 @@ def _as_written(part: InterpolatedPart) -> str:
     if isinstance(part, CapturedTermRef):
         return '{' + (part.expression or part.display) + '}'
     assert isinstance(part, CapturedPlaceholder | CapturedValue), part
-    if isinstance(part, CapturedPlaceholder):
-        name = part.name
-    else:
-        name = part.expression or part.rendered
+    name = (
+        part.name
+        if isinstance(part, CapturedPlaceholder)
+        else part.expression or part.rendered
+    )
     conversion = f'!{part.conversion}' if part.conversion else ''
     spec = f':{part.format_spec}' if part.format_spec else ''
     return '{' + name + conversion + spec + '}'

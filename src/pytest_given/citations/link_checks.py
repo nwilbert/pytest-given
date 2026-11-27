@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import ClassVar, Literal, NamedTuple, Protocol
 
 from ..markdown import Span, plain_html_text, plain_link_text
+from ..model import FAILING_STATUSES
 from ..report import (
     CITATION_GLYPH,
     Citation,
@@ -235,7 +236,7 @@ class _LinkCheck[L: _CitingLink](ABC):
                 f'{written_title} → {shown}',
             )
         self._check_summary(citation)
-        if citation.state in ('failed', 'error'):
+        if citation.state in FAILING_STATUSES:
             # A term itself cannot fail.
             failing = (
                 'a scenario using cited term'

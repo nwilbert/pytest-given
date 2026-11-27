@@ -272,7 +272,9 @@ def test_an_undone_case_merge_can_make_another_merge() -> None:
     """a moves onto b, which stays; a then stays, and c moving onto a is a merge."""
     ids = ['t[a]', 't[b]', 't[c]']
 
-    ends, warnings = undo_case_merges(ids, ids, ['t[b]', 't[b]', 't[a]'])
+    ends, warnings = undo_case_merges(
+        ids, ids, ['t[b]', 't[b]', 't[a]'], lambda key: f'"{key}"'
+    )
 
     assert ends == ids
     first, second = warnings

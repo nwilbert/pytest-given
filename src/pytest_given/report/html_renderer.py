@@ -18,6 +18,7 @@ from ..model import (
     AttachmentRef,
     Glossary,
     ReportData,
+    ScenarioIdentity,
     case_node_ids,
     plural,
     scenario_identity,
@@ -227,19 +228,25 @@ def _render_context(
                 'term_scenarios': glossary_view.term_scenarios,
                 'scenario_sentences': scn_covers,
                 'sentence_labels': sentence_labels,
-                'scenario_slugs': {
-                    scenario.slug: scenario_identity(scenario)
-                    for scenario in report.scenarios
-                },
+                'scenario_names': _scenario_names(report),
                 'citations': citation_data(report, citation_index),
-                # A grouped scenario's cases, which `#scenario=` also opens it by.
-                'case_node_ids': {
-                    node_id: scenario_identity(scenario)
-                    for scenario in report.scenarios
-                    if not scenario.is_per_case
-                    for node_id in case_node_ids(scenario)
-                },
             }
         ),
         **bundled_assets(),
+    }
+
+
+def _scenario_names(report: ReportData) -> dict[str, ScenarioIdentity]:
+    """Each name `#scenario=` opens a scenario by: a grouped scenario's case
+    node ID, the slug the copy-link button writes, and the identity a citation
+    writes, each overriding the one before, as `citations check` resolves them."""
+    named = [(scenario, scenario_identity(scenario)) for scenario in report.scenarios]
+    return {
+        **{
+            node_id: identity
+            for scenario, identity in named
+            for node_id in case_node_ids(scenario)
+        },
+        **{scenario.slug: identity for scenario, identity in named},
+        **{identity: identity for _, identity in named},
     }

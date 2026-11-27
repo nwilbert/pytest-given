@@ -111,7 +111,6 @@ def _templatize_part(
 
 
 def _param_slot(part: CapturedValue) -> CapturedPlaceholder:
-    assert part.expression is not None, 'a parametrize name binds it'
     return captured_placeholder(
         part.expression, param_id(part.expression), part.format_spec, part.conversion
     )
@@ -129,7 +128,6 @@ def _templatize_param_value(
     its keep where two steps format one parameter differently, which no shared
     cell can serve.
     """
-    assert part.expression is not None, 'a parametrize name binds it'
     cells = _case_cells(site, builder)
     if builder.reads_as(param_id(part.expression), cells):
         return _param_slot(part)

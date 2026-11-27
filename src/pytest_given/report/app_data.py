@@ -5,6 +5,7 @@ from typing import TypedDict
 
 from ..markdown import definition_html
 from ..model import (
+    SUITE_SEP,
     GlossaryTerm,
     ReportData,
     avoided_word,
@@ -32,6 +33,7 @@ def app_data(report: ReportData) -> dict[str, object]:
     return {
         'metadata': {'timestamp': report.metadata.timestamp},
         'status_labels': STATUS_LABEL,
+        'suite_sep': SUITE_SEP,
         'glossary': (
             {
                 'terms': [

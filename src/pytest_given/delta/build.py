@@ -226,7 +226,7 @@ class _Identities:
             [case.node_id for case in before.parameters.cases],
             before_ids,
             [rewrite_case_id(case, case_maps, after_ids) for case in before_ids],
-            lambda case: f'"{after.id}" case "{case}"',
+            lambda case: _shown_key((after.id, case)),
         )
         renames = {
             before_id: end

@@ -101,15 +101,10 @@ function markCopyMenuClosed(trigger) {
   trigger.setAttribute('aria-expanded', 'false');
 }
 
-// `#scenario=` takes the slug the copy-link button writes or the scenario
-// identity a citation writes. A grouped scenario's case node ID opens it too,
-// as `citations check` reads it. Each is matched as given: the value arrives
-// decoded from the fragment.
+// `#scenario=` takes any name `html_renderer._scenario_names` maps, matched
+// as given: the value arrives decoded from the fragment.
 function scenarioFromParam(value) {
-  const data = window.__REPORT_DATA__;
-  return lookup(data.scenario_slugs || {}, value, null)
-    ?? (data.scenarios.some(s => s.id === value) ? value : null)
-    ?? lookup(data.case_node_ids || {}, value, null);
+  return lookup(window.__REPORT_DATA__.scenario_names || {}, value, null);
 }
 
 // --- Alpine app ---
@@ -136,8 +131,7 @@ const theme = window.__REPORT_THEME__;
 // Two browse axes are trees: a suite's segments, and tags split on '/'. A
 // filter on either selects its own key and everything below it — `tests`
 // takes `tests › unit`, `ticket` takes `ticket/ABC-123`. A suite's key is its
-// segments joined as `model.SUITE_SEP` joins them, which no segment holds.
-const SUITE_SEP = ' › ';
+// segments joined by `model.SUITE_SEP`, which no segment holds.
 const TAG_SEP = '/';
 function underPrefix(key, filter, sep) {
   return key === filter || key.startsWith(filter + sep);
@@ -155,17 +149,17 @@ function prefixesOf(key, sep) {
 // a shared tag prefix is a heading the author wrote on purpose.
 function commonDepth(suites) {
   if (!suites.length) return 0;
-  const split = suites;
-  const first = split[0];
+  const first = suites[0];
   let i = 0;
   while (i < first.length - 1
-         && split.every(parts => parts.length > i + 1 && parts[i] === first[i])) i++;
+         && suites.every(parts => parts.length > i + 1 && parts[i] === first[i])) i++;
   return i;
 }
 
 function reportApp() {
   // The slim projection `app_data.app_data` emits, not the whole report.
   const data = window.__REPORT_DATA__;
+  const SUITE_SEP = data.suite_sep;
   const storyIds = data.story_ids || [];
   const glossaryTerms = (data.glossary && data.glossary.terms) || [];
   // Scenario -> story -> covered sentence ids, and sentence key -> its label.

@@ -215,7 +215,7 @@ def _interpolated_token(
                 reading.column(part),
                 # Unlike anything else about how a value prints, these show
                 # in the step.
-                display='' if phrases is None else f'{phrases.true} / {phrases.false}',
+                display='' if phrases is None else phrases.both,
                 parts=(part,),
             )
         case NarrationTermRef(term_id=term_id, display=display):

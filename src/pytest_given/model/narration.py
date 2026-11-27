@@ -76,15 +76,9 @@ def placeholder_token(part: NarrationPlaceholder) -> str:
     shows both phrases, since one would state a single row's branch as fact.
     Both renderers print the slot this way, and `narration_text` derives `text`
     from it.
-
-    ` / ` rather than the spec's `|`, which Markdown would write as `\\|`.
     """
     phrases = part.phrases
-    return (
-        '{'
-        + (part.name if phrases is None else f'{phrases.true} / {phrases.false}')
-        + '}'
-    )
+    return '{' + (part.name if phrases is None else phrases.both) + '}'
 
 
 def print_cell(cell: ParamValue) -> str:

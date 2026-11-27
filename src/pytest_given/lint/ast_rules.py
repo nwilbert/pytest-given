@@ -282,18 +282,10 @@ def _unused_interpolation(resolved: _Resolved, scan: _Scan) -> Iterable[RawLintF
     node = resolved.node
     if not isinstance(node, ast.With):
         return
-    # An expression the recorder could not learn names no variable to check.
     expressions = [
-        expression
+        part.expression if isinstance(part, CapturedValue) else part.name
         for part in resolved.step.narration.parts
-        if (
-            expression := part.expression
-            if isinstance(part, CapturedValue)
-            else part.name
-            if isinstance(part, CapturedPlaceholder)
-            else None
-        )
-        is not None
+        if isinstance(part, CapturedValue | CapturedPlaceholder)
     ]
     if not expressions:
         return

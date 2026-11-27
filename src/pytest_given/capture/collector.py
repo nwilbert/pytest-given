@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Literal, NoReturn
 
 from ..model import (
+    FAILING_STATUSES,
     Attachment,
     AttachmentLabel,
     CapturedNarration,
@@ -233,11 +234,8 @@ class Collector:
         overhead past setup, not the scenario's own work.
         """
         assert self._current_scenario is not None
-        if self._current_scenario.status != 'error':
-            # pytest reports a setup exception as a failed setup phase; `fail`
-            # has already recorded it as the error it is.
-            self._current_scenario.status = status
-            self._current_scenario.reason = reason
+        self._current_scenario.status = status
+        self._current_scenario.reason = reason
         self._current_scenario.duration_ms = self._elapsed_ms()
         scenario = self._current_scenario
         self._scenarios[NodeId(scenario_identity(scenario))] = scenario
@@ -458,7 +456,7 @@ class Collector:
         """
         scenario = self._scenario_for(node_id)
         assert scenario is not None, node_id
-        if scenario.status not in ('failed', 'error'):
+        if scenario.status not in FAILING_STATUSES:
             scenario.status = status
             scenario.error = None
         if scenario.error is None:
@@ -480,7 +478,7 @@ class Collector:
         assert scenario is not None, node_id
         if scenario.error is None:
             scenario.error = error
-        if scenario.status in ('failed', 'error'):
+        if scenario.status in FAILING_STATUSES:
             return
         if scenario.xfail_reason is None:
             scenario.reason = reason
@@ -489,5 +487,5 @@ class Collector:
     def _scenario_for(self, node_id: NodeId) -> CapturedScenario | None:
         current = self._current_scenario
         if current is not None and scenario_identity(current) == node_id:
-            return self._current_scenario
+            return current
         return self._scenarios.get(node_id)

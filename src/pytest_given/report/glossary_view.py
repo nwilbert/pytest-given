@@ -10,8 +10,8 @@ from ..model import (
     INSTANCE_KINDS,
     GlossaryAggregation,
     GlossaryTerm,
-    NodeId,
     ReportData,
+    ScenarioIdentity,
     TermCrossRefs,
     TermId,
     TermKind,
@@ -34,7 +34,7 @@ class TermEntry:
 
     term: GlossaryTerm
     aggregation: GlossaryAggregation
-    scenario_ids: list[NodeId]
+    scenario_ids: list[ScenarioIdentity]
     show_avoid: bool
     show_stories: bool
     show_instances: bool
@@ -108,7 +108,7 @@ class GlossaryView:
 
     grouping: KindGrouping[TermEntry]
     section_groups: list[SectionGroup]
-    term_scenarios: dict[TermId, list[NodeId]]
+    term_scenarios: dict[TermId, list[ScenarioIdentity]]
     undefined_count: int
     default_grouping: Grouping
     show_grouping_switch: bool

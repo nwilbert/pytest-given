@@ -290,7 +290,8 @@ def param_cell(value: RawParamValue, fmt: Format | None) -> ParamValue:
 
 
 def cell_text(cell: CellValue) -> str:
-    """A cell as the renderers print it — what hover substitutes into a slot."""
+    """A cell as Python renders it, the terms a step's captured text is in.
+    Not `model.print_cell`: its `true` would never match a step's `True`."""
     assert not isinstance(cell, Attachment), 'a param column holds no attachment'
     return str(cell)
 

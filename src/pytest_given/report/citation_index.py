@@ -14,9 +14,9 @@ from ..model import (
     STATUSES,
     GlossaryTerm,
     Narration,
-    NodeId,
     ReportData,
     Scenario,
+    ScenarioIdentity,
     StoryId,
     TermId,
     build_term_crossrefs,
@@ -133,7 +133,7 @@ class CitationIndex:
         self,
         report: ReportData,
         story_scenarios: Mapping[StoryId, list[Scenario]],
-        term_scenarios: Mapping[TermId, list[NodeId]],
+        term_scenarios: Mapping[TermId, list[ScenarioIdentity]],
     ) -> None:
         self._report = report
         self._story_scenarios = story_scenarios
@@ -162,14 +162,13 @@ class CitationIndex:
     def terms(self) -> dict[TermId, tuple[GlossaryTerm, list[Scenario]]]:
         """Each with the scenarios the Glossary view lists for it."""
         glossary = self._report.glossary
-        by_id = {
-            NodeId(scenario_identity(scenario)): scenario
-            for scenario in self._report.scenarios
-        }
         return {
             term.id: (
                 term,
-                [by_id[node_id] for node_id in self._term_scenarios.get(term.id, [])],
+                [
+                    self.scenarios[node_id]
+                    for node_id in self._term_scenarios.get(term.id, [])
+                ],
             )
             for term in (glossary.terms if glossary is not None else [])
         }
@@ -191,7 +190,7 @@ class CitationIndex:
         fragment = report_fragment(target)
         match target.kind:
             case 'scenario':
-                scenario = self.scenarios[NodeId(target.key)]
+                scenario = self.scenarios[ScenarioIdentity(target.key)]
                 return Citation(
                     state=scenario.status,
                     title=shown_title(scenario),
@@ -212,7 +211,7 @@ class CitationIndex:
         a tag's, story's or term's summary counts."""
         match target.kind:
             case 'scenario':
-                return [self.scenarios[NodeId(target.key)]]
+                return [self.scenarios[ScenarioIdentity(target.key)]]
             case 'tag':
                 return self.tags[target.key]
             case 'story':
@@ -225,15 +224,13 @@ class CitationIndex:
         citation's body shows."""
         assert target.kind in ('scenario', 'term')
         if target.kind == 'scenario':
-            return self.scenarios[NodeId(target.key)]
+            return self.scenarios[ScenarioIdentity(target.key)]
         return self.terms[TermId(target.key)][0]
 
 
-def _citable_scenarios(report: ReportData) -> dict[NodeId, Scenario]:
+def _citable_scenarios(report: ReportData) -> dict[ScenarioIdentity, Scenario]:
     """Each scenario under the identity a citation names it by."""
-    return {
-        NodeId(scenario_identity(scenario)): scenario for scenario in report.scenarios
-    }
+    return {scenario_identity(scenario): scenario for scenario in report.scenarios}
 
 
 def _rollup(title: str, fragment: str, scenarios: list[Scenario]) -> Citation:

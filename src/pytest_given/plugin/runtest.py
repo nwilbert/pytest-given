@@ -242,8 +242,15 @@ def pytest_runtest_logreport(report: pytest.TestReport) -> None:
     if report.skipped and wasxfail is not None:
         collector.finish_scenario(status='xfailed', reason=_xfail_reason(wasxfail))
         return
+    # pytest reports a setup exception as a failed setup phase: an error.
     status: Status = (
-        'passed' if report.passed else 'failed' if report.failed else 'skipped'
+        'error'
+        if setup_fail
+        else 'passed'
+        if report.passed
+        else 'failed'
+        if report.failed
+        else 'skipped'
     )
     skip_reason = _extract_skip_reason(report.longrepr) if status == 'skipped' else None
     collector.finish_scenario(status=status, reason=skip_reason)

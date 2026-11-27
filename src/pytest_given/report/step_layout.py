@@ -110,12 +110,8 @@ def repr_columns(scenario: Scenario) -> set[ColumnId]:
         part.column_id
         for narration in (scenario.narration, *step_narrations)
         for part in narration.parts
-        if isinstance(part, NarrationPlaceholder) and shows_repr(part)
+        if isinstance(part, NarrationPlaceholder) and part.literal
     }
-
-
-def shows_repr(part: NarrationPlaceholder) -> bool:
-    return part.literal
 
 
 def value_cell(

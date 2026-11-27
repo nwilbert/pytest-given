@@ -42,10 +42,12 @@ from .narration import (
 )
 from .report_url import ReportUrl, resolve_report_url
 from .schema import (
+    FAILING_STATUSES,
     PHASES,
     REPORT_SCHEMA_VERSION,
     SCHEMAS_URL,
     STATUSES,
+    SUITE_SEP,
     Attachment,
     AttachmentLabel,
     AttachmentRef,
@@ -150,11 +152,13 @@ from .text import (
 )
 
 __all__ = [
+    'FAILING_STATUSES',
     'INSTANCE_KINDS',
     'PHASES',
     'REPORT_SCHEMA_VERSION',
     'SCHEMAS_URL',
     'STATUSES',
+    'SUITE_SEP',
     'Attachment',
     'AttachmentLabel',
     'AttachmentRef',

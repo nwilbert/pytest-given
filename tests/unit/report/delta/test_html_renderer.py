@@ -12,6 +12,7 @@ from pytest_given.delta.build import DeltaInputs, build_delta
 from pytest_given.delta.renames import parse_rename_log
 from pytest_given.delta.schema import CHANGES, DeltaMetadata
 from pytest_given.model import (
+    SUITE_SEP,
     Attachment,
     AttachmentRef,
     ColumnId,
@@ -91,6 +92,11 @@ def test_a_removed_scenario_is_addressed_by_its_before_slug_as_removed():
         'removed=t/x',
         'scenario=t/x',
     ]
+
+
+def test_the_delta_page_joins_suite_segments_as_the_report_page_does():
+    html = render_delta_html(built_delta(report(), report()), source_link_template=None)
+    assert embedded_app_data(html)['suite_sep'] == SUITE_SEP
 
 
 def test_suites_are_marked_by_which_sides_have_them_and_a_moved_file_is_not():

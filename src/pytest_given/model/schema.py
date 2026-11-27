@@ -96,6 +96,12 @@ class Phrases:
     true: str
     false: str
 
+    @property
+    def both(self) -> str:
+        """Both phrases, as a grouped step shows them: ` / ` rather than the
+        spec's `|`, which Markdown would write as `\\|`."""
+        return f'{self.true} / {self.false}'
+
 
 @dataclass(frozen=True, kw_only=True)
 class NarrationPlaceholder:
@@ -136,18 +142,18 @@ CaseId = NewType('CaseId', str)
 ScenarioIdentity = NewType('ScenarioIdentity', str)
 
 
+_CASE_NODE_ID_DOC: Final = SchemaDoc(
+    "The runner's own ID of the case, which names it by its case ID, or one the "
+    'recorder builds from the scenario ID and the case ID.'
+)
+
+
 @dataclass(frozen=True, kw_only=True)
 class CaseIdentity:
     """The one case a per-case scenario narrates."""
 
     id: Annotated[CaseId, SchemaDoc("The case's ID, as the runner shows it.")]
-    node_id: Annotated[
-        NodeId,
-        SchemaDoc(
-            "The runner's own ID of the case, which names it by its case ID, or one "
-            'the recorder builds from the scenario ID and the case ID.'
-        ),
-    ]
+    node_id: Annotated[NodeId, _CASE_NODE_ID_DOC]
 
 
 def scenario_identity[S: Step](scenario: Scenario[S]) -> ScenarioIdentity:
@@ -434,6 +440,9 @@ type Status = Literal['passed', 'failed', 'error', 'skipped', 'xfailed']
 
 STATUSES: tuple[Status, ...] = ('passed', 'failed', 'error', 'skipped', 'xfailed')
 
+# The outcomes that report the test itself as broken.
+FAILING_STATUSES: Final[frozenset[Status]] = frozenset({'failed', 'error'})
+
 _ROLLUP_PRECEDENCE: tuple[Status, ...] = ('failed', 'error', 'xfailed', 'passed')
 
 
@@ -632,13 +641,7 @@ class ParameterCase:
         CaseId,
         SchemaDoc("The case's ID, as the runner shows it, unique within its table."),
     ]
-    node_id: Annotated[
-        NodeId,
-        SchemaDoc(
-            "The runner's own ID of the case, which names it by its case ID, or one "
-            'the recorder builds from the scenario ID and the case ID.'
-        ),
-    ]
+    node_id: Annotated[NodeId, _CASE_NODE_ID_DOC]
     values: Annotated[
         list[CellValue],
         SchemaDoc(

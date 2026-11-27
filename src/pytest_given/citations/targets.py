@@ -10,8 +10,8 @@ from urllib.parse import parse_qsl
 from ..markdown import fold_whitespace, plain_html_text
 from ..model import (
     Narration,
-    NodeId,
     ReportData,
+    ScenarioIdentity,
     StoryId,
     TermId,
     case_node_ids,
@@ -66,12 +66,12 @@ class TargetResolver:
         self._by_slug = {
             scenario.slug: cited for cited, scenario in self.index.scenarios.items()
         }
-        self._by_case_node_id: dict[str, NodeId] = {
+        self._by_case_node_id: dict[str, ScenarioIdentity] = {
             node_id: cited
             for cited, scenario in self.index.scenarios.items()
             for node_id in case_node_ids(scenario)
         }
-        self._titled: dict[TitleForm, dict[str, list[NodeId]]] = {}
+        self._titled: dict[TitleForm, dict[str, list[ScenarioIdentity]]] = {}
 
     def resolve(self, target: Target) -> Target | None:
         """The target as a current citation names it, or None when the report
@@ -86,7 +86,7 @@ class TargetResolver:
             case 'term':
                 return target if target.key in self.index.terms else None
 
-    def scenarios_titled(self, title: str, form: TitleForm) -> list[NodeId]:
+    def scenarios_titled(self, title: str, form: TitleForm) -> list[ScenarioIdentity]:
         return self._titles(form).get(title, [])
 
     def suggestions(
@@ -130,7 +130,7 @@ class TargetResolver:
                     id_by_title=self._term_by_name,
                 )
 
-    def _titles(self, form: TitleForm) -> dict[str, list[NodeId]]:
+    def _titles(self, form: TitleForm) -> dict[str, list[ScenarioIdentity]]:
         if form not in self._titled:
             titled = self._titled[form] = {}
             for cited, scenario in self.index.scenarios.items():

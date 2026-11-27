@@ -472,15 +472,6 @@ def test_rerun_records_last_attempt() -> None:
     assert [step.narration.text for step in scenario.steps] == ['second try']
 
 
-def test_an_error_outside_the_body_survives_finishing() -> None:
-    c = Collector()
-    c.start_scenario(NodeId('t::x'), title='x', suite=['m'], tags=[])
-    c.fail(NodeId('t::x'), _error('fixture boom'), status='error')
-    s = c.finish_scenario(status='failed')
-    assert s.status == 'error'
-    assert s.error == _error('fixture boom')
-
-
 def test_a_failed_scenario_stays_failed_under_a_later_error() -> None:
     c = Collector()
     c.start_scenario(NodeId('t::x'), title='x', suite=['m'], tags=[])

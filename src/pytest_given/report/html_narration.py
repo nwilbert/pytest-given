@@ -40,7 +40,7 @@ from ..model import (
     read_narration,
 )
 from .source_link import compile_source_link
-from .step_layout import ParamColorMap, shows_repr
+from .step_layout import ParamColorMap
 
 if TYPE_CHECKING:
     from ..delta import Change, Side
@@ -198,7 +198,7 @@ def _render_narration_piece(
                     if param_color_map is None
                     else [f'param-color-{param_color_map[name]}']
                 )
-                + (['param-repr'] if shows_repr(part) else [])
+                + (['param-repr'] if part.literal else [])
             )
             class_attribute = f'class="{classes}" ' if classes else ''
             return (
@@ -216,10 +216,9 @@ def _phrase_attributes(part: NarrationPlaceholder) -> str:
     phrases = part.phrases
     if phrases is None:
         return ''
-    true_phrase, false_phrase = phrases.true, phrases.false
     return (
-        f' data-true-phrase="{escape(true_phrase)}"'
-        f' data-false-phrase="{escape(false_phrase)}"'
+        f' data-true-phrase="{escape(phrases.true)}"'
+        f' data-false-phrase="{escape(phrases.false)}"'
     )
 
 
