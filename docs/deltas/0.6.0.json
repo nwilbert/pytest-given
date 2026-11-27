@@ -759,7 +759,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "check-stale-readable-1-False",
@@ -778,7 +779,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "update-stale-readable-0-True",
@@ -797,7 +799,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "update-of a gone scenario-readable-1-True",
@@ -816,7 +819,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "update-stale-unreadable-2-False",
@@ -835,7 +839,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             }
           ]
         },
@@ -1062,7 +1067,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "check-stale-readable-1-False",
@@ -1081,7 +1087,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "update-stale-readable-0-True",
@@ -1100,7 +1107,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "update-of a gone scenario-readable-1-True",
@@ -1119,7 +1127,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "update-stale-unreadable-2-False",
@@ -1138,7 +1147,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             }
           ]
         },
@@ -1151,7 +1161,7 @@
         "story_ids": [],
         "pins": null
       },
-      "paired_by": "node-id",
+      "paired_by": "identity",
       "changed_in": [
         "steps"
       ],
@@ -2131,7 +2141,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": true
+              "custom_id": true,
+              "reason": null
             },
             {
               "id": "lint",
@@ -2144,7 +2155,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": true
+              "custom_id": true,
+              "reason": null
             },
             {
               "id": "neither",
@@ -2157,7 +2169,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": true
+              "custom_id": true,
+              "reason": null
             },
             {
               "id": "serial-report",
@@ -2170,7 +2183,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": true
+              "custom_id": true,
+              "reason": null
             }
           ]
         },
@@ -2987,7 +3001,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": true
+              "custom_id": true,
+              "reason": null
             },
             {
               "id": "loadfile",
@@ -2998,7 +3013,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "neither",
@@ -3009,7 +3025,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": true
+              "custom_id": true,
+              "reason": null
             }
           ]
         },
@@ -3129,7 +3146,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": true
+              "custom_id": true,
+              "reason": null
             },
             {
               "id": "worksteal",
@@ -3139,7 +3157,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": true
+              "custom_id": true,
+              "reason": null
             },
             {
               "id": "distload",
@@ -3149,7 +3168,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": true
+              "custom_id": true,
+              "reason": null
             }
           ]
         },
@@ -3602,7 +3622,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "False-refused",
@@ -3618,7 +3639,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             }
           ]
         },
@@ -3787,7 +3809,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "False-refused",
@@ -3803,7 +3826,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             }
           ]
         },
@@ -3816,7 +3840,7 @@
         "story_ids": [],
         "pins": null
       },
-      "paired_by": "node-id",
+      "paired_by": "identity",
       "changed_in": [
         "steps"
       ],
@@ -4514,7 +4538,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "False-refused",
@@ -4525,7 +4550,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             }
           ]
         },
@@ -4678,7 +4704,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "False-refused",
@@ -4689,7 +4716,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             }
           ]
         },
@@ -4704,7 +4732,7 @@
         ],
         "pins": null
       },
-      "paired_by": "node-id",
+      "paired_by": "identity",
       "changed_in": [
         "steps"
       ],
@@ -5364,7 +5392,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "[paying](https://example.org/report.html#scenario=t.py::test_pay)-True",
@@ -5375,7 +5404,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "\\u2705 [Refund](https://example.org/report.html#scenario=t.py::test_refund)-False",
@@ -5386,7 +5416,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "\\u2705 [checkout/card](https://example.org/report.html#tag=checkout/card) (1 \\u2705)-True",
@@ -5397,7 +5428,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "\\u2705 [checkout](https://example.org/report.html#tag=checkout) (2 \\u2705)-True",
@@ -5408,7 +5440,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "\\u2705 [checkout/refund](https://example.org/report.html#tag=checkout/refund) (1 \\u2705)-False",
@@ -5419,7 +5452,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "\\u2705 [s](https://example.org/report.html#view=stories&story=s) (1 \\u2705)-True",
@@ -5430,7 +5464,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "\\u2705 [Gone](https://example.org/report.html#scenario=t.py::test_gone)-True",
@@ -5441,7 +5476,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "\\u2705 [search](https://example.org/report.html#q=pay)-True",
@@ -5452,7 +5488,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             }
           ]
         },
@@ -5627,7 +5664,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "[paying](https://example.org/report.html#scenario=t.py::test_pay)-True",
@@ -5638,7 +5676,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "\\u2705 [Refund](https://example.org/report.html#scenario=t.py::test_refund)-False",
@@ -5649,7 +5688,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "\\u2705 [checkout/card](https://example.org/report.html#tag=checkout/card) (1 \\u2705)-True",
@@ -5660,7 +5700,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "\\u2705 [checkout](https://example.org/report.html#tag=checkout) (2 \\u2705)-True",
@@ -5671,7 +5712,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "\\u2705 [checkout/refund](https://example.org/report.html#tag=checkout/refund) (1 \\u2705)-False",
@@ -5682,7 +5724,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "\\u2705 [s](https://example.org/report.html#view=stories&story=s) (1 \\u2705)-True",
@@ -5693,7 +5736,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "\\u2705 [Gone](https://example.org/report.html#scenario=t.py::test_gone)-True",
@@ -5704,7 +5748,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "\\u2705 [search](https://example.org/report.html#q=pay)-True",
@@ -5715,7 +5760,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             }
           ]
         },
@@ -5728,7 +5774,7 @@
         "story_ids": [],
         "pins": null
       },
-      "paired_by": "node-id",
+      "paired_by": "identity",
       "changed_in": [
         "steps"
       ],
@@ -7740,7 +7786,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": true
+              "custom_id": true,
+              "reason": null
             },
             {
               "id": "parts-from-the-baseline",
@@ -7755,7 +7802,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": true
+              "custom_id": true,
+              "reason": null
             }
           ]
         },
@@ -7928,7 +7976,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": true
+              "custom_id": true,
+              "reason": null
             },
             {
               "id": "parts-from-the-baseline",
@@ -7943,7 +7992,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": true
+              "custom_id": true,
+              "reason": null
             }
           ]
         },
@@ -9037,7 +9087,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "steps_naming1-False",
@@ -9048,7 +9099,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "steps_naming2-True",
@@ -9059,7 +9111,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             }
           ]
         },
@@ -9264,7 +9317,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "steps_naming1-False",
@@ -9275,7 +9329,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "steps_naming2-True",
@@ -9286,7 +9341,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             }
           ]
         },
@@ -9299,7 +9355,7 @@
         "story_ids": [],
         "pins": null
       },
-      "paired_by": "node-id",
+      "paired_by": "identity",
       "changed_in": [
         "steps"
       ],
@@ -9601,7 +9657,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "term_ids1-False",
@@ -9612,7 +9669,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "term_ids2-False",
@@ -9623,7 +9681,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "term_ids3-False",
@@ -9634,7 +9693,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             }
           ]
         },
@@ -9792,7 +9852,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "term_ids1-False",
@@ -9803,7 +9864,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "term_ids2-False",
@@ -9814,7 +9876,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "term_ids3-False",
@@ -9825,7 +9888,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             }
           ]
         },
@@ -9838,7 +9902,7 @@
         "story_ids": [],
         "pins": null
       },
-      "paired_by": "node-id",
+      "paired_by": "identity",
       "changed_in": [
         "steps"
       ],
@@ -10285,7 +10349,7 @@
         "story_ids": [],
         "pins": null
       },
-      "paired_by": "node-id",
+      "paired_by": "identity",
       "changed_in": [
         "attachments"
       ],
@@ -10302,7 +10366,7 @@
           "children": [],
           "attachments": [
             {
-              "change": "changed",
+              "change": "modified",
               "before": 0,
               "after": 0,
               "lines": [
@@ -10861,7 +10925,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "a-True",
@@ -10872,7 +10937,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "s-False",
@@ -10883,7 +10949,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "None-False",
@@ -10894,7 +10961,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             }
           ]
         },
@@ -11036,7 +11104,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "a-True",
@@ -11047,7 +11116,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "s-False",
@@ -11058,7 +11128,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "None-False",
@@ -11069,7 +11140,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             }
           ]
         },
@@ -11082,7 +11154,7 @@
         "story_ids": [],
         "pins": null
       },
-      "paired_by": "node-id",
+      "paired_by": "identity",
       "changed_in": [
         "steps"
       ],
@@ -11370,7 +11442,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "True-False",
@@ -11381,7 +11454,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             }
           ]
         },
@@ -11581,7 +11655,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             },
             {
               "id": "True-False",
@@ -11592,7 +11667,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             }
           ]
         },
@@ -11605,7 +11681,7 @@
         "story_ids": [],
         "pins": null
       },
-      "paired_by": "node-id",
+      "paired_by": "identity",
       "changed_in": [
         "steps"
       ],
@@ -12128,7 +12204,7 @@
           "children": [],
           "attachments": [
             {
-              "change": "changed",
+              "change": "modified",
               "before": 0,
               "after": 0,
               "lines": [
@@ -12473,7 +12549,7 @@
           "children": [],
           "attachments": [
             {
-              "change": "changed",
+              "change": "modified",
               "before": 0,
               "after": 0,
               "lines": [

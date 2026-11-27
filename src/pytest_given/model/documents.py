@@ -31,6 +31,7 @@ from .schema import (
     REPORT_SCHEMA_VERSION,
     Glossary,
     Metadata,
+    ParameterTable,
     Scenario,
     Story,
     scenario_identity,
@@ -71,7 +72,8 @@ def _with_citable_report_url(metadata: Metadata) -> Metadata:
 
 def scenario_problems(scenario: Scenario) -> list[str]:
     """What reading refuses in one scenario: a slug no fragment can hold, a
-    suite no `#suite=` link can name, or a case ID its table repeats."""
+    suite no `#suite=` link can name, or a table whose case or column IDs
+    repeat or whose `param` column takes a generated column's prefix."""
     problems: list[str] = []
     suite = suite_problem(scenario.suite)
     if suite is not None:
@@ -80,11 +82,29 @@ def scenario_problems(scenario: Scenario) -> list[str]:
     if problem is not None:
         problems.append(f'{scenario.id}: slug {scenario.slug!r} {problem}')
     if scenario.parameters is not None:
-        problems += [
-            f'{scenario.id}: case ID {case_id!r} repeats in the parameter table'
-            for case_id in _repeated(case.id for case in scenario.parameters.cases)
-        ]
+        problems += _table_problems(scenario.id, scenario.parameters)
     return problems
+
+
+def _table_problems(scenario_id: str, table: ParameterTable) -> list[str]:
+    problems = [
+        f'{scenario_id}: case ID {case_id!r} repeats in the parameter table'
+        for case_id in _repeated(case.id for case in table.cases)
+    ]
+    problems += [
+        f'{scenario_id}: column ID {column_id!r} repeats in the parameter table'
+        for column_id in _repeated(column.id for column in table.columns)
+    ]
+    problems += [
+        f'{scenario_id}: param column ID {column.id!r} takes a prefix reserved '
+        'for generated columns'
+        for column in table.columns
+        if column.kind == 'param' and column.id.startswith(_GENERATED_PREFIXES)
+    ]
+    return problems
+
+
+_GENERATED_PREFIXES = ('derived:', 'attachment:')
 
 
 def checked_scenarios(scenarios: list[Scenario]) -> list[Scenario]:

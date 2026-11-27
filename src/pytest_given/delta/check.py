@@ -45,6 +45,11 @@ def version_warnings(
     warned: set[tuple[Tool | None, Tool | None]] = set()
     for what, before_tool, after_tool in (
         (
+            'another one can run the same test differently',
+            old.tool('runtime'),
+            new.tool('runtime'),
+        ),
+        (
             'another one can generate other case IDs for the same values',
             old.tool('runner'),
             new.tool('runner'),
@@ -60,7 +65,7 @@ def version_warnings(
             new.builder,
         ),
     ):
-        if before_tool != after_tool and (before_tool, after_tool) not in warned:
+        if _differ(before_tool, after_tool) and (before_tool, after_tool) not in warned:
             warned.add((before_tool, after_tool))
             warnings.append(
                 f'{before_source} comes from {_named(before_tool)} and '
@@ -68,6 +73,17 @@ def version_warnings(
                 'delta reads as a change'
             )
     return tuple(warnings)
+
+
+def _differ(before: Tool | None, after: Tool | None) -> bool:
+    """By name, and by version only where both sides know it."""
+    if before is None or after is None or None in (before.version, after.version):
+        return _name(before) != _name(after)
+    return before != after
+
+
+def _name(tool: Tool | None) -> str | None:
+    return None if tool is None else tool.name
 
 
 def _named(tool: Tool | None) -> str:

@@ -1,6 +1,7 @@
 """Two reports built into a delta: scenarios paired, then compared."""
 
 import dataclasses
+from collections import defaultdict, deque
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 
@@ -248,16 +249,19 @@ def _pair(
     """By rewritten key, then by a title unique on each side among the
     unpaired."""
     pairing: _Pairing = {}
-    unpaired_after = {
-        _key(scenario): index for index, scenario in enumerate(after.scenarios)
-    }
+    # A key is not always unique: pytest gives a hidden case ID and an empty
+    # one both `''`. Such cases pair in their order.
+    unpaired_after: dict[_Key, deque[int]] = defaultdict(deque)
+    for index, scenario in enumerate(after.scenarios):
+        unpaired_after[_key(scenario)].append(index)
     for index, scenario in enumerate(before.scenarios):
         key = identities.rewritten[index]
-        partner = unpaired_after.pop(key, None)
-        if partner is not None:
+        waiting = unpaired_after.get(key)
+        if waiting:
+            partner = waiting.popleft()
             pairing[index] = (
                 partner,
-                'rename-log' if key != _key(scenario) else 'node-id',
+                'rename-log' if key != _key(scenario) else 'identity',
             )
 
     # Columns pair only once their scenarios have, so a placeholder reads by name.

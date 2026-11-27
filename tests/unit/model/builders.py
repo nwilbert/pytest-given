@@ -151,7 +151,7 @@ def every_field_populated() -> ReportData:
                         frames=[
                             TracebackFrame(
                                 path='t.py',
-                                lineno=9,
+                                line=9,
                                 func='test_a',
                                 code='assert x',
                                 is_internal=False,
@@ -163,7 +163,7 @@ def every_field_populated() -> ReportData:
                                 frames=[
                                     TracebackFrame(
                                         path='t.py',
-                                        lineno=3,
+                                        line=3,
                                         func='load',
                                         code='raise E',
                                         is_internal=False,
@@ -260,7 +260,7 @@ def full_delta() -> DeltaData:
                 children=(StepDelta(change='equal', before=(0, 0), after=(0, 0)),),
                 attachments=(
                     AttachmentDelta(
-                        change='changed',
+                        change='modified',
                         before=0,
                         after=0,
                         lines=(

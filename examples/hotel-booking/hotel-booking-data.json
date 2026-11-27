@@ -2,7 +2,7 @@
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json",
   "metadata": {
     "project": "pytest-given",
-    "timestamp": "2026-11-27T13:54:51.564018+00:00",
+    "timestamp": "2026-11-27T14:59:08.470734+00:00",
     "tools": [
       {
         "role": "language",
@@ -20,7 +20,7 @@
         "version": "0.6.0"
       }
     ],
-    "commit_sha": "0d11f7bb633248219f907376e35c35b893dd32b9",
+    "commit_sha": "bd8488c0729dd4d2076129840753a4fc3683b94b",
     "title": "Hotel Booking Example",
     "report_url": "https://nwilbert.github.io/pytest-given/dev/examples/hotel-booking.html",
     "kind": "report",
@@ -747,7 +747,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "debit card-expired card",
@@ -758,7 +759,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "bank transfer-fraud check failed",
@@ -769,7 +771,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "gift card-partial balance",
@@ -784,7 +787,7 @@
               "frames": [
                 {
                   "path": "examples/hotel-booking/test_hotel_booking.py",
-                  "lineno": 313,
+                  "line": 313,
                   "func": "test_payment_declined",
                   "code": "    assert response == decline_reason",
                   "is_internal": false
@@ -794,7 +797,8 @@
               "causes": [],
               "further": []
             },
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -1080,14 +1084,14 @@
         "frames": [
           {
             "path": "examples/hotel-booking/test_hotel_booking.py",
-            "lineno": 360,
+            "line": 360,
             "func": "test_rebook_cancelled_booking",
             "code": "    rebook_cancelled_booking(stay)",
             "is_internal": false
           },
           {
             "path": "examples/hotel-booking/test_hotel_booking.py",
-            "lineno": 348,
+            "line": 348,
             "func": "rebook_cancelled_booking",
             "code": "    raise NotImplementedError('rebooking a cancelled booking is not supported yet')",
             "is_internal": false

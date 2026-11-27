@@ -116,7 +116,7 @@ A scenario found on both sides is *changed* when one of these parts differs. The
 - **Steps**: their phase, narration and nesting.
 - **Tags**
 - **Status**, including a skip or xfail reason.
-- **Parameters**: the parameter table's columns, cases, cell values and case statuses.
+- **Parameters**: the parameter table's columns, cases, cell values, and case statuses and reasons.
 - **Attachments**: an attachment's content or content type, or an `attachment` column or cell.
 
 Steps compare by their text, with each value as the report shows it. A term ref compares by its term, so renaming a term does not change the scenarios that use it. A case ID that pytest generates from the values does not count, only the values do. A custom case ID counts. Nothing else counts, such as the node ID, the source location, the duration, the error or the stories.

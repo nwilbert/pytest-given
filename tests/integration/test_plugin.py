@@ -2277,8 +2277,12 @@ def test_parametrized_group_with_one_xfailed_row_is_xfailed(pytester, tmp_path):
     )
     result.assert_outcomes(passed=1, xfailed=1)
     assert s['status'] == 'xfailed'
-    assert s['reason'] == 'two is planned'
+    assert s['reason'] is None
     assert s['error'] is None
+    assert [case['reason'] for case in s['parameters']['cases']] == [
+        None,
+        'two is planned',
+    ]
     assert [case['status'] for case in s['parameters']['cases']] == [
         'passed',
         'xfailed',
@@ -4767,3 +4771,42 @@ def test_a_hidden_case_id_keeps_the_identity_unique_and_the_title(pytester, tmp_
     assert len({s['slug'] for s in scenarios}) == 3
     headings = [line for line in md_path.read_text().splitlines() if line[:3] == '## ']
     assert headings == ['## ✓ Brew \\[\\]', '## ✓ Brew \\[\\]', '## ✓ Brew \\[300\\]']
+
+
+@scenario(
+    t'Two {pg["Case"].l.s} sharing a {pg["Case ID"].l} in one '
+    t'{pg["Parameter table"].l} are refused',
+    tags=['parametrization', 'validation'],
+)
+def test_a_hidden_and_an_empty_case_id_in_one_table_are_refused(pytester):
+    with given(
+        t'a parametrize with a hidden {pg["Case"].l} and one whose id is empty, '
+        t'both {pg["Case ID"].l.s} empty'
+    ):
+        pytester.makepyfile(
+            """
+            import pytest
+            from pytest_given import scenario, given
+
+            @scenario('Brew')
+            @pytest.mark.parametrize(
+                'size',
+                [pytest.param(200, id=pytest.HIDDEN_PARAM), pytest.param(250, id='')],
+            )
+            def test_brew(size):
+                with given('a cup'):
+                    assert size
+            """
+        )
+    with when('the suite runs'):
+        result = pytester.runpytest()
+    with then(
+        t'the {pg["Group"]("grouping")} is refused, naming both '
+        t'{pg["Node ID"].l.s} and the fixes'
+    ):
+        output = result.stdout.str()
+        assert 'scenario refused' in output
+        assert "::test_brew' and '" in output
+        assert "::test_brew[]' share the case ID ''" in output
+        assert 'Give one of them an id' in output
+        assert 'group_parametrized=False' in output

@@ -8,6 +8,7 @@ from itertools import groupby
 from ...delta import (
     AttachmentChange,
     AttachmentDelta,
+    Change,
     LineChange,
     LineDelta,
     Side,
@@ -45,6 +46,13 @@ class AttachmentRow:
 
     def attachment(self, side: Side) -> StepAttachment | None:
         return on_side(side, self.before, self.after)
+
+    @property
+    def mark(self) -> Change | None:
+        """The badge's change, in the words the page marks a change with."""
+        if self.change == 'equal':
+            return None
+        return 'changed' if self.change == 'modified' else self.change
 
 
 def attachment_rows(

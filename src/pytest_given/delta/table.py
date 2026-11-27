@@ -193,7 +193,8 @@ class _Alignment:
             ),
             id_changed=(before_case.custom_id or after_case.custom_id)
             and before_id != after_id,
-            status_changed=before_case.status != after_case.status,
+            status_changed=(before_case.status, before_case.reason)
+            != (after_case.status, after_case.reason),
         )
 
     def _changed_attachments(

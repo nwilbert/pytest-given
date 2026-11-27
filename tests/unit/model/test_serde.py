@@ -329,14 +329,14 @@ def test_error_info_with_frames_round_trips() -> None:
                         'frames': [
                             {
                                 'path': 'tests/t.py',
-                                'lineno': 5,
+                                'line': 5,
                                 'func': 'test_x',
                                 'code': '    assert False',
                                 'is_internal': False,
                             },
                             {
                                 'path': '.venv/lib/site-packages/_pytest/runner.py',
-                                'lineno': 200,
+                                'line': 200,
                                 'func': 'runtest',
                                 'code': '    item.runtest()',
                                 'is_internal': True,

@@ -194,7 +194,9 @@ class ListedScenario:
 
     @property
     def reasons(self) -> list[ReasonRow]:
-        replaced = self.delta.before if self.delta.reason_changed else None
+        # The shown reasons, not `reason_changed`: a grouped scenario shows the
+        # reason its cases share, which its own `reason` never holds.
+        replaced = self.delta.before
         rows = [
             _reason_row(
                 'skipped',

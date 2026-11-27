@@ -916,6 +916,8 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
 
 
 .param-table .param-status { text-align: center; }
+.param-table:has(.param-reason) .param-status { text-align: left; }
+.param-reason { margin-left: var(--space-xs); color: var(--text-muted); }
 
 .param-table tbody th.param-id {
   font-weight: normal;

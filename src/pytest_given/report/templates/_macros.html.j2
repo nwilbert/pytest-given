@@ -21,6 +21,11 @@
     <span class="dot-{{ status }}">{{ status | status_glyph }}</span>
   {%- endmacro -%}
 
+  {#- A case's status in its table row, and its skip or xfail reason. -#}
+  {%- macro case_status(case) -%}
+    {{ status_dot(case.status) }}{% if case.reason %}<span class="param-reason">{{ case.reason }}</span>{% endif %}
+  {%- endmacro -%}
+
   {#- The drag handle between a sidebar and its view. Every view renders one,
       and they all drive the same `sidebarWidth`, so the three sidebars stay
       the same width — a reader who widens one in Scenarios finds Glossary
@@ -177,7 +182,7 @@
         {%- for f in frames -%}
           <div class="error-frame{% if f.is_internal %} error-frame-internal{% endif %}"
                {%- if f.is_internal %} x-show="showInternal" x-cloak{% endif -%}>
-            <div class="error-frame-loc">{{ f.path }}:{{ f.lineno }}: in {{ f.func }}</div>
+            <div class="error-frame-loc">{{ f.path }}:{{ f.line }}: in {{ f.func }}</div>
             <pre class="error-frame-code">{{ f.code }}</pre>
           </div>
         {%- endfor -%}
@@ -484,9 +489,9 @@
   {%- endmacro -%}
 
   {%- macro param_table(scenario, scenario_idx) -%}
-      {#- Only when the cases differ in status: a column of one glyph repeats
-          the header's status badge on every row. -#}
-      {%- set show_status = scenario.parameters.has_mixed_statuses -%}
+      {#- Only when the cases differ in status or reason: a column of one glyph
+          repeats the header's status badge on every row. -#}
+      {%- set show_status = scenario.parameters.has_status_column -%}
       {#- Only when some case ID is custom: generated ids restate
           the value columns. -#}
       {%- set show_ids = scenario.parameters.has_custom_ids -%}
@@ -517,7 +522,7 @@
             {%- set block = col_blocks.get(col.id) %}
             {% if col.kind == 'attachment' %}{{ attachment_cell(col, val, cell_prefix ~ loop.index0, block) }}{% else %}{{ col | value_cell(val, block, shows_repr=col.id in repr_cols) }}{% endif %}
             {% endfor %}
-            {% if show_status %}<td class="param-status" data-block="frame">{{ status_dot(case.status) }}</td>{% endif %}
+            {% if show_status %}<td class="param-status" data-block="frame">{{ case_status(case) }}</td>{% endif %}
           </tr>
           {% if case.error or has_attachments %}{{ case_extras(scenario.parameters, case, cell_prefix, table_width) }}{% endif %}
           {% endfor %}

@@ -20,11 +20,11 @@ def test_parses_multi_frame_short_repr() -> None:
     assert len(frames) == 2
     # site-packages frames are collapsed to a venv-independent tail.
     assert frames[0].path == 'site-packages/_pytest/runner.py'
-    assert frames[0].lineno == 353
+    assert frames[0].line == 353
     assert frames[0].func == 'from_call'
     assert frames[0].is_internal is True
     assert frames[1].path == 'tests/test_billing.py'
-    assert frames[1].lineno == 10
+    assert frames[1].line == 10
     assert frames[1].func == 'test_buy_coffee'
     assert frames[1].is_internal is False
     assert frames[1].code == '    assert machine["coffees"] == 20'
@@ -205,6 +205,6 @@ def test_absolute_user_frame_relativized_to_rootdir(tmp_path: Path) -> None:
         text = f'{target.as_posix()}:5: in test_x\n    assert False\nE   AssertionError'
         frames, _ = parse_short_repr(text)
         assert frames[0].path == 'tests/test_x.py'
-        assert frames[0].lineno == 5
+        assert frames[0].line == 5
     finally:
         restore_rootdir(None)

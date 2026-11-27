@@ -152,6 +152,21 @@ def test_a_changed_reason_keeps_the_one_it_replaced() -> None:
     ]
 
 
+def test_a_grouped_scenario_s_changed_shared_reason_keeps_the_one_it_replaced() -> None:
+    def skipped(reason: str) -> ReportData:
+        cases = table([('n', 'param')], ('t.py::test_pay[1]', [1], 'skipped'))
+        [case] = cases.cases
+        cases = dataclasses.replace(
+            cases, cases=[dataclasses.replace(case, reason=reason)]
+        )
+        return report(scn('t.py::test_pay', 'Pay', status='skipped', parameters=cases))
+
+    [item] = _listed(built_delta(skipped('no card reader'), skipped('no network')))
+    assert item.reasons == [
+        ReasonRow('skipped', 'Skipped:', 'no network', was='no card reader')
+    ]
+
+
 def test_a_reason_the_after_side_dropped_is_kept_as_what_it_was() -> None:
     before = report(
         dataclasses.replace(

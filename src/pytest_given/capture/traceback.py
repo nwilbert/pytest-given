@@ -1,7 +1,7 @@
 """Parse pytest `excinfo.getrepr(style='short')` output into structured frames.
 
 The short-style output is a sequence of frame blocks, each opened by a header
-line of the form `<path>:<lineno>: in <funcname>`, followed by indented code
+line of the form `<path>:<line>: in <funcname>`, followed by indented code
 (and optionally a caret-highlight row). After the last frame, lines starting
 with `E   ` carry the exception summary.
 
@@ -34,7 +34,7 @@ from .source import to_relpath
 
 # `\S` anchors the path, so an indented source line inside a frame body
 # cannot pass for a new frame header.
-_FRAME_HEADER_RE = re.compile(r'^(?P<path>\S.*?):(?P<lineno>\d+): in (?P<func>.+)$')
+_FRAME_HEADER_RE = re.compile(r'^(?P<path>\S.*?):(?P<line>\d+): in (?P<func>.+)$')
 
 # Substrings (after backslash → forward-slash normalization) that mark a
 # frame as internal. Suffix entries use endswith; others use substring.
@@ -71,7 +71,7 @@ _SITE_PACKAGES_MARKER = '/site-packages/'
 @dataclass
 class _Pending:
     path: str
-    lineno: int
+    line: int
     func: str
     code: list[str] = field(default_factory=list)
 
@@ -95,7 +95,7 @@ def parse_short_repr(text: str) -> tuple[list[TracebackFrame], str | None]:
         frames.append(
             TracebackFrame(
                 path=_portable_path(normalized),
-                lineno=p.lineno,
+                line=p.line,
                 func=p.func,
                 code='\n'.join(p.code),
                 is_internal=is_internal_path(normalized),
@@ -112,7 +112,7 @@ def parse_short_repr(text: str) -> tuple[list[TracebackFrame], str | None]:
                 _flush(pending)
             pending = _Pending(
                 path=match.group('path'),
-                lineno=int(match.group('lineno')),
+                line=int(match.group('line')),
                 func=match.group('func'),
             )
             continue

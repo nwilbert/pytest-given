@@ -35,14 +35,14 @@ type ChangedPart = Literal[
     'title', 'steps', 'tags', 'status', 'parameters', 'attachments'
 ]
 type Side = Literal['before', 'after']
-type ScenarioPairing = Literal['rename-log', 'node-id', 'title']
+type ScenarioPairing = Literal['rename-log', 'identity', 'title']
 type CasePairing = Literal['rename-log', 'case-id', 'values']
 type ColumnPairing = Literal['name', 'values']
 type TermPairing = Literal['rename-log', 'term-id']
 type StepChange = Literal['equal', 'modified', 'added', 'removed']
 type Mark = Literal['equal', 'removed', 'added']
 type LineChange = Literal['equal', 'modified', 'removed', 'added']
-type AttachmentChange = Literal['equal', 'changed', 'added', 'removed']
+type AttachmentChange = Literal['equal', 'modified', 'added', 'removed']
 
 # In the order a delta lists its counts: what a release brings, then what it took away.
 CHANGES: tuple[Change, ...] = ('added', 'changed', 'removed')
@@ -175,7 +175,9 @@ class CasePair:
     ] = ()
     changed_attachments: tuple[CellDelta, ...] = ()
     id_changed: bool = False
-    status_changed: bool = False
+    status_changed: Annotated[
+        bool, SchemaDoc("Whether the case's status or its reason differs.")
+    ] = False
 
     @property
     def changed(self) -> bool:
@@ -183,7 +185,7 @@ class CasePair:
 
     @property
     def parameters_changed(self) -> bool:
-        """Unpaired, or with a changed cell, ID or status. An unpaired case's
+        """Unpaired, or with a changed cell, ID, status or reason. An unpaired case's
         attachment cells come and go with it."""
         return (
             self.before is None
@@ -295,10 +297,9 @@ class ScenarioDelta(_Sided[Scenario]):
     def reason_changed(self) -> bool:
         if self.before is None or self.after is None:
             return False
-        return (self.before.skip_reason, self.before.xfail_reason) != (
-            self.after.skip_reason,
-            self.after.xfail_reason,
-        )
+        # The scenario's own reason: a grouped one's cases' count under
+        # `parameters` alone.
+        return self.before.reason != self.after.reason
 
 
 @dataclass(frozen=True, kw_only=True)

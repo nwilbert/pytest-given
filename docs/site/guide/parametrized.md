@@ -10,7 +10,7 @@ pytest-given groups all cases of a parametrized test into one scenario with a pa
 
 A cell shows its value as `str()` prints it, and a Boolean as `true` or `false`.
 
-The group fails if any case failed. Otherwise it is an `error` if any case is one, an expected failure (`xfailed`) if any case is one, skipped if every case was skipped, and passed if not. When the cases differ in status, the table gets a status column that shows which case is which.
+The group fails if any case failed. Otherwise it is an `error` if any case is one, an expected failure (`xfailed`) if any case is one, skipped if every case was skipped, and passed if not. When the cases differ in status, the table gets a status column that shows which case is which, with a skipped or xfailed case's reason beside its status. A reason every case of the group's status gives shows beside the group's status instead.
 
 When you give any case a custom ID, with `pytest.param(..., id=...)` or with `ids=` on a mark or a fixture, the table starts with a `case ID` column. It shows each case's ID as pytest prints it, so `test_overlap[touching-edges]` in a failure summary points straight at its row. Without any custom ID, the column is left out, since generated IDs only repeat the values.
 
@@ -53,7 +53,7 @@ Each case then becomes its own scenario, without a parameter table. Its title en
 
 ## Rejected authoring forms
 
-Some ways of writing steps would make the grouped scenario show the wrong text. pytest-given rejects them: the run fails, no report is written, and the error message tells you how to fix it.
+Some ways of writing a parametrized test would make the grouped scenario show the wrong text. pytest-given rejects them: the run fails, no report is written, and the error message tells you how to fix it.
 
 | # | Rejected | Fix |
 |---|---|---|
@@ -64,3 +64,4 @@ Some ways of writing steps would make the grouped scenario show the wrong text. 
 | 5 | A step whose `attach` labels differ between cases | Keep the labels the same and let only the content differ; the parameter table gets a column for it |
 | 6 | Cases whose steps differ in any other way: different steps, different wording, a different t-string expression, or different pins. A case that didn't pass is compared only up to the step where it stopped or took a different path | Add `group_parametrized=False` to `@scenario` so each case becomes its own scenario. For pins that differ, pin the step to one sentence instead |
 | 7 | A `Template` in `@scenario(...)` or `Annotated[..., given(...)]` with [Boolean phrases](step-text.md#boolean-phrases), when a case that passed binds it to anything but a `bool`, or the placeholder has a conversion | Parametrize a Boolean, or drop the phrases and let the column hold the value |
+| 8 | A case with `id=pytest.HIDDEN_PARAM` and a case with `id=''` in the same parametrize. Both have the case ID `''`, which the parameter table names a row by | Give one of them an `id`, or add `group_parametrized=False` to `@scenario` |

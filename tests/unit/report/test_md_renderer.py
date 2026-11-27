@@ -459,14 +459,14 @@ def test_failing_scenario_renders_a_minimal_error() -> None:
                 frames=[
                     TracebackFrame(
                         path='/x/_pytest/runner.py',
-                        lineno=1,
+                        line=1,
                         func='run',
                         code='',
                         is_internal=True,
                     ),
                     TracebackFrame(
                         path='/x/tests/test_shop.py',
-                        lineno=88,
+                        line=88,
                         func='test_sold_out',
                         code='buy(m)',
                         is_internal=False,
@@ -606,7 +606,7 @@ def test_failing_case_renders_its_error_below_the_table() -> None:
                         frames=[
                             TracebackFrame(
                                 path='/x/tests/test_shop.py',
-                                lineno=12,
+                                line=12,
                                 func='test_price',
                                 code='assert 0 == 1',
                                 is_internal=False,
@@ -1095,7 +1095,7 @@ def test_every_other_text_is_literal() -> None:
             frames=[
                 TracebackFrame(
                     path='/x/tests/t.py',
-                    lineno=3,
+                    line=3,
                     func='<module>',
                     code='',
                     is_internal=False,
@@ -1185,7 +1185,7 @@ def test_an_error_line_never_opens_a_block_inside_its_quote(message: str) -> Non
             frames=[
                 TracebackFrame(
                     path='/x/1. a.py',
-                    lineno=3,
+                    line=3,
                     func='f',
                     code='',
                     is_internal=False,

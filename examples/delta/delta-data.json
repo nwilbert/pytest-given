@@ -1,7 +1,7 @@
 {
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/delta-v1.schema.json",
   "metadata": {
-    "timestamp": "2026-11-27T13:54:53.460799+00:00",
+    "timestamp": "2026-11-27T14:59:10.515224+00:00",
     "tools": [
       {
         "role": "builder",
@@ -13,7 +13,7 @@
     "before": {
       "metadata": {
         "project": "delta-example",
-        "timestamp": "2026-11-27T13:54:52.953739+00:00",
+        "timestamp": "2026-11-27T14:59:09.884664+00:00",
         "tools": [
           {
             "role": "language",
@@ -48,7 +48,7 @@
     "after": {
       "metadata": {
         "project": "delta-example",
-        "timestamp": "2026-11-27T13:54:53.256828+00:00",
+        "timestamp": "2026-11-27T14:59:10.265568+00:00",
         "tools": [
           {
             "role": "language",
@@ -260,7 +260,7 @@
         "story_ids": [],
         "pins": null
       },
-      "paired_by": "node-id",
+      "paired_by": "identity",
       "changed_in": [
         "attachments"
       ],
@@ -301,7 +301,7 @@
           "children": [],
           "attachments": [
             {
-              "change": "changed",
+              "change": "modified",
               "before": 0,
               "after": 0,
               "lines": [
@@ -608,7 +608,7 @@
         "story_ids": [],
         "pins": null
       },
-      "paired_by": "node-id",
+      "paired_by": "identity",
       "changed_in": [
         "title",
         "steps",
@@ -1249,7 +1249,7 @@
           "error-handling"
         ],
         "status": "xfailed",
-        "duration_ms": 13,
+        "duration_ms": 19,
         "steps": [
           {
             "phase": "given",
@@ -1417,7 +1417,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": true
+              "custom_id": true,
+              "reason": null
             },
             {
               "id": "debit-card",
@@ -1435,7 +1436,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": true
+              "custom_id": true,
+              "reason": null
             },
             {
               "id": "bank-transfer",
@@ -1453,7 +1455,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": true
+              "custom_id": true,
+              "reason": null
             },
             {
               "id": "gift-card",
@@ -1471,14 +1474,14 @@
                 "frames": [
                   {
                     "path": "test_delta_booking.py",
-                    "lineno": 143,
+                    "line": 143,
                     "func": "test_payment_declined",
                     "code": "    response = submit_payment(payment_method, amount, decline_reason)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
                     "is_internal": false
                   },
                   {
                     "path": "test_delta_booking.py",
-                    "lineno": 114,
+                    "line": 114,
                     "func": "submit_payment",
                     "code": "    raise NotImplementedError('gift cards are not wired into payments yet')",
                     "is_internal": false
@@ -1488,12 +1491,13 @@
                 "causes": [],
                 "further": []
               },
-              "custom_id": true
+              "custom_id": true,
+              "reason": "gift cards are not wired in yet"
             }
           ]
         },
         "error": null,
-        "reason": "gift cards are not wired in yet",
+        "reason": null,
         "source": {
           "relpath": "test_delta_booking.py",
           "line": 118
@@ -1516,7 +1520,7 @@
           "error-handling"
         ],
         "status": "failed",
-        "duration_ms": 13,
+        "duration_ms": 14,
         "steps": [
           {
             "phase": "given",
@@ -1684,7 +1688,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": true
+              "custom_id": true,
+              "reason": null
             },
             {
               "id": "debit-card",
@@ -1702,7 +1707,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": true
+              "custom_id": true,
+              "reason": null
             },
             {
               "id": "gift-card",
@@ -1720,14 +1726,14 @@
                 "frames": [
                   {
                     "path": "test_delta_booking.py",
-                    "lineno": 143,
+                    "line": 143,
                     "func": "test_payment_declined",
                     "code": "    response = submit_payment(payment_method, amount, reason)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
                     "is_internal": false
                   },
                   {
                     "path": "test_delta_booking.py",
-                    "lineno": 120,
+                    "line": 120,
                     "func": "submit_payment",
                     "code": "    raise NotImplementedError('gift cards are not wired into payments yet')",
                     "is_internal": false
@@ -1737,7 +1743,8 @@
                 "causes": [],
                 "further": []
               },
-              "custom_id": true
+              "custom_id": true,
+              "reason": null
             },
             {
               "id": "voucher",
@@ -1755,7 +1762,8 @@
               ],
               "status": "passed",
               "error": null,
-              "custom_id": false
+              "custom_id": false,
+              "reason": null
             }
           ]
         },
@@ -1768,7 +1776,7 @@
         "story_ids": [],
         "pins": null
       },
-      "paired_by": "node-id",
+      "paired_by": "identity",
       "changed_in": [
         "steps",
         "status",

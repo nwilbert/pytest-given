@@ -1,5 +1,7 @@
 # Language-Neutral Report Schema — Design Spec
 
+✅ [spec/language-neutral-schema](https://nwilbert.github.io/pytest-given/dev/examples/self-report.html#tag=spec/language-neutral-schema) (7 ✅)
+
 ## Goal
 
 A recorder for another language or test runner (Jest, JUnit, Go) can write a v1 report that pytest-given renders, cites and compares in a delta, without imitating pytest or Python. The pytest plugin stays one recorder among possible others.
@@ -11,7 +13,7 @@ The rule this design enforces: **no reader of the JSON parses pytest or Python s
 ## Non-goals
 
 - **An extension point** for fields or enum values a recorder adds on its own (`x-` keys, an `extensions` object, open enums). Every object stays `additionalProperties: false` and every enum closed. A later design may add one.
-- **Open attachment content types.** Text and JSON are all a report holds here. Images come with their own spec, [Image attachments](2026-11-27-image-attachments-design.md), which lands after this one. Video, PDFs and other MIME types belong to the extension question.
+- **Open attachment content types.** Text and JSON are all a report holds here. Images come with their own spec, [Image attachments](proposed/2026-11-27-image-attachments-design.md), which lands after this one. Video, PDFs and other MIME types belong to the extension question.
 - **An `xpassed` status.** A non-strict XPASS stays `passed`, a strict one `failed`, as today.
 - **A recorder for any other language.** This design makes one possible. Writing it is separate work.
 - **Reading reports of other schema versions.** As AGENTS.md says, a report of another version is a one-line error.
@@ -47,7 +49,7 @@ A plain (unparametrized) scenario's `id` already is its runner ID, so it has no 
 
 **The case ID and node ID share one object** because they are set together. The schema then rules out a scenario with one and not the other, and a per-case scenario's `case_identity` has the identity fields a `ParameterCase` has. *My call.*
 
-**Case IDs are unique within a table, and a `node_id` names its case by its case ID**, because the delta pairs cases on them and a per-case scenario's identity is its `case_identity.node_id`. A runner's own ID that counts positions would pair the wrong cases once the rows are reordered: JUnit's unique ID ends in `[test-template-invocation:#2]`. One that repeats would make two scenarios one identity: xUnit gives two rows with equal values the same display name. The [JVM](2026-11-22-jvm-integration-design.md) and [.NET](2026-11-10-dotnet-integration-design.md) recorders therefore build their `node_id`s. A recorder makes repeated case IDs unique with a numeric suffix, as pytest does, and reading a report refuses a table whose case IDs repeat. *My call.*
+**Case IDs are unique within a table, and a `node_id` names its case by its case ID**, because the delta pairs cases on them and a per-case scenario's identity is its `case_identity.node_id`. A runner's own ID that counts positions would pair the wrong cases once the rows are reordered: JUnit's unique ID ends in `[test-template-invocation:#2]`. One that repeats would make two scenarios one identity: xUnit gives two rows with equal values the same display name. The [JVM](proposed/2026-11-22-jvm-integration-design.md) and [.NET](proposed/2026-11-10-dotnet-integration-design.md) recorders therefore build their `node_id`s. A recorder makes repeated case IDs unique with a numeric suffix, as pytest does, and reading a report refuses a table whose case IDs repeat. *My call.*
 
 The delta's `CasePair.before` and `after` name a case by its case ID (`ParameterCase.id`), in a new `CaseId` type in place of `NodeId`. Today they hold the full node ID, which `ParameterCase.id` no longer is.
 
@@ -71,7 +73,7 @@ Where the delta compares the titles of two already paired scenarios, it compares
 Each of these reads the new fields instead:
 
 - `delta/build.py`, `delta/table.py` and `delta/suggestions.py`: `node_base`, `case_suffix`, `case_id`, `case_node_id` give way to `id`, `case_identity.id` and the parameter case's `id`. `is_per_case` reads `case_identity is not None`.
-- `grouping/`: cases group on `(id, narration.text)` instead of `(node_base(id), narration.text)`, as the glossary's *Group* row says. Its messages name a case by its `case_identity.id` and the test by its `id`, instead of by `case_suffix` and a function name cut from the node ID. Grouping also runs in `ingest`, on the capture files of the [.NET](2026-11-10-dotnet-integration-design.md), [JVM](2026-11-22-jvm-integration-design.md) and [TypeScript](2026-11-22-typescript-integration-design.md) integrations, so it reads only fields.
+- `grouping/`: cases group on `(id, narration.text)` instead of `(node_base(id), narration.text)`, as the glossary's *Group* row says. Its messages name a case by its `case_identity.id` and the test by its `id`, instead of by `case_suffix` and a function name cut from the node ID. Grouping also runs in `ingest`, on the capture files of the [.NET](proposed/2026-11-10-dotnet-integration-design.md), [JVM](proposed/2026-11-22-jvm-integration-design.md) and [TypeScript](proposed/2026-11-22-typescript-integration-design.md) integrations, so it reads only fields.
 - `citations/targets.py` and `citations/check.py`: a citation naming a case's node ID resolves to its scenario through an index of every `node_id` in the report, not by cutting the tail.
 - `app.js`: `#scenario=<value>` resolves a case's node ID through the same index, written into the page data, and `nodeBase` goes away.
 - `report/md_renderer.py`: the case column and the heading read `case.id` and `scenario.id`.
@@ -98,7 +100,7 @@ A case suggestion is a scenario entry with the before scenario's `id` as `old`, 
 
 `Scenario.slug` is a required string: the value `#scenario=<slug>` addresses the scenario by. The schema requires it to be non-empty and free of the characters a fragment value cannot hold as written (`&`, `=`, `+`, `#`, `%`, whitespace). Reading a report checks that no two scenarios share a slug and refuses one where they do.
 
-The pytest recorder computes slugs as `report/slugs.py` does today, at session finish, after grouping and before writing. The algorithm splits in two. Deriving a slug from a node ID moves into the pytest recorder (`plugin/`), since it parses node IDs. Making slugs unique, by taking more of a scenario's path where two collide, is shared with `ingest`, which makes the slugs of merged captures unique by the same escalation ([.NET integration](2026-11-10-dotnet-integration-design.md)). It lives in a package both entry points import.
+The pytest recorder computes slugs as `report/slugs.py` does today, at session finish, after grouping and before writing. The algorithm splits in two. Deriving a slug from a node ID moves into the pytest recorder (`plugin/`), since it parses node IDs. Making slugs unique, by taking more of a scenario's path where two collide, is shared with `ingest`, which makes the slugs of merged captures unique by the same escalation ([.NET integration](proposed/2026-11-10-dotnet-integration-design.md)). It lives in a package both entry points import.
 
 It runs on each scenario's identity: a per-case scenario's `case_identity.node_id`, so its tail still separates it from its siblings, and any other scenario's new `id`, which for a grouped scenario no longer ends in its first case. That changes no slug except where a grouped scenario's short slug collides with another's. A grouped `tests/a/test_x.py::test_y[1]` beside a plain `tests/b/test_x.py::test_y` gets `x/y[1]` and `x/y` today, and `a/x/y` and `b/x/y` from now on. Every other slug a pytest user's documents hold stays valid. The CHANGELOG's **Breaking.** entry for identity names the collision case.
 
@@ -127,7 +129,7 @@ Readers switch: `shows_repr` reads `literal`, and `boolean_phrases` on the JSON 
 
 Capture, grouping and the lint still need the raw `conversion`, `format_spec` and `expression`: to render a case, to match a hole to a parameter, to check grouping rules 2 and 3, and for the `unused-interpolation` rule. The capture model keeps them, and the written report leaves them out, as `CapturedStep.source` is left out today.
 
-In the capture model, `expression` is `string | null`: the interpolation's source text where the recorder knows it, `null` where it does not. A JavaScript tagged template hands its tag the values without their source text, and the [TypeScript integration](2026-11-22-typescript-integration-design.md) reads it from the call site, which can fail. Grouping treats `null` as an expression that is not a bare name, so a value with no expression that varies between cases is refused under rule 2, and the refusal says the expression is unknown. The [.NET integration](2026-11-10-dotnet-integration-design.md)'s capture file serializes the capture model, so whatever keeps them has to serialize too. *Builder's call:* how the capture model keeps them, whether as capture-only part types or capture-only fields.
+In the capture model, `expression` is `string | null`: the interpolation's source text where the recorder knows it, `null` where it does not. A JavaScript tagged template hands its tag the values without their source text, and the [TypeScript integration](proposed/2026-11-22-typescript-integration-design.md) reads it from the call site, which can fail. Grouping treats `null` as an expression that is not a bare name, so a value with no expression that varies between cases is refused under rule 2, and the refusal says the expression is unknown. The [.NET integration](proposed/2026-11-10-dotnet-integration-design.md)'s capture file serializes the capture model, so whatever keeps them has to serialize too. *Builder's call:* how the capture model keeps them, whether as capture-only part types or capture-only fields.
 
 ## Parameter cells
 
@@ -258,7 +260,7 @@ On branch `multi-language-support`, one commit per point, in this order. Each ru
 6. Suite.
 7. The smaller changes.
 
-**The kept release delta.** `docs/deltas/0.6.0.json` is a v1 delta, so a commit that changes a shape it holds leaves it unreadable, and `self_report` would quietly keep its last HTML. That commit converts the JSON with a scratch script that applies the commit's **Breaking.** entries, as [docs/releasing.md](../../releasing.md) converts an older report, and commits the converted JSON with the HTML `self_report` re-renders from it. The script is not committed. Where the old JSON cannot tell a new value, the converted one keeps what the JSON says: a `failed` stays `failed` even if its setup raised. After each such commit, `self_report` re-renders the delta without printing that it is unreadable.
+**The kept release delta.** `docs/deltas/0.6.0.json` is a v1 delta, so a commit that changes a shape it holds leaves it unreadable, and `self_report` would quietly keep its last HTML. That commit converts the JSON with a scratch script that applies the commit's **Breaking.** entries, as [docs/releasing.md](../releasing.md) converts an older report, and commits the converted JSON with the HTML `self_report` re-renders from it. The script is not committed. Where the old JSON cannot tell a new value, the converted one keeps what the JSON says: a `failed` stays `failed` even if its setup raised. After each such commit, `self_report` re-renders the delta without printing that it is unreadable.
 
 The scenarios this design adds or changes carry the tag `spec/language-neutral-schema`, and this spec cites it once they exist. Rules worth a scenario of their own: a grouped scenario's `id` has no case, a per-case scenario's title gets its case ID from the renderer, a Boolean cell prints `true`/`false` without a phrase, a teardown failure records `error`, a skipped case shows its reason in the parameter table, a suite renders as a tree without splitting, a suggested match reads as a rename-log entry.
 

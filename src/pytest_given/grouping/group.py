@@ -7,11 +7,15 @@ baseline, comparable cases, cells, cases — happens here; the promoting is
 `templatize`'s.
 """
 
-from collections.abc import Iterable
 from dataclasses import replace
 
 from ..model import CapturedScenario, iter_steps, rolled_up_status
-from .checks import check_phrase_values, check_rebound_params, check_same_template
+from .checks import (
+    check_distinct_case_ids,
+    check_phrase_values,
+    check_rebound_params,
+    check_same_template,
+)
 from .columns import ColumnBuilder, narrated_column_order, param_cell_formats
 from .context import build_group
 from .percase import per_case_scenarios
@@ -47,6 +51,7 @@ def _grouped_scenario(
     cases: list[CapturedScenario], param_info: ParamInfo
 ) -> CapturedScenario:
     group = build_group(cases, param_info)
+    check_distinct_case_ids(group)
     check_same_template(group)
     check_rebound_params(group)
     check_phrase_values(group)
@@ -71,11 +76,8 @@ def _grouped_scenario(
     # field added to `Scenario` later cannot go missing here by omission.
     # A grouped scenario names no case of its own: its `id` is the one its
     # cases share, and each case's identity sits in its row.
-    # `error` is dropped because a grouped scenario carries none of its own —
-    # each case's sits in the table. A reason goes only with its status, and
-    # only when every case with that status shares it: the one xfailed or
-    # skipped row of a table is seldom the anchor, and a group that skips or
-    # xfails for more than one reason cannot carry one of them.
+    # `error` and `reason` are dropped because a grouped scenario carries none
+    # of its own: each case's sits in the table.
     status = rolled_up_status(case.status for case in table.cases)
     return replace(
         anchor,
@@ -86,14 +88,5 @@ def _grouped_scenario(
         steps=template_steps,
         parameters=table,
         error=None,
-        reason=_shared_reason(
-            case.reason for case in group.cases if status == case.status
-        ),
+        reason=None,
     )
-
-
-def _shared_reason(reasons: Iterable[str | None]) -> str | None:
-    """The one reason these cases share, or None when they differ — a group
-    cannot speak one case's reason for another."""
-    distinct = set(reasons)
-    return distinct.pop() if len(distinct) == 1 else None

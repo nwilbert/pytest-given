@@ -38,6 +38,7 @@ from pytest_given.model import (
     TracebackFrame,
     avoided_word,
     rolled_up_status,
+    shared_case_reason,
 )
 from tests.unit.citation_reports import term_
 
@@ -80,7 +81,7 @@ def test_error_info_with_frames_and_tail() -> None:
         frames=[
             TracebackFrame(
                 path='tests/test_x.py',
-                lineno=10,
+                line=10,
                 func='test_x',
                 code='    assert 1 == 2',
                 is_internal=False,
@@ -469,6 +470,43 @@ def test_parameter_table_carries_typed_columns() -> None:
     )
     assert [c.kind for c in table.columns] == ['param', 'derived', 'attachment']
     assert len(table.cases[0].values) == len(table.columns)
+
+
+def _reason_table(*cases: tuple[Status, str | None]) -> ParameterTable:
+    return ParameterTable(
+        columns=[ParameterColumn(id='n', name='n', kind='param')],
+        cases=[
+            ParameterCase(
+                id=CaseId(str(index)),
+                node_id=NodeId(f't.py::test_x[{index}]'),
+                values=[str(index)],
+                status=status,
+                reason=reason,
+            )
+            for index, (status, reason) in enumerate(cases)
+        ],
+    )
+
+
+@pytest.mark.parametrize(
+    ('cases', 'shared', 'has_status_column'),
+    [
+        ((('skipped', 'slow'), ('skipped', 'slow')), 'slow', False),
+        ((('skipped', 'slow'), ('skipped', 'flaky')), None, True),
+        ((('skipped', 'slow'), ('skipped', None)), None, True),
+        ((('passed', None), ('skipped', 'slow')), None, True),
+        ((('xfailed', 'planned'), ('skipped', 'slow')), 'planned', True),
+        ((('passed', None), ('passed', None)), None, False),
+    ],
+)
+def test_a_case_reason_shows_beside_the_scenario_status_or_in_its_row(
+    cases: tuple[tuple[Status, str | None], ...],
+    shared: str | None,
+    has_status_column: bool,
+) -> None:
+    table = _reason_table(*cases)
+    assert shared_case_reason(table) == shared
+    assert table.has_status_column == has_status_column
 
 
 def test_attachment_ref_has_no_content_field() -> None:

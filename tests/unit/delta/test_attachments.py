@@ -32,7 +32,7 @@ def test_payloads_pair_by_label_and_unpaired_ones_are_added_or_removed() -> None
     assert align_attachments(before, after, {}) == (
         AttachmentDelta(change='removed', before=0),
         AttachmentDelta(
-            change='changed',
+            change='modified',
             before=1,
             after=0,
             lines=(
@@ -86,7 +86,7 @@ def test_a_repeated_label_pairs_its_changed_attachments_in_order() -> None:
     assert [
         (delta.change, delta.before, delta.after)
         for delta in align_attachments(before, after, {})
-    ] == [('changed', 0, 0), ('equal', 1, 1), ('changed', 2, 2)]
+    ] == [('modified', 0, 0), ('equal', 1, 1), ('modified', 2, 2)]
 
 
 def test_equal_payloads_are_equal_and_carry_no_lines() -> None:
@@ -100,7 +100,7 @@ def test_a_changed_content_type_is_changed() -> None:
         [_payload('doc', '{}', 'json')], [_payload('doc', '{}', 'text')], {}
     ) == (
         AttachmentDelta(
-            change='changed',
+            change='modified',
             before=0,
             after=0,
         ),
@@ -116,12 +116,12 @@ def test_two_pointers_are_equal_when_their_columns_pair() -> None:
     ) == (AttachmentDelta(change='equal', before=0, after=0),)
     assert align_attachments(
         before, after, {ColumnId('log_before'): ColumnId('other')}
-    ) == (AttachmentDelta(change='changed', before=0, after=0),)
+    ) == (AttachmentDelta(change='modified', before=0, after=0),)
 
 
 def test_a_pointer_paired_with_a_payload_is_changed_without_lines() -> None:
     assert align_attachments([_payload('log', 'a')], [_pointer('log', 'log')], {}) == (
-        AttachmentDelta(change='changed', before=0, after=0),
+        AttachmentDelta(change='modified', before=0, after=0),
     )
 
 
@@ -149,7 +149,7 @@ def test_a_similar_line_is_modified_with_its_word_diff() -> None:
     with when(t'the two {pg["Attachment"].l.s} are aligned'):
         (delta,) = align_attachments(before, after, {})
     with then(t'the {pg["Attachment"].l} is changed and its line is modified'):
-        assert delta.change == 'changed'
+        assert delta.change == 'modified'
         assert [(line.change, line.before, line.after) for line in delta.lines] == [
             ('modified', 0, 0)
         ]

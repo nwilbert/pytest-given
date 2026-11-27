@@ -78,7 +78,7 @@ def test_attachment_rows_resolve_each_side():
     after = dataclasses.replace(step('given', 'Pay'), attachments=[new])
     deltas = [
         AttachmentDelta(
-            change='changed',
+            change='modified',
             before=0,
             after=0,
             lines=line_diff(old.content, new.content),
@@ -96,3 +96,21 @@ def test_attachment_rows_resolve_each_side():
     ]
     assert (removed.attachment('before'), removed.attachment('after')) == (gone, None)
     assert removed.rows == ()
+
+
+def test_a_badge_marks_a_modified_attachment_as_changed_and_an_equal_one_not():
+    same = Attachment(label='same', content='x')
+    old, new = (
+        Attachment(label='log', content='a'),
+        Attachment(label='log', content='b'),
+    )
+    before = dataclasses.replace(step('given', 'Pay'), attachments=[same, old])
+    after = dataclasses.replace(step('given', 'Pay'), attachments=[same, new])
+    deltas = [
+        AttachmentDelta(change='equal', before=0, after=0),
+        AttachmentDelta(change='modified', before=1, after=1),
+    ]
+    assert [row.mark for row in attachment_rows(deltas, before, after)] == [
+        None,
+        'changed',
+    ]

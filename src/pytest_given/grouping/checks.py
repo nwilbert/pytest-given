@@ -1,4 +1,4 @@
-"""The seven authoring forms that would make a grouped tree lie about its cases,
+"""The eight authoring forms that would make a grouped tree lie about its cases,
 and how two cases' trees are compared to find them.
 
 Each raises `PytestGivenError` rather than reporting a finding the way lint
@@ -37,6 +37,29 @@ from ..model import (
 )
 from .context import Format, Group, PartSite
 from .raw_params import RawParamValue, case_key
+
+
+def check_distinct_case_ids(group: Group) -> None:
+    """Rule 8: two cases sharing a case ID, which names a table row.
+
+    pytest keeps them apart in one case only: a `HIDDEN_PARAM` case and an
+    `id=''` one both have the case ID `''`.
+    """
+    seen: dict[str, CapturedScenario] = {}
+    for case in group.cases:
+        assert case.case_identity is not None
+        first = seen.setdefault(case.case_identity.id, case)
+        if first is case:
+            continue
+        assert first.case_identity is not None
+        raise _grouping_error(
+            group,
+            f'cases {first.case_identity.node_id!r} and '
+            f'{case.case_identity.node_id!r} share the case ID '
+            f'{case.case_identity.id!r}, which names a row of the parameter '
+            f'table. Give one of them an id, or use @scenario(..., '
+            f'group_parametrized=False) to emit one scenario per case.',
+        )
 
 
 def check_same_template(group: Group) -> None:

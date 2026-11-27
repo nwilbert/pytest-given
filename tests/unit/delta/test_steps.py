@@ -173,7 +173,7 @@ def test_an_equal_step_carries_its_changed_attachment() -> None:
     assert _changes(deltas) == ['equal']
     assert deltas[0].attachments == (
         AttachmentDelta(
-            change='changed',
+            change='modified',
             before=0,
             after=0,
             lines=(

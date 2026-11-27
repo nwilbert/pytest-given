@@ -19,7 +19,7 @@ To render it from a saved JSON report instead, without running the tests, use th
 - **The line below it** points at the test as `file.py:line::test_name`, then lists the scenario's tags and any skip or xfail reason. The examples are rendered with `given_md_lines = false`, so their anchors carry no line (see [Diffs](#diffs)).
 - **Steps** are a list, each led by its phase in bold. Steps recorded inside another step, like those of a helper function, are nested under it. A [term ref](guide/glossary.md) shows in guillemets, like `«room»`.
 - **Attachments** follow their step after a 📎. A short one sits on the same line, and a longer one goes in a code block below it.
-- **A parametrized scenario** narrates its cases once, with `{placeholders}` where they differ, and then a parameter table. The table leads with a case ID column only when some case has a custom ID. It ends with a status column only when the cases differ in status. A failed case's error and any attachment too long for its cell follow the table, keyed by the row.
+- **A parametrized scenario** narrates its cases once, with `{placeholders}` where they differ, and then a parameter table. The table leads with a case ID column only when some case has a custom ID. It ends with a status column only when the cases differ in status or in their skip or xfail reasons, and a case's reason follows its status there. A failed case's error and any attachment too long for its cell follow the table, keyed by the row.
 - **An error** is a quote: the first line of the message, then the innermost frame of your code.
 
 The Markdown report holds only scenarios. The glossary and the domain stories appear in the HTML report and the JSON, along with source links and full tracebacks.

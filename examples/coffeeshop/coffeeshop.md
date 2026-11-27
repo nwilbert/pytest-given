@@ -48,7 +48,7 @@
 | a-euro-short | 1 | false | ✓ |
 | 2-True | 2 | true | ✓ |
 | 3-True | 3 | true | ✓ |
-| happy-hour | 1.5 | true | ⊗ |
+| happy-hour | 1.5 | true | ⊗ expected failure: happy-hour pricing not implemented yet |
 
 - **happy-hour** — expected failure:
     > assert False == True

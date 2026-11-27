@@ -22,7 +22,7 @@ receives a hole's value without its source text, and the runners load TypeScript
 different transform pipelines. This design reads the source text at run time instead, from the
 call site, the way Jest's and Vitest's inline snapshots find the call they rewrite.
 
-It builds on the [language-neutral report schema](2026-11-22-language-neutral-schema-design.md),
+It builds on the [language-neutral report schema](../2026-11-22-language-neutral-schema-design.md),
 which lands first. Checking that schema against JavaScript's runners found four gaps, which that
 spec now closes (see [What this asks of the schema](#what-this-asks-of-the-schema)).
 
@@ -497,10 +497,10 @@ Whether Vitest and Jest tell a hook's error from the body's is spike 2. Where th
 status is `failed`.
 
 A test the runner retried records its last attempt, by the schema spec's rule for
-[retries](2026-11-22-language-neutral-schema-design.md#statuses): a Playwright test that failed
+[retries](../2026-11-22-language-neutral-schema-design.md#statuses): a Playwright test that failed
 once and passed on its retry is `passed`, with the retry's steps. Soft assertions (`expect.soft`)
 that failed record the first as the error and the rest as its
-[further errors](2026-11-22-language-neutral-schema-design.md#further-errors).
+[further errors](../2026-11-22-language-neutral-schema-design.md#further-errors).
 
 ### Tracebacks
 

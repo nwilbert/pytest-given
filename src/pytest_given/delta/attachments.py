@@ -135,12 +135,12 @@ def _paired(
         and before.content != after.content
     ):
         return AttachmentDelta(
-            change='changed',
+            change='modified',
             before=before_index,
             after=after_index,
             lines=line_diff(before.content, after.content),
         )
-    return AttachmentDelta(change='changed', before=before_index, after=after_index)
+    return AttachmentDelta(change='modified', before=before_index, after=after_index)
 
 
 def _unchanged(

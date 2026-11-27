@@ -107,6 +107,7 @@ class ColumnBuilder:
             status=case.status,
             error=case.error,
             custom_id=node_id in custom,
+            reason=case.reason,
         )
 
     def derived(self, name: str, cells: Mapping[NodeId, CellValue]) -> ParameterColumn:

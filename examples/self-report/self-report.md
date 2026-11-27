@@ -1371,6 +1371,13 @@
 - **then** the run names the slot, the test and the type of the value
 - **then** no «report» is written
 
+## ✓ Two «cases» sharing a «case ID» in one «parameter table» are refused
+`tests/integration/test_plugin.py::test_a_hidden_and_an_empty_case_id_in_one_table_are_refused` · parametrization, validation
+
+- **given** a parametrize with a hidden «case» and one whose id is empty, both «case IDs» empty
+- **when** the suite runs
+- **then** the «grouping» is refused, naming both «node IDs» and the fixes
+
 ## ✓ A «markdown glossary»'s «kindless» «terms» reach the «report» with the kinds the run infers
 `tests/integration/test_plugin_file_glossary.py::test_file_glossary_kinds_resolved_in_report`
 
@@ -3784,8 +3791,9 @@
 
 - **given** a «per-case scenario» t.py::test_stay of case 2-nights removed, and one of case two-nights added with the same steps, beside a plain scenario added with them too
 - **when** the delta is built
-- **then** it suggests a \[\[scenario\]\] entry on the scenario's id, with no new id and the case renamed in cases, to copy into the rename log as it is
+- **then** it suggests a \[\[scenario\]\] entry on the scenario's id, with no new id and the case renamed in cases
 - **then** the plain scenario is no candidate, as no entry turns a per-case scenario into one
+- **then** copied into the rename log as it is, the entry pairs the two cases, leaving the plain scenario the only change and nothing to suggest
 
 ## ✓ An added column keeps the «parameter table» paired case by case
 `tests/unit/delta/test_table.py::test_an_added_column_keeps_the_table_paired_case_by_case` · delta, parametrization, spec/delta-report
@@ -3853,12 +3861,12 @@
 | skipped, passed | passed | None |
 | skipped, skipped | skipped | None |
 
-## ✓ A «parametrized scenario» carries a skip or xfail reason only when its «cases» all give it · 4 cases
-`tests/unit/grouping/test_grouping.py::test_a_group_carries_a_reason_only_its_cases_share` · parametrization
+## ✓ A «parametrized scenario» shows a skip or xfail reason beside its status only when its «cases» all give it · 4 cases
+`tests/unit/grouping/test_grouping.py::test_a_group_shows_a_reason_only_its_cases_share` · parametrization
 
 - **given** two {status} «cases», one saying {first} and one saying {second}
 - **when** the «cases» are «grouped»
-- **then** the «parametrized scenario» is {status}, with the reason {shared}
+- **then** the «parametrized scenario» is {status}, showing the reason {shared} beside it
 
 | case ID | status | first | second | shared |
 |---|---|---|---|---|
@@ -3866,6 +3874,14 @@
 | skipped-shared | skipped | needs a database | needs a database | needs a database |
 | xfailed-different | xfailed | flaky | slow | None |
 | xfailed-shared | xfailed | flaky | flaky | flaky |
+
+## ✓ A skipped «case» shows its reason in the «parameter table»
+`tests/unit/grouping/test_grouping.py::test_skipped_case_shows_its_reason_in_the_parameter_table` · parametrization, spec/language-neutral-schema
+
+- **given** a passed «case» and one skipped for the reason "needs a grinder"
+- **when** the «cases» are «grouped»
+- **then** the skipped «case» holds the reason, and the grouped «scenario» holds none of its own
+- **then** the Markdown report's row of the skipped «case» reads "skipped: needs a grinder"
 
 ## ✓ A «parametrized scenario» keeps its place among the «scenarios» around it
 `tests/unit/grouping/test_grouping.py::test_group_parametrized_keeps_source_order` · parametrization
@@ -4593,9 +4609,9 @@
 ## ✓ A «suite» renders as a tree of its own segments, never split
 `tests/unit/report/test_html_renderer.py::test_suite_renders_as_tree_without_splitting` · spec/language-neutral-schema
 
-- **given** a «scenario» whose «suite» names a file and a describe block
+- **given** a «scenario» whose «suite» names a folder, a file whose name holds dots, and a describe block
 - **when** the page data is built
-- **then** it carries exactly those three segments, and a chip joins them
+- **then** it carries exactly those three segments, joined by › in its text
 
 ## ✓ A «report» without «scenarios» leaves out the Scenarios tab and opens on its «glossary»
 `tests/unit/report/test_html_renderer.py::test_a_report_without_scenarios_opens_on_its_glossary`
@@ -4813,14 +4829,14 @@
           "frames": [
             {
               "path": "/x/_pytest/runner.py",
-              "lineno": 1,
+              "line": 1,
               "func": "run",
               "code": "",
               "is_internal": true
             },
             {
               "path": "/x/tests/test_shop.py",
-              "lineno": 88,
+              "line": 88,
               "func": "test_sold_out",
               "code": "buy(m)",
               "is_internal": false

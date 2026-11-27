@@ -2,7 +2,7 @@
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json",
   "metadata": {
     "project": "pytest-given",
-    "timestamp": "2026-11-27T13:55:00.078241+00:00",
+    "timestamp": "2026-11-27T15:03:56.797065+00:00",
     "tools": [
       {
         "role": "language",
@@ -20,7 +20,7 @@
         "version": "0.6.0"
       }
     ],
-    "commit_sha": "0d11f7bb633248219f907376e35c35b893dd32b9",
+    "commit_sha": "bbc94d2cf678bf9f29bc3f66d509a93c2be995b3",
     "title": "pytest-given Self-Report",
     "report_url": "https://nwilbert.github.io/pytest-given/dev/examples/self-report.html",
     "kind": "report",
@@ -55,7 +55,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 64,
+      "duration_ms": 61,
       "steps": [
         {
           "phase": "given",
@@ -225,7 +225,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "delta missing.json after.json",
@@ -235,7 +236,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "citations check doc.md --report missing.json",
@@ -245,7 +247,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "skills install --dest taken.txt",
@@ -255,7 +258,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -488,7 +492,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "not JSON",
@@ -498,7 +503,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -534,7 +540,7 @@
       "slug": "cli/cli_glossary_only_renders_just_the_glossary",
       "tags": [],
       "status": "passed",
-      "duration_ms": 52,
+      "duration_ms": 49,
       "steps": [
         {
           "phase": "given",
@@ -678,7 +684,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 7,
+      "duration_ms": 6,
       "steps": [
         {
           "phase": "given",
@@ -863,7 +869,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "check-stale-readable-1-False",
@@ -882,7 +889,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "update-stale-readable-0-True",
@@ -901,7 +909,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "update-of a gone scenario-readable-1-True",
@@ -920,7 +929,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "update-stale-unreadable-2-False",
@@ -939,7 +949,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -1668,7 +1679,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 156,
+      "duration_ms": 146,
       "steps": [
         {
           "phase": "given",
@@ -1804,7 +1815,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "Pay by credit card-1",
@@ -1815,7 +1827,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -1846,7 +1859,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 71,
+      "duration_ms": 66,
       "steps": [
         {
           "phase": "given",
@@ -1940,7 +1953,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 150,
+      "duration_ms": 132,
       "steps": [
         {
           "phase": "given",
@@ -2059,7 +2072,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 70,
+      "duration_ms": 66,
       "steps": [
         {
           "phase": "given",
@@ -2178,7 +2191,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 97,
+      "duration_ms": 90,
       "steps": [
         {
           "phase": "given",
@@ -2308,7 +2321,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 156,
+      "duration_ms": 153,
       "steps": [
         {
           "phase": "given",
@@ -2412,7 +2425,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "True-next",
@@ -2423,7 +2437,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -2469,7 +2484,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 134,
+      "duration_ms": 136,
       "steps": [
         {
           "phase": "given",
@@ -2562,7 +2577,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "extra_args1-Shop changes for v2",
@@ -2573,7 +2589,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -2713,7 +2730,7 @@
       "slug": "plugin/a_scenario_reaches_the_report_with_its_tags_and_term_refs",
       "tags": [],
       "status": "passed",
-      "duration_ms": 25,
+      "duration_ms": 27,
       "steps": [
         {
           "phase": "given",
@@ -2895,7 +2912,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 23,
+      "duration_ms": 24,
       "steps": [
         {
           "phase": "given",
@@ -2981,7 +2998,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 40,
+      "duration_ms": 41,
       "steps": [
         {
           "phase": "given",
@@ -3077,7 +3094,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 35,
+      "duration_ms": 34,
       "steps": [
         {
           "phase": "given",
@@ -3255,7 +3272,7 @@
       "slug": "plugin/unannotated_test_not_in_report",
       "tags": [],
       "status": "passed",
-      "duration_ms": 23,
+      "duration_ms": 24,
       "steps": [
         {
           "phase": "given",
@@ -3364,7 +3381,7 @@
       "slug": "plugin/step_fixture_appears_as_given_step",
       "tags": [],
       "status": "passed",
-      "duration_ms": 24,
+      "duration_ms": 23,
       "steps": [
         {
           "phase": "given",
@@ -3493,7 +3510,7 @@
       "slug": "plugin/a_scenario_is_timed_from_past_its_step_fixture_setup",
       "tags": [],
       "status": "passed",
-      "duration_ms": 540,
+      "duration_ms": 539,
       "steps": [
         {
           "phase": "given",
@@ -3620,7 +3637,7 @@
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 36,
+      "duration_ms": 34,
       "steps": [
         {
           "phase": "given",
@@ -3804,7 +3821,7 @@
         "spec/parameter-table-case-ids"
       ],
       "status": "passed",
-      "duration_ms": 55,
+      "duration_ms": 56,
       "steps": [
         {
           "phase": "given",
@@ -3940,7 +3957,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "(20, False)-omitted",
@@ -3951,7 +3969,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -3992,7 +4011,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 15,
+      "duration_ms": 16,
       "steps": [
         {
           "phase": "given",
@@ -4272,7 +4291,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": true
+            "custom_id": true,
+            "reason": null
           },
           {
             "id": "unknown-variable",
@@ -4283,7 +4303,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": true
+            "custom_id": true,
+            "reason": null
           }
         ]
       },
@@ -4521,7 +4542,7 @@
         "spec/language-neutral-schema"
       ],
       "status": "passed",
-      "duration_ms": 25,
+      "duration_ms": 26,
       "steps": [
         {
           "phase": "given",
@@ -4744,7 +4765,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "attachment",
@@ -4759,7 +4781,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -4789,7 +4812,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 34,
+      "duration_ms": 35,
       "steps": [
         {
           "phase": "given",
@@ -4868,7 +4891,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "then",
@@ -4883,7 +4907,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -4922,7 +4947,7 @@
       "slug": "plugin/marked_expected_failure_is_xfailed",
       "tags": [],
       "status": "passed",
-      "duration_ms": 25,
+      "duration_ms": 26,
       "steps": [
         {
           "phase": "given",
@@ -5056,7 +5081,7 @@
         "spec/definition-refs"
       ],
       "status": "passed",
-      "duration_ms": 24,
+      "duration_ms": 25,
       "steps": [
         {
           "phase": "given",
@@ -5156,7 +5181,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 2494
+        "line": 2498
       },
       "story_ids": [],
       "pins": null
@@ -5228,7 +5253,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 2628
+        "line": 2632
       },
       "story_ids": [],
       "pins": null
@@ -5263,7 +5288,7 @@
       "slug": "plugin/scenario_matched_against_two_stories",
       "tags": [],
       "status": "passed",
-      "duration_ms": 25,
+      "duration_ms": 26,
       "steps": [
         {
           "phase": "given",
@@ -5390,7 +5415,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 2796
+        "line": 2800
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -5522,7 +5547,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 2868
+        "line": 2872
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -5566,7 +5591,7 @@
       "slug": "plugin/a_pinned_scenario_still_counts_its_step_pins",
       "tags": [],
       "status": "passed",
-      "duration_ms": 25,
+      "duration_ms": 23,
       "steps": [
         {
           "phase": "given",
@@ -5661,7 +5686,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 2906
+        "line": 2910
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -5810,7 +5835,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 2952
+        "line": 2956
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -5857,7 +5882,7 @@
       "slug": "plugin/a_wide_fixture_pin_counts_in_every_scenario_it_reaches",
       "tags": [],
       "status": "passed",
-      "duration_ms": 25,
+      "duration_ms": 26,
       "steps": [
         {
           "phase": "given",
@@ -5952,7 +5977,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 2993
+        "line": 2997
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -6095,7 +6120,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3055
+        "line": 3059
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -6142,7 +6167,7 @@
       "slug": "plugin/a_given_annotation_retells_the_step_fixture_pins",
       "tags": [],
       "status": "passed",
-      "duration_ms": 71,
+      "duration_ms": 75,
       "steps": [
         {
           "phase": "given",
@@ -6298,7 +6323,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": true
+            "custom_id": true,
+            "reason": null
           },
           {
             "id": "empty-clears",
@@ -6314,7 +6340,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": true
+            "custom_id": true,
+            "reason": null
           },
           {
             "id": "list-replaces",
@@ -6330,7 +6357,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": true
+            "custom_id": true,
+            "reason": null
           }
         ]
       },
@@ -6338,7 +6366,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3095
+        "line": 3099
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -6366,7 +6394,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 276,
+      "duration_ms": 274,
       "steps": [
         {
           "phase": "given",
@@ -6451,7 +6479,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3258
+        "line": 3262
       },
       "story_ids": [],
       "pins": null
@@ -6493,7 +6521,7 @@
       "slug": "plugin/glossary_in_a_test_module_is_discovered_without_a_story",
       "tags": [],
       "status": "passed",
-      "duration_ms": 29,
+      "duration_ms": 25,
       "steps": [
         {
           "phase": "given",
@@ -6573,7 +6601,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3365
+        "line": 3369
       },
       "story_ids": [],
       "pins": null
@@ -6608,7 +6636,7 @@
       "slug": "plugin/a_glossary_constructed_in_a_test_does_not_count",
       "tags": [],
       "status": "passed",
-      "duration_ms": 22,
+      "duration_ms": 24,
       "steps": [
         {
           "phase": "given",
@@ -6681,7 +6709,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3396
+        "line": 3400
       },
       "story_ids": [],
       "pins": null
@@ -6789,7 +6817,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3432
+        "line": 3436
       },
       "story_ids": [],
       "pins": null
@@ -6834,7 +6862,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 82,
+      "duration_ms": 81,
       "steps": [
         {
           "phase": "given",
@@ -6929,7 +6957,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3688
+        "line": 3692
       },
       "story_ids": [],
       "pins": null
@@ -7079,7 +7107,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": true
+            "custom_id": true,
+            "reason": null
           },
           {
             "id": "attribute",
@@ -7095,7 +7124,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": true
+            "custom_id": true,
+            "reason": null
           }
         ]
       },
@@ -7103,7 +7133,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3730
+        "line": 3734
       },
       "story_ids": [],
       "pins": null
@@ -7200,7 +7230,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3848
+        "line": 3852
       },
       "story_ids": [],
       "pins": null
@@ -7231,7 +7261,7 @@
       "slug": "plugin/given_md_prints_fenced_block",
       "tags": [],
       "status": "passed",
-      "duration_ms": 24,
+      "duration_ms": 23,
       "steps": [
         {
           "phase": "given",
@@ -7280,7 +7310,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3861
+        "line": 3865
       },
       "story_ids": [],
       "pins": null
@@ -7313,7 +7343,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 111,
+      "duration_ms": 114,
       "steps": [
         {
           "phase": "given",
@@ -7429,7 +7459,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "--setup-only-a --setup-only run stops before the tests",
@@ -7440,7 +7471,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "--setup-plan-a --setup-plan run plans setup but runs no tests",
@@ -7451,7 +7483,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -7459,7 +7492,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3884
+        "line": 3888
       },
       "story_ids": [],
       "pins": null
@@ -7497,7 +7530,7 @@
       "slug": "plugin/given_md_lines_ini_drops_the_anchor_line",
       "tags": [],
       "status": "passed",
-      "duration_ms": 22,
+      "duration_ms": 23,
       "steps": [
         {
           "phase": "given",
@@ -7549,7 +7582,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3956
+        "line": 3960
       },
       "story_ids": [],
       "pins": null
@@ -7587,7 +7620,7 @@
       "slug": "plugin/given_md_source_shows_the_test_function",
       "tags": [],
       "status": "passed",
-      "duration_ms": 25,
+      "duration_ms": 28,
       "steps": [
         {
           "phase": "given",
@@ -7653,7 +7686,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3993
+        "line": 3997
       },
       "story_ids": [],
       "pins": null
@@ -7681,7 +7714,7 @@
       "slug": "plugin/given_html_alone_writes_no_json",
       "tags": [],
       "status": "passed",
-      "duration_ms": 107,
+      "duration_ms": 106,
       "steps": [
         {
           "phase": "given",
@@ -7741,7 +7774,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4025
+        "line": 4029
       },
       "story_ids": [],
       "pins": null
@@ -7831,7 +7864,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4045
+        "line": 4049
       },
       "story_ids": [],
       "pins": null
@@ -7920,7 +7953,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4078
+        "line": 4082
       },
       "story_ids": [],
       "pins": null
@@ -8022,7 +8055,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4110
+        "line": 4114
       },
       "story_ids": [],
       "pins": null
@@ -8128,7 +8161,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4249
+        "line": 4253
       },
       "story_ids": [],
       "pins": null
@@ -8159,7 +8192,7 @@
       "slug": "plugin/md_on_stdout_is_utf8_on_a_codepage_console",
       "tags": [],
       "status": "passed",
-      "duration_ms": 300,
+      "duration_ms": 299,
       "steps": [
         {
           "phase": "given",
@@ -8211,7 +8244,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4297
+        "line": 4301
       },
       "story_ids": [],
       "pins": null
@@ -8307,7 +8340,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4314
+        "line": 4318
       },
       "story_ids": [],
       "pins": null
@@ -8358,7 +8391,7 @@
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 25,
+      "duration_ms": 24,
       "steps": [
         {
           "phase": "given",
@@ -8479,7 +8512,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4367
+        "line": 4371
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -8569,7 +8602,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4455
+        "line": 4459
       },
       "story_ids": [],
       "pins": null
@@ -8694,7 +8727,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4505
+        "line": 4509
       },
       "story_ids": [],
       "pins": null
@@ -8738,7 +8771,7 @@
         "spec/boolean-phrases"
       ],
       "status": "passed",
-      "duration_ms": 29,
+      "duration_ms": 28,
       "steps": [
         {
           "phase": "given",
@@ -8857,7 +8890,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4590
+        "line": 4594
       },
       "story_ids": [],
       "pins": null
@@ -8905,7 +8938,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 33,
+      "duration_ms": 32,
       "steps": [
         {
           "phase": "given",
@@ -9014,7 +9047,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4625
+        "line": 4629
       },
       "story_ids": [],
       "pins": null
@@ -9048,7 +9081,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 16,
+      "duration_ms": 15,
       "steps": [
         {
           "phase": "given",
@@ -9128,7 +9161,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4682
+        "line": 4686
       },
       "story_ids": [],
       "pins": null
@@ -9180,7 +9213,7 @@
       "slug": "plugin_file_glossary/file_glossary_kinds_resolved_in_report",
       "tags": [],
       "status": "passed",
-      "duration_ms": 300,
+      "duration_ms": 303,
       "steps": [
         {
           "phase": "given",
@@ -9358,7 +9391,7 @@
         "spec/glossary-sections"
       ],
       "status": "passed",
-      "duration_ms": 357,
+      "duration_ms": 354,
       "steps": [
         {
           "phase": "given",
@@ -9550,7 +9583,7 @@
       "slug": "plugin_lint/disabled_by_default_records_no_sources_and_reports_nothing",
       "tags": [],
       "status": "passed",
-      "duration_ms": 16,
+      "duration_ms": 15,
       "steps": [
         {
           "phase": "given",
@@ -9654,7 +9687,7 @@
       "slug": "plugin_lint/enabled_error_finding_fails_the_run",
       "tags": [],
       "status": "passed",
-      "duration_ms": 15,
+      "duration_ms": 14,
       "steps": [
         {
           "phase": "given",
@@ -9761,7 +9794,7 @@
       "slug": "plugin_lint/enabled_clean_suite_exits_zero_and_captures_sources",
       "tags": [],
       "status": "passed",
-      "duration_ms": 14,
+      "duration_ms": 15,
       "steps": [
         {
           "phase": "given",
@@ -9883,7 +9916,7 @@
       "slug": "plugin_lint/warn_override_prints_but_does_not_fail",
       "tags": [],
       "status": "passed",
-      "duration_ms": 14,
+      "duration_ms": 15,
       "steps": [
         {
           "phase": "given",
@@ -10014,7 +10047,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 60,
+      "duration_ms": 59,
       "steps": [
         {
           "phase": "given",
@@ -10161,7 +10194,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "a flawed step-*::test_empty_given-suppressed",
@@ -10178,7 +10212,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "a flawed step-empty-step: *::test_empty_given-suppressed",
@@ -10195,7 +10230,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "a clean step-*::test_nothing-stale",
@@ -10212,7 +10248,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -10465,7 +10502,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 74,
+      "duration_ms": 75,
       "steps": [
         {
           "phase": "given",
@@ -10557,7 +10594,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 44,
+      "duration_ms": 41,
       "steps": [
         {
           "phase": "given",
@@ -10636,7 +10673,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": true
+            "custom_id": true,
+            "reason": null
           },
           {
             "id": "loadfile",
@@ -10647,7 +10685,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "neither",
@@ -10658,7 +10697,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": true
+            "custom_id": true,
+            "reason": null
           }
         ]
       },
@@ -10770,7 +10810,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": true
+            "custom_id": true,
+            "reason": null
           },
           {
             "id": "worksteal",
@@ -10780,7 +10821,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": true
+            "custom_id": true,
+            "reason": null
           },
           {
             "id": "distload",
@@ -10790,7 +10832,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": true
+            "custom_id": true,
+            "reason": null
           }
         ]
       },
@@ -10859,7 +10902,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 437,
+      "duration_ms": 439,
       "steps": [
         {
           "phase": "given",
@@ -13720,7 +13763,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "a header but no data rows-bad.md: the glossary file's Markdown table has no data rows",
@@ -13736,7 +13780,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "no Term column-bad.md: column 'Term'",
@@ -13752,7 +13797,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -13921,7 +13967,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "False-refused",
@@ -13937,7 +13984,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -14778,7 +14826,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "Order received-order-received",
@@ -14789,7 +14838,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "  Work Object  -work-object",
@@ -14800,7 +14850,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "do_the_thing-do-the-thing",
@@ -14811,7 +14862,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "Buy / sell-buy-sell",
@@ -14822,7 +14874,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "Guest #1-guest-1",
@@ -14833,7 +14886,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "caf\\xe9-caf",
@@ -14844,7 +14898,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "booking system-booking-system",
@@ -14855,7 +14910,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -14971,7 +15027,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "   ",
@@ -14981,7 +15038,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "",
@@ -14991,7 +15049,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "###",
@@ -15001,7 +15060,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -15481,7 +15541,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "False-refused",
@@ -15492,7 +15553,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -15930,7 +15992,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "LLM Call-LLM call",
@@ -15941,7 +16004,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "Check-In-check-in",
@@ -15952,7 +16016,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "Plan B-plan B",
@@ -15963,7 +16028,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "E-Mail-e-mail",
@@ -15974,7 +16040,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "LLM-Based Search-LLM-based search",
@@ -15985,7 +16052,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "iPhone-iPhone",
@@ -15996,7 +16064,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "McDonald-McDonald",
@@ -16007,7 +16076,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -16177,7 +16247,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "Room-l.s-rooms",
@@ -16189,7 +16260,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "Room-s.l-rooms",
@@ -16201,7 +16273,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "Box-l.s-boxes",
@@ -16213,7 +16286,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "Category-l.s-categories",
@@ -16225,7 +16299,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "API Key-l.s-API keys",
@@ -16237,7 +16312,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "API-s-APIs",
@@ -16249,7 +16325,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "book-s-books",
@@ -16261,7 +16338,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -16838,7 +16916,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "verb-activity",
@@ -16849,7 +16928,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "noun-object",
@@ -16860,7 +16940,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "actor, noun-actor",
@@ -16871,7 +16952,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -17045,7 +17127,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "verb, noun",
@@ -17055,7 +17138,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -17255,7 +17339,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "activity-actor-refused",
@@ -17267,7 +17352,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "object-actor-refused",
@@ -17279,7 +17365,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "actor-verb-refused",
@@ -17291,7 +17378,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "activity-verb-kept",
@@ -17303,7 +17391,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "object-verb-refused",
@@ -17315,7 +17404,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "actor-noun-kept",
@@ -17327,7 +17417,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "activity-noun-refused",
@@ -17339,7 +17430,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "object-noun-kept",
@@ -17351,7 +17443,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -18345,7 +18438,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "one pipe table-columns1-column 'Nope' not found",
@@ -18362,7 +18456,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "one pipe table-columns2-column index 5 is out of range",
@@ -18379,7 +18474,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -18514,7 +18610,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "a table in an indented code block-rows1",
@@ -18530,7 +18627,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "a separator row narrower than its header-rows2",
@@ -18546,7 +18644,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "a data row narrower than its header-rows3",
@@ -18562,7 +18661,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "a table in a fenced code block-rows4",
@@ -18578,7 +18678,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "a pipe line with no separator row-rows5",
@@ -18594,7 +18695,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -18737,7 +18839,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "term-*Step*-Step",
@@ -18749,7 +18852,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "term-`given`-given",
@@ -18761,7 +18865,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "term-work_object-work_object",
@@ -18773,7 +18878,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "term-`a*b*c`-a*b*c",
@@ -18785,7 +18891,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "term-__Scenario__-__Scenario__",
@@ -18797,7 +18904,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "kind-**Actor**-Actor",
@@ -18809,7 +18917,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "kind-`activity`-activity",
@@ -18821,7 +18930,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -19614,7 +19724,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "given-refused",
@@ -19625,7 +19736,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "then-refused",
@@ -19636,7 +19748,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -19853,7 +19966,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "t-string",
@@ -19863,7 +19977,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "not-a-string",
@@ -19873,7 +19988,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -20004,7 +20120,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "when",
@@ -20014,7 +20131,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "then",
@@ -20024,7 +20142,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -20165,7 +20284,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "cancel",
@@ -20175,7 +20295,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "written2",
@@ -20185,7 +20306,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -20913,7 +21035,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "actor-1-refused",
@@ -20925,7 +21048,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "actor-2-accepted",
@@ -20937,7 +21061,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "object-0-refused",
@@ -20949,7 +21074,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "object-1-refused",
@@ -20961,7 +21087,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "object-2-accepted",
@@ -20973,7 +21100,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "activity-0-refused",
@@ -20985,7 +21113,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "activity-1-accepted",
@@ -20997,7 +21126,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "activity-2-refused",
@@ -21009,7 +21139,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "None-0-accepted",
@@ -21021,7 +21152,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "None-1-accepted",
@@ -21033,7 +21165,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "None-2-accepted",
@@ -21045,7 +21178,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -21225,7 +21359,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "1",
@@ -21235,7 +21370,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "2",
@@ -21245,7 +21381,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -22874,7 +23011,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": " cancel",
@@ -22884,7 +23022,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "cancel ",
@@ -22894,7 +23033,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -23742,7 +23882,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": true
+            "custom_id": true,
+            "reason": null
           },
           {
             "id": "indexing",
@@ -23752,7 +23893,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": true
+            "custom_id": true,
+            "reason": null
           },
           {
             "id": "expression",
@@ -23762,7 +23904,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": true
+            "custom_id": true,
+            "reason": null
           }
         ]
       },
@@ -24072,7 +24215,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "Guest-Alice-guest-Alice",
@@ -24085,7 +24229,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "Room-None-room-Room",
@@ -24098,7 +24243,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "Room-Deluxe Suite-room-Deluxe Suite",
@@ -24111,7 +24257,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "search-None-search-search",
@@ -24124,7 +24271,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "search-searches for-search-searches for",
@@ -24137,7 +24285,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -25288,7 +25437,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 0,
       "steps": [
         {
           "phase": "given",
@@ -25612,7 +25761,7 @@
         "spec/citations-list"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 3,
       "steps": [
         {
           "phase": "given",
@@ -25737,7 +25886,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "[paying](https://example.org/report.html#scenario=t.py::test_pay)-True",
@@ -25748,7 +25898,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "\\u2705 [Refund](https://example.org/report.html#scenario=t.py::test_refund)-False",
@@ -25759,7 +25910,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "\\u2705 [checkout/card](https://example.org/report.html#tag=checkout/card) (1 \\u2705)-True",
@@ -25770,7 +25922,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "\\u2705 [checkout](https://example.org/report.html#tag=checkout) (2 \\u2705)-True",
@@ -25781,7 +25934,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "\\u2705 [checkout/refund](https://example.org/report.html#tag=checkout/refund) (1 \\u2705)-False",
@@ -25792,7 +25946,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "\\u2705 [s](https://example.org/report.html#view=stories&story=s) (1 \\u2705)-True",
@@ -25803,7 +25958,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "\\u2705 [Gone](https://example.org/report.html#scenario=t.py::test_gone)-True",
@@ -25814,7 +25970,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "\\u2705 [search](https://example.org/report.html#q=pay)-True",
@@ -25825,7 +25982,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -25871,7 +26029,7 @@
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 0,
       "steps": [
         {
           "phase": "given",
@@ -26307,7 +26465,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "story",
@@ -26322,7 +26481,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -26494,7 +26654,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "a single-quoted href-its href is not in double quotes",
@@ -26510,7 +26671,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "no closing tag-no </details> closes it",
@@ -26526,7 +26688,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "no blank line above it, below another one-a blank line must separate it from the HTML above it",
@@ -26542,7 +26705,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -26882,7 +27046,7 @@
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 5,
+      "duration_ms": 2,
       "steps": [
         {
           "phase": "given",
@@ -27001,7 +27165,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "<details open markdown=\"0\">-<details open markdown=\"1\">",
@@ -27012,7 +27177,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "<details markdown='block'>-<details markdown=\"1\">",
@@ -27023,7 +27189,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "<details markdown>-<details markdown=\"1\">",
@@ -27034,7 +27201,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "<details title=\"see markdown here\">-<details markdown=\"1\" title=\"see markdown here\">",
@@ -27045,7 +27213,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -27087,7 +27256,7 @@
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 2,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -27200,7 +27369,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "blockquote",
@@ -27220,7 +27390,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -29135,7 +29306,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "False-removed and added",
@@ -29146,7 +29318,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -29748,7 +29921,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/delta/test_build.py",
-        "line": 392
+        "line": 408
       },
       "story_ids": [],
       "pins": null
@@ -29817,7 +29990,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/delta/test_build.py",
-        "line": 489
+        "line": 505
       },
       "story_ids": [],
       "pins": null
@@ -31196,7 +31369,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/delta/test_suggestions.py",
-        "line": 76
+        "line": 78
       },
       "story_ids": [],
       "pins": null
@@ -31276,7 +31449,7 @@
         {
           "phase": "then",
           "narration": {
-            "text": "it suggests a [[scenario]] entry on the scenario's id, with no new id and the case renamed in cases, to copy into the rename log as it is",
+            "text": "it suggests a [[scenario]] entry on the scenario's id, with no new id and the case renamed in cases",
             "parts": []
           },
           "children": [],
@@ -31294,6 +31467,17 @@
           "attachments": [],
           "pins": null,
           "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "copied into the rename log as it is, the entry pairs the two cases, leaving the plain scenario the only change and nothing to suggest",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
         }
       ],
       "parameters": null,
@@ -31301,7 +31485,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/delta/test_suggestions.py",
-        "line": 106
+        "line": 108
       },
       "story_ids": [],
       "pins": null
@@ -32121,7 +32305,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "xfailed, failed-failed-None",
@@ -32133,7 +32318,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "passed, xfailed-xfailed-planned",
@@ -32145,7 +32331,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "skipped, xfailed-xfailed-planned",
@@ -32157,7 +32344,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "skipped, passed-passed-None",
@@ -32169,7 +32357,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "skipped, skipped-skipped-None",
@@ -32181,7 +32370,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -32189,7 +32379,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 142
+        "line": 145
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -32197,9 +32387,9 @@
       "pins": null
     },
     {
-      "id": "tests/unit/grouping/test_grouping.py::test_a_group_carries_a_reason_only_its_cases_share",
+      "id": "tests/unit/grouping/test_grouping.py::test_a_group_shows_a_reason_only_its_cases_share",
       "narration": {
-        "text": "A parametrized scenario carries a skip or xfail reason only when its cases all give it",
+        "text": "A parametrized scenario shows a skip or xfail reason beside its status only when its cases all give it",
         "parts": [
           {
             "value": "A "
@@ -32209,7 +32399,7 @@
             "display": "parametrized scenario"
           },
           {
-            "value": " carries a skip or xfail reason only when its "
+            "value": " shows a skip or xfail reason beside its status only when its "
           },
           {
             "term_id": "case",
@@ -32227,7 +32417,7 @@
         "test_grouping"
       ],
       "case_identity": null,
-      "slug": "grouping/a_group_carries_a_reason_only_its_cases_share",
+      "slug": "grouping/a_group_shows_a_reason_only_its_cases_share",
       "tags": [
         "parametrization"
       ],
@@ -32309,7 +32499,7 @@
         {
           "phase": "then",
           "narration": {
-            "text": "the parametrized scenario is {status}, with the reason {shared}",
+            "text": "the parametrized scenario is {status}, showing the reason {shared} beside it",
             "parts": [
               {
                 "value": "the "
@@ -32328,13 +32518,16 @@
                 "phrases": null
               },
               {
-                "value": ", with the reason "
+                "value": ", showing the reason "
               },
               {
                 "name": "shared",
                 "column_id": "shared",
                 "literal": false,
                 "phrases": null
+              },
+              {
+                "value": " beside it"
               }
             ]
           },
@@ -32370,7 +32563,7 @@
         "cases": [
           {
             "id": "skipped-different",
-            "node_id": "tests/unit/grouping/test_grouping.py::test_a_group_carries_a_reason_only_its_cases_share[skipped-different]",
+            "node_id": "tests/unit/grouping/test_grouping.py::test_a_group_shows_a_reason_only_its_cases_share[skipped-different]",
             "values": [
               "skipped",
               "needs a database",
@@ -32379,11 +32572,12 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": true
+            "custom_id": true,
+            "reason": null
           },
           {
             "id": "skipped-shared",
-            "node_id": "tests/unit/grouping/test_grouping.py::test_a_group_carries_a_reason_only_its_cases_share[skipped-shared]",
+            "node_id": "tests/unit/grouping/test_grouping.py::test_a_group_shows_a_reason_only_its_cases_share[skipped-shared]",
             "values": [
               "skipped",
               "needs a database",
@@ -32392,11 +32586,12 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": true
+            "custom_id": true,
+            "reason": null
           },
           {
             "id": "xfailed-different",
-            "node_id": "tests/unit/grouping/test_grouping.py::test_a_group_carries_a_reason_only_its_cases_share[xfailed-different]",
+            "node_id": "tests/unit/grouping/test_grouping.py::test_a_group_shows_a_reason_only_its_cases_share[xfailed-different]",
             "values": [
               "xfailed",
               "flaky",
@@ -32405,11 +32600,12 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": true
+            "custom_id": true,
+            "reason": null
           },
           {
             "id": "xfailed-shared",
-            "node_id": "tests/unit/grouping/test_grouping.py::test_a_group_carries_a_reason_only_its_cases_share[xfailed-shared]",
+            "node_id": "tests/unit/grouping/test_grouping.py::test_a_group_shows_a_reason_only_its_cases_share[xfailed-shared]",
             "values": [
               "xfailed",
               "flaky",
@@ -32418,7 +32614,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": true
+            "custom_id": true,
+            "reason": null
           }
         ]
       },
@@ -32426,7 +32623,153 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 194
+        "line": 197
+      },
+      "story_ids": [],
+      "pins": null
+    },
+    {
+      "id": "tests/unit/grouping/test_grouping.py::test_skipped_case_shows_its_reason_in_the_parameter_table",
+      "narration": {
+        "text": "A skipped case shows its reason in the parameter table",
+        "parts": [
+          {
+            "value": "A skipped "
+          },
+          {
+            "term_id": "case",
+            "display": "case"
+          },
+          {
+            "value": " shows its reason in the "
+          },
+          {
+            "term_id": "parameter-table",
+            "display": "parameter table"
+          }
+        ]
+      },
+      "suite": [
+        "tests",
+        "unit",
+        "grouping",
+        "test_grouping"
+      ],
+      "case_identity": null,
+      "slug": "grouping/skipped_case_shows_its_reason_in_the_parameter_table",
+      "tags": [
+        "parametrization",
+        "spec/language-neutral-schema"
+      ],
+      "status": "passed",
+      "duration_ms": 0,
+      "steps": [
+        {
+          "phase": "given",
+          "narration": {
+            "text": "a passed case and one skipped for the reason \"needs a grinder\"",
+            "parts": [
+              {
+                "value": "a passed "
+              },
+              {
+                "term_id": "case",
+                "display": "case"
+              },
+              {
+                "value": " and one skipped for the reason \"needs a grinder\""
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "when",
+          "narration": {
+            "text": "the cases are grouped",
+            "parts": [
+              {
+                "value": "the "
+              },
+              {
+                "term_id": "case",
+                "display": "cases"
+              },
+              {
+                "value": " are "
+              },
+              {
+                "term_id": "group",
+                "display": "grouped"
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "the skipped case holds the reason, and the grouped scenario holds none of its own",
+            "parts": [
+              {
+                "value": "the skipped "
+              },
+              {
+                "term_id": "case",
+                "display": "case"
+              },
+              {
+                "value": " holds the reason, and the grouped "
+              },
+              {
+                "term_id": "scenario",
+                "display": "scenario"
+              },
+              {
+                "value": " holds none of its own"
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "the Markdown report's row of the skipped case reads \"skipped: needs a grinder\"",
+            "parts": [
+              {
+                "value": "the Markdown report's row of the skipped "
+              },
+              {
+                "term_id": "case",
+                "display": "case"
+              },
+              {
+                "value": " reads \"skipped: needs a grinder\""
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        }
+      ],
+      "parameters": null,
+      "error": null,
+      "reason": null,
+      "source": {
+        "relpath": "tests/unit/grouping/test_grouping.py",
+        "line": 230
       },
       "story_ids": [],
       "pins": null
@@ -32553,7 +32896,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 296
+        "line": 330
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -32667,7 +33010,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 329
+        "line": 363
       },
       "story_ids": [],
       "pins": null
@@ -32841,7 +33184,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 361
+        "line": 395
       },
       "story_ids": [],
       "pins": null
@@ -32950,7 +33293,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 539
+        "line": 573
       },
       "story_ids": [],
       "pins": null
@@ -33092,7 +33435,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 759
+        "line": 793
       },
       "story_ids": [],
       "pins": null
@@ -33223,7 +33566,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 882
+        "line": 916
       },
       "story_ids": [],
       "pins": null
@@ -33362,7 +33705,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 986
+        "line": 1020
       },
       "story_ids": [],
       "pins": null
@@ -33469,7 +33812,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1005
+        "line": 1039
       },
       "story_ids": [],
       "pins": null
@@ -33576,7 +33919,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1072
+        "line": 1106
       },
       "story_ids": [],
       "pins": null
@@ -33673,7 +34016,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1400
+        "line": 1434
       },
       "story_ids": [],
       "pins": null
@@ -33781,7 +34124,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1416
+        "line": 1450
       },
       "story_ids": [],
       "pins": null
@@ -33889,7 +34232,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1459
+        "line": 1493
       },
       "story_ids": [],
       "pins": null
@@ -34002,7 +34345,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1541
+        "line": 1575
       },
       "story_ids": [],
       "pins": null
@@ -34140,7 +34483,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1893
+        "line": 1927
       },
       "story_ids": [],
       "pins": null
@@ -34271,7 +34614,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1950
+        "line": 1984
       },
       "story_ids": [],
       "pins": null
@@ -34409,7 +34752,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 2115
+        "line": 2149
       },
       "story_ids": [],
       "pins": null
@@ -34547,7 +34890,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 2147
+        "line": 2181
       },
       "story_ids": [],
       "pins": null
@@ -34681,7 +35024,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 2203
+        "line": 2237
       },
       "story_ids": [],
       "pins": null
@@ -34802,7 +35145,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 2752
+        "line": 2786
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -34932,7 +35275,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 2912
+        "line": 2946
       },
       "story_ids": [],
       "pins": null
@@ -35059,7 +35402,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 3029
+        "line": 3063
       },
       "story_ids": [],
       "pins": null
@@ -35224,7 +35567,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": true
+            "custom_id": true,
+            "reason": null
           },
           {
             "id": "parts-from-the-baseline",
@@ -35239,7 +35583,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": true
+            "custom_id": true,
+            "reason": null
           }
         ]
       },
@@ -35247,7 +35592,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 3059
+        "line": 3093
       },
       "story_ids": [],
       "pins": null
@@ -35366,7 +35711,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 3178
+        "line": 3212
       },
       "story_ids": [],
       "pins": null
@@ -35497,7 +35842,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 3426
+        "line": 3460
       },
       "story_ids": [],
       "pins": null
@@ -35628,7 +35973,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 3493
+        "line": 3527
       },
       "story_ids": [],
       "pins": null
@@ -35752,7 +36097,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 3517
+        "line": 3551
       },
       "story_ids": [],
       "pins": null
@@ -36463,7 +36808,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "when-messages1",
@@ -36479,7 +36825,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "then-messages2",
@@ -36495,7 +36842,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -39806,7 +40154,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "steps_naming1-False",
@@ -39817,7 +40166,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "steps_naming2-True",
@@ -39828,7 +40178,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -40190,7 +40541,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": true
+            "custom_id": true,
+            "reason": null
           },
           {
             "id": "step-pinned",
@@ -40202,7 +40554,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": true
+            "custom_id": true,
+            "reason": null
           },
           {
             "id": "scenario-pinned",
@@ -40214,7 +40567,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": true
+            "custom_id": true,
+            "reason": null
           },
           {
             "id": "both-pinned",
@@ -40226,7 +40580,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": true
+            "custom_id": true,
+            "reason": null
           },
           {
             "id": "scenario-pins-elsewhere",
@@ -40238,7 +40593,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": true
+            "custom_id": true,
+            "reason": null
           },
           {
             "id": "scenario-and-step-pinned",
@@ -40250,7 +40606,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": true
+            "custom_id": true,
+            "reason": null
           }
         ]
       },
@@ -40408,7 +40765,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "term_ids1-False",
@@ -40419,7 +40777,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "term_ids2-False",
@@ -40430,7 +40789,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "term_ids3-False",
@@ -40441,7 +40801,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -40752,7 +41113,7 @@
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 73,
+      "duration_ms": 74,
       "steps": [
         {
           "phase": "given",
@@ -40886,7 +41247,7 @@
         {
           "phase": "given",
           "narration": {
-            "text": "a scenario whose suite names a file and a describe block",
+            "text": "a scenario whose suite names a folder, a file whose name holds dots, and a describe block",
             "parts": [
               {
                 "value": "a "
@@ -40903,7 +41264,7 @@
                 "display": "suite"
               },
               {
-                "value": " names a file and a describe block"
+                "value": " names a folder, a file whose name holds dots, and a describe block"
               }
             ]
           },
@@ -40926,7 +41287,7 @@
         {
           "phase": "then",
           "narration": {
-            "text": "it carries exactly those three segments, and a chip joins them",
+            "text": "it carries exactly those three segments, joined by \u203a in its text",
             "parts": []
           },
           "children": [],
@@ -40983,7 +41344,7 @@
       "slug": "html_renderer/a_report_without_scenarios_opens_on_its_glossary",
       "tags": [],
       "status": "passed",
-      "duration_ms": 46,
+      "duration_ms": 48,
       "steps": [
         {
           "phase": "given",
@@ -41057,7 +41418,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/report/test_html_renderer.py",
-        "line": 917
+        "line": 918
       },
       "story_ids": [],
       "pins": null
@@ -41194,7 +41555,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "a-True",
@@ -41205,7 +41567,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "s-False",
@@ -41216,7 +41579,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "None-False",
@@ -41227,7 +41591,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -41235,7 +41600,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/report/test_html_renderer.py",
-        "line": 1375
+        "line": 1376
       },
       "story_ids": [],
       "pins": null
@@ -42034,7 +42399,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "skipped-skipped-| coin |",
@@ -42051,7 +42417,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "failed-failed-| coin |",
@@ -42068,7 +42435,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "passed-skipped-| coin | |",
@@ -42085,7 +42453,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "passed-failed-| coin | |",
@@ -42102,7 +42471,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -42165,7 +42535,7 @@
           "attachments": [
             {
               "label": "Error record",
-              "content": "{\n  \"message\": \"ValueError: not sold out\\nassert 1 == 0\",\n  \"frames\": [\n    {\n      \"path\": \"/x/_pytest/runner.py\",\n      \"lineno\": 1,\n      \"func\": \"run\",\n      \"code\": \"\",\n      \"is_internal\": true\n    },\n    {\n      \"path\": \"/x/tests/test_shop.py\",\n      \"lineno\": 88,\n      \"func\": \"test_sold_out\",\n      \"code\": \"buy(m)\",\n      \"is_internal\": false\n    }\n  ],\n  \"error_tail\": null,\n  \"causes\": [],\n  \"further\": []\n}",
+              "content": "{\n  \"message\": \"ValueError: not sold out\\nassert 1 == 0\",\n  \"frames\": [\n    {\n      \"path\": \"/x/_pytest/runner.py\",\n      \"line\": 1,\n      \"func\": \"run\",\n      \"code\": \"\",\n      \"is_internal\": true\n    },\n    {\n      \"path\": \"/x/tests/test_shop.py\",\n      \"line\": 88,\n      \"func\": \"test_sold_out\",\n      \"code\": \"buy(m)\",\n      \"is_internal\": false\n    }\n  ],\n  \"error_tail\": null,\n  \"causes\": [],\n  \"further\": []\n}",
               "content_type": "json"
             }
           ],
@@ -42989,7 +43359,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "cursor-cursor://file/{path}:{line}",
@@ -43000,7 +43371,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "zed-zed://file/{path}:{line}",
@@ -43011,7 +43383,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "pycharm-pycharm://open?file={path}&line={line}",
@@ -43022,7 +43395,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "https://github.com/o/r/blob/{sha}/{relpath}#L{line}-https://github.com/o/r/blob/{sha}/{relpath}#L{line}",
@@ -43033,7 +43407,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "none-None",
@@ -43044,7 +43419,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -43530,7 +43906,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           },
           {
             "id": "True-False",
@@ -43541,7 +43918,8 @@
             ],
             "status": "passed",
             "error": null,
-            "custom_id": false
+            "custom_id": false,
+            "reason": null
           }
         ]
       },
@@ -44316,7 +44694,7 @@
         "kind": null,
         "canonical": "Case",
         "definition": {
-          "text": "One row of a parametrized scenario: its **Case ID** and **Node ID**, its parameter values, its status and any error.",
+          "text": "One row of a parametrized scenario: its **Case ID** and **Node ID**, its parameter values, its status, any error, and a skip or xfail reason.",
           "parts": [
             {
               "value": "One row of a parametrized scenario: its "
@@ -44333,7 +44711,7 @@
               "display": "Node ID"
             },
             {
-              "value": ", its parameter values, its status and any error."
+              "value": ", its parameter values, its status, any error, and a skip or xfail reason."
             }
           ]
         },

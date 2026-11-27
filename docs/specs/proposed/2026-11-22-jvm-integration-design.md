@@ -21,7 +21,7 @@ The .NET spec argues that once the capture file and `ingest` exist, each further
 thin capture layer. This design is the second such layer. Building it also tests that claim: the
 capture file and `ingest` must hold nothing specific to C#.
 
-Like the .NET design, this one builds on the [language-neutral report schema](2026-11-22-language-neutral-schema-design.md),
+Like the .NET design, this one builds on the [language-neutral report schema](../2026-11-22-language-neutral-schema-design.md),
 which lands first.
 
 ## Goals, non-goals, anti-goals
@@ -652,7 +652,7 @@ for its unique ID if one exists and an empty step list otherwise, so a scenario 
 nothing still appears. Then it writes the capture file.
 
 **Retries** record their last attempt, by the schema spec's rule for
-[retries](2026-11-22-language-neutral-schema-design.md#statuses). Surefire's
+[retries](../2026-11-22-language-neutral-schema-design.md#statuses). Surefire's
 `rerunFailingTestsCount` reruns a failed test as a second test plan in the same JVM, under the same
 unique ID. So the listener keeps its results across test plans, a later result replacing an earlier
 one, and rewrites the JVM's capture file at the end of each plan. Gradle's test-retry plugin reruns

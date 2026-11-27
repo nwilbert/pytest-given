@@ -20,7 +20,7 @@ Keeping the C# side thin is the point. Grouping is the hardest code in this repo
 implementations of it would drift. So the capture file holds exactly what pytest-given's own
 capture holds before `group_parametrized` runs, and everything downstream is shared.
 
-This design builds on the [language-neutral report schema](2026-11-22-language-neutral-schema-design.md),
+This design builds on the [language-neutral report schema](../2026-11-22-language-neutral-schema-design.md),
 which lands first. It gives scenarios and cases explicit identity fields instead of pytest node IDs,
 a `suite` of segments, recorder-written slugs, semantic placeholder fields and printed parameter
 cells, so nothing below has to imitate pytest's syntax.
@@ -505,7 +505,7 @@ case, with the recorder for its key if one exists and an empty step list otherwi
 that narrates nothing still appears, as in Python. Then it writes the capture file.
 
 **Retries** record their last attempt, by the schema spec's rule for
-[retries](2026-11-22-language-neutral-schema-design.md#statuses). MTP's retry extension
+[retries](../2026-11-22-language-neutral-schema-design.md#statuses). MTP's retry extension
 (`--retry-failed-tests`) reruns the failed tests in a new test host process, which writes a capture
 of its own, so a capture file is named per process and an attempt never overwrites the one before
 it (see [The capture file](#the-capture-file)). `ingest` keeps, for each node ID, the case from the

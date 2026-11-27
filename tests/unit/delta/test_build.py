@@ -19,6 +19,8 @@ from pytest_given.model import (
     REPORT_SCHEMA_VERSION,
     Attachment,
     AttachmentLabel,
+    CaseId,
+    CaseIdentity,
     ColumnKind,
     ErrorInfo,
     Glossary,
@@ -131,7 +133,7 @@ def test_a_grouped_identity_survives_its_first_case_changing() -> None:
         assert scenario_identity(after.scenarios[0]) == 't.py::t'
     with then('the two pair by it, changed by the added case'):
         (changed,) = delta.scenarios
-        assert (changed.change, changed.paired_by) == ('changed', 'node-id')
+        assert (changed.change, changed.paired_by) == ('changed', 'identity')
         assert changed.parameters is not None
         assert [(case.before, case.after) for case in changed.parameters.cases] == [
             (None, '0'),
@@ -378,8 +380,44 @@ def test_what_makes_a_scenario_changed() -> None:
         assert parameters.parameters is not None
         assert parameters.parameters.changed
         assert [attachment.change for attachment in attached.steps[0].attachments] == [
-            'changed'
+            'modified'
         ]
+
+
+def _skipped_for(reason: str) -> ReportData:
+    cases = table([('n', 'param')], ('t.py::x[1]', [1], 'skipped'))
+    [case] = cases.cases
+    cases = dataclasses.replace(cases, cases=[dataclasses.replace(case, reason=reason)])
+    return report(scn('t.py::x[1]', 'X', status='skipped', parameters=cases))
+
+
+def test_case_reason_change_counts_under_parameters_only() -> None:
+    [listed] = _delta(_skipped_for('slow'), _skipped_for('flaky')).delta.scenarios
+
+    assert listed.changed_in == ('parameters',)
+    assert not listed.reason_changed
+    assert listed.parameters is not None
+    assert listed.parameters.cases[0].status_changed
+
+
+def _hidden_and_empty(title: str) -> ReportData:
+    """pytest gives a hidden case ID and an empty one both the case ID `''`."""
+    hidden = dataclasses.replace(
+        scn('t.py::test_brew[]', title),
+        case_identity=CaseIdentity(id=CaseId(''), node_id=NodeId('t.py::test_brew')),
+        slug='t/brew',
+    )
+    return report(hidden, scn('t.py::test_brew[]', title))
+
+
+def test_two_cases_sharing_a_case_id_pair_in_order() -> None:
+    delta = _delta(_hidden_and_empty('Brew'), _hidden_and_empty('Brew'))
+
+    assert delta.delta.scenarios == ()
+    assert sorted((pair.before, pair.after) for pair in delta.delta.unchanged) == [
+        ('t.py::test_brew', 't.py::test_brew'),
+        ('t.py::test_brew[]', 't.py::test_brew[]'),
+    ]
 
 
 def _logged(content: str) -> Step:
@@ -609,6 +647,36 @@ def test_another_language_version_alone_warns_nothing() -> None:
     assert version_warnings(before, after, 'a.json', 'b.json') == ()
 
 
+def _jgiven_tools(name: str, version: str | None) -> tuple[Tool, ...]:
+    return (
+        Tool(role='language', name='Java', version='25'),
+        Tool(role='runtime', name='JDK', version='25.0.1'),
+        Tool(role='runner', name='JUnit', version='6.0.0'),
+        Tool(role='recorder', name=name, version=version),
+        Tool(role='builder', name='pytest-given', version='0.1.0'),
+    )
+
+
+def test_null_version_warns_only_on_name() -> None:
+    known = _versioned(REPORT_SCHEMA_VERSION, tools=_jgiven_tools('JGiven', '2.0.3'))
+    unknown = _versioned(REPORT_SCHEMA_VERSION, tools=_jgiven_tools('JGiven', None))
+    other = _versioned(REPORT_SCHEMA_VERSION, tools=_jgiven_tools('Serenity', None))
+
+    assert version_warnings(known, unknown, 'a.json', 'b.json') == ()
+    [renamed] = version_warnings(known, other, 'a.json', 'b.json')
+    assert 'a.json comes from JGiven 2.0.3 and b.json from Serenity:' in renamed
+
+
+def test_a_changed_runtime_warns_like_the_runner() -> None:
+    before = _versioned(REPORT_SCHEMA_VERSION, tools=_jgiven_tools('JGiven', '2.0.3'))
+    tools = list(_jgiven_tools('JGiven', '2.0.3'))
+    tools[1] = Tool(role='runtime', name='JDK', version='26.0.0')
+    after = _versioned(REPORT_SCHEMA_VERSION, tools=tuple(tools))
+
+    [runtime] = version_warnings(before, after, 'a.json', 'b.json')
+    assert 'a.json comes from JDK 25.0.1 and b.json from JDK 26.0.0' in runtime
+
+
 def test_identical_reports_list_nothing_and_keep_every_pair_unchanged() -> None:
     glossary = Glossary([term('room', 'Room')])
     same = report(
@@ -785,7 +853,7 @@ def test_a_table_on_one_side_only_is_a_change() -> None:
 
     assert (changed.change, changed.paired_by, changed.parameters) == (
         'changed',
-        'node-id',
+        'identity',
         None,
     )
 
@@ -802,7 +870,7 @@ def test_a_cases_map_pairs_cases_of_a_grouped_scenario() -> None:
         before, after, _move('t.py::t', None, {'x': 'y'})
     ).delta.scenarios
 
-    assert changed.paired_by == 'node-id'
+    assert changed.paired_by == 'identity'
     assert changed.parameters is not None
     (case,) = changed.parameters.cases
     assert (case.before, case.after, case.paired_by) == (

@@ -8,6 +8,7 @@ import pytest
 from pytest_given.model import (
     CaseId,
     CaseIdentity,
+    ColumnId,
     Narration,
     NodeId,
     ParameterCase,
@@ -135,3 +136,31 @@ def test_report_refuses_suite_segment_with_separator(segment: str) -> None:
 def test_report_refuses_empty_suite() -> None:
     with pytest.raises(PytestGivenError, match='suite'):
         _read(dataclasses.replace(_scenario('y'), suite=[]))
+
+
+def _columns(*columns: tuple[str, str]) -> ParameterTable:
+    return ParameterTable(
+        columns=[
+            ParameterColumn(id=ColumnId(column_id), name=column_id, kind=kind)
+            for column_id, kind in columns
+        ],
+        cases=[
+            ParameterCase(
+                id=CaseId('1'),
+                node_id=NodeId('t.py::test_y[1]'),
+                values=['1'] * len(columns),
+            )
+        ],
+    )
+
+
+def test_report_refuses_repeated_column_id() -> None:
+    """A placeholder and a row hover find their column by ID."""
+    with pytest.raises(PytestGivenError, match=r"column ID 'x' repeats"):
+        _read(_scenario('y', parameters=_columns(('x', 'param'), ('x', 'derived'))))
+
+
+@pytest.mark.parametrize('column_id', ['derived:0', 'attachment:1'])
+def test_report_refuses_reserved_prefix_on_param_column(column_id: str) -> None:
+    with pytest.raises(PytestGivenError, match='reserved'):
+        _read(_scenario('y', parameters=_columns((column_id, 'param'))))

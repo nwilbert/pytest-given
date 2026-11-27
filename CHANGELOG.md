@@ -21,21 +21,24 @@ form `## [x.y.z] - YYYY-MM-DD`.
 - JSON Schemas for the report and the delta are published on the documentation site, and every written report and delta names its schema under a top-level `$schema` key.
 - A scenario whose setup or teardown raised gets the new status `error` (⚠), with its own sidebar filter and the citation glyph ⚠️, and `pytest-given citations check` reports a cited one as it does a failure.
 - An error in the JSON report lists the further errors its test recorded in `further`, which the reports show below it; pytest records none, so the field is for recorders of other runners.
+- A parameter table shows a skipped or expected-to-fail case's reason beside its status, in both the HTML and the Markdown report.
 
 ### Changed
 
 - **Breaking.** `pytest-given report` and `pytest-given citations` refuse a JSON report of another schema version, which includes every report written by 0.6.0 or earlier, and name the path and reason of each problem in a malformed one. Regenerate the report under the current pytest-given.
 - **Breaking.** The JSON report has no top-level `coverage` section. Read story coverage from `pytest-given coverage report.json` instead.
-- **Breaking.** A scenario's `skip_reason` and `xfail_reason` in the JSON report are now one `reason`, which its `status` says is a skip's or an expected failure's. A script must read `.reason` instead.
+- **Breaking.** A scenario's `skip_reason` and `xfail_reason` in the JSON report are now one `reason`, which its `status` says is a skip's or an expected failure's, and a grouped scenario's is null, its cases each holding their own. A script must read `.reason` instead, and a grouped scenario's reasons from `.parameters.cases[].reason`.
+- **Breaking.** A traceback frame's `.frames[].lineno` in the JSON report is now `.line`.
 - **Breaking.** A scenario whose fixture raised in setup or teardown is now `error` in the JSON report instead of `failed`, so a script selecting failures reads `.status == "failed" or .status == "error"`.
 - **Breaking.** A story clause's parts in the JSON report are now the narration's literal and term ref parts, so a bare word reads `.value` instead of `.text`.
-- **Breaking.** The JSON report's `metadata.pytest_version` and `metadata.plugin_version` are now one `metadata.tools` list, naming the language, the runner and the recorder with their roles and versions. A script reads the pytest version as `.metadata.tools[] | select(.role == "runner") | .version`, and pytest-given's with `.role == "recorder"`.
+- **Breaking.** The JSON report's `metadata.pytest_version` and `metadata.plugin_version` are now one `metadata.tools` list, naming each language, the runtime, the runner and the recorder with their roles and versions, a version being null where the recorder cannot know it. A script reads the pytest version as `.metadata.tools[] | select(.role == "runner") | .version`, and pytest-given's with `.role == "recorder"`.
 - **Breaking.** A scenario's `id` in the JSON report names its test without any case, a `group_parametrized=False` scenario names its case in `case_identity` (`{id, node_id}`) and records its title without the case ID, and a parameter table's case holds its case `id` and its `node_id`. A script matches a grouped scenario's `.id` by equality instead of by prefix, and reads a case's node ID from `.node_id`.
 - **Breaking.** A grouped parametrized scenario's narration lint findings name its test without a case, so a `given_lint_ignore` entry for it with a bracket, such as `tests/test_x.py::test_y[*]`, now fails the run as a `stale-ignore`. Drop the bracket: `tests/test_x.py::test_y`.
 - **Breaking.** Narration parts in the JSON report no longer carry `expression`, `format_spec` or `conversion`: a value is `{rendered}`, a term ref `{term_id, display}`, and a placeholder says `literal` (for `!r` and `!a`) and `phrases` (`{true, false}`, for a Boolean phrase spec) instead.
 - **Breaking.** Every scenario in the JSON report carries the `slug` that `#scenario=` addresses it by, and a grouped scenario's slug beside a plain scenario of the same file and test name now gains its directories (`a/x/y` and `b/x/y` instead of `x/y[1]` and `x/y`).
 - **Breaking.** A `param` cell in the JSON report holds its value as printed, a string or a JSON Boolean, and parameter tables print a Boolean as `true` or `false`. A `jq` filter compares a cell to `"1"` instead of `1`, and to `"None"` instead of `null`.
 - **Breaking.** A scenario's `module` in the JSON report is now `suite`, a list of segments, the HTML report browses it as Suites, and a `#module=` link is now `#suite=` with the segments joined by ` › `. A script reads the old value as `.suite | join(".")`, and a `#module=a.b` link becomes `#suite=a › b`.
+- **Breaking.** A grouped parametrize with both a `pytest.HIDDEN_PARAM` case and an `id=''` case now fails the run, since both have the case ID `''`. Give one of them an `id`, or use `group_parametrized=False`.
 - The HTML report's browser tab and the Markdown report's heading show only the report's title, without "pytest-given".
 - `pytest-given report` now removes the previous output when its input can't be read, as it already did when rendering failed.
 - The `pytest-given-authoring` skill asks for attachment content that is the same on every run.

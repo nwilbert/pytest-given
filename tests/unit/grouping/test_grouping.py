@@ -43,6 +43,7 @@ from pytest_given.model import (
     NodeId,
     Pin,
     PytestGivenError,
+    ReportData,
     Scenario,
     SentenceId,
     SourceLocation,
@@ -58,7 +59,9 @@ from pytest_given.model import (
     walk_steps,
 )
 from pytest_given.plugin.order import in_report_order
+from pytest_given.report.md_renderer import render_md
 from tests.ubiquitous_language import adopt_pytest_given, pg
+from tests.unit.delta.builders import meta
 from tests.unit.grouping.cases import captured
 
 
@@ -192,8 +195,8 @@ def test_xfailed_outranks_skipped() -> None:
 
 
 @scenario(
-    t'A {pg["Parametrized scenario"].l} carries a skip or xfail reason only '
-    t'when its {pg["Case"].l.s} all give it',
+    t'A {pg["Parametrized scenario"].l} shows a skip or xfail reason beside its '
+    t'status only when its {pg["Case"].l.s} all give it',
     tags=['parametrization'],
 )
 @pytest.mark.parametrize(
@@ -206,7 +209,7 @@ def test_xfailed_outranks_skipped() -> None:
     ],
     ids=['skipped-different', 'skipped-shared', 'xfailed-different', 'xfailed-shared'],
 )
-def test_a_group_carries_a_reason_only_its_cases_share(
+def test_a_group_shows_a_reason_only_its_cases_share(
     status: Status, first: str, second: str, shared: str | None
 ) -> None:
     with given(
@@ -216,11 +219,42 @@ def test_a_group_carries_a_reason_only_its_cases_share(
     with when(t'the {pg["Case"].l.s} are {pg["Group"]("grouped")}'):
         [grouped] = group_parametrized(*cases)
     with then(
-        t'the {pg["Parametrized scenario"].l} is {status}, with the reason {shared}'
+        t'the {pg["Parametrized scenario"].l} is {status}, showing the reason '
+        t'{shared} beside it'
     ):
         assert grouped.status == status
         reason = grouped.skip_reason if status == 'skipped' else grouped.xfail_reason
         assert reason == shared
+
+
+@scenario(
+    t'A skipped {pg["Case"].l} shows its reason in the {pg["Parameter table"].l}',
+    tags=['parametrization', 'spec/language-neutral-schema'],
+)
+def test_skipped_case_shows_its_reason_in_the_parameter_table() -> None:
+    with given(
+        t'a passed {pg["Case"].l} and one skipped for the reason "needs a grinder"'
+    ):
+        cases = _cases(('passed', None), ('skipped', 'needs a grinder'))
+    with when(t'the {pg["Case"].l.s} are {pg["Group"]("grouped")}'):
+        [grouped] = group_parametrized(*cases)
+    with then(
+        t'the skipped {pg["Case"].l} holds the reason, and the grouped '
+        t'{pg["Scenario"].l} holds none of its own'
+    ):
+        assert grouped.parameters is not None
+        assert [case.reason for case in grouped.parameters.cases] == [
+            None,
+            'needs a grinder',
+        ]
+        assert grouped.reason is None
+    with then(
+        t"the Markdown report's row of the skipped {pg['Case'].l} reads "
+        t'"skipped: needs a grinder"'
+    ):
+        md = render_md(ReportData(metadata=meta(), scenarios=[grouped]))
+        [row] = [line for line in md.splitlines() if line.startswith('| 2 |')]
+        assert row.endswith('skipped: needs a grinder |')
 
 
 def test_a_passed_group_does_not_inherit_a_skipped_anchors_reason() -> None:

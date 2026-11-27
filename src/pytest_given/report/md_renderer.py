@@ -166,10 +166,9 @@ def _param_table_md(table: ParameterTable, *, with_errors: bool) -> str:
     the row (see `_case_key`).
 
     The leading case ID column only appears when some case ID is custom,
-    and the trailing status column only when the cases differ in status: a
-    column of one glyph says nothing the heading's glyph hasn't.
+    and the trailing status column only as `has_status_column` says.
     """
-    show_status = table.has_mixed_statuses
+    show_status = table.has_status_column
     names = [_cell(column.name) for column in table.columns]
     if table.has_custom_ids:
         names.insert(0, 'case ID')
@@ -187,7 +186,7 @@ def _param_table_md(table: ParameterTable, *, with_errors: bool) -> str:
         cells = [pytest_id] if table.has_custom_ids else []
         cells.extend(_case_cell(column, value) for column, value in table.cells(case))
         if show_status:
-            cells.append(STATUS_GLYPH[case.status])
+            cells.append(_case_status_cell(case))
         rows.append('| ' + ' | '.join(cells) + ' |')
         # The id the row leads with names it best, when it has one.
         keys.append((table.has_custom_ids and pytest_id) or _case_key(table, case, row))
@@ -201,6 +200,14 @@ def _param_table_md(table: ParameterTable, *, with_errors: bool) -> str:
             blocks.extend(_case_error_block(key, case))
         blocks.extend(_case_attachment_blocks(table, case, key))
     return '\n'.join([header, separator, *rows, *blocks])
+
+
+def _case_status_cell(case: ParameterCase) -> str:
+    if case.reason is None:
+        return STATUS_GLYPH[case.status]
+    return (
+        f'{STATUS_GLYPH[case.status]} {STATUS_LABEL[case.status]}: {_cell(case.reason)}'
+    )
 
 
 def _case_error_block(key: str, case: ParameterCase) -> list[str]:
@@ -365,7 +372,7 @@ def _one_error_lines(error: ErrorInfo, prefix: str) -> list[str]:
         lines.append(f'{prefix}> {_quoted(first)}')
     for frame in reversed(error.frames):
         if not frame.is_internal:
-            where = f'{Path(frame.path).name}:{frame.lineno} in {frame.func}'
+            where = f'{Path(frame.path).name}:{frame.line} in {frame.func}'
             lines.append(f'{prefix}> {_quoted(where)}')
             break
     return lines
