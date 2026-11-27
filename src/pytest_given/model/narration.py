@@ -32,6 +32,7 @@ from .schema import (
     NarrationPlaceholder,
     NarrationTermRef,
     NarrationValue,
+    ParamValue,
     Phrases,
     Scenario,
     Step,
@@ -84,6 +85,14 @@ def placeholder_token(part: NarrationPlaceholder) -> str:
         + (part.name if phrases is None else f'{phrases.true} / {phrases.false}')
         + '}'
     )
+
+
+def print_cell(cell: ParamValue) -> str:
+    """A table cell as every reader prints it, whatever the recorder's
+    language. The hover preview substitutes this text into an unphrased slot."""
+    if isinstance(cell, bool):
+        return 'true' if cell else 'false'
+    return '' if cell is None else cell
 
 
 def boolean_phrases(format_spec: str) -> tuple[str, str] | None:

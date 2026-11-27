@@ -421,11 +421,9 @@ def rolled_up_status(statuses: Iterable[Status]) -> Status:
     )
 
 
-# A @pytest.mark.parametrize value as captured for the report: JSON primitives
-# pass through; anything else (dates, objects) is coerced to its str() when the
-# cell is built, since parametrize values only feed display and the JSON sink
-# must serialize them.
-type ParamValue = str | int | float | bool | None
+# A cell as every reader prints it: the recorder's language wrote the value as a
+# string, and only a Boolean stays a JSON value, for a phrase to word it.
+type ParamValue = str | bool | None
 
 
 type ContentType = Literal['text', 'json']
@@ -561,11 +559,9 @@ class ParameterColumn:
     kind: ColumnKind
 
 
-# One table cell. A `param` cell holds the parametrize value as captured, a
+# One table cell. A `param` cell holds the parametrize value as printed, a
 # `derived` cell the already-rendered string or the Boolean behind a phrase, an
-# `attachment` cell the payload object. `None` is a real parametrize value in a
-# `param` cell and "no value here" in a generated one: the column's kind
-# disambiguates, never the cell.
+# `attachment` cell the payload object. `None` in any column is "no value here".
 type CellValue = ParamValue | Attachment
 
 
@@ -589,8 +585,7 @@ class ParameterCase:
         list[CellValue],
         SchemaDoc(
             "One cell per column, in the order of the table's columns. What a "
-            "cell holds depends on its column's kind. Null is a parametrize "
-            'value in a param column and no value in any other.'
+            "cell holds depends on its column's kind. Null is no value."
         ),
     ]
     status: Status = 'passed'

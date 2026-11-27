@@ -179,36 +179,29 @@ def test_a_value_changed_under_a_generated_case_id_reads_as_removed_and_added() 
         )
 
 
-def test_cells_differ_by_type() -> None:
+def test_cells_compare_as_written() -> None:
+    """A cell is a string, a Boolean or null, so two cells are the same exactly
+    when their JSON is — `True` is no `'True'`, and a NaN is the string `nan`."""
     before = table(
         [('value', 'param')],
-        _case('a', 1),
-        _case('b', 1.0),
-        _case('c', True),
+        _case('a', '1'),
+        _case('b', True),
+        _case('c', 'nan'),
         custom=True,
     )
     after = table(
         [('value', 'param')],
-        _case('a', 1.0),
-        _case('b', True),
-        _case('c', 1),
+        _case('a', '1'),
+        _case('b', 'True'),
+        _case('c', 'nan'),
         custom=True,
     )
     alignment = _align(before, after)
     assert [pair.changed_cells for pair in alignment.cases] == [
-        (ColumnId('value'),)
-    ] * 3
-
-
-def test_a_nan_cell_equals_a_nan_read_separately() -> None:
-    before = table([('x', 'param')], _case('x0', float('nan')))
-    after = table([('x', 'param')], _case('renamed', float('nan')))
-
-    alignment = _align(before, after)
-
-    assert _case_pairs(alignment) == [('x0', 'renamed')]
-    assert [pair.paired_by for pair in alignment.cases] == ['values']
-    assert not alignment.changed
+        (),
+        (ColumnId('value'),),
+        (),
+    ]
 
 
 def test_a_changed_custom_case_id_is_an_id_change_and_a_generated_one_is_not() -> None:

@@ -460,20 +460,36 @@ def test_an_enum_parametrize_value_reaches_the_cell_as_its_narrated_text() -> No
     ]
 
 
-def test_a_number_subclass_reaches_the_cell_as_its_number() -> None:
-    """Only an enum prints unlike its plain value; a NumPy scalar or any other
-    subclass keeps its JSON type."""
+def test_param_cells_are_printed_strings() -> None:
+    """A reader in any language shows a cell as written; only a Boolean stays
+    a JSON value, so it can be worded by a phrase."""
+
+    class Size(Enum):
+        LARGE = 3
 
     class Meters(float):
         pass
 
-    nid = NodeId('t::x[0]')
+    values: list[object] = [1, 1.5, None, 'x', Size.LARGE, Meters(0.5), True]
+    ids = [NodeId(f't::x[{index}]') for index in range(len(values))]
     scenarios = [
         captured(id=nid, narration=Narration(text='x'), module='m', status='passed')
+        for nid in ids
     ]
-    param_info = {nid: ParamSpec(names=['x'], values=[Meters(0.5)])}
+    param_info = {
+        nid: ParamSpec(names=['x'], values=[value])
+        for nid, value in zip(ids, values, strict=True)
+    }
     grouped = group_parametrized(scenarios, param_info)
-    assert grouped[0].parameters.cases[0].values == [0.5]
+    assert [case.values[0] for case in grouped[0].parameters.cases] == [
+        '1',
+        '1.5',
+        'None',
+        'x',
+        str(Size.LARGE),
+        '0.5',
+        True,
+    ]
 
 
 def test_a_non_finite_float_reaches_the_cell_as_a_string() -> None:
@@ -494,7 +510,7 @@ def test_a_non_finite_float_reaches_the_cell_as_a_string() -> None:
         'inf',
         '-inf',
         'nan',
-        1.5,
+        '1.5',
     ]
 
 
@@ -881,8 +897,8 @@ def test_a_varying_bare_name_interpolation_becomes_a_derived_column() -> None:
             ('derived:0', 'price', 'derived'),
         ]
         assert [case.values for case in grouped.parameters.cases] == [
-            [200, '2.0'],
-            [350, '3.5'],
+            ['200', '2.0'],
+            ['350', '3.5'],
         ]
     with then(t'the {pg["Step"].l} keeps a placeholder pointing at that column'):
         part = grouped.steps[0].narration.parts[1]
@@ -1232,9 +1248,9 @@ def test_a_skipped_case_gets_blank_derived_cells() -> None:
     assert [
         c.values for c in group_parametrized(scenarios, info)[0].parameters.cases
     ] == [
-        [200, '2.0'],
-        [350, '3.5'],
-        [500, None],
+        ['200', '2.0'],
+        ['350', '3.5'],
+        ['500', None],
     ]
 
 
@@ -1417,8 +1433,8 @@ def test_a_scenario_title_disagreeing_with_a_step_gets_its_own_column() -> None:
             ('cup_size', 'cup_size'),
         ]
         assert [c.values for c in table.cases] == [
-            ['200.00', 200],
-            ['350.00', 350],
+            ['200.00', '200'],
+            ['350.00', '350'],
         ]
     with then('the title renders the disambiguated token, text and parts agreeing'):
         slot = grouped[0].narration.parts[1]
@@ -1467,8 +1483,8 @@ def test_a_step_slot_disagreeing_with_the_title_gets_its_own_column() -> None:
             ('derived:0', 'cup_size #2'),
         ]
         assert [c.values for c in table.cases] == [
-            [200, '200.00'],
-            [350, '350.00'],
+            ['200', '200.00'],
+            ['350', '350.00'],
         ]
     with then('the step renders the disambiguated token, text and parts agreeing'):
         slot = grouped[0].steps[0].narration.parts[1]
@@ -2125,7 +2141,7 @@ def test_a_parameter_table_orders_its_columns_by_first_narration() -> None:
             'cup_size',
         ]
     with then(t'each {pg["Case"].l} row follows the same order'):
-        assert [case.values[1] for case in grouped.parameters.cases] == [200, 350]
+        assert [case.values[1] for case in grouped.parameters.cases] == ['200', '350']
 
 
 @scenario(
@@ -2793,8 +2809,8 @@ def test_two_steps_formatting_one_param_differently_each_get_a_column() -> None:
         ('cup_size #3', 'derived'),
     ]
     assert [case.values for case in grouped.parameters.cases] == [
-        [200, '200.00', '   200'],
-        [350, '350.00', '   350'],
+        ['200', '200.00', '   200'],
+        ['350', '350.00', '   350'],
     ]
     assert grouped.steps[0].narration.text == 'the machine brews {cup_size #2} ml'
     assert grouped.steps[1].narration.text == 'the machine brews {cup_size #3} ml'
@@ -2814,8 +2830,8 @@ def test_a_param_read_plainly_in_one_step_and_formatted_in_another() -> None:
         ('cup_size #2', 'derived'),
     ]
     assert [case.values for case in grouped.parameters.cases] == [
-        [200, '200.00'],
-        [350, '350.00'],
+        ['200', '200.00'],
+        ['350', '350.00'],
     ]
     assert grouped.steps[0].narration.text == 'the machine brews {cup_size} ml'
     assert grouped.steps[1].narration.text == 'the machine brews {cup_size #2} ml'
@@ -2853,7 +2869,7 @@ def test_a_format_that_reads_like_the_plain_cell_adds_no_column() -> None:
     assert [(c.name, c.kind) for c in grouped.parameters.columns] == [
         ('cup_size', 'param')
     ]
-    assert [case.values for case in grouped.parameters.cases] == [[200], [350]]
+    assert [case.values for case in grouped.parameters.cases] == [['200'], ['350']]
     assert [s.narration.text for s in grouped.steps] == [
         'the machine brews {cup_size} ml',
         'the machine brews {cup_size} ml',
@@ -3630,7 +3646,7 @@ def test_a_non_boolean_row_that_did_not_pass_keeps_its_plain_value(
             statuses=['passed', 'passed', status],
         )
     )
-    assert _cells(grouped) == [[True], [False], [None]]
+    assert _cells(grouped) == [[True], [False], ['None']]
     assert _placeholder(grouped.steps[0]).column_id == 'pinned'
 
 
@@ -3646,7 +3662,7 @@ def test_a_template_title_leaves_a_non_boolean_row_that_did_not_pass_alone(
             title=narration_from(Template('it {pinned:pins it|does not pin it}')),
         )
     )
-    assert _cells(grouped) == [[True], [None]]
+    assert _cells(grouped) == [[True], ['None']]
     assert grouped.narration.text == 'it {pins it / does not pin it}'
 
 

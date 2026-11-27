@@ -22,6 +22,7 @@ from pytest_given.model import (
     ParameterCase,
     ParameterColumn,
     ParameterTable,
+    Phrases,
     ReportData,
     Scenario,
     SourceLocation,
@@ -277,7 +278,7 @@ def test_single_case_heading_says_one_case_not_one_cases() -> None:
                 ParameterCase(
                     id=CaseId('1'),
                     node_id=NodeId('t.py::test_x[1]'),
-                    values=[1],
+                    values=['1'],
                     status='passed',
                 )
             ],
@@ -309,13 +310,13 @@ def test_parametrized_scenario_renders_table() -> None:
                     ParameterCase(
                         id=CaseId('2'),
                         node_id=NodeId('t.py::test_x[2]'),
-                        values=[1, False],
+                        values=['1', False],
                         status='passed',
                     ),
                     ParameterCase(
                         id=CaseId('3'),
                         node_id=NodeId('t.py::test_x[3]'),
-                        values=[2, True],
+                        values=['2', True],
                         status='passed',
                     ),
                 ],
@@ -329,8 +330,61 @@ def test_parametrized_scenario_renders_table() -> None:
         attach('Rendered Markdown', md)
         assert '## ✓ Pricing · 2 cases' in md
         assert '| euros | expect |' in md
-        assert '| 1 | False |' in md
-        assert '| 2 | True |' in md
+        assert '| 1 | false |' in md
+        assert '| 2 | true |' in md
+
+
+@scenario(
+    t'A Boolean cell prints true or false in the {pg["Parameter table"].l}',
+    tags=['parametrization', 'spec/language-neutral-schema'],
+)
+def test_boolean_cell_prints_true_false_without_phrase() -> None:
+    """The same in every language; a phrase words the Boolean only in a step
+    whose placeholder carries one, so the token shows both phrases instead."""
+    with given(
+        t'a {pg["Parameter table"].l} with a Boolean column and a step whose '
+        t'placeholder words it by phrases'
+    ):
+        scn = Scenario(
+            id='tests/t.py::test_brew',
+            narration=Narration(text='Brewing'),
+            module='tests/t.py',
+            steps=[
+                Step(
+                    phase='when',
+                    narration=Narration(
+                        text='serve it {iced / hot}',
+                        parts=(
+                            NarrationLiteral(value='serve it '),
+                            NarrationPlaceholder(
+                                name='iced',
+                                column_id='iced',
+                                phrases=Phrases(true='iced', false='hot'),
+                            ),
+                        ),
+                    ),
+                )
+            ],
+            parameters=ParameterTable(
+                columns=[ParameterColumn(id='iced', name='iced', kind='param')],
+                cases=[
+                    ParameterCase(
+                        id=CaseId(case_id),
+                        node_id=NodeId(f'tests/t.py::test_brew[{case_id}]'),
+                        values=[iced],
+                        status='passed',
+                    )
+                    for case_id, iced in (('True', True), ('False', False))
+                ],
+            ),
+        )
+    with when(t'the Markdown {pg["Report"].l} is rendered'):
+        md = render_md(_report(scn))
+    with then('the table prints true and false, and the step shows both phrases'):
+        attach('Rendered Markdown', md)
+        assert '| true |' in md
+        assert '| false |' in md
+        assert 'serve it {iced / hot}' in md
 
 
 @scenario(
@@ -618,12 +672,9 @@ def test_param_table_escapes_newline_in_value() -> None:
     assert 'a\nb' not in md
 
 
-def test_param_table_renders_none_value_as_text_not_blank() -> None:
-    """A `None` parametrize value is a legitimate value on a `param` column
-    (unlike a `derived`/`attachment` column, where `None` means "no value for
-    this case"), so it must render, not blank out. Regression guard for a
-    drift where the HTML renderer briefly blanked `None` cells while this
-    renderer kept printing the literal text."""
+def test_param_table_renders_a_null_cell_blank() -> None:
+    """Null is no value in any column; the recorder writes a `None`
+    parametrize value as the string `None`."""
     scn = Scenario(
         id='tests/t.py::test_none',
         narration=Narration(text='None param'),
@@ -642,7 +693,7 @@ def test_param_table_renders_none_value_as_text_not_blank() -> None:
         ),
     )
     md = render_md(_report(scn))
-    assert '| None |' in md
+    assert '|  |' in md
 
 
 @scenario(
@@ -730,7 +781,7 @@ def _attachment_table(*, short: str | None, long: str | None) -> ParameterTable:
             ParameterCase(
                 id=CaseId('13'),
                 node_id=NodeId('t.py::test_x[13]'),
-                values=[350, Attachment(label='state', content=content)],
+                values=['350', Attachment(label='state', content=content)],
                 status='passed',
             ),
         ],
@@ -885,7 +936,7 @@ def test_two_columns_sharing_a_label_get_distinct_block_headers() -> None:
                 id=CaseId('17'),
                 node_id=NodeId('t.py::test_x[17]'),
                 values=[
-                    350,
+                    '350',
                     Attachment(label='log', content='first\nline'),
                     Attachment(label='log', content='second\nline'),
                 ],
@@ -926,7 +977,7 @@ def test_a_generated_column_with_no_value_for_a_case_renders_blank() -> None:
             ParameterCase(
                 id=CaseId('18'),
                 node_id=NodeId('t.py::test_x[18]'),
-                values=[350, None],
+                values=['350', None],
                 status='passed',
             )
         ],
@@ -947,7 +998,7 @@ def test_a_derived_column_cell_renders_through_the_ordinary_cell_path() -> None:
             ParameterCase(
                 id=CaseId('19'),
                 node_id=NodeId('t.py::test_x[19]'),
-                values=[350, '3.5'],
+                values=['350', '3.5'],
                 status='passed',
             )
         ],
@@ -1159,7 +1210,7 @@ def test_a_table_with_custom_ids_leads_with_every_cases_id() -> None:
         ParameterCase(
             id=CaseId('11'),
             node_id=NodeId('t.py::test_x[11]'),
-            values=[11],
+            values=['11'],
             status='failed',
         ),
     )
@@ -1172,7 +1223,7 @@ def test_a_table_with_custom_ids_leads_with_every_cases_id() -> None:
 def test_a_hidden_id_leaves_its_cell_empty() -> None:
     table = _table_with_custom_ids(
         _custom('t.py::test_x[one]', 1),
-        ParameterCase(id=CaseId(''), node_id=NodeId('t.py::test_x'), values=[2]),
+        ParameterCase(id=CaseId(''), node_id=NodeId('t.py::test_x'), values=['2']),
     )
     assert '|  | 2 |' in render_md(_report_with(table))
 
@@ -1189,7 +1240,7 @@ def test_notes_below_a_table_with_custom_ids_are_keyed_by_the_id() -> None:
         ParameterCase(
             id=CaseId(''),
             node_id=NodeId('t.py::test_x'),
-            values=[11],
+            values=['11'],
             status='failed',
             error=ErrorInfo(message='clash'),
         ),
@@ -1212,7 +1263,7 @@ def test_a_long_generated_id_leaves_its_cell_and_notes_to_the_values() -> None:
         ParameterCase(
             id=CaseId(f'{long_id}'),
             node_id=NodeId(f't.py::test_x[{long_id}]'),
-            values=[10],
+            values=['10'],
             status='failed',
             error=ErrorInfo(message='clash'),
         ),
@@ -1254,14 +1305,14 @@ def test_notes_sharing_a_key_add_their_row() -> None:
             ParameterCase(
                 id=CaseId(''),
                 node_id=NodeId('t.py::test_x'),
-                values=[11],
+                values=['11'],
                 status='failed',
                 error=error,
             ),
             ParameterCase(
                 id=CaseId('3'),
                 node_id=NodeId('t.py::test_x[3]'),
-                values=[3],
+                values=['3'],
                 status='failed',
                 error=error,
             ),

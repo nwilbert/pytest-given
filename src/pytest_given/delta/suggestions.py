@@ -16,6 +16,7 @@ from ..model import (
     NarrationPart,
     NarrationTermRef,
     ParameterTable,
+    ParamValue,
     Scenario,
     TermId,
     iter_steps,
@@ -35,7 +36,7 @@ from .schema import (
     Suggestion,
     walk_step_deltas,
 )
-from .table import CellKey, cells_of
+from .table import cells_of
 from .terms import kinds_pair
 
 SUGGESTION_SIMILARITY = 0.8  # the least Dice share of words two items must have
@@ -192,13 +193,15 @@ def _case_suggestions(scenarios: Sequence[ScenarioDelta]) -> list[Suggestion]:
 
 
 def _near_cases(
-    before_cells: list[list[CellKey]], after_cells: list[list[CellKey]], width: int
+    before_cells: list[list[ParamValue]],
+    after_cells: list[list[ParamValue]],
+    width: int,
 ) -> list[tuple[int, int]]:
     """The (removed, added) index pairs differing in exactly one shared column,
     found by matching on all the other columns, not by comparing every pair."""
     near: list[tuple[int, int]] = []
     for column in range(width):
-        added_without: dict[tuple[CellKey, ...], list[int]] = {}
+        added_without: dict[tuple[ParamValue, ...], list[int]] = {}
         for index_after, cells in enumerate(after_cells):
             added_without.setdefault(_without(cells, column), []).append(index_after)
         for index_before, cells in enumerate(before_cells):
@@ -210,13 +213,13 @@ def _near_cases(
     return near
 
 
-def _without(cells: list[CellKey], column: int) -> tuple[CellKey, ...]:
+def _without(cells: list[ParamValue], column: int) -> tuple[ParamValue, ...]:
     return (*cells[:column], *cells[column + 1 :])
 
 
 def _shared_cells(
     table: ParameterTable, case_ids: list[CaseId], column_ids: list[ColumnId]
-) -> list[list[CellKey]]:
+) -> list[list[ParamValue]]:
     by_id = {case.id: case for case in table.cases}
     cells = [cells_of(table, by_id[case_id]) for case_id in case_ids]
     return [[case_cells[column_id] for column_id in column_ids] for case_cells in cells]

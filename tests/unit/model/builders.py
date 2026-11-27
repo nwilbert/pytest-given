@@ -141,7 +141,7 @@ def every_field_populated() -> ReportData:
                     id=CaseId('5'),
                     node_id=NodeId('t.py::test_x[5]'),
                     values=[
-                        2,
+                        '2',
                         'four',
                         Attachment(label='varies', content='x', content_type='text'),
                     ],

@@ -1,12 +1,10 @@
 """Pairing two parameter tables: their columns, then their cases."""
 
-import math
 from collections.abc import Callable, Hashable, Mapping, Sequence
 
 from ..model import (
     Attachment,
     CaseId,
-    CellValue,
     ColumnId,
     ColumnKind,
     ParameterCase,
@@ -26,8 +24,9 @@ from .schema import (
     ParameterDelta,
 )
 
-type CellKey = tuple[str, ParamValue]  # (type name, value): 1, 1.0 and True differ
-type CaseCells = dict[ColumnId, CellKey]
+# A cell is a string, a Boolean or null, so two are the same exactly when their
+# JSON is: no `1 == True` to guard against.
+type CaseCells = dict[ColumnId, ParamValue]
 
 _RENAMEABLE_KINDS: tuple[ColumnKind, ...] = ('param', 'derived')
 
@@ -46,11 +45,12 @@ def align_table(
 
 
 def cells_of(table: ParameterTable, case: ParameterCase) -> CaseCells:
-    return {
-        column.id: _cell_key(value)
-        for column, value in table.cells(case)
-        if column.kind != 'attachment'
-    }
+    cells: CaseCells = {}
+    for column, value in table.cells(case):
+        if column.kind != 'attachment':
+            assert not isinstance(value, Attachment)
+            cells[column.id] = value
+    return cells
 
 
 class _Alignment:
@@ -275,13 +275,6 @@ def _generated_id(case: ParameterCase) -> str:
 
 def _custom_id(case: ParameterCase) -> str | None:
     return case.id if case.custom_id else None
-
-
-def _cell_key(value: CellValue) -> CellKey:
-    assert not isinstance(value, Attachment)
-    if isinstance(value, float) and math.isnan(value):
-        return ('float', 'nan')  # NaN equals no NaN, itself read twice included
-    return (type(value).__name__, value)
 
 
 def _unique_matches[Item](

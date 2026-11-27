@@ -7,11 +7,9 @@ row hover substitutes the one into the other. A phrased placeholder is the
 exception: hover picks its phrase from the cell's Boolean.
 """
 
-import math
 from collections.abc import Iterable, Mapping
 from collections.abc import Set as AbstractSet
 from dataclasses import dataclass, field
-from enum import Enum
 
 from ..capture import try_term_ref
 from ..model import (
@@ -297,22 +295,17 @@ def cell_text(cell: CellValue) -> str:
 
 
 def _param_value(value: RawParamValue) -> ParamValue:
-    """Coerce a raw parametrize argument into a table cell.
+    """Coerce a raw parametrize argument into a table cell: its `str()`, as
+    every reader prints the cell as written. Only a Boolean stays a value, for
+    a phrase to word it.
 
     A glossary term instance unwraps to its display: `str()` on one would store
     a dataclass repr of the whole `Glossary` in the table and the JSON report.
-    JSON primitives pass through, a subclass written as its plain value.
-    Everything else is its `str()`: an enum, whose plain value is not the text
-    the narration shows, and a non-finite float, which JSON has no literal for.
     """
     term_ref = try_term_ref(value)
     if term_ref is not None:
         return term_ref.display
-    if isinstance(value, Enum) or (
-        isinstance(value, float) and not math.isfinite(value)
-    ):
-        return str(value)
-    if value is None or isinstance(value, (str, int, float, bool)):
+    if isinstance(value, bool):
         return value
     return str(value)
 

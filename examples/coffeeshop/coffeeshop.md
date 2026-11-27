@@ -45,10 +45,10 @@
 
 | case ID | euros | expect | |
 |---|---|---|---|
-| a-euro-short | 1 | False | ✓ |
-| 2-True | 2 | True | ✓ |
-| 3-True | 3 | True | ✓ |
-| happy-hour | 1.5 | True | ⊗ |
+| a-euro-short | 1 | false | ✓ |
+| 2-True | 2 | true | ✓ |
+| 3-True | 3 | true | ✓ |
+| happy-hour | 1.5 | true | ⊗ |
 
 - **happy-hour** — expected failure:
     > assert False == True

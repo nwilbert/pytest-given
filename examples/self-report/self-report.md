@@ -65,11 +65,11 @@
 
 | citation | document | report_state | command | exit_code | rewritten |
 |---|---|---|---|---|---|
-| current | document | readable | check | 0 | False |
-| stale | document | readable | check | 1 | False |
-| stale | document | readable | update | 0 | True |
-| of a gone scenario | document | readable | update | 1 | True |
-| stale | document | unreadable | update | 2 | False |
+| current | document | readable | check | 0 | false |
+| stale | document | readable | check | 1 | false |
+| stale | document | readable | update | 0 | true |
+| of a gone scenario | document | readable | update | 1 | true |
+| stale | document | unreadable | update | 2 | false |
 
 - **current, readable, check, 0, False** — document:
     ```
@@ -237,8 +237,8 @@
 
 | label_passed | after_label |
 |---|---|
-| False | v1.10 |
-| True | next |
+| false | v1.10 |
+| true | next |
 
 ## ✓ A «delta report» is titled by `--title`, or else by the title of the after «report» · 2 cases
 `tests/integration/test_cli_delta.py::test_the_delta_is_titled_by_title_or_else_by_the_after_report` · delta, spec/delta-report
@@ -1325,8 +1325,8 @@
 
         | pinned |
         |---|
-        | False |
-        | True |
+        | false |
+        | true |
         ```
 - **then** both «cases» pass
 - **then** the «step» shows both phrases
@@ -1988,8 +1988,8 @@
 
 | identical | Glossary file | outcome |
 |---|---|---|
-| True | Glossary file | one term |
-| False | Glossary file | refused |
+| true | Glossary file | one term |
+| false | Glossary file | refused |
 
 - **True, one term** — Glossary file:
     ```
@@ -2187,8 +2187,8 @@
 
 | same_definition | outcome |
 |---|---|
-| True | one shared term |
-| False | refused |
+| true | one shared term |
+| false | refused |
 
 ## ✓ The same name cannot be two different kinds
 `tests/unit/capture/test_glossary.py::test_glossary_cross_kind_collision_raises` · validation
@@ -3129,15 +3129,15 @@
 
 | link | kept |
 |---|---|
-| ✅ \[Pay by card\](https://example.org/report.html#scenario=t.py::test_pay) | True |
-| \[paying\](https://example.org/report.html#scenario=t.py::test_pay) | True |
-| ✅ \[Refund\](https://example.org/report.html#scenario=t.py::test_refund) | False |
-| ✅ \[checkout/card\](https://example.org/report.html#tag=checkout/card) (1 ✅) | True |
-| ✅ \[checkout\](https://example.org/report.html#tag=checkout) (2 ✅) | True |
-| ✅ \[checkout/refund\](https://example.org/report.html#tag=checkout/refund) (1 ✅) | False |
-| ✅ \[s\](https://example.org/report.html#view=stories\&story=s) (1 ✅) | True |
-| ✅ \[Gone\](https://example.org/report.html#scenario=t.py::test_gone) | True |
-| ✅ \[search\](https://example.org/report.html#q=pay) | True |
+| ✅ \[Pay by card\](https://example.org/report.html#scenario=t.py::test_pay) | true |
+| \[paying\](https://example.org/report.html#scenario=t.py::test_pay) | true |
+| ✅ \[Refund\](https://example.org/report.html#scenario=t.py::test_refund) | false |
+| ✅ \[checkout/card\](https://example.org/report.html#tag=checkout/card) (1 ✅) | true |
+| ✅ \[checkout\](https://example.org/report.html#tag=checkout) (2 ✅) | true |
+| ✅ \[checkout/refund\](https://example.org/report.html#tag=checkout/refund) (1 ✅) | false |
+| ✅ \[s\](https://example.org/report.html#view=stories\&story=s) (1 ✅) | true |
+| ✅ \[Gone\](https://example.org/report.html#scenario=t.py::test_gone) | true |
+| ✅ \[search\](https://example.org/report.html#q=pay) | true |
 
 ## ✓ `citations update` writes a «narrated citation»'s body from the «report»
 `tests/unit/citations/test_check.py::test_update_writes_a_narrated_citations_body` · spec/narrated-citations
@@ -3614,8 +3614,8 @@
 
 | group_parametrized | changes |
 |---|---|
-| True | changed |
-| False | removed and added |
+| true | changed |
+| false | removed and added |
 
 ## ✓ A moved test file pairs by its unique «scenario title»
 `tests/unit/delta/test_build.py::test_a_moved_test_file_pairs_by_its_unique_title` · delta, spec/delta-report
@@ -4044,8 +4044,8 @@
 
 | case ID | retries | failed steps |
 |---|---|---|
-| stops-early | False | `when 4 items load` |
-| parts-from-the-baseline | True | failed steps |
+| stops-early | false | `when 4 items load` |
+| parts-from-the-baseline | true | failed steps |
 
 - **parts-from-the-baseline** — failed steps:
     ```
@@ -4517,9 +4517,9 @@
 
 | steps_naming | covered |
 |---|---|
-| \[\['guest', 'search', 'room'\]\] | True |
-| \[\['guest', 'search'\], \['room'\]\] | False |
-| \[\['guest'\], \['guest', 'search', 'room'\]\] | True |
+| \[\['guest', 'search', 'room'\]\] | true |
+| \[\['guest', 'search'\], \['room'\]\] | false |
+| \[\['guest'\], \['guest', 'search', 'room'\]\] | true |
 
 ## ✓ Promoting a bare word to an «activity» ref drops «coverage» from a «step» that matched
 `tests/unit/report/test_coverage.py::test_compute_coverage_lost_when_sentence_gains_a_term`
@@ -4556,10 +4556,10 @@
 
 | term_ids | eligible |
 |---|---|
-| \['guest', 'room'\] | True |
-| \['guest', 'guest'\] | False |
-| \['guest'\] | False |
-| \[\] | False |
+| \['guest', 'room'\] | true |
+| \['guest', 'guest'\] | false |
+| \['guest'\] | false |
+| \[\] | false |
 
 ## ✓ A nested «step» covers a «sentence» like a top-level one
 `tests/unit/report/test_coverage.py::test_compute_coverage_nested_steps_are_walked`
@@ -4604,10 +4604,10 @@
 
 | conversion | repr_column |
 |---|---|
-| 'r' | True |
-| 'a' | True |
-| 's' | False |
-| None | False |
+| 'r' | true |
+| 'a' | true |
+| 's' | false |
+| None | false |
 
 ## ✓ A passed «scenario» renders as a checked heading with «step» bullets
 `tests/unit/report/test_md_renderer.py::test_passed_scenario_heading_and_steps`
@@ -4677,8 +4677,29 @@
 
         | euros | expect |
         |---|---|
-        | 1 | False |
-        | 2 | True |
+        | 1 | false |
+        | 2 | true |
+        ```
+
+## ✓ A Boolean cell prints true or false in the «parameter table»
+`tests/unit/report/test_md_renderer.py::test_boolean_cell_prints_true_false_without_phrase` · parametrization, spec/language-neutral-schema
+
+- **given** a «parameter table» with a Boolean column and a step whose placeholder words it by phrases
+- **when** the Markdown «report» is rendered
+- **then** the table prints true and false, and the step shows both phrases
+    - 📎 Rendered Markdown:
+        ```
+        # proj
+
+        ## ✓ Brewing · 2 cases
+        `tests/t.py::test_brew`
+
+        - **when** serve it {iced / hot}
+
+        | iced |
+        |---|
+        | true |
+        | false |
         ```
 
 ## ✓ The «parameter table» shows a status column only when its cases differ in status · 5 cases
@@ -4965,8 +4986,8 @@
 
 | pinned | untracked |
 |---|---|
-| False | True |
-| True | False |
+| false | true |
+| true | false |
 
 ## ✓ A «scenario» bound to two «stories» is listed under each
 `tests/unit/report/test_story_view.py::test_build_story_rollups_lists_a_scenario_under_each_bound_story`

@@ -1044,7 +1044,7 @@ function reportApp() {
         if (!cell) return;
         // Stash the original {token} once so re-entry stays idempotent.
         if (span.dataset.token === undefined) span.dataset.token = span.textContent;
-        // `data-boolean` rather than the cell's text: a string 'True' prints
+        // `data-boolean` rather than the cell's text: a string 'true' prints
         // the same as the Boolean, but no phrase words it.
         const phrase = cell.dataset.boolean === 'True' ? span.dataset.truePhrase
           : cell.dataset.boolean === 'False' ? span.dataset.falsePhrase : undefined;

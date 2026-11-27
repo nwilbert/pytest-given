@@ -265,7 +265,7 @@ def test_parameter_table_round_trips() -> None:
                             {
                                 'id': '1',
                                 'node_id': 't.py::test_x[1]',
-                                'values': [1, False],
+                                'values': ['1', False],
                                 'custom_id': False,
                                 'status': 'passed',
                                 'error': None,
@@ -273,7 +273,7 @@ def test_parameter_table_round_trips() -> None:
                             {
                                 'id': '2',
                                 'node_id': 't.py::test_x[2]',
-                                'values': [2, True],
+                                'values': ['2', True],
                                 'custom_id': False,
                                 'status': 'failed',
                                 'error': {
@@ -295,14 +295,14 @@ def test_parameter_table_round_trips() -> None:
         ParameterCase(
             id=CaseId('1'),
             node_id=NodeId('t.py::test_x[1]'),
-            values=[1, False],
+            values=['1', False],
             status='passed',
             error=None,
         ),
         ParameterCase(
             id=CaseId('2'),
             node_id=NodeId('t.py::test_x[2]'),
-            values=[2, True],
+            values=['2', True],
             status='failed',
             error=ErrorInfo(message='boom'),
         ),
@@ -550,7 +550,10 @@ def test_a_hand_edited_string_bool_reads_by_its_meaning() -> None:
         columns=[ParameterColumn(id='a', name='a', kind='param')],
         cases=[
             ParameterCase(
-                id=CaseId('1'), node_id=NodeId('t.py::t[1]'), values=[1], custom_id=True
+                id=CaseId('1'),
+                node_id=NodeId('t.py::t[1]'),
+                values=['1'],
+                custom_id=True,
             )
         ],
     )
@@ -845,7 +848,7 @@ def test_round_trip_preserves_column_kinds_and_cell_shapes() -> None:
                 id=CaseId('3'),
                 node_id=NodeId('t.py::test_x[3]'),
                 values=[
-                    200,
+                    '200',
                     '2.0',
                     Attachment(
                         label='state', content='{"ml": 200}', content_type='json'
@@ -856,7 +859,7 @@ def test_round_trip_preserves_column_kinds_and_cell_shapes() -> None:
             ParameterCase(
                 id=CaseId('4'),
                 node_id=NodeId('t.py::test_x[4]'),
-                values=[350, None, None],
+                values=['350', None, None],
                 status='skipped',
                 custom_id=True,
             ),

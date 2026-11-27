@@ -481,7 +481,7 @@
                 },
                 "readable",
                 "check",
-                0,
+                "0",
                 false
               ],
               "status": "passed",
@@ -500,7 +500,7 @@
                 },
                 "readable",
                 "check",
-                1,
+                "1",
                 false
               ],
               "status": "passed",
@@ -519,7 +519,7 @@
                 },
                 "readable",
                 "update",
-                0,
+                "0",
                 true
               ],
               "status": "passed",
@@ -538,7 +538,7 @@
                 },
                 "readable",
                 "update",
-                1,
+                "1",
                 true
               ],
               "status": "passed",
@@ -557,7 +557,7 @@
                 },
                 "unreadable",
                 "update",
-                2,
+                "2",
                 false
               ],
               "status": "passed",
@@ -780,7 +780,7 @@
                 },
                 "readable",
                 "check",
-                0,
+                "0",
                 false
               ],
               "status": "passed",
@@ -799,7 +799,7 @@
                 },
                 "readable",
                 "check",
-                1,
+                "1",
                 false
               ],
               "status": "passed",
@@ -818,7 +818,7 @@
                 },
                 "readable",
                 "update",
-                0,
+                "0",
                 true
               ],
               "status": "passed",
@@ -837,7 +837,7 @@
                 },
                 "readable",
                 "update",
-                1,
+                "1",
                 true
               ],
               "status": "passed",
@@ -856,7 +856,7 @@
                 },
                 "unreadable",
                 "update",
-                2,
+                "2",
                 false
               ],
               "status": "passed",
@@ -1823,9 +1823,9 @@
               "id": "report",
               "node_id": "tests/integration/test_plugin.py::test_a_report_or_lint_under_xdist_fails_before_the_suite_runs[report]",
               "values": [
-                2,
+                "2",
                 "--given-json=report.json",
-                4,
+                "4",
                 false
               ],
               "status": "passed",
@@ -1836,9 +1836,9 @@
               "id": "lint",
               "node_id": "tests/integration/test_plugin.py::test_a_report_or_lint_under_xdist_fails_before_the_suite_runs[lint]",
               "values": [
-                2,
+                "2",
                 "--given-lint",
-                4,
+                "4",
                 false
               ],
               "status": "passed",
@@ -1849,9 +1849,9 @@
               "id": "neither",
               "node_id": "tests/integration/test_plugin.py::test_a_report_or_lint_under_xdist_fails_before_the_suite_runs[neither]",
               "values": [
-                2,
+                "2",
                 "--no-given-lint",
-                0,
+                "0",
                 true
               ],
               "status": "passed",
@@ -1862,9 +1862,9 @@
               "id": "serial-report",
               "node_id": "tests/integration/test_plugin.py::test_a_report_or_lint_under_xdist_fails_before_the_suite_runs[serial-report]",
               "values": [
-                0,
+                "0",
                 "--given-json=report.json",
-                0,
+                "0",
                 true
               ],
               "status": "passed",

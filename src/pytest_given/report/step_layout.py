@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 from markupsafe import Markup, escape
 
 from ..model import (
+    Attachment,
     AttachmentRef,
     CellValue,
     ColumnId,
@@ -19,6 +20,7 @@ from ..model import (
     Scenario,
     Step,
     iter_steps,
+    print_cell,
 )
 
 if TYPE_CHECKING:
@@ -127,12 +129,12 @@ def value_cell(
     filter, not a macro: a table has one per cell, and a macro call each cost
     the large report's render a twentieth.
 
-    `data-subst` only where the cell has something to substitute: a generated
-    column is blank for a case that recorded no value, and substituting that
-    blank would erase the step's {token} instead of replacing it. A `param`
-    cell always substitutes, as `None` there is a real parametrize value."""
+    `data-subst` only where the cell has something to substitute: a case that
+    recorded no value is blank, and substituting that blank would erase the
+    step's {token} instead of replacing it."""
+    assert not isinstance(value, Attachment), 'an attachment cell has its own'
     column_id = escape(column.id)
-    substitutes = column.kind == 'param' or value is not None
+    substitutes = value is not None
     repr_class = 'class="param-repr" ' if shows_repr else ''
     parts = [f'<td {repr_class}data-param="{column_id}"']
     if block is not None:
@@ -143,5 +145,5 @@ def value_cell(
         parts.append(f' data-boolean="{value}"')
     if change:
         parts.append(f' data-change="{change}"')
-    parts.append(f'>{escape(value) if substitutes else ""}</td>')
+    parts.append(f'>{escape(print_cell(value))}</td>')
     return Markup(''.join(parts))

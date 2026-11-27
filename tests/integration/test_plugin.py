@@ -607,9 +607,9 @@ def test_parametrized_test_as_table(pytester, tmp_path):
         assert all(c['id'] == c['name'] for c in columns)
     with then(t"it holds one row per {pg['Case'].l}, with that row's values"):
         assert len(s['parameters']['cases']) == 2
-        assert s['parameters']['cases'][0]['values'] == [1, 2, 3]
+        assert s['parameters']['cases'][0]['values'] == ['1', '2', '3']
         assert s['parameters']['cases'][0]['status'] == 'passed'
-        assert s['parameters']['cases'][1]['values'] == [2, 3, 5]
+        assert s['parameters']['cases'][1]['values'] == ['2', '3', '5']
     with then('the grouped steps carry a placeholder per matching name'):
         given_parts = s['steps'][0]['narration']['parts']
         assert [p['name'] for p in given_parts if 'name' in p] == ['a', 'b']
@@ -660,7 +660,7 @@ def test_a_parameter_table_names_its_rows_by_their_case_ids(
         t'a shown column puts the custom {pg["Case ID"].l} beside the generated one'
     ):
         assert id_column == 'omitted' or (
-            '| touching-edges | 20 | False |' in md and '| 19-True | 19 | True |' in md
+            '| touching-edges | 20 | false |' in md and '| 19-True | 19 | true |' in md
         )
 
 
@@ -702,7 +702,7 @@ def test_parametrized_non_json_values_are_captured_as_str(pytester, tmp_path):
     result.assert_outcomes(passed=1)
     data = json.loads(json_path.read_text())
     cases = data['scenarios'][0]['parameters']['cases']
-    assert cases[0]['values'] == ['2026-03-15', 0]
+    assert cases[0]['values'] == ['2026-03-15', '0']
 
 
 def test_indirect_parametrize_narrates_the_fixture_value(pytester, tmp_path):
@@ -733,9 +733,9 @@ def test_indirect_parametrize_narrates_the_fixture_value(pytester, tmp_path):
     assert 'report not written' not in result.stdout.str()
     data = json.loads(json_path.read_text())
     cases = data['scenarios'][0]['parameters']['cases']
-    # The cell holds what the test argument held, so row hover substitutes the
+    # The cell holds the test argument as printed, so row hover substitutes the
     # value the step actually narrated.
-    assert [c['values'] for c in cases] == [[400], [700]]
+    assert [c['values'] for c in cases] == [['400'], ['700']]
 
 
 def test_a_mutated_parametrize_value_is_captured_as_it_was_at_setup(pytester, tmp_path):
@@ -1084,7 +1084,7 @@ def test_parametrized_with_failure(pytester, tmp_path):
     assert s['status'] == 'failed'
     assert s['parameters']['cases'][0]['status'] == 'passed'
     assert s['parameters']['cases'][1]['status'] == 'failed'
-    assert s['parameters']['cases'][1]['values'] == [2]
+    assert s['parameters']['cases'][1]['values'] == ['2']
 
 
 def test_full_html_report_generation(pytester, tmp_path):
@@ -1681,7 +1681,7 @@ def test_scenario_with_template_name_groups_and_renders(pytester, tmp_path):
     assert [c['name'] for c in columns] == ['cup_size']
     assert all(c['kind'] == 'param' for c in columns)
     assert all(c['id'] == c['name'] for c in columns)
-    assert [c['values'] for c in s['parameters']['cases']] == [[200], [300]]
+    assert [c['values'] for c in s['parameters']['cases']] == [['200'], ['300']]
 
 
 def test_given_with_tstring_on_fixture_works(pytester, tmp_path):
@@ -4531,8 +4531,8 @@ def test_a_boolean_column_reads_as_phrases_in_the_step(pytester, tmp_path):
         assert '- **given** a step that {pins it / does not pin it}' in written
     with then(t'the {pg["Parameter table"].l} shows the Booleans'):
         assert '| pinned |' in written
-        assert '| False |' in written
-        assert '| True |' in written
+        assert '| false |' in written
+        assert '| true |' in written
         assert '| pins it |' not in written
 
 

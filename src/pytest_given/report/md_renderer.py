@@ -27,6 +27,7 @@ from ..model import (
     Step,
     StepAttachment,
     plural,
+    print_cell,
     shown_title,
 )
 from .function_source import FunctionSource, SourceExcerpt
@@ -219,23 +220,13 @@ def _case_error_block(key: str, case: ParameterCase) -> list[str]:
 
 
 def _case_cell(column: ParameterColumn, value: CellValue) -> str:
-    """One table cell.
-
-    A `param` cell renders its value verbatim — `None` there is a real
-    parametrize value, and the HTML renderer prints it the same way. For a
-    generated column `None` means the case has no value for it (skipped,
-    failed, or structurally incomparable) and renders blank. The blank keys on
-    the column kind, never on the value.
+    """One table cell, blank for a case that recorded no value.
 
     A short single-line attachment sits inline in backticks; a longer one names
     its column here and is fenced below the table.
     """
-    if column.kind == 'param':
-        return _cell(value)
-    if value is None:
-        return ''
     if not isinstance(value, Attachment):
-        return _cell(value)
+        return _text(print_cell(value))
     if _fits_inline(value.content):
         return code_span_markdown(value.content, in_table_row=True)
     return _cell(column.name)

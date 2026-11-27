@@ -487,12 +487,6 @@
           "type": "string"
         },
         {
-          "type": "integer"
-        },
-        {
-          "type": "number"
-        },
-        {
           "type": "boolean"
         },
         {
@@ -512,7 +506,7 @@
           "type": "string"
         },
         "values": {
-          "description": "One cell per column, in the order of the table's columns. What a cell holds depends on its column's kind. Null is a parametrize value in a param column and no value in any other.",
+          "description": "One cell per column, in the order of the table's columns. What a cell holds depends on its column's kind. Null is no value.",
           "items": {
             "$ref": "#/$defs/CellValue"
           },

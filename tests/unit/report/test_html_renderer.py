@@ -424,7 +424,7 @@ def _parametrized_report() -> dict[str, object]:
                         {
                             'id': '2',
                             'node_id': 't.py::test_x[2]',
-                            'values': [1, False],
+                            'values': ['1', False],
                             'custom_id': False,
                             'status': 'passed',
                             'error': None,
@@ -432,7 +432,7 @@ def _parametrized_report() -> dict[str, object]:
                         {
                             'id': '3',
                             'node_id': 't.py::test_x[3]',
-                            'values': [2, True],
+                            'values': ['2', True],
                             'custom_id': False,
                             'status': 'passed',
                             'error': None,
@@ -472,7 +472,7 @@ def test_render_grouped_placeholder_drops_format_spec_and_conversion(
                         {
                             'id': '4',
                             'node_id': 't.py::test_x[4]',
-                            'values': [7, 'hi'],
+                            'values': ['7', 'hi'],
                             'custom_id': False,
                             'status': 'passed',
                             'error': None,
@@ -1125,7 +1125,7 @@ def test_render_placeholder_gets_data_param_attribute(tmp_path: Path) -> None:
                         {
                             'id': '7',
                             'node_id': 't.py::test_x[7]',
-                            'values': [1],
+                            'values': ['1'],
                             'custom_id': False,
                             'status': 'passed',
                             'error': None,
@@ -1166,7 +1166,7 @@ def test_render_param_table_cells_get_data_param(tmp_path: Path) -> None:
                         {
                             'id': '8',
                             'node_id': 't.py::test_x[8]',
-                            'values': [1, False],
+                            'values': ['1', False],
                             'custom_id': False,
                             'status': 'passed',
                             'error': None,
@@ -1174,7 +1174,7 @@ def test_render_param_table_cells_get_data_param(tmp_path: Path) -> None:
                         {
                             'id': '9',
                             'node_id': 't.py::test_x[9]',
-                            'values': [2, True],
+                            'values': ['2', True],
                             'custom_id': False,
                             'status': 'passed',
                             'error': None,
@@ -1194,17 +1194,15 @@ def test_render_param_table_cells_get_data_param(tmp_path: Path) -> None:
     # td values are wrapped with data-param matching their column name; tolerate
     # additional attributes (Alpine handlers, etc.) between data-param and content
     assert re.search(r'<td[^>]*\bdata-param="euros"[^>]*>\s*1\s*</td>', content)
-    assert re.search(r'<td[^>]*\bdata-param="expect"[^>]*>\s*False\s*</td>', content)
+    assert re.search(r'<td[^>]*\bdata-param="expect"[^>]*>\s*false\s*</td>', content)
     assert re.search(r'<td[^>]*\bdata-param="euros"[^>]*>\s*2\s*</td>', content)
-    assert re.search(r'<td[^>]*\bdata-param="expect"[^>]*>\s*True\s*</td>', content)
+    assert re.search(r'<td[^>]*\bdata-param="expect"[^>]*>\s*true\s*</td>', content)
 
 
-def test_render_param_table_none_value_as_text_not_blank(tmp_path: Path) -> None:
-    """A `None` parametrize value is a legitimate value on a `param` column
-    (unlike a `derived`/`attachment` column, where `None` means "no value for
-    this case"), so it must render, not blank out. Regression guard for a
-    drift where this renderer briefly blanked `None` cells while the
-    Markdown renderer kept printing the literal text."""
+def test_render_param_table_null_cell_is_blank(tmp_path: Path) -> None:
+    """Null is no value in any column — the recorder writes a `None`
+    parametrize value as the string `None` — so the cell substitutes nothing
+    into a step's token."""
     payload = {
         'scenarios': [
             {
@@ -1238,7 +1236,10 @@ def test_render_param_table_none_value_as_text_not_blank(tmp_path: Path) -> None
     html_path = tmp_path / 'report.html'
     render_html(_report(payload), html_path)
     content = html_path.read_text(encoding='utf-8')
-    assert re.search(r'<td[^>]*\bdata-param="label"[^>]*>\s*None\s*</td>', content)
+    cell = re.search(r'<td[^>]*\bdata-param="label"[^>]*>([^<]*)</td>', content)
+    assert cell is not None
+    assert cell.group(1).strip() == ''
+    assert 'data-subst="label"' not in cell.group(0)
 
 
 def _placeholder_step(phase: Phase, *column_ids: str, children=()) -> Step:
@@ -2144,7 +2145,7 @@ def test_a_disambiguated_columns_token_takes_its_own_columns_color(
                             {
                                 'id': '12',
                                 'node_id': 't.py::test_x[12]',
-                                'values': [200, '2.0', '9.0'],
+                                'values': ['200', '2.0', '9.0'],
                                 'custom_id': False,
                                 'status': 'passed',
                             }
@@ -2295,7 +2296,7 @@ def _citable_report(report_url: str | None) -> ReportData:
                         ParameterCase(
                             id=CaseId('water'),
                             node_id=NodeId('t.py::test_pour[water]'),
-                            values=[1],
+                            values=['1'],
                         )
                     ],
                 ),

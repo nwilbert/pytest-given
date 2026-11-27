@@ -36,7 +36,9 @@ from pytest_given.model import (
 )
 from pytest_given.plugin.node_ids import with_slugs
 
-type CaseSpec = tuple[str, list[CellValue]] | tuple[str, list[CellValue], Status]
+# A test may write a number for a cell; `table` prints it as the recorder would.
+type CellSpec = CellValue | int | float
+type CaseSpec = tuple[str, list[CellSpec]] | tuple[str, list[CellSpec], Status]
 
 
 def python_tools(
@@ -197,13 +199,19 @@ def table(
                 node_id=NodeId(
                     case[0] if '::' in case[0] else f'test_x.py::test_x[{case[0]}]'
                 ),
-                values=case[1],
+                values=[_printed(cell) for cell in case[1]],
                 status=case[2] if len(case) == 3 else status,
                 custom_id=custom,
             )
             for case in cases
         ],
     )
+
+
+def _printed(cell: CellSpec) -> CellValue:
+    if isinstance(cell, bool) or not isinstance(cell, (int, float)):
+        return cell
+    return str(cell)
 
 
 def _narration(text: str | Narration) -> Narration:
