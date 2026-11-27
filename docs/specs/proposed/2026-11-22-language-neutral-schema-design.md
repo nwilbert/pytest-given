@@ -70,23 +70,41 @@ Where the delta compares the titles of two already paired scenarios, it compares
 
 Each of these reads the new fields instead:
 
-- `delta/build.py` and `delta/table.py`: `node_base`, `case_suffix`, `case_id`, `case_node_id` give way to `id`, `case_identity.id` and the parameter case's `id`. `is_per_case` reads `case_identity is not None`.
+- `delta/build.py`, `delta/table.py` and `delta/suggestions.py`: `node_base`, `case_suffix`, `case_id`, `case_node_id` give way to `id`, `case_identity.id` and the parameter case's `id`. `is_per_case` reads `case_identity is not None`.
+- `grouping/`: cases group on `(id, narration.text)` instead of `(node_base(id), narration.text)`, as the glossary's *Group* row says. Its messages name a case by its `case_identity.id` and the test by its `id`, instead of by `case_suffix` and a function name cut from the node ID. Grouping also runs in `ingest`, on the capture files of the [.NET](2026-11-10-dotnet-integration-design.md), [JVM](2026-11-22-jvm-integration-design.md) and [TypeScript](2026-11-22-typescript-integration-design.md) integrations, so it reads only fields.
 - `citations/targets.py` and `citations/check.py`: a citation naming a case's node ID resolves to its scenario through an index of every `node_id` in the report, not by cutting the tail.
 - `app.js`: `#scenario=<value>` resolves a case's node ID through the same index, written into the page data, and `nodeBase` goes away.
 - `report/md_renderer.py`: the case column and the heading read `case.id` and `scenario.id`.
 - `delta/renames.py`: the check that refuses a case's node ID as a scenario rename compares the value against the reports' `node_id`s instead of looking for `[`.
 
-`node_base`, `case_suffix`, `case_id` and `case_node_id` move out of `model/` into the pytest recorder (`plugin/`), the only code left that takes a node ID apart. `tests/unit/test_architecture.py` or a test of its own holds that no reader imports them.
+The capture model carries `id` and `case_identity` from the start: the pytest recorder sets them when it captures a test, from the item's node ID. Grouping gives a grouped scenario the `id` its cases share and no `case_identity`, gives each `ParameterCase` its case's `case_identity` fields, and leaves a per-case scenario's `case_identity` as captured.
+
+`node_base`, `case_suffix`, `case_id` and `case_node_id` move out of `model/` into the pytest recorder (`plugin/`), the only code left that takes a node ID apart. `tests/unit/test_architecture.py` or a test of its own holds that no other package imports them.
+
+### Rename suggestions
+
+The delta's `suggestions` list the removed and added pairs that look like one rename. Today a suggestion names each side by its scenario identity. For a per-case scenario that is now its `case_identity.node_id`, which the rename log refuses in `old` and `new`, so turning the suggestion into an entry would mean cutting the node ID apart. A suggestion therefore takes the shape of a rename-log entry, and an agent or a person copies it into `given-renames.toml` as it is:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `table` | `scenario` or `term` | The rename log's table the entry goes in. |
+| `old` | string | The before side's scenario `id` or term ID. |
+| `new` | string or `null` | The after side's, `null` where only case IDs changed. |
+| `cases` | object of strings, default empty | A scenario entry's changed case IDs, old to new. Empty for a term. |
+
+A case suggestion is a scenario entry with the before scenario's `id` as `old`, `new` `null` and one `cases` pair, even where the scenario was renamed and paired by title: a case map on the before `id` reaches the scenario it paired with either way, and a second entry renaming the same `old` would end the chain before its case map applies. A suggestion between two per-case scenarios is a scenario entry with their case IDs in `cases` where they differ. `of`, `before`, `after` and `scenario` go away. A per-case scenario and a scenario that is not one are never a candidate pair, since no rename-log entry pairs them. Each suggestion stays one entry, so two case suggestions of one scenario are two entries, each confirmed or left alone on its own. A suggestion has no `rev`, which the agent finds in git. *My call.*
 
 ## Slugs
 
 `Scenario.slug` is a required string: the value `#scenario=<slug>` addresses the scenario by. The schema requires it to be non-empty and free of the characters a fragment value cannot hold (`&`, `=`, `+`, `#`, whitespace). Reading a report checks that no two scenarios share a slug and refuses one where they do.
 
-The pytest recorder computes slugs as `report/slugs.py` does today, at session finish, after grouping and before writing. The algorithm moves into the pytest recorder, since it parses node IDs.
+The pytest recorder computes slugs as `report/slugs.py` does today, at session finish, after grouping and before writing. The algorithm splits in two. Deriving a slug from a node ID moves into the pytest recorder (`plugin/`), since it parses node IDs. Making slugs unique, by taking more of a scenario's path where two collide, is shared with `ingest`, which makes the slugs of merged captures unique by the same escalation ([.NET integration](2026-11-10-dotnet-integration-design.md)). It lives in a package both entry points import.
 
 It runs on each scenario's identity: a per-case scenario's `case_identity.node_id`, so its tail still separates it from its siblings, and any other scenario's new `id`, which for a grouped scenario no longer ends in its first case. That changes no slug except where a grouped scenario's short slug collides with another's. A grouped `tests/a/test_x.py::test_y[1]` beside a plain `tests/b/test_x.py::test_y` gets `x/y[1]` and `x/y` today, and `a/x/y` and `b/x/y` from now on. Every other slug a pytest user's documents hold stays valid. The CHANGELOG's **Breaking.** entry for identity names the collision case.
 
 Readers take `scenario.slug` as given: the HTML report, the delta page and `pytest-given citations`.
+
+The delta page slugs its listed scenarios itself today, and addresses a removed one as `#scenario=removed:<slug>`. That is safe only because a pytest slug never starts with `removed:`, and nothing keeps another recorder's slug from doing so. The page addresses a removed scenario as `#removed=<slug>`, by its before slug, and any other as `#scenario=<slug>`, by its after slug, and keys its entries by side and slug. A delta page's scenario links then name the same slugs as the reports'. *My call.*
 
 `#scenario=` and a citation also accept a scenario's `id` or a case's `node_id`, which only the slug is constrained for. A Jest or Vitest ID holds titles, with spaces, `&` or `#`. So whatever writes an `id` or `node_id` into a fragment percent-encodes it (the copy buttons, `citations update`), and every reader decodes the value before matching it, as `parse_qsl` and `URLSearchParams` already do. A pytest node ID holds none of these characters, so its links stay as they are.
 
@@ -127,7 +145,7 @@ A Boolean prints by its phrase where the step's placeholder has `phrases`, and a
 
 The pytest recorder prints a non-Boolean value with `str()` once it is coerced as `_param_value` does today, so a pytest report's tables show what they show today except for Booleans and `None`. Numbers become strings, which is a **Breaking.** entry: a `jq` filter comparing a cell to a number compares to a string.
 
-The delta compares cells as written, so it reports what the reader sees.
+The delta compares cells as written, so it reports what the reader sees. A cell is a string, a Boolean or `null`, so two cells are the same exactly when their JSON is. `delta/table.py`'s cell key, which pairs a value with its type name so `1`, `1.0` and `True` differ, goes away, and so does its case for NaN, which the pytest recorder writes as the string `nan`.
 
 ## Statuses
 
@@ -202,11 +220,10 @@ A new attachment type, `FileAttachment`, sits beside `Attachment` and `Attachmen
 | `content_type` | `image/png`, `image/jpeg`, `image/gif`, `image/webp` or `image/svg+xml` | The file's format. |
 | `path` | string | The file, relative to the document's directory, POSIX-separated. The schema forbids an absolute path and a `..` segment. |
 | `sha256` | string | The file's SHA-256, 64 hex digits. |
-| `size` | integer | The file's size in bytes. |
 
-`AttachmentRef.content_type` takes the image types too. The shape admits other file types later without a new type.
+`AttachmentRef.content_type` takes the image types too. The shape admits other file types later without a new type. No reader needs a file's size, so the schema holds none. *My call.*
 
-**Files are content-addressed**: `<document stem>.attachments/<sha256>.<extension>`, beside the document. `coffeeshop.json` and `coffeeshop.html` in one directory share `coffeeshop.attachments/`. The same screenshot attached in several cases is stored once, and pytest-xdist workers cannot collide.
+**Files are content-addressed**: pytest-given writes them as `<document stem>.attachments/<sha256>.<extension>`, beside the document. `coffeeshop.json` and `coffeeshop.html` in one directory share `coffeeshop.attachments/`. The same screenshot attached in several cases is stored once, and pytest-xdist workers cannot collide. That layout is how pytest-given writes the files, not part of the schema: a reader follows `path` and never builds one.
 
 ### Writing
 
@@ -225,7 +242,7 @@ The capture file of the [.NET](2026-11-10-dotnet-integration-design.md), [JVM](2
 - **HTML.** An image attachment's badge expands to `<img loading="lazy">` with the relative path, scaled down by CSS to the content width. An SVG goes through `<img>` too, never inlined into the page, so no script in it runs. No thumbnails are generated. `--given-embed-attachments`, and `--embed-attachments` on `pytest-given report`, inline every image as a data URI and write no folder, for a report that has to travel as one file.
 - **Markdown.** `![label](path)`, relative to the Markdown file.
 - **`pytest-given report`** resolves each path against the input JSON's directory and copies the files into the new document's folder. A missing file is a warning naming it, and the image then shows as its label.
-- **The delta** pairs image attachments by label, as it pairs text. Two with equal `sha256` are unchanged, and two with different ones are `modified`, without a line diff. The delta page shows the before and after images side by side, and the delta writer copies both sides' referenced files into its own folder, rewriting the paths. Content addressing lets both sides share it.
+- **The delta** pairs image attachments by label, as it pairs text. Two with equal `sha256` are unchanged, and two with different ones are `modified`, without a line diff. So is a label whose attachment changed between text and an image. An attachment cell of a parameter table compares the same way: two image cells with different `sha256`s give a `CellDelta` with no `lines`. The delta page shows the before and after images side by side, and the delta writer copies both sides' referenced files into its own folder, rewriting the paths. Content addressing lets both sides share it.
 - **Citations and coverage** read no attachments.
 
 ## Smaller changes
@@ -234,10 +251,13 @@ The capture file of the [.NET](2026-11-10-dotnet-integration-design.md), [JVM](2
 - **Column IDs** are unique within a parameter table, and reading a report refuses a table where they are not. The `derived:` and `attachment:` prefixes are reserved for generated columns, and a `param` column's ID must not start with them. The schema's description of `ParameterColumn.id` says so, in place of "a parametrize name is always a Python identifier".
 - **`Metadata.tools`** lists a `language` tool for each language the suite's tests are written in, in the order the recorder first met them, so a suite mixing Java and Kotlin names both. The runner and the recorder appear once each, the builder at most once. Its description says so, and every place that shows the tools shows each language.
 - **`ToolRole`** gains `runtime`: the platform the tests ran on, where the language does not name it: Node.js or Bun under TypeScript, .NET under C#, the JDK under Java and Kotlin. At most one. The pytest recorder writes none, as the Python language tool names the interpreter. The delta's version warnings compare it as they compare the runner.
-- **`Tool.version`** becomes `string | null`. `null` is for a tool whose version the recorder cannot know, such as JGiven's in a report imported from JGiven's JSON. Where a version shows, the name shows alone, and the delta's version warnings skip a tool whose version is `null` on either side.
+- **`Tool.version`** becomes `string | null`. `null` is for a tool whose version the recorder cannot know, such as JGiven's in a report imported from JGiven's JSON. Where a version shows, the name shows alone. The delta's tool warnings, which compare the runner, the recorder and the builder, still warn when a tool's name differs, and skip only the version comparison where a version is `null` on either side.
 - **`TracebackFrame.lineno`** becomes `line`, as in `SourceLocation`.
-- **`ScenarioPairing`'s `node-id`** becomes `test-id`.
-- **`ParameterCase.reason`**, `string | null`: a skipped or xfailed case's reason, as `Scenario.reason` holds a scenario's, and `null` on a case of any other status. The pytest recorder takes it from the case's own `skip` or `xfail` mark, or from the `pytest.skip()` or `pytest.xfail()` call in its body. The HTML shows it beside the case's status in the parameter table, and the Markdown report after the status. The delta's `CasePair` gains `reason_changed`, compared as `ScenarioDelta.reason_changed` compares a scenario's, and counted under the `parameters` part as `status_changed` is.
+- **`ScenarioPairing`'s `node-id`** becomes `identity`, the glossary's *scenario identity*: a per-case scenario's `case_identity.node_id` and any other scenario's `id`, which is not always a test ID.
+- **`AttachmentChange`'s `changed`** becomes `modified`, as in `StepChange` and `LineChange`. `changed` stays the word for a listed scenario or term (`Change`).
+- **`ParameterCase.reason`**, `string | null`: a skipped or xfailed case's skip or xfail reason, as `Scenario.reason` holds a scenario's, and `null` on a case of any other status. The pytest recorder takes it from the case's own `skip` or `xfail` mark, or from the `pytest.skip()` or `pytest.xfail()` call in its body. The HTML shows it beside the case's status in the parameter table, and the Markdown report after the status.
+- **A grouped scenario's `reason`** becomes `null`, as its `error` is, since its cases each hold their own. Today it holds the reason its cases of the rolled-up status share. The renderers show a reason that every case shares beside the scenario's status, read from the cases. This is a **Breaking.** entry: a script reads a grouped scenario's reasons from `.parameters.cases[].reason`.
+- **`CasePair.status_changed`** is true where the two cases' status or reason differs, as the `status` changed part covers a scenario's reason. The delta adds no `reason_changed` to `CasePair`, and with a grouped scenario's `reason` `null`, a case's changed reason counts under the `parameters` part alone, never under `status` as well. *My call.*
 - **Descriptions** in the schema and the docstrings that become schema text say "the runner's test ID" instead of "the pytest node ID", and "the project root" instead of "pytest's rootdir" (`SourceLocation`). `Metadata.project` is described as the project's name, which the pytest recorder takes from the rootdir. `TracebackFrame` is "one frame of the error's traceback" rather than "a parsed pytest short-style traceback", and `is_internal` marks "frames of the runner, the recorder and the language's own libraries, which the UI hides by default" rather than pluggy and `_pytest` frames. `ErrorCause.connector` is "the sentence that joins this exception to the next one of the chain, as the recorder's language words it".
 - **`Step.fixture_name`** stays. A fixture is general xUnit vocabulary.
 
@@ -255,13 +275,16 @@ In the same commit as the point that changes each:
 | Suite (new) | Where a scenario sits in its suite, as segments, outermost first. |
 | Slug (new) | What `#scenario=` addresses a scenario by, written by the recorder. |
 | Attachment | A labeled piece of text, JSON or an image bound to the step being narrated. An image lives in a file beside the report, which names it. |
+| Suggested match | Recorded in the delta JSON as a rename-log entry, which an agent or a person confirms into the rename log as it is. |
+
 ## Documentation and skills
 
 The site and the skills say what the JSON holds in several places. Each commit updates the ones its point touches:
 
 - `src/pytest_given/.agents/skills/pytest-given-navigating/references/report-json.md`: the `id` caveat, the per-case title, the placeholder and value shapes, the cell rules, and the `jq` recipes that cut `.id` at `[`. Regenerate the `.claude/skills/` mirror.
 - `docs/site/guide/parametrized.md` and `docs/site/guide/step-text.md` where they mention what the JSON records.
-- `docs/site/delta-report.md` where it names pairing values, how an image attachment shows as changed, and the rename log's `old` and `new`, which hold scenario `id`s rather than "node IDs without the `[…]` tail".
+- `docs/site/delta-report.md` where it names pairing values, how an image attachment shows as changed, the shape of `suggestions`, and the rename log's `old` and `new`, which hold scenario `id`s rather than "node IDs without the `[…]` tail".
+- `src/pytest_given/.agents/skills/pytest-given-delta/SKILL.md`: the rename log's `old` and `new` as scenario `id`s, suggestions copied as entries, rename candidates "in the same suite" rather than module, and "one runner version for both" rather than pytest's. Regenerate the `.claude/skills/` mirror.
 - `docs/site/guide/attachments.md` and the authoring skill's `references/api.md` for images through `attach`, and the deployment pages for the `.attachments/` folder a report now brings along. The docs site publishes the example reports' folders with them.
 - `docs/site/schemas/report-v1.schema.json` and `delta-v1.schema.json` are rewritten in each commit with `uv run nox -s schemas -- --same-contract`. The flag's name says the contract is unchanged, which is not true here, but it is the only way the session overwrites a version's file, and the earlier unreleased v1 changes used it too.
 
@@ -278,11 +301,14 @@ On branch `language-neutral-schema`, one commit per point, in this order. Each r
 7. The smaller changes.
 8. Image attachments, with an example test that attaches one, so the example reports show it.
 
-The scenarios this design adds or changes carry the tag `spec/language-neutral-schema`, and this spec cites it once they exist. Rules worth a scenario of their own: a grouped scenario's `id` has no case, a per-case scenario's title gets its case ID from the renderer, a Boolean cell prints `true`/`false` without a phrase, a teardown failure records `error`, a skipped case shows its reason in the parameter table, a suite renders as a tree without splitting.
+**The kept release delta.** `docs/deltas/0.6.0.json` is a v1 delta, so a commit that changes a shape it holds leaves it unreadable, and `self_report` would quietly keep its last HTML. That commit converts the JSON with a scratch script that applies the commit's **Breaking.** entries, as [docs/releasing.md](../../releasing.md) converts an older report, and commits the converted JSON with the HTML `self_report` re-renders from it. The script is not committed. Where the old JSON cannot tell a new value, the converted one keeps what the JSON says: a `failed` stays `failed` even if its setup raised. After each such commit, `self_report` re-renders the delta without printing that it is unreadable.
+
+The scenarios this design adds or changes carry the tag `spec/language-neutral-schema`, and this spec cites it once they exist. Rules worth a scenario of their own: a grouped scenario's `id` has no case, a per-case scenario's title gets its case ID from the renderer, a Boolean cell prints `true`/`false` without a phrase, a teardown failure records `error`, a skipped case shows its reason in the parameter table, a suite renders as a tree without splitting, a suggested match reads as a rename-log entry.
 
 ## Left to the builder
 
 - How the capture model keeps the raw format spec (see [Placeholders and values](#placeholders-and-values)).
-- The `error` colour.- Where the staging directory for image attachments lives during a run.
-- Where in `plugin/` the node-ID helpers, the slug algorithm and `in_report_order` land.
+- The `error` colour.
+- Where the staging directory for image attachments lives during a run.
+- Where in `plugin/` the node-ID helpers, the node-ID part of the slug algorithm and `in_report_order` land, and which package both entry points import holds the step that makes slugs unique.
 - Whether the uniqueness checks for slugs and column IDs run as `AfterValidator`s on the document types, as the delta's cross-reference checks do.
