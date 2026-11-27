@@ -226,10 +226,9 @@ type NarrationPart = (
 
 @dataclass(frozen=True, kw_only=True)
 class CapturedValue(NarrationValue):
-    """`expression` is the interpolation's source text, None where the
-    recorder could not learn it."""
+    """`expression` is the interpolation's source text."""
 
-    expression: str | None
+    expression: str
     format_spec: str = ''
     conversion: str | None = None
 
@@ -242,7 +241,7 @@ class CapturedPlaceholder(NarrationPlaceholder):
 
 @dataclass(frozen=True, kw_only=True)
 class CapturedTermRef(NarrationTermRef):
-    expression: str | None = ''
+    expression: str = ''
 
 
 type CapturedPart = (

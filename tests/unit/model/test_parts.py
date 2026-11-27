@@ -7,7 +7,6 @@ import pytest
 
 from pytest_given import Template
 from pytest_given.capture.template import narration_from
-from pytest_given.grouping import ParamSpec, group_parametrized
 from pytest_given.model import (
     CapturedPlaceholder,
     CapturedScenario,
@@ -18,7 +17,6 @@ from pytest_given.model import (
     NarrationLiteral,
     NodeId,
     Phrases,
-    PytestGivenError,
     ReportData,
     TermId,
     report_to_dict,
@@ -29,7 +27,6 @@ from pytest_given.plugin.capture_document import (
 )
 from pytest_given.plugin.session_capture import SessionCapture
 from tests.unit.delta.builders import meta
-from tests.unit.grouping.cases import captured
 
 RAW_KEYS = {'expression', 'format_spec', 'conversion'}
 
@@ -116,33 +113,3 @@ def test_a_placeholder_says_whether_it_is_literal_and_its_phrases(
     [part] = narration_from(Template(template)).parts
     assert isinstance(part, CapturedPlaceholder)
     assert (part.literal, part.phrases) == (literal, phrases)
-
-
-def test_a_varying_value_whose_expression_is_unknown_is_refused() -> None:
-    """A JavaScript tagged template can lose an interpolation's source text."""
-
-    def case(n: int) -> CapturedScenario:
-        return captured(
-            id=NodeId(f't.py::test_x[{n}]'),
-            narration=Narration(text='x'),
-            suite=['t'],
-            steps=[
-                CapturedStep(
-                    phase='given',
-                    narration=Narration(
-                        text=f'{n} cups',
-                        parts=(
-                            CapturedValue(rendered=str(n), expression=None),
-                            NarrationLiteral(value=' cups'),
-                        ),
-                    ),
-                )
-            ],
-        )
-
-    cases = [case(1), case(2)]
-    param_info = {
-        NodeId(f't.py::test_x[{n}]'): ParamSpec(names=['n'], values=[n]) for n in (1, 2)
-    }
-    with pytest.raises(PytestGivenError, match='expression is unknown'):
-        group_parametrized(cases, param_info)

@@ -140,7 +140,7 @@ Readers switch: `shows_repr` reads `literal`, and `boolean_phrases` on the JSON 
 
 Capture, grouping and the lint still need the raw `conversion`, `format_spec` and `expression`: to render a case, to match a hole to a parameter, to check grouping rules 2 and 3, and for the `unused-interpolation` rule. The capture model keeps them, and the written report leaves them out, as `CapturedStep.source` is left out today.
 
-In the capture model, `expression` is `string | null`: the interpolation's source text where the recorder knows it, `null` where it does not. A JavaScript tagged template hands its tag the values without their source text, and the [TypeScript integration](proposed/2026-11-22-typescript-integration-design.md) reads it from the call site, which can fail. Grouping treats `null` as an expression that is not a bare name, so a value with no expression that varies between cases is refused under rule 2, and the refusal says the expression is unknown. The pytest-xdist hand-off serializes the capture model, so whatever keeps them has to serialize too. *Builder's call:* how the capture model keeps them, whether as capture-only part types or capture-only fields.
+In the capture model, `expression` is the interpolation's source text, which a t-string always gives. Grouping is the pytest recorder's own, so it needs no rule for a recorder that cannot learn the expression. The pytest-xdist hand-off serializes the capture model, so whatever keeps them has to serialize too. *Builder's call:* how the capture model keeps them, whether as capture-only part types or capture-only fields.
 
 ## Parameter cells
 

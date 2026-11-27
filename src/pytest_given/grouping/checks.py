@@ -205,19 +205,12 @@ def check_promotable_expression(
     the author can point a reader at — a column headed `cup_size * 0.01` names
     no local the test body binds, and its `{name}` token would read as one.
     """
-    if part.expression is not None and part.expression.isidentifier():
+    if part.expression.isidentifier():
         return
     fix = 'bind it to a local and narrate that'
     if phase == 'then':
         fix = f'parametrize an expected outcome as its own column; otherwise {fix}'
     slot_format = _written_format(part.conversion, part.format_spec)
-    if part.expression is None:
-        raise _grouping_error(
-            group,
-            f'the value {part.rendered!r} in {_test_name(group.anchor)!r} varies '
-            f'across parametrize cases, and its expression is unknown, so it '
-            f'names no column — {fix}.',
-        )
     raise _grouping_error(
         group,
         f'{part.expression!r} in {_test_name(group.anchor)!r} varies across '

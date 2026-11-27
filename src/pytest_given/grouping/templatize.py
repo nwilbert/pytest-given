@@ -146,7 +146,6 @@ def _templatize_value(
     if all(cell == baseline_cell for cell in cells.values()):
         return part
     check_promotable_expression(part, site.phase, builder.group)
-    assert part.expression is not None, 'rule 2 refuses an unknown expression'
     if boolean_phrases(part.format_spec) is None:
         return _slot(part, builder.derived(part.expression, cells))
     return _slot(part, builder.shared_derived(part.expression, cells))
