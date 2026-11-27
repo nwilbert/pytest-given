@@ -190,7 +190,7 @@ def test_graft_fixture_recordings_skips_plain_fixtures(
 ) -> None:
     fixturedef = SimpleNamespace(func=lambda: None, cached_result=('v', None, None))
     item = _fake_item({'plain': [fixturedef]}, fake_config)
-    fresh_collector.start_scenario(NodeId('t::x'), 'x', 'mod', [])
+    fresh_collector.start_scenario(NodeId('t::x'), 'x', ['mod'], [])
     fixtures.graft_fixture_recordings(item, fresh_collector)
     assert fresh_collector._current_scenario is not None
     assert fresh_collector._current_scenario.steps == []
@@ -203,7 +203,7 @@ def test_graft_fixture_recordings_skips_uncached_fixtures(
     deco = _fake_func(StepDescriptor('given', 'a thing'))
     fixturedef = SimpleNamespace(func=deco, cached_result=None)
     item = _fake_item({'deco': [fixturedef]}, fake_config)
-    fresh_collector.start_scenario(NodeId('t::x'), 'x', 'mod', [])
+    fresh_collector.start_scenario(NodeId('t::x'), 'x', ['mod'], [])
     fixtures.graft_fixture_recordings(item, fresh_collector)
     assert fresh_collector._current_scenario is not None
     assert fresh_collector._current_scenario.steps == []
@@ -214,7 +214,7 @@ def test_graft_fixture_recordings_skips_unknown_fixturename(
     fresh_collector: Collector,
 ) -> None:
     item = _fake_item({'missing': None}, fake_config)
-    fresh_collector.start_scenario(NodeId('t::x'), 'x', 'mod', [])
+    fresh_collector.start_scenario(NodeId('t::x'), 'x', ['mod'], [])
     fixtures.graft_fixture_recordings(item, fresh_collector)
     assert fresh_collector._current_scenario is not None
     assert fresh_collector._current_scenario.steps == []
@@ -254,7 +254,7 @@ def test_pytest_runtest_teardown_clears_a_finished_scenario(
     `active_scenario_id` is already None here. Teardown keys on
     `published_for` instead, which still names the item."""
     fresh_state.published_for = NodeId('t::a')
-    fresh_collector.start_scenario(NodeId('t::a'), 'a', 'mod', [])
+    fresh_collector.start_scenario(NodeId('t::a'), 'a', ['mod'], [])
     fresh_collector.finish_scenario(status='passed')
     set_active_collector(fresh_collector)
     assert fresh_collector.active_scenario_id is None
@@ -296,7 +296,7 @@ def test_makereport_ignores_a_failure_outside_the_active_scenario(
     (the call report finished it already); every other phase still has to match
     the node ID it is reporting on.
     """
-    fresh_collector.start_scenario(NodeId('t::a'), 'a', 'mod', [])
+    fresh_collector.start_scenario(NodeId('t::a'), 'a', ['mod'], [])
     call = SimpleNamespace(when='call', excinfo=SimpleNamespace())
     item = cast(pytest.Item, SimpleNamespace(nodeid='t::b', config=fake_config))
     hook = runtest.pytest_runtest_makereport(item, cast(Any, call))
@@ -315,7 +315,7 @@ def test_makereport_takes_only_pytests_strict_xpass_message_as_an_error(
 ) -> None:
     """A failed call that raised nothing is a strict xpass only when pytest
     says so; another plugin's failure text is not ours to record."""
-    fresh_collector.start_scenario(NodeId('t::a'), 'a', 'mod', [])
+    fresh_collector.start_scenario(NodeId('t::a'), 'a', ['mod'], [])
     call = SimpleNamespace(when='call', excinfo=None)
     item = cast(pytest.Item, SimpleNamespace(nodeid='t::a', config=fake_config))
     hook = runtest.pytest_runtest_makereport(item, cast(Any, call))
@@ -351,7 +351,7 @@ def test_sessionstart_gives_each_session_its_own_collector() -> None:
     inner = _fake_session()
     session.pytest_sessionstart(cast(pytest.Session, outer))
     outer_collector = state.session_collector(outer.config)
-    outer_collector.start_scenario(NodeId('t::x'), 'x', 'mod', [])
+    outer_collector.start_scenario(NodeId('t::x'), 'x', ['mod'], [])
     session.pytest_sessionstart(cast(pytest.Session, inner))
     assert state.session_collector(outer.config) is outer_collector
     assert state.session_collector(inner.config) is not outer_collector
@@ -538,7 +538,7 @@ def test_graft_skips_recording_not_belonging_to_item(
 ) -> None:
     """A recording left by another item (its fixturedef isn't among this
     item's step fixtures) is skipped, not grafted."""
-    fresh_collector.start_scenario(NodeId('t::x'), 'x', 'mod', [])
+    fresh_collector.start_scenario(NodeId('t::x'), 'x', ['mod'], [])
     stale = FixtureRecording(
         root=Step(phase='given', narration=Narration(text='stale'), fixture_name='o')
     )
@@ -574,7 +574,7 @@ def test_graft_phase2_skips_decorated_fixture_without_recording(
             config=fake_config,
         ),
     )
-    fresh_collector.start_scenario(NodeId('t::x'), 'x', 'mod', [])
+    fresh_collector.start_scenario(NodeId('t::x'), 'x', ['mod'], [])
     fixtures.graft_fixture_recordings(item, fresh_collector)
     assert fresh_collector._current_scenario is not None
     assert fresh_collector._current_scenario.steps == []

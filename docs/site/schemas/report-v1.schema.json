@@ -647,8 +647,13 @@
           "$ref": "#/$defs/Narration",
           "description": "The title as authored, without a per-case scenario's case ID."
         },
-        "module": {
-          "type": "string"
+        "suite": {
+          "description": "Where the scenario sits in its test suite, outermost first, as the recorder chose the levels: pytest writes the dotted module name's parts, a JavaScript recorder its directory, file and `describe` blocks. No segment is empty or holds \" \u203a \", which a flat display and a `#suite=` link join them with.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
         },
         "case_identity": {
           "anyOf": [
@@ -762,7 +767,7 @@
       "required": [
         "id",
         "narration",
-        "module",
+        "suite",
         "case_identity",
         "slug",
         "tags",

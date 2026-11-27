@@ -44,7 +44,7 @@ def app_data(report: ReportData) -> dict[str, object]:
         'scenarios': [
             {
                 'id': scenario_identity(scenario),
-                'module': scenario.module,
+                'suite': scenario.suite,
                 'tags': scenario.tags,
                 'status': scenario.status,
                 'search_text': shown_text(shown_title(scenario)),

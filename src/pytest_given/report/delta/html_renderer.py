@@ -33,6 +33,7 @@ from ...model import (
     narration_of,
     narration_text,
     shown_title,
+    suite_text,
     texts_in_context,
 )
 from ..app_data import term_app_data
@@ -153,19 +154,19 @@ def text_diff(words: tuple[TextSegment, ...], side: Side) -> Markup:
     )
 
 
-def _module_changes(
-    delta: DeltaData, listed: list[ListedScenario]
-) -> dict[str, Change]:
-    """Each listed scenario's module, by which sides have it at all."""
-    before = set(delta.metadata.before.modules)
-    after = set(delta.metadata.after.modules)
+def _suite_changes(delta: DeltaData, listed: list[ListedScenario]) -> dict[str, Change]:
+    """Each listed scenario's whole suite, by which sides have it at all, keyed
+    by the text its browse row filters on."""
+    before = set(delta.metadata.before.suites)
+    after = set(delta.metadata.after.suites)
     changes: dict[str, Change] = {}
     for item in listed:
-        module = item.shown.module
-        if module in before and module in after:
-            changes[module] = 'changed'
+        suite = tuple(item.shown.suite)
+        key = suite_text(suite)
+        if suite in before and suite in after:
+            changes[key] = 'changed'
         else:
-            changes[module] = 'removed' if module in before else 'added'
+            changes[key] = 'removed' if suite in before else 'added'
     return changes
 
 
@@ -202,7 +203,7 @@ def _app_data(
         'scenarios': [
             {
                 'id': item.fragment,
-                'module': item.shown.module,
+                'suite': item.shown.suite,
                 'tags': item.shown.tags,
                 'status': item.shown.status,
                 'change': item.change,
@@ -212,7 +213,7 @@ def _app_data(
             for item in listed
         ],
         'changed_parts': list(CHANGED_PARTS),
-        'module_changes': _module_changes(delta, listed),
+        'suite_changes': _suite_changes(delta, listed),
         'change_glyphs': CHANGE_GLYPH,
     }
 

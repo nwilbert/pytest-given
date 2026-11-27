@@ -112,6 +112,8 @@ from .schema import (
     scenario_identity,
     schema_file_name,
     slug_problem,
+    suite_problem,
+    suite_text,
 )
 from .serde import (
     JsonObject,
@@ -266,6 +268,8 @@ __all__ = [
     'shown_title',
     'slug_problem',
     'spanned_part',
+    'suite_problem',
+    'suite_text',
     'texts_in_context',
     'walk_steps',
     'with_resolved_report_url',

@@ -37,7 +37,7 @@ def _write_report(
                     {
                         'id': 't.py::test_pay',
                         'narration': {'text': 'Pay by card'},
-                        'module': 'm',
+                        'suite': ['m'],
                         'slug': 't.py::test_pay',
                         'steps': [
                             {'phase': 'then', 'narration': {'text': 'it is paid'}}
@@ -46,7 +46,7 @@ def _write_report(
                     {
                         'id': 't.py::test_refund',
                         'narration': {'text': 'Refund'},
-                        'module': 'm',
+                        'suite': ['m'],
                         'slug': 't.py::test_refund',
                     },
                 ],

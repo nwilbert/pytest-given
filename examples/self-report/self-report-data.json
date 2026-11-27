@@ -2,7 +2,7 @@
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json",
   "metadata": {
     "project": "pytest-given",
-    "timestamp": "2026-11-27T13:36:49.559665+00:00",
+    "timestamp": "2026-11-27T13:55:00.078241+00:00",
     "tools": [
       {
         "role": "language",
@@ -20,7 +20,7 @@
         "version": "0.6.0"
       }
     ],
-    "commit_sha": "5414dd1f05e50c1c1b41726cee497de3d1560103",
+    "commit_sha": "0d11f7bb633248219f907376e35c35b893dd32b9",
     "title": "pytest-given Self-Report",
     "report_url": "https://nwilbert.github.io/pytest-given/dev/examples/self-report.html",
     "kind": "report",
@@ -44,14 +44,18 @@
           }
         ]
       },
-      "module": "tests.integration.test_cli",
+      "suite": [
+        "tests",
+        "integration",
+        "test_cli"
+      ],
       "case_identity": null,
       "slug": "cli/cli_report_url_replaces_the_saved_one",
       "tags": [
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 57,
+      "duration_ms": 64,
       "steps": [
         {
           "phase": "given",
@@ -136,7 +140,11 @@
         "text": "A subcommand that cannot do its job exits 2, never 1",
         "parts": []
       },
-      "module": "tests.integration.test_cli",
+      "suite": [
+        "tests",
+        "integration",
+        "test_cli"
+      ],
       "case_identity": null,
       "slug": "cli/a_subcommand_that_cannot_do_its_job_exits_2",
       "tags": [
@@ -277,7 +285,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_cli",
+      "suite": [
+        "tests",
+        "integration",
+        "test_cli"
+      ],
       "case_identity": null,
       "slug": "cli/cli_refuses_a_report_of_another_schema_version",
       "tags": [
@@ -366,7 +378,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_cli",
+      "suite": [
+        "tests",
+        "integration",
+        "test_cli"
+      ],
       "case_identity": null,
       "slug": "cli/cli_input_that_cannot_be_read_also_discards_the_stale_report",
       "tags": [
@@ -509,12 +525,16 @@
           }
         ]
       },
-      "module": "tests.integration.test_cli",
+      "suite": [
+        "tests",
+        "integration",
+        "test_cli"
+      ],
       "case_identity": null,
       "slug": "cli/cli_glossary_only_renders_just_the_glossary",
       "tags": [],
       "status": "passed",
-      "duration_ms": 50,
+      "duration_ms": 52,
       "steps": [
         {
           "phase": "given",
@@ -647,14 +667,18 @@
           }
         ]
       },
-      "module": "tests.integration.test_cli_citations",
+      "suite": [
+        "tests",
+        "integration",
+        "test_cli_citations"
+      ],
       "case_identity": null,
       "slug": "cli_citations/the_citations_exit_code_says_whether_a_finding_remains",
       "tags": [
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 6,
+      "duration_ms": 7,
       "steps": [
         {
           "phase": "given",
@@ -945,7 +969,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_cli_citations",
+      "suite": [
+        "tests",
+        "integration",
+        "test_cli_citations"
+      ],
       "case_identity": null,
       "slug": "cli_citations/documents_that_never_link_the_report_are_refused",
       "tags": [
@@ -1068,7 +1096,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_cli_citations",
+      "suite": [
+        "tests",
+        "integration",
+        "test_cli_citations"
+      ],
       "case_identity": null,
       "slug": "cli_citations/citations_without_report_reads_the_default_json_report",
       "tags": [],
@@ -1194,7 +1226,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_cli_citations",
+      "suite": [
+        "tests",
+        "integration",
+        "test_cli_citations"
+      ],
       "case_identity": null,
       "slug": "cli_citations/check_list_prints_every_report_link_with_its_findings",
       "tags": [
@@ -1335,7 +1371,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_cli_citations",
+      "suite": [
+        "tests",
+        "integration",
+        "test_cli_citations"
+      ],
       "case_identity": null,
       "slug": "cli_citations/covering_still_counts_the_findings_it_leaves_out",
       "tags": [
@@ -1487,7 +1527,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_cli_coverage",
+      "suite": [
+        "tests",
+        "integration",
+        "test_cli_coverage"
+      ],
       "case_identity": null,
       "slug": "cli_coverage/coverage_prints_each_sentences_scenarios",
       "tags": [
@@ -1612,7 +1656,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_cli_delta",
+      "suite": [
+        "tests",
+        "integration",
+        "test_cli_delta"
+      ],
       "case_identity": null,
       "slug": "cli_delta/delta_writes_a_delta_json_and_html_and_exits_0",
       "tags": [
@@ -1620,7 +1668,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 146,
+      "duration_ms": 156,
       "steps": [
         {
           "phase": "given",
@@ -1786,7 +1834,11 @@
         "text": "With one output flag, `pytest-given delta` writes only that output",
         "parts": []
       },
-      "module": "tests.integration.test_cli_delta",
+      "suite": [
+        "tests",
+        "integration",
+        "test_cli_delta"
+      ],
       "case_identity": null,
       "slug": "cli_delta/one_output_flag_writes_only_that_output",
       "tags": [
@@ -1794,7 +1846,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 64,
+      "duration_ms": 71,
       "steps": [
         {
           "phase": "given",
@@ -1876,7 +1928,11 @@
         "text": "A delta JSON passed alone re-renders its HTML and stays unchanged",
         "parts": []
       },
-      "module": "tests.integration.test_cli_delta",
+      "suite": [
+        "tests",
+        "integration",
+        "test_cli_delta"
+      ],
       "case_identity": null,
       "slug": "cli_delta/a_delta_json_alone_rerenders_the_html_only",
       "tags": [
@@ -1884,7 +1940,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 131,
+      "duration_ms": 150,
       "steps": [
         {
           "phase": "given",
@@ -1991,7 +2047,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_cli_delta",
+      "suite": [
+        "tests",
+        "integration",
+        "test_cli_delta"
+      ],
       "case_identity": null,
       "slug": "cli_delta/version_warnings_go_to_stderr",
       "tags": [
@@ -1999,7 +2059,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 65,
+      "duration_ms": 70,
       "steps": [
         {
           "phase": "given",
@@ -2106,7 +2166,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_cli_delta",
+      "suite": [
+        "tests",
+        "integration",
+        "test_cli_delta"
+      ],
       "case_identity": null,
       "slug": "cli_delta/a_before_report_without_a_sha_applies_every_entry_with_one_warning",
       "tags": [
@@ -2114,7 +2178,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 89,
+      "duration_ms": 97,
       "steps": [
         {
           "phase": "given",
@@ -2232,7 +2296,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_cli_delta",
+      "suite": [
+        "tests",
+        "integration",
+        "test_cli_delta"
+      ],
       "case_identity": null,
       "slug": "cli_delta/each_side_is_labelled_with_its_highest_tag_unless_a_label_is_passed",
       "tags": [
@@ -2240,7 +2308,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 151,
+      "duration_ms": 156,
       "steps": [
         {
           "phase": "given",
@@ -2389,7 +2457,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_cli_delta",
+      "suite": [
+        "tests",
+        "integration",
+        "test_cli_delta"
+      ],
       "case_identity": null,
       "slug": "cli_delta/the_delta_is_titled_by_title_or_else_by_the_after_report",
       "tags": [
@@ -2397,7 +2469,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 135,
+      "duration_ms": 134,
       "steps": [
         {
           "phase": "given",
@@ -2520,7 +2592,11 @@
         "text": "`skills install` removes what no bundled file accounts for, the directories it empties included",
         "parts": []
       },
-      "module": "tests.integration.test_cli_skills",
+      "suite": [
+        "tests",
+        "integration",
+        "test_cli_skills"
+      ],
       "case_identity": null,
       "slug": "cli_skills/install_prunes_directories_emptied_by_stale_file_removal",
       "tags": [],
@@ -2628,12 +2704,16 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/a_scenario_reaches_the_report_with_its_tags_and_term_refs",
       "tags": [],
       "status": "passed",
-      "duration_ms": 26,
+      "duration_ms": 25,
       "steps": [
         {
           "phase": "given",
@@ -2803,7 +2883,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/the_json_report_records_its_kind_and_schema_version",
       "tags": [
@@ -2886,14 +2970,18 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/chained_failure_keeps_the_frames_of_its_own_error",
       "tags": [
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 41,
+      "duration_ms": 40,
       "steps": [
         {
           "phase": "given",
@@ -2978,7 +3066,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/refusal_frame_points_at_the_test",
       "tags": [
@@ -3072,7 +3164,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/the_report_lists_scenarios_by_file_and_line",
       "tags": [
@@ -3150,7 +3246,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/unannotated_test_not_in_report",
       "tags": [],
@@ -3255,7 +3355,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/step_fixture_appears_as_given_step",
       "tags": [],
@@ -3380,12 +3484,16 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/a_scenario_is_timed_from_past_its_step_fixture_setup",
       "tags": [],
       "status": "passed",
-      "duration_ms": 549,
+      "duration_ms": 540,
       "steps": [
         {
           "phase": "given",
@@ -3501,14 +3609,18 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/parametrized_test_as_table",
       "tags": [
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 35,
+      "duration_ms": 36,
       "steps": [
         {
           "phase": "given",
@@ -3680,7 +3792,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/a_parameter_table_names_its_rows_by_their_case_ids",
       "tags": [
@@ -3688,7 +3804,7 @@
         "spec/parameter-table-case-ids"
       ],
       "status": "passed",
-      "duration_ms": 56,
+      "duration_ms": 55,
       "steps": [
         {
           "phase": "given",
@@ -3865,14 +3981,18 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/a_grouping_error_without_sinks_does_not_say_report_not_written",
       "tags": [
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 16,
+      "duration_ms": 15,
       "steps": [
         {
           "phase": "given",
@@ -3932,7 +4052,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/a_grouping_error_discards_the_previous_report",
       "tags": [
@@ -4041,14 +4165,18 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/a_source_link_that_cannot_work_fails_before_the_suite_runs",
       "tags": [
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 15,
+      "duration_ms": 14,
       "steps": [
         {
           "phase": "given",
@@ -4185,14 +4313,18 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/an_unknown_source_link_preset_in_an_ini_names_the_ini",
       "tags": [
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 8,
+      "duration_ms": 7,
       "steps": [
         {
           "phase": "given",
@@ -4255,14 +4387,18 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/a_render_failure_leaves_no_half_replaced_report",
       "tags": [
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 16,
+      "duration_ms": 15,
       "steps": [
         {
           "phase": "given",
@@ -4374,7 +4510,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/teardown_failure_records_error",
       "tags": [
@@ -4504,7 +4644,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/step_fixture_teardown_refuses_steps_and_attachments",
       "tags": [
@@ -4634,14 +4778,18 @@
         "text": "A fixture takes only `@given`, never `@when` or `@then`",
         "parts": []
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/a_fixture_takes_only_given",
       "tags": [
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 35,
+      "duration_ms": 34,
       "steps": [
         {
           "phase": "given",
@@ -4765,7 +4913,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/marked_expected_failure_is_xfailed",
       "tags": [],
@@ -4893,14 +5045,18 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/the_report_stores_a_definition_as_written_with_its_refs_as_parts",
       "tags": [
         "spec/definition-refs"
       ],
       "status": "passed",
-      "duration_ms": 26,
+      "duration_ms": 24,
       "steps": [
         {
           "phase": "given",
@@ -5022,7 +5178,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/editor_source_link_resolves_against_the_rootdir",
       "tags": [],
@@ -5094,12 +5254,16 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/scenario_matched_against_two_stories",
       "tags": [],
       "status": "passed",
-      "duration_ms": 24,
+      "duration_ms": 25,
       "steps": [
         {
           "phase": "given",
@@ -5257,12 +5421,16 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/a_declared_story_no_scenario_covers_appears",
       "tags": [],
       "status": "passed",
-      "duration_ms": 24,
+      "duration_ms": 23,
       "steps": [
         {
           "phase": "given",
@@ -5389,12 +5557,16 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/a_pinned_scenario_still_counts_its_step_pins",
       "tags": [],
       "status": "passed",
-      "duration_ms": 24,
+      "duration_ms": 25,
       "steps": [
         {
           "phase": "given",
@@ -5527,7 +5699,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/a_step_pin_into_a_story_outside_stories_covers_it",
       "tags": [],
@@ -5672,12 +5848,16 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/a_wide_fixture_pin_counts_in_every_scenario_it_reaches",
       "tags": [],
       "status": "passed",
-      "duration_ms": 24,
+      "duration_ms": 25,
       "steps": [
         {
           "phase": "given",
@@ -5810,12 +5990,16 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/a_pin_on_a_given_annotation_pins_its_step",
       "tags": [],
       "status": "passed",
-      "duration_ms": 24,
+      "duration_ms": 23,
       "steps": [
         {
           "phase": "given",
@@ -5949,12 +6133,16 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/a_given_annotation_retells_the_step_fixture_pins",
       "tags": [],
       "status": "passed",
-      "duration_ms": 69,
+      "duration_ms": 71,
       "steps": [
         {
           "phase": "given",
@@ -6167,14 +6355,18 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/a_conftest_registered_plugin_warns_instead_of_degrading_silently",
       "tags": [
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 272,
+      "duration_ms": 276,
       "steps": [
         {
           "phase": "given",
@@ -6292,7 +6484,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/glossary_in_a_test_module_is_discovered_without_a_story",
       "tags": [],
@@ -6403,12 +6599,16 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/a_glossary_constructed_in_a_test_does_not_count",
       "tags": [],
       "status": "passed",
-      "duration_ms": 23,
+      "duration_ms": 22,
       "steps": [
         {
           "phase": "given",
@@ -6500,14 +6700,18 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/two_glossaries_raise_naming_where_each_was_constructed",
       "tags": [
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 15,
+      "duration_ms": 16,
       "steps": [
         {
           "phase": "given",
@@ -6618,7 +6822,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/a_template_given_annotation_without_parametrize_fails_the_scenario",
       "tags": [
@@ -6626,7 +6834,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 81,
+      "duration_ms": 82,
       "steps": [
         {
           "phase": "given",
@@ -6743,7 +6951,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/a_template_given_annotation_needs_a_bare_parametrize_column",
       "tags": [
@@ -6751,7 +6963,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 76,
+      "duration_ms": 75,
       "steps": [
         {
           "phase": "given",
@@ -6913,12 +7125,16 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/no_output_flags_writes_nothing",
       "tags": [],
       "status": "passed",
-      "duration_ms": 15,
+      "duration_ms": 14,
       "steps": [
         {
           "phase": "given",
@@ -7006,12 +7222,16 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/given_md_prints_fenced_block",
       "tags": [],
       "status": "passed",
-      "duration_ms": 23,
+      "duration_ms": 24,
       "steps": [
         {
           "phase": "given",
@@ -7082,14 +7302,18 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/a_run_that_runs_no_tests_leaves_the_previous_report_untouched",
       "tags": [
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 110,
+      "duration_ms": 111,
       "steps": [
         {
           "phase": "given",
@@ -7264,12 +7488,16 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/given_md_lines_ini_drops_the_anchor_line",
       "tags": [],
       "status": "passed",
-      "duration_ms": 24,
+      "duration_ms": 22,
       "steps": [
         {
           "phase": "given",
@@ -7350,7 +7578,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/given_md_source_shows_the_test_function",
       "tags": [],
@@ -7440,7 +7672,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/given_html_alone_writes_no_json",
       "tags": [],
@@ -7520,7 +7756,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/a_sink_path_that_is_not_a_report_file_is_refused",
       "tags": [
@@ -7610,7 +7850,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/a_rejected_form_fails_the_run_and_writes_no_sink",
       "tags": [
@@ -7698,7 +7942,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/given_title_cli_flag_names_the_report",
       "tags": [],
@@ -7803,12 +8051,16 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/given_theme_cli_flag_sets_the_report_default",
       "tags": [],
       "status": "passed",
-      "duration_ms": 72,
+      "duration_ms": 73,
       "steps": [
         {
           "phase": "given",
@@ -7898,12 +8150,16 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/md_on_stdout_is_utf8_on_a_codepage_console",
       "tags": [],
       "status": "passed",
-      "duration_ms": 294,
+      "duration_ms": 300,
       "steps": [
         {
           "phase": "given",
@@ -7977,7 +8233,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/an_unknown_theme_fails_before_the_suite_runs",
       "tags": [
@@ -8087,14 +8347,18 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/group_parametrized_false_emits_one_scenario_per_case",
       "tags": [
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 26,
+      "duration_ms": 25,
       "steps": [
         {
           "phase": "given",
@@ -8246,7 +8510,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/bare_run_still_enforces_the_grouping_rules",
       "tags": [
@@ -8254,7 +8522,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 16,
+      "duration_ms": 15,
       "steps": [
         {
           "phase": "given",
@@ -8323,7 +8591,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/the_marker_selects_the_scenarios_alone",
       "tags": [],
@@ -8455,14 +8727,18 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/a_boolean_column_reads_as_phrases_in_the_step",
       "tags": [
         "spec/boolean-phrases"
       ],
       "status": "passed",
-      "duration_ms": 26,
+      "duration_ms": 29,
       "steps": [
         {
           "phase": "given",
@@ -8617,7 +8893,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/a_phrase_spec_on_a_non_boolean_value_fails_the_case",
       "tags": [
@@ -8756,7 +9036,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
       "case_identity": null,
       "slug": "plugin/a_template_phrase_spec_on_a_non_boolean_value_fails_the_run",
       "tags": [
@@ -8887,7 +9171,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin_file_glossary",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin_file_glossary"
+      ],
       "case_identity": null,
       "slug": "plugin_file_glossary/file_glossary_kinds_resolved_in_report",
       "tags": [],
@@ -9059,14 +9347,18 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin_file_glossary",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin_file_glossary"
+      ],
       "case_identity": null,
       "slug": "plugin_file_glossary/saved_json_rerenders_sections_and_avoid",
       "tags": [
         "spec/glossary-sections"
       ],
       "status": "passed",
-      "duration_ms": 351,
+      "duration_ms": 357,
       "steps": [
         {
           "phase": "given",
@@ -9249,12 +9541,16 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin_lint",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin_lint"
+      ],
       "case_identity": null,
       "slug": "plugin_lint/disabled_by_default_records_no_sources_and_reports_nothing",
       "tags": [],
       "status": "passed",
-      "duration_ms": 15,
+      "duration_ms": 16,
       "steps": [
         {
           "phase": "given",
@@ -9349,12 +9645,16 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin_lint",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin_lint"
+      ],
       "case_identity": null,
       "slug": "plugin_lint/enabled_error_finding_fails_the_run",
       "tags": [],
       "status": "passed",
-      "duration_ms": 14,
+      "duration_ms": 15,
       "steps": [
         {
           "phase": "given",
@@ -9452,7 +9752,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin_lint",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin_lint"
+      ],
       "case_identity": null,
       "slug": "plugin_lint/enabled_clean_suite_exits_zero_and_captures_sources",
       "tags": [],
@@ -9570,7 +9874,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin_lint",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin_lint"
+      ],
       "case_identity": null,
       "slug": "plugin_lint/warn_override_prints_but_does_not_fail",
       "tags": [],
@@ -9695,7 +10003,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin_lint",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin_lint"
+      ],
       "case_identity": null,
       "slug": "plugin_lint/an_ignore_entry_suppresses_what_it_matches",
       "tags": [
@@ -9930,7 +10242,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin_lint",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin_lint"
+      ],
       "case_identity": null,
       "slug": "plugin_lint/the_flag_overrides_the_ini_in_both_directions",
       "tags": [],
@@ -10041,7 +10357,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin_lint",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin_lint"
+      ],
       "case_identity": null,
       "slug": "plugin_lint/lint_error_does_not_mask_a_more_specific_exit_code",
       "tags": [],
@@ -10134,14 +10454,18 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin_lint",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin_lint"
+      ],
       "case_identity": null,
       "slug": "plugin_lint/a_lint_failure_is_reported_and_keeps_the_written_report",
       "tags": [
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 73,
+      "duration_ms": 74,
       "steps": [
         {
           "phase": "given",
@@ -10222,14 +10546,18 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin_xdist",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin_xdist"
+      ],
       "case_identity": null,
       "slug": "plugin_xdist/a_report_or_lint_under_xdist_runs_on_loadfile",
       "tags": [
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 42,
+      "duration_ms": 44,
       "steps": [
         {
           "phase": "given",
@@ -10367,7 +10695,11 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin_xdist",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin_xdist"
+      ],
       "case_identity": null,
       "slug": "plugin_xdist/a_report_or_lint_under_another_dist_stops",
       "tags": [
@@ -10516,14 +10848,18 @@
           }
         ]
       },
-      "module": "tests.integration.test_plugin_xdist",
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin_xdist"
+      ],
       "case_identity": null,
       "slug": "plugin_xdist/an_xdist_run_reports_and_lints_like_a_serial_one",
       "tags": [
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 431,
+      "duration_ms": 437,
       "steps": [
         {
           "phase": "given",
@@ -10623,7 +10959,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_collector",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_collector"
+      ],
       "case_identity": null,
       "slug": "collector/start_and_finish_scenario",
       "tags": [],
@@ -10750,7 +11091,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_collector",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_collector"
+      ],
       "case_identity": null,
       "slug": "collector/collect_steps",
       "tags": [],
@@ -10867,7 +11213,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_collector",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_collector"
+      ],
       "case_identity": null,
       "slug": "collector/push_step_during_fixture_setup_records_into_recording",
       "tags": [],
@@ -10971,7 +11322,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_collector",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_collector"
+      ],
       "case_identity": null,
       "slug": "collector/attach_during_fixture_setup_records_into_recording",
       "tags": [],
@@ -11083,7 +11439,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_collector",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_collector"
+      ],
       "case_identity": null,
       "slug": "collector/push_step_routing_isolates_recording_from_scenario",
       "tags": [],
@@ -11191,7 +11552,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_collector",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_collector"
+      ],
       "case_identity": null,
       "slug": "collector/attach_outside_any_step_raises",
       "tags": [
@@ -11298,7 +11664,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_collector",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_collector"
+      ],
       "case_identity": null,
       "slug": "collector/graft_recording_deep_copies_into_scenario",
       "tags": [],
@@ -11403,7 +11774,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_collector",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_collector"
+      ],
       "case_identity": null,
       "slug": "collector/fail_keeps_an_existing_error",
       "tags": [],
@@ -11489,7 +11865,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_collector",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_collector"
+      ],
       "case_identity": null,
       "slug": "collector/records_reports_only_recorded_node_ids",
       "tags": [],
@@ -11583,7 +11964,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_collector",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_collector"
+      ],
       "case_identity": null,
       "slug": "collector/graft_given_annotation_appends_childless_given_step",
       "tags": [],
@@ -11691,7 +12077,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_collector",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_collector"
+      ],
       "case_identity": null,
       "slug": "collector/graft_recording_override_replaces_root_narration_keeps_children",
       "tags": [],
@@ -11796,7 +12187,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_collector",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_collector"
+      ],
       "case_identity": null,
       "slug": "collector/graft_given_annotation_without_scenario_is_refused",
       "tags": [
@@ -11899,7 +12295,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_definition_refs",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_definition_refs"
+      ],
       "case_identity": null,
       "slug": "definition_refs/a_definition_ref_names_its_term_by_canonical_name_or_s_form",
       "tags": [
@@ -12016,7 +12417,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_file_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_file_glossary"
+      ],
       "case_identity": null,
       "slug": "file_glossary/lookup_is_case_insensitive",
       "tags": [],
@@ -12101,7 +12507,12 @@
         "text": "Repeated lookups return the same handle",
         "parts": []
       },
-      "module": "tests.unit.capture.test_file_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_file_glossary"
+      ],
       "case_identity": null,
       "slug": "file_glossary/handles_are_memoized",
       "tags": [],
@@ -12201,7 +12612,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_file_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_file_glossary"
+      ],
       "case_identity": null,
       "slug": "file_glossary/terms_start_kindless",
       "tags": [],
@@ -12311,7 +12727,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_file_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_file_glossary"
+      ],
       "case_identity": null,
       "slug": "file_glossary/unknown_name_raises_with_suggestion",
       "tags": [
@@ -12407,7 +12828,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_file_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_file_glossary"
+      ],
       "case_identity": null,
       "slug": "file_glossary/usable_inline_in_sentence",
       "tags": [],
@@ -12497,7 +12923,12 @@
         "text": "Calling a handle overrides its display",
         "parts": []
       },
-      "module": "tests.unit.capture.test_file_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_file_glossary"
+      ],
       "case_identity": null,
       "slug": "file_glossary/call_overrides_display",
       "tags": [],
@@ -12601,7 +13032,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_file_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_file_glossary"
+      ],
       "case_identity": null,
       "slug": "file_glossary/explicit_kind_column",
       "tags": [],
@@ -12687,7 +13123,12 @@
         "text": "A kind column can be selected by integer index",
         "parts": []
       },
-      "module": "tests.unit.capture.test_file_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_file_glossary"
+      ],
       "case_identity": null,
       "slug": "file_glossary/kind_column_by_integer_index",
       "tags": [],
@@ -12772,7 +13213,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_file_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_file_glossary"
+      ],
       "case_identity": null,
       "slug": "file_glossary/work_object_underscore_alias",
       "tags": [],
@@ -12861,7 +13307,12 @@
         "text": "An unrecognized kind value is rejected",
         "parts": []
       },
-      "module": "tests.unit.capture.test_file_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_file_glossary"
+      ],
       "case_identity": null,
       "slug": "file_glossary/unrecognized_kind_value_raises",
       "tags": [
@@ -12949,7 +13400,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_file_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_file_glossary"
+      ],
       "case_identity": null,
       "slug": "file_glossary/missing_file_raises",
       "tags": [
@@ -13030,7 +13486,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_file_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_file_glossary"
+      ],
       "case_identity": null,
       "slug": "file_glossary/empty_id_term_cell_raises",
       "tags": [
@@ -13129,7 +13590,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_file_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_file_glossary"
+      ],
       "case_identity": null,
       "slug": "file_glossary/table_errors_name_the_file",
       "tags": [
@@ -13316,7 +13782,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_file_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_file_glossary"
+      ],
       "case_identity": null,
       "slug": "file_glossary/duplicate_rows_collapse_only_when_identical",
       "tags": [
@@ -13493,7 +13964,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_file_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_file_glossary"
+      ],
       "case_identity": null,
       "slug": "file_glossary/blank_definition_cell_normalizes_to_none",
       "tags": [],
@@ -13601,7 +14077,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_file_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_file_glossary"
+      ],
       "case_identity": null,
       "slug": "file_glossary/file_glossary_call_known_name_returns_handle",
       "tags": [],
@@ -13708,7 +14189,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_file_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_file_glossary"
+      ],
       "case_identity": null,
       "slug": "file_glossary/file_glossary_call_unknown_name_raises",
       "tags": [
@@ -13831,7 +14317,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_file_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_file_glossary"
+      ],
       "case_identity": null,
       "slug": "file_glossary/section_from_nearest_heading",
       "tags": [
@@ -13936,7 +14427,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_file_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_file_glossary"
+      ],
       "case_identity": null,
       "slug": "file_glossary/exact_repeat_in_other_section_raises",
       "tags": [
@@ -14027,7 +14523,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_file_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_file_glossary"
+      ],
       "case_identity": null,
       "slug": "file_glossary/paragraph_glossary_reads_term_paragraphs",
       "tags": [
@@ -14177,7 +14678,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_glossary"
+      ],
       "case_identity": null,
       "slug": "glossary/term_ids_are_derived_as_url_safe_slugs",
       "tags": [],
@@ -14379,7 +14885,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_glossary"
+      ],
       "case_identity": null,
       "slug": "glossary/a_term_name_that_leaves_no_slug_is_refused",
       "tags": [
@@ -14524,7 +15035,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_glossary"
+      ],
       "case_identity": null,
       "slug": "glossary/actor_call_returns_instance_with_distinct_display",
       "tags": [],
@@ -14636,7 +15152,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_glossary"
+      ],
       "case_identity": null,
       "slug": "glossary/activity_call_returns_inflection_sharing_term_identity",
       "tags": [],
@@ -14737,7 +15258,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_glossary"
+      ],
       "case_identity": null,
       "slug": "glossary/glossary_actor_registers_and_returns_handle",
       "tags": [],
@@ -14834,7 +15360,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_glossary"
+      ],
       "case_identity": null,
       "slug": "glossary/re_registering_a_term_is_idempotent_only_with_matching_fields",
       "tags": [
@@ -14982,7 +15513,12 @@
         "text": "The same name cannot be two different kinds",
         "parts": []
       },
-      "module": "tests.unit.capture.test_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_glossary"
+      ],
       "case_identity": null,
       "slug": "glossary/glossary_cross_kind_collision_raises",
       "tags": [
@@ -15068,7 +15604,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_glossary"
+      ],
       "case_identity": null,
       "slug": "glossary/glossary_actor_captures_source",
       "tags": [],
@@ -15176,7 +15717,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_glossary"
+      ],
       "case_identity": null,
       "slug": "glossary/call_declares_kindless_term",
       "tags": [],
@@ -15277,7 +15823,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_glossary"
+      ],
       "case_identity": null,
       "slug": "glossary/lowercase_form_keeps_acronyms_and_mixed_case_words",
       "tags": [],
@@ -15497,7 +16048,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_glossary"
+      ],
       "case_identity": null,
       "slug": "glossary/s_form_chains_with_lowercase_form",
       "tags": [],
@@ -15742,7 +16298,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_glossary"
+      ],
       "case_identity": null,
       "slug": "glossary/s_form_and_lowercase_form_apply_to_a_called_form",
       "tags": [],
@@ -15830,7 +16391,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_glossary"
+      ],
       "case_identity": null,
       "slug": "glossary/subscript_get_only_returns_handle",
       "tags": [],
@@ -15906,7 +16472,12 @@
         "text": "Subscripting an unknown name raises with a hint",
         "parts": []
       },
-      "module": "tests.unit.capture.test_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_glossary"
+      ],
       "case_identity": null,
       "slug": "glossary/subscript_unknown_name_raises_with_hint",
       "tags": [
@@ -15996,7 +16567,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_glossary"
+      ],
       "case_identity": null,
       "slug": "glossary/section_terms_carry_it",
       "tags": [
@@ -16128,7 +16704,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_kind_inference",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_kind_inference"
+      ],
       "case_identity": null,
       "slug": "kind_inference/a_kindless_term_takes_its_kind_from_its_slots",
       "tags": [
@@ -16334,7 +16915,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_kind_inference",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_kind_inference"
+      ],
       "case_identity": null,
       "slug": "kind_inference/a_kindless_term_in_incompatible_slots_is_refused",
       "tags": [
@@ -16506,7 +17092,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_kind_inference",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_kind_inference"
+      ],
       "case_identity": null,
       "slug": "kind_inference/a_declared_kind_must_fit_its_slot",
       "tags": [
@@ -16804,7 +17395,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_kind_inference",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_kind_inference"
+      ],
       "case_identity": null,
       "slug": "kind_inference/infers_kinds_from_a_second_clause",
       "tags": [],
@@ -16961,7 +17557,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_kind_inference",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_kind_inference"
+      ],
       "case_identity": null,
       "slug": "kind_inference/conflict_where_names_only_offending_stories",
       "tags": [
@@ -17080,7 +17681,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_kind_inference",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_kind_inference"
+      ],
       "case_identity": null,
       "slug": "kind_inference/inferred_conflict_where_excludes_unrelated_slot_stories",
       "tags": [
@@ -17193,7 +17799,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_kind_inference",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_kind_inference"
+      ],
       "case_identity": null,
       "slug": "kind_inference/slot_for_maps_odd_positions_to_verb",
       "tags": [],
@@ -17283,7 +17894,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_markdown_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_markdown_glossary"
+      ],
       "case_identity": null,
       "slug": "markdown_glossary/parses_default_columns",
       "tags": [],
@@ -17365,7 +17981,12 @@
         "text": "Multiple tables in one file are merged",
         "parts": []
       },
-      "module": "tests.unit.capture.test_markdown_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_markdown_glossary"
+      ],
       "case_identity": null,
       "slug": "markdown_glossary/merges_multiple_tables",
       "tags": [],
@@ -17439,7 +18060,12 @@
         "text": "Columns can be selected by header name",
         "parts": []
       },
-      "module": "tests.unit.capture.test_markdown_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_markdown_glossary"
+      ],
       "case_identity": null,
       "slug": "markdown_glossary/column_by_header_name_case_insensitive",
       "tags": [],
@@ -17502,7 +18128,12 @@
         "text": "Escaped pipes are preserved in cells",
         "parts": []
       },
-      "module": "tests.unit.capture.test_markdown_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_markdown_glossary"
+      ],
       "case_identity": null,
       "slug": "markdown_glossary/escaped_pipe_in_cell",
       "tags": [],
@@ -17576,7 +18207,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_markdown_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_markdown_glossary"
+      ],
       "case_identity": null,
       "slug": "markdown_glossary/an_unreadable_glossary_table_is_refused",
       "tags": [
@@ -17773,7 +18409,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_markdown_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_markdown_glossary"
+      ],
       "case_identity": null,
       "slug": "markdown_glossary/a_glossary_reads_the_tables_a_gfm_renderer_shows",
       "tags": [],
@@ -17983,7 +18624,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_markdown_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_markdown_glossary"
+      ],
       "case_identity": null,
       "slug": "markdown_glossary/a_term_or_kind_cell_is_read_as_its_plain_text",
       "tags": [],
@@ -18194,7 +18840,12 @@
         "text": "Definition markdown is left intact",
         "parts": []
       },
-      "module": "tests.unit.capture.test_markdown_glossary",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_markdown_glossary"
+      ],
       "case_identity": null,
       "slug": "markdown_glossary/leaves_definition_markdown_intact",
       "tags": [],
@@ -18279,7 +18930,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_step_descriptor",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_step_descriptor"
+      ],
       "case_identity": null,
       "slug": "step_descriptor/context_manager_basic",
       "tags": [],
@@ -18376,7 +19032,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_step_descriptor",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_step_descriptor"
+      ],
       "case_identity": null,
       "slug": "step_descriptor/context_manager_unannotated_test_warns_instead_of_raises",
       "tags": [],
@@ -18474,7 +19135,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_step_descriptor",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_step_descriptor"
+      ],
       "case_identity": null,
       "slug": "step_descriptor/when_then_records_two_sibling_steps_on_clean_exit",
       "tags": [],
@@ -18583,7 +19249,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_step_descriptor",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_step_descriptor"
+      ],
       "case_identity": null,
       "slug": "step_descriptor/when_then_pairs_with_inner_pytest_raises",
       "tags": [],
@@ -18674,7 +19345,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_step_descriptor",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_step_descriptor"
+      ],
       "case_identity": null,
       "slug": "step_descriptor/when_then_omits_then_when_body_raises_uncaught",
       "tags": [
@@ -18770,7 +19446,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_step_descriptor",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_step_descriptor"
+      ],
       "case_identity": null,
       "slug": "step_descriptor/only_a_when_may_open_inside_a_when_then_body",
       "tags": [
@@ -18980,7 +19661,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_step_descriptor",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_step_descriptor"
+      ],
       "case_identity": null,
       "slug": "step_descriptor/scenario_marks_the_function_without_wrapping_it",
       "tags": [],
@@ -19070,7 +19756,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_step_descriptor",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_step_descriptor"
+      ],
       "case_identity": null,
       "slug": "step_descriptor/attach_rejects_a_non_str_label",
       "tags": [
@@ -19212,7 +19903,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_step_descriptor",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_step_descriptor"
+      ],
       "case_identity": null,
       "slug": "step_descriptor/phase_with_pytest_given_template_as_context_manager_raises",
       "tags": [
@@ -19372,7 +20068,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_step_descriptor",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_step_descriptor"
+      ],
       "case_identity": null,
       "slug": "step_descriptor/a_pin_refuses_a_bare_sentence_number_or_name",
       "tags": [
@@ -19525,7 +20226,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_story",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_story"
+      ],
       "case_identity": null,
       "slug": "story/clause_dispatches_actor_to_clause_term_ref",
       "tags": [],
@@ -19652,7 +20358,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_story",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_story"
+      ],
       "case_identity": null,
       "slug": "story/clause_dispatches_inflected_activity_to_clause_term_ref_with_inflected_display",
       "tags": [],
@@ -19791,7 +20502,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_story",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_story"
+      ],
       "case_identity": null,
       "slug": "story/clause_dispatches_bare_string_to_clause_word",
       "tags": [],
@@ -19921,7 +20637,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_story",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_story"
+      ],
       "case_identity": null,
       "slug": "story/clause_rejects_fewer_than_three_parts",
       "tags": [
@@ -20020,7 +20741,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_story",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_story"
+      ],
       "case_identity": null,
       "slug": "story/a_clause_position_takes_only_the_kinds_its_slot_accepts",
       "tags": [
@@ -20356,7 +21082,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_story",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_story"
+      ],
       "case_identity": null,
       "slug": "story/a_bare_string_may_fill_any_slot",
       "tags": [],
@@ -20544,7 +21275,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_story",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_story"
+      ],
       "case_identity": null,
       "slug": "story/clause_allows_fully_bare_words",
       "tags": [],
@@ -20638,7 +21374,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_story",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_story"
+      ],
       "case_identity": null,
       "slug": "story/clause_allows_node_edge_alternation_with_connective",
       "tags": [],
@@ -20742,7 +21483,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_story",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_story"
+      ],
       "case_identity": null,
       "slug": "story/clause_rejects_dangling_edge",
       "tags": [
@@ -20841,7 +21587,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_story",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_story"
+      ],
       "case_identity": null,
       "slug": "story/sentence_single_clause_synthesizes_one_clause",
       "tags": [],
@@ -20961,7 +21712,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_story",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_story"
+      ],
       "case_identity": null,
       "slug": "story/sentence_accepts_multiple_clauses",
       "tags": [],
@@ -21085,7 +21841,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_story",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_story"
+      ],
       "case_identity": null,
       "slug": "story/sentence_mixing_parts_and_clauses_raises",
       "tags": [
@@ -21211,7 +21972,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_story",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_story"
+      ],
       "case_identity": null,
       "slug": "story/story_auto_numbers_sentences_from_one",
       "tags": [],
@@ -21326,7 +22092,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_story",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_story"
+      ],
       "case_identity": null,
       "slug": "story/story_derives_id_from_title",
       "tags": [],
@@ -21412,7 +22183,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_story",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_story"
+      ],
       "case_identity": null,
       "slug": "story/story_hands_out_a_sentence_by_name_and_by_number",
       "tags": [],
@@ -21564,7 +22340,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_story",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_story"
+      ],
       "case_identity": null,
       "slug": "story/iterating_a_story_yields_its_sentence_handles",
       "tags": [],
@@ -21709,7 +22490,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_story",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_story"
+      ],
       "case_identity": null,
       "slug": "story/story_lookup_miss_lists_the_sentences",
       "tags": [],
@@ -21832,7 +22618,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_story",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_story"
+      ],
       "case_identity": null,
       "slug": "story/story_rejects_duplicate_sentence_names",
       "tags": [
@@ -21957,7 +22748,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_story",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_story"
+      ],
       "case_identity": null,
       "slug": "story/a_sentence_name_must_be_non_empty_and_unpadded",
       "tags": [
@@ -22128,7 +22924,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_story",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_story"
+      ],
       "case_identity": null,
       "slug": "story/story_id_collision_raises_with_both_sites",
       "tags": [
@@ -22209,7 +23010,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_story",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_story"
+      ],
       "case_identity": null,
       "slug": "story/clause_allows_second_verb_edge",
       "tags": [],
@@ -22331,7 +23137,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_story",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_story"
+      ],
       "case_identity": null,
       "slug": "story/file_glossary_declared_kind_in_wrong_slot_raises",
       "tags": [
@@ -22427,7 +23238,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_story",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_story"
+      ],
       "case_identity": null,
       "slug": "story/slot_error_message_stays_compact",
       "tags": [
@@ -22541,7 +23357,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_story",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_story"
+      ],
       "case_identity": null,
       "slug": "story/non_handle_part_names_its_type",
       "tags": [
@@ -22623,7 +23444,12 @@
         "text": "A `Template` parses a bare placeholder",
         "parts": []
       },
-      "module": "tests.unit.capture.test_template",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_template"
+      ],
       "case_identity": null,
       "slug": "template/template_parses_single_placeholder",
       "tags": [
@@ -22693,7 +23519,12 @@
         "text": "A `Template` substitutes parametrize values",
         "parts": []
       },
-      "module": "tests.unit.capture.test_template",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_template"
+      ],
       "case_identity": null,
       "slug": "template/template_substitute_basic",
       "tags": [
@@ -22770,7 +23601,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_template",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_template"
+      ],
       "case_identity": null,
       "slug": "template/template_refuses_identical_phrases_with_no_value_bound",
       "tags": [
@@ -22830,7 +23666,12 @@
         "text": "A `Template` accepts bare identifiers only",
         "parts": []
       },
-      "module": "tests.unit.capture.test_template",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_template"
+      ],
       "case_identity": null,
       "slug": "template/a_template_accepts_bare_identifiers_only",
       "tags": [
@@ -22940,7 +23781,12 @@
         "text": "A t-string interpolation records its rendered value and its expression",
         "parts": []
       },
-      "module": "tests.unit.capture.test_template",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_template"
+      ],
       "case_identity": null,
       "slug": "template/parse_tstring_single_interpolation",
       "tags": [],
@@ -23008,7 +23854,12 @@
         "text": "A t-string can interpolate an arbitrary expression",
         "parts": []
       },
-      "module": "tests.unit.capture.test_template",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_template"
+      ],
       "case_identity": null,
       "slug": "template/parse_tstring_expression",
       "tags": [],
@@ -23083,7 +23934,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_template",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_template"
+      ],
       "case_identity": null,
       "slug": "template/a_tstring_term_ref_shows_what_its_handle_was_called_with",
       "tags": [],
@@ -23311,7 +24167,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_template",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_template"
+      ],
       "case_identity": null,
       "slug": "template/tstring_term_ref_with_format_spec_raises",
       "tags": [
@@ -23407,7 +24268,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_template",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_template"
+      ],
       "case_identity": null,
       "slug": "template/tstring_with_file_term_handle_emits_term_ref",
       "tags": [],
@@ -23498,7 +24364,12 @@
           }
         ]
       },
-      "module": "tests.unit.capture.test_template",
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_template"
+      ],
       "case_identity": null,
       "slug": "template/a_span_holding_a_value_is_refused",
       "tags": [
@@ -23590,7 +24461,12 @@
           }
         ]
       },
-      "module": "tests.unit.citations.test_check",
+      "suite": [
+        "tests",
+        "unit",
+        "citations",
+        "test_check"
+      ],
       "case_identity": null,
       "slug": "check/update_rewrites_a_stale_citation",
       "tags": [
@@ -23702,7 +24578,12 @@
           }
         ]
       },
-      "module": "tests.unit.citations.test_check",
+      "suite": [
+        "tests",
+        "unit",
+        "citations",
+        "test_check"
+      ],
       "case_identity": null,
       "slug": "check/update_refuses_a_document_that_changed_while_it_ran",
       "tags": [],
@@ -23798,7 +24679,12 @@
           }
         ]
       },
-      "module": "tests.unit.citations.test_check",
+      "suite": [
+        "tests",
+        "unit",
+        "citations",
+        "test_check"
+      ],
       "case_identity": null,
       "slug": "check/a_plain_report_link_claims_only_that_its_target_exists",
       "tags": [
@@ -23921,7 +24807,12 @@
           }
         ]
       },
-      "module": "tests.unit.citations.test_check",
+      "suite": [
+        "tests",
+        "unit",
+        "citations",
+        "test_check"
+      ],
       "case_identity": null,
       "slug": "check/a_citation_to_a_gone_target_is_marked_and_recovers",
       "tags": [
@@ -24087,14 +24978,19 @@
           }
         ]
       },
-      "module": "tests.unit.citations.test_check",
+      "suite": [
+        "tests",
+        "unit",
+        "citations",
+        "test_check"
+      ],
       "case_identity": null,
       "slug": "check/a_citation_of_any_case_cites_its_grouped_scenario",
       "tags": [
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 0,
       "steps": [
         {
           "phase": "given",
@@ -24249,7 +25145,12 @@
           }
         ]
       },
-      "module": "tests.unit.citations.test_check",
+      "suite": [
+        "tests",
+        "unit",
+        "citations",
+        "test_check"
+      ],
       "case_identity": null,
       "slug": "check/a_citation_keeps_the_emphasis_of_its_title",
       "tags": [
@@ -24375,14 +25276,19 @@
           }
         ]
       },
-      "module": "tests.unit.citations.test_check",
+      "suite": [
+        "tests",
+        "unit",
+        "citations",
+        "test_check"
+      ],
       "case_identity": null,
       "slug": "check/a_renamed_test_is_repointed_by_its_unchanged_title",
       "tags": [
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -24556,7 +25462,12 @@
           }
         ]
       },
-      "module": "tests.unit.citations.test_check",
+      "suite": [
+        "tests",
+        "unit",
+        "citations",
+        "test_check"
+      ],
       "case_identity": null,
       "slug": "check/relative_links_resolve_from_the_documents_directory",
       "tags": [
@@ -24689,7 +25600,12 @@
           }
         ]
       },
-      "module": "tests.unit.citations.test_check",
+      "suite": [
+        "tests",
+        "unit",
+        "citations",
+        "test_check"
+      ],
       "case_identity": null,
       "slug": "check/covering_keeps_the_links_that_may_cite_the_scenario",
       "tags": [
@@ -24943,14 +25859,19 @@
           }
         ]
       },
-      "module": "tests.unit.citations.test_check",
+      "suite": [
+        "tests",
+        "unit",
+        "citations",
+        "test_check"
+      ],
       "case_identity": null,
       "slug": "check/update_writes_a_narrated_citations_body",
       "tags": [
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -25080,7 +26001,12 @@
           }
         ]
       },
-      "module": "tests.unit.citations.test_check",
+      "suite": [
+        "tests",
+        "unit",
+        "citations",
+        "test_check"
+      ],
       "case_identity": null,
       "slug": "check/check_reports_a_stale_narrated_body",
       "tags": [
@@ -25222,7 +26148,12 @@
           }
         ]
       },
-      "module": "tests.unit.citations.test_check",
+      "suite": [
+        "tests",
+        "unit",
+        "citations",
+        "test_check"
+      ],
       "case_identity": null,
       "slug": "check/a_narrated_tag_citation_is_a_finding_update_leaves",
       "tags": [
@@ -25428,7 +26359,12 @@
           }
         ]
       },
-      "module": "tests.unit.citations.test_check",
+      "suite": [
+        "tests",
+        "unit",
+        "citations",
+        "test_check"
+      ],
       "case_identity": null,
       "slug": "check/a_details_block_in_another_shape_is_a_mistyped_finding",
       "tags": [
@@ -25643,7 +26579,12 @@
           }
         ]
       },
-      "module": "tests.unit.citations.test_check",
+      "suite": [
+        "tests",
+        "unit",
+        "citations",
+        "test_check"
+      ],
       "case_identity": null,
       "slug": "check/a_narrated_citation_copied_from_the_report_is_current_once_filled",
       "tags": [
@@ -25791,7 +26732,12 @@
           }
         ]
       },
-      "module": "tests.unit.citations.test_check",
+      "suite": [
+        "tests",
+        "unit",
+        "citations",
+        "test_check"
+      ],
       "case_identity": null,
       "slug": "check/a_failed_narrated_citation_has_its_body_rewritten_and_stays_a_finding",
       "tags": [
@@ -25924,14 +26870,19 @@
           }
         ]
       },
-      "module": "tests.unit.citations.test_check",
+      "suite": [
+        "tests",
+        "unit",
+        "citations",
+        "test_check"
+      ],
       "case_identity": null,
       "slug": "check/an_opening_tag_lacking_markdown_1_gains_it_keeping_other_attributes",
       "tags": [
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 3,
+      "duration_ms": 5,
       "steps": [
         {
           "phase": "given",
@@ -26124,14 +27075,19 @@
           }
         ]
       },
-      "module": "tests.unit.citations.test_check",
+      "suite": [
+        "tests",
+        "unit",
+        "citations",
+        "test_check"
+      ],
       "case_identity": null,
       "slug": "check/a_body_under_a_list_item_or_blockquote_is_written_under_its_prefix",
       "tags": [
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 4,
+      "duration_ms": 2,
       "steps": [
         {
           "phase": "given",
@@ -26308,7 +27264,12 @@
           }
         ]
       },
-      "module": "tests.unit.citations.test_check",
+      "suite": [
+        "tests",
+        "unit",
+        "citations",
+        "test_check"
+      ],
       "case_identity": null,
       "slug": "check/a_term_citation_rolls_up_the_scenarios_that_reference_it",
       "tags": [
@@ -26466,7 +27427,12 @@
           }
         ]
       },
-      "module": "tests.unit.citations.test_check",
+      "suite": [
+        "tests",
+        "unit",
+        "citations",
+        "test_check"
+      ],
       "case_identity": null,
       "slug": "check/a_term_no_scenario_references_reads_as_having_no_scenarios",
       "tags": [
@@ -26627,7 +27593,12 @@
           }
         ]
       },
-      "module": "tests.unit.citations.test_check",
+      "suite": [
+        "tests",
+        "unit",
+        "citations",
+        "test_check"
+      ],
       "case_identity": null,
       "slug": "check/a_term_missing_from_the_report_is_a_finding",
       "tags": [
@@ -26774,7 +27745,12 @@
           }
         ]
       },
-      "module": "tests.unit.citations.test_check",
+      "suite": [
+        "tests",
+        "unit",
+        "citations",
+        "test_check"
+      ],
       "case_identity": null,
       "slug": "check/update_writes_a_defining_citations_body",
       "tags": [
@@ -26911,7 +27887,12 @@
           }
         ]
       },
-      "module": "tests.unit.citations.test_check",
+      "suite": [
+        "tests",
+        "unit",
+        "citations",
+        "test_check"
+      ],
       "case_identity": null,
       "slug": "check/an_undefined_terms_defining_citation_has_an_empty_body",
       "tags": [
@@ -27070,7 +28051,12 @@
           }
         ]
       },
-      "module": "tests.unit.citations.test_check",
+      "suite": [
+        "tests",
+        "unit",
+        "citations",
+        "test_check"
+      ],
       "case_identity": null,
       "slug": "check/a_defining_citations_body_shows_the_definition_as_the_report_does",
       "tags": [
@@ -27218,7 +28204,12 @@
           }
         ]
       },
-      "module": "tests.unit.citations.test_check",
+      "suite": [
+        "tests",
+        "unit",
+        "citations",
+        "test_check"
+      ],
       "case_identity": null,
       "slug": "check/covering_keeps_a_term_citation_that_counts_the_scenario",
       "tags": [
@@ -27348,7 +28339,12 @@
           }
         ]
       },
-      "module": "tests.unit.citations.test_check",
+      "suite": [
+        "tests",
+        "unit",
+        "citations",
+        "test_check"
+      ],
       "case_identity": null,
       "slug": "check/a_failed_scenario_using_a_term_fails_its_citation",
       "tags": [
@@ -27492,7 +28488,12 @@
           }
         ]
       },
-      "module": "tests.unit.delta.test_attachments",
+      "suite": [
+        "tests",
+        "unit",
+        "delta",
+        "test_attachments"
+      ],
       "case_identity": null,
       "slug": "attachments/a_repeated_label_pairs_its_unchanged_attachments_first",
       "tags": [
@@ -27604,7 +28605,12 @@
           }
         ]
       },
-      "module": "tests.unit.delta.test_attachments",
+      "suite": [
+        "tests",
+        "unit",
+        "delta",
+        "test_attachments"
+      ],
       "case_identity": null,
       "slug": "attachments/a_similar_line_is_modified_with_its_word_diff",
       "tags": [
@@ -27726,7 +28732,12 @@
           }
         ]
       },
-      "module": "tests.unit.delta.test_build",
+      "suite": [
+        "tests",
+        "unit",
+        "delta",
+        "test_build"
+      ],
       "case_identity": null,
       "slug": "build/a_grouped_identity_survives_its_first_case_changing",
       "tags": [
@@ -27852,7 +28863,12 @@
           }
         ]
       },
-      "module": "tests.unit.delta.test_build",
+      "suite": [
+        "tests",
+        "unit",
+        "delta",
+        "test_build"
+      ],
       "case_identity": null,
       "slug": "build/a_per_case_identity_is_its_full_node_id",
       "tags": [
@@ -27957,7 +28973,12 @@
           }
         ]
       },
-      "module": "tests.unit.delta.test_build",
+      "suite": [
+        "tests",
+        "unit",
+        "delta",
+        "test_build"
+      ],
       "case_identity": null,
       "slug": "build/a_per_case_scenario_never_pairs_by_values",
       "tags": [
@@ -28152,7 +29173,12 @@
           }
         ]
       },
-      "module": "tests.unit.delta.test_build",
+      "suite": [
+        "tests",
+        "unit",
+        "delta",
+        "test_build"
+      ],
       "case_identity": null,
       "slug": "build/a_moved_test_file_pairs_by_its_unique_title",
       "tags": [
@@ -28287,7 +29313,12 @@
           }
         ]
       },
-      "module": "tests.unit.delta.test_build",
+      "suite": [
+        "tests",
+        "unit",
+        "delta",
+        "test_build"
+      ],
       "case_identity": null,
       "slug": "build/pairing_on_the_rewritten_identity_keeps_a_reused_id_honest",
       "tags": [
@@ -28399,7 +29430,12 @@
           }
         ]
       },
-      "module": "tests.unit.delta.test_build",
+      "suite": [
+        "tests",
+        "unit",
+        "delta",
+        "test_build"
+      ],
       "case_identity": null,
       "slug": "build/what_does_not_make_a_scenario_changed",
       "tags": [
@@ -28497,7 +29533,12 @@
           }
         ]
       },
-      "module": "tests.unit.delta.test_build",
+      "suite": [
+        "tests",
+        "unit",
+        "delta",
+        "test_build"
+      ],
       "case_identity": null,
       "slug": "build/what_makes_a_scenario_changed",
       "tags": [
@@ -28587,7 +29628,12 @@
           }
         ]
       },
-      "module": "tests.unit.delta.test_build",
+      "suite": [
+        "tests",
+        "unit",
+        "delta",
+        "test_build"
+      ],
       "case_identity": null,
       "slug": "build/an_attachment_cell_change_counts_only_as_attachments",
       "tags": [
@@ -28717,7 +29763,12 @@
           }
         ]
       },
-      "module": "tests.unit.delta.test_build",
+      "suite": [
+        "tests",
+        "unit",
+        "delta",
+        "test_build"
+      ],
       "case_identity": null,
       "slug": "build/a_schema_version_mismatch_is_refused_naming_both_versions",
       "tags": [
@@ -28795,7 +29846,12 @@
           }
         ]
       },
-      "module": "tests.unit.delta.test_chains",
+      "suite": [
+        "tests",
+        "unit",
+        "delta",
+        "test_chains"
+      ],
       "case_identity": null,
       "slug": "chains/a_chain_ends_at_the_last_identity_present_in_after",
       "tags": [
@@ -28870,7 +29926,12 @@
           }
         ]
       },
-      "module": "tests.unit.delta.test_chains",
+      "suite": [
+        "tests",
+        "unit",
+        "delta",
+        "test_chains"
+      ],
       "case_identity": null,
       "slug": "chains/a_chain_that_reaches_nothing_in_after_rewrites_nothing",
       "tags": [
@@ -28952,7 +30013,12 @@
           }
         ]
       },
-      "module": "tests.unit.delta.test_chains",
+      "suite": [
+        "tests",
+        "unit",
+        "delta",
+        "test_chains"
+      ],
       "case_identity": null,
       "slug": "chains/an_entry_whose_rev_predates_the_range_is_skipped",
       "tags": [
@@ -29049,7 +30115,12 @@
           }
         ]
       },
-      "module": "tests.unit.delta.test_chains",
+      "suite": [
+        "tests",
+        "unit",
+        "delta",
+        "test_chains"
+      ],
       "case_identity": null,
       "slug": "chains/a_swap_goes_through_a_name_neither_test_has",
       "tags": [
@@ -29157,7 +30228,12 @@
           }
         ]
       },
-      "module": "tests.unit.delta.test_chains",
+      "suite": [
+        "tests",
+        "unit",
+        "delta",
+        "test_chains"
+      ],
       "case_identity": null,
       "slug": "chains/a_cases_map_from_a_later_release_leaves_an_earlier_range_alone",
       "tags": [
@@ -29254,7 +30330,12 @@
           }
         ]
       },
-      "module": "tests.unit.delta.test_narration",
+      "suite": [
+        "tests",
+        "unit",
+        "delta",
+        "test_narration"
+      ],
       "case_identity": null,
       "slug": "narration/a_value_compares_by_what_it_renders",
       "tags": [
@@ -29340,7 +30421,12 @@
           }
         ]
       },
-      "module": "tests.unit.delta.test_narration",
+      "suite": [
+        "tests",
+        "unit",
+        "delta",
+        "test_narration"
+      ],
       "case_identity": null,
       "slug": "narration/a_placeholder_compares_by_its_column",
       "tags": [
@@ -29444,7 +30530,12 @@
           }
         ]
       },
-      "module": "tests.unit.delta.test_narration",
+      "suite": [
+        "tests",
+        "unit",
+        "delta",
+        "test_narration"
+      ],
       "case_identity": null,
       "slug": "narration/a_placeholder_with_boolean_phrases_compares_by_its_phrases",
       "tags": [
@@ -29567,7 +30658,12 @@
           }
         ]
       },
-      "module": "tests.unit.delta.test_narration",
+      "suite": [
+        "tests",
+        "unit",
+        "delta",
+        "test_narration"
+      ],
       "case_identity": null,
       "slug": "narration/a_term_ref_compares_by_term_and_form",
       "tags": [
@@ -29697,7 +30793,12 @@
           }
         ]
       },
-      "module": "tests.unit.delta.test_narration",
+      "suite": [
+        "tests",
+        "unit",
+        "delta",
+        "test_narration"
+      ],
       "case_identity": null,
       "slug": "narration/a_word_diff_keeps_term_refs_placeholders_and_spans_whole",
       "tags": [
@@ -29823,7 +30924,12 @@
           }
         ]
       },
-      "module": "tests.unit.delta.test_renames",
+      "suite": [
+        "tests",
+        "unit",
+        "delta",
+        "test_renames"
+      ],
       "case_identity": null,
       "slug": "renames/an_entry_without_new_or_cases_is_malformed",
       "tags": [
@@ -29905,7 +31011,12 @@
           }
         ]
       },
-      "module": "tests.unit.delta.test_steps",
+      "suite": [
+        "tests",
+        "unit",
+        "delta",
+        "test_steps"
+      ],
       "case_identity": null,
       "slug": "steps/a_reworded_step_reads_as_modified",
       "tags": [
@@ -30020,7 +31131,12 @@
           }
         ]
       },
-      "module": "tests.unit.delta.test_suggestions",
+      "suite": [
+        "tests",
+        "unit",
+        "delta",
+        "test_suggestions"
+      ],
       "case_identity": null,
       "slug": "suggestions/nearly_the_same_steps_are_a_suggested_match_never_applied",
       "tags": [
@@ -30109,7 +31225,12 @@
           }
         ]
       },
-      "module": "tests.unit.delta.test_suggestions",
+      "suite": [
+        "tests",
+        "unit",
+        "delta",
+        "test_suggestions"
+      ],
       "case_identity": null,
       "slug": "suggestions/a_suggested_match_reads_as_a_rename_log_entry",
       "tags": [
@@ -30202,7 +31323,12 @@
           }
         ]
       },
-      "module": "tests.unit.delta.test_table",
+      "suite": [
+        "tests",
+        "unit",
+        "delta",
+        "test_table"
+      ],
       "case_identity": null,
       "slug": "table/an_added_column_keeps_the_table_paired_case_by_case",
       "tags": [
@@ -30329,7 +31455,12 @@
           }
         ]
       },
-      "module": "tests.unit.delta.test_table",
+      "suite": [
+        "tests",
+        "unit",
+        "delta",
+        "test_table"
+      ],
       "case_identity": null,
       "slug": "table/an_inserted_case_does_not_shift_the_positional_ids_pairing",
       "tags": [
@@ -30405,7 +31536,12 @@
           }
         ]
       },
-      "module": "tests.unit.delta.test_table",
+      "suite": [
+        "tests",
+        "unit",
+        "delta",
+        "test_table"
+      ],
       "case_identity": null,
       "slug": "table/a_renamed_argname_pairs_when_its_values_did_not_change",
       "tags": [
@@ -30499,7 +31635,12 @@
           }
         ]
       },
-      "module": "tests.unit.delta.test_table",
+      "suite": [
+        "tests",
+        "unit",
+        "delta",
+        "test_table"
+      ],
       "case_identity": null,
       "slug": "table/a_value_changed_under_a_generated_case_id_reads_as_removed_and_added",
       "tags": [
@@ -30597,7 +31738,12 @@
           }
         ]
       },
-      "module": "tests.unit.delta.test_terms",
+      "suite": [
+        "tests",
+        "unit",
+        "delta",
+        "test_terms"
+      ],
       "case_identity": null,
       "slug": "terms/a_renamed_term_pairs_only_through_a_term_entry",
       "tags": [
@@ -30708,7 +31854,12 @@
           }
         ]
       },
-      "module": "tests.unit.delta.test_terms",
+      "suite": [
+        "tests",
+        "unit",
+        "delta",
+        "test_terms"
+      ],
       "case_identity": null,
       "slug": "terms/a_term_whose_kind_changed_is_listed_twice",
       "tags": [
@@ -30815,7 +31966,12 @@
           }
         ]
       },
-      "module": "tests.unit.grouping.test_grouping",
+      "suite": [
+        "tests",
+        "unit",
+        "grouping",
+        "test_grouping"
+      ],
       "case_identity": null,
       "slug": "grouping/a_parametrized_scenario_takes_its_worst_cases_status",
       "tags": [
@@ -31064,7 +32220,12 @@
           }
         ]
       },
-      "module": "tests.unit.grouping.test_grouping",
+      "suite": [
+        "tests",
+        "unit",
+        "grouping",
+        "test_grouping"
+      ],
       "case_identity": null,
       "slug": "grouping/a_group_carries_a_reason_only_its_cases_share",
       "tags": [
@@ -31294,7 +32455,12 @@
           }
         ]
       },
-      "module": "tests.unit.grouping.test_grouping",
+      "suite": [
+        "tests",
+        "unit",
+        "grouping",
+        "test_grouping"
+      ],
       "case_identity": null,
       "slug": "grouping/group_parametrized_keeps_source_order",
       "tags": [
@@ -31411,7 +32577,12 @@
           }
         ]
       },
-      "module": "tests.unit.grouping.test_grouping",
+      "suite": [
+        "tests",
+        "unit",
+        "grouping",
+        "test_grouping"
+      ],
       "case_identity": null,
       "slug": "grouping/group_parametrized_distinct_functions_same_name_do_not_group",
       "tags": [
@@ -31543,7 +32714,12 @@
           }
         ]
       },
-      "module": "tests.unit.grouping.test_grouping",
+      "suite": [
+        "tests",
+        "unit",
+        "grouping",
+        "test_grouping"
+      ],
       "case_identity": null,
       "slug": "grouping/a_grouped_scenarios_id_has_no_case",
       "tags": [
@@ -31684,7 +32860,12 @@
           }
         ]
       },
-      "module": "tests.unit.grouping.test_grouping",
+      "suite": [
+        "tests",
+        "unit",
+        "grouping",
+        "test_grouping"
+      ],
       "case_identity": null,
       "slug": "grouping/baseline_is_the_first_passed_case_not_the_first_case",
       "tags": [
@@ -31798,7 +32979,12 @@
           }
         ]
       },
-      "module": "tests.unit.grouping.test_grouping",
+      "suite": [
+        "tests",
+        "unit",
+        "grouping",
+        "test_grouping"
+      ],
       "case_identity": null,
       "slug": "grouping/a_varying_str_narration_raises_rule_one",
       "tags": [
@@ -31928,7 +33114,12 @@
           }
         ]
       },
-      "module": "tests.unit.grouping.test_grouping",
+      "suite": [
+        "tests",
+        "unit",
+        "grouping",
+        "test_grouping"
+      ],
       "case_identity": null,
       "slug": "grouping/a_varying_bare_name_interpolation_becomes_a_derived_column",
       "tags": [
@@ -32058,7 +33249,12 @@
           }
         ]
       },
-      "module": "tests.unit.grouping.test_grouping",
+      "suite": [
+        "tests",
+        "unit",
+        "grouping",
+        "test_grouping"
+      ],
       "case_identity": null,
       "slug": "grouping/a_constant_interpolation_stays_inline_and_makes_no_column",
       "tags": [
@@ -32181,7 +33377,12 @@
           }
         ]
       },
-      "module": "tests.unit.grouping.test_grouping",
+      "suite": [
+        "tests",
+        "unit",
+        "grouping",
+        "test_grouping"
+      ],
       "case_identity": null,
       "slug": "grouping/a_varying_compound_interpolation_raises_rule_two",
       "tags": [
@@ -32283,7 +33484,12 @@
           }
         ]
       },
-      "module": "tests.unit.grouping.test_grouping",
+      "suite": [
+        "tests",
+        "unit",
+        "grouping",
+        "test_grouping"
+      ],
       "case_identity": null,
       "slug": "grouping/rule_two_in_a_then_offers_an_expected_outcome_column",
       "tags": [
@@ -32399,7 +33605,12 @@
           }
         ]
       },
-      "module": "tests.unit.grouping.test_grouping",
+      "suite": [
+        "tests",
+        "unit",
+        "grouping",
+        "test_grouping"
+      ],
       "case_identity": null,
       "slug": "grouping/a_scenario_title_format_spec_reaches_its_cell",
       "tags": [
@@ -32491,7 +33702,12 @@
           }
         ]
       },
-      "module": "tests.unit.grouping.test_grouping",
+      "suite": [
+        "tests",
+        "unit",
+        "grouping",
+        "test_grouping"
+      ],
       "case_identity": null,
       "slug": "grouping/a_scenario_title_disagreeing_with_a_step_gets_its_own_column",
       "tags": [
@@ -32594,7 +33810,12 @@
           }
         ]
       },
-      "module": "tests.unit.grouping.test_grouping",
+      "suite": [
+        "tests",
+        "unit",
+        "grouping",
+        "test_grouping"
+      ],
       "case_identity": null,
       "slug": "grouping/a_step_slot_disagreeing_with_the_title_gets_its_own_column",
       "tags": [
@@ -32690,7 +33911,12 @@
           }
         ]
       },
-      "module": "tests.unit.grouping.test_grouping",
+      "suite": [
+        "tests",
+        "unit",
+        "grouping",
+        "test_grouping"
+      ],
       "case_identity": null,
       "slug": "grouping/a_rebound_parametrize_name_raises_rule_three",
       "tags": [
@@ -32805,7 +34031,12 @@
           }
         ]
       },
-      "module": "tests.unit.grouping.test_grouping",
+      "suite": [
+        "tests",
+        "unit",
+        "grouping",
+        "test_grouping"
+      ],
       "case_identity": null,
       "slug": "grouping/a_varying_term_ref_display_raises_rule_four",
       "tags": [
@@ -32931,7 +34162,12 @@
           }
         ]
       },
-      "module": "tests.unit.grouping.test_grouping",
+      "suite": [
+        "tests",
+        "unit",
+        "grouping",
+        "test_grouping"
+      ],
       "case_identity": null,
       "slug": "grouping/a_param_bound_term_ref_that_varies_raises_rule_four",
       "tags": [
@@ -33064,7 +34300,12 @@
           }
         ]
       },
-      "module": "tests.unit.grouping.test_grouping",
+      "suite": [
+        "tests",
+        "unit",
+        "grouping",
+        "test_grouping"
+      ],
       "case_identity": null,
       "slug": "grouping/a_parameter_table_orders_its_columns_by_first_narration",
       "tags": [
@@ -33197,7 +34438,12 @@
           }
         ]
       },
-      "module": "tests.unit.grouping.test_grouping",
+      "suite": [
+        "tests",
+        "unit",
+        "grouping",
+        "test_grouping"
+      ],
       "case_identity": null,
       "slug": "grouping/a_varying_attachment_becomes_a_column_and_leaves_a_content_less_badge",
       "tags": [
@@ -33337,7 +34583,12 @@
           }
         ]
       },
-      "module": "tests.unit.grouping.test_grouping",
+      "suite": [
+        "tests",
+        "unit",
+        "grouping",
+        "test_grouping"
+      ],
       "case_identity": null,
       "slug": "grouping/a_label_present_in_one_case_only_raises_rule_five",
       "tags": [
@@ -33459,7 +34710,12 @@
           }
         ]
       },
-      "module": "tests.unit.grouping.test_grouping",
+      "suite": [
+        "tests",
+        "unit",
+        "grouping",
+        "test_grouping"
+      ],
       "case_identity": null,
       "slug": "grouping/a_formatted_param_cell_holds_the_text_the_step_narrated",
       "tags": [
@@ -33578,7 +34834,12 @@
           }
         ]
       },
-      "module": "tests.unit.grouping.test_grouping",
+      "suite": [
+        "tests",
+        "unit",
+        "grouping",
+        "test_grouping"
+      ],
       "case_identity": null,
       "slug": "grouping/divergent_step_structure_refuses_the_merge",
       "tags": [
@@ -33700,7 +34961,12 @@
           }
         ]
       },
-      "module": "tests.unit.grouping.test_grouping",
+      "suite": [
+        "tests",
+        "unit",
+        "grouping",
+        "test_grouping"
+      ],
       "case_identity": null,
       "slug": "grouping/a_failed_case_with_recorded_steps_must_narrate_the_baseline",
       "tags": [
@@ -33819,7 +35085,12 @@
           }
         ]
       },
-      "module": "tests.unit.grouping.test_grouping",
+      "suite": [
+        "tests",
+        "unit",
+        "grouping",
+        "test_grouping"
+      ],
       "case_identity": null,
       "slug": "grouping/a_failed_case_is_not_held_to_steps_it_does_not_share",
       "tags": [
@@ -34005,7 +35276,12 @@
           }
         ]
       },
-      "module": "tests.unit.grouping.test_grouping",
+      "suite": [
+        "tests",
+        "unit",
+        "grouping",
+        "test_grouping"
+      ],
       "case_identity": null,
       "slug": "grouping/a_step_slot_over_a_term_instance_keeps_pointing_at_its_cell",
       "tags": [
@@ -34123,7 +35399,12 @@
           }
         ]
       },
-      "module": "tests.unit.grouping.test_grouping",
+      "suite": [
+        "tests",
+        "unit",
+        "grouping",
+        "test_grouping"
+      ],
       "case_identity": null,
       "slug": "grouping/slots_with_different_phrases_share_the_param_column",
       "tags": [
@@ -34238,7 +35519,12 @@
           }
         ]
       },
-      "module": "tests.unit.grouping.test_grouping",
+      "suite": [
+        "tests",
+        "unit",
+        "grouping",
+        "test_grouping"
+      ],
       "case_identity": null,
       "slug": "grouping/a_varying_boolean_local_becomes_a_derived_column_of_booleans",
       "tags": [
@@ -34368,7 +35654,12 @@
           }
         ]
       },
-      "module": "tests.unit.grouping.test_grouping",
+      "suite": [
+        "tests",
+        "unit",
+        "grouping",
+        "test_grouping"
+      ],
       "case_identity": null,
       "slug": "grouping/slots_wording_one_varying_local_share_its_derived_column",
       "tags": [
@@ -34490,7 +35781,12 @@
           }
         ]
       },
-      "module": "tests.unit.grouping.test_percase",
+      "suite": [
+        "tests",
+        "unit",
+        "grouping",
+        "test_percase"
+      ],
       "case_identity": null,
       "slug": "percase/a_per_case_title_is_authored_and_shown_with_its_case_id",
       "tags": [
@@ -34612,7 +35908,12 @@
           }
         ]
       },
-      "module": "tests.unit.lint.test_ast_rules",
+      "suite": [
+        "tests",
+        "unit",
+        "lint",
+        "test_ast_rules"
+      ],
       "case_identity": null,
       "slug": "ast_rules/empty_step_fires_on_pass_only_body",
       "tags": [],
@@ -34759,7 +36060,12 @@
           }
         ]
       },
-      "module": "tests.unit.lint.test_ast_rules",
+      "suite": [
+        "tests",
+        "unit",
+        "lint",
+        "test_ast_rules"
+      ],
       "case_identity": null,
       "slug": "ast_rules/then_without_check_fires",
       "tags": [],
@@ -34877,7 +36183,12 @@
           }
         ]
       },
-      "module": "tests.unit.lint.test_ast_rules",
+      "suite": [
+        "tests",
+        "unit",
+        "lint",
+        "test_ast_rules"
+      ],
       "case_identity": null,
       "slug": "ast_rules/conditional_check_fires_on_assert_only_under_an_if",
       "tags": [],
@@ -35014,7 +36325,12 @@
           }
         ]
       },
-      "module": "tests.unit.lint.test_ast_rules",
+      "suite": [
+        "tests",
+        "unit",
+        "lint",
+        "test_ast_rules"
+      ],
       "case_identity": null,
       "slug": "ast_rules/check_outside_then_flags_an_assert_only_outside_a_then",
       "tags": [],
@@ -35215,7 +36531,12 @@
           }
         ]
       },
-      "module": "tests.unit.lint.test_ast_rules",
+      "suite": [
+        "tests",
+        "unit",
+        "lint",
+        "test_ast_rules"
+      ],
       "case_identity": null,
       "slug": "ast_rules/action_in_then_fires_when_no_when_exists",
       "tags": [],
@@ -35333,7 +36654,12 @@
           }
         ]
       },
-      "module": "tests.unit.lint.test_ast_rules",
+      "suite": [
+        "tests",
+        "unit",
+        "lint",
+        "test_ast_rules"
+      ],
       "case_identity": null,
       "slug": "ast_rules/unused_interpolation_fires_on_unused_bare_identifier",
       "tags": [],
@@ -35455,7 +36781,12 @@
           }
         ]
       },
-      "module": "tests.unit.lint.test_runtime_rules",
+      "suite": [
+        "tests",
+        "unit",
+        "lint",
+        "test_runtime_rules"
+      ],
       "case_identity": null,
       "slug": "runtime_rules/missing_phase_fires_on_passed_two_phase_scenario",
       "tags": [],
@@ -35600,7 +36931,12 @@
           }
         ]
       },
-      "module": "tests.unit.lint.test_runtime_rules",
+      "suite": [
+        "tests",
+        "unit",
+        "lint",
+        "test_runtime_rules"
+      ],
       "case_identity": null,
       "slug": "runtime_rules/tag_shadows_term_fires_once_per_unique_tag",
       "tags": [],
@@ -35767,7 +37103,12 @@
           }
         ]
       },
-      "module": "tests.unit.lint.test_runtime_rules",
+      "suite": [
+        "tests",
+        "unit",
+        "lint",
+        "test_runtime_rules"
+      ],
       "case_identity": null,
       "slug": "runtime_rules/dead_term_flags_unreferenced_term",
       "tags": [],
@@ -35923,7 +37264,12 @@
           }
         ]
       },
-      "module": "tests.unit.lint.test_runtime_rules",
+      "suite": [
+        "tests",
+        "unit",
+        "lint",
+        "test_runtime_rules"
+      ],
       "case_identity": null,
       "slug": "runtime_rules/dead_term_passes_term_referenced_only_by_a_second_clause",
       "tags": [],
@@ -36039,7 +37385,12 @@
           }
         ]
       },
-      "module": "tests.unit.lint.test_runtime_rules",
+      "suite": [
+        "tests",
+        "unit",
+        "lint",
+        "test_runtime_rules"
+      ],
       "case_identity": null,
       "slug": "runtime_rules/unresolved_definition_ref_flags_a_bold_span_naming_no_term",
       "tags": [
@@ -36182,7 +37533,12 @@
           }
         ]
       },
-      "module": "tests.unit.lint.test_runtime_rules",
+      "suite": [
+        "tests",
+        "unit",
+        "lint",
+        "test_runtime_rules"
+      ],
       "case_identity": null,
       "slug": "runtime_rules/plain_text_finding",
       "tags": [
@@ -36329,7 +37685,12 @@
           }
         ]
       },
-      "module": "tests.unit.model.test_serde",
+      "suite": [
+        "tests",
+        "unit",
+        "model",
+        "test_serde"
+      ],
       "case_identity": null,
       "slug": "serde/a_malformed_report_lists_the_path_and_reason_of_each_problem",
       "tags": [
@@ -36438,7 +37799,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/model/test_serde.py",
-        "line": 998
+        "line": 1000
       },
       "story_ids": [],
       "pins": null
@@ -36474,7 +37835,12 @@
           }
         ]
       },
-      "module": "tests.unit.model.test_term_refs",
+      "suite": [
+        "tests",
+        "unit",
+        "model",
+        "test_term_refs"
+      ],
       "case_identity": null,
       "slug": "term_refs/build_glossary_aggregations_collects_instances_and_forms",
       "tags": [],
@@ -36527,7 +37893,7 @@
           "attachments": [
             {
               "label": "Report data",
-              "content": "{\n  \"$schema\": \"https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json\",\n  \"metadata\": {\n    \"project\": \"p\",\n    \"timestamp\": \"t\",\n    \"tools\": [\n      {\n        \"role\": \"language\",\n        \"name\": \"Python\",\n        \"version\": \"3.14.0\"\n      },\n      {\n        \"role\": \"runner\",\n        \"name\": \"pytest\",\n        \"version\": \"8\"\n      },\n      {\n        \"role\": \"recorder\",\n        \"name\": \"pytest-given\",\n        \"version\": \"0\"\n      }\n    ],\n    \"commit_sha\": null,\n    \"title\": null,\n    \"report_url\": null,\n    \"kind\": \"report\",\n    \"schema_version\": 1\n  },\n  \"scenarios\": [\n    {\n      \"id\": \"t\",\n      \"narration\": {\n        \"text\": \"s\",\n        \"parts\": []\n      },\n      \"module\": \"m\",\n      \"case_identity\": null,\n      \"slug\": \"t\",\n      \"tags\": [],\n      \"status\": \"passed\",\n      \"duration_ms\": 0,\n      \"steps\": [\n        {\n          \"phase\": \"when\",\n          \"narration\": {\n            \"text\": \"x\",\n            \"parts\": [\n              {\n                \"term_id\": \"guest\",\n                \"display\": \"Alice\"\n              },\n              {\n                \"term_id\": \"search\",\n                \"display\": \"searches\"\n              },\n              {\n                \"term_id\": \"room\",\n                \"display\": \"Deluxe Suite\"\n              }\n            ]\n          },\n          \"children\": [],\n          \"attachments\": [],\n          \"pins\": null,\n          \"fixture_name\": null\n        }\n      ],\n      \"parameters\": null,\n      \"error\": null,\n      \"reason\": null,\n      \"source\": null,\n      \"story_ids\": [\n        \"book\"\n      ],\n      \"pins\": null\n    }\n  ],\n  \"glossary\": {\n    \"terms\": [\n      {\n        \"id\": \"guest\",\n        \"kind\": \"actor\",\n        \"canonical\": \"Guest\",\n        \"definition\": null,\n        \"source\": null,\n        \"section\": null,\n        \"avoid\": []\n      },\n      {\n        \"id\": \"room\",\n        \"kind\": \"object\",\n        \"canonical\": \"Room\",\n        \"definition\": null,\n        \"source\": null,\n        \"section\": null,\n        \"avoid\": []\n      },\n      {\n        \"id\": \"search\",\n        \"kind\": \"activity\",\n        \"canonical\": \"search\",\n        \"definition\": null,\n        \"source\": null,\n        \"section\": null,\n        \"avoid\": []\n      }\n    ]\n  },\n  \"stories\": [\n    {\n      \"id\": \"book\",\n      \"title\": \"Book\",\n      \"sentences\": [\n        {\n          \"id\": 1,\n          \"clauses\": [\n            {\n              \"parts\": [\n                {\n                  \"term_id\": \"guest\",\n                  \"display\": \"Alice\"\n                },\n                {\n                  \"term_id\": \"search\",\n                  \"display\": \"searches for\"\n                },\n                {\n                  \"term_id\": \"room\",\n                  \"display\": \"Deluxe Suite\"\n                }\n              ]\n            }\n          ],\n          \"name\": null\n        }\n      ],\n      \"source\": null\n    }\n  ]\n}",
+              "content": "{\n  \"$schema\": \"https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json\",\n  \"metadata\": {\n    \"project\": \"p\",\n    \"timestamp\": \"t\",\n    \"tools\": [\n      {\n        \"role\": \"language\",\n        \"name\": \"Python\",\n        \"version\": \"3.14.0\"\n      },\n      {\n        \"role\": \"runner\",\n        \"name\": \"pytest\",\n        \"version\": \"8\"\n      },\n      {\n        \"role\": \"recorder\",\n        \"name\": \"pytest-given\",\n        \"version\": \"0\"\n      }\n    ],\n    \"commit_sha\": null,\n    \"title\": null,\n    \"report_url\": null,\n    \"kind\": \"report\",\n    \"schema_version\": 1\n  },\n  \"scenarios\": [\n    {\n      \"id\": \"t\",\n      \"narration\": {\n        \"text\": \"s\",\n        \"parts\": []\n      },\n      \"suite\": [\n        \"m\"\n      ],\n      \"case_identity\": null,\n      \"slug\": \"t\",\n      \"tags\": [],\n      \"status\": \"passed\",\n      \"duration_ms\": 0,\n      \"steps\": [\n        {\n          \"phase\": \"when\",\n          \"narration\": {\n            \"text\": \"x\",\n            \"parts\": [\n              {\n                \"term_id\": \"guest\",\n                \"display\": \"Alice\"\n              },\n              {\n                \"term_id\": \"search\",\n                \"display\": \"searches\"\n              },\n              {\n                \"term_id\": \"room\",\n                \"display\": \"Deluxe Suite\"\n              }\n            ]\n          },\n          \"children\": [],\n          \"attachments\": [],\n          \"pins\": null,\n          \"fixture_name\": null\n        }\n      ],\n      \"parameters\": null,\n      \"error\": null,\n      \"reason\": null,\n      \"source\": null,\n      \"story_ids\": [\n        \"book\"\n      ],\n      \"pins\": null\n    }\n  ],\n  \"glossary\": {\n    \"terms\": [\n      {\n        \"id\": \"guest\",\n        \"kind\": \"actor\",\n        \"canonical\": \"Guest\",\n        \"definition\": null,\n        \"source\": null,\n        \"section\": null,\n        \"avoid\": []\n      },\n      {\n        \"id\": \"room\",\n        \"kind\": \"object\",\n        \"canonical\": \"Room\",\n        \"definition\": null,\n        \"source\": null,\n        \"section\": null,\n        \"avoid\": []\n      },\n      {\n        \"id\": \"search\",\n        \"kind\": \"activity\",\n        \"canonical\": \"search\",\n        \"definition\": null,\n        \"source\": null,\n        \"section\": null,\n        \"avoid\": []\n      }\n    ]\n  },\n  \"stories\": [\n    {\n      \"id\": \"book\",\n      \"title\": \"Book\",\n      \"sentences\": [\n        {\n          \"id\": 1,\n          \"clauses\": [\n            {\n              \"parts\": [\n                {\n                  \"term_id\": \"guest\",\n                  \"display\": \"Alice\"\n                },\n                {\n                  \"term_id\": \"search\",\n                  \"display\": \"searches for\"\n                },\n                {\n                  \"term_id\": \"room\",\n                  \"display\": \"Deluxe Suite\"\n                }\n              ]\n            }\n          ],\n          \"name\": null\n        }\n      ],\n      \"source\": null\n    }\n  ]\n}",
               "content_type": "json"
             }
           ],
@@ -36633,7 +37999,12 @@
           }
         ]
       },
-      "module": "tests.unit.model.test_term_refs",
+      "suite": [
+        "tests",
+        "unit",
+        "model",
+        "test_term_refs"
+      ],
       "case_identity": null,
       "slug": "term_refs/build_glossary_aggregations_records_story_refs_via_sentences",
       "tags": [],
@@ -36745,7 +38116,12 @@
           }
         ]
       },
-      "module": "tests.unit.model.test_term_refs",
+      "suite": [
+        "tests",
+        "unit",
+        "model",
+        "test_term_refs"
+      ],
       "case_identity": null,
       "slug": "term_refs/repeated_references_within_one_story_are_recorded_once",
       "tags": [],
@@ -36871,7 +38247,12 @@
           }
         ]
       },
-      "module": "tests.unit.model.test_term_refs",
+      "suite": [
+        "tests",
+        "unit",
+        "model",
+        "test_term_refs"
+      ],
       "case_identity": null,
       "slug": "term_refs/build_glossary_aggregations_canonical_ref_is_not_an_instance",
       "tags": [],
@@ -36994,7 +38375,12 @@
           }
         ]
       },
-      "module": "tests.unit.model.test_term_refs",
+      "suite": [
+        "tests",
+        "unit",
+        "model",
+        "test_term_refs"
+      ],
       "case_identity": null,
       "slug": "term_refs/build_glossary_aggregations_s_form_ref_is_the_term_itself",
       "tags": [],
@@ -37127,7 +38513,12 @@
           }
         ]
       },
-      "module": "tests.unit.model.test_term_refs",
+      "suite": [
+        "tests",
+        "unit",
+        "model",
+        "test_term_refs"
+      ],
       "case_identity": null,
       "slug": "term_refs/build_glossary_aggregations_kindless_term_records_only_story_ref",
       "tags": [],
@@ -37267,7 +38658,12 @@
           }
         ]
       },
-      "module": "tests.unit.model.test_term_refs",
+      "suite": [
+        "tests",
+        "unit",
+        "model",
+        "test_term_refs"
+      ],
       "case_identity": null,
       "slug": "term_refs/glossary_aggregations_annotates_fixture_provenance",
       "tags": [],
@@ -37393,7 +38789,12 @@
           }
         ]
       },
-      "module": "tests.unit.model.test_term_refs",
+      "suite": [
+        "tests",
+        "unit",
+        "model",
+        "test_term_refs"
+      ],
       "case_identity": null,
       "slug": "term_refs/build_term_scenario_index_dedups_and_includes_scenario_narration",
       "tags": [],
@@ -37497,7 +38898,12 @@
           }
         ]
       },
-      "module": "tests.unit.report.test_coverage",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_coverage"
+      ],
       "case_identity": null,
       "slug": "coverage/sentence_term_refs_collects_term_ids_whatever_the_display",
       "tags": [],
@@ -37617,7 +39023,12 @@
           }
         ]
       },
-      "module": "tests.unit.report.test_coverage",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_coverage"
+      ],
       "case_identity": null,
       "slug": "coverage/sentence_term_refs_unions_across_multi_clause_sentence",
       "tags": [],
@@ -37740,7 +39151,12 @@
           }
         ]
       },
-      "module": "tests.unit.report.test_coverage",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_coverage"
+      ],
       "case_identity": null,
       "slug": "coverage/sentence_with_clauses_from_different_actors_is_covered",
       "tags": [],
@@ -37878,7 +39294,12 @@
           }
         ]
       },
-      "module": "tests.unit.report.test_coverage",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_coverage"
+      ],
       "case_identity": null,
       "slug": "coverage/step_term_refs_collects_term_ids_whatever_the_display",
       "tags": [],
@@ -38001,7 +39422,12 @@
           }
         ]
       },
-      "module": "tests.unit.report.test_coverage",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_coverage"
+      ],
       "case_identity": null,
       "slug": "coverage/compute_coverage_matches_instance_and_bare_term_both_ways",
       "tags": [],
@@ -38226,7 +39652,12 @@
           }
         ]
       },
-      "module": "tests.unit.report.test_coverage",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_coverage"
+      ],
       "case_identity": null,
       "slug": "coverage/a_sentence_is_covered_by_one_step_never_by_several_together",
       "tags": [],
@@ -38441,7 +39872,12 @@
           }
         ]
       },
-      "module": "tests.unit.report.test_coverage",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_coverage"
+      ],
       "case_identity": null,
       "slug": "coverage/compute_coverage_lost_when_sentence_gains_a_term",
       "tags": [],
@@ -38612,7 +40048,12 @@
           }
         ]
       },
-      "module": "tests.unit.report.test_coverage",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_coverage"
+      ],
       "case_identity": null,
       "slug": "coverage/narration_matching_runs_only_where_nothing_pins",
       "tags": [],
@@ -38850,7 +40291,12 @@
           }
         ]
       },
-      "module": "tests.unit.report.test_coverage",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_coverage"
+      ],
       "case_identity": null,
       "slug": "coverage/coverage_eligibility_needs_two_distinct_terms",
       "tags": [],
@@ -39032,7 +40478,12 @@
           }
         ]
       },
-      "module": "tests.unit.report.test_coverage",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_coverage"
+      ],
       "case_identity": null,
       "slug": "coverage/compute_coverage_nested_steps_are_walked",
       "tags": [],
@@ -39185,7 +40636,12 @@
           }
         ]
       },
-      "module": "tests.unit.report.test_html_renderer",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_html_renderer"
+      ],
       "case_identity": null,
       "slug": "html_renderer/the_glossary_tab_renders_each_definition_ref_as_a_term_ref",
       "tags": [
@@ -39265,7 +40721,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/report/test_html_renderer.py",
-        "line": 152
+        "line": 154
       },
       "story_ids": [],
       "pins": null
@@ -39284,14 +40740,19 @@
           }
         ]
       },
-      "module": "tests.unit.report.test_html_renderer",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_html_renderer"
+      ],
       "case_identity": null,
       "slug": "html_renderer/render_parametrized_step_with_structured_narration",
       "tags": [
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 72,
+      "duration_ms": 73,
       "steps": [
         {
           "phase": "given",
@@ -39384,11 +40845,104 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/report/test_html_renderer.py",
-        "line": 362
+        "line": 364
       },
       "story_ids": [
         "adopt-pytest-given"
       ],
+      "pins": null
+    },
+    {
+      "id": "tests/unit/report/test_html_renderer.py::test_suite_renders_as_tree_without_splitting",
+      "narration": {
+        "text": "A suite renders as a tree of its own segments, never split",
+        "parts": [
+          {
+            "value": "A "
+          },
+          {
+            "term_id": "suite",
+            "display": "suite"
+          },
+          {
+            "value": " renders as a tree of its own segments, never split"
+          }
+        ]
+      },
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_html_renderer"
+      ],
+      "case_identity": null,
+      "slug": "html_renderer/suite_renders_as_tree_without_splitting",
+      "tags": [
+        "spec/language-neutral-schema"
+      ],
+      "status": "passed",
+      "duration_ms": 0,
+      "steps": [
+        {
+          "phase": "given",
+          "narration": {
+            "text": "a scenario whose suite names a file and a describe block",
+            "parts": [
+              {
+                "value": "a "
+              },
+              {
+                "term_id": "scenario",
+                "display": "scenario"
+              },
+              {
+                "value": " whose "
+              },
+              {
+                "term_id": "suite",
+                "display": "suite"
+              },
+              {
+                "value": " names a file and a describe block"
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "when",
+          "narration": {
+            "text": "the page data is built",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "it carries exactly those three segments, and a chip joins them",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        }
+      ],
+      "parameters": null,
+      "error": null,
+      "reason": null,
+      "source": {
+        "relpath": "tests/unit/report/test_html_renderer.py",
+        "line": 791
+      },
+      "story_ids": [],
       "pins": null
     },
     {
@@ -39419,7 +40973,12 @@
           }
         ]
       },
-      "module": "tests.unit.report.test_html_renderer",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_html_renderer"
+      ],
       "case_identity": null,
       "slug": "html_renderer/a_report_without_scenarios_opens_on_its_glossary",
       "tags": [],
@@ -39498,7 +41057,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/report/test_html_renderer.py",
-        "line": 891
+        "line": 917
       },
       "story_ids": [],
       "pins": null
@@ -39527,7 +41086,12 @@
           }
         ]
       },
-      "module": "tests.unit.report.test_html_renderer",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_html_renderer"
+      ],
       "case_identity": null,
       "slug": "html_renderer/a_column_narrated_with_r_or_a_is_a_repr_column",
       "tags": [
@@ -39671,7 +41235,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/report/test_html_renderer.py",
-        "line": 1349
+        "line": 1375
       },
       "story_ids": [],
       "pins": null
@@ -39700,7 +41264,12 @@
           }
         ]
       },
-      "module": "tests.unit.report.test_md_renderer",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_md_renderer"
+      ],
       "case_identity": null,
       "slug": "md_renderer/passed_scenario_heading_and_steps",
       "tags": [],
@@ -39825,7 +41394,12 @@
           }
         ]
       },
-      "module": "tests.unit.report.test_md_renderer",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_md_renderer"
+      ],
       "case_identity": null,
       "slug": "md_renderer/a_newline_in_a_title_or_step_reads_as_a_space",
       "tags": [],
@@ -39957,7 +41531,12 @@
           }
         ]
       },
-      "module": "tests.unit.report.test_md_renderer",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_md_renderer"
+      ],
       "case_identity": null,
       "slug": "md_renderer/narration_parts_resolve_terms_and_values",
       "tags": [],
@@ -40082,7 +41661,12 @@
           }
         ]
       },
-      "module": "tests.unit.report.test_md_renderer",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_md_renderer"
+      ],
       "case_identity": null,
       "slug": "md_renderer/parametrized_scenario_renders_table",
       "tags": [
@@ -40199,7 +41783,12 @@
           }
         ]
       },
-      "module": "tests.unit.report.test_md_renderer",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_md_renderer"
+      ],
       "case_identity": null,
       "slug": "md_renderer/boolean_cell_prints_true_false_without_phrase",
       "tags": [
@@ -40298,7 +41887,12 @@
           }
         ]
       },
-      "module": "tests.unit.report.test_md_renderer",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_md_renderer"
+      ],
       "case_identity": null,
       "slug": "md_renderer/param_table_shows_status_column_only_when_case_statuses_differ",
       "tags": [
@@ -40538,7 +42132,12 @@
           }
         ]
       },
-      "module": "tests.unit.report.test_md_renderer",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_md_renderer"
+      ],
       "case_identity": null,
       "slug": "md_renderer/failing_scenario_renders_a_minimal_error",
       "tags": [],
@@ -40651,7 +42250,12 @@
           }
         ]
       },
-      "module": "tests.unit.report.test_md_renderer",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_md_renderer"
+      ],
       "case_identity": null,
       "slug": "md_renderer/multiline_attachment_renders_fenced_block",
       "tags": [],
@@ -40751,7 +42355,12 @@
         "text": "A skipped scenario shows its skip reason",
         "parts": []
       },
-      "module": "tests.unit.report.test_md_renderer",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_md_renderer"
+      ],
       "case_identity": null,
       "slug": "md_renderer/skipped_scenario_shows_reason",
       "tags": [],
@@ -40847,7 +42456,12 @@
           }
         ]
       },
-      "module": "tests.unit.report.test_md_renderer",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_md_renderer"
+      ],
       "case_identity": null,
       "slug": "md_renderer/notes_sharing_a_key_add_their_row",
       "tags": [],
@@ -40954,7 +42568,12 @@
           }
         ]
       },
-      "module": "tests.unit.report.test_md_renderer",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_md_renderer"
+      ],
       "case_identity": null,
       "slug": "md_renderer/nested_steps_and_attachments_indent_by_four_spaces",
       "tags": [
@@ -41046,7 +42665,12 @@
           }
         ]
       },
-      "module": "tests.unit.report.test_md_renderer",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_md_renderer"
+      ],
       "case_identity": null,
       "slug": "md_renderer/the_narration_body_leaves_out_heading_subtitle_and_errors",
       "tags": [
@@ -41164,7 +42788,12 @@
           }
         ]
       },
-      "module": "tests.unit.report.test_sinks",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_sinks"
+      ],
       "case_identity": null,
       "slug": "sinks/a_written_report_names_its_schema",
       "tags": [
@@ -41264,7 +42893,12 @@
           }
         ]
       },
-      "module": "tests.unit.report.test_source_link",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_source_link"
+      ],
       "case_identity": null,
       "slug": "source_link/a_source_link_config_value_resolves_to_its_template",
       "tags": [],
@@ -41429,7 +43063,12 @@
         "text": "An unknown preset name is refused, with the valid ones listed",
         "parts": []
       },
-      "module": "tests.unit.report.test_source_link",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_source_link"
+      ],
       "case_identity": null,
       "slug": "source_link/resolve_template_unknown_preset_raises",
       "tags": [
@@ -41500,7 +43139,12 @@
         "text": "The github preset prefers `GITHUB_REPOSITORY` over the git remote",
         "parts": []
       },
-      "module": "tests.unit.report.test_source_link",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_source_link"
+      ],
       "case_identity": null,
       "slug": "source_link/resolve_github_preset_env_beats_remote",
       "tags": [],
@@ -41568,7 +43212,12 @@
         "text": "The github preset derives org and repo from the git origin remote",
         "parts": []
       },
-      "module": "tests.unit.report.test_source_link",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_source_link"
+      ],
       "case_identity": null,
       "slug": "source_link/resolve_github_preset_from_https_remote",
       "tags": [],
@@ -41625,7 +43274,12 @@
         "text": "The github preset refuses a remote that is not on GitHub",
         "parts": []
       },
-      "module": "tests.unit.report.test_source_link",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_source_link"
+      ],
       "case_identity": null,
       "slug": "source_link/resolve_github_preset_non_github_remote_raises",
       "tags": [
@@ -41713,7 +43367,12 @@
           }
         ]
       },
-      "module": "tests.unit.report.test_story_view",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_story_view"
+      ],
       "case_identity": null,
       "slug": "story_view/an_under_anchored_sentence_reads_as_untracked_until_pinned",
       "tags": [],
@@ -41919,7 +43578,12 @@
           }
         ]
       },
-      "module": "tests.unit.report.test_story_view",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_story_view"
+      ],
       "case_identity": null,
       "slug": "story_view/build_story_rollups_lists_a_scenario_under_each_bound_story",
       "tags": [],
@@ -42050,7 +43714,12 @@
           }
         ]
       },
-      "module": "tests.unit.report.test_story_view",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_story_view"
+      ],
       "case_identity": null,
       "slug": "story_view/build_sentence_labels_joins_parts_into_prose",
       "tags": [],
@@ -42162,7 +43831,12 @@
           }
         ]
       },
-      "module": "tests.unit.report.test_title_spans",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_title_spans"
+      ],
       "case_identity": null,
       "slug": "title_spans/a_title_s_emphasis_renders_the_same_in_every_output",
       "tags": [
@@ -42278,7 +43952,12 @@
           }
         ]
       },
-      "module": "tests.unit.report.test_title_spans",
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_title_spans"
+      ],
       "case_identity": null,
       "slug": "title_spans/a_span_crossed_by_a_term_ref_stays_literal",
       "tags": [
@@ -43188,6 +44867,39 @@
         "avoid": []
       },
       {
+        "id": "suite",
+        "kind": null,
+        "canonical": "Suite",
+        "definition": {
+          "text": "Where a **Scenario** sits in its test suite, as a list of segments outermost first, which the HTML **Report** browses as a tree. pytest writes the dotted module name's parts (`tests`, `unit`, `test_billing`); a flat display joins them with ` \u203a `.",
+          "parts": [
+            {
+              "value": "Where a "
+            },
+            {
+              "term_id": "scenario",
+              "display": "Scenario"
+            },
+            {
+              "value": " sits in its test suite, as a list of segments outermost first, which the HTML "
+            },
+            {
+              "term_id": "report",
+              "display": "Report"
+            },
+            {
+              "value": " browses as a tree. pytest writes the dotted module name's parts (`tests`, `unit`, `test_billing`); a flat display joins them with ` \u203a `."
+            }
+          ]
+        },
+        "source": {
+          "relpath": "GLOSSARY.md",
+          "line": 62
+        },
+        "section": "Report",
+        "avoid": []
+      },
+      {
         "id": "source-link",
         "kind": null,
         "canonical": "Source link",
@@ -43215,7 +44927,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 62
+          "line": 63
         },
         "section": "Report",
         "avoid": []
@@ -43241,7 +44953,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 63
+          "line": 64
         },
         "section": "Report",
         "avoid": []
@@ -43274,7 +44986,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 64
+          "line": 65
         },
         "section": "Report",
         "avoid": []
@@ -43300,7 +45012,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 65
+          "line": 66
         },
         "section": "Report",
         "avoid": []
@@ -43326,7 +45038,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 66
+          "line": 67
         },
         "section": "Report",
         "avoid": []
@@ -43352,7 +45064,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 67
+          "line": 68
         },
         "section": "Report",
         "avoid": []
@@ -43371,7 +45083,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 68
+          "line": 69
         },
         "section": "Report",
         "avoid": []
@@ -43404,7 +45116,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 74
+          "line": 75
         },
         "section": "Narration lint",
         "avoid": []
@@ -43430,7 +45142,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 75
+          "line": 76
         },
         "section": "Narration lint",
         "avoid": []
@@ -43470,7 +45182,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 76
+          "line": 77
         },
         "section": "Narration lint",
         "avoid": []
@@ -43496,7 +45208,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 77
+          "line": 78
         },
         "section": "Narration lint",
         "avoid": []
@@ -43515,7 +45227,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 83
+          "line": 84
         },
         "section": "Delta report",
         "avoid": []
@@ -43534,7 +45246,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 84
+          "line": 85
         },
         "section": "Delta report",
         "avoid": []
@@ -43553,7 +45265,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 85
+          "line": 86
         },
         "section": "Delta report",
         "avoid": []
@@ -43572,7 +45284,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 86
+          "line": 87
         },
         "section": "Delta report",
         "avoid": []
@@ -43591,7 +45303,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 87
+          "line": 88
         },
         "section": "Delta report",
         "avoid": []
@@ -43610,7 +45322,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 88
+          "line": 89
         },
         "section": "Delta report",
         "avoid": []
@@ -43629,7 +45341,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 89
+          "line": 90
         },
         "section": "Delta report",
         "avoid": []
@@ -43648,7 +45360,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 99
+          "line": 100
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -43674,7 +45386,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 100
+          "line": 101
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -43693,7 +45405,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 101
+          "line": 102
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -43719,7 +45431,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 102
+          "line": 103
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -43745,7 +45457,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 103
+          "line": 104
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -43778,7 +45490,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 104
+          "line": 105
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -43839,7 +45551,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 105
+          "line": 106
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -43893,7 +45605,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 106
+          "line": 107
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -43926,7 +45638,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 107
+          "line": 108
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -43945,7 +45657,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 108
+          "line": 109
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -43964,7 +45676,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 109
+          "line": 110
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -43997,7 +45709,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 110
+          "line": 111
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -44016,7 +45728,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 111
+          "line": 112
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -44049,7 +45761,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 112
+          "line": 113
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -44082,7 +45794,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 113
+          "line": 114
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -44115,7 +45827,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 114
+          "line": 115
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -44148,7 +45860,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 115
+          "line": 116
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -44195,7 +45907,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 116
+          "line": 117
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -44235,7 +45947,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 117
+          "line": 118
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -44261,7 +45973,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 118
+          "line": 119
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -44287,7 +45999,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 119
+          "line": 120
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -44313,7 +46025,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 120
+          "line": 121
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -44346,7 +46058,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 121
+          "line": 122
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -44386,7 +46098,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 122
+          "line": 123
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -44419,7 +46131,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 123
+          "line": 124
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -44452,7 +46164,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 124
+          "line": 125
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -44478,7 +46190,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 125
+          "line": 126
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -44511,7 +46223,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 133
+          "line": 134
         },
         "section": "Collaboration",
         "avoid": []
@@ -44530,7 +46242,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 134
+          "line": 135
         },
         "section": "Collaboration",
         "avoid": []
@@ -44556,7 +46268,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 135
+          "line": 136
         },
         "section": "Collaboration",
         "avoid": []

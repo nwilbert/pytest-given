@@ -35,6 +35,7 @@ form `## [x.y.z] - YYYY-MM-DD`.
 - **Breaking.** Narration parts in the JSON report no longer carry `expression`, `format_spec` or `conversion`: a value is `{rendered}`, a term ref `{term_id, display}`, and a placeholder says `literal` (for `!r` and `!a`) and `phrases` (`{true, false}`, for a Boolean phrase spec) instead.
 - **Breaking.** Every scenario in the JSON report carries the `slug` that `#scenario=` addresses it by, and a grouped scenario's slug beside a plain scenario of the same file and test name now gains its directories (`a/x/y` and `b/x/y` instead of `x/y[1]` and `x/y`).
 - **Breaking.** A `param` cell in the JSON report holds its value as printed, a string or a JSON Boolean, and parameter tables print a Boolean as `true` or `false`. A `jq` filter compares a cell to `"1"` instead of `1`, and to `"None"` instead of `null`.
+- **Breaking.** A scenario's `module` in the JSON report is now `suite`, a list of segments, the HTML report browses it as Suites, and a `#module=` link is now `#suite=` with the segments joined by ` › `. A script reads the old value as `.suite | join(".")`, and a `#module=a.b` link becomes `#suite=a › b`.
 - The HTML report's browser tab and the Markdown report's heading show only the report's title, without "pytest-given".
 - `pytest-given report` now removes the previous output when its input can't be read, as it already did when rendering failed.
 - The `pytest-given-authoring` skill asks for attachment content that is the same on every run.

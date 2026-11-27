@@ -116,7 +116,7 @@ def test_decorator_preserves_function_metadata() -> None:
 
 def test_context_manager_records_step_in_collector() -> None:
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     set_active_collector(collector)
     try:
         desc = StepDescriptor('given', 'a coffee machine')
@@ -216,7 +216,7 @@ def test_attach_unannotated_test_warns_instead_of_raises() -> None:
 
 def test_attach_non_string_content_serializes_as_json() -> None:
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     collector.push_step('given', Narration(text='a step'))
     set_active_collector(collector)
     try:
@@ -239,7 +239,7 @@ def test_attach_content_json_cannot_express_refuses_with_a_given_error() -> None
     self-referencing structure — must refuse as a PytestGivenError naming the
     attachment, not as a raw stdlib error from the middle of a test."""
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     collector.push_step('given', Narration(text='a step'))
     set_active_collector(collector)
     try:
@@ -312,7 +312,7 @@ def test_when_then_records_two_sibling_steps_on_clean_exit() -> None:
     session_collector = get_active_collector()
     with given(t'an {pg["Active scenario"].l} in a local {pg["Collector"].l}'):
         collector = Collector()
-        collector.start_scenario('id', 'name', 'mod', [])
+        collector.start_scenario('id', 'name', ['mod'], [])
     with when(
         t'a {pg["when_then"]} block exits cleanly', pins=adopt_pytest_given['narrate']
     ):
@@ -338,7 +338,7 @@ def test_when_then_pairs_with_inner_pytest_raises() -> None:
     session_collector = get_active_collector()
     with given(t'an {pg["Active scenario"].l} in a local {pg["Collector"].l}'):
         collector = Collector()
-        collector.start_scenario('id', 'name', 'mod', [])
+        collector.start_scenario('id', 'name', ['mod'], [])
     with when(
         t'the {pg["when_then"]} body raises and an inner pytest.raises swallows it'
     ):
@@ -367,7 +367,7 @@ def test_when_then_omits_then_when_body_raises_uncaught() -> None:
     session_collector = get_active_collector()
     with given(t'an {pg["Active scenario"].l} in a local {pg["Collector"].l}'):
         collector = Collector()
-        collector.start_scenario('id', 'name', 'mod', [])
+        collector.start_scenario('id', 'name', ['mod'], [])
     with when(t'the {pg["when_then"]} body raises with nothing catching inside'):
         set_active_collector(collector)
         try:
@@ -387,7 +387,7 @@ def test_when_then_accepts_tstrings_for_glossary_refs() -> None:
     g = Glossary()
     room = g.work_object('Room')
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     set_active_collector(collector)
     try:
         with when_then(t'booking a {room}', t'the {room} is held'):
@@ -416,7 +416,7 @@ def test_only_a_when_may_open_inside_a_when_then_body(
     session_collector = get_active_collector()
     with given(t'an {pg["Active scenario"].l} in a local {pg["Collector"].l}'):
         collector = Collector()
-        collector.start_scenario('id', 'name', 'mod', [])
+        collector.start_scenario('id', 'name', ['mod'], [])
     with when(
         t'a {phase_name} {pg["Step"].l} opens inside the {pg["when_then"]} body',
         pins=adopt_pytest_given['narrate'],
@@ -588,7 +588,7 @@ def test_phase_with_pytest_given_template_as_context_manager_raises(
     with given(t'an {pg["Active scenario"].l} in a local {pg["Collector"].l}'):
         phase_factory = {'given': given, 'when': when, 'then': then}[phase_name]
         collector = Collector()
-        collector.start_scenario('id', 'name', 'mod', [])
+        collector.start_scenario('id', 'name', ['mod'], [])
 
     def open_template_step() -> None:
         set_active_collector(collector)
@@ -616,7 +616,7 @@ def test_when_then_with_pytest_given_template_raises(slot: str) -> None:
     texts = {'when': 'the machine brews', 'then': 'coffee comes out'}
     texts[slot] = Template('a {cup_size} ml cup')
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     set_active_collector(collector)
     try:
         with (
@@ -631,7 +631,7 @@ def test_when_then_with_pytest_given_template_raises(slot: str) -> None:
 def test_decorator_records_step_when_called_inside_scenario() -> None:
     """A @when-decorated plain helper pushes a step on call and pops on return."""
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     set_active_collector(collector)
     try:
 
@@ -671,7 +671,7 @@ def test_decorator_outside_scenario_is_silent() -> None:
 def test_decorator_pops_step_on_exception() -> None:
     """If the helper raises, the step is popped so the stack stays balanced."""
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     set_active_collector(collector)
     try:
 
@@ -692,7 +692,7 @@ def test_decorator_pops_step_on_exception() -> None:
 def test_decorator_nested_inside_active_step_becomes_child() -> None:
     """A @when helper called inside `with when(...):` becomes a child step."""
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     set_active_collector(collector)
     try:
 
@@ -721,7 +721,7 @@ def test_decorator_skips_push_when_active_fixture_descriptor_matches() -> None:
         return 'value'
 
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     root = Step(phase='given', narration=Narration(text='a coffee machine'))
     recording = FixtureRecording(root=root)
     set_active_collector(collector)
@@ -779,7 +779,7 @@ def test_decorator_template_placeholder_matching_var_keyword_raises() -> None:
 def test_decorator_template_placeholder_may_name_a_keyword_only_parameter() -> None:
     """A keyword-only parameter is a named parameter, so it can be narrated."""
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     set_active_collector(collector)
     try:
 
@@ -796,7 +796,7 @@ def test_decorator_template_placeholder_may_name_a_keyword_only_parameter() -> N
 def test_decorator_template_placeholder_may_name_a_positional_only_parameter() -> None:
     """A positional-only parameter is a named parameter, so it can be narrated."""
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     set_active_collector(collector)
     try:
 
@@ -813,7 +813,7 @@ def test_decorator_template_placeholder_may_name_a_positional_only_parameter() -
 def test_decorator_template_records_substituted_narration_per_call() -> None:
     """Each call substitutes its bound arg values into the recorded step."""
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     set_active_collector(collector)
     try:
 
@@ -833,7 +833,7 @@ def test_decorator_template_records_substituted_narration_per_call() -> None:
 def test_decorator_template_records_structured_value_parts() -> None:
     """Substituted placeholders surface in `parts` as NarrationValue."""
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     set_active_collector(collector)
     try:
 
@@ -857,7 +857,7 @@ def test_decorator_template_records_structured_value_parts() -> None:
 def test_decorator_template_uses_default_when_caller_omits_arg() -> None:
     """Defaulted parameter not passed at the call → default substituted."""
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     set_active_collector(collector)
     try:
 
@@ -874,7 +874,7 @@ def test_decorator_template_uses_default_when_caller_omits_arg() -> None:
 def test_decorator_template_preserves_format_spec_and_conversion() -> None:
     """Format spec and `!r` conversion flow through to the rendered step."""
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     set_active_collector(collector)
     try:
 
@@ -926,7 +926,7 @@ def test_decorator_records_when_called_from_inside_fixture_body() -> None:
         return None
 
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     root = Step(phase='given', narration=Narration(text='a coffee machine'))
     recording = FixtureRecording(root=root)
     set_active_collector(collector)
@@ -1061,7 +1061,7 @@ def test_a_decorated_helper_records_its_pins_into_any_story():
     def other_helper() -> None: ...
 
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [], story_ids=(bound.id,))
+    collector.start_scenario('id', 'name', ['mod'], [], story_ids=(bound.id,))
     set_active_collector(collector)
     try:
         pinned_helper()
@@ -1096,7 +1096,7 @@ def _rootdir_here():
 def _capturing_collector() -> Collector:
     collector = Collector()
     collector.capture_step_source = True
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     set_active_collector(collector)
     return collector
 
@@ -1104,7 +1104,7 @@ def _capturing_collector() -> Collector:
 @pytest.mark.usefixtures('_rootdir_here')
 def test_step_source_stays_none_when_capture_disabled() -> None:
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     set_active_collector(collector)
     try:
         with given('a machine'):
@@ -1181,7 +1181,7 @@ def test_decorator_keeps_an_async_helpers_step_open_for_its_body() -> None:
         return 'done'
 
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     set_active_collector(collector)
     try:
         assert asyncio.run(brew()) == 'done'
@@ -1210,7 +1210,7 @@ def test_decorator_pops_an_async_helpers_step_when_its_body_raises() -> None:
         raise ValueError('boom')
 
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     set_active_collector(collector)
     try:
         with pytest.raises(ValueError, match='boom'):
@@ -1235,7 +1235,7 @@ def test_decorator_leaves_an_async_generator_fixture_body_to_the_hook() -> None:
         return [value async for value in session()]
 
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     set_active_collector(collector)
     try:
         assert asyncio.run(drain()) == ['open']
@@ -1256,7 +1256,7 @@ def test_decorator_template_slot_records_a_term_instance_as_a_term_ref() -> None
     g = Glossary()
     guest = g.actor('Guest', definition='')
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     set_active_collector(collector)
     try:
 

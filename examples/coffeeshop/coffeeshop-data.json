@@ -2,7 +2,7 @@
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json",
   "metadata": {
     "project": "pytest-given",
-    "timestamp": "2026-11-27T13:35:43.473994+00:00",
+    "timestamp": "2026-11-27T13:54:50.757993+00:00",
     "tools": [
       {
         "role": "language",
@@ -20,7 +20,7 @@
         "version": "0.6.0"
       }
     ],
-    "commit_sha": "5414dd1f05e50c1c1b41726cee497de3d1560103",
+    "commit_sha": "0d11f7bb633248219f907376e35c35b893dd32b9",
     "title": "Coffee Shop Example",
     "report_url": "https://nwilbert.github.io/pytest-given/dev/examples/coffeeshop.html",
     "kind": "report",
@@ -33,7 +33,9 @@
         "text": "Buying a coffee takes one from the machine",
         "parts": []
       },
-      "module": "test_coffeeshop",
+      "suite": [
+        "test_coffeeshop"
+      ],
       "case_identity": null,
       "slug": "coffeeshop/buy_coffee",
       "tags": [
@@ -98,7 +100,9 @@
         "text": "Plain text attachment",
         "parts": []
       },
-      "module": "test_coffeeshop",
+      "suite": [
+        "test_coffeeshop"
+      ],
       "case_identity": null,
       "slug": "coffeeshop/text_attachment",
       "tags": [],
@@ -172,7 +176,9 @@
         "text": "Generator fixture with `yield` and *teardown*",
         "parts": []
       },
-      "module": "test_coffeeshop",
+      "suite": [
+        "test_coffeeshop"
+      ],
       "case_identity": null,
       "slug": "coffeeshop/generator_fixture",
       "tags": [],
@@ -229,14 +235,16 @@
         "text": "Parametrized test (renders as a parameter table)",
         "parts": []
       },
-      "module": "test_coffeeshop",
+      "suite": [
+        "test_coffeeshop"
+      ],
       "case_identity": null,
       "slug": "coffeeshop/pricing",
       "tags": [
         "pricing"
       ],
       "status": "xfailed",
-      "duration_ms": 51,
+      "duration_ms": 55,
       "steps": [
         {
           "phase": "given",
@@ -468,7 +476,9 @@
         "text": "Parametrize value surfaced as a given (Annotated)",
         "parts": []
       },
-      "module": "test_coffeeshop",
+      "suite": [
+        "test_coffeeshop"
+      ],
       "case_identity": null,
       "slug": "coffeeshop/annotated_given_label",
       "tags": [],
@@ -579,7 +589,9 @@
         "text": "T-string with a non-parametrize value (neutral highlight)",
         "parts": []
       },
-      "module": "test_coffeeshop",
+      "suite": [
+        "test_coffeeshop"
+      ],
       "case_identity": null,
       "slug": "coffeeshop/neutral_highlight",
       "tags": [],
@@ -677,7 +689,9 @@
           }
         ]
       },
-      "module": "test_coffeeshop",
+      "suite": [
+        "test_coffeeshop"
+      ],
       "case_identity": null,
       "slug": "coffeeshop/brew",
       "tags": [],
@@ -800,7 +814,9 @@
           }
         ]
       },
-      "module": "test_coffeeshop",
+      "suite": [
+        "test_coffeeshop"
+      ],
       "case_identity": {
         "id": "200",
         "node_id": "examples/coffeeshop/test_coffeeshop.py::test_serve[200]"
@@ -890,7 +906,9 @@
           }
         ]
       },
-      "module": "test_coffeeshop",
+      "suite": [
+        "test_coffeeshop"
+      ],
       "case_identity": {
         "id": "400",
         "node_id": "examples/coffeeshop/test_coffeeshop.py::test_serve[400]"
@@ -994,7 +1012,9 @@
           }
         ]
       },
-      "module": "test_coffeeshop",
+      "suite": [
+        "test_coffeeshop"
+      ],
       "case_identity": null,
       "slug": "coffeeshop/flavor_columns",
       "tags": [
@@ -1158,7 +1178,9 @@
         "text": "Helper functions can record their own steps",
         "parts": []
       },
-      "module": "test_coffeeshop",
+      "suite": [
+        "test_coffeeshop"
+      ],
       "case_identity": null,
       "slug": "coffeeshop/buy_with_validation",
       "tags": [
@@ -1282,7 +1304,9 @@
         "text": "Top-level `given` block and deeply nested steps",
         "parts": []
       },
-      "module": "test_coffeeshop",
+      "suite": [
+        "test_coffeeshop"
+      ],
       "case_identity": null,
       "slug": "coffeeshop/complex_order",
       "tags": [
@@ -1459,7 +1483,9 @@
         "text": "An expected error, narrated as when + then (when_then)",
         "parts": []
       },
-      "module": "test_coffeeshop",
+      "suite": [
+        "test_coffeeshop"
+      ],
       "case_identity": null,
       "slug": "coffeeshop/sold_out_is_rejected",
       "tags": [
@@ -1531,7 +1557,9 @@
         "text": "Many tags (the report collapses them behind a +N pill)",
         "parts": []
       },
-      "module": "test_coffeeshop",
+      "suite": [
+        "test_coffeeshop"
+      ],
       "case_identity": null,
       "slug": "coffeeshop/discounted_purchase",
       "tags": [
@@ -1616,12 +1644,14 @@
         "text": "Failure rendering (intentionally failing)",
         "parts": []
       },
-      "module": "test_coffeeshop",
+      "suite": [
+        "test_coffeeshop"
+      ],
       "case_identity": null,
       "slug": "coffeeshop/failing",
       "tags": [],
       "status": "failed",
-      "duration_ms": 34,
+      "duration_ms": 35,
       "steps": [
         {
           "phase": "given",
@@ -1760,7 +1790,9 @@
         "text": "Skipped scenario rendering",
         "parts": []
       },
-      "module": "test_coffeeshop",
+      "suite": [
+        "test_coffeeshop"
+      ],
       "case_identity": null,
       "slug": "coffeeshop/skipped",
       "tags": [],
@@ -1783,14 +1815,16 @@
         "text": "Loyalty card earns a free coffee (planned feature)",
         "parts": []
       },
-      "module": "test_coffeeshop",
+      "suite": [
+        "test_coffeeshop"
+      ],
       "case_identity": null,
       "slug": "coffeeshop/loyalty_card_free_coffee",
       "tags": [
         "loyalty"
       ],
       "status": "xfailed",
-      "duration_ms": 35,
+      "duration_ms": 36,
       "steps": [
         {
           "phase": "given",
@@ -1947,7 +1981,9 @@
         "text": "All cases skipped",
         "parts": []
       },
-      "module": "test_coffeeshop",
+      "suite": [
+        "test_coffeeshop"
+      ],
       "case_identity": null,
       "slug": "coffeeshop/parametrized_all_skipped",
       "tags": [],

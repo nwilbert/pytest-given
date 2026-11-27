@@ -77,7 +77,7 @@ def scn(
     tags: Sequence[str] = (),
     status: Status = 'passed',
     parameters: ParameterTable | None = None,
-    module: str | None = None,
+    suite: list[str] | None = None,
 ) -> Scenario:
     """A plain scenario; a per-case one where `node_id` has a parametrize tail
     and there is no table; or a grouped one with `parameters`, whose cases
@@ -99,7 +99,7 @@ def scn(
     return Scenario(
         id=NodeId(base),
         narration=_narration(title),
-        module=module or base.split('::')[0].removesuffix('.py').replace('/', '.'),
+        suite=suite or base.split('::')[0].removesuffix('.py').split('/'),
         case_identity=case_identity,
         slug=test_slug(node_id if case_identity else base),
         tags=list(tags),
@@ -126,7 +126,7 @@ def test_slug(identity: str) -> str:
     alone = Scenario(
         id=NodeId(base),
         narration=Narration(text=''),
-        module='',
+        suite=['x'],
         case_identity=None
         if case is None
         else CaseIdentity(id=CaseId(case), node_id=NodeId(identity)),

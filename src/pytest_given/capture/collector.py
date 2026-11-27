@@ -188,7 +188,7 @@ class Collector:
         self,
         scenario_id: NodeId,
         title: str | Template | CapturedNarration,
-        module: str,
+        suite: list[str],
         tags: list[str],
         source: SourceLocation | None = None,
         *,
@@ -199,7 +199,7 @@ class Collector:
         self._current_scenario = CapturedScenario(
             id=scenario_id,
             narration=narration_from(title),
-            module=module,
+            suite=suite,
             case_identity=case_identity,
             tags=tags,
             source=source,

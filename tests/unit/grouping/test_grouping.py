@@ -65,7 +65,7 @@ from tests.unit.grouping.cases import captured
 def _promotion(param_names: list[str]) -> columns.ColumnBuilder:
     """A filled builder over a one-case group — enough for the scenario-title
     pass, which reads only `param_names` and each case's bindings."""
-    case = captured(id=NodeId('t.py::t[1]'), narration=Narration(text='x'), module='m')
+    case = captured(id=NodeId('t.py::t[1]'), narration=Narration(text='x'), suite=['m'])
     spec = ParamSpec(names=param_names, values=[0] * len(param_names))
     group = build_group([case], {case_key(case): spec})
     return columns.ColumnBuilder.for_params(group, {})
@@ -85,8 +85,8 @@ def test_templatize_scenario_title_asserts_on_unknown_placeholder() -> None:
 def test_group_parametrized_all_skipped_groups_as_skipped() -> None:
     nid1, nid2 = NodeId('t::x[1]'), NodeId('t::x[2]')
     scenarios = [
-        captured(id=nid1, narration=Narration(text='x'), module='m', status='skipped'),
-        captured(id=nid2, narration=Narration(text='x'), module='m', status='skipped'),
+        captured(id=nid1, narration=Narration(text='x'), suite=['m'], status='skipped'),
+        captured(id=nid2, narration=Narration(text='x'), suite=['m'], status='skipped'),
     ]
     param_info = {
         nid1: ParamSpec(names=['n'], values=[1]),
@@ -106,7 +106,7 @@ def test_group_parametrized_all_skipped_keeps_the_skip_reason() -> None:
         captured(
             id=nid,
             narration=Narration(text='x'),
-            module='m',
+            suite=['m'],
             status='skipped',
             reason='needs a database',
         )
@@ -126,7 +126,7 @@ def _cases(*specs: tuple[Status, str | None]) -> tuple[list[Scenario], ParamInfo
         captured(
             id=NodeId(f't::x[{index}]'),
             narration=Narration(text='x'),
-            module='m',
+            suite=['m'],
             status=status,
             reason=reason,
         )
@@ -229,11 +229,11 @@ def test_a_passed_group_does_not_inherit_a_skipped_anchors_reason() -> None:
         captured(
             id=nid1,
             narration=Narration(text='x'),
-            module='m',
+            suite=['m'],
             status='skipped',
             reason='needs a database',
         ),
-        captured(id=nid2, narration=Narration(text='x'), module='m', status='passed'),
+        captured(id=nid2, narration=Narration(text='x'), suite=['m'], status='passed'),
     ]
     param_info: ParamInfo = {
         nid1: ParamSpec(names=['n'], values=[1]),
@@ -250,14 +250,14 @@ def test_an_xfailed_group_does_not_inherit_a_skipped_anchors_reason() -> None:
         captured(
             id=nid1,
             narration=Narration(text='x'),
-            module='m',
+            suite=['m'],
             status='skipped',
             reason='needs a database',
         ),
         captured(
             id=nid2,
             narration=Narration(text='x'),
-            module='m',
+            suite=['m'],
             status='xfailed',
             reason='planned',
         ),
@@ -282,8 +282,8 @@ def test_the_shared_reason_ignores_passed_cases() -> None:
 def test_group_parametrized_mixed_pass_skip_groups_as_passed() -> None:
     nid1, nid2 = NodeId('t::x[1]'), NodeId('t::x[2]')
     scenarios = [
-        captured(id=nid1, narration=Narration(text='x'), module='m', status='passed'),
-        captured(id=nid2, narration=Narration(text='x'), module='m', status='skipped'),
+        captured(id=nid1, narration=Narration(text='x'), suite=['m'], status='passed'),
+        captured(id=nid2, narration=Narration(text='x'), suite=['m'], status='skipped'),
     ]
     param_info = {
         nid1: ParamSpec(names=['n'], values=[1]),
@@ -306,7 +306,7 @@ def test_group_parametrized_keeps_source_order() -> None:
             captured(
                 id=node_id,
                 narration=Narration(text=node_id),
-                module='m',
+                suite=['m'],
                 source=SourceLocation(relpath='t.py', line=line),
             )
             for node_id, line in [(first, 1), (mid, 5), (last, 9)]
@@ -337,8 +337,8 @@ def test_group_parametrized_distinct_functions_same_name_do_not_group() -> None:
     with given(t'two test functions whose {pg["Case"].l.s} share one name'):
         nid1, nid2 = NodeId('t::x[1]'), NodeId('t::y[1]')
         scenarios = [
-            captured(id=nid1, narration=Narration(text='same label'), module='m'),
-            captured(id=nid2, narration=Narration(text='same label'), module='m'),
+            captured(id=nid1, narration=Narration(text='same label'), suite=['m']),
+            captured(id=nid2, narration=Narration(text='same label'), suite=['m']),
         ]
         param_info = {
             nid1: ParamSpec(names=['n'], values=[1]),
@@ -371,7 +371,7 @@ def test_a_grouped_scenarios_id_has_no_case() -> None:
     ):
         nid1, nid2 = NodeId('t::x[touching-edges]'), NodeId('t::x[apart]')
         scenarios = [
-            captured(id=nid, narration=Narration(text='x'), module='m')
+            captured(id=nid, narration=Narration(text='x'), suite=['m'])
             for nid in (nid1, nid2)
         ]
         param_info = {
@@ -410,8 +410,8 @@ def test_param_cell_unwraps_a_term_instance_to_its_display() -> None:
     guest = glossary.actor('Guest')
     nid1, nid2 = NodeId('t::x[alice]'), NodeId('t::x[bob]')
     scenarios = [
-        captured(id=nid1, narration=Narration(text='x'), module='m', status='passed'),
-        captured(id=nid2, narration=Narration(text='x'), module='m', status='passed'),
+        captured(id=nid1, narration=Narration(text='x'), suite=['m'], status='passed'),
+        captured(id=nid2, narration=Narration(text='x'), suite=['m'], status='passed'),
     ]
     param_info = {
         nid1: ParamSpec(names=['guest'], values=[guest('Alice')]),
@@ -426,7 +426,7 @@ def test_a_non_scalar_parametrize_value_still_reaches_the_cell_as_a_string() -> 
     moment = datetime(2026, 1, 1, tzinfo=UTC)
     nid = NodeId('t::x[a]')
     scenarios = [
-        captured(id=nid, narration=Narration(text='x'), module='m', status='passed')
+        captured(id=nid, narration=Narration(text='x'), suite=['m'], status='passed')
     ]
     param_info = {nid: ParamSpec(names=['when'], values=[moment])}
     grouped = group_parametrized(scenarios, param_info)
@@ -446,7 +446,7 @@ def test_an_enum_parametrize_value_reaches_the_cell_as_its_narrated_text() -> No
     values = [Color.RED, Size.LARGE]
     ids = [NodeId(f't::x[{index}]') for index in range(len(values))]
     scenarios = [
-        captured(id=nid, narration=Narration(text='x'), module='m', status='passed')
+        captured(id=nid, narration=Narration(text='x'), suite=['m'], status='passed')
         for nid in ids
     ]
     param_info = {
@@ -473,7 +473,7 @@ def test_param_cells_are_printed_strings() -> None:
     values: list[object] = [1, 1.5, None, 'x', Size.LARGE, Meters(0.5), True]
     ids = [NodeId(f't::x[{index}]') for index in range(len(values))]
     scenarios = [
-        captured(id=nid, narration=Narration(text='x'), module='m', status='passed')
+        captured(id=nid, narration=Narration(text='x'), suite=['m'], status='passed')
         for nid in ids
     ]
     param_info = {
@@ -498,7 +498,7 @@ def test_a_non_finite_float_reaches_the_cell_as_a_string() -> None:
     values = [math.inf, -math.inf, math.nan, 1.5]
     ids = [NodeId(f't::x[{index}]') for index in range(len(values))]
     scenarios = [
-        captured(id=nid, narration=Narration(text='x'), module='m', status='passed')
+        captured(id=nid, narration=Narration(text='x'), suite=['m'], status='passed')
         for nid in ids
     ]
     param_info = {
@@ -546,12 +546,12 @@ def test_baseline_is_the_first_passed_case_not_the_first_case() -> None:
         ran = Step(phase='when', narration=Narration(text='I brew'))
         scenarios = [
             captured(
-                id=nid1, narration=Narration(text='brew'), module='m', status='skipped'
+                id=nid1, narration=Narration(text='brew'), suite=['m'], status='skipped'
             ),
             captured(
                 id=nid2,
                 narration=Narration(text='brew'),
-                module='m',
+                suite=['m'],
                 status='passed',
                 steps=[ran],
             ),
@@ -576,7 +576,7 @@ def test_grouped_scenario_keeps_the_first_cases_identity_fields() -> None:
         captured(
             id=nid1,
             narration=Narration(text='brew'),
-            module='m',
+            suite=['m'],
             status='skipped',
             source=src1,
             tags=['a'],
@@ -584,7 +584,7 @@ def test_grouped_scenario_keeps_the_first_cases_identity_fields() -> None:
         captured(
             id=nid2,
             narration=Narration(text='brew'),
-            module='m',
+            suite=['m'],
             status='passed',
             source=src2,
             tags=['b'],
@@ -610,14 +610,14 @@ def test_no_case_passed_falls_back_to_the_first_case() -> None:
         captured(
             id=nid1,
             narration=Narration(text='brew'),
-            module='m',
+            suite=['m'],
             status='failed',
             steps=[Step(phase='when', narration=Narration(text='first'))],
         ),
         captured(
             id=nid2,
             narration=Narration(text='brew'),
-            module='m',
+            suite=['m'],
             status='failed',
             steps=[Step(phase='when', narration=Narration(text='first'))],
         ),
@@ -640,14 +640,14 @@ def test_with_no_passed_case_the_baseline_is_one_that_recorded_a_tree() -> None:
         captured(
             id=nid1,
             narration=Narration(text='brew'),
-            module='m',
+            suite=['m'],
             status='skipped',
             steps=[],
         ),
         captured(
             id=nid2,
             narration=Narration(text='brew'),
-            module='m',
+            suite=['m'],
             status='failed',
             steps=[Step(phase='when', narration=Narration(text='it brews'))],
         ),
@@ -672,7 +672,7 @@ def test_comparable_is_every_passed_case() -> None:
     base = captured(
         id=NodeId('t.py::t[1]'),
         narration=Narration(text='x'),
-        module='m',
+        suite=['m'],
         status='passed',
         steps=[Step(phase='given', narration=Narration(text='a'))],
     )
@@ -686,14 +686,14 @@ def test_comparable_excludes_a_non_passed_case() -> None:
     base = captured(
         id=NodeId('t.py::t[1]'),
         narration=Narration(text='x'),
-        module='m',
+        suite=['m'],
         status='passed',
         steps=[Step(phase='given', narration=Narration(text='a'))],
     )
     other = captured(
         id=NodeId('t.py::t[2]'),
         narration=Narration(text='x'),
-        module='m',
+        suite=['m'],
         status='failed',
         steps=[Step(phase='given', narration=Narration(text='a'))],
     )
@@ -708,7 +708,7 @@ def _two_case_group(
         captured(
             id=nid1,
             narration=Narration(text='brew'),
-            module='m',
+            suite=['m'],
             status='passed',
             steps=steps1,
             source=SourceLocation(relpath='tests/t.py', line=12),
@@ -716,7 +716,7 @@ def _two_case_group(
         captured(
             id=nid2,
             narration=Narration(text='brew'),
-            module='m',
+            suite=['m'],
             status='passed',
             steps=steps2,
             source=SourceLocation(relpath='tests/t.py', line=12),
@@ -742,7 +742,7 @@ def _three_case_group(
         captured(
             id=nid,
             narration=Narration(text='brew'),
-            module='m',
+            suite=['m'],
             status='passed',
             steps=case_steps,
             source=SourceLocation(relpath='tests/t.py', line=12),
@@ -1225,19 +1225,19 @@ def test_a_skipped_case_gets_blank_derived_cells() -> None:
         captured(
             id=nid1,
             narration=Narration(text='brew'),
-            module='m',
+            suite=['m'],
             status='passed',
             steps=[_value_step('2.0')],
         ),
         captured(
             id=nid2,
             narration=Narration(text='brew'),
-            module='m',
+            suite=['m'],
             status='passed',
             steps=[_value_step('3.5')],
         ),
         captured(
-            id=nid3, narration=Narration(text='brew'), module='m', status='skipped'
+            id=nid3, narration=Narration(text='brew'), suite=['m'], status='skipped'
         ),
     ]
     info = {
@@ -1585,7 +1585,7 @@ def test_rule_three_fires_on_a_single_case_parametrize() -> None:
         captured(
             id=nid,
             narration=Narration(text='brew'),
-            module='m',
+            suite=['m'],
             status='passed',
             steps=[_param_value_step('400')],
             source=SourceLocation(relpath='tests/t.py', line=12),
@@ -1643,14 +1643,14 @@ def test_rule_three_applies_the_conversion_before_comparing() -> None:
         captured(
             id=nid1,
             narration=Narration(text='greet'),
-            module='m',
+            suite=['m'],
             status='passed',
             steps=[step('guest')],
         ),
         captured(
             id=nid2,
             narration=Narration(text='greet'),
-            module='m',
+            suite=['m'],
             status='passed',
             steps=[step('host')],
         ),
@@ -1687,14 +1687,14 @@ def test_rule_three_reformats_a_non_scalar_parameter() -> None:
         captured(
             id=nid1,
             narration=Narration(text='at'),
-            module='m',
+            suite=['m'],
             status='passed',
             steps=[step(when1)],
         ),
         captured(
             id=nid2,
             narration=Narration(text='at'),
-            module='m',
+            suite=['m'],
             status='passed',
             steps=[step(when2)],
         ),
@@ -1716,7 +1716,7 @@ def test_rule_three_treats_an_unformattable_raw_value_as_a_rebinding() -> None:
         captured(
             id=nid,
             narration=Narration(text='brew'),
-            module='m',
+            suite=['m'],
             status='passed',
             steps=[_param_value_step('08:30', spec='%H:%M')],
             source=SourceLocation(relpath='tests/t.py', line=12),
@@ -1749,7 +1749,7 @@ def test_rule_three_treats_an_unformattable_type_as_a_rebinding() -> None:
         captured(
             id=nid,
             narration=Narration(text='brew'),
-            module='m',
+            suite=['m'],
             status='passed',
             steps=[_param_value_step('right', spec='>6')],
             source=SourceLocation(relpath='tests/t.py', line=12),
@@ -1781,7 +1781,7 @@ def test_a_raw_value_whose_format_explodes_is_skipped_not_raised() -> None:
         captured(
             id=nid,
             narration=Narration(text='brew'),
-            module='m',
+            suite=['m'],
             status='passed',
             steps=[_param_value_step('200')],
             source=SourceLocation(relpath='tests/t.py', line=12),
@@ -1801,14 +1801,14 @@ def test_rule_three_skips_a_failed_case() -> None:
         captured(
             id=nid1,
             narration=Narration(text='brew'),
-            module='m',
+            suite=['m'],
             status='passed',
             steps=[_param_value_step('200')],
         ),
         captured(
             id=nid2,
             narration=Narration(text='brew'),
-            module='m',
+            suite=['m'],
             status='failed',
             steps=[_param_value_step('999')],
         ),
@@ -1831,7 +1831,7 @@ def test_rule_three_checks_every_passed_case_not_just_the_first() -> None:
         captured(
             id=nid1,
             narration=Narration(text='brew'),
-            module='m',
+            suite=['m'],
             status='passed',
             steps=[_param_value_step('200')],
             source=SourceLocation(relpath='tests/t.py', line=12),
@@ -1839,7 +1839,7 @@ def test_rule_three_checks_every_passed_case_not_just_the_first() -> None:
         captured(
             id=nid2,
             narration=Narration(text='brew'),
-            module='m',
+            suite=['m'],
             status='passed',
             steps=[_param_value_step('999')],
             source=SourceLocation(relpath='tests/t.py', line=12),
@@ -1862,7 +1862,7 @@ def test_a_single_case_group_cannot_raise_a_comparison_rule() -> None:
         captured(
             id=nid,
             narration=Narration(text='brew'),
-            module='m',
+            suite=['m'],
             status='passed',
             steps=[Step(phase='when', narration=Narration(text='brews 200 ml'))],
         ),
@@ -2026,7 +2026,7 @@ def test_rule_four_checks_every_comparable_case_not_just_an_end_one() -> None:
         captured(
             id=nid1,
             narration=Narration(text='brew'),
-            module='m',
+            suite=['m'],
             status='passed',
             steps=[_term_ref_step('customer', 'Alice')],
             source=SourceLocation(relpath='tests/t.py', line=12),
@@ -2034,7 +2034,7 @@ def test_rule_four_checks_every_comparable_case_not_just_an_end_one() -> None:
         captured(
             id=nid2,
             narration=Narration(text='brew'),
-            module='m',
+            suite=['m'],
             status='passed',
             steps=[_term_ref_step('customer', 'Carol')],
             source=SourceLocation(relpath='tests/t.py', line=12),
@@ -2042,7 +2042,7 @@ def test_rule_four_checks_every_comparable_case_not_just_an_end_one() -> None:
         captured(
             id=nid3,
             narration=Narration(text='brew'),
-            module='m',
+            suite=['m'],
             status='passed',
             steps=[_term_ref_step('customer', 'Alice')],
             source=SourceLocation(relpath='tests/t.py', line=12),
@@ -3310,7 +3310,7 @@ def test_cases_giving_a_step_different_pins_say_so(first, second) -> None:
         captured(
             id=nid,
             narration=Narration(text='x'),
-            module='m',
+            suite=['m'],
             steps=[
                 Step(phase='given', narration=Narration(text='a machine'), pins=pins)
             ],
@@ -3352,7 +3352,7 @@ def _phrased_cases(
         captured(
             id=node_id,
             narration=title or Narration(text='pin'),
-            module='m',
+            suite=['m'],
             status=status,
             steps=case_steps,
             source=SourceLocation(relpath='tests/t.py', line=12),

@@ -6,9 +6,10 @@
 
 ## Scenarios and steps
 
-- **A scenario's `id` names its test, never a case** (`tests/test_x.py::test_y`). A grouped parametrized scenario's cases all share it, and each case's `id` (`1-False`), `node_id` and status are in `parameters.cases[]`. A grouped scenario's `module`, `tags` and `source` come from its first case, but its `steps` from the first case that *passed*.
+- **A scenario's `id` names its test, never a case** (`tests/test_x.py::test_y`). A grouped parametrized scenario's cases all share it, and each case's `id` (`1-False`), `node_id` and status are in `parameters.cases[]`. A grouped scenario's `suite`, `tags` and `source` come from its first case, but its `steps` from the first case that *passed*.
 - **A `group_parametrized=False` scenario names its one case in `case_identity`**: `{id, node_id}`, `null` on any other scenario. Its `narration` is its title as written, without the case ID the report shows after it, and two such scenarios of one test share an `id`. What tells every scenario apart is its *scenario identity*: `case_identity.node_id` where there is one, `id` otherwise.
 - **`slug`** is what `#scenario=<slug>` in the HTML report addresses the scenario by, unique within the report.
+- **`suite` is a list of segments, outermost first**: pytest writes the dotted module name's parts (`["tests", "unit", "test_billing"]`), so `.suite | join(".")` gives the module. The HTML report's `#suite=` link joins them with ` › `.
 - **`status` is `passed`, `failed`, `error`, `skipped` or `xfailed`.** `error` means a fixture raised in setup or teardown, so the test reached no verdict; a failure in the test body is `failed`. A grouped scenario rolls its cases up: `failed`, then `error`, then `xfailed`, then `passed`, and `skipped` only when every case is.
 - **On a parametrized scenario, `error` is always `null`**, even when it failed. Its errors are in each case's `parameters.cases[].error`. A step has no status or error of its own.
 - **An `error` is the first error its test recorded; `error.further` lists the ones after it**, in order, for a runner with soft assertions. pytest writes none, so it is `[]` in a pytest report.

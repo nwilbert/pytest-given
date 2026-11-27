@@ -66,11 +66,12 @@
     {{ status_filter() }}
 
     {% call browse_by(browse_terms) %}
-            {#- As in the report, plus a module's change: by which sides have the
-                module at all, so a package row, which is no module, has none. #}
-            <template x-if="view === 'modules' && moduleChange(group.id)">
-              <span class="delta-module-mark" :data-change="moduleChange(group.id)" :title="'Module ' + moduleChange(group.id)"
-                    x-text="changeGlyph(moduleChange(group.id))"></span>
+            {#- As in the report, plus a suite's change: by which sides have the
+                whole suite at all, so an outer row, which no scenario sits in
+                directly, has none. #}
+            <template x-if="view === 'suites' && suiteChange(group.id)">
+              <span class="delta-suite-mark" :data-change="suiteChange(group.id)" :title="'Suite ' + suiteChange(group.id)"
+                    x-text="changeGlyph(suiteChange(group.id))"></span>
             </template>
     {%- endcall %}
   </div>

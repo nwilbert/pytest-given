@@ -4309,7 +4309,9 @@
                 "text": "s",
                 "parts": []
               },
-              "module": "m",
+              "suite": [
+                "m"
+              ],
               "case_identity": null,
               "slug": "t",
               "tags": [],
@@ -4587,6 +4589,13 @@
 - **when** the «renderer» renders the HTML page
 - **then** the grouped step shows its placeholder, keyed to the euros column
 - **then** each column header carries its own column key
+
+## ✓ A «suite» renders as a tree of its own segments, never split
+`tests/unit/report/test_html_renderer.py::test_suite_renders_as_tree_without_splitting` · spec/language-neutral-schema
+
+- **given** a «scenario» whose «suite» names a file and a describe block
+- **when** the page data is built
+- **then** it carries exactly those three segments, and a chip joins them
 
 ## ✓ A «report» without «scenarios» leaves out the Scenarios tab and opens on its «glossary»
 `tests/unit/report/test_html_renderer.py::test_a_report_without_scenarios_opens_on_its_glossary`

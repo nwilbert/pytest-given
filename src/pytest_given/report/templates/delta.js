@@ -22,8 +22,8 @@ function deltaApp() {
     shownParts: allPartsShown(),
     // The Glossary tab's own, as its search is: not in the URL.
     shownTermChanges: allChangesShown(),
-    moduleChange(module) {
-      return lookup(data.module_changes, module, null);
+    suiteChange(suite) {
+      return lookup(data.suite_changes, suite, null);
     },
     changeGlyph(change) {
       return data.change_glyphs[change];

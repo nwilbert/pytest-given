@@ -20,7 +20,10 @@ def _scenario(
         else SourceLocation(relpath=relpath or node_id.split('::')[0], line=line)
     )
     return Scenario(
-        id=NodeId(node_id), narration=Narration(text=node_id), module='m', source=source
+        id=NodeId(node_id),
+        narration=Narration(text=node_id),
+        suite=['m'],
+        source=source,
     )
 
 
@@ -84,7 +87,7 @@ def test_per_case_scenarios_of_one_test_tie_break_on_their_case_node_ids():
         return Scenario(
             id=NodeId('t.py::test_y'),
             narration=Narration(text='y'),
-            module='m',
+            suite=['m'],
             source=SourceLocation(relpath='t.py', line=3),
             case_identity=CaseIdentity(
                 id=CaseId(case), node_id=NodeId(f't.py::test_y[{case}]')

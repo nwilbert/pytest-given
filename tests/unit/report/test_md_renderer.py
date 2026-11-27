@@ -76,7 +76,7 @@ def test_passed_scenario_heading_and_steps() -> None:
         scn = Scenario(
             id='tests/t.py::test_buy',
             narration=Narration(text='Buy coffee'),
-            module='tests/t.py',
+            suite=['tests/t.py'],
             tags=['billing', 'happy-path'],
             status='passed',
             steps=[
@@ -109,7 +109,7 @@ def test_a_newline_in_a_title_or_step_reads_as_a_space() -> None:
         scn = Scenario(
             id='tests/t.py::test_x',
             narration=Narration(text='line one\nline two'),
-            module='tests/t.py',
+            suite=['tests/t.py'],
             status='passed',
             steps=[
                 Step(
@@ -137,7 +137,7 @@ def test_newline_in_attachment_label_stays_inline() -> None:
     scn = Scenario(
         id='tests/t.py::test_x',
         narration=Narration(text='X'),
-        module='tests/t.py',
+        suite=['tests/t.py'],
         status='passed',
         steps=[
             Step(
@@ -155,7 +155,7 @@ def test_no_tags_omits_the_separator() -> None:
     scn = Scenario(
         id='tests/t.py::test_x',
         narration=Narration(text='X'),
-        module='tests/t.py',
+        suite=['tests/t.py'],
         steps=[Step(phase='when', narration=Narration(text='act'))],
     )
     md = render_md(_report(scn))
@@ -173,7 +173,7 @@ def test_source_is_the_id_with_the_line_spliced_in_on_request(
     scn = Scenario(
         id='tests/t.py::test_slug',
         narration=Narration(text='Slug'),
-        module='tests/t.py',
+        suite=['tests/t.py'],
         source=SourceLocation(relpath='tests/t.py', line=42),
         steps=[Step(phase='when', narration=Narration(text='act'))],
     )
@@ -187,7 +187,7 @@ def test_a_source_in_another_file_precedes_the_id() -> None:
     scn = Scenario(
         id='tests/t.py::Sub::test_x',
         narration=Narration(text='Inherited'),
-        module='tests.t',
+        suite=['tests', 't'],
         source=SourceLocation(relpath='tests/base.py', line=3),
         steps=[Step(phase='when', narration=Narration(text='act'))],
     )
@@ -202,7 +202,7 @@ def test_source_without_location_is_the_id(
     scn = Scenario(
         id='tests/t.py::test_slug',
         narration=Narration(text='Slug'),
-        module='tests/t.py',
+        suite=['tests/t.py'],
         steps=[Step(phase='when', narration=Narration(text='act'))],
     )
     md = render_md(_report(scn), with_lines=with_lines)
@@ -221,7 +221,7 @@ def test_narration_parts_resolve_terms_and_values() -> None:
         scn = Scenario(
             id='tests/t.py::test_parts',
             narration=Narration(text='ignored'),
-            module='tests/t.py',
+            suite=['tests/t.py'],
             steps=[
                 Step(
                     phase='when',
@@ -251,7 +251,7 @@ def test_attachment_renders_under_step() -> None:
     scn = Scenario(
         id='tests/t.py::test_att',
         narration=Narration(text='Att'),
-        module='tests/t.py',
+        suite=['tests/t.py'],
         steps=[
             Step(
                 phase='then',
@@ -270,7 +270,7 @@ def test_single_case_heading_says_one_case_not_one_cases() -> None:
     scn = Scenario(
         id='tests/t.py::test_price',
         narration=Narration(text='Pricing'),
-        module='tests/t.py',
+        suite=['tests/t.py'],
         steps=[Step(phase='when', narration=Narration(text='insert'))],
         parameters=ParameterTable(
             columns=[ParameterColumn(id='euros', name='euros', kind='param')],
@@ -299,7 +299,7 @@ def test_parametrized_scenario_renders_table() -> None:
         scn = Scenario(
             id='tests/t.py::test_price',
             narration=Narration(text='Pricing'),
-            module='tests/t.py',
+            suite=['tests/t.py'],
             steps=[Step(phase='when', narration=Narration(text='insert'))],
             parameters=ParameterTable(
                 columns=[
@@ -348,7 +348,7 @@ def test_boolean_cell_prints_true_false_without_phrase() -> None:
         scn = Scenario(
             id='tests/t.py::test_brew',
             narration=Narration(text='Brewing'),
-            module='tests/t.py',
+            suite=['tests/t.py'],
             steps=[
                 Step(
                     phase='when',
@@ -446,7 +446,7 @@ def test_failing_scenario_renders_a_minimal_error() -> None:
         scn = Scenario(
             id='tests/t.py::test_sold_out',
             narration=Narration(text='Sold out'),
-            module='tests/t.py',
+            suite=['tests/t.py'],
             status='failed',
             steps=[
                 Step(
@@ -494,7 +494,7 @@ def test_single_line_attachment_renders_inline() -> None:
     scn = Scenario(
         id='tests/t.py::test_inline',
         narration=Narration(text='Inline'),
-        module='tests/t.py',
+        suite=['tests/t.py'],
         steps=[
             Step(
                 phase='then',
@@ -515,7 +515,7 @@ def test_multiline_attachment_renders_fenced_block() -> None:
         scn = Scenario(
             id='tests/t.py::test_multiline',
             narration=Narration(text='Multi'),
-            module='tests/t.py',
+            suite=['tests/t.py'],
             steps=[
                 Step(
                     phase='then',
@@ -541,7 +541,7 @@ def test_carriage_return_attachment_renders_fenced_block() -> None:
     scn = Scenario(
         id='tests/t.py::test_cr',
         narration=Narration(text='CR'),
-        module='tests/t.py',
+        suite=['tests/t.py'],
         steps=[
             Step(
                 phase='then',
@@ -563,7 +563,7 @@ def test_attachment_with_triple_backtick_uses_longer_fence() -> None:
     scn = Scenario(
         id='tests/t.py::test_backtick',
         narration=Narration(text='Backtick'),
-        module='tests/t.py',
+        suite=['tests/t.py'],
         steps=[
             Step(
                 phase='then',
@@ -584,7 +584,7 @@ def test_failing_case_renders_its_error_below_the_table() -> None:
     scn = Scenario(
         id='tests/t.py::test_price',
         narration=Narration(text='Pricing'),
-        module='tests/t.py',
+        suite=['tests/t.py'],
         status='failed',
         steps=[Step(phase='when', narration=Narration(text='insert'))],
         parameters=ParameterTable(
@@ -630,7 +630,7 @@ def test_param_table_escapes_pipe_in_value() -> None:
     scn = Scenario(
         id='tests/t.py::test_pipe',
         narration=Narration(text='Pipe'),
-        module='tests/t.py',
+        suite=['tests/t.py'],
         steps=[Step(phase='when', narration=Narration(text='act'))],
         parameters=ParameterTable(
             columns=[ParameterColumn(id='label', name='label', kind='param')],
@@ -653,7 +653,7 @@ def test_param_table_escapes_newline_in_value() -> None:
     scn = Scenario(
         id='tests/t.py::test_nl',
         narration=Narration(text='NL'),
-        module='tests/t.py',
+        suite=['tests/t.py'],
         steps=[Step(phase='when', narration=Narration(text='act'))],
         parameters=ParameterTable(
             columns=[ParameterColumn(id='label', name='label', kind='param')],
@@ -678,7 +678,7 @@ def test_param_table_renders_a_null_cell_blank() -> None:
     scn = Scenario(
         id='tests/t.py::test_none',
         narration=Narration(text='None param'),
-        module='tests/t.py',
+        suite=['tests/t.py'],
         steps=[Step(phase='when', narration=Narration(text='act'))],
         parameters=ParameterTable(
             columns=[ParameterColumn(id='label', name='label', kind='param')],
@@ -704,7 +704,7 @@ def test_skipped_scenario_shows_reason() -> None:
         scn = Scenario(
             id='tests/t.py::test_skip',
             narration=Narration(text='Later'),
-            module='tests/t.py',
+            suite=['tests/t.py'],
             status='skipped',
             reason='needs fixture data',
             steps=[Step(phase='when', narration=Narration(text='act'))],
@@ -721,7 +721,7 @@ def test_an_xfailed_scenario_heading_and_subtitle() -> None:
     scn = Scenario(
         id='tests/t.py::test_planned',
         narration=Narration(text='Planned'),
-        module='tests/t.py',
+        suite=['tests/t.py'],
         status='xfailed',
         reason='not implemented yet',
     )
@@ -734,7 +734,7 @@ def test_a_grouped_xfailed_scenario_keeps_its_case_count_and_labels_the_case() -
     scn = Scenario(
         id='tests/t.py::test_price',
         narration=Narration(text='Pricing'),
-        module='tests/t.py',
+        suite=['tests/t.py'],
         status='xfailed',
         steps=[Step(phase='when', narration=Narration(text='insert'))],
         parameters=ParameterTable(
@@ -792,7 +792,7 @@ def _report_with(table: ParameterTable) -> ReportData:
     scn = Scenario(
         id='tests/t.py::test_att',
         narration=Narration(text='Att'),
-        module='tests/t.py',
+        suite=['tests/t.py'],
         steps=[Step(phase='when', narration=Narration(text='act'))],
         parameters=table,
     )
@@ -803,7 +803,7 @@ def _report_with_step(step: Step) -> ReportData:
     scn = Scenario(
         id='tests/t.py::test_att',
         narration=Narration(text='Att'),
-        module='tests/t.py',
+        suite=['tests/t.py'],
         steps=[step],
     )
     return _report(scn)
@@ -1036,7 +1036,7 @@ def test_a_heading_ending_in_a_hash_keeps_it() -> None:
     scn = Scenario(
         id='tests/t.py::test_x',
         narration=Narration(text='fix issue ##'),
-        module='tests/t.py',
+        suite=['tests/t.py'],
     )
     rendered = MarkdownIt('commonmark').render(render_md(_report(scn, title='C #')))
     assert '<h1>C #</h1>' in rendered
@@ -1052,7 +1052,7 @@ def test_a_title_and_a_step_keep_their_spans() -> None:
     scn = Scenario(
         id='tests/t.py::test_x',
         narration=Narration(text='Books a **suite** for 2 * 3'),
-        module='tests/t.py',
+        suite=['tests/t.py'],
         steps=[Step(phase='when', narration=Narration(text='the `book` call'))],
     )
     md = render_md(_report(scn))
@@ -1079,7 +1079,7 @@ def test_every_other_text_is_literal() -> None:
     scn = Scenario(
         id='tests/t.py::test_x',
         narration=Narration(text='X'),
-        module='tests/t.py',
+        suite=['tests/t.py'],
         tags=['a*b*', 'snake_case'],
         status='skipped',
         reason='needs <b>data</b>',
@@ -1117,7 +1117,7 @@ def test_further_errors_follow_the_first() -> None:
     scn = Scenario(
         id='tests/t.py::test_soft',
         narration=Narration(text='Soft checks'),
-        module='tests/t.py',
+        suite=['tests/t.py'],
         status='failed',
         steps=[Step(phase='then', narration=Narration(text='it checks'))],
         error=ErrorInfo(
@@ -1136,7 +1136,7 @@ def test_a_parameter_table_writes_its_names_and_values_literally() -> None:
     scn = Scenario(
         id='tests/t.py::test_x',
         narration=Narration(text='X'),
-        module='tests/t.py',
+        suite=['tests/t.py'],
         status='failed',
         steps=[Step(phase='when', narration=Narration(text='act'))],
         parameters=ParameterTable(
@@ -1178,7 +1178,7 @@ def test_an_error_line_never_opens_a_block_inside_its_quote(message: str) -> Non
     scn = Scenario(
         id='tests/t.py::test_x',
         narration=Narration(text='X'),
-        module='tests/t.py',
+        suite=['tests/t.py'],
         status='failed',
         error=ErrorInfo(
             message=message,
@@ -1357,7 +1357,7 @@ def test_nested_steps_and_attachments_indent_by_four_spaces() -> None:
         scn = Scenario(
             id='tests/t.py::test_nest',
             narration=Narration(text='Nest'),
-            module='tests/t.py',
+            suite=['tests/t.py'],
             steps=[
                 Step(
                     phase='given',
@@ -1385,7 +1385,7 @@ def _failed_case_scenario() -> Scenario:
     return Scenario(
         id='tests/t.py::test_price',
         narration=Narration(text='Pricing'),
-        module='tests/t.py',
+        suite=['tests/t.py'],
         status='failed',
         tags=['pricing'],
         reason='no till',
@@ -1449,7 +1449,7 @@ def _sourced_scenario() -> Scenario:
     return Scenario(
         id=NodeId('tests/t.py::test_buy'),
         narration=Narration(text='Buy coffee'),
-        module='tests/t.py',
+        suite=['tests/t.py'],
         status='failed',
         source=SourceLocation(relpath='tests/t.py', line=9),
         steps=[Step(phase='given', narration=Narration(text='a machine'))],

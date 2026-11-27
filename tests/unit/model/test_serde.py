@@ -146,7 +146,7 @@ def test_scenario_with_source_and_no_steps() -> None:
                 {
                     'id': 'tests/t.py::test_x',
                     'narration': {'text': 'S', 'parts': []},
-                    'module': 'm',
+                    'suite': ['m'],
                     'slug': 'tests/t.py::test_x',
                     'tags': ['smoke'],
                     'status': 'passed',
@@ -175,7 +175,7 @@ def test_an_xfailed_scenario_round_trips_with_its_reason() -> None:
         Scenario(
             id=NodeId('t.py::test_x'),
             narration=Narration(text='x'),
-            module='t',
+            suite=['t'],
             slug='t.py::test_x',
             status='xfailed',
             reason='not implemented yet',
@@ -193,7 +193,7 @@ def test_scenario_source_optional_defaults_to_none() -> None:
                 {
                     'id': 'i',
                     'narration': {'text': 'n', 'parts': []},
-                    'module': 'm',
+                    'suite': ['m'],
                     'slug': 'i',
                     'tags': [],
                     'status': 'passed',
@@ -222,7 +222,7 @@ def test_a_report_of_captured_steps_leaves_their_sources_out() -> None:
         source=SourceLocation(relpath='tests/t.py', line=3),
     )
     scenario = Scenario(
-        id=NodeId('i'), narration=Narration(text='n'), module='m', steps=[step]
+        id=NodeId('i'), narration=Narration(text='n'), suite=['m'], steps=[step]
     )
     step_dict = report_to_dict(ReportData(metadata=_meta(), scenarios=[scenario]))[
         'scenarios'
@@ -249,7 +249,7 @@ def test_parameter_table_round_trips() -> None:
                 {
                     'id': 'i',
                     'narration': {'text': 'n', 'parts': []},
-                    'module': 'm',
+                    'suite': ['m'],
                     'slug': 'i',
                     'tags': [],
                     'status': 'passed',
@@ -317,7 +317,7 @@ def test_error_info_with_frames_round_trips() -> None:
                 {
                     'id': 'i',
                     'narration': {'text': 'n', 'parts': []},
-                    'module': 'm',
+                    'suite': ['m'],
                     'slug': 'i',
                     'tags': [],
                     'status': 'failed',
@@ -375,7 +375,7 @@ def test_narration_literal_part() -> None:
                         'text': 'S',
                         'parts': [{'value': 'hello'}],
                     },
-                    'module': 'm',
+                    'suite': ['m'],
                     'slug': 'i',
                     'tags': [],
                     'status': 'passed',
@@ -402,7 +402,7 @@ def test_narration_value_part() -> None:
                         'text': 'S',
                         'parts': [{'rendered': '12.0'}],
                     },
-                    'module': 'm',
+                    'suite': ['m'],
                     'slug': 'i',
                     'tags': [],
                     'status': 'passed',
@@ -436,7 +436,7 @@ def test_narration_placeholder_part() -> None:
                             }
                         ],
                     },
-                    'module': 'm',
+                    'suite': ['m'],
                     'slug': 'i',
                     'tags': [],
                     'status': 'passed',
@@ -488,7 +488,7 @@ def test_round_trip_via_to_dict() -> None:
                         NarrationPlaceholder(name='cup', column_id='cup'),
                     ),
                 ),
-                module='m',
+                suite=['m'],
                 slug='i',
                 tags=['t'],
                 status='passed',
@@ -560,7 +560,7 @@ def test_a_hand_edited_string_bool_reads_by_its_meaning() -> None:
     scenario = Scenario(
         id=NodeId('t.py::t'),
         narration=Narration(text='x'),
-        module='m',
+        suite=['m'],
         slug='t.py::t',
         parameters=table,
     )
@@ -605,7 +605,7 @@ def test_narration_term_ref_round_trips():
             NarrationTermRef(term_id=TermId('guest'), display='Alice'),
         ),
     )
-    scn = Scenario(id=NodeId('n'), narration=narration, module='m', slug='n')
+    scn = Scenario(id=NodeId('n'), narration=narration, suite=['m'], slug='n')
     report = ReportData(metadata=_meta(), scenarios=[scn])
     rt = _round_trip(report)
     assert rt.scenarios[0].narration.parts == narration.parts
@@ -626,7 +626,7 @@ def test_scenario_story_ids_and_pins_round_trip():
     scn = Scenario(
         id=NodeId('n'),
         narration=Narration(text='x'),
-        module='m',
+        suite=['m'],
         slug='n',
         story_ids=(StoryId('book'),),
         pins=pins,
@@ -647,7 +647,7 @@ def test_not_pinned_and_pinned_to_nothing_round_trip_apart():
     scn = Scenario(
         id=NodeId('n'),
         narration=Narration(text='x'),
-        module='m',
+        suite=['m'],
         slug='n',
         steps=steps,
         pins=(),
@@ -676,7 +676,7 @@ def test_step_pins_round_trip():
     scn = Scenario(
         id=NodeId('n'),
         narration=Narration(text='x'),
-        module='m',
+        suite=['m'],
         slug='n',
         steps=[
             Step(
@@ -868,7 +868,7 @@ def test_round_trip_preserves_column_kinds_and_cell_shapes() -> None:
     scenario = Scenario(
         id=NodeId('t.py::test_brew'),
         narration=Narration(text='brew'),
-        module='m',
+        suite=['m'],
         slug='t.py::test_brew',
         parameters=table,
     )
@@ -888,7 +888,7 @@ def test_round_trip_preserves_attachment_ref_and_inline_attachment() -> None:
     scenario = Scenario(
         id=NodeId('t.py::test_brew'),
         narration=Narration(text='brew'),
-        module='m',
+        suite=['m'],
         slug='t.py::test_brew',
         steps=[step],
     )
@@ -904,7 +904,9 @@ def test_round_trip_preserves_placeholder_column_id() -> None:
             NarrationPlaceholder(name='price', column_id='derived:0'),
         ),
     )
-    scenario = Scenario(id=NodeId('t.py::t'), narration=narration, module='m', slug='t')
+    scenario = Scenario(
+        id=NodeId('t.py::t'), narration=narration, suite=['m'], slug='t'
+    )
     restored = _restored(scenario)
     assert restored.narration.parts[1] == narration.parts[1]
 
@@ -1065,7 +1067,9 @@ def test_a_dict_without_metadata_is_refused_by_validation():
 
 
 def test_a_report_with_many_errors_lists_ten_and_counts_the_rest():
-    scenario = Scenario(id=NodeId('t.py::t'), narration=Narration(text='x'), module='m')
+    scenario = Scenario(
+        id=NodeId('t.py::t'), narration=Narration(text='x'), suite=['m']
+    )
     payload = report_to_dict(ReportData(metadata=_meta(), scenarios=[scenario] * 15))
     for scenario_dict in payload['scenarios']:
         scenario_dict['status'] = 'errored'
@@ -1112,7 +1116,7 @@ def test_further_error_round_trips() -> None:
             Scenario(
                 id=NodeId('t.py::t'),
                 narration=Narration(text='t'),
-                module='t',
+                suite=['t'],
                 slug='t/t',
                 status='failed',
                 error=error,

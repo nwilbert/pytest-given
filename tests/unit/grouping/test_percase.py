@@ -48,7 +48,7 @@ def _opted_out_group(
         captured(
             id=node_id,
             narration=narration_from(name),
-            module='m',
+            suite=['m'],
             status=status,
             steps=steps or [],
         )

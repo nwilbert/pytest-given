@@ -86,7 +86,7 @@ def test_tab_visibility_hides_scenarios_when_a_report_has_none() -> None:
 
 
 def test_tab_visibility_orders_views_scenarios_stories_glossary() -> None:
-    scn = Scenario(id=NodeId('t::a'), narration=Narration(text='a'), module='m')
+    scn = Scenario(id=NodeId('t::a'), narration=Narration(text='a'), suite=['m'])
     full = ReportData(
         metadata=_meta(),
         scenarios=[scn],
@@ -155,7 +155,7 @@ def test_build_coverage_maps_produces_per_scenario_dicts() -> None:
     scn = Scenario(
         id=NodeId('test::x'),
         narration=Narration(text='scn'),
-        module='m',
+        suite=['m'],
         steps=[step],
         story_ids=(StoryId('book'),),
     )
@@ -169,7 +169,7 @@ def test_build_coverage_maps_empty_for_scenario_without_story() -> None:
     scn = Scenario(
         id=NodeId('t'),
         narration=Narration(text='s'),
-        module='m',
+        suite=['m'],
         steps=[],
     )
     rd = ReportData(metadata=_meta(), scenarios=[scn], glossary=g)
@@ -181,7 +181,7 @@ def test_build_coverage_maps_empty_when_no_glossary() -> None:
     scn = Scenario(
         id=NodeId('t'),
         narration=Narration(text='s'),
-        module='m',
+        suite=['m'],
         steps=[],
     )
     rd = ReportData(metadata=_meta(), scenarios=[scn])
@@ -195,7 +195,7 @@ def test_build_coverage_maps_empty_for_scenario_with_unknown_story_id() -> None:
     scn = Scenario(
         id=NodeId('t'),
         narration=Narration(text='s'),
-        module='m',
+        suite=['m'],
         steps=[],
         story_ids=(StoryId('nonexistent'),),
     )
@@ -226,7 +226,7 @@ def test_a_scenario_is_listed_under_its_stories_and_the_stories_it_covers() -> N
     scn = Scenario(
         id=NodeId('t'),
         narration=Narration(text='s'),
-        module='m',
+        suite=['m'],
         steps=[pinned_step],
         story_ids=(StoryId('named'),),
     )
@@ -270,7 +270,7 @@ def test_an_under_anchored_sentence_reads_as_untracked_until_pinned(
         scenario_ = Scenario(
             id=NodeId('test::a'),
             narration=Narration(text='a'),
-            module='m',
+            suite=['m'],
             status='passed',
             story_ids=(StoryId('book'),),
             steps=[
@@ -315,7 +315,7 @@ def _covering_scn(node_id: str, status: Status) -> Scenario:
     return Scenario(
         id=NodeId(node_id),
         narration=Narration(text='scn'),
-        module='m',
+        suite=['m'],
         steps=[step],
         story_ids=(StoryId('book'),),
         status=status,

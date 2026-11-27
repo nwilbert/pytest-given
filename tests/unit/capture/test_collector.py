@@ -45,7 +45,7 @@ def test_start_and_finish_scenario() -> None:
     with given(t'a fresh {pg["Collector"].l}'):
         collector = Collector()
     with when(t'a {pg["Scenario"].l} starts under its {pg["Node ID"].l} and finishes'):
-        collector.start_scenario('test.py::test_x', 'Test X', 'test_module', ['tag1'])
+        collector.start_scenario('test.py::test_x', 'Test X', ['test_module'], ['tag1'])
         recorded = collector.finish_scenario(status='passed')
     with then(
         t'it carries its {pg["Node ID"].l}, {pg["Scenario title"].l}, status and '
@@ -60,7 +60,7 @@ def test_start_and_finish_scenario() -> None:
 def test_duration_runs_from_begin_timing(monkeypatch: pytest.MonkeyPatch) -> None:
     readings = iter([100.3, 100.5])
     collector = Collector()
-    collector.start_scenario(NodeId('t::x'), title='x', module='m', tags=[])
+    collector.start_scenario(NodeId('t::x'), title='x', suite=['m'], tags=[])
     monkeypatch.setattr(
         collector_mod, 'time', SimpleNamespace(monotonic=lambda: next(readings))
     )
@@ -80,7 +80,7 @@ def test_duration_runs_from_begin_timing(monkeypatch: pytest.MonkeyPatch) -> Non
 def test_collect_steps() -> None:
     collector = Collector()
     with given(t'an {pg["Active scenario"].l} in a fresh {pg["Collector"].l}'):
-        collector.start_scenario('id', 'name', 'mod', [])
+        collector.start_scenario('id', 'name', ['mod'], [])
     with when(
         t'a given and a when {pg["Step"].l} are pushed',
         pins=adopt_pytest_given['record'],
@@ -99,7 +99,7 @@ def test_collect_steps() -> None:
 
 def test_nested_steps() -> None:
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     collector.push_step('when', _n('outer'))
     collector.push_step('when', _n('inner'))
     collector.pop_step()
@@ -114,7 +114,7 @@ def test_nested_steps() -> None:
 
 def test_attach_to_current_step() -> None:
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     collector.push_step('then', _n('check result'))
     collector.attach('Log output', 'line1\nline2')
     collector.pop_step()
@@ -137,7 +137,7 @@ def test_pop_step_empty_stack() -> None:
 
 def test_active_scenario_id_set() -> None:
     collector = Collector()
-    collector.start_scenario('test.py::test_x', 'X', 'mod', [])
+    collector.start_scenario('test.py::test_x', 'X', ['mod'], [])
     assert collector.active_scenario_id == 'test.py::test_x'
     collector.finish_scenario(status='passed')
     assert collector.active_scenario_id is None
@@ -148,7 +148,7 @@ def test_cross_phase_nesting_raises() -> None:
     every other lifecycle violation in this file — so callers catching the
     documented public sentinel see this case too."""
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     collector.push_step('then', _n('result is correct'))
     with pytest.raises(
         PytestGivenError,
@@ -160,7 +160,7 @@ def test_cross_phase_nesting_raises() -> None:
 def test_same_phase_nesting_allowed() -> None:
     """Nesting the same phase inside itself is allowed."""
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     collector.push_step('when', _n('outer step'))
     collector.push_step('when', _n('inner step'))
     collector.pop_step()
@@ -173,7 +173,7 @@ def test_same_phase_nesting_allowed() -> None:
 def test_sequential_different_phases_allowed() -> None:
     """Different phases at the top level (not nested) is fine."""
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     collector.push_step('given', _n('setup'))
     collector.pop_step()
     collector.push_step('when', _n('action'))
@@ -187,7 +187,7 @@ def test_sequential_different_phases_allowed() -> None:
 def test_collector_state_transitions_idle_test_idle() -> None:
     collector = Collector()
     assert collector.state == 'idle'
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     assert collector.state == 'test'
     collector.finish_scenario(status='passed')
     assert collector.state == 'idle'
@@ -203,7 +203,7 @@ def test_enter_fixture_setup_transitions_state() -> None:
 
 def test_enter_fixture_setup_nests_inside_test() -> None:
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     recording = FixtureRecording(root=Step(phase='given', narration=_n('a shop')))
     with collector.fixture_setup(recording, _descriptor()):
         assert collector.state == 'fixture_setup'
@@ -269,7 +269,7 @@ def test_attach_during_fixture_setup_records_into_recording() -> None:
 )
 def test_push_step_routing_isolates_recording_from_scenario() -> None:
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     with given(t'an {pg["Active scenario"].l} with a {pg["Fixture recording"].l}'):
         root = Step(phase='given', narration=_n('a shop'))
         recording = FixtureRecording(root=root)
@@ -325,7 +325,7 @@ def test_attach_during_idle_raises() -> None:
 def test_attach_outside_any_step_raises() -> None:
     with given(t'an {pg["Active scenario"].l} with no {pg["Step"].l} open'):
         collector = Collector()
-        collector.start_scenario(NodeId('test.py::test_x'), 'Test X', 'mod', [])
+        collector.start_scenario(NodeId('test.py::test_x'), 'Test X', ['mod'], [])
     with (
         when_then(
             t'an {pg["Attachment"].l} is made from the test body',
@@ -342,7 +342,7 @@ def test_attach_outside_any_step_raises() -> None:
 )
 def test_graft_recording_deep_copies_into_scenario() -> None:
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     with given(t'a {pg["Fixture recording"].l} with a nested child {pg["Step"].l}'):
         root = Step(phase='given', narration=_n('a shop'))
         root.children.append(Step(phase='given', narration=_n('with 3 items')))
@@ -388,13 +388,13 @@ def test_pop_step_protects_recording_root() -> None:
 
 def test_pop_step_with_empty_stack_returns_none() -> None:
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     assert collector.pop_step() is None
 
 
 def test_push_step_with_structured_narration() -> None:
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     parts: list[NarrationPart] = [
         NarrationLiteral(value='a '),
         CapturedValue(rendered='200', expression='cup_size'),
@@ -410,7 +410,7 @@ def test_push_step_with_structured_narration() -> None:
 
 def test_push_step_with_plain_narration_has_empty_parts() -> None:
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     collector.push_step('given', _n('plain'))
     collector.pop_step()
     scenario = collector.finish_scenario(status='passed')
@@ -430,7 +430,7 @@ def test_start_scenario_with_template_stores_structured_narration() -> None:
 
 def test_start_scenario_with_plain_str_has_empty_parts() -> None:
     collector = Collector()
-    collector.start_scenario('id', 'plain name', 'mod', [])
+    collector.start_scenario('id', 'plain name', ['mod'], [])
     collector.push_step('given', _n('a step'))
     collector.pop_step()
     scenario = collector.finish_scenario(status='passed')
@@ -440,14 +440,14 @@ def test_start_scenario_with_plain_str_has_empty_parts() -> None:
 
 def test_finish_scenario_records_skip_reason() -> None:
     c = Collector()
-    c.start_scenario(NodeId('t::x'), title='x', module='m', tags=[])
+    c.start_scenario(NodeId('t::x'), title='x', suite=['m'], tags=[])
     s = c.finish_scenario(status='skipped', reason='because')
     assert s.skip_reason == 'because'
 
 
 def test_finish_scenario_skip_reason_defaults_to_none() -> None:
     c = Collector()
-    c.start_scenario(NodeId('t::x'), title='x', module='m', tags=[])
+    c.start_scenario(NodeId('t::x'), title='x', suite=['m'], tags=[])
     s = c.finish_scenario(status='passed')
     assert s.skip_reason is None
 
@@ -456,12 +456,12 @@ def test_rerun_records_last_attempt() -> None:
     """A retried test documents its behavior once: the attempt that ended the
     run, with its status, error and steps."""
     c = Collector()
-    c.start_scenario(NodeId('t::x'), title='x', module='m', tags=[])
+    c.start_scenario(NodeId('t::x'), title='x', suite=['m'], tags=[])
     c.push_step('given', _n('first try'))
     c.pop_step()
     c.fail(NodeId('t::x'), _error('flaky'))
     c.finish_scenario(status='failed')
-    c.start_scenario(NodeId('t::x'), title='x', module='m', tags=[])
+    c.start_scenario(NodeId('t::x'), title='x', suite=['m'], tags=[])
     c.push_step('given', _n('second try'))
     c.pop_step()
     c.finish_scenario(status='passed')
@@ -474,7 +474,7 @@ def test_rerun_records_last_attempt() -> None:
 
 def test_an_error_outside_the_body_survives_finishing() -> None:
     c = Collector()
-    c.start_scenario(NodeId('t::x'), title='x', module='m', tags=[])
+    c.start_scenario(NodeId('t::x'), title='x', suite=['m'], tags=[])
     c.fail(NodeId('t::x'), _error('fixture boom'), status='error')
     s = c.finish_scenario(status='failed')
     assert s.status == 'error'
@@ -483,7 +483,7 @@ def test_an_error_outside_the_body_survives_finishing() -> None:
 
 def test_a_failed_scenario_stays_failed_under_a_later_error() -> None:
     c = Collector()
-    c.start_scenario(NodeId('t::x'), title='x', module='m', tags=[])
+    c.start_scenario(NodeId('t::x'), title='x', suite=['m'], tags=[])
     c.fail(NodeId('t::x'), _error('assert'))
     c.finish_scenario(status='failed')
     c.fail(NodeId('t::x'), _error('teardown'), status='error')
@@ -498,7 +498,7 @@ def test_start_scenario_stores_source() -> None:
     collector.start_scenario(
         scenario_id=NodeId('tests/test_x.py::test_y'),
         title='S',
-        module='m',
+        suite=['m'],
         tags=[],
         source=src,
     )
@@ -511,7 +511,7 @@ def test_start_scenario_source_defaults_to_none() -> None:
     collector.start_scenario(
         scenario_id=NodeId('t::y'),
         title='S',
-        module='m',
+        suite=['m'],
         tags=[],
     )
     scenario = collector.finish_scenario(status='passed')
@@ -520,7 +520,7 @@ def test_start_scenario_source_defaults_to_none() -> None:
 
 def test_fail_marks_a_finished_scenario_failed() -> None:
     collector = Collector()
-    collector.start_scenario(NodeId('test.py::test_x'), 'Test X', 'mod', [])
+    collector.start_scenario(NodeId('test.py::test_x'), 'Test X', ['mod'], [])
     recorded = collector.finish_scenario(status='passed')
     collector.fail(NodeId('test.py::test_x'), _error('teardown boom'))
     assert recorded.status == 'failed'
@@ -534,7 +534,7 @@ def test_fail_marks_a_finished_scenario_failed() -> None:
 def test_fail_keeps_an_existing_error() -> None:
     with given(t'a {pg["Scenario"].l} that already failed in its body'):
         collector = Collector()
-        collector.start_scenario(NodeId('test.py::test_x'), 'Test X', 'mod', [])
+        collector.start_scenario(NodeId('test.py::test_x'), 'Test X', ['mod'], [])
         collector.fail(NodeId('test.py::test_x'), _error('body boom'))
         recorded = collector.finish_scenario(status='failed')
     with when('its fixture then also fails in teardown'):
@@ -546,7 +546,7 @@ def test_fail_keeps_an_existing_error() -> None:
 
 def test_fail_drops_the_xfail_reason_of_a_scenario_it_turns_failed() -> None:
     collector = Collector()
-    collector.start_scenario(NodeId('test.py::test_x'), 'Test X', 'mod', [])
+    collector.start_scenario(NodeId('test.py::test_x'), 'Test X', ['mod'], [])
     recorded = collector.finish_scenario(status='xfailed', reason='planned')
     collector.fail(NodeId('test.py::test_x'), _error('teardown boom'))
     assert recorded.status == 'failed'
@@ -555,7 +555,7 @@ def test_fail_drops_the_xfail_reason_of_a_scenario_it_turns_failed() -> None:
 
 def test_fail_drops_the_skip_reason_of_a_scenario_it_turns_failed() -> None:
     collector = Collector()
-    collector.start_scenario(NodeId('test.py::test_x'), 'Test X', 'mod', [])
+    collector.start_scenario(NodeId('test.py::test_x'), 'Test X', ['mod'], [])
     recorded = collector.finish_scenario(status='skipped', reason='no network')
     collector.fail(NodeId('test.py::test_x'), _error('teardown boom'))
     assert recorded.status == 'failed'
@@ -564,7 +564,7 @@ def test_fail_drops_the_skip_reason_of_a_scenario_it_turns_failed() -> None:
 
 def test_fail_as_expected_turns_a_finished_passed_scenario_xfailed() -> None:
     collector = Collector()
-    collector.start_scenario(NodeId('test.py::test_x'), 'Test X', 'mod', [])
+    collector.start_scenario(NodeId('test.py::test_x'), 'Test X', ['mod'], [])
     recorded = collector.finish_scenario(status='passed')
     collector.fail_as_expected(
         NodeId('test.py::test_x'), _error('teardown boom'), 'planned'
@@ -577,7 +577,7 @@ def test_fail_as_expected_turns_a_finished_passed_scenario_xfailed() -> None:
 
 def test_fail_as_expected_keeps_the_first_error_and_reason() -> None:
     collector = Collector()
-    collector.start_scenario(NodeId('test.py::test_x'), 'Test X', 'mod', [])
+    collector.start_scenario(NodeId('test.py::test_x'), 'Test X', ['mod'], [])
     collector.fail(NodeId('test.py::test_x'), _error('body boom'))
     recorded = collector.finish_scenario(status='xfailed', reason='planned')
     collector.fail_as_expected(
@@ -593,7 +593,7 @@ def test_fail_as_expected_never_downgrades_a_failed_scenario() -> None:
     """A strict xpass fails the call; pytest rewrites the teardown error after
     it to an expected failure, but the run still fails on the call."""
     collector = Collector()
-    collector.start_scenario(NodeId('test.py::test_x'), 'Test X', 'mod', [])
+    collector.start_scenario(NodeId('test.py::test_x'), 'Test X', ['mod'], [])
     recorded = collector.finish_scenario(status='failed')
     collector.fail_as_expected(
         NodeId('test.py::test_x'), _error('teardown boom'), 'planned'
@@ -606,7 +606,7 @@ def test_fail_as_expected_drops_the_skip_reason_of_a_skipped_scenario() -> None:
     """A body that skips under an xfail mark, then a teardown that errors:
     pytest counts it xfailed, so the skip's reason no longer applies."""
     collector = Collector()
-    collector.start_scenario(NodeId('test.py::test_x'), 'Test X', 'mod', [])
+    collector.start_scenario(NodeId('test.py::test_x'), 'Test X', ['mod'], [])
     recorded = collector.finish_scenario(status='skipped', reason='no network')
     collector.fail_as_expected(
         NodeId('test.py::test_x'), _error('teardown boom'), 'planned'
@@ -624,7 +624,7 @@ def test_records_reports_only_recorded_node_ids() -> None:
     the plugin recorded nothing for never pays for a report it would discard."""
     with given(t'a {pg["Collector"].l} that recorded one {pg["Scenario"].l}'):
         collector = Collector()
-        collector.start_scenario(NodeId('test.py::test_x'), 'Test X', 'mod', [])
+        collector.start_scenario(NodeId('test.py::test_x'), 'Test X', ['mod'], [])
         collector.finish_scenario(status='passed')
     with when('the recorded and an unrecorded node ID are both asked about'):
         recorded = collector.records(NodeId('test.py::test_x'))
@@ -642,7 +642,7 @@ def test_records_reports_only_recorded_node_ids() -> None:
 def test_graft_given_annotation_appends_childless_given_step() -> None:
     collector = Collector()
     with given(t'an {pg["Active scenario"].l} is being recorded'):
-        collector.start_scenario('id', 'name', 'mod', [])
+        collector.start_scenario('id', 'name', ['mod'], [])
     with when(
         t'a {pg["Given annotation"].l} is {pg["Graft"]("grafted")} on its own',
         pins=adopt_pytest_given['graft'],
@@ -663,7 +663,7 @@ def test_graft_given_annotation_appends_childless_given_step() -> None:
 )
 def test_graft_recording_override_replaces_root_narration_keeps_children() -> None:
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     with given(t'a {pg["Fixture recording"].l} whose root has a label and a child'):
         root = Step(
             phase='given', narration=_n('original label'), fixture_name='machine'
@@ -705,7 +705,7 @@ def test_graft_given_annotation_without_scenario_is_refused() -> None:
 
 def test_graft_recording_without_override_is_unchanged() -> None:
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     recording = FixtureRecording(root=Step(phase='given', narration=_n('kept label')))
     collector.graft_recording(recording.root)
     scenario = collector.finish_scenario(status='passed')
@@ -718,7 +718,7 @@ def test_capture_step_source_defaults_off() -> None:
 
 def test_push_step_stores_source_when_given() -> None:
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     loc = SourceLocation(relpath='tests/t.py', line=3)
     step = collector.push_step('given', _n('a thing'), source=loc)
     assert step.source == loc
@@ -726,7 +726,7 @@ def test_push_step_stores_source_when_given() -> None:
 
 def test_push_step_source_defaults_to_none() -> None:
     collector = Collector()
-    collector.start_scenario('id', 'name', 'mod', [])
+    collector.start_scenario('id', 'name', ['mod'], [])
     step = collector.push_step('given', _n('a thing'))
     assert step.source is None
 
@@ -737,7 +737,7 @@ def _pin(story_id: str) -> Pin:
 
 def test_push_step_keeps_not_pinned_apart_from_pinned_to_nothing():
     collector = Collector()
-    collector.start_scenario('id', 'a', 'mod', [])
+    collector.start_scenario('id', 'a', ['mod'], [])
     collector.push_step('given', Narration(text='unpinned'))
     collector.pop_step()
     collector.push_step('given', Narration(text='opted out'), pins=())
@@ -778,7 +778,7 @@ def test_graft_override_pins_retell_only_the_root(override, expected):
         ],
     )
     collector = Collector()
-    collector.start_scenario('id', 'a', 'mod', [])
+    collector.start_scenario('id', 'a', ['mod'], [])
     collector.graft_recording(
         root, annotation=StepDescriptor('given', 'a room', pins=override)
     )
@@ -789,6 +789,6 @@ def test_graft_override_pins_retell_only_the_root(override, expected):
 
 def test_graft_given_annotation_records_its_pins():
     collector = Collector()
-    collector.start_scenario('id', 'a', 'mod', [])
+    collector.start_scenario('id', 'a', ['mod'], [])
     collector.graft_given_annotation(Narration(text='a room'), pins=(_pin('a'),))
     assert collector.finish_scenario(status='passed').steps[0].pins == (_pin('a'),)

@@ -1,7 +1,7 @@
 {
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/delta-v1.schema.json",
   "metadata": {
-    "timestamp": "2026-11-27T13:35:46.167393+00:00",
+    "timestamp": "2026-11-27T13:54:53.460799+00:00",
     "tools": [
       {
         "role": "builder",
@@ -13,7 +13,7 @@
     "before": {
       "metadata": {
         "project": "delta-example",
-        "timestamp": "2026-11-27T13:35:45.661005+00:00",
+        "timestamp": "2026-11-27T13:54:52.953739+00:00",
         "tools": [
           {
             "role": "language",
@@ -38,15 +38,17 @@
         "schema_version": 1
       },
       "label": "v1",
-      "modules": [
-        "test_delta_booking"
+      "suites": [
+        [
+          "test_delta_booking"
+        ]
       ],
       "report_file": "before.json"
     },
     "after": {
       "metadata": {
         "project": "delta-example",
-        "timestamp": "2026-11-27T13:35:45.958876+00:00",
+        "timestamp": "2026-11-27T13:54:53.256828+00:00",
         "tools": [
           {
             "role": "language",
@@ -71,8 +73,10 @@
         "schema_version": 1
       },
       "label": "v2",
-      "modules": [
-        "test_delta_booking"
+      "suites": [
+        [
+          "test_delta_booking"
+        ]
       ],
       "report_file": "after.json"
     },
@@ -88,7 +92,9 @@
           "text": "Guests check in at the front desk",
           "parts": []
         },
-        "module": "test_delta_booking",
+        "suite": [
+          "test_delta_booking"
+        ],
         "case_identity": null,
         "slug": "delta_booking/check_in",
         "tags": [
@@ -173,7 +179,9 @@
           "text": "Guests check in at the front desk",
           "parts": []
         },
-        "module": "test_delta_booking",
+        "suite": [
+          "test_delta_booking"
+        ],
         "case_identity": null,
         "slug": "delta_booking/check_in",
         "tags": [
@@ -364,7 +372,9 @@
           "text": "Cancelling a paid booking refunds it",
           "parts": []
         },
-        "module": "test_delta_booking",
+        "suite": [
+          "test_delta_booking"
+        ],
         "case_identity": null,
         "slug": "delta_booking/cancel_booking",
         "tags": [
@@ -485,7 +495,9 @@
           "text": "Cancelling a paid booking refunds it in full",
           "parts": []
         },
-        "module": "test_delta_booking",
+        "suite": [
+          "test_delta_booking"
+        ],
         "case_identity": null,
         "slug": "delta_booking/cancel_booking",
         "tags": [
@@ -670,7 +682,9 @@
           "text": "A walk-in guest gets the next free room",
           "parts": []
         },
-        "module": "test_delta_booking",
+        "suite": [
+          "test_delta_booking"
+        ],
         "case_identity": null,
         "slug": "delta_booking/walk_in",
         "tags": [
@@ -768,7 +782,9 @@
           "text": "A walk-in guest is offered the next free suite",
           "parts": []
         },
-        "module": "test_delta_booking",
+        "suite": [
+          "test_delta_booking"
+        ],
         "case_identity": null,
         "slug": "delta_booking/walk_in_booking",
         "tags": [
@@ -1041,7 +1057,9 @@
           "text": "Late check-out is refused when the next guest arrives early",
           "parts": []
         },
-        "module": "test_delta_booking",
+        "suite": [
+          "test_delta_booking"
+        ],
         "case_identity": null,
         "slug": "delta_booking/late_checkout",
         "tags": [],
@@ -1133,7 +1151,9 @@
           "text": "Returning guests get a loyalty discount on the invoice",
           "parts": []
         },
-        "module": "test_delta_booking",
+        "suite": [
+          "test_delta_booking"
+        ],
         "case_identity": null,
         "slug": "delta_booking/loyalty_discount",
         "tags": [],
@@ -1220,14 +1240,16 @@
           "text": "A declined payment leaves the booking pending",
           "parts": []
         },
-        "module": "test_delta_booking",
+        "suite": [
+          "test_delta_booking"
+        ],
         "case_identity": null,
         "slug": "delta_booking/payment_declined",
         "tags": [
           "error-handling"
         ],
         "status": "xfailed",
-        "duration_ms": 12,
+        "duration_ms": 13,
         "steps": [
           {
             "phase": "given",
@@ -1485,7 +1507,9 @@
           "text": "A declined payment leaves the booking pending",
           "parts": []
         },
-        "module": "test_delta_booking",
+        "suite": [
+          "test_delta_booking"
+        ],
         "case_identity": null,
         "slug": "delta_booking/payment_declined",
         "tags": [

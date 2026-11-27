@@ -17,9 +17,9 @@ To narrow the list down, the sidebar offers:
 
 - **Search**, which matches scenario titles and tags.
 - **Status** toggles, to show or hide the scenarios of each status.
-- **Browse by** Modules, Tags or, with a glossary, Terms: a tree of groups with their scenario counts, sorted by name or by count. Selecting a group filters the list to it. [Nested tags](guide/scenarios.md) form a tree, and selecting a heading shows all tags below it.
+- **Browse by** Suites, Tags or, with a glossary, Terms: a tree of groups with their scenario counts, sorted by name or by count. Selecting a group filters the list to it. A suite is a test module's dotted name, one tree level per part, and its chip and `#suite=` link join the parts with ` › ` (`tests › unit › test_billing`). [Nested tags](guide/scenarios.md) form a tree, and selecting a heading shows all tags below it.
 
-Each module, tag, term and story sentence filter shows as a chip above the list, where you can clear it on its own. Tag and term filters stack: a scenario must match all of them. Clicking a tag on a card filters by it as well.
+Each suite, tag, term and story sentence filter shows as a chip above the list, where you can clear it on its own. Tag and term filters stack: a scenario must match all of them. Clicking a tag on a card filters by it as well.
 
 In a [parametrized scenario](guide/parametrized.md), hover a column of the parameter table to highlight its placeholders in the steps. Hover a row to see the steps with that case's values filled in. Hover a [term ref](guide/glossary.md) to see the term's definition, and click it to open the term in the Glossary view.
 

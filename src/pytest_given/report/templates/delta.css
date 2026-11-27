@@ -32,18 +32,18 @@ body.delta span[data-subst] { color: var(--text-primary); font-weight: 700; }
 .delta del { text-decoration-color: var(--removed-line); }
 
 /* A change's colours, for what is marked with one to paint from: a row, a
-   term card, a Change pill, a module's mark, a step, a case, a tag or a term
+   term card, a Change pill, a suite's mark, a step, a case, a tag or a term
    form. Not a changed
    cell, whose mark is its tint alone: a changed case's ID keeps the row's
    colour for its glyph. A modified step is changed. */
-.delta :is(.scenario, .entry, .delta-change-pill, .delta-module-mark, .delta-step, tr, .attachment-badge, .scenario-tag, .use-chip)[data-change="added"] {
+.delta :is(.scenario, .entry, .delta-change-pill, .delta-suite-mark, .delta-step, tr, .attachment-badge, .scenario-tag, .use-chip)[data-change="added"] {
   --change-ink: var(--added-ink); --change-line: var(--added-line); --change-tint: var(--added-tint);
 }
-.delta :is(.scenario, .entry, .delta-change-pill, .delta-module-mark, .attachment-badge)[data-change="changed"],
+.delta :is(.scenario, .entry, .delta-change-pill, .delta-suite-mark, .attachment-badge)[data-change="changed"],
 .delta .delta-step[data-change="modified"] {
   --change-ink: var(--changed-ink); --change-line: var(--changed-line); --change-tint: var(--changed-tint);
 }
-.delta :is(.scenario, .entry, .delta-change-pill, .delta-module-mark, .delta-step, tr, .attachment-badge, .scenario-tag, .use-chip)[data-change="removed"] {
+.delta :is(.scenario, .entry, .delta-change-pill, .delta-suite-mark, .delta-step, tr, .attachment-badge, .scenario-tag, .use-chip)[data-change="removed"] {
   --change-ink: var(--removed-ink); --change-line: var(--removed-line); --change-tint: var(--removed-tint);
 }
 
@@ -177,7 +177,7 @@ body.delta span[data-subst] { color: var(--text-primary); font-weight: 700; }
 .delta-changed-in .delta-part-empty { color: var(--text-muted); cursor: default; }
 .delta-changed-in:disabled .kind-swatch,
 .delta-changed-in .delta-part-empty .kind-swatch { --kind-line: var(--border); }
-.delta-module-mark {
+.delta-suite-mark {
   font-weight: 700;
   font-size: var(--font-size-sm);
   padding-left: var(--space-xs);

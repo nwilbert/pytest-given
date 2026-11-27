@@ -157,7 +157,9 @@ def _side(report: ReportData, label: str | None, file: str | None) -> DeltaSide:
     return DeltaSide(
         metadata=report.metadata,
         label=label,
-        modules=tuple(dict.fromkeys(scenario.module for scenario in report.scenarios)),
+        suites=tuple(
+            dict.fromkeys(tuple(scenario.suite) for scenario in report.scenarios)
+        ),
         report_file=file,
     )
 

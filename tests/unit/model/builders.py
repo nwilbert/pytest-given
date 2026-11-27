@@ -124,7 +124,7 @@ def every_field_populated() -> ReportData:
         narration=Narration(
             text='A booking', parts=(NarrationLiteral(value='A booking'),)
         ),
-        module='t',
+        suite=['t'],
         slug='t.py::test_a',
         tags=['smoke'],
         status='failed',
@@ -324,8 +324,8 @@ def full_delta() -> DeltaData:
     )
     return DeltaData(
         metadata=DeltaMetadata(
-            before=DeltaSide(metadata=meta('aaa'), label='v1', modules=('m.a',)),
-            after=DeltaSide(metadata=meta('bbb'), modules=('m.a', 'm.b')),
+            before=DeltaSide(metadata=meta('aaa'), label='v1', suites=(('m', 'a'),)),
+            after=DeltaSide(metadata=meta('bbb'), suites=(('m', 'a'), ('m', 'b'))),
             tools=(Tool(role='builder', name='pytest-given', version='0.2.0'),),
             timestamp='2026-02-02T00:00:00+00:00',
             title='Coffee changes for v2',

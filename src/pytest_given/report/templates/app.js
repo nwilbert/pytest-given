@@ -119,7 +119,7 @@ function scenarioFromParam(value) {
 const NO_TERMS = '!no-terms';
 const NO_TAGS = '!untagged';
 
-// Sidebar width bounds, in CSS px. The floor is where a module row still fits
+// Sidebar width bounds, in CSS px. The floor is where a suite row still fits
 // a segment plus its count; the ceiling keeps the scenario column the wider of
 // the two. `aria-valuemin` / `aria-valuemax` on the handle repeat these.
 const SIDEBAR_MIN = 180;
@@ -133,10 +133,11 @@ const clampSidebar = w => Math.min(SIDEBAR_MAX, Math.max(SIDEBAR_MIN, Math.round
 // calls its `set`.
 const theme = window.__REPORT_THEME__;
 
-// Two browse axes are trees: modules split on '.', tags on '/'. A filter on
-// either selects its own key and everything below it — a package takes its
-// modules, `ticket` takes `ticket/ABC-123`.
-const MODULE_SEP = '.';
+// Two browse axes are trees: a suite's segments, and tags split on '/'. A
+// filter on either selects its own key and everything below it — `tests`
+// takes `tests › unit`, `ticket` takes `ticket/ABC-123`. A suite's key is its
+// segments joined as `model.SUITE_SEP` joins them, which no segment holds.
+const SUITE_SEP = ' › ';
 const TAG_SEP = '/';
 function underPrefix(key, filter, sep) {
   return key === filter || key.startsWith(filter + sep);
@@ -148,13 +149,13 @@ function prefixesOf(key, sep) {
   return parts.map((_, i) => parts.slice(0, i + 1).join(sep));
 }
 
-// Segments every module shares carry no information — `tests` above a suite
-// rooted there is a row and an indent that say nothing. Never eats a module's
-// last segment, or a lone module would render nameless. Tags get no such
-// stripping: a shared tag prefix is a heading the author wrote on purpose.
-function commonDepth(modules) {
-  if (!modules.length) return 0;
-  const split = modules.map(m => m.split(MODULE_SEP));
+// Segments every suite shares carry no information — `tests` above every
+// suite is a row and an indent that say nothing. Never eats a suite's last
+// segment, or a lone suite would render nameless. Tags get no such stripping:
+// a shared tag prefix is a heading the author wrote on purpose.
+function commonDepth(suites) {
+  if (!suites.length) return 0;
+  const split = suites;
   const first = split[0];
   let i = 0;
   while (i < first.length - 1
@@ -173,7 +174,8 @@ function reportApp() {
   const sentenceLabels = data.sentence_labels || {};
   const hasGlossary = glossaryTerms.length > 0;
   const expandableTermIds = new Set(data.expandable_term_ids || []);
-  const allModules = [...new Set(data.scenarios.map(s => s.module))];
+  const suiteKeys = new Map(data.scenarios.map(s => [s, s.suite.join(SUITE_SEP)]));
+  const allSuites = [...new Map(data.scenarios.map(s => [suiteKeys.get(s), s.suite])).values()];
   // Term id -> canonical display name, for the Terms browse axis.
   const termNames = {};
   for (const t of glossaryTerms) termNames[t.id] = t.canonical;
@@ -201,7 +203,7 @@ function reportApp() {
   const STATUSES = Object.keys(STATUS_LABELS);
   const statusFacet = shownFacet(STATUSES, data.scenarios, 'status');
   const { counts: statusCounts, present: statusesPresent, allShown: allStatusesShown } = statusFacet;
-  const moduleSkipDepth = commonDepth(allModules);
+  const suiteSkipDepth = commonDepth(allSuites);
   function termLabel(id) {
     if (id === NO_TERMS) return 'no terms';
     // Term ids are slugs ('markdown-glossary'); the report speaks canonical
@@ -220,10 +222,10 @@ function reportApp() {
   // shift every label as a filter hides the last branch.
   const reachOf = (keys, sep) => [...new Set(keys.flatMap(key => prefixesOf(key, sep)))];
   const axes = {
-    modules: {
-      sep: MODULE_SEP, skip: moduleSkipDepth, label: name => name,
-      reach: data.scenarios.map(s => prefixesOf(s.module, MODULE_SEP)),
-      nests: allModules.some(m => m.split(MODULE_SEP).length > moduleSkipDepth + 1),
+    suites: {
+      sep: SUITE_SEP, skip: suiteSkipDepth, label: name => name,
+      reach: data.scenarios.map(s => prefixesOf(suiteKeys.get(s), SUITE_SEP)),
+      nests: allSuites.some(segments => segments.length > suiteSkipDepth + 1),
     },
     tags: {
       sep: TAG_SEP, skip: 0, label: tagLabel,
@@ -238,7 +240,7 @@ function reportApp() {
   };
   // What a link may still filter on: every key a browse row selects.
   const knownTags = new Set(axes.tags.reach.flat());
-  const knownModules = new Set(axes.modules.reach.flat());
+  const knownSuites = new Set(axes.suites.reach.flat());
   // Closure variables, not state: writing one from inside a reactive effect
   // that also reads it would re-trigger that effect.
   let visibleCache = null;
@@ -260,10 +262,10 @@ function reportApp() {
   let copyMenuTrigger = null;
   return {
     search: '',
-    // Modules is the only axis every report has: a suite may carry no tags and
-    // no glossary, but every scenario has a module. So it leads the segments
+    // Suites is the only axis every report has: a run may carry no tags and
+    // no glossary, but every scenario has a suite. So it leads the segments
     // and opens by default, and no report can open on an empty browse tree.
-    view: 'modules',
+    view: 'suites',
     mainView: reportViews()[0],
     // How the browse tree orders its groups. Ephemeral like `view` above —
     // the hash carries filters, which change what you see, not the order.
@@ -293,7 +295,7 @@ function reportApp() {
     expandedTags: {},
     tagFilters: [],
     termFilters: [],
-    moduleFilter: null,
+    suiteFilter: null,
     // '<story id>:<sentence id>', set by the jump from a story sentence.
     // Single-select: every jump replaces the last, so a second one could
     // never be selected.
@@ -470,7 +472,7 @@ function reportApp() {
       // An em space: this lands in one x-text, so the gap has to be a character.
       const parts = this._summaryParts();
       if (parts.length) return parts.join('\u2003');
-      // Term/tag/module filters each have their own removable chip, so they
+      // Term/tag/suite filters each have their own removable chip, so they
       // are not repeated here — but they do suppress the unfiltered summary.
       return this._chipped() ? '' : this._unfilteredSummary();
     },
@@ -489,7 +491,7 @@ function reportApp() {
     },
     _chipped() {
       return this.termFilters.length || this.tagFilters.length
-        || this.moduleFilter || this.sentenceFilter;
+        || this.suiteFilter || this.sentenceFilter;
     },
     get formattedTimestamp() {
       const d = new Date(data.metadata.timestamp);
@@ -524,7 +526,7 @@ function reportApp() {
     _filterState() {
       return [
         ...STATUSES.map(s => this.shownStatuses[s]),
-        this.moduleFilter, this.sentenceFilter, this.search,
+        this.suiteFilter, this.sentenceFilter, this.search,
         this.tagFilters, this.termFilters,
       ];
     },
@@ -540,18 +542,18 @@ function reportApp() {
       return axes[this.view].nests;
     },
     // The selected keys on the current axis, as a list even for the
-    // single-select module axis, so the tree and its active check read one
+    // single-select suite axis, so the tree and its active check read one
     // shape.
     _activeFilters() {
       if (this.view === 'terms') return this.termFilters;
       if (this.view === 'tags') return this.tagFilters;
-      return this.moduleFilter ? [this.moduleFilter] : [];
+      return this.suiteFilter ? [this.suiteFilter] : [];
     },
     // A path tree, flattened depth-first into rows. A row is visible only
     // while every ancestor is expanded, so collapsing a node hides the
     // subtree without rebuilding it. `skip` drops leading segments from every
-    // row (module depth comes from every module in the report, not the
-    // filtered subset: selecting a package narrows the tree to it, and a
+    // row (suite depth comes from every suite in the report, not the
+    // filtered subset: selecting an outer suite narrows the tree to it, and a
     // prefix recomputed from that subset would strip the selected row itself
     // out of view); `filters` are the active prefix filters.
     _treeRows({ sep, skip, reach, label }, filters) {
@@ -563,10 +565,10 @@ function reportApp() {
       for (const id of Object.keys(counts)) {
         let node = root;
         const prefixes = prefixesOf(id, sep);
+        const names = id.split(sep);
         for (let i = skip; i < prefixes.length; i++) {
           const key = prefixes[i];
-          const name = key.slice(key.lastIndexOf(sep) + 1);
-          node = (node[key] || (node[key] = { __id: key, __name: name, __kids: {} })).__kids;
+          node = (node[key] || (node[key] = { __id: key, __name: names[i], __kids: {} })).__kids;
         }
       }
       const rows = [];
@@ -580,7 +582,7 @@ function reportApp() {
           if (visible) rows.push(row);
           // A node on the path to a selected one opens whether or not it was
           // expanded by hand, so the selected row is never stranded inside a
-          // collapsed ancestor — on a `#module=` or `#tag=` deep link there
+          // collapsed ancestor — on a `#suite=` or `#tag=` deep link there
           // was no chance to expand it, and after a click it must stay
           // visible to be clicked again.
           const onPath = filters.some(filter => filter.startsWith(row.id + sep));
@@ -609,15 +611,15 @@ function reportApp() {
     // haystack; `query` is the search box, lowercased once by the caller.
     _matchesFilters(s, index, query) {
       if (!this.shownStatuses[s.status]) return false;
-      // A scenario has exactly one module, so this axis is single-select. The
-      // filter is a path prefix, not an exact id: selecting a package in the
-      // browse tree takes everything under it.
-      if (this.moduleFilter && !underPrefix(s.module, this.moduleFilter, MODULE_SEP)) {
+      // A scenario has exactly one suite, so this axis is single-select. The
+      // filter is a path prefix, not an exact id: selecting an outer suite in
+      // the browse tree takes everything under it.
+      if (this.suiteFilter && !underPrefix(suiteKeys.get(s), this.suiteFilter, SUITE_SEP)) {
         return false;
       }
       // Tags and terms are set-valued, so several of them narrow with AND:
       // the scenario must carry every selected one, not any of them. A tag
-      // filter is a prefix like the module filter, met by any tag under it.
+      // filter is a prefix like the suite filter, met by any tag under it.
       for (const tag of this.tagFilters) {
         if (tag === NO_TAGS) {
           if (s.tags.length) return false;
@@ -750,7 +752,7 @@ function reportApp() {
     resetFilters() {
       this.tagFilters = [];
       this.termFilters = [];
-      this.moduleFilter = null;
+      this.suiteFilter = null;
       this.sentenceFilter = null;
       this.search = '';
       this.shownStatuses = allStatusesShown();
@@ -820,8 +822,8 @@ function reportApp() {
     removeTagFilter(tag) {
       this.tagFilters = this.tagFilters.filter(t => t !== tag);
     },
-    clearModuleFilter() {
-      this.moduleFilter = null;
+    clearSuiteFilter() {
+      this.suiteFilter = null;
     },
     termLabel,
     tagLabel,
@@ -841,7 +843,7 @@ function reportApp() {
       } else if (this.view === 'tags') {
         this.filterByTag(group.id);
       } else {
-        this.moduleFilter = selecting ? group.id : null;
+        this.suiteFilter = selecting ? group.id : null;
       }
       // Selecting a package or tag prefix opens it as well: the click that
       // narrows to one is nearly always the one that wants to see what is in
@@ -858,7 +860,7 @@ function reportApp() {
       if (this.tagFilters.includes(tag)) {
         this.tagFilters = this.tagFilters.filter(t => t !== tag);
       } else {
-        // One active node per path, as in the module tree: `ticket` AND
+        // One active node per path, as in the suite tree: `ticket` AND
         // `ticket/CS-42` is just `ticket/CS-42`, so selecting an ancestor
         // widens to it and selecting a descendant narrows to it.
         const related = other => underPrefix(other, tag, TAG_SEP) || underPrefix(tag, other, TAG_SEP);
@@ -1086,7 +1088,7 @@ function reportApp() {
       // spam); discrete navigations and filters push a back-able one. All
       // writes are suppressed while state is being applied FROM the hash.
       this.$watch('search', () => { if (!this._suppressHashWrite) this._writeHash('replace'); });
-      ['tagFilters', 'termFilters', 'moduleFilter', 'sentenceFilter', 'shownStatuses', 'sectionFilters'].forEach(key => {
+      ['tagFilters', 'termFilters', 'suiteFilter', 'sentenceFilter', 'shownStatuses', 'sectionFilters'].forEach(key => {
         this.$watch(key, () => { if (!this._suppressHashWrite) this._writeHash('push'); });
       });
       ['mainView', 'selectedStory'].forEach(key => {
@@ -1302,7 +1304,7 @@ function reportApp() {
       // One parameter per selected key, not a joined list: a tag is free text
       // and may itself hold any separator.
       this.tagFilters = keep('tag', params.getAll('tag').filter(Boolean), tag => knownTags.has(tag));
-      this.moduleFilter = keep('module', first('module'), m => knownModules.has(m))[0] ?? null;
+      this.suiteFilter = keep('suite', first('suite'), m => knownSuites.has(m))[0] ?? null;
       this.termFilters = keep('glossary term', params.getAll('term-filter').filter(Boolean),
         id => id === NO_TERMS || Object.hasOwn(termNames, id));
       this.sentenceFilter = keep('story sentence', first('sentence-filter'),
@@ -1330,7 +1332,7 @@ function reportApp() {
       // must not yank the sidebar out from under the reader.
       if (this.termFilters.length && hasGlossary) this.view = 'terms';
       else if (this.tagFilters.length) this.view = 'tags';
-      else if (this.moduleFilter) this.view = 'modules';
+      else if (this.suiteFilter) this.view = 'suites';
       const target = this._scenarioTarget(params);
       if (target && !target.id) stale.push({ kind: 'scenario', value: target.value });
       const targetTerm = params.get('term');
@@ -1372,7 +1374,7 @@ function reportApp() {
       if (this.mainView !== reportViews()[0]) params.set('view', this.mainView);
       if (this.mainView === 'stories' && this.selectedStory) params.set('story', this.selectedStory);
       for (const tag of this.tagFilters) params.append('tag', tag);
-      if (this.moduleFilter) params.set('module', this.moduleFilter);
+      if (this.suiteFilter) params.set('suite', this.suiteFilter);
       for (const termId of this.termFilters) params.append('term-filter', termId);
       if (this.sentenceFilter) params.set('sentence-filter', this.sentenceFilter);
       for (const key of this.sectionFilters) params.append('section', key);

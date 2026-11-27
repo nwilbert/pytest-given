@@ -45,7 +45,7 @@ Both must come from full runs: a scenario that a partial run left out reads as r
 These are rename candidates:
 
 - every suggested match, in the delta JSON's `.suggestions[]`: each is a rename-log entry (`table`, `old`, `new`, `cases`) to copy into `given-renames.toml` as it is once you confirm it
-- a removed scenario and an added one in the same module, or in a module split off from it
+- a removed scenario and an added one in the same suite, or in a suite split off from it
 - a removed term and an added one of the same kind, or one of them kindless
 - a removed case and an added case of a paired scenario, whose generated case IDs differ
 

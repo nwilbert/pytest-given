@@ -38,34 +38,161 @@
         "schema_version": 1
       },
       "label": "v0.5.2",
-      "modules": [
-        "tests.integration.test_cli",
-        "tests.integration.test_cli_citations",
-        "tests.integration.test_plugin",
-        "tests.integration.test_plugin_file_glossary",
-        "tests.integration.test_plugin_lint",
-        "tests.integration.test_skills_cli",
-        "tests.unit.capture.test_collector",
-        "tests.unit.capture.test_file_glossary",
-        "tests.unit.capture.test_glossary",
-        "tests.unit.capture.test_kind_inference",
-        "tests.unit.capture.test_markdown_glossary",
-        "tests.unit.capture.test_step_descriptor",
-        "tests.unit.capture.test_story",
-        "tests.unit.capture.test_template",
-        "tests.unit.citations.test_check",
-        "tests.unit.lint.test_ast_rules",
-        "tests.unit.lint.test_runtime_rules",
-        "tests.unit.report.test_coverage",
-        "tests.unit.report.test_glossary_view",
-        "tests.unit.report.test_html_renderer",
-        "tests.unit.report.test_inline_markdown",
-        "tests.unit.report.test_md_renderer",
-        "tests.unit.report.test_sinks",
-        "tests.unit.report.test_source_link",
-        "tests.unit.report.test_story_view",
-        "tests.unit.test_grouping",
-        "tests.unit.test_percase"
+      "suites": [
+        [
+          "tests",
+          "integration",
+          "test_cli"
+        ],
+        [
+          "tests",
+          "integration",
+          "test_cli_citations"
+        ],
+        [
+          "tests",
+          "integration",
+          "test_plugin"
+        ],
+        [
+          "tests",
+          "integration",
+          "test_plugin_file_glossary"
+        ],
+        [
+          "tests",
+          "integration",
+          "test_plugin_lint"
+        ],
+        [
+          "tests",
+          "integration",
+          "test_skills_cli"
+        ],
+        [
+          "tests",
+          "unit",
+          "capture",
+          "test_collector"
+        ],
+        [
+          "tests",
+          "unit",
+          "capture",
+          "test_file_glossary"
+        ],
+        [
+          "tests",
+          "unit",
+          "capture",
+          "test_glossary"
+        ],
+        [
+          "tests",
+          "unit",
+          "capture",
+          "test_kind_inference"
+        ],
+        [
+          "tests",
+          "unit",
+          "capture",
+          "test_markdown_glossary"
+        ],
+        [
+          "tests",
+          "unit",
+          "capture",
+          "test_step_descriptor"
+        ],
+        [
+          "tests",
+          "unit",
+          "capture",
+          "test_story"
+        ],
+        [
+          "tests",
+          "unit",
+          "capture",
+          "test_template"
+        ],
+        [
+          "tests",
+          "unit",
+          "citations",
+          "test_check"
+        ],
+        [
+          "tests",
+          "unit",
+          "lint",
+          "test_ast_rules"
+        ],
+        [
+          "tests",
+          "unit",
+          "lint",
+          "test_runtime_rules"
+        ],
+        [
+          "tests",
+          "unit",
+          "report",
+          "test_coverage"
+        ],
+        [
+          "tests",
+          "unit",
+          "report",
+          "test_glossary_view"
+        ],
+        [
+          "tests",
+          "unit",
+          "report",
+          "test_html_renderer"
+        ],
+        [
+          "tests",
+          "unit",
+          "report",
+          "test_inline_markdown"
+        ],
+        [
+          "tests",
+          "unit",
+          "report",
+          "test_md_renderer"
+        ],
+        [
+          "tests",
+          "unit",
+          "report",
+          "test_sinks"
+        ],
+        [
+          "tests",
+          "unit",
+          "report",
+          "test_source_link"
+        ],
+        [
+          "tests",
+          "unit",
+          "report",
+          "test_story_view"
+        ],
+        [
+          "tests",
+          "unit",
+          "test_grouping"
+        ],
+        [
+          "tests",
+          "unit",
+          "test_percase"
+        ]
       ],
       "report_file": "before.json"
     },
@@ -97,36 +224,174 @@
         "schema_version": 1
       },
       "label": "v0.6.0",
-      "modules": [
-        "tests.integration.test_cli",
-        "tests.integration.test_cli_citations",
-        "tests.integration.test_cli_skills",
-        "tests.integration.test_plugin",
-        "tests.integration.test_plugin_file_glossary",
-        "tests.integration.test_plugin_lint",
-        "tests.integration.test_plugin_xdist",
-        "tests.unit.capture.test_collector",
-        "tests.unit.capture.test_definition_refs",
-        "tests.unit.capture.test_file_glossary",
-        "tests.unit.capture.test_glossary",
-        "tests.unit.capture.test_kind_inference",
-        "tests.unit.capture.test_markdown_glossary",
-        "tests.unit.capture.test_step_descriptor",
-        "tests.unit.capture.test_story",
-        "tests.unit.capture.test_template",
-        "tests.unit.citations.test_check",
-        "tests.unit.grouping.test_grouping",
-        "tests.unit.grouping.test_percase",
-        "tests.unit.lint.test_ast_rules",
-        "tests.unit.lint.test_runtime_rules",
-        "tests.unit.report.test_coverage",
-        "tests.unit.report.test_glossary_view",
-        "tests.unit.report.test_html_renderer",
-        "tests.unit.report.test_md_renderer",
-        "tests.unit.report.test_sinks",
-        "tests.unit.report.test_source_link",
-        "tests.unit.report.test_story_view",
-        "tests.unit.report.test_title_spans"
+      "suites": [
+        [
+          "tests",
+          "integration",
+          "test_cli"
+        ],
+        [
+          "tests",
+          "integration",
+          "test_cli_citations"
+        ],
+        [
+          "tests",
+          "integration",
+          "test_cli_skills"
+        ],
+        [
+          "tests",
+          "integration",
+          "test_plugin"
+        ],
+        [
+          "tests",
+          "integration",
+          "test_plugin_file_glossary"
+        ],
+        [
+          "tests",
+          "integration",
+          "test_plugin_lint"
+        ],
+        [
+          "tests",
+          "integration",
+          "test_plugin_xdist"
+        ],
+        [
+          "tests",
+          "unit",
+          "capture",
+          "test_collector"
+        ],
+        [
+          "tests",
+          "unit",
+          "capture",
+          "test_definition_refs"
+        ],
+        [
+          "tests",
+          "unit",
+          "capture",
+          "test_file_glossary"
+        ],
+        [
+          "tests",
+          "unit",
+          "capture",
+          "test_glossary"
+        ],
+        [
+          "tests",
+          "unit",
+          "capture",
+          "test_kind_inference"
+        ],
+        [
+          "tests",
+          "unit",
+          "capture",
+          "test_markdown_glossary"
+        ],
+        [
+          "tests",
+          "unit",
+          "capture",
+          "test_step_descriptor"
+        ],
+        [
+          "tests",
+          "unit",
+          "capture",
+          "test_story"
+        ],
+        [
+          "tests",
+          "unit",
+          "capture",
+          "test_template"
+        ],
+        [
+          "tests",
+          "unit",
+          "citations",
+          "test_check"
+        ],
+        [
+          "tests",
+          "unit",
+          "grouping",
+          "test_grouping"
+        ],
+        [
+          "tests",
+          "unit",
+          "grouping",
+          "test_percase"
+        ],
+        [
+          "tests",
+          "unit",
+          "lint",
+          "test_ast_rules"
+        ],
+        [
+          "tests",
+          "unit",
+          "lint",
+          "test_runtime_rules"
+        ],
+        [
+          "tests",
+          "unit",
+          "report",
+          "test_coverage"
+        ],
+        [
+          "tests",
+          "unit",
+          "report",
+          "test_glossary_view"
+        ],
+        [
+          "tests",
+          "unit",
+          "report",
+          "test_html_renderer"
+        ],
+        [
+          "tests",
+          "unit",
+          "report",
+          "test_md_renderer"
+        ],
+        [
+          "tests",
+          "unit",
+          "report",
+          "test_sinks"
+        ],
+        [
+          "tests",
+          "unit",
+          "report",
+          "test_source_link"
+        ],
+        [
+          "tests",
+          "unit",
+          "report",
+          "test_story_view"
+        ],
+        [
+          "tests",
+          "unit",
+          "report",
+          "test_title_spans"
+        ]
       ],
       "report_file": "after.json"
     },
@@ -151,7 +416,11 @@
             }
           ]
         },
-        "module": "tests.integration.test_cli",
+        "suite": [
+          "tests",
+          "integration",
+          "test_cli"
+        ],
         "case_identity": null,
         "slug": "cli/cli_glossary_only_renders_just_the_glossary",
         "tags": [],
@@ -296,7 +565,11 @@
             }
           ]
         },
-        "module": "tests.integration.test_cli_citations",
+        "suite": [
+          "tests",
+          "integration",
+          "test_cli_citations"
+        ],
         "case_identity": null,
         "slug": "cli_citations/the_citations_exit_code_says_whether_a_finding_remains",
         "tags": [
@@ -592,7 +865,11 @@
             }
           ]
         },
-        "module": "tests.integration.test_cli_citations",
+        "suite": [
+          "tests",
+          "integration",
+          "test_cli_citations"
+        ],
         "case_identity": null,
         "slug": "cli_citations/the_citations_exit_code_says_whether_a_finding_remains",
         "tags": [
@@ -1106,7 +1383,11 @@
             }
           ]
         },
-        "module": "tests.integration.test_plugin",
+        "suite": [
+          "tests",
+          "integration",
+          "test_plugin"
+        ],
         "case_identity": null,
         "slug": "plugin/the_report_lists_scenarios_by_file_and_line",
         "tags": [
@@ -1209,7 +1490,11 @@
             }
           ]
         },
-        "module": "tests.integration.test_plugin",
+        "suite": [
+          "tests",
+          "integration",
+          "test_plugin"
+        ],
         "case_identity": null,
         "slug": "plugin/the_report_stores_a_definition_as_written_with_its_refs_as_parts",
         "tags": [
@@ -1357,7 +1642,11 @@
             }
           ]
         },
-        "module": "tests.integration.test_plugin",
+        "suite": [
+          "tests",
+          "integration",
+          "test_plugin"
+        ],
         "case_identity": null,
         "slug": "plugin/glossary_in_a_test_module_is_discovered_without_a_story",
         "tags": [],
@@ -1476,7 +1765,11 @@
             }
           ]
         },
-        "module": "tests.integration.test_plugin",
+        "suite": [
+          "tests",
+          "integration",
+          "test_plugin"
+        ],
         "case_identity": null,
         "slug": "plugin/a_glossary_constructed_in_a_test_does_not_count",
         "tags": [],
@@ -1581,7 +1874,11 @@
             }
           ]
         },
-        "module": "tests.integration.test_plugin",
+        "suite": [
+          "tests",
+          "integration",
+          "test_plugin"
+        ],
         "case_identity": null,
         "slug": "plugin/two_glossaries_raise_naming_where_each_was_constructed",
         "tags": [
@@ -1702,7 +1999,11 @@
             }
           ]
         },
-        "module": "tests.integration.test_plugin",
+        "suite": [
+          "tests",
+          "integration",
+          "test_plugin"
+        ],
         "case_identity": null,
         "slug": "plugin/a_report_or_lint_under_xdist_fails_before_the_suite_runs",
         "tags": [
@@ -1919,7 +2220,11 @@
             }
           ]
         },
-        "module": "tests.integration.test_plugin",
+        "suite": [
+          "tests",
+          "integration",
+          "test_plugin"
+        ],
         "case_identity": null,
         "slug": "plugin/a_boolean_column_reads_as_phrases_in_the_step",
         "tags": [
@@ -2089,7 +2394,11 @@
             }
           ]
         },
-        "module": "tests.integration.test_plugin",
+        "suite": [
+          "tests",
+          "integration",
+          "test_plugin"
+        ],
         "case_identity": null,
         "slug": "plugin/a_phrase_spec_on_a_non_boolean_value_fails_the_case",
         "tags": [
@@ -2236,7 +2545,11 @@
             }
           ]
         },
-        "module": "tests.integration.test_plugin",
+        "suite": [
+          "tests",
+          "integration",
+          "test_plugin"
+        ],
         "case_identity": null,
         "slug": "plugin/a_template_phrase_spec_on_a_non_boolean_value_fails_the_run",
         "tags": [
@@ -2372,7 +2685,11 @@
             }
           ]
         },
-        "module": "tests.integration.test_plugin_file_glossary",
+        "suite": [
+          "tests",
+          "integration",
+          "test_plugin_file_glossary"
+        ],
         "case_identity": null,
         "slug": "plugin_file_glossary/saved_json_rerenders_sections_and_avoid",
         "tags": [
@@ -2580,7 +2897,11 @@
             }
           ]
         },
-        "module": "tests.integration.test_plugin_xdist",
+        "suite": [
+          "tests",
+          "integration",
+          "test_plugin_xdist"
+        ],
         "case_identity": null,
         "slug": "plugin_xdist/a_report_or_lint_under_xdist_runs_on_loadfile",
         "tags": [
@@ -2733,7 +3054,11 @@
             }
           ]
         },
-        "module": "tests.integration.test_plugin_xdist",
+        "suite": [
+          "tests",
+          "integration",
+          "test_plugin_xdist"
+        ],
         "case_identity": null,
         "slug": "plugin_xdist/a_report_or_lint_under_another_dist_stops",
         "tags": [
@@ -2890,7 +3215,11 @@
             }
           ]
         },
-        "module": "tests.integration.test_plugin_xdist",
+        "suite": [
+          "tests",
+          "integration",
+          "test_plugin_xdist"
+        ],
         "case_identity": null,
         "slug": "plugin_xdist/an_xdist_run_reports_and_lints_like_a_serial_one",
         "tags": [
@@ -3015,7 +3344,12 @@
             }
           ]
         },
-        "module": "tests.unit.capture.test_definition_refs",
+        "suite": [
+          "tests",
+          "unit",
+          "capture",
+          "test_definition_refs"
+        ],
         "case_identity": null,
         "slug": "definition_refs/a_definition_ref_names_its_term_by_canonical_name_or_s_form",
         "tags": [
@@ -3132,7 +3466,12 @@
             }
           ]
         },
-        "module": "tests.unit.capture.test_file_glossary",
+        "suite": [
+          "tests",
+          "unit",
+          "capture",
+          "test_file_glossary"
+        ],
         "case_identity": null,
         "slug": "file_glossary/duplicate_rows_collapse_only_when_identical",
         "tags": [
@@ -3309,7 +3648,12 @@
             }
           ]
         },
-        "module": "tests.unit.capture.test_file_glossary",
+        "suite": [
+          "tests",
+          "unit",
+          "capture",
+          "test_file_glossary"
+        ],
         "case_identity": null,
         "slug": "file_glossary/duplicate_rows_collapse_only_when_identical",
         "tags": [
@@ -3668,7 +4012,12 @@
             }
           ]
         },
-        "module": "tests.unit.capture.test_file_glossary",
+        "suite": [
+          "tests",
+          "unit",
+          "capture",
+          "test_file_glossary"
+        ],
         "case_identity": null,
         "slug": "file_glossary/section_from_nearest_heading",
         "tags": [
@@ -3781,7 +4130,12 @@
             }
           ]
         },
-        "module": "tests.unit.capture.test_file_glossary",
+        "suite": [
+          "tests",
+          "unit",
+          "capture",
+          "test_file_glossary"
+        ],
         "case_identity": null,
         "slug": "file_glossary/exact_repeat_in_other_section_raises",
         "tags": [
@@ -3880,7 +4234,12 @@
             }
           ]
         },
-        "module": "tests.unit.capture.test_file_glossary",
+        "suite": [
+          "tests",
+          "unit",
+          "capture",
+          "test_file_glossary"
+        ],
         "case_identity": null,
         "slug": "file_glossary/paragraph_glossary_reads_term_paragraphs",
         "tags": [
@@ -4037,7 +4396,12 @@
             }
           ]
         },
-        "module": "tests.unit.capture.test_glossary",
+        "suite": [
+          "tests",
+          "unit",
+          "capture",
+          "test_glossary"
+        ],
         "case_identity": null,
         "slug": "glossary/re_registering_a_term_is_idempotent_only_with_matching_fields",
         "tags": [
@@ -4193,7 +4557,12 @@
             }
           ]
         },
-        "module": "tests.unit.capture.test_glossary",
+        "suite": [
+          "tests",
+          "unit",
+          "capture",
+          "test_glossary"
+        ],
         "case_identity": null,
         "slug": "glossary/re_registering_a_term_is_idempotent_only_with_matching_fields",
         "tags": [
@@ -4501,7 +4870,12 @@
             }
           ]
         },
-        "module": "tests.unit.capture.test_glossary",
+        "suite": [
+          "tests",
+          "unit",
+          "capture",
+          "test_glossary"
+        ],
         "case_identity": null,
         "slug": "glossary/section_terms_carry_it",
         "tags": [
@@ -4630,7 +5004,12 @@
             }
           ]
         },
-        "module": "tests.unit.capture.test_story",
+        "suite": [
+          "tests",
+          "unit",
+          "capture",
+          "test_story"
+        ],
         "case_identity": null,
         "slug": "story/story_rejects_two_glossaries",
         "tags": [
@@ -4760,7 +5139,12 @@
             }
           ]
         },
-        "module": "tests.unit.capture.test_template",
+        "suite": [
+          "tests",
+          "unit",
+          "capture",
+          "test_template"
+        ],
         "case_identity": null,
         "slug": "template/template_refuses_identical_phrases_with_no_value_bound",
         "tags": [
@@ -4845,7 +5229,12 @@
             }
           ]
         },
-        "module": "tests.unit.citations.test_check",
+        "suite": [
+          "tests",
+          "unit",
+          "citations",
+          "test_check"
+        ],
         "case_identity": null,
         "slug": "check/covering_keeps_the_links_that_may_cite_the_scenario",
         "tags": [
@@ -5100,7 +5489,12 @@
             }
           ]
         },
-        "module": "tests.unit.citations.test_check",
+        "suite": [
+          "tests",
+          "unit",
+          "citations",
+          "test_check"
+        ],
         "case_identity": null,
         "slug": "check/covering_keeps_the_links_that_may_cite_the_scenario",
         "tags": [
@@ -5580,7 +5974,12 @@
             }
           ]
         },
-        "module": "tests.unit.citations.test_check",
+        "suite": [
+          "tests",
+          "unit",
+          "citations",
+          "test_check"
+        ],
         "case_identity": null,
         "slug": "check/a_term_citation_rolls_up_the_scenarios_that_reference_it",
         "tags": [
@@ -5746,7 +6145,12 @@
             }
           ]
         },
-        "module": "tests.unit.citations.test_check",
+        "suite": [
+          "tests",
+          "unit",
+          "citations",
+          "test_check"
+        ],
         "case_identity": null,
         "slug": "check/a_term_no_scenario_references_reads_as_having_no_scenarios",
         "tags": [
@@ -5915,7 +6319,12 @@
             }
           ]
         },
-        "module": "tests.unit.citations.test_check",
+        "suite": [
+          "tests",
+          "unit",
+          "citations",
+          "test_check"
+        ],
         "case_identity": null,
         "slug": "check/a_term_missing_from_the_report_is_a_finding",
         "tags": [
@@ -6070,7 +6479,12 @@
             }
           ]
         },
-        "module": "tests.unit.citations.test_check",
+        "suite": [
+          "tests",
+          "unit",
+          "citations",
+          "test_check"
+        ],
         "case_identity": null,
         "slug": "check/update_writes_a_defining_citations_body",
         "tags": [
@@ -6215,7 +6629,12 @@
             }
           ]
         },
-        "module": "tests.unit.citations.test_check",
+        "suite": [
+          "tests",
+          "unit",
+          "citations",
+          "test_check"
+        ],
         "case_identity": null,
         "slug": "check/an_undefined_terms_defining_citation_has_an_empty_body",
         "tags": [
@@ -6382,7 +6801,12 @@
             }
           ]
         },
-        "module": "tests.unit.citations.test_check",
+        "suite": [
+          "tests",
+          "unit",
+          "citations",
+          "test_check"
+        ],
         "case_identity": null,
         "slug": "check/a_defining_citations_body_shows_the_definition_as_the_report_does",
         "tags": [
@@ -6538,7 +6962,12 @@
             }
           ]
         },
-        "module": "tests.unit.citations.test_check",
+        "suite": [
+          "tests",
+          "unit",
+          "citations",
+          "test_check"
+        ],
         "case_identity": null,
         "slug": "check/covering_keeps_a_term_citation_that_counts_the_scenario",
         "tags": [
@@ -6676,7 +7105,12 @@
             }
           ]
         },
-        "module": "tests.unit.citations.test_check",
+        "suite": [
+          "tests",
+          "unit",
+          "citations",
+          "test_check"
+        ],
         "case_identity": null,
         "slug": "check/a_failed_scenario_using_a_term_fails_its_citation",
         "tags": [
@@ -6834,7 +7268,11 @@
             }
           ]
         },
-        "module": "tests.unit.test_grouping",
+        "suite": [
+          "tests",
+          "unit",
+          "test_grouping"
+        ],
         "case_identity": null,
         "slug": "grouping/group_parametrized_keeps_source_order",
         "tags": [
@@ -6951,7 +7389,12 @@
             }
           ]
         },
-        "module": "tests.unit.grouping.test_grouping",
+        "suite": [
+          "tests",
+          "unit",
+          "grouping",
+          "test_grouping"
+        ],
         "case_identity": null,
         "slug": "grouping/group_parametrized_keeps_source_order",
         "tags": [
@@ -7162,7 +7605,11 @@
             }
           ]
         },
-        "module": "tests.unit.test_grouping",
+        "suite": [
+          "tests",
+          "unit",
+          "test_grouping"
+        ],
         "case_identity": null,
         "slug": "grouping/a_failed_case_is_not_held_to_steps_it_does_not_share",
         "tags": [
@@ -7342,7 +7789,12 @@
             }
           ]
         },
-        "module": "tests.unit.grouping.test_grouping",
+        "suite": [
+          "tests",
+          "unit",
+          "grouping",
+          "test_grouping"
+        ],
         "case_identity": null,
         "slug": "grouping/a_failed_case_is_not_held_to_steps_it_does_not_share",
         "tags": [
@@ -7691,7 +8143,12 @@
             }
           ]
         },
-        "module": "tests.unit.grouping.test_grouping",
+        "suite": [
+          "tests",
+          "unit",
+          "grouping",
+          "test_grouping"
+        ],
         "case_identity": null,
         "slug": "grouping/slots_with_different_phrases_share_the_param_column",
         "tags": [
@@ -7814,7 +8271,12 @@
             }
           ]
         },
-        "module": "tests.unit.grouping.test_grouping",
+        "suite": [
+          "tests",
+          "unit",
+          "grouping",
+          "test_grouping"
+        ],
         "case_identity": null,
         "slug": "grouping/a_varying_boolean_local_becomes_a_derived_column_of_booleans",
         "tags": [
@@ -7952,7 +8414,12 @@
             }
           ]
         },
-        "module": "tests.unit.grouping.test_grouping",
+        "suite": [
+          "tests",
+          "unit",
+          "grouping",
+          "test_grouping"
+        ],
         "case_identity": null,
         "slug": "grouping/slots_wording_one_varying_local_share_its_derived_column",
         "tags": [
@@ -8083,7 +8550,12 @@
             }
           ]
         },
-        "module": "tests.unit.lint.test_runtime_rules",
+        "suite": [
+          "tests",
+          "unit",
+          "lint",
+          "test_runtime_rules"
+        ],
         "case_identity": null,
         "slug": "runtime_rules/unresolved_definition_ref_flags_a_bold_span_naming_no_term",
         "tags": [
@@ -8234,7 +8706,12 @@
             }
           ]
         },
-        "module": "tests.unit.lint.test_runtime_rules",
+        "suite": [
+          "tests",
+          "unit",
+          "lint",
+          "test_runtime_rules"
+        ],
         "case_identity": null,
         "slug": "runtime_rules/plain_text_finding",
         "tags": [
@@ -8409,7 +8886,12 @@
             }
           ]
         },
-        "module": "tests.unit.report.test_coverage",
+        "suite": [
+          "tests",
+          "unit",
+          "report",
+          "test_coverage"
+        ],
         "case_identity": null,
         "slug": "coverage/a_sentence_is_covered_by_one_step_never_by_several_together",
         "tags": [],
@@ -8628,7 +9110,12 @@
             }
           ]
         },
-        "module": "tests.unit.report.test_coverage",
+        "suite": [
+          "tests",
+          "unit",
+          "report",
+          "test_coverage"
+        ],
         "case_identity": null,
         "slug": "coverage/a_sentence_is_covered_by_one_step_never_by_several_together",
         "tags": [],
@@ -9000,7 +9487,12 @@
             }
           ]
         },
-        "module": "tests.unit.report.test_coverage",
+        "suite": [
+          "tests",
+          "unit",
+          "report",
+          "test_coverage"
+        ],
         "case_identity": null,
         "slug": "coverage/coverage_eligibility_needs_two_distinct_terms",
         "tags": [],
@@ -9183,7 +9675,12 @@
             }
           ]
         },
-        "module": "tests.unit.report.test_coverage",
+        "suite": [
+          "tests",
+          "unit",
+          "report",
+          "test_coverage"
+        ],
         "case_identity": null,
         "slug": "coverage/coverage_eligibility_needs_two_distinct_terms",
         "tags": [],
@@ -9479,7 +9976,12 @@
             }
           ]
         },
-        "module": "tests.unit.report.test_glossary_view",
+        "suite": [
+          "tests",
+          "unit",
+          "report",
+          "test_glossary_view"
+        ],
         "case_identity": null,
         "slug": "glossary_view/build_glossary_aggregations_collects_instances_and_forms",
         "tags": [],
@@ -9644,7 +10146,12 @@
             }
           ]
         },
-        "module": "tests.unit.report.test_glossary_view",
+        "suite": [
+          "tests",
+          "unit",
+          "report",
+          "test_glossary_view"
+        ],
         "case_identity": null,
         "slug": "glossary_view/build_glossary_aggregations_collects_instances_and_forms",
         "tags": [],
@@ -10006,7 +10513,12 @@
             }
           ]
         },
-        "module": "tests.unit.report.test_html_renderer",
+        "suite": [
+          "tests",
+          "unit",
+          "report",
+          "test_html_renderer"
+        ],
         "case_identity": null,
         "slug": "html_renderer/the_glossary_tab_renders_each_definition_ref_as_a_term_ref",
         "tags": [
@@ -10127,7 +10639,12 @@
             }
           ]
         },
-        "module": "tests.unit.report.test_html_renderer",
+        "suite": [
+          "tests",
+          "unit",
+          "report",
+          "test_html_renderer"
+        ],
         "case_identity": null,
         "slug": "html_renderer/a_report_without_scenarios_opens_on_its_glossary",
         "tags": [],
@@ -10242,7 +10759,12 @@
             }
           ]
         },
-        "module": "tests.unit.report.test_html_renderer",
+        "suite": [
+          "tests",
+          "unit",
+          "report",
+          "test_html_renderer"
+        ],
         "case_identity": null,
         "slug": "html_renderer/a_column_narrated_with_r_or_a_is_a_repr_column",
         "tags": [
@@ -10409,7 +10931,12 @@
             }
           ]
         },
-        "module": "tests.unit.report.test_html_renderer",
+        "suite": [
+          "tests",
+          "unit",
+          "report",
+          "test_html_renderer"
+        ],
         "case_identity": null,
         "slug": "html_renderer/a_column_narrated_with_r_or_a_is_a_repr_column",
         "tags": [
@@ -10686,7 +11213,12 @@
             }
           ]
         },
-        "module": "tests.unit.report.test_story_view",
+        "suite": [
+          "tests",
+          "unit",
+          "report",
+          "test_story_view"
+        ],
         "case_identity": null,
         "slug": "story_view/an_under_anchored_sentence_reads_as_untracked_until_pinned",
         "tags": [],
@@ -10886,7 +11418,12 @@
             }
           ]
         },
-        "module": "tests.unit.report.test_story_view",
+        "suite": [
+          "tests",
+          "unit",
+          "report",
+          "test_story_view"
+        ],
         "case_identity": null,
         "slug": "story_view/an_under_anchored_sentence_reads_as_untracked_until_pinned",
         "tags": [],
@@ -11335,7 +11872,12 @@
             }
           ]
         },
-        "module": "tests.unit.report.test_inline_markdown",
+        "suite": [
+          "tests",
+          "unit",
+          "report",
+          "test_inline_markdown"
+        ],
         "case_identity": null,
         "slug": "inline_markdown/a_title_s_emphasis_renders_the_same_in_every_output",
         "tags": [
@@ -11452,7 +11994,12 @@
             }
           ]
         },
-        "module": "tests.unit.report.test_title_spans",
+        "suite": [
+          "tests",
+          "unit",
+          "report",
+          "test_title_spans"
+        ],
         "case_identity": null,
         "slug": "title_spans/a_title_s_emphasis_renders_the_same_in_every_output",
         "tags": [
@@ -11662,7 +12209,12 @@
             }
           ]
         },
-        "module": "tests.unit.report.test_inline_markdown",
+        "suite": [
+          "tests",
+          "unit",
+          "report",
+          "test_inline_markdown"
+        ],
         "case_identity": null,
         "slug": "inline_markdown/a_span_crossed_by_a_term_ref_stays_literal",
         "tags": [
@@ -11783,7 +12335,12 @@
             }
           ]
         },
-        "module": "tests.unit.report.test_title_spans",
+        "suite": [
+          "tests",
+          "unit",
+          "report",
+          "test_title_spans"
+        ],
         "case_identity": null,
         "slug": "title_spans/a_span_crossed_by_a_term_ref_stays_literal",
         "tags": [

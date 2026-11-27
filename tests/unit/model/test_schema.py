@@ -104,7 +104,7 @@ def test_scenario_defaults() -> None:
     s = Scenario(
         id='test_file.py::test_foo',
         narration=_n('Foo scenario'),
-        module='test_file',
+        suite=['test_file'],
     )
     assert s.tags == []
     assert s.status == 'passed'
@@ -198,12 +198,12 @@ def test_step_narration_accepts_parts() -> None:
 
 
 def test_scenario_narration_defaults_to_plain_text() -> None:
-    s = Scenario(id='id', narration=_n('hello'), module='m')
+    s = Scenario(id='id', narration=_n('hello'), suite=['m'])
     assert s.narration.parts == ()
 
 
 def test_scenario_skip_reason_defaults_to_none() -> None:
-    s = Scenario(id=NodeId('t::x'), narration=Narration(text='x'), module='m')
+    s = Scenario(id=NodeId('t::x'), narration=Narration(text='x'), suite=['m'])
     assert s.skip_reason is None
 
 
@@ -219,7 +219,7 @@ def test_scenario_source_defaults_to_none() -> None:
     s = Scenario(
         id=NodeId('test.py::t'),
         narration=_n('n'),
-        module='mod',
+        suite=['mod'],
     )
     assert s.source is None
 
@@ -413,7 +413,7 @@ def test_report_data_accepts_glossary_and_stories() -> None:
 
 
 def test_scenario_defaults_to_no_stories_and_not_pinned() -> None:
-    scenario_ = Scenario(id=NodeId('n'), narration=Narration(text='t'), module='m')
+    scenario_ = Scenario(id=NodeId('n'), narration=Narration(text='t'), suite=['m'])
     assert scenario_.story_ids == ()
     assert scenario_.pins is None
 
@@ -426,7 +426,7 @@ def test_scenario_accepts_story_ids_and_pins() -> None:
     scenario_ = Scenario(
         id=NodeId('n'),
         narration=Narration(text='t'),
-        module='m',
+        suite=['m'],
         story_ids=(StoryId('book'),),
         pins=pins,
     )

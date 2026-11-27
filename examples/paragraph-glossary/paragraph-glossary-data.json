@@ -2,7 +2,7 @@
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json",
   "metadata": {
     "project": "pytest-given",
-    "timestamp": "2026-11-27T11:48:49.476166+00:00",
+    "timestamp": "2026-11-27T13:54:52.575835+00:00",
     "tools": [
       {
         "role": "language",
@@ -20,7 +20,7 @@
         "version": "0.6.0"
       }
     ],
-    "commit_sha": "ca45adcd86f05a300db81b04039b5971e168df8c",
+    "commit_sha": "0d11f7bb633248219f907376e35c35b893dd32b9",
     "title": "Paragraph Glossary Example",
     "report_url": "https://nwilbert.github.io/pytest-given/dev/examples/paragraph-glossary.html",
     "kind": "report",
@@ -33,7 +33,9 @@
         "text": "A Member borrows an Item for a Loan",
         "parts": []
       },
-      "module": "test_paragraph_glossary",
+      "suite": [
+        "test_paragraph_glossary"
+      ],
       "case_identity": null,
       "slug": "paragraph_glossary/lend_an_item",
       "tags": [],
@@ -135,7 +137,9 @@
         "text": "A Renewal moves the Due Date later",
         "parts": []
       },
-      "module": "test_paragraph_glossary",
+      "suite": [
+        "test_paragraph_glossary"
+      ],
       "case_identity": null,
       "slug": "paragraph_glossary/renewal",
       "tags": [],
@@ -233,7 +237,9 @@
         "text": "A late return costs a Fine",
         "parts": []
       },
-      "module": "test_paragraph_glossary",
+      "suite": [
+        "test_paragraph_glossary"
+      ],
       "case_identity": null,
       "slug": "paragraph_glossary/fine_for_late_return",
       "tags": [],
@@ -338,7 +344,9 @@
         "text": "A timely return costs no Fine",
         "parts": []
       },
-      "module": "test_paragraph_glossary",
+      "suite": [
+        "test_paragraph_glossary"
+      ],
       "case_identity": null,
       "slug": "paragraph_glossary/no_fine_for_timely_return",
       "tags": [],

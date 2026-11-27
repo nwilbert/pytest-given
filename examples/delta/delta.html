@@ -1916,14 +1916,14 @@ body.delta span[data-subst] { color: var(--text-primary); font-weight: 700; }
 
 
 
-.delta :is(.scenario, .entry, .delta-change-pill, .delta-module-mark, .delta-step, tr, .attachment-badge, .scenario-tag, .use-chip)[data-change="added"] {
+.delta :is(.scenario, .entry, .delta-change-pill, .delta-suite-mark, .delta-step, tr, .attachment-badge, .scenario-tag, .use-chip)[data-change="added"] {
   --change-ink: var(--added-ink); --change-line: var(--added-line); --change-tint: var(--added-tint);
 }
-.delta :is(.scenario, .entry, .delta-change-pill, .delta-module-mark, .attachment-badge)[data-change="changed"],
+.delta :is(.scenario, .entry, .delta-change-pill, .delta-suite-mark, .attachment-badge)[data-change="changed"],
 .delta .delta-step[data-change="modified"] {
   --change-ink: var(--changed-ink); --change-line: var(--changed-line); --change-tint: var(--changed-tint);
 }
-.delta :is(.scenario, .entry, .delta-change-pill, .delta-module-mark, .delta-step, tr, .attachment-badge, .scenario-tag, .use-chip)[data-change="removed"] {
+.delta :is(.scenario, .entry, .delta-change-pill, .delta-suite-mark, .delta-step, tr, .attachment-badge, .scenario-tag, .use-chip)[data-change="removed"] {
   --change-ink: var(--removed-ink); --change-line: var(--removed-line); --change-tint: var(--removed-tint);
 }
 
@@ -2057,7 +2057,7 @@ body.delta span[data-subst] { color: var(--text-primary); font-weight: 700; }
 .delta-changed-in .delta-part-empty { color: var(--text-muted); cursor: default; }
 .delta-changed-in:disabled .kind-swatch,
 .delta-changed-in .delta-part-empty .kind-swatch { --kind-line: var(--border); }
-.delta-module-mark {
+.delta-suite-mark {
   font-weight: 700;
   font-size: var(--font-size-sm);
   padding-left: var(--space-xs);
@@ -2352,8 +2352,8 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
     
     <div class="topbar-meta">
       <p class="delta-range"><span class="delta-range-side" tabindex="0" aria-describedby="range-tip-before"><span class="delta-range-name">v1</span>
-          <span class="delta-range-tip" id="range-tip-before" role="tooltip"><span class="delta-range-tip-head"><span class="delta-range-tip-name">v1</span> <span>before</span></span><span class="delta-range-row"> <span>Commit</span> <span class="delta-range-sha">e13e037f15df9e15ad79727d874f8457819b872c</span></span><span class="delta-range-row"> <span>Run</span> <span>2026-11-27 13:35 UTC</span></span><span class="delta-range-row"> <span>File</span> <span>before.json</span></span><span class="delta-range-row"> <span>Report</span> <span>Delta Example, 6 scenarios</span></span><span class="delta-range-row"> <span>Tools</span> <span>Python 3.14.10, pytest 9.2.0, pytest-given 0.6.0</span></span></span></span><span class="delta-range-to"> to </span><span class="delta-range-side" tabindex="0" aria-describedby="range-tip-after"><span class="delta-range-name">v2</span>
-          <span class="delta-range-tip" id="range-tip-after" role="tooltip"><span class="delta-range-tip-head"><span class="delta-range-tip-name">v2</span> <span>after</span></span><span class="delta-range-row"> <span>Commit</span> <span class="delta-range-sha">f801e68a529717ed6f9f00492be6753acc62e9c0</span></span><span class="delta-range-row"> <span>Run</span> <span>2026-11-27 13:35 UTC</span></span><span class="delta-range-row"> <span>File</span> <span>after.json</span></span><span class="delta-range-row"> <span>Report</span> <span>Delta Example, 6 scenarios</span></span><span class="delta-range-row"> <span>Tools</span> <span>Python 3.14.10, pytest 9.2.0, pytest-given 0.6.0</span></span></span></span>
+          <span class="delta-range-tip" id="range-tip-before" role="tooltip"><span class="delta-range-tip-head"><span class="delta-range-tip-name">v1</span> <span>before</span></span><span class="delta-range-row"> <span>Commit</span> <span class="delta-range-sha">e13e037f15df9e15ad79727d874f8457819b872c</span></span><span class="delta-range-row"> <span>Run</span> <span>2026-11-27 13:54 UTC</span></span><span class="delta-range-row"> <span>File</span> <span>before.json</span></span><span class="delta-range-row"> <span>Report</span> <span>Delta Example, 6 scenarios</span></span><span class="delta-range-row"> <span>Tools</span> <span>Python 3.14.10, pytest 9.2.0, pytest-given 0.6.0</span></span></span></span><span class="delta-range-to"> to </span><span class="delta-range-side" tabindex="0" aria-describedby="range-tip-after"><span class="delta-range-name">v2</span>
+          <span class="delta-range-tip" id="range-tip-after" role="tooltip"><span class="delta-range-tip-head"><span class="delta-range-tip-name">v2</span> <span>after</span></span><span class="delta-range-row"> <span>Commit</span> <span class="delta-range-sha">f801e68a529717ed6f9f00492be6753acc62e9c0</span></span><span class="delta-range-row"> <span>Run</span> <span>2026-11-27 13:54 UTC</span></span><span class="delta-range-row"> <span>File</span> <span>after.json</span></span><span class="delta-range-row"> <span>Report</span> <span>Delta Example, 6 scenarios</span></span><span class="delta-range-row"> <span>Tools</span> <span>Python 3.14.10, pytest 9.2.0, pytest-given 0.6.0</span></span></span></span>
       </p>
       <span class="topbar-version">pytest-given 0.6.0</span>
       <div class="seg-toggle" role="group" aria-label="Theme">
@@ -2446,7 +2446,7 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
                   aria-label="Sort groups by scenario count">Count</button>
         </div>
       </div>
-      <div class="seg-toggle"><button type="button" class="btn-reset seg-btn" :class="{ active: view === 'modules' }" :aria-pressed="view === 'modules'" @click="view = 'modules'">Modules</button>
+      <div class="seg-toggle"><button type="button" class="btn-reset seg-btn" :class="{ active: view === 'suites' }" :aria-pressed="view === 'suites'" @click="view = 'suites'">Suites</button>
         
         <button type="button" class="btn-reset seg-btn" :class="{ active: view === 'terms' }" :aria-pressed="view === 'terms'" @click="view = 'terms'">Terms</button>
         
@@ -2466,9 +2466,9 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
                     @click.stop="onGroupClick(group)">
               <span class="nav-group-name" x-text="group.name"></span>
             </button>
-            <template x-if="view === 'modules' && moduleChange(group.id)">
-              <span class="delta-module-mark" :data-change="moduleChange(group.id)" :title="'Module ' + moduleChange(group.id)"
-                    x-text="changeGlyph(moduleChange(group.id))"></span>
+            <template x-if="view === 'suites' && suiteChange(group.id)">
+              <span class="delta-suite-mark" :data-change="suiteChange(group.id)" :title="'Suite ' + suiteChange(group.id)"
+                    x-text="changeGlyph(suiteChange(group.id))"></span>
             </template>
             <span class="nav-group-count" x-text="group.count"></span>
           </div>
@@ -2489,9 +2489,9 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
   <div class="header">
     <div style="display:flex; align-items:baseline; gap:var(--space-lg);">
       <div class="header-title" x-text="filteredCount + ' change' + (filteredCount !== 1 ? 's' : '')"></div>
-      <div class="header-context" x-text="filterSummary"></div><span class="filter-chip" x-show="moduleFilter" x-cloak>
-        Module: <span x-text="moduleFilter"></span>
-        <button type="button" class="filter-chip-x" @click="clearModuleFilter()" aria-label="Clear module filter">×</button>
+      <div class="header-context" x-text="filterSummary"></div><span class="filter-chip" x-show="suiteFilter" x-cloak>
+        Suite: <span x-text="suiteFilter"></span>
+        <button type="button" class="filter-chip-x" @click="clearSuiteFilter()" aria-label="Clear suite filter">×</button>
       </span>
       <template x-for="tag in tagFilters" :key="tag">
         <span class="filter-chip" x-cloak>
@@ -3676,7 +3676,7 @@ Status: pending</pre></div>
 </div>
 
 <script>
-window.__REPORT_DATA__ = JSON.parse("{\"status_labels\":{\"passed\":\"passed\",\"failed\":\"failed\",\"error\":\"error\",\"skipped\":\"skipped\",\"xfailed\":\"expected failure\"},\"views\":[\"scenarios\",\"glossary\"],\"glossary\":{\"terms\":[{\"id\":\"guest\",\"canonical\":\"Guest\",\"kind\":\"actor\",\"definition\":\"Person staying at the hotel.\",\"definition_html\":\"Person staying at the hotel.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"concierge\",\"canonical\":\"Concierge\",\"kind\":\"actor\",\"definition\":\"Staff member who arranges extras for guests.\",\"definition_html\":\"Staff member who arranges extras for guests.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"suite\",\"canonical\":\"Suite\",\"kind\":\"object\",\"definition\":\"A bookable hotel room.\",\"definition_html\":\"A bookable hotel room.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"booking\",\"canonical\":\"Booking\",\"kind\":\"object\",\"definition\":\"A reservation for one room.\",\"definition_html\":\"A reservation for one room.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"invoice\",\"canonical\":\"Invoice\",\"kind\":\"object\",\"definition\":\"The itemised bill of a stay, settled at check-out.\",\"definition_html\":\"The itemised bill of a stay, settled at check-out.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"payment\",\"canonical\":\"Payment\",\"kind\":\"object\",\"definition\":\"Money transferred for a booking.\",\"definition_html\":\"Money transferred for a booking.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"upgrade\",\"canonical\":\"upgrade\",\"kind\":\"activity\",\"definition\":\"Move a guest to a better room at the same rate.\",\"definition_html\":\"Move a guest to a better room at the same rate.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"receptionist\",\"canonical\":\"Receptionist\",\"kind\":\"actor\",\"definition\":\"Staff member who works the front desk.\",\"definition_html\":\"Staff member who works the front desk.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"room\",\"canonical\":\"Room\",\"kind\":\"object\",\"definition\":\"A bookable hotel room.\",\"definition_html\":\"A bookable hotel room.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"before:invoice\",\"canonical\":\"Invoice\",\"kind\":\"object\",\"definition\":\"A bill for a stay.\",\"definition_html\":\"A bill for a stay.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"before:upgrade\",\"canonical\":\"Upgrade\",\"kind\":\"object\",\"definition\":\"A better room offered at the same rate.\",\"definition_html\":\"A better room offered at the same rate.\",\"section_key\":null,\"avoid\":[]}]},\"expandable_term_ids\":[\"removed:receptionist\",\"concierge\",\"suite\",\"invoice\",\"removed:upgrade\",\"upgrade\"],\"term_rows\":[{\"key\":\"removed:receptionist\",\"kind\":\"actor\",\"change\":\"removed\",\"defined\":true,\"search\":\"receptionist\"},{\"key\":\"concierge\",\"kind\":\"actor\",\"change\":\"added\",\"defined\":true,\"search\":\"concierge\"},{\"key\":\"suite\",\"kind\":\"object\",\"change\":\"changed\",\"defined\":true,\"search\":\"room suite\"},{\"key\":\"invoice\",\"kind\":\"object\",\"change\":\"changed\",\"defined\":true,\"search\":\"invoice\"},{\"key\":\"removed:upgrade\",\"kind\":\"object\",\"change\":\"removed\",\"defined\":true,\"search\":\"upgrade\"},{\"key\":\"upgrade\",\"kind\":\"activity\",\"change\":\"added\",\"defined\":true,\"search\":\"upgrade\"}],\"term_scenarios\":{\"guest\":[\"removed=delta_booking/late_checkout\",\"scenario=delta_booking/check_in\",\"scenario=delta_booking/cancel_booking\",\"scenario=delta_booking/walk_in_booking\",\"scenario=delta_booking/loyalty_discount\",\"scenario=delta_booking/payment_declined\"],\"receptionist\":[\"removed=delta_booking/late_checkout\"],\"booking\":[\"scenario=delta_booking/check_in\",\"scenario=delta_booking/cancel_booking\",\"scenario=delta_booking/payment_declined\"],\"payment\":[\"scenario=delta_booking/cancel_booking\",\"scenario=delta_booking/payment_declined\"],\"invoice\":[\"scenario=delta_booking/cancel_booking\",\"scenario=delta_booking/loyalty_discount\"],\"suite\":[\"scenario=delta_booking/walk_in_booking\"],\"concierge\":[\"scenario=delta_booking/loyalty_discount\"]},\"scenarios\":[{\"id\":\"scenario=delta_booking/check_in\",\"module\":\"test_delta_booking\",\"tags\":[\"front-desk\"],\"status\":\"passed\",\"change\":\"changed\",\"changed_in\":[\"attachments\"],\"search_text\":\"Guests check in at the front desk Guests check in at the front desk\"},{\"id\":\"scenario=delta_booking/cancel_booking\",\"module\":\"test_delta_booking\",\"tags\":[\"cancellation\",\"refund\"],\"status\":\"passed\",\"change\":\"changed\",\"changed_in\":[\"title\",\"steps\",\"tags\"],\"search_text\":\"Cancelling a paid booking refunds it Cancelling a paid booking refunds it in full legacy\"},{\"id\":\"scenario=delta_booking/walk_in_booking\",\"module\":\"test_delta_booking\",\"tags\":[\"front-desk\"],\"status\":\"passed\",\"change\":\"changed\",\"changed_in\":[\"title\",\"steps\"],\"search_text\":\"A walk-in guest gets the next free room A walk-in guest is offered the next free suite\"},{\"id\":\"removed=delta_booking/late_checkout\",\"module\":\"test_delta_booking\",\"tags\":[],\"status\":\"passed\",\"change\":\"removed\",\"changed_in\":[],\"search_text\":\"Late check-out is refused when the next guest arrives early\"},{\"id\":\"scenario=delta_booking/loyalty_discount\",\"module\":\"test_delta_booking\",\"tags\":[],\"status\":\"passed\",\"change\":\"added\",\"changed_in\":[],\"search_text\":\"Returning guests get a loyalty discount on the invoice\"},{\"id\":\"scenario=delta_booking/payment_declined\",\"module\":\"test_delta_booking\",\"tags\":[\"error-handling\"],\"status\":\"failed\",\"change\":\"changed\",\"changed_in\":[\"steps\",\"status\",\"parameters\",\"attachments\"],\"search_text\":\"A declined payment leaves the booking pending A declined payment leaves the booking pending\"}],\"changed_parts\":[\"title\",\"steps\",\"tags\",\"status\",\"parameters\",\"attachments\"],\"module_changes\":{\"test_delta_booking\":\"changed\"},\"change_glyphs\":{\"added\":\"+\",\"changed\":\"~\",\"removed\":\"\\u2212\"}}");
+window.__REPORT_DATA__ = JSON.parse("{\"status_labels\":{\"passed\":\"passed\",\"failed\":\"failed\",\"error\":\"error\",\"skipped\":\"skipped\",\"xfailed\":\"expected failure\"},\"views\":[\"scenarios\",\"glossary\"],\"glossary\":{\"terms\":[{\"id\":\"guest\",\"canonical\":\"Guest\",\"kind\":\"actor\",\"definition\":\"Person staying at the hotel.\",\"definition_html\":\"Person staying at the hotel.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"concierge\",\"canonical\":\"Concierge\",\"kind\":\"actor\",\"definition\":\"Staff member who arranges extras for guests.\",\"definition_html\":\"Staff member who arranges extras for guests.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"suite\",\"canonical\":\"Suite\",\"kind\":\"object\",\"definition\":\"A bookable hotel room.\",\"definition_html\":\"A bookable hotel room.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"booking\",\"canonical\":\"Booking\",\"kind\":\"object\",\"definition\":\"A reservation for one room.\",\"definition_html\":\"A reservation for one room.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"invoice\",\"canonical\":\"Invoice\",\"kind\":\"object\",\"definition\":\"The itemised bill of a stay, settled at check-out.\",\"definition_html\":\"The itemised bill of a stay, settled at check-out.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"payment\",\"canonical\":\"Payment\",\"kind\":\"object\",\"definition\":\"Money transferred for a booking.\",\"definition_html\":\"Money transferred for a booking.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"upgrade\",\"canonical\":\"upgrade\",\"kind\":\"activity\",\"definition\":\"Move a guest to a better room at the same rate.\",\"definition_html\":\"Move a guest to a better room at the same rate.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"receptionist\",\"canonical\":\"Receptionist\",\"kind\":\"actor\",\"definition\":\"Staff member who works the front desk.\",\"definition_html\":\"Staff member who works the front desk.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"room\",\"canonical\":\"Room\",\"kind\":\"object\",\"definition\":\"A bookable hotel room.\",\"definition_html\":\"A bookable hotel room.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"before:invoice\",\"canonical\":\"Invoice\",\"kind\":\"object\",\"definition\":\"A bill for a stay.\",\"definition_html\":\"A bill for a stay.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"before:upgrade\",\"canonical\":\"Upgrade\",\"kind\":\"object\",\"definition\":\"A better room offered at the same rate.\",\"definition_html\":\"A better room offered at the same rate.\",\"section_key\":null,\"avoid\":[]}]},\"expandable_term_ids\":[\"removed:receptionist\",\"concierge\",\"suite\",\"invoice\",\"removed:upgrade\",\"upgrade\"],\"term_rows\":[{\"key\":\"removed:receptionist\",\"kind\":\"actor\",\"change\":\"removed\",\"defined\":true,\"search\":\"receptionist\"},{\"key\":\"concierge\",\"kind\":\"actor\",\"change\":\"added\",\"defined\":true,\"search\":\"concierge\"},{\"key\":\"suite\",\"kind\":\"object\",\"change\":\"changed\",\"defined\":true,\"search\":\"room suite\"},{\"key\":\"invoice\",\"kind\":\"object\",\"change\":\"changed\",\"defined\":true,\"search\":\"invoice\"},{\"key\":\"removed:upgrade\",\"kind\":\"object\",\"change\":\"removed\",\"defined\":true,\"search\":\"upgrade\"},{\"key\":\"upgrade\",\"kind\":\"activity\",\"change\":\"added\",\"defined\":true,\"search\":\"upgrade\"}],\"term_scenarios\":{\"guest\":[\"removed=delta_booking/late_checkout\",\"scenario=delta_booking/check_in\",\"scenario=delta_booking/cancel_booking\",\"scenario=delta_booking/walk_in_booking\",\"scenario=delta_booking/loyalty_discount\",\"scenario=delta_booking/payment_declined\"],\"receptionist\":[\"removed=delta_booking/late_checkout\"],\"booking\":[\"scenario=delta_booking/check_in\",\"scenario=delta_booking/cancel_booking\",\"scenario=delta_booking/payment_declined\"],\"payment\":[\"scenario=delta_booking/cancel_booking\",\"scenario=delta_booking/payment_declined\"],\"invoice\":[\"scenario=delta_booking/cancel_booking\",\"scenario=delta_booking/loyalty_discount\"],\"suite\":[\"scenario=delta_booking/walk_in_booking\"],\"concierge\":[\"scenario=delta_booking/loyalty_discount\"]},\"scenarios\":[{\"id\":\"scenario=delta_booking/check_in\",\"suite\":[\"test_delta_booking\"],\"tags\":[\"front-desk\"],\"status\":\"passed\",\"change\":\"changed\",\"changed_in\":[\"attachments\"],\"search_text\":\"Guests check in at the front desk Guests check in at the front desk\"},{\"id\":\"scenario=delta_booking/cancel_booking\",\"suite\":[\"test_delta_booking\"],\"tags\":[\"cancellation\",\"refund\"],\"status\":\"passed\",\"change\":\"changed\",\"changed_in\":[\"title\",\"steps\",\"tags\"],\"search_text\":\"Cancelling a paid booking refunds it Cancelling a paid booking refunds it in full legacy\"},{\"id\":\"scenario=delta_booking/walk_in_booking\",\"suite\":[\"test_delta_booking\"],\"tags\":[\"front-desk\"],\"status\":\"passed\",\"change\":\"changed\",\"changed_in\":[\"title\",\"steps\"],\"search_text\":\"A walk-in guest gets the next free room A walk-in guest is offered the next free suite\"},{\"id\":\"removed=delta_booking/late_checkout\",\"suite\":[\"test_delta_booking\"],\"tags\":[],\"status\":\"passed\",\"change\":\"removed\",\"changed_in\":[],\"search_text\":\"Late check-out is refused when the next guest arrives early\"},{\"id\":\"scenario=delta_booking/loyalty_discount\",\"suite\":[\"test_delta_booking\"],\"tags\":[],\"status\":\"passed\",\"change\":\"added\",\"changed_in\":[],\"search_text\":\"Returning guests get a loyalty discount on the invoice\"},{\"id\":\"scenario=delta_booking/payment_declined\",\"suite\":[\"test_delta_booking\"],\"tags\":[\"error-handling\"],\"status\":\"failed\",\"change\":\"changed\",\"changed_in\":[\"steps\",\"status\",\"parameters\",\"attachments\"],\"search_text\":\"A declined payment leaves the booking pending A declined payment leaves the booking pending\"}],\"changed_parts\":[\"title\",\"steps\",\"tags\",\"status\",\"parameters\",\"attachments\"],\"suite_changes\":{\"test_delta_booking\":\"changed\"},\"change_glyphs\":{\"added\":\"+\",\"changed\":\"~\",\"removed\":\"\\u2212\"}}");
 
 function parseHash() {
   return new URLSearchParams(window.location.hash.slice(1));
@@ -3815,7 +3815,8 @@ const theme = window.__REPORT_THEME__;
 
 
 
-const MODULE_SEP = '.';
+
+const SUITE_SEP = ' › ';
 const TAG_SEP = '/';
 function underPrefix(key, filter, sep) {
   return key === filter || key.startsWith(filter + sep);
@@ -3831,9 +3832,9 @@ function prefixesOf(key, sep) {
 
 
 
-function commonDepth(modules) {
-  if (!modules.length) return 0;
-  const split = modules.map(m => m.split(MODULE_SEP));
+function commonDepth(suites) {
+  if (!suites.length) return 0;
+  const split = suites;
   const first = split[0];
   let i = 0;
   while (i < first.length - 1
@@ -3852,7 +3853,8 @@ function reportApp() {
   const sentenceLabels = data.sentence_labels || {};
   const hasGlossary = glossaryTerms.length > 0;
   const expandableTermIds = new Set(data.expandable_term_ids || []);
-  const allModules = [...new Set(data.scenarios.map(s => s.module))];
+  const suiteKeys = new Map(data.scenarios.map(s => [s, s.suite.join(SUITE_SEP)]));
+  const allSuites = [...new Map(data.scenarios.map(s => [suiteKeys.get(s), s.suite])).values()];
 
   const termNames = {};
   for (const t of glossaryTerms) termNames[t.id] = t.canonical;
@@ -3880,7 +3882,7 @@ function reportApp() {
   const STATUSES = Object.keys(STATUS_LABELS);
   const statusFacet = shownFacet(STATUSES, data.scenarios, 'status');
   const { counts: statusCounts, present: statusesPresent, allShown: allStatusesShown } = statusFacet;
-  const moduleSkipDepth = commonDepth(allModules);
+  const suiteSkipDepth = commonDepth(allSuites);
   function termLabel(id) {
     if (id === NO_TERMS) return 'no terms';
 
@@ -3899,10 +3901,10 @@ function reportApp() {
 
   const reachOf = (keys, sep) => [...new Set(keys.flatMap(key => prefixesOf(key, sep)))];
   const axes = {
-    modules: {
-      sep: MODULE_SEP, skip: moduleSkipDepth, label: name => name,
-      reach: data.scenarios.map(s => prefixesOf(s.module, MODULE_SEP)),
-      nests: allModules.some(m => m.split(MODULE_SEP).length > moduleSkipDepth + 1),
+    suites: {
+      sep: SUITE_SEP, skip: suiteSkipDepth, label: name => name,
+      reach: data.scenarios.map(s => prefixesOf(suiteKeys.get(s), SUITE_SEP)),
+      nests: allSuites.some(segments => segments.length > suiteSkipDepth + 1),
     },
     tags: {
       sep: TAG_SEP, skip: 0, label: tagLabel,
@@ -3917,7 +3919,7 @@ function reportApp() {
   };
 
   const knownTags = new Set(axes.tags.reach.flat());
-  const knownModules = new Set(axes.modules.reach.flat());
+  const knownSuites = new Set(axes.suites.reach.flat());
 
 
   let visibleCache = null;
@@ -3942,7 +3944,7 @@ function reportApp() {
 
 
 
-    view: 'modules',
+    view: 'suites',
     mainView: reportViews()[0],
 
 
@@ -3972,7 +3974,7 @@ function reportApp() {
     expandedTags: {},
     tagFilters: [],
     termFilters: [],
-    moduleFilter: null,
+    suiteFilter: null,
 
 
 
@@ -4168,7 +4170,7 @@ function reportApp() {
     },
     _chipped() {
       return this.termFilters.length || this.tagFilters.length
-        || this.moduleFilter || this.sentenceFilter;
+        || this.suiteFilter || this.sentenceFilter;
     },
     get formattedTimestamp() {
       const d = new Date(data.metadata.timestamp);
@@ -4203,7 +4205,7 @@ function reportApp() {
     _filterState() {
       return [
         ...STATUSES.map(s => this.shownStatuses[s]),
-        this.moduleFilter, this.sentenceFilter, this.search,
+        this.suiteFilter, this.sentenceFilter, this.search,
         this.tagFilters, this.termFilters,
       ];
     },
@@ -4224,7 +4226,7 @@ function reportApp() {
     _activeFilters() {
       if (this.view === 'terms') return this.termFilters;
       if (this.view === 'tags') return this.tagFilters;
-      return this.moduleFilter ? [this.moduleFilter] : [];
+      return this.suiteFilter ? [this.suiteFilter] : [];
     },
 
 
@@ -4242,10 +4244,10 @@ function reportApp() {
       for (const id of Object.keys(counts)) {
         let node = root;
         const prefixes = prefixesOf(id, sep);
+        const names = id.split(sep);
         for (let i = skip; i < prefixes.length; i++) {
           const key = prefixes[i];
-          const name = key.slice(key.lastIndexOf(sep) + 1);
-          node = (node[key] || (node[key] = { __id: key, __name: name, __kids: {} })).__kids;
+          node = (node[key] || (node[key] = { __id: key, __name: names[i], __kids: {} })).__kids;
         }
       }
       const rows = [];
@@ -4291,7 +4293,7 @@ function reportApp() {
 
 
 
-      if (this.moduleFilter && !underPrefix(s.module, this.moduleFilter, MODULE_SEP)) {
+      if (this.suiteFilter && !underPrefix(suiteKeys.get(s), this.suiteFilter, SUITE_SEP)) {
         return false;
       }
 
@@ -4429,7 +4431,7 @@ function reportApp() {
     resetFilters() {
       this.tagFilters = [];
       this.termFilters = [];
-      this.moduleFilter = null;
+      this.suiteFilter = null;
       this.sentenceFilter = null;
       this.search = '';
       this.shownStatuses = allStatusesShown();
@@ -4499,8 +4501,8 @@ function reportApp() {
     removeTagFilter(tag) {
       this.tagFilters = this.tagFilters.filter(t => t !== tag);
     },
-    clearModuleFilter() {
-      this.moduleFilter = null;
+    clearSuiteFilter() {
+      this.suiteFilter = null;
     },
     termLabel,
     tagLabel,
@@ -4520,7 +4522,7 @@ function reportApp() {
       } else if (this.view === 'tags') {
         this.filterByTag(group.id);
       } else {
-        this.moduleFilter = selecting ? group.id : null;
+        this.suiteFilter = selecting ? group.id : null;
       }
 
 
@@ -4765,7 +4767,7 @@ function reportApp() {
 
 
       this.$watch('search', () => { if (!this._suppressHashWrite) this._writeHash('replace'); });
-      ['tagFilters', 'termFilters', 'moduleFilter', 'sentenceFilter', 'shownStatuses', 'sectionFilters'].forEach(key => {
+      ['tagFilters', 'termFilters', 'suiteFilter', 'sentenceFilter', 'shownStatuses', 'sectionFilters'].forEach(key => {
         this.$watch(key, () => { if (!this._suppressHashWrite) this._writeHash('push'); });
       });
       ['mainView', 'selectedStory'].forEach(key => {
@@ -4981,7 +4983,7 @@ function reportApp() {
 
 
       this.tagFilters = keep('tag', params.getAll('tag').filter(Boolean), tag => knownTags.has(tag));
-      this.moduleFilter = keep('module', first('module'), m => knownModules.has(m))[0] ?? null;
+      this.suiteFilter = keep('suite', first('suite'), m => knownSuites.has(m))[0] ?? null;
       this.termFilters = keep('glossary term', params.getAll('term-filter').filter(Boolean),
         id => id === NO_TERMS || Object.hasOwn(termNames, id));
       this.sentenceFilter = keep('story sentence', first('sentence-filter'),
@@ -5009,7 +5011,7 @@ function reportApp() {
 
       if (this.termFilters.length && hasGlossary) this.view = 'terms';
       else if (this.tagFilters.length) this.view = 'tags';
-      else if (this.moduleFilter) this.view = 'modules';
+      else if (this.suiteFilter) this.view = 'suites';
       const target = this._scenarioTarget(params);
       if (target && !target.id) stale.push({ kind: 'scenario', value: target.value });
       const targetTerm = params.get('term');
@@ -5051,7 +5053,7 @@ function reportApp() {
       if (this.mainView !== reportViews()[0]) params.set('view', this.mainView);
       if (this.mainView === 'stories' && this.selectedStory) params.set('story', this.selectedStory);
       for (const tag of this.tagFilters) params.append('tag', tag);
-      if (this.moduleFilter) params.set('module', this.moduleFilter);
+      if (this.suiteFilter) params.set('suite', this.suiteFilter);
       for (const termId of this.termFilters) params.append('term-filter', termId);
       if (this.sentenceFilter) params.set('sentence-filter', this.sentenceFilter);
       for (const key of this.sectionFilters) params.append('section', key);
@@ -5088,8 +5090,8 @@ function deltaApp() {
     shownParts: allPartsShown(),
 
     shownTermChanges: allChangesShown(),
-    moduleChange(module) {
-      return lookup(data.module_changes, module, null);
+    suiteChange(suite) {
+      return lookup(data.suite_changes, suite, null);
     },
     changeGlyph(change) {
       return data.change_glyphs[change];

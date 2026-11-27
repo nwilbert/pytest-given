@@ -125,7 +125,7 @@ def _scenario_with_source(
     return {
         'id': node_id,
         'narration': {'text': 'S', 'parts': []},
-        'module': 'm',
+        'suite': ['m'],
         'slug': node_id,
         'tags': [],
         'status': 'passed',
@@ -191,7 +191,7 @@ def test_cli_format_md_to_stdout(tmp_path, capsys) -> None:
                     {
                         'id': 'tests/t.py::test_a',
                         'narration': {'text': 'Alpha', 'parts': []},
-                        'module': 'tests/t.py',
+                        'suite': ['tests/t.py'],
                         'slug': 'tests/t.py::test_a',
                         'tags': [],
                         'status': 'passed',
@@ -220,7 +220,7 @@ def test_cli_md_to_stdout_is_utf8_on_a_codepage_console(tmp_path, monkeypatch) -
                     {
                         'id': 'tests/t.py::test_a',
                         'narration': {'text': 'Alpha', 'parts': []},
-                        'module': 'tests/t.py',
+                        'suite': ['tests/t.py'],
                         'slug': 'tests/t.py::test_a',
                         'tags': [],
                         'status': 'passed',
@@ -379,7 +379,7 @@ def test_cli_reports_a_stale_report_without_a_traceback(tmp_path: Path, capsys) 
         {
             'id': 'i',
             'narration': {'text': 'S', 'parts': []},
-            'module': 'm',
+            'suite': ['m'],
             'slug': 'i',
             'tags': [],
             'status': 'passed',

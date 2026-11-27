@@ -180,7 +180,7 @@ def _scenario_with_steps(*steps, pins=None, pins_story='s', stories=('s',)):
     return Scenario(
         id=NodeId('test'),
         narration=Narration(text='scn'),
-        module='m',
+        suite=['m'],
         steps=list(steps),
         story_ids=tuple(StoryId(story_id) for story_id in stories),
         pins=_pins(pins, pins_story),

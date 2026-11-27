@@ -69,7 +69,7 @@ def _listed(delta: DeltaData) -> list[ListedScenario]:
 def test_a_removed_scenario_is_addressed_by_its_before_slug_as_removed():
     """Only a rename log pairs the old `test_x` elsewhere and leaves the new
     one unpaired, so the delta is built by hand."""
-    side = DeltaSide(metadata=meta(), modules=('t',))
+    side = DeltaSide(metadata=meta(), suites=(('t',),))
     delta = DeltaData(
         metadata=DeltaMetadata(
             before=side,
@@ -93,7 +93,7 @@ def test_a_removed_scenario_is_addressed_by_its_before_slug_as_removed():
     ]
 
 
-def test_modules_are_marked_by_which_sides_have_them_and_a_moved_file_is_not():
+def test_suites_are_marked_by_which_sides_have_them_and_a_moved_file_is_not():
     before = report(
         scn('a.py::test_moved', 'Moved, unchanged'),
         scn('gone.py::test_old', 'Old'),
@@ -105,7 +105,7 @@ def test_modules_are_marked_by_which_sides_have_them_and_a_moved_file_is_not():
         scn('both.py::test_pay', 'Pay by card'),
     )
     html = render_delta_html(built_delta(before, after), source_link_template=None)
-    assert embedded_app_data(html)['module_changes'] == {
+    assert embedded_app_data(html)['suite_changes'] == {
         'gone': 'removed',
         'new': 'added',
         'both': 'changed',

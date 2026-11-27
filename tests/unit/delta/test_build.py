@@ -301,7 +301,7 @@ def test_what_does_not_make_a_scenario_changed() -> None:
             dataclasses.replace(
                 original,
                 id=NodeId('b.py::u'),
-                module='b',
+                suite=['b'],
                 source=SourceLocation('b.py', 9),
                 duration_ms=99,
                 error=ErrorInfo(message='flaky'),
@@ -905,7 +905,7 @@ def test_a_rename_log_merge_is_warned_and_pairs_nothing_through_it() -> None:
     assert '"t.py::c"' in warning
 
 
-def test_each_side_carries_its_metadata_label_and_modules_in_order() -> None:
+def test_each_side_carries_its_metadata_label_and_suites_in_order() -> None:
     before = report(
         scn('b.py::t', 'B'), scn('a.py::t', 'A'), scn('b.py::u', 'U'), sha='abc'
     )
@@ -914,8 +914,8 @@ def test_each_side_carries_its_metadata_label_and_modules_in_order() -> None:
     metadata = _delta(before, after, before_label='v1').delta.metadata
 
     assert metadata.before.metadata == before.metadata
-    assert (metadata.before.label, metadata.before.modules) == ('v1', ('b', 'a'))
-    assert (metadata.after.label, metadata.after.modules) == (None, ('c',))
+    assert (metadata.before.label, metadata.before.suites) == ('v1', (('b',), ('a',)))
+    assert (metadata.after.label, metadata.after.suites) == (None, (('c',),))
     assert (metadata.tools, metadata.timestamp) == (
         (Tool(role='builder', name='pytest-given', version='0.9.0'),),
         '2026-10-31T00:00:00+00:00',
@@ -995,3 +995,14 @@ def test_a_moved_per_case_scenario_pairs_by_its_title() -> None:
     (changed,) = _delta(before, after).delta.scenarios
 
     assert (changed.change, changed.paired_by) == ('changed', 'title')
+
+
+def test_delta_side_lists_suites_first_seen() -> None:
+    """Whole suites, each once, in the order the report first shows it."""
+    before = report(
+        scn('b.py::test_1', 'One', suite=['tests', 'b']),
+        scn('a.py::test_2', 'Two', suite=['tests', 'a']),
+        scn('b.py::test_3', 'Three', suite=['tests', 'b']),
+    )
+    result = _delta(before, report())
+    assert result.delta.metadata.before.suites == (('tests', 'b'), ('tests', 'a'))

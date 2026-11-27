@@ -38,7 +38,7 @@ def _capture(glossary: Glossary | None) -> SessionCapture:
     scenario = CapturedScenario(
         id=NodeId('t.py::f'),
         narration=Narration(text='n'),
-        module='t',
+        suite=['t'],
         steps=[step],
         source=SourceLocation(relpath='t.py', line=6),
     )

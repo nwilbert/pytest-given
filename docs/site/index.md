@@ -37,7 +37,7 @@ title: Home
 
 Classical BDD tools (Cucumber, behave, pytest-bdd) center on Gherkin, a natural-language DSL: stakeholders write the tests, and engineers maintain the glue code behind each step. The [BDD page](bdd.md) writes the quick start's scenario that way, for comparison.
 
-pytest-given works the other way round: **engineers or their agents write normal tests, and pytest-given turns them into readable documentation.** Stakeholders and domain experts can follow the [HTML report](html-report.md) without ever opening the test suite. Engineers get a view of the system's behavior that is easier to scan than test code, browsable by tag, glossary term, or module. The approach is the one [JGiven](https://jgiven.org/) pioneered for Java, brought to pytest.
+pytest-given works the other way round: **engineers or their agents write normal tests, and pytest-given turns them into readable documentation.** Stakeholders and domain experts can follow the [HTML report](html-report.md) without ever opening the test suite. Engineers get a view of the system's behavior that is easier to scan than test code, browsable by tag, glossary term, or suite. The approach is the one [JGiven](https://jgiven.org/) pioneered for Java, brought to pytest.
 
 - Plain Python: no Gherkin, no `.feature` files, no parser.
 - Tests stay first-class pytest tests, and the report is a by-product.

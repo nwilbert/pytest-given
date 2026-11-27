@@ -482,10 +482,10 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   outline: 2px solid var(--color-accent);
   outline-offset: 1px;
 }
-/* Dotted module paths are single unbreakable tokens: without a shrink
-   allowance and a break opportunity they widen the row past the sidebar.
-   Wrapped rather than ellipsized — module names share long prefixes, so
-   truncation would hide the distinguishing suffix. */
+/* A suite segment or a tag can be one long unbreakable token, such as a
+   dotted file name: without a shrink allowance and a break opportunity it
+   widens the row past the sidebar. Wrapped rather than ellipsized — names
+   share long prefixes, so truncation would hide the distinguishing suffix. */
 .nav-group-name { font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
 /* Tint + border rather than a solid fill, matching every other selected
    surface in the sidebar. The border also separates two selected rows. */
@@ -514,7 +514,7 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
    name fills the row and the auto margin collapses to zero. */
 .nav-group-count { font-size: var(--font-size-sm); color: var(--text-muted); margin-left: auto; padding-left: var(--space-sm); font-variant-numeric: tabular-nums; }
 /* Keeps a childless row's name aligned with its siblings that carry a
-   chevron, so one level reads as one column. Only the module tree has any, so
+   chevron, so one level reads as one column. Only the nesting trees have any, so
    the flat axes leave it out rather than indent every row past nothing. */
 .nav-group-toggle-placeholder { width: 18px; flex-shrink: 0; margin-right: 2px; }
 /* The row's filter control, a sibling of the chevron button rather than a

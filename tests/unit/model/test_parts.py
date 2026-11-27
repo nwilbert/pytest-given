@@ -57,7 +57,7 @@ def _captured_scenario() -> CapturedScenario:
     return CapturedScenario(
         id=NodeId('t.py::test_pay'),
         narration=narration,
-        module='t',
+        suite=['t'],
         slug='t/pay',
         steps=[CapturedStep(phase='given', narration=narration)],
     )
@@ -125,7 +125,7 @@ def test_a_varying_value_whose_expression_is_unknown_is_refused() -> None:
         return captured(
             id=NodeId(f't.py::test_x[{n}]'),
             narration=Narration(text='x'),
-            module='t',
+            suite=['t'],
             steps=[
                 CapturedStep(
                     phase='given',

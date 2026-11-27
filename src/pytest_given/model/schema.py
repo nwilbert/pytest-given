@@ -5,12 +5,12 @@ which only a session capture carries.
 """
 
 import re
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
 from pathlib import PurePosixPath
 from typing import TYPE_CHECKING, Annotated, Final, Literal, NewType, Self
 
-from annotated_types import Ge
+from annotated_types import Ge, MinLen
 
 from ..markdown import unwrapped_text
 from .report_url import ReportUrl
@@ -170,6 +170,23 @@ def case_node_ids[S: Step](scenario: Scenario[S]) -> tuple[NodeId, ...]:
 # What a fragment value (`#scenario=<slug>`) cannot hold: `&` ends it, `=`
 # splits it, `+` decodes to a space, `#` ends the fragment.
 SLUG_PATTERN: Final = r'^[^&=+#%\s]+$'
+
+
+# What a flat display joins a suite's segments with, and so what no segment
+# may hold: a `#suite=` link is the joined text.
+SUITE_SEP: Final = ' \u203a '  # a single right-pointing angle quotation mark
+
+
+def suite_text(suite: Sequence[str]) -> str:
+    return SUITE_SEP.join(suite)
+
+
+def suite_problem(suite: Sequence[str]) -> str | None:
+    """Why `suite`'s segments cannot be browsed and linked to, or None when they
+    can. The schema refuses an empty suite before this runs."""
+    if any(not segment or SUITE_SEP in segment for segment in suite):
+        return f'has an empty segment or one holding {SUITE_SEP!r}'
+    return None
 
 
 def slug_problem(slug: str) -> str | None:
@@ -640,7 +657,17 @@ class Scenario[S: Step = Step]:
         Narration,
         SchemaDoc("The title as authored, without a per-case scenario's case ID."),
     ]
-    module: str
+    suite: Annotated[
+        list[str],
+        MinLen(1),
+        SchemaDoc(
+            'Where the scenario sits in its test suite, outermost first, as '
+            'the recorder chose the levels: pytest writes the dotted module '
+            "name's parts, a JavaScript recorder its directory, file and "
+            '`describe` blocks. No segment is empty or holds " \u203a ", which a '
+            'flat display and a `#suite=` link join them with.'
+        ),
+    ]
     case_identity: Annotated[
         CaseIdentity | None,
         SchemaDoc('Only on a per-case scenario: the one case it narrates.'),

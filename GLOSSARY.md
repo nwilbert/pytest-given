@@ -59,6 +59,7 @@ This glossary covers pytest-given's own bounded context. The terminology a *user
 | Parameter coloring | Each parametrize column gets a stable highlight color; placeholders and matching values share that color wherever they appear in step text and the parameter table. |
 | Value highlight | A neutral highlight applied to t-string interpolation values that don't correspond to a parametrize column and are constant across every **case** (e.g., a computed expression like `price * 1.2`). One that varies becomes a `derived` column instead. |
 | Slug | What `#scenario=` addresses a **Scenario** by in the HTML **Report**: written by the recorder, unique within the report, and holding no `&`, `=`, `+`, `#` or whitespace (`booking/make`). |
+| Suite | Where a **Scenario** sits in its test suite, as a list of segments outermost first, which the HTML **Report** browses as a tree. pytest writes the dotted module name's parts (`tests`, `unit`, `test_billing`); a flat display joins them with ` › `. |
 | Source link | A link to a file and line: a scenario's test function, or the declaration of a **Story** or **Term**. |
 | Report link | A Markdown link to a scenario, tag, story or term in the HTML **Report**. Without a glyph it is a plain one, which claims only that its target exists. |
 | Citation | A **Report link** led by its target's status glyph, citing a scenario, tag, story or term from a Markdown document: `✅ [title](<report URL>#scenario=…)`. A tag, story or term citation adds a summary after it, `(5 ✅ · 2 🔵)`. A target the **Report** lacks reads `❓`. |

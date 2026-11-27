@@ -354,7 +354,8 @@ class GlossaryDelta:
 class DeltaSide:
     metadata: Metadata
     label: str | None = None
-    modules: tuple[str, ...] = ()
+    # Each suite once, in the order the report first shows it.
+    suites: tuple[tuple[str, ...], ...] = ()
     report_file: Annotated[
         str | None,
         SchemaDoc("The compared report's file name, without the directories."),

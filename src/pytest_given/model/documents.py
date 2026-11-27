@@ -35,6 +35,7 @@ from .schema import (
     Story,
     scenario_identity,
     slug_problem,
+    suite_problem,
 )
 
 if TYPE_CHECKING:
@@ -69,9 +70,12 @@ def _with_citable_report_url(metadata: Metadata) -> Metadata:
 
 
 def scenario_problems(scenario: Scenario) -> list[str]:
-    """What reading refuses in one scenario: a slug no fragment can hold, or a
-    case ID its table repeats."""
+    """What reading refuses in one scenario: a slug no fragment can hold, a
+    suite no `#suite=` link can name, or a case ID its table repeats."""
     problems: list[str] = []
+    suite = suite_problem(scenario.suite)
+    if suite is not None:
+        problems.append(f'{scenario.id}: suite {scenario.suite!r} {suite}')
     problem = slug_problem(scenario.slug)
     if problem is not None:
         problems.append(f'{scenario.id}: slug {scenario.slug!r} {problem}')

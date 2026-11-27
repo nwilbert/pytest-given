@@ -30,7 +30,7 @@ def _scenario(relpath: str, line: int, name: str = 'test_x') -> Scenario:
     return Scenario(
         id=NodeId(f'{relpath}::{name}'),
         narration=Narration(text='A scenario'),
-        module='m',
+        suite=['m'],
         status='passed',
         source=SourceLocation(relpath=relpath, line=line),
     )

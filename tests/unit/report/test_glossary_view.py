@@ -228,7 +228,7 @@ def test_term_entry_has_references_when_the_report_has_scenarios() -> None:
         ),
     )
     scn = Scenario(
-        id=NodeId('t::a'), narration=Narration(text='a'), module='m', steps=[step]
+        id=NodeId('t::a'), narration=Narration(text='a'), suite=['m'], steps=[step]
     )
     entries = _entries(ReportData(metadata=_meta(), scenarios=[scn], glossary=_g()))
     assert entries[TermId('room')].scenario_ids == []
@@ -279,7 +279,7 @@ def test_term_entry_flags_each_references_panel_line() -> None:
         ),
     )
     scn = Scenario(
-        id=NodeId('t::a'), narration=Narration(text='a'), module='m', steps=[step]
+        id=NodeId('t::a'), narration=Narration(text='a'), suite=['m'], steps=[step]
     )
     entries = _entries(
         ReportData(

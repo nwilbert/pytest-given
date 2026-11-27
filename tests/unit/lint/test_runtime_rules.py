@@ -54,7 +54,7 @@ def _phases_scenario(node_id, phases, *, status='passed', steps=None, tags=None)
     return Scenario(
         id=NodeId(node_id),
         narration=Narration(text='S'),
-        module='m',
+        suite=['m'],
         status=status,
         tags=tags or [],
         steps=steps if steps is not None else [_step(p, p, None) for p in phases],

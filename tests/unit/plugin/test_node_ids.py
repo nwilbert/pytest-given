@@ -35,11 +35,11 @@ def _scn(node_id: str) -> Scenario:
     """A plain scenario, or a per-case one where the node ID has a tail."""
     tail = node_id.find('[', node_id.find('::') + 1)
     if tail < 0:
-        return Scenario(id=NodeId(node_id), narration=Narration(text='s'), module='m')
+        return Scenario(id=NodeId(node_id), narration=Narration(text='s'), suite=['m'])
     return Scenario(
         id=NodeId(node_id[:tail]),
         narration=Narration(text='s'),
-        module='m',
+        suite=['m'],
         case_identity=CaseIdentity(
             id=CaseId(node_id[tail + 1 : -1]), node_id=NodeId(node_id)
         ),
@@ -50,7 +50,7 @@ def _grouped(node_id: str, *cases: str) -> Scenario:
     return Scenario(
         id=NodeId(node_id),
         narration=Narration(text='s'),
-        module='m',
+        suite=['m'],
         parameters=ParameterTable(
             columns=[ParameterColumn(id='x', name='x', kind='param')],
             cases=[

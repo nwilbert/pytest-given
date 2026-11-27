@@ -1,6 +1,8 @@
 """A scenario's identity fields, its shown title, and the checks reading a
 report runs on them."""
 
+import dataclasses
+
 import pytest
 
 from pytest_given.model import (
@@ -38,7 +40,7 @@ def _scenario(
     return Scenario(
         id=NodeId(scenario_id),
         narration=Narration(text='Brew'),
-        module='t',
+        suite=['t'],
         case_identity=case,
         slug=slug,
         parameters=parameters,
@@ -119,3 +121,17 @@ def test_a_slug_holding_brackets_slashes_and_colons_is_safe() -> None:
 def test_a_report_repeating_a_case_id_in_one_table_is_refused() -> None:
     with pytest.raises(PytestGivenError, match=r"case ID '1'"):
         _read(_scenario('y', parameters=_table('1', '1')))
+
+
+@pytest.mark.parametrize('segment', ['cart \u203a Cart', ''])
+def test_report_refuses_suite_segment_with_separator(segment: str) -> None:
+    """A `#suite=` link joins the segments with `SUITE_SEP`, so a segment
+    holding it or holding nothing could not be told apart."""
+    scenario = dataclasses.replace(_scenario('y'), suite=['cart', segment])
+    with pytest.raises(PytestGivenError, match='suite'):
+        _read(scenario)
+
+
+def test_report_refuses_empty_suite() -> None:
+    with pytest.raises(PytestGivenError, match='suite'):
+        _read(dataclasses.replace(_scenario('y'), suite=[]))

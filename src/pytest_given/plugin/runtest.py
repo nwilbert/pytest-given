@@ -46,7 +46,7 @@ def pytest_runtest_setup(item: pytest.Item) -> Generator[None]:
     # A @scenario marker was read off `item.function`, so the item is a
     # Function collected from a Module and `.module` is always there.
     assert isinstance(item, pytest.Function)
-    module = item.module.__name__
+    suite = item.module.__name__.split('.')
     node_id = NodeId(item.nodeid)
     relpath_raw, lineno0, _ = item.location
     source = item_source(relpath_raw, (lineno0 or 0) + 1)
@@ -54,7 +54,7 @@ def pytest_runtest_setup(item: pytest.Item) -> Generator[None]:
         scenario_id=base_id(item),
         case_identity=case_identity_of(item),
         title=marker.title,
-        module=module,
+        suite=suite,
         tags=marker.tags,
         source=source,
         story_ids=marker.story_ids,

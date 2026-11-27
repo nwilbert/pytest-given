@@ -68,7 +68,7 @@ def scenario_(
     return Scenario(
         id=NodeId(base),
         narration=Narration(text=title),
-        module='m',
+        suite=['m'],
         case_identity=case_identity,
         slug=test_slug(node_id if case_identity else base),
         status=status,

@@ -77,7 +77,7 @@ def story_report() -> ReportData:
             Scenario(
                 id=NodeId('tests/test_demo.py::test_demo'),
                 narration=Narration(text='A demo scenario'),
-                module='tests.test_demo',
+                suite=['tests', 'test_demo'],
                 slug='demo/demo',
                 status='passed',
                 steps=[step],

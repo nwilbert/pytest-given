@@ -104,7 +104,7 @@ def test_build_glossary_aggregations_collects_instances_and_forms() -> None:
         scn = Scenario(
             id=NodeId('t'),
             narration=Narration(text='s'),
-            module='m',
+            suite=['m'],
             slug='t',
             steps=[step],
             story_ids=(StoryId('book'),),
@@ -138,7 +138,7 @@ def test_build_glossary_aggregations_skips_unknown_term_in_scenario_narration() 
     scn = Scenario(
         id=NodeId('t'),
         narration=Narration(text='s'),
-        module='m',
+        suite=['m'],
         steps=[step],
     )
     rd = ReportData(metadata=_meta(), scenarios=[scn], glossary=g)
@@ -160,7 +160,7 @@ def test_build_glossary_aggregations_walks_nested_steps() -> None:
     scn = Scenario(
         id=NodeId('t'),
         narration=Narration(text='s'),
-        module='m',
+        suite=['m'],
         steps=[outer],
     )
     rd = ReportData(metadata=_meta(), scenarios=[scn], glossary=g)
@@ -244,7 +244,7 @@ def test_build_glossary_aggregations_activity_in_step_not_collected_as_instance(
     scn = Scenario(
         id=NodeId('t'),
         narration=Narration(text='s'),
-        module='m',
+        suite=['m'],
         steps=[step],
     )
     rd = ReportData(metadata=_meta(), scenarios=[scn], glossary=g)
@@ -289,7 +289,7 @@ def test_build_glossary_aggregations_canonical_ref_is_not_an_instance() -> None:
         scn = Scenario(
             id=NodeId('t'),
             narration=Narration(text='s'),
-            module='m',
+            suite=['m'],
             steps=[step],
             story_ids=(StoryId('book'),),
         )
@@ -360,7 +360,7 @@ def test_build_glossary_aggregations_skips_non_term_ref_narration_parts() -> Non
     scn = Scenario(
         id=NodeId('t'),
         narration=Narration(text='s'),
-        module='m',
+        suite=['m'],
         steps=[step],
     )
     rd = ReportData(metadata=_meta(), scenarios=[scn], glossary=g)
@@ -448,7 +448,7 @@ def test_glossary_aggregations_annotates_fixture_provenance() -> None:
         scn = Scenario(
             id=NodeId('t'),
             narration=Narration(text='s'),
-            module='m',
+            suite=['m'],
             steps=[fixture_step, body_step],
             story_ids=(StoryId('book'),),
         )
@@ -477,7 +477,7 @@ def test_build_term_scenario_index_empty_when_no_glossary() -> None:
     scn = Scenario(
         id=NodeId('t'),
         narration=Narration(text='s'),
-        module='m',
+        suite=['m'],
         steps=[],
     )
     rd = ReportData(metadata=_meta(), scenarios=[scn])
@@ -499,7 +499,7 @@ def test_build_term_scenario_index_maps_terms_to_scenarios() -> None:
     scn = Scenario(
         id=NodeId('test::a'),
         narration=Narration(text='scn'),
-        module='m',
+        suite=['m'],
         steps=[step],
     )
     rd = ReportData(metadata=_meta(), scenarios=[scn], glossary=g)
@@ -539,7 +539,7 @@ def test_build_term_scenario_index_dedups_and_includes_scenario_narration() -> N
                 text='scn',
                 parts=(NarrationTermRef(term_id=TermId('room'), display='Room'),),
             ),
-            module='m',
+            suite=['m'],
             steps=[step_one, step_two],
         )
         rd = ReportData(metadata=_meta(), scenarios=[scn], glossary=g)

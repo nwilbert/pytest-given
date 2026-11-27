@@ -321,7 +321,7 @@
     </div>
   {%- endmacro -%}
 
-  {#- The Scenarios sidebar's group tree, by module, term or tag; the caller
+  {#- The Scenarios sidebar's group tree, by suite, term or tag; the caller
       adds to each row, before its count. -#}
   {%- macro browse_by(show_terms) -%}
     <div class="sidebar-section">
@@ -339,10 +339,10 @@
         </div>
       </div>
       <div class="seg-toggle">
-        {#- Modules leads and opens by default: it is the one axis every report
+        {#- Suites leads and opens by default: it is the one axis every report
             has, so no report opens on an empty tree. The Terms axis needs a
             glossary to browse; without one the segment is simply absent. -#}
-        <button type="button" class="btn-reset seg-btn" :class="{ active: view === 'modules' }" :aria-pressed="view === 'modules'" @click="view = 'modules'">Modules</button>
+        <button type="button" class="btn-reset seg-btn" :class="{ active: view === 'suites' }" :aria-pressed="view === 'suites'" @click="view = 'suites'">Suites</button>
         {% if show_terms %}
         <button type="button" class="btn-reset seg-btn" :class="{ active: view === 'terms' }" :aria-pressed="view === 'terms'" @click="view = 'terms'">Terms</button>
         {% endif %}
@@ -350,12 +350,12 @@
       </div>
       <div class="nav-tree">
         {#- Rows key on `group.id`, not the display name: a term row shows its
-            canonical name but filters by term id, and a module row shows one
-            path segment but filters by the whole path. The row filters and the
-            chevron expands — the chevron stops propagation so it opens a
-            package without filtering by it, and selecting a package opens it
-            too (see `onGroupClick`), so the common case needs no aim. Only a
-            module package or tag prefix has children, so only those render a
+            canonical name but filters by term id, and a suite row shows one
+            segment but filters by the whole suite. The row filters and the
+            chevron expands — the chevron stops propagation so it opens an
+            outer suite without filtering by it, and selecting one opens it
+            too (see `onGroupClick`), so the common case needs no aim. Only an
+            outer suite or tag prefix has children, so only those render a
             chevron; the spacer aligns the leaves beside them and stays out
             of an axis that does not nest at all.
             `--nav-indent` is what makes the flat row list read as a tree.
@@ -387,10 +387,10 @@
   {#- The Scenarios header's filter chips and its expand-all toggle. -#}
   {%- macro filter_chips(sentence=false) -%}
       {#- One chip per active filter, each dismissable on its own. Tags and
-          terms intersect (AND) and so can stack; module is single-select. -#}
-      <span class="filter-chip" x-show="moduleFilter" x-cloak>
-        Module: <span x-text="moduleFilter"></span>
-        <button type="button" class="filter-chip-x" @click="clearModuleFilter()" aria-label="Clear module filter">×</button>
+          terms intersect (AND) and so can stack; suite is single-select. -#}
+      <span class="filter-chip" x-show="suiteFilter" x-cloak>
+        Suite: <span x-text="suiteFilter"></span>
+        <button type="button" class="filter-chip-x" @click="clearSuiteFilter()" aria-label="Clear suite filter">×</button>
       </span>
       <template x-for="tag in tagFilters" :key="tag">
         <span class="filter-chip" x-cloak>

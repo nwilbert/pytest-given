@@ -1,3 +1,4 @@
+import dataclasses
 import json
 import re
 from dataclasses import replace
@@ -45,6 +46,7 @@ from pytest_given.model import (
     param_id,
     report_from_dict,
     report_to_dict,
+    suite_text,
 )
 from pytest_given.report.app_data import app_data
 from pytest_given.report.citation_index import (
@@ -283,7 +285,7 @@ def test_render_includes_scenario_data(tmp_path: Path) -> None:
             {
                 'id': 'test.py::test_x',
                 'narration': _narration('My Scenario'),
-                'module': 'test_mod',
+                'suite': ['test_mod'],
                 'slug': 'test.py::test_x',
                 'tags': ['billing'],
                 'status': 'passed',
@@ -316,7 +318,7 @@ def test_render_attachments_and_errors(tmp_path: Path) -> None:
             {
                 'id': 'test.py::test_x',
                 'narration': _narration('Err Scenario'),
-                'module': 'test_mod',
+                'suite': ['test_mod'],
                 'slug': 'test.py::test_x',
                 'tags': [],
                 'status': 'failed',
@@ -390,7 +392,7 @@ def _parametrized_report() -> dict[str, object]:
             {
                 'id': 'test.py::test_p',
                 'narration': _narration('Param scenario'),
-                'module': 'mod',
+                'suite': ['mod'],
                 'slug': 'test.py::test_p',
                 'tags': [],
                 'status': 'passed',
@@ -457,7 +459,7 @@ def test_render_grouped_placeholder_drops_format_spec_and_conversion(
             {
                 'id': 'i',
                 'narration': _narration('n'),
-                'module': 'm',
+                'suite': ['m'],
                 'slug': 'i',
                 'tags': [],
                 'status': 'passed',
@@ -525,7 +527,7 @@ def test_render_plain_str_step_with_empty_parts_escapes_braces(
             {
                 'id': 'i',
                 'narration': _narration('n'),
-                'module': 'm',
+                'suite': ['m'],
                 'slug': 'i',
                 'tags': [],
                 'status': 'passed',
@@ -556,7 +558,7 @@ def test_render_value_part_uses_value_highlight_class(tmp_path: Path) -> None:
             {
                 'id': 'i',
                 'narration': _narration('n'),
-                'module': 'm',
+                'suite': ['m'],
                 'slug': 'i',
                 'tags': [],
                 'status': 'passed',
@@ -597,7 +599,7 @@ def test_render_escapes_script_close_in_report_data(tmp_path: Path) -> None:
             {
                 'id': 'i',
                 'narration': _narration('</script><script>alert(1)</script>'),
-                'module': 'm',
+                'suite': ['m'],
                 'slug': 'i',
                 'tags': [],
                 'status': 'passed',
@@ -639,7 +641,7 @@ def test_render_escapes_script_close_in_node_id_blobs(tmp_path: Path) -> None:
             {
                 'id': 'tests/test_x.py::test_y[</script><img src=x>]',
                 'narration': _narration('XSS'),
-                'module': 'm',
+                'suite': ['m'],
                 'slug': 'tests/test_x.py::test_y[</script><img-src-x>]',
                 'tags': [],
                 'status': 'passed',
@@ -669,7 +671,7 @@ def test_render_escapes_comment_open_in_report_data(tmp_path: Path) -> None:
             {
                 'id': 'i',
                 'narration': _narration('<!--<script>'),
-                'module': 'm',
+                'suite': ['m'],
                 'slug': 'i',
                 'tags': [],
                 'status': 'passed',
@@ -763,7 +765,7 @@ def test_render_clickable_tag_badges(tmp_path: Path) -> None:
             {
                 'id': 'test.py::test_x',
                 'narration': _narration('Tagged Scenario'),
-                'module': 'test_mod',
+                'suite': ['test_mod'],
                 'slug': 'test.py::test_x',
                 'tags': ['billing', 'happy-path'],
                 'status': 'passed',
@@ -786,6 +788,31 @@ def test_render_clickable_tag_badges(tmp_path: Path) -> None:
     ] == [['billing', 'happy-path']]
 
 
+@scenario(
+    t'A {pg["Suite"].l} renders as a tree of its own segments, never split',
+    tags=['spec/language-neutral-schema'],
+)
+def test_suite_renders_as_tree_without_splitting() -> None:
+    """A JavaScript recorder's file segment holds dots, which a pytest module
+    name once split on."""
+    with given(
+        t'a {pg["Scenario"].l} whose {pg["Suite"].l} names a folder, a file whose '
+        t'name holds dots, and a describe block'
+    ):
+        report = delta_report(
+            dataclasses.replace(
+                delta_scn('cart.test.ts::adds', 'Adds an item'),
+                suite=['cart', 'cart.test.ts', 'Cart'],
+            )
+        )
+    with when('the page data is built'):
+        [page_scenario] = app_data(report)['scenarios']
+    with then('it carries exactly those three segments, joined by \u203a in its text'):
+        assert page_scenario['suite'] == ['cart', 'cart.test.ts', 'Cart']
+        shown = suite_text(page_scenario['suite'])
+        assert shown == 'cart \u203a cart.test.ts \u203a Cart'
+
+
 def test_app_data_carries_each_scenarios_status(tmp_path: Path) -> None:
     """The page expands a failed scenario from what the data says."""
     payload = {
@@ -793,7 +820,7 @@ def test_app_data_carries_each_scenarios_status(tmp_path: Path) -> None:
             {
                 'id': 'test.py::test_pass',
                 'narration': _narration('Passing'),
-                'module': 'mod',
+                'suite': ['mod'],
                 'slug': 'test.py::test_pass',
                 'tags': [],
                 'status': 'passed',
@@ -805,7 +832,7 @@ def test_app_data_carries_each_scenarios_status(tmp_path: Path) -> None:
             {
                 'id': 'test.py::test_fail',
                 'narration': _narration('Failing'),
-                'module': 'mod',
+                'suite': ['mod'],
                 'slug': 'test.py::test_fail',
                 'tags': [],
                 'status': 'failed',
@@ -838,7 +865,7 @@ def _report_with_glossary(tmp_path: Path, *, terms: list[dict]) -> str:
             {
                 'id': 'test.py::test_x',
                 'narration': _narration('A scenario'),
-                'module': 'test_mod',
+                'suite': ['test_mod'],
                 'slug': 'test.py::test_x',
                 'tags': [],
                 'status': 'passed',
@@ -885,7 +912,7 @@ def test_render_omits_terms_segment_without_a_glossary(tmp_path: Path) -> None:
     content = _report_with_glossary(tmp_path, terms=[])
     assert '>Terms<' not in content
     assert '>Tags<' in content
-    assert '>Modules<' in content
+    assert '>Suites<' in content
 
 
 @scenario(
@@ -937,7 +964,7 @@ def test_render_shows_a_skipped_scenarios_reason(tmp_path: Path) -> None:
             {
                 'id': 't::x',
                 'narration': _narration('Skipped one'),
-                'module': 'mod',
+                'suite': ['mod'],
                 'slug': 't::x',
                 'tags': [],
                 'status': 'skipped',
@@ -971,7 +998,7 @@ def test_renderer_emits_source_links_when_template_set(tmp_path: Path) -> None:
             {
                 'id': 'i',
                 'narration': _narration('S'),
-                'module': 'm',
+                'suite': ['m'],
                 'slug': 'i',
                 'tags': [],
                 'status': 'passed',
@@ -1001,7 +1028,7 @@ def test_renderer_without_template_renders_plain_relpath(tmp_path: Path) -> None
             {
                 'id': 'i',
                 'narration': _narration('S'),
-                'module': 'm',
+                'suite': ['m'],
                 'slug': 'i',
                 'tags': [],
                 'status': 'passed',
@@ -1031,7 +1058,7 @@ def test_render_includes_resolved_source_urls_when_template_set(tmp_path: Path) 
             {
                 'id': 'test.py::test_x',
                 'narration': _narration('My Scenario'),
-                'module': 'test_mod',
+                'suite': ['test_mod'],
                 'slug': 'test.py::test_x',
                 'tags': [],
                 'status': 'passed',
@@ -1065,7 +1092,7 @@ def test_renderer_skips_link_block_when_scenario_has_no_source(
             {
                 'id': 'i',
                 'narration': _narration('S'),
-                'module': 'm',
+                'suite': ['m'],
                 'slug': 'i',
                 'tags': [],
                 'status': 'passed',
@@ -1095,7 +1122,7 @@ def test_render_placeholder_gets_data_param_attribute(tmp_path: Path) -> None:
             {
                 'id': 'test.py::test_p',
                 'narration': _narration('Param scenario'),
-                'module': 'mod',
+                'suite': ['mod'],
                 'slug': 'test.py::test_p',
                 'tags': [],
                 'status': 'passed',
@@ -1151,7 +1178,7 @@ def test_render_param_table_cells_get_data_param(tmp_path: Path) -> None:
             {
                 'id': 'test.py::test_p',
                 'narration': _narration('Param scenario'),
-                'module': 'mod',
+                'suite': ['mod'],
                 'slug': 'test.py::test_p',
                 'tags': [],
                 'status': 'passed',
@@ -1208,7 +1235,7 @@ def test_render_param_table_null_cell_is_blank(tmp_path: Path) -> None:
             {
                 'id': 'test.py::test_none',
                 'narration': _narration('None param'),
-                'module': 'mod',
+                'suite': ['mod'],
                 'slug': 'test.py::test_none',
                 'tags': [],
                 'status': 'passed',
@@ -1260,7 +1287,7 @@ def _table_scenario(steps: list[Step], column_ids: list[str]) -> Scenario:
     return Scenario(
         id=NodeId('test.py::test_p'),
         narration=Narration(text='Param scenario'),
-        module='mod',
+        suite=['mod'],
         steps=steps,
         parameters=ParameterTable(
             columns=[
@@ -1663,7 +1690,7 @@ def test_render_with_story_computes_coverage_maps(tmp_path: Path) -> None:
             {
                 'id': 'test.py::test_book',
                 'narration': _narration('Book a room'),
-                'module': 'mod',
+                'suite': ['mod'],
                 'slug': 'test.py::test_book',
                 'tags': [],
                 'status': 'passed',
@@ -1724,7 +1751,7 @@ def test_render_emits_term_scenario_index_global(tmp_path: Path) -> None:
             {
                 'id': 'test.py::test_x',
                 'narration': _narration('My Scenario'),
-                'module': 'm',
+                'suite': ['m'],
                 'slug': 'test.py::test_x',
                 'tags': [],
                 'status': 'passed',
@@ -1788,7 +1815,7 @@ def test_render_round_trips_glossary_through_serde(tmp_path: Path) -> None:
         id=NodeId('test_book.py::test_x'),
         slug='book/x',
         narration=Narration(text='Book a room'),
-        module='m',
+        suite=['m'],
         steps=[
             Step(
                 phase='when',
@@ -1910,7 +1937,7 @@ def test_render_emits_short_scenario_slug_anchor_and_global(tmp_path: Path) -> N
             {
                 'id': 'pkg/test_booking.py::test_make',
                 'narration': _narration('Make a booking'),
-                'module': 'test_booking',
+                'suite': ['test_booking'],
                 'slug': 'booking/make',
                 'tags': [],
                 'status': 'passed',
@@ -1987,7 +2014,7 @@ def test_report_data_never_lands_in_an_alpine_expression(tmp_path: Path) -> None
                 {
                     'id': f'test_a.py::test_b[{_BREAKOUT}]',
                     'narration': _narration('a scenario'),
-                    'module': 'test_a',
+                    'suite': ['test_a'],
                     'slug': f'test_a.py::test_b[{_BREAKOUT}]',
                     'tags': [f'tag{_BREAKOUT}'],
                     'status': 'passed',
@@ -2092,7 +2119,7 @@ def test_param_color_map_skips_attachment_columns() -> None:
     scenario = Scenario(
         id=NodeId('t.py::test_brew'),
         narration=Narration(text='brew'),
-        module='t',
+        suite=['t'],
         parameters=ParameterTable(
             columns=[
                 ParameterColumn(id='cup_size', name='cup_size', kind='param'),
@@ -2120,7 +2147,7 @@ def test_a_disambiguated_columns_token_takes_its_own_columns_color(
                 {
                     'id': 't.py::test_brew',
                     'narration': _narration('brew'),
-                    'module': 't',
+                    'suite': ['t'],
                     'slug': 't.py::test_brew',
                     'status': 'passed',
                     'steps': [
@@ -2218,7 +2245,7 @@ def test_render_embeds_sentence_filter_data(tmp_path: Path) -> None:
             {
                 'id': 'test.py::test_x',
                 'narration': _narration('Carol searches'),
-                'module': 'm',
+                'suite': ['m'],
                 'slug': 'test.py::test_x',
                 'tags': [],
                 'status': 'passed',
@@ -2287,7 +2314,7 @@ def _citable_report(report_url: str | None) -> ReportData:
             Scenario(
                 id=NodeId('t.py::test_pour'),
                 narration=Narration(text='Pour'),
-                module='m',
+                suite=['m'],
                 slug='pour/pour',
                 tags=['spec/x'],
                 parameters=ParameterTable(
@@ -2396,7 +2423,7 @@ def _phrased_report(format_spec: str, true_text: str, false_text: str) -> Report
         captured(
             id=node_id,
             narration=Narration(text='x'),
-            module='m',
+            suite=['m'],
             status='passed',
             steps=[step(rendered)],
         )
@@ -2438,7 +2465,7 @@ def test_a_report_rebuilt_from_json_keeps_its_phrases() -> None:
 def test_the_search_box_finds_either_phrase_in_a_title() -> None:
     title = narration_from(Template('it {pinned:pins it|does not pin it}'))
     report = report_(
-        Scenario(id=NodeId('t.py::test_x'), narration=title, module='m'),
+        Scenario(id=NodeId('t.py::test_x'), narration=title, suite=['m']),
         report_url=None,
     )
     scenarios = app_data(report)['scenarios']
@@ -2467,7 +2494,7 @@ def test_the_search_box_matches_a_title_as_it_shows() -> None:
             ),
         ),
         scenarios=[
-            Scenario(id=NodeId('t.py::test_x'), narration=narration, module='m')
+            Scenario(id=NodeId('t.py::test_x'), narration=narration, suite=['m'])
         ],
     )
     scenarios = app_data(report)['scenarios']

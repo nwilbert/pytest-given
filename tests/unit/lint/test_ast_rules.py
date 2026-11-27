@@ -89,7 +89,7 @@ def _scenario(steps):
     return Scenario(
         id=NodeId('test_x.py::test_a'),
         narration=Narration(text='S'),
-        module='m',
+        suite=['m'],
         steps=steps,
     )
 
