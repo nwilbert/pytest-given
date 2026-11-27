@@ -45,8 +45,8 @@ spec now closes (see [What this asks of the schema](#what-this-asks-of-the-schem
 - Concurrent scenarios within one worker (`test.concurrent`, `describe.concurrent`). See
   [Finding the current test](#finding-the-current-test).
 - Gherkin feature files.
-- Playwright's videos and traces in the report. The report holds images only, by the schema
-  spec's [non-goal](2026-11-22-language-neutral-schema-design.md#non-goals).
+- Playwright's videos and traces in the report. The report holds images only, by the image
+  attachments spec's [non-goal](2026-11-27-image-attachments-design.md#non-goals).
 - Node.js below 22.
 
 **Anti-goals**
@@ -241,8 +241,8 @@ the body returns or its promise resolves, the TypeScript shape of `when_then`. T
 passed uncalled.
 
 **`attach(label, content)`** attaches to the innermost open step. A `string` is stored as text, a
-`Uint8Array` or a `Buffer` as an image, by the rules of the schema spec's
-[image attachments](2026-11-22-language-neutral-schema-design.md#image-attachments), and anything
+`Uint8Array` or a `Buffer` as an image, by the rules of the
+[image attachments spec](2026-11-27-image-attachments-design.md#writing), and anything
 else as `json` through `JSON.stringify`. In Playwright, `attach('Cart', await page.screenshot())`
 is the usual screenshot. Called with no step open, `attach` raises.
 

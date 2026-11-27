@@ -4,14 +4,14 @@
 
 A recorder for another language or test runner (Jest, JUnit, Go) can write a v1 report that pytest-given renders, cites and compares in a delta, without imitating pytest or Python. The pytest plugin stays one recorder among possible others.
 
-The report and delta schemas are both still at version 1 and unreleased, so every change here lands in v1 without a version bump. Each change to the JSON's shape is a **Breaking.** entry in the CHANGELOG with the migration a script needs.
+The report and delta schemas are both still at version 1 and unreleased, so every change here lands in v1 without a version bump. Each change to the report JSON's shape is a **Breaking.** entry in the CHANGELOG with the migration a script needs. The delta is unreleased, so a change to the delta alone gets no entry.
 
 The rule this design enforces: **no reader of the JSON parses pytest or Python syntax.** A reader is anything that takes a report or delta dict: the HTML and Markdown renderers, `app.js`, `pytest-given delta`, `pytest-given citations`, `pytest-given coverage`. The pytest recorder may parse its own node IDs, as it knows what they mean.
 
 ## Non-goals
 
 - **An extension point** for fields or enum values a recorder adds on its own (`x-` keys, an `extensions` object, open enums). Every object stays `additionalProperties: false` and every enum closed. A later design may add one.
-- **Open attachment content types.** Text, JSON and the image types under [Image attachments](#image-attachments) are all a report holds. Video, PDFs and other MIME types belong to the extension question. Playwright's videos and traces are the first runner artifacts this leaves out ([TypeScript integration](2026-11-22-typescript-integration-design.md)).
+- **Open attachment content types.** Text and JSON are all a report holds here. Images come with their own spec, [Image attachments](2026-11-27-image-attachments-design.md), which lands after this one. Video, PDFs and other MIME types belong to the extension question.
 - **An `xpassed` status.** A non-strict XPASS stays `passed`, a strict one `failed`, as today.
 - **A recorder for any other language.** This design makes one possible. Writing it is separate work.
 - **Reading reports of other schema versions.** As AGENTS.md says, a report of another version is a one-line error.
@@ -28,7 +28,7 @@ The rule this design enforces: **no reader of the JSON parses pytest or Python s
 
 **A spec per point** (rejected). This scatters one contract change across documents that edit the same files and the same glossary rows.
 
-**One commit for everything** (rejected). It buries eight reviewable changes, and the regenerated reports' diffs no longer show which point caused what.
+**One commit for everything** (rejected). It buries seven reviewable changes, and the regenerated reports' diffs no longer show which point caused what.
 
 ## Identity
 
@@ -204,47 +204,6 @@ Where a suite shows flat, the renderers join its segments with ` › `: a sideba
 
 The browse axis and its deep link follow the rename. The sidebar's "Modules" view becomes "Suites", and the delta page groups by suite. A suite filter is written `#suite=<segments joined by " › ">`, the same text a chip shows, so the schema forbids ` › ` inside a segment. `#module=` links stop working, and the CHANGELOG entry says so. *My call*, from the builder check.
 
-## Image attachments
-
-A screenshot is the attachment a UI test most wants, and other runners' tools record them (JGiven, Playwright, Selenium). A report holds images **by reference**: the bytes live in files beside the report, and the JSON names them.
-
-Embedding them is rejected. JGiven stores every image as base64 inside its JSON, a third larger than the file, with no size limit, and only its HTML generator moves them out into files. For pytest-given that would bloat the JSON every reader loads (`jq`, `delta`, `citations`, `coverage`) and the page data the HTML decodes at load. A few hundred 200 KB screenshots make tens of megabytes.
-
-### The schema
-
-A new attachment type, `FileAttachment`, sits beside `Attachment` and `AttachmentRef` wherever a step attachment or an attachment cell may:
-
-| Field | Type | Meaning |
-|---|---|---|
-| `label` | string | As on `Attachment`. |
-| `content_type` | `image/png`, `image/jpeg`, `image/gif`, `image/webp` or `image/svg+xml` | The file's format. |
-| `path` | string | The file, relative to the document's directory, POSIX-separated. The schema forbids an absolute path and a `..` segment. |
-| `sha256` | string | The file's SHA-256, 64 hex digits. |
-
-`AttachmentRef.content_type` takes the image types too. The shape admits other file types later without a new type. No reader needs a file's size, so the schema holds none. *My call.*
-
-**Files are content-addressed**: pytest-given writes them as `<document stem>.attachments/<sha256>.<extension>`, beside the document. `coffeeshop.json` and `coffeeshop.html` in one directory share `coffeeshop.attachments/`. The same screenshot attached in several cases is stored once, and pytest-xdist workers cannot collide. That layout is how pytest-given writes the files, not part of the schema: a reader follows `path` and never builds one.
-
-### Writing
-
-**`attach(label, content)`** takes images:
-
-- `bytes` are an image whose format the signature tells (PNG, JPEG, GIF, WebP). Bytes of no known format raise, naming the `content_type` keyword.
-- A `pathlib.Path` is read and stored the same way, and a `.svg` path as `image/svg+xml`. Today a `Path` is stored as a JSON string of the path, so this is a **Breaking.** entry: `attach(label, str(path))` keeps the old behavior.
-- `content_type='image/svg+xml'` (or any image type) on a `str` or `bytes` states the format outright.
-
-During a run, the pytest recorder writes each payload once into a staging directory the controller creates and hands to pytest-xdist workers, so a capture carries only references. `emit_sinks` copies the files its documents reference into each document's folder, and discards them with the documents on failure. *Builder's call:* where the staging directory lives.
-
-The capture file of the [.NET](2026-11-10-dotnet-integration-design.md), [JVM](2026-11-22-jvm-integration-design.md) and [TypeScript](2026-11-22-typescript-integration-design.md) integrations carries `FileAttachment`s whose paths are relative to the capture file, and `ingest` copies them as `emit_sinks` does.
-
-### Reading
-
-- **HTML.** An image attachment's badge expands to `<img loading="lazy">` with the relative path, scaled down by CSS to the content width. An SVG goes through `<img>` too, never inlined into the page, so no script in it runs. No thumbnails are generated. `--given-embed-attachments`, and `--embed-attachments` on `pytest-given report`, inline every image as a data URI and write no folder, for a report that has to travel as one file.
-- **Markdown.** `![label](path)`, relative to the Markdown file.
-- **`pytest-given report`** resolves each path against the input JSON's directory and copies the files into the new document's folder. A missing file is a warning naming it, and the image then shows as its label.
-- **The delta** pairs image attachments by label, as it pairs text. Two with equal `sha256` are unchanged, and two with different ones are `modified`, without a line diff. So is a label whose attachment changed between text and an image. An attachment cell of a parameter table compares the same way: two image cells with different `sha256`s give a `CellDelta` with no `lines`. The delta page shows the before and after images side by side, and the delta writer copies both sides' referenced files into its own folder, rewriting the paths. Content addressing lets both sides share it.
-- **Citations and coverage** read no attachments.
-
 ## Smaller changes
 
 - **`ParameterCase.custom_id`** keeps its name. Its description becomes: "whether the case's ID was written by hand, not generated by the runner from the case's values", with pytest's `ids=`, a named Jest `test.each` and JUnit's `@ParameterizedTest(name=…)` as examples in the docs.
@@ -275,7 +234,6 @@ In the same commit as the point that changes each:
 | Group | Cases group when they share a scenario `id`. |
 | Suite (new) | Where a scenario sits in its suite, as segments, outermost first. |
 | Slug (new) | What `#scenario=` addresses a scenario by, written by the recorder. |
-| Attachment | A labeled piece of text, JSON or an image bound to the step being narrated. An image lives in a file beside the report, which names it. |
 | Suggested match | Recorded in the delta JSON as a rename-log entry, which an agent or a person confirms into the rename log as it is. |
 
 ## Documentation and skills
@@ -284,14 +242,13 @@ The site and the skills say what the JSON holds in several places. Each commit u
 
 - `src/pytest_given/.agents/skills/pytest-given-navigating/references/report-json.md`: the `id` caveat, the per-case title, the placeholder and value shapes, the cell rules, and the `jq` recipes that cut `.id` at `[`. Regenerate the `.claude/skills/` mirror.
 - `docs/site/guide/parametrized.md` and `docs/site/guide/step-text.md` where they mention what the JSON records.
-- `docs/site/delta-report.md` where it names pairing values, how an image attachment shows as changed, the shape of `suggestions`, and the rename log's `old` and `new`, which hold scenario `id`s rather than "node IDs without the `[…]` tail".
+- `docs/site/delta-report.md` where it names pairing values, the shape of `suggestions`, and the rename log's `old` and `new`, which hold scenario `id`s rather than "node IDs without the `[…]` tail".
 - `src/pytest_given/.agents/skills/pytest-given-delta/SKILL.md`: the rename log's `old` and `new` as scenario `id`s, suggestions copied as entries, rename candidates "in the same suite" rather than module, and "one runner version for both" rather than pytest's. Regenerate the `.claude/skills/` mirror.
-- `docs/site/guide/attachments.md` and the authoring skill's `references/api.md` for images through `attach`, and the deployment pages for the `.attachments/` folder a report now brings along. The docs site publishes the example reports' folders with them.
 - `docs/site/schemas/report-v1.schema.json` and `delta-v1.schema.json` are rewritten in each commit with `uv run nox -s schemas -- --same-contract`. The flag's name says the contract is unchanged, which is not true here, but it is the only way the session overwrites a version's file, and the earlier unreleased v1 changes used it too.
 
 ## Commits
 
-On branch `language-neutral-schema`, one commit per point, in this order. Each runs the default gate, regenerates `examples` and `self_report`, and commits only reports whose content changed:
+On branch `multi-language-support`, one commit per point, in this order. Each runs the default gate, regenerates `examples` and `self_report`, and commits only reports whose content changed:
 
 1. Identity and slugs.
 2. Placeholders and values.
@@ -300,7 +257,6 @@ On branch `language-neutral-schema`, one commit per point, in this order. Each r
 5. Further errors.
 6. Suite.
 7. The smaller changes.
-8. Image attachments, with an example test that attaches one, so the example reports show it.
 
 **The kept release delta.** `docs/deltas/0.6.0.json` is a v1 delta, so a commit that changes a shape it holds leaves it unreadable, and `self_report` would quietly keep its last HTML. That commit converts the JSON with a scratch script that applies the commit's **Breaking.** entries, as [docs/releasing.md](../../releasing.md) converts an older report, and commits the converted JSON with the HTML `self_report` re-renders from it. The script is not committed. Where the old JSON cannot tell a new value, the converted one keeps what the JSON says: a `failed` stays `failed` even if its setup raised. After each such commit, `self_report` re-renders the delta without printing that it is unreadable.
 
@@ -310,6 +266,5 @@ The scenarios this design adds or changes carry the tag `spec/language-neutral-s
 
 - How the capture model keeps the raw format spec (see [Placeholders and values](#placeholders-and-values)).
 - The `error` colour.
-- Where the staging directory for image attachments lives during a run.
 - Where in `plugin/` the node-ID helpers, the node-ID part of the slug algorithm and `in_report_order` land, and which package both entry points import holds the step that makes slugs unique.
 - Whether the uniqueness checks for slugs and column IDs run as `AfterValidator`s on the document types, as the delta's cross-reference checks do.

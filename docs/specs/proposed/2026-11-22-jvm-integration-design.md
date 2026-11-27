@@ -349,8 +349,8 @@ too. Closing a scope twice does nothing.
 the body returns normally, the Java shape of `when_then`. `whenThen` opens nothing until `run`.
 
 **`attach(label, content)`** attaches to the innermost open step. A `String` is stored as text, and
-a `byte[]` or a `Path` as an image, by the rules of the schema spec's
-[image attachments](2026-11-22-language-neutral-schema-design.md#image-attachments).
+a `byte[]` or a `Path` as an image, by the rules of the
+[image attachments spec](2026-11-27-image-attachments-design.md#writing).
 `attachJson(label, value)` stores `json`, serialized with Jackson or Gson, whichever is on the test
 class path, and raises naming both when neither is. Called with no step open, either raises.
 
