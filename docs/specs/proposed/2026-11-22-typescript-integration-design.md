@@ -36,23 +36,31 @@ closed before this design (see [What this asked of the schema](#what-this-asked-
 
 - A TypeScript authoring surface that feels native: a `scenario` function beside the runner's own
   `test`, tagged templates for step text, generated glossary handles the type checker checks.
-- Vitest (4 or later) first, then Playwright Test, then Jest, each through one adapter package.
-- Plain JavaScript test files work the same, without type checks.
+- Vitest (4 or later) as the first runner, through one adapter package, with Core free of any
+  runner so later adapters plug in beside it.
+- Plain JavaScript test files work the same, without type checks, held by an example suite of
+  their own.
 - Parameterized scenarios (`scenario.each` with object rows) merged into one scenario with a
   parameter table, under the rules pytest-given applies.
 - A valid v1 report JSON from a run with no Python installed.
 
 **Non-goals**
 
+- Playwright Test. Its main draw is screenshots, which wait for image attachments on the Python
+  side, and its projects, `test.step` and blob reports need design of their own:
+  [Playwright Test](2026-11-27-typescript-playwright-design.md) holds it for later.
+- Jest. It needs staging files to carry results from its workers to its reporter, cannot merge
+  sharded runs, and loads TypeScript through ts-jest or SWC, two more pipelines for source reading.
+  A later adapter.
 - Vitest's browser mode, Bun's and Deno's test runners, `node:test` and Mocha. Browser mode runs
   tests where `AsyncLocalStorage` does not exist. The others are later adapters.
+- Image attachments. A report holds them once the
+  [image attachments spec](2026-11-27-image-attachments-design.md) lands, and the Playwright spec
+  brings them to TypeScript.
 - Concurrent scenarios within one worker (`test.concurrent`, `describe.concurrent`). See
   [Finding the current test](#finding-the-current-test).
 - Gherkin feature files.
-- Playwright's videos and traces in the report. The report holds images only, by the image
-  attachments spec's [non-goal](2026-11-27-image-attachments-design.md#non-goals).
 - Node.js below 22.
-- Merging the reports of a sharded Jest run (see [Shards](#shards)).
 - The narration lint, its runtime rules and an ESLint plugin alike. The
   [TypeScript narration lint](2026-11-27-typescript-lint-design.md) holds its design for later.
 
@@ -71,7 +79,7 @@ closed before this design (see [What this asked of the schema](#what-this-asked-
   is ordinary JavaScript. At the call, the recorder maps the caller's stack frame to the original
   file and line through its source map, parses the tagged template there and takes each hole's
   source text. It works under every runner, since each already maps stack frames for its own error
-  output.
+  output, so later adapters inherit it.
 - **A transform plugin that passes hole source text** (rejected as the primary mechanism). It needs
   a plugin per pipeline (Vite for Vitest, babel-jest, ts-jest and SWC for Jest), and Playwright
   Test and `node:test` load TypeScript with no plugin hook. A Vite plugin may later serve Vitest as
@@ -91,7 +99,7 @@ closed before this design (see [What this asked of the schema](#what-this-asked-
 
 | | .NET | JVM | TypeScript |
 |---|---|---|---|
-| First runner | xUnit.net v3 | JUnit Jupiter | Vitest, then Playwright Test |
+| First runner | xUnit.net v3 | JUnit Jupiter | Vitest |
 | Scenario marker | `[Scenario]` beside `[Fact]` | `@Scenario` beside `@Test` | `scenario(…)` in place of `test(…)` |
 | Step text | interpolated string handler | template and arguments, Kotlin string templates | tagged template |
 | A hole's source text | `CallerArgumentExpression` | the placeholder's name, the Kotlin compiler plugin | read from the call site at run time |
@@ -114,22 +122,21 @@ and this design's choice speaks for it.
 ## Architecture
 
 ```
- Node.js test project                                         optional, needs Python
-┌──────────────────────────────────────────────────────┐
-│ @given-js/core       steps, the tag, source reading,    │
-│                   recorder, grouping, glossary,      │      pytest-given report  → HTML / MD
-│                   kind inference, slugs, report      │─────▶ pytest-given delta
-│                   writer, glossary generator         │ JSON  pytest-given citations
-│ @given-js/vitest     scenario, setup file, reporter,    │       pytest-given coverage
-│                   Vite plugin                        │
-│ @given-js/playwright scenario, fixture, reporter        │
-│ @given-js/jest       scenario, setup, reporter          │
-└──────────────────────────────────────────────────────┘
+ Node.js test project                                       optional, needs Python
+┌─────────────────────────────────────────────────────┐
+│ @given-js/core    steps, the tag, source reading,   │
+│                   recorder, grouping, glossary,     │      pytest-given report  → HTML / MD
+│                   kind inference, slugs, report     │─────▶ pytest-given delta
+│                   writer, glossary generator        │ JSON  pytest-given citations
+│ @given-js/vitest  scenario, setup file, reporter,   │       pytest-given coverage
+│                   Vite plugin                       │
+└─────────────────────────────────────────────────────┘
 ```
 
-The packages live under the `@given-js` scope, and the project is Given.js. `@given-js/core` depends on
-no test runner. Each adapter depends on Core and has its runner as a peer dependency, and
-re-exports Core's authoring API, so a test file imports from one package. All packages are ESM,
+The packages live under the `@given-js` scope, and the project is Given.js. `@given-js/core`
+depends on no test runner. `@given-js/vitest` depends on Core, has Vitest as a peer dependency, and
+re-exports Core's authoring API, so a test file imports from one package. A later adapter follows
+the same shape. All packages are ESM,
 with TypeScript declarations.
 
 The work splits as in the pytest plugin. Workers record steps. The reporter, in the main process,
@@ -190,24 +197,21 @@ scenario of the block.
 | `g['Guest']`, `.l`, `.s`, `g['x']('other')` | `Pg.Guest`, `.l`, `.s`, `Pg.x('other')`, `Pg['Markdown glossary']` |
 | `story(title, [sentence(…)])` | `story(title, { name: sentence(…), … })` |
 | `pins=[story['name']]` | `{ pins: [checkout.place] }` |
-| `-m pytest_given` | Playwright's `--grep @given`. Vitest and Jest select by file. |
+| `-m pytest_given` | Vitest selects by file. |
 
 ### Scenarios
 
 `scenario(title, options?, body)` defines a test through the runner's own `test` and records the
-scenario's metadata with it. It passes `body` to the runner unwrapped, because Vitest and
-Playwright read the body's first parameter to decide which fixtures to set up, and a wrapper would
-hide it. So fixtures, timeouts and the test context work as in a plain `test`.
+scenario's metadata with it. It passes `body` to the runner unwrapped, because Vitest reads the
+body's first parameter to decide which fixtures to set up, and a wrapper would hide it. So
+fixtures, timeouts and the test context work as in a plain `test`.
 
 The runner's modifiers have scenario counterparts: `scenario.skip`, `scenario.only`,
-`scenario.todo`, and `scenario.fails` (Vitest's `test.fails`, Jest's `test.failing`, Playwright's
-`test.fail`), which records `xfailed` when the body fails. A body may call the runner's own skip
-(`ctx.skip(note)`, `test.skip(condition, reason)`) as usual.
+`scenario.todo`, and `scenario.fails` (Vitest's `test.fails`), which records `xfailed` when the
+body fails. A body may call Vitest's own skip (`ctx.skip(note)`) as usual.
 
 Options: `tags` (`string[]`), `stories` (`Story[]`), `pins` (`Pin[]`, `[]` stating the scenario's
-own pins as empty) and, on `scenario.each`, `groupCases` (`boolean`, default `true`). Where the
-runner has tags of its own, `scenario` passes them on: Playwright gets each tag with the leading
-`@` it requires, plus `@given`, and the report shows the tag without the `@`.
+own pins as empty) and, on `scenario.each`, `groupCases` (`boolean`, default `true`).
 
 **The source location** of a scenario is the `scenario` call, from the stack (see
 [Source reading](#source-reading)).
@@ -259,11 +263,10 @@ open step lives in an `AsyncLocalStorage`. Their steps append to the parent in t
 the body returns or its promise resolves, the TypeScript shape of `when_then`. The two steps are
 passed uncalled.
 
-**`attach(label, content)`** attaches to the innermost open step. A `string` is stored as text, a
-`Uint8Array` or a `Buffer` as an image, by the rules of the
-[image attachments spec](2026-11-27-image-attachments-design.md#writing), and anything
-else as `json` through `JSON.stringify`. In Playwright, `attach('Cart', await page.screenshot())`
-is the usual screenshot. Called with no step open, `attach` raises.
+**`attach(label, content)`** attaches to the innermost open step. A `string` is stored as text,
+and anything else as `json` through `JSON.stringify`, except a `Uint8Array` or a `Buffer`, which
+raises until image attachments arrive with the Playwright spec. Called with no step open, `attach`
+raises.
 
 **Pins** go on a step before it runs: ``When`…`.pin(checkout.place)(() => …)``.
 
@@ -328,9 +331,8 @@ parser (`oxc-parser` or `@babel/parser`), as long as it reads TypeScript and JSX
 ### Parameterized scenarios
 
 `scenario.each(rows)(title, options?, body)` registers one runner test per row, named
-`<title> [<case ID>]`, so every runner shows the cases the same way. The body receives the row
-first, then what the runner passes a plain body (Vitest's test context, Playwright's fixtures and
-`testInfo`).
+`<title> [<case ID>]`, so a later runner can show the cases the same way. The body receives the
+row first, then Vitest's test context.
 
 - **Rows are objects.** Their keys are the columns, in the first row's key order, and every row has
   the same keys. Rows with other keys fail at definition. Array rows have no names to make columns
@@ -339,10 +341,6 @@ first, then what the runner passes a plain body (Vitest's test context, Playwrig
   `named('a-euro-short', row)` gives a custom ID and sets `custom_id`. Duplicates get numeric
   suffixes (`2, true (2)`), since the schema requires case IDs unique within a table.
 - **Parameter cells** are each value printed as a string, a Boolean as a JSON Boolean.
-- **A Playwright project is a parameter.** Playwright runs each test once per configured project
-  (`chromium`, `firefox`, `webkit`), as pytest-playwright parametrizes a test by browser. With more
-  than one project, each case carries a `project` parameter, so a plain scenario becomes a grouped
-  one whose table has one row per project. A row key named `project` then fails at definition.
 
 ### Grouping
 
@@ -385,13 +383,13 @@ message and sets a failing exit code. A report known to be false is never writte
 
 ### Setup as `given` steps
 
-- **Per-test setup** (`beforeEach`, test-scoped fixtures of Vitest's `test.extend` and Playwright's
-  `test.extend`) runs while the test is current, so `Given` steps record directly. Only `given`
-  steps are allowed there, by a runtime check.
-- **Shared setup** (`beforeAll`, worker-scoped Playwright fixtures) runs outside any test. A
+- **Per-test setup** (`beforeEach`, test-scoped fixtures of Vitest's `test.extend`) runs while the
+  test is current, so `Given` steps record directly. Only `given` steps are allowed there, by a
+  runtime check.
+- **Shared setup** (`beforeAll`, file-scoped and worker-scoped fixtures) runs outside any test. A
   `Given` step during a `beforeAll` hook is recorded once and leads every scenario of that hook's
-  `describe` block that runs after it, as a cached pytest fixture's step does. Whether each runner
-  tells the adapter which block's hook is running is spike 3. Where it cannot, and in a
+  `describe` block that runs after it, as a cached pytest fixture's step does. Whether Vitest tells
+  the adapter which block's hook is running is spike 3. Where it cannot, and in a file-scoped or
   worker-scoped fixture, the step records nothing and warns once.
 
 The order in a scenario is shared steps (outermost block first), then `beforeEach` steps and
@@ -430,8 +428,7 @@ export default defineConfig({
 ```
 
 The options are the ones `TableGlossary` and `ParagraphGlossary` take. The Vite plugin regenerates
-the module when the glossary changes, and `npx given glossary` does it for Playwright, Jest and
-`tsc`. The module exports `Pg`, an object whose keys are the term names as written:
+the module when the glossary changes, and `npx given glossary` does it for `tsc` and CI. The module exports `Pg`, an object whose keys are the term names as written:
 
 ```ts
 export const Pg = {
@@ -445,8 +442,8 @@ export const Pg = {
 So `Pg.Guest` and `Pg['Markdown glossary']` autocomplete, show the definition on hover, and a
 misspelled term is a type error. Since no name is transformed, two terms cannot collide, which the
 other platforms report as `GIVEN020`. A `module` path ending in `.js` gets JavaScript with a
-`.d.ts` beside it, so an editor still autocompletes in a JavaScript project. Committing the module lets `tsc` check a project without
-running the generator.
+`.d.ts` beside it, so an editor still autocompletes in a JavaScript project. Committing the module
+lets `tsc` check a project without running the generator.
 
 **The reporter builds the report's glossary** from the same file: it parses the table with
 markdown-it, of which Python's markdown-it-py is a port, derives each term's ID by pytest-given's
@@ -487,18 +484,13 @@ does.
 
 ### Finding the current test
 
-Each runner runs one test at a time per worker, so the current test is one slot per worker,
-which the adapter sets before each test's hooks and clears after its teardown:
+Vitest runs one test at a time per worker, so the current test is one slot per worker, which the
+adapter sets before each test's hooks and clears after its teardown. The Vite plugin adds a setup
+file whose `beforeEach` runs before the file's own and takes `ctx.task`. `scenario` stored the
+scenario's metadata in the task's `meta` at definition.
 
-- **Vitest**: the Vite plugin adds a setup file whose `beforeEach` runs before the file's own and
-  takes `ctx.task`. `scenario` stored the scenario's metadata in the task's `meta` at definition.
-- **Playwright**: `@given-js/playwright` exports `test`, Playwright's `test` extended with an
-  automatic fixture that takes `testInfo`. A suite imports `scenario` and `test` from it.
-- **Jest**: a `setupFilesAfterEnv` file whose `beforeEach` reads `expect.getState()`.
-
-The current test is a `TestIdentity`: the runner's test ID (Vitest's task ID, Playwright's
-`testInfo.testId`) and, for a `scenario.each` case, its row and custom ID. The
-runner's reporter receives the same test ID, so the two meet without matching names.
+The current test is a `TestIdentity`: Vitest's task ID and, for a `scenario.each` case, its row and
+custom ID. The reporter receives the same task ID, so the two meet without matching names.
 
 A `beforeEach` that fires while a test is current means two tests share the worker concurrently,
 which fails both with a message naming `test.concurrent` (see [Open questions](#open-questions)).
@@ -515,28 +507,17 @@ A step outside any test (an unawaited promise from a finished test, a module's t
 nothing and warns once. A step in a test without `scenario` records nothing and warns once per
 test.
 
-In Playwright, each step body also runs inside `test.step(text, body)`, so Playwright's trace
-viewer and HTML report show the narrated text. Playwright's steps are always asynchronous, so the
-Playwright adapter's `Given`, `When` and `Then` return promises.
-
 ### From worker to reporter
 
-Tests run in workers, and the reporter runs in the main process. Each adapter carries the recorded
-case across through what its runner offers:
-
-- **Vitest**: the setup file's `afterEach` writes the case into `task.meta`, which Vitest
-  serializes to the main process, and the reporter reads it from `testCase.meta()`.
-- **Playwright**: the automatic fixture attaches the case to the test result as a JSON attachment
-  under a reserved name, which reaches the reporter with the result and which the reporter leaves
-  out of Playwright's own HTML report.
-- **Jest**: the worker writes one JSON file per test into a staging directory under the output
-  directory, named by the test ID, and the reporter joins them by test ID at the end of the run.
+Tests run in workers, and the reporter runs in the main process. The setup file's `afterEach`
+writes the recorded case into `task.meta`, which Vitest serializes to the main process, and the
+reporter reads it from `testCase.meta()`.
 
 What crosses is Core's own recorded case: steps with each hole's expression, the case's row and
 its outcome. It never leaves the run, so it carries no version, as pytest-given's pytest-xdist
 hand-off carries none.
 
-Neither channel tells attempts apart. A runner starts a retry only after the failed attempt has
+`task.meta` does not tell attempts apart. Vitest starts a retry only after the failed attempt has
 finished, so each attempt replaces the one before, and what is left at the end of the run is the
 last attempt.
 
@@ -546,38 +527,31 @@ Then it builds the report.
 
 ### Shards
 
-Vitest's and Playwright's `--shard` split one run across machines, and the cases of one
-`scenario.each` can land on different shards. Grouping needs all of a scenario's cases, so a shard
-writes no report of its own. Both runners merge sharded runs through their blob reporter:
-`vitest --merge-reports` and `npx playwright merge-reports` replay every shard's results into the
-configured reporters, `task.meta` and attachments included. The reporter then builds one report
-from the merged results, as it does for an unsharded run. Whether the replay carries everything
-the reporter reads is spike 7.
-
-Jest has `--shard` but no merge. Each Jest shard writes its own report, and a scenario whose cases
-are split between shards appears in each with the cases it ran.
+Vitest's `--shard` splits one run across machines, and the cases of one `scenario.each` can land
+on different shards. Grouping needs all of a scenario's cases, so a shard writes no report of its
+own. Vitest merges sharded runs through its blob reporter: `vitest --merge-reports` replays every
+shard's results into the configured reporters, `task.meta` included. The reporter then builds one
+report from the merged results, as it does for an unsharded run. Whether the replay carries
+everything the reporter reads is spike 6.
 
 ### Outcomes
 
 | Runner outcome | Status |
 |---|---|
 | passed | `passed` |
-| failed, Playwright `timedOut` | `failed`, or `error` when the error came from a `beforeEach` hook or a fixture's setup, or from an `afterEach` hook or a teardown after a passing body |
+| failed, timed out | `failed`, or `error` when the error came from a `beforeEach` hook or a fixture's setup, or from an `afterEach` hook or a teardown after a passing body |
 | `scenario.fails` whose body failed | `xfailed` |
 | `scenario.fails` whose body passed | `failed` |
-| skipped, `scenario.todo`, Playwright `fixme` | `skipped`, with the runner's note or `todo` as `reason` |
-| Playwright `interrupted` | `error` |
+| skipped, `scenario.todo` | `skipped`, with Vitest's note or `todo` as `reason` |
 | a `beforeAll` hook that failed | `error` for each scenario under it that never started, with the hook's error |
 
-Vitest reports a `test.fails` that failed as passed, and Playwright reports a `test.fail()` that
-failed with `expectedStatus` `failed`. The reporter reads either, so `xfailed` is never guessed.
-Playwright reports hooks as steps of the category `hook`, which tells `error` from `failed`.
-Whether Vitest and Jest tell a hook's error from the body's is spike 2. Where they do not, the
-status is `failed`.
+Vitest reports a `test.fails` that failed as passed, and the reporter reads the task's `fails`
+flag beside it, so `xfailed` is never guessed. Whether Vitest tells a hook's error from the body's
+is spike 2. Where it does not, the status is `failed`.
 
-A test the runner retried records its last attempt, by the schema spec's rule for
-[retries](../2026-11-22-language-neutral-schema-design.md#statuses): a Playwright test that failed
-once and passed on its retry is `passed`, with the retry's steps. Soft assertions (`expect.soft`)
+A test Vitest retried records its last attempt, by the schema spec's rule for
+[retries](../2026-11-22-language-neutral-schema-design.md#statuses): a test that failed once and
+passed on its retry is `passed`, with the retry's steps. Soft assertions (`expect.soft`)
 that failed record the first as the error and the rest as its
 [further errors](../2026-11-22-language-neutral-schema-design.md#further-errors).
 
@@ -589,10 +563,8 @@ schema describes.
 
 The recorder builds `ErrorInfo` from the error the runner reports:
 
-- **Frames**: Vitest hands over parsed, source-mapped frames (`stacks`). Playwright and Jest hand
-  over the stack as text, which the recorder parses line by line (`at fn (file:line:column)`), as
-  a recorder may parse its own runner's output. Paths are relative to the project root, and `code`
-  is the source line.
+- **Frames**: Vitest hands over parsed, source-mapped frames (`stacks`). Paths are relative to the
+  project root, and `code` is the source line.
 - **`is_internal`** is true for frames under `node_modules`, in `node:` modules, and in the
   `@given-js` packages.
 - **`message`** is the error's `message`, without its name.
@@ -604,21 +576,21 @@ The recorder builds `ErrorInfo` from the error the runner reports:
 
 ### Identities, suites and slugs
 
-The identity fields take what a JavaScript developer already sees, with ` > ` as Vitest and Jest
-print a full name, and ` › ` as Playwright does:
+The identity fields take what a JavaScript developer already sees, with ` > ` as Vitest prints a
+full name:
 
 | Field | Value | Example |
 |---|---|---|
 | `id` | The file relative to the project root, each `describe` title, and the scenario's title as declared, joined as the runner joins them. | `tests/coffee.test.ts > Coffee machine > Paying for a coffee` |
 | `case_identity.id` | The case ID (see [Parameterized scenarios](#parameterized-scenarios)). | `2, true` |
-| `case_identity.node_id` | The case's full name as the runner prints it, with the project first in Playwright. It ends in the case ID, so it is unique and never positional. | `tests/coffee.test.ts > Coffee machine > Paying for a coffee [2, true]` |
+| `case_identity.node_id` | The case's full name as Vitest prints it. It ends in the case ID, so it is unique and never positional. | `tests/coffee.test.ts > Coffee machine > Paying for a coffee [2, true]` |
 | `suite` | The file's directory segments, the file name, then each `describe` title. | `["tests", "coffee.test.ts", "Coffee machine"]` |
 | `slug` | The file name without its test suffix and extension, and the title folded to lowercase words joined by `-`. | `coffee/paying-for-a-coffee` |
 
 Two scenarios with the same `id` (one title declared twice in one block) get ` (2)` appended to the
 later one's title, with a warning. The schema's uniqueness check then holds.
 
-The project root is the directory holding `package.json` nearest the runner's configuration file.
+The project root is the directory holding `package.json` nearest Vitest's configuration file.
 The slug's folding keeps letters and digits of every script, so a title in German or Japanese keeps
 its words.
 
@@ -632,14 +604,12 @@ first. Reading a report refuses two equal slugs, so a mistake here fails loudly 
 
 At the end of the run the reporter writes one report JSON, `report.json` in the output directory,
 with the published schema's URL as `$schema`. Scenarios are listed in the order of each one's first
-case as the runner discovered it, since readers keep the order the JSON lists. Image attachments
-are files beside the report, by the [image attachments spec](2026-11-27-image-attachments-design.md#the-schema).
+case as Vitest discovered it, since readers keep the order the JSON lists.
 
 `metadata.tools` names a language for each language the scenarios are written in (`TypeScript`
 with the `typescript` package's version where one is installed, `JavaScript` with the ECMAScript
-edition the runtime supports), the runtime (`Node.js` and its version), the runner (`vitest`,
-`@playwright/test` or `jest` and its version) and the recorder (the adapter package and its
-version). It names no `builder`, since the recorder built the report.
+edition the runtime supports), the runtime (`Node.js` and its version), the runner (`vitest` and
+its version) and the recorder (the adapter package and its version). It names no `builder`, since the recorder built the report.
 
 The packages document the lowest `pytest-given` that reads the reports they write. A release that
 writes a v1 addition raises it. The schema's versioning across recorders is the schema spec's
@@ -650,11 +620,6 @@ writes a v1 addition raises it. The schema's versioning across recorders is the 
 ```ts
 // vitest.config.ts
 plugins: [given({ output: 'reports/given', formats: ['html'] })]
-```
-
-```ts
-// playwright.config.ts
-reporter: [['list'], ['@given-js/playwright/reporter', { output: 'reports/given' }]],
 ```
 
 Outputs are opt-in, as with pytest-given: without an `output` option or the `GIVEN_OUTPUT`
@@ -681,18 +646,18 @@ spec closed:
    slug, and JavaScript IDs hold titles: spaces, `&`, `#`. The schema spec has writers
    percent-encode them and readers decode them.
 
-It also lists the status mappings for Vitest's and Playwright's outcomes, states that a retried
-test records its last attempt, and names Playwright's videos and traces under the attachment
-non-goal. Nothing else in pytest-given changes for this design.
+It also lists the status mappings for Vitest's and Playwright's outcomes, and states that a
+retried test records its last attempt. Nothing else in pytest-given changes for this design.
 
 ## Repository and testing
 
-The TypeScript code lives in a repository of its own, `given-js`, a pnpm workspace with one package per box of
-the [Architecture](#architecture). Its CI runs on Node.js 22 and the current release, against each
-supported runner version. This spec moves there when the repository is created.
+The TypeScript code lives in a repository of its own, `given-js`, a pnpm workspace with one
+package per box of the [Architecture](#architecture). Its CI runs on Node.js 22 and the current
+release, against each supported Vitest version. This spec moves there when the repository is created.
 
-- **Golden reports.** The coffee shop and hotel booking examples, ported to Vitest, and a small
-  Playwright suite against a static page, write their reports into `examples/`. The committed JSON
+- **Golden reports.** The coffee shop and hotel booking examples, ported to Vitest, and the coffee
+  shop once more as plain JavaScript files with no type checks and no source maps of their own,
+  write their reports into `examples/`. The committed JSON
   is compared without the fields every run rewrites (timestamps, durations), and the Markdown that
   `pytest-given report` renders from it makes a change's effect readable in review, as the `.md`
   reports do in pytest-given.
@@ -705,7 +670,7 @@ supported runner version. This spec moves there when the repository is created.
   compared case by case.
 - **Unit tests** cover the tag, source reading, the value printer, the recorder and the report
   writer without a runner.
-- **End-to-end tests** run the example suites under each runner, sharded and not, and compare the
+- **End-to-end tests** run the example suites under Vitest, sharded and not, and compare the
   reports with the committed ones.
 - **Self-report.** The TypeScript packages' own tests are narrated with them.
 
@@ -717,31 +682,28 @@ narration rules with the TypeScript spellings, and `npx given skills install` in
 1. **Spikes** (below).
 2. **Vitest MVP.** Core, the Vitest adapter and reporter, steps, tagged templates with source
    reading, phrases, `fmt` and `literal`, `attach`, `scenario` and `scenario.each`, grouping,
-   unique slugs and the report writer. Term refs through `Pg['Guest']` against a hand-written
-   module, resolved against the Markdown glossary.
+   unique slugs and the report writer, with the TypeScript and the plain JavaScript examples. Term
+   refs through `Pg['Guest']` against a hand-written module, resolved against the Markdown
+   glossary.
 3. **Domain model.** The glossary generator, code glossaries, kind inference, stories and pins,
    shared steps.
-4. **Playwright.** The adapter, the reporter, projects as a parameter, image attachments,
-   `test.step`, merged shards.
-5. **Polish.** The Jest adapter, the skill.
+4. **Shards and the skill.** Merged shards, the authoring skill.
 
 ## Spikes
 
-1. **Source reading under each runner.** Does `module.findSourceMap` map a step's call site to the
-   `.ts` line and column under Vitest, Playwright's transform and Jest with ts-jest and SWC? What
-   does it cost per call site and per file on a suite of 2,000 tests?
-2. **Hook errors.** Can the Vitest and Jest adapters tell an error from a `beforeEach` hook or a
-   fixture from one in the body, so the recorder can record `error`?
-3. **Shared steps.** Can each adapter learn which `describe` block's `beforeAll` hook is running?
+1. **Source reading under Vitest.** Does `module.findSourceMap`, or Vitest's own source maps, map
+   a step's call site to the `.ts` line and column? Does a plain `.js` file need either? What does
+   it cost per call site and per file on a suite of 2,000 tests?
+2. **Hook errors.** Can the Vitest adapter tell an error from a `beforeEach` hook or a fixture from
+   one in the body, so the recorder can record `error`?
+3. **Shared steps.** Can the Vitest adapter learn which `describe` block's `beforeAll` hook is
+   running?
 4. **`task.meta` at definition.** Can `scenario` reach the task Vitest just created through
    `vitest/suite`'s public API, to store the metadata on it?
 5. **Title types.** Do template literal types that check a title's placeholders against the row
    type give readable errors, and how do they slow the type checker on a suite of 500 titles?
-6. **`test.step` nesting.** Does Playwright's step tree follow ours when steps nest and when
-   branches run concurrently inside a step?
-7. **Merged shards.** Do `vitest --merge-reports` and `npx playwright merge-reports` hand the
-   reporter each case's `task.meta` or reserved attachment, and its test ID, as an unsharded run
-   does?
+6. **Merged shards.** Does `vitest --merge-reports` hand the reporter each case's `task.meta` and
+   its task ID, as an unsharded run does?
 
 ## Risks
 
@@ -758,8 +720,8 @@ narration rules with the TypeScript spellings, and `npx given skills install` in
   term with two IDs.
 - **TypeScript 7.** The native compiler ships with a different, still-settling API, which is why
   the recorder parses with a parser of its own.
-- **Runner churn.** Vitest has changed its reporter API in recent majors. Each adapter keeps
-  runner-specific code to its setup file and reporter.
+- **Runner churn.** Vitest has changed its reporter API in recent majors. The adapter keeps
+  Vitest-specific code to its setup file and reporter.
 - **Version skew** between an npm release and a PyPI release. A report that uses a v1 addition
   needs a `pytest-given` that knows it, which the packages document and the `formats` command pins.
 
@@ -778,7 +740,5 @@ narration rules with the TypeScript spellings, and `npx given skills install` in
 
 - The parser that source reading uses.
 - The value printer's `util.inspect` options.
-- The Jest staging directory's layout and file names.
-- The reserved attachment name in Playwright.
 - How grouping lays out its comparison.
 - Whether the glossary generator also runs as a TypeScript language service plugin.
