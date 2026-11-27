@@ -1,5 +1,10 @@
 # JVM Integration — Design Spec
 
+> **To be rewritten.** The report JSON is now the interface for other languages, and each
+> recorder lives in its own repository and builds its report itself. This spec's capture file,
+> `pytest-given ingest` and repository layout no longer hold. See
+> [Other languages](../2026-11-22-language-neutral-schema-design.md#other-languages).
+
 ## Goal
 
 Let Java and Kotlin test suites narrate scenarios the way pytest-given suites do: given/when/then

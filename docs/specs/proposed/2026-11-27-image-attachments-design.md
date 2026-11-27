@@ -2,13 +2,13 @@
 
 ## Goal
 
-A step can attach a screenshot or another image. The HTML report shows it inline, the Markdown report links it, and the delta tells a changed image from an unchanged one. A screenshot is the attachment a UI test most wants, and other runners' tools record them (JGiven, Playwright, Selenium). The [.NET](2026-11-10-dotnet-integration-design.md), [JVM](2026-11-22-jvm-integration-design.md) and [TypeScript](2026-11-22-typescript-integration-design.md) integrations attach them through the rules below.
+A step can attach a screenshot or another image. The HTML report shows it inline, the Markdown report links it, and the delta tells a changed image from an unchanged one. A screenshot is the attachment a UI test most wants, and other runners' tools record them (JGiven, Playwright, Selenium). A recorder in another language writes `FileAttachment`s into its own report by the same schema ([other languages](../2026-11-22-language-neutral-schema-design.md#other-languages)).
 
 This builds on the [language-neutral schema](../2026-11-22-language-neutral-schema-design.md) and lands after it. The report and delta schemas are both still at version 1 and unreleased, so `FileAttachment` joins v1 without a version bump **only if it lands before the next release**. Landing it after the release means bumping `REPORT_SCHEMA_VERSION` and `DELTA_SCHEMA_VERSION`.
 
 ## Non-goals
 
-- **Open attachment content types.** Text, JSON and the image types below are all a report holds. Video, PDFs and other MIME types belong to the extension question that the [language-neutral schema](../2026-11-22-language-neutral-schema-design.md#non-goals) leaves open. Playwright's videos and traces are the first runner artifacts this leaves out ([TypeScript integration](2026-11-22-typescript-integration-design.md)).
+- **Open attachment content types.** Text, JSON and the image types below are all a report holds. Video, PDFs and other MIME types belong to the extension question that the [language-neutral schema](../2026-11-22-language-neutral-schema-design.md#non-goals) leaves open. Playwright's videos and traces are the first runner artifacts this leaves out.
 - **Thumbnails.** The browser scales an image down, and no smaller copy is generated.
 
 ## Approaches
@@ -42,7 +42,7 @@ A new attachment type, `FileAttachment`, sits beside `Attachment` and `Attachmen
 
 During a run, the pytest recorder writes each payload once into a staging directory the controller creates and hands to pytest-xdist workers, so a capture carries only references. `emit_sinks` copies the files its documents reference into each document's folder, and discards them with the documents on failure. *Builder's call:* where the staging directory lives.
 
-The capture file of the [.NET](2026-11-10-dotnet-integration-design.md), [JVM](2026-11-22-jvm-integration-design.md) and [TypeScript](2026-11-22-typescript-integration-design.md) integrations carries `FileAttachment`s whose paths are relative to the capture file, and `ingest` copies them as `emit_sinks` does.
+A recorder in another language writes the files beside its report itself, in any layout, since a reader only follows `path`.
 
 ## Reading
 

@@ -18,6 +18,17 @@ The rule this design enforces: **no reader of the JSON parses pytest or Python s
 - **A recorder for any other language.** This design makes one possible. Writing it is separate work.
 - **Reading reports of other schema versions.** As AGENTS.md says, a report of another version is a one-line error.
 
+## Other languages
+
+The report JSON is the whole interface for a recorder in another language. Such a recorder lives in its own repository and writes the report itself: grouping its cases into parameter tables, resolving its glossary and making its slugs unique are its own work, in its own language. pytest-given offers it no intermediate format and no `ingest` command. The capture model stays what the pytest-xdist hand-off needs, internal and unversioned. The recorder renders, compares and cites its report with `pytest-given report`, `delta` and `citations`, which already read report JSON.
+
+That makes the report JSON a format other programs write, so its versioning changes once the first such recorder ships against a released v1:
+
+- v1 changes only by additions an earlier writer's output still satisfies, such as a new optional field or enum value. Such a change rewrites `report-v1.schema.json` instead of bumping the version, and a recorder that writes the addition documents the lowest pytest-given that reads it.
+- Removing, renaming or requiring a field makes a new version, a rare and announced event. How readers treat v1 then is decided with it.
+
+Until then, the AGENTS.md rules stand: a change to a released report's shape bumps the version, and a report of another version is a one-line error.
+
 ## Anti-goals
 
 - A reader that splits, strips or pattern-matches an ID, a suite or a format spec. Every structure a reader needs is a field.
@@ -73,7 +84,7 @@ Where the delta compares the titles of two already paired scenarios, it compares
 Each of these reads the new fields instead:
 
 - `delta/build.py`, `delta/table.py` and `delta/suggestions.py`: `node_base`, `case_suffix`, `case_id`, `case_node_id` give way to `id`, `case_identity.id` and the parameter case's `id`. `is_per_case` reads `case_identity is not None`.
-- `grouping/`: cases group on `(id, narration.text)` instead of `(node_base(id), narration.text)`, as the glossary's *Group* row says. Its messages name a case by its `case_identity.id` and the test by its `id`, instead of by `case_suffix` and a function name cut from the node ID. Grouping also runs in `ingest`, on the capture files of the [.NET](proposed/2026-11-10-dotnet-integration-design.md), [JVM](proposed/2026-11-22-jvm-integration-design.md) and [TypeScript](proposed/2026-11-22-typescript-integration-design.md) integrations, so it reads only fields.
+- `grouping/`: cases group on `(id, narration.text)` instead of `(node_base(id), narration.text)`, as the glossary's *Group* row says. Its messages name a case by its `case_identity.id` and the test by its `id`, instead of by `case_suffix` and a function name cut from the node ID. It reads only fields, never a node ID's syntax.
 - `citations/targets.py` and `citations/check.py`: a citation naming a case's node ID resolves to its scenario through an index of every `node_id` in the report, not by cutting the tail.
 - `app.js`: `#scenario=<value>` resolves a case's node ID through the same index, written into the page data, and `nodeBase` goes away.
 - `report/md_renderer.py`: the case column and the heading read `case.id` and `scenario.id`.
@@ -100,7 +111,7 @@ A case suggestion is a scenario entry with the before scenario's `id` as `old`, 
 
 `Scenario.slug` is a required string: the value `#scenario=<slug>` addresses the scenario by. The schema requires it to be non-empty and free of the characters a fragment value cannot hold as written (`&`, `=`, `+`, `#`, `%`, whitespace). Reading a report checks that no two scenarios share a slug and refuses one where they do.
 
-The pytest recorder computes slugs as `report/slugs.py` does today, at session finish, after grouping and before writing. The algorithm splits in two. Deriving a slug from a node ID moves into the pytest recorder (`plugin/`), since it parses node IDs. Making slugs unique, by taking more of a scenario's path where two collide, is shared with `ingest`, which makes the slugs of merged captures unique by the same escalation ([.NET integration](proposed/2026-11-10-dotnet-integration-design.md)). It lives in a package both entry points import.
+The pytest recorder computes slugs as `report/slugs.py` does today, at session finish, after grouping and before writing. The algorithm splits in two. Deriving a slug from a node ID moves into the pytest recorder (`plugin/`), since it parses node IDs. Making slugs unique, by taking more of a scenario's path where two collide, stays in `report/` and works on the parts the recorder derived, never on a node ID. A recorder in another language makes its own slugs unique, and reading a report refuses two that collide.
 
 It runs on each scenario's identity: a per-case scenario's `case_identity.node_id`, so its tail still separates it from its siblings, and any other scenario's new `id`, which for a grouped scenario no longer ends in its first case. That changes no slug except where a grouped scenario's short slug collides with another's. A grouped `tests/a/test_x.py::test_y[1]` beside a plain `tests/b/test_x.py::test_y` gets `x/y[1]` and `x/y` today, and `a/x/y` and `b/x/y` from now on. Every other slug a pytest user's documents hold stays valid. The CHANGELOG's **Breaking.** entry for identity names the collision case.
 
@@ -129,7 +140,7 @@ Readers switch: `shows_repr` reads `literal`, and `boolean_phrases` on the JSON 
 
 Capture, grouping and the lint still need the raw `conversion`, `format_spec` and `expression`: to render a case, to match a hole to a parameter, to check grouping rules 2 and 3, and for the `unused-interpolation` rule. The capture model keeps them, and the written report leaves them out, as `CapturedStep.source` is left out today.
 
-In the capture model, `expression` is `string | null`: the interpolation's source text where the recorder knows it, `null` where it does not. A JavaScript tagged template hands its tag the values without their source text, and the [TypeScript integration](proposed/2026-11-22-typescript-integration-design.md) reads it from the call site, which can fail. Grouping treats `null` as an expression that is not a bare name, so a value with no expression that varies between cases is refused under rule 2, and the refusal says the expression is unknown. The [.NET integration](proposed/2026-11-10-dotnet-integration-design.md)'s capture file serializes the capture model, so whatever keeps them has to serialize too. *Builder's call:* how the capture model keeps them, whether as capture-only part types or capture-only fields.
+In the capture model, `expression` is `string | null`: the interpolation's source text where the recorder knows it, `null` where it does not. A JavaScript tagged template hands its tag the values without their source text, and the [TypeScript integration](proposed/2026-11-22-typescript-integration-design.md) reads it from the call site, which can fail. Grouping treats `null` as an expression that is not a bare name, so a value with no expression that varies between cases is refused under rule 2, and the refusal says the expression is unknown. The pytest-xdist hand-off serializes the capture model, so whatever keeps them has to serialize too. *Builder's call:* how the capture model keeps them, whether as capture-only part types or capture-only fields.
 
 ## Parameter cells
 
