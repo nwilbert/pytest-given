@@ -30,8 +30,9 @@ def check_schema_versions(
         f'cannot compare {before_source} (report schema version '
         f'{_version(before_version)}) with {after_source} (report schema version '
         f'{_version(after_version)}): a delta needs both at version '
-        f'{REPORT_SCHEMA_VERSION}. Regenerate the older report under the current '
-        'pytest-given, as the pytest-given-delta skill describes'
+        f'{REPORT_SCHEMA_VERSION}. Regenerate the older report with a current '
+        'release of the recorder that wrote it; for a pytest suite, the '
+        'pytest-given-delta skill describes how'
     )
 
 

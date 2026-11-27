@@ -447,8 +447,8 @@ lets `tsc` check a project without running the generator.
 
 **The reporter builds the report's glossary** from the same file: it parses the table with
 markdown-it, of which Python's markdown-it-py is a port, derives each term's ID, resolves every
-term ref and definition ref, and infers kinds from the stories. A term's ID is pytest-given's
-`derived_id` of its name: lowercased, each run of characters other than ASCII letters and digits
+term ref and definition ref, and infers kinds from the stories. A term's ID is derived as the
+schema's `GlossaryTerm.id` describes: lowercased, each run of characters other than ASCII letters and digits
 folded to one `-`, and trimmed of `-` at both ends, so `Markdown glossary` is `markdown-glossary`.
 A name with no ASCII letter or digit has no ID and fails the run. Unlike a slug, which keeps the
 letters of every script, an ID keeps ASCII only. A term that a

@@ -536,11 +536,15 @@ def test_a_schema_version_mismatch_is_refused_naming_both_versions() -> None:
         after = _versioned_dict(None)
     with when('the reports are checked'), pytest.raises(PytestGivenError) as raised:
         check_schema_versions(before, after, 'before.json', 'after.json')
-    with then('the error names both versions and points at the delta skill'):
+    with then(
+        'the error names both versions, says to regenerate the older report with '
+        'the recorder that wrote it, and points a pytest suite at the delta skill'
+    ):
         message = str(raised.value)
         assert f'before.json (report schema version {REPORT_SCHEMA_VERSION})' in message
         assert 'after.json (report schema version none)' in message
-        assert 'pytest-given-delta skill' in message
+        assert 'with a current release of the recorder that wrote it' in message
+        assert 'for a pytest suite, the pytest-given-delta skill' in message
 
 
 def _versioned_dict(schema_version: int | None) -> JsonObject:

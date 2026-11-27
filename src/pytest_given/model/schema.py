@@ -316,7 +316,16 @@ class Definition:
 
 @dataclass(frozen=True, kw_only=True)
 class GlossaryTerm:
-    id: TermId
+    id: Annotated[
+        TermId,
+        SchemaDoc(
+            'Derived from the canonical name: lowercased, each run of characters '
+            'other than ASCII letters and digits folded to one `-`, and trimmed of '
+            '`-` at both ends, so `Markdown glossary` is `markdown-glossary`. '
+            'Citations and `term_id` name the term by it, so every recorder derives '
+            'it the same way.'
+        ),
+    ]
     kind: Annotated[
         TermKind | None, SchemaDoc('Null when no kind was declared or inferred.')
     ]
@@ -836,19 +845,34 @@ class Metadata:
             'A language for each language the tests are written in, in the '
             'order the recorder first met them; the runtime at most once; the '
             'runner and the recorder once each; and the builder at most once. '
-            'pytest-given is the recorder on a pytest run, and otherwise the '
-            'builder, last.'
+            'pytest-given is the recorder on a pytest run. A recorder that '
+            'builds the report itself names no builder: that role is for a '
+            'separate tool that built the report from what the recorder wrote, '
+            'last.'
         ),
     ]
-    commit_sha: str | None = None
-    # Display name for the report. `project` stays the project's name because it
-    # also feeds the `{project}` source-link variable; renderers fall back to it
-    # when no title is configured.
-    title: str | None = None
-    # The public URL the HTML report is served from: where the citations it
-    # copies link, and what `pytest-given citations` reads report links
-    # against. None leaves the report copying links alone.
-    report_url: Annotated[ReportUrl, SchemaDoc(format='uri')] | None = None
+    commit_sha: Annotated[
+        str | None,
+        SchemaDoc(
+            'The commit the run tested, which fills `{sha}` in a source-link '
+            'template. Null where it is unknown.'
+        ),
+    ] = None
+    title: Annotated[
+        str | None,
+        SchemaDoc(
+            "The report's display name. Null shows `project` instead, which stays "
+            'the name `{project}` fills in a source-link template.'
+        ),
+    ] = None
+    report_url: Annotated[
+        Annotated[ReportUrl, SchemaDoc(format='uri')] | None,
+        SchemaDoc(
+            'The public URL the HTML report is served from: where the citations it '
+            'copies link, and what `pytest-given citations` reads report links '
+            'against. Null leaves the copied links alone.'
+        ),
+    ] = None
     kind: Literal['report'] = 'report'
     schema_version: ReportSchemaVersion = REPORT_SCHEMA_VERSION
 

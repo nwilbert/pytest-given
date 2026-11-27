@@ -240,6 +240,7 @@
       "additionalProperties": false,
       "properties": {
         "id": {
+          "description": "Derived from the canonical name: lowercased, each run of characters other than ASCII letters and digits folded to one `-`, and trimmed of `-` at both ends, so `Markdown glossary` is `markdown-glossary`. Citations and `term_id` name the term by it, so every recorder derives it the same way.",
           "type": "string"
         },
         "kind": {
@@ -320,7 +321,7 @@
           "type": "string"
         },
         "tools": {
-          "description": "A language for each language the tests are written in, in the order the recorder first met them; the runtime at most once; the runner and the recorder once each; and the builder at most once. pytest-given is the recorder on a pytest run, and otherwise the builder, last.",
+          "description": "A language for each language the tests are written in, in the order the recorder first met them; the runtime at most once; the runner and the recorder once each; and the builder at most once. pytest-given is the recorder on a pytest run. A recorder that builds the report itself names no builder: that role is for a separate tool that built the report from what the recorder wrote, last.",
           "items": {
             "$ref": "#/$defs/Tool"
           },
@@ -335,7 +336,8 @@
               "type": "null"
             }
           ],
-          "default": null
+          "default": null,
+          "description": "The commit the run tested, which fills `{sha}` in a source-link template. Null where it is unknown."
         },
         "title": {
           "anyOf": [
@@ -346,7 +348,8 @@
               "type": "null"
             }
           ],
-          "default": null
+          "default": null,
+          "description": "The report's display name. Null shows `project` instead, which stays the name `{project}` fills in a source-link template."
         },
         "report_url": {
           "anyOf": [
@@ -358,7 +361,8 @@
               "type": "null"
             }
           ],
-          "default": null
+          "default": null,
+          "description": "The public URL the HTML report is served from: where the citations it copies link, and what `pytest-given citations` reads report links against. Null leaves the copied links alone."
         },
         "kind": {
           "const": "report",

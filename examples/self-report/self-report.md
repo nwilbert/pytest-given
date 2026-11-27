@@ -3670,7 +3670,7 @@
 
 - **given** a before report at the current schema version and an after report without one
 - **when** the reports are checked
-- **then** the error names both versions and points at the delta skill
+- **then** the error names both versions, says to regenerate the older report with the recorder that wrote it, and points a pytest suite at the delta skill
 
 ## ✓ A «rename log» chain ends at the last «scenario identity» present in the after report
 `tests/unit/delta/test_chains.py::test_a_chain_ends_at_the_last_identity_present_in_after` · delta, spec/delta-report
