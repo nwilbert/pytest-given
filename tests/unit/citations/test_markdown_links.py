@@ -1,10 +1,16 @@
 """Inline links found in a Markdown document, with the source spans an
 update rewrites."""
 
+import re
+
 import pytest
 
 from pytest_given.citations.check import _READ_GLYPHS
-from pytest_given.citations.markdown_links import MarkdownLink, scan_links
+from pytest_given.citations.markdown_links import (
+    SUMMARY_PATTERN,
+    MarkdownLink,
+    scan_links,
+)
 
 GLYPHS = _READ_GLYPHS
 
@@ -44,6 +50,11 @@ def test_a_glyph_leading_the_line_is_read() -> None:
     link = _one(source)
     assert link.glyph is not None
     assert link.glyph.text == _at(source, link.glyph.span) == '✅'
+
+
+@pytest.mark.parametrize('summary', ['(1 ⚠)', '(1 ⚠️)', '(2 ✅️ · 1 ⚠)'])
+def test_a_summary_count_reads_with_or_without_a_variation_selector(summary) -> None:
+    assert re.fullmatch(SUMMARY_PATTERN, summary)
 
 
 def test_a_variation_selector_is_part_of_the_glyph() -> None:

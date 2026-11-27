@@ -52,6 +52,7 @@ form `## [x.y.z] - YYYY-MM-DD`.
 - A test session writing a report no longer crashes on a git remote URL that the system's locale encoding can't decode.
 - `pytest-given report` refuses an `-o` path that is its input file, which a failed render could delete.
 - A `#scenario=` link to one of the HTML report's last scenarios now scrolls it to the top instead of stopping short.
+- `pytest-given citations` recognizes a summary count whose ⚠ has lost its variation selector, instead of treating it as the author's own text.
 
 ## [0.6.0] - 2026-11-21
 

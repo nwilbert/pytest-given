@@ -29,7 +29,9 @@ VARIATION_SELECTOR = '\ufe0f'
 
 _SUMMARY_COUNT = (
     r'\d+ (?:'
-    + '|'.join(CITATION_GLYPH[status] for status in STATUSES)
+    + '|'.join(
+        CITATION_GLYPH[status].removesuffix(VARIATION_SELECTOR) for status in STATUSES
+    )
     + f'){VARIATION_SELECTOR}?'
 )
 # Only text of this shape counts as a summary, so a parenthetical of the
