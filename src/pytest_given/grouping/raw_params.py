@@ -5,7 +5,7 @@ import contextlib
 import copy
 from typing import NamedTuple
 
-from ..model import NodeId
+from ..model import NodeId, Scenario, Step
 
 # A parametrize argument as pytest handed it over — an arbitrary object. Kept
 # raw on ParamSpec so grouping can re-apply an interpolation's conversion and
@@ -61,3 +61,10 @@ def snapshot_param_value(value: RawParamValue) -> RawParamValue:
         if (str(snapshot), repr(snapshot)) == (str(value), repr(value)):
             return snapshot
     return value
+
+
+def case_key[S: Step](case: Scenario[S]) -> NodeId:
+    """The node ID of a captured case, which `ParamInfo` and every per-case
+    map grouping builds key on."""
+    assert case.case_identity is not None, case.id
+    return case.case_identity.node_id

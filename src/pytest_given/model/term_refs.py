@@ -18,6 +18,7 @@ from .schema import (
     StoryId,
     TermId,
     TermKind,
+    scenario_identity,
 )
 from .step_tree import iter_steps
 from .text import name_key, name_keys
@@ -98,7 +99,9 @@ def build_term_crossrefs(
                 )
                 if part.term_id not in seen:
                     seen.add(part.term_id)
-                    term_scenarios.setdefault(part.term_id, []).append(scenario.id)
+                    term_scenarios.setdefault(part.term_id, []).append(
+                        NodeId(scenario_identity(scenario))
+                    )
     for story in stories:
         for ref in _story_term_refs(story):
             # Each `record_*` no-ops for a term of the wrong kind, so the walk

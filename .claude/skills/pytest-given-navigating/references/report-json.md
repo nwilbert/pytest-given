@@ -6,7 +6,9 @@
 
 ## Scenarios and steps
 
-- **A scenario's `id` identifies no case.** A grouped parametrized scenario keeps the suffix of its first collected case (`tests/test_x.py::test_y[1-False]`), so match on a prefix, not on equality. Its `module`, `tags` and `source` come from that case too, but its `steps` from the first case that *passed*. Each case's node ID and status are in `parameters.cases[]`.
+- **A scenario's `id` names its test, never a case** (`tests/test_x.py::test_y`). A grouped parametrized scenario's cases all share it, and each case's `id` (`1-False`), `node_id` and status are in `parameters.cases[]`. A grouped scenario's `module`, `tags` and `source` come from its first case, but its `steps` from the first case that *passed*.
+- **A `group_parametrized=False` scenario names its one case in `case_identity`**: `{id, node_id}`, `null` on any other scenario. Its `narration` is its title as written, without the case ID the report shows after it, and two such scenarios of one test share an `id`. What tells every scenario apart is its *scenario identity*: `case_identity.node_id` where there is one, `id` otherwise.
+- **`slug`** is what `#scenario=<slug>` in the HTML report addresses the scenario by, unique within the report.
 - **On a parametrized scenario, `error` is always `null`**, even when it failed. Its errors are in each case's `parameters.cases[].error`. A step has no status or error of its own.
 - **`narration.text` keeps its `**`, `*` and `` ` `` markers as written**, in titles and steps alike, so strip them before you search for words. In a grouped scenario, the title and the steps hold the template (`the drink costs {price} euros`), not the first case's text.
 - **`tags[]` are report metadata, not pytest marks.**
@@ -16,7 +18,7 @@
 `narration.parts[]` holds a text in structured form. Match a part by its keys, not by position:
 
 - `{value}`: plain text.
-- `{rendered, expression, format_spec, conversion}`: a t-string interpolation with the same value in every case. In a `group_parametrized=False` title, the case ID in the trailing brackets is one too, with an empty `expression`.
+- `{rendered, expression, format_spec, conversion}`: a t-string interpolation with the same value in every case.
 - `{term_id, display, expression}`: a term ref.
 - `{name, column_id, format_spec, conversion}`: a placeholder for a parameter column. One whose `format_spec` holds Boolean phrases (`a|b`) reads `{a / b}`, and its column holds the Booleans.
 
@@ -45,7 +47,7 @@ jq -r '.scenarios[] | select(.status == "failed")
        | .narration.text + ": "
        + (.error.message
           // ([.parameters.cases[] | select(.status == "failed")
-              | .id[(.id | index("[")):] + " " + .error.message]
+              | "[" + .id + "] " + .error.message]
              | join("; ")))' report.json
 
 # Expected failures with their reasons — planned behavior not yet working
@@ -65,7 +67,7 @@ jq -r '.scenarios[] | select([.. | .term_id? // empty] | index("waitlist"))
 jq -r '.scenarios[] | select(.tags | index("validation")) | .narration.text' report.json
 jq -r '.scenarios[] | select(.tags | any(startswith("ticket/"))) | .narration.text' report.json
 
-# Scenarios covering a story (node IDs) — `story_ids` misses one that only pins it
+# Scenarios covering a story (scenario identities) — `story_ids` misses one that only pins it
 pytest-given coverage report.json |
   jq -r '[.[] | select(.story_id == "lend-and-return-a-book") | .scenario_ids[]] | unique[]'
 
@@ -98,4 +100,7 @@ jq -r '.scenarios[] | select(.parameters) | .parameters as $p
        | $p.cases[0].values | to_entries[]
        | select(.value | type == "object")
        | $p.columns[.key].name + ": " + .value.content' report.json
+
+# Each scenario's identity, the key a citation and the delta use
+jq -r '.scenarios[] | .case_identity.node_id // .id' report.json
 ```

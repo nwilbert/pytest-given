@@ -8,9 +8,9 @@ from pytest_given.delta.table import align_table
 from pytest_given.model import (
     Attachment,
     AttachmentLabel,
+    CaseId,
     CellValue,
     ColumnId,
-    NodeId,
     ParameterTable,
 )
 from tests.ubiquitous_language import pg
@@ -19,12 +19,12 @@ from tests.unit.delta.builders import table
 _SCENARIO = 't.py::test_order'
 
 
-def _node(case_id: str) -> NodeId:
-    return NodeId(f'{_SCENARIO}[{case_id}]')
+def _node(case_id: str) -> CaseId:
+    return CaseId(case_id)
 
 
 def _case(case_id: str, *values: CellValue) -> tuple[str, list[CellValue]]:
-    return (_node(case_id), list(values))
+    return (f'{_SCENARIO}[{case_id}]', list(values))
 
 
 def _align(
@@ -38,8 +38,8 @@ def _align(
 def _case_pairs(alignment: ParameterDelta) -> list[tuple[str, str]]:
     return [
         (
-            pair.before.split('[')[1][:-1] if pair.before else '',
-            pair.after.split('[')[1][:-1] if pair.after else '',
+            pair.before or '',
+            pair.after or '',
         )
         for pair in alignment.cases
     ]

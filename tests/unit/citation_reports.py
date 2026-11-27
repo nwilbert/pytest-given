@@ -1,6 +1,8 @@
 """Reports to cite, built from the model for the citation tests."""
 
 from pytest_given.model import (
+    CaseId,
+    CaseIdentity,
     Definition,
     Glossary,
     GlossaryTerm,
@@ -24,7 +26,9 @@ from pytest_given.model import (
     narration_of,
     param_id,
 )
+from pytest_given.plugin.node_ids import with_slugs
 from pytest_given.report.citation_index import CitationTemplate
+from tests.unit.delta.builders import split_node_id, test_slug
 
 URL = 'https://example.org/report.html'
 
@@ -39,21 +43,34 @@ def scenario_(
     other_cases: tuple[str, ...] = (),
     stories: tuple[str, ...] = (),
 ) -> Scenario:
+    base, case = split_node_id(node_id)
     table = (
         ParameterTable(
             columns=[ParameterColumn(id=param_id('x'), name='x', kind='param')],
             cases=[
-                ParameterCase(id=NodeId(case_id), values=[1], status=status)
-                for case_id in (node_id, *other_cases)
+                ParameterCase(
+                    id=CaseId(split_node_id(cited)[1] or cited),
+                    node_id=NodeId(cited),
+                    values=['1'],
+                    status=status,
+                )
+                for cited in (node_id, *other_cases)
             ],
         )
         if grouped
         else None
     )
+    case_identity = (
+        CaseIdentity(id=CaseId(case), node_id=NodeId(node_id))
+        if case is not None and not grouped
+        else None
+    )
     return Scenario(
-        id=NodeId(node_id),
+        id=NodeId(base),
         narration=Narration(text=title),
         module='m',
+        case_identity=case_identity,
+        slug=test_slug(node_id if case_identity else base),
         status=status,
         tags=list(tags),
         parameters=table,
@@ -125,7 +142,7 @@ def report_(
             ),
             report_url=report_url,
         ),
-        scenarios=list(scenarios),
+        scenarios=with_slugs(list(scenarios)),
         stories=list(stories),
         glossary=Glossary(terms=list(terms)) if terms else None,
     )

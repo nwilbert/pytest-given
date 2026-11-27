@@ -26,9 +26,8 @@ from ..model import (
     Scenario,
     Step,
     StepAttachment,
-    case_id,
-    node_base,
     plural,
+    shown_title,
 )
 from .function_source import FunctionSource, SourceExcerpt
 from .glyphs import STATUS_GLYPH, STATUS_LABEL
@@ -95,7 +94,7 @@ def _scenario_md(
         suffix = f' · {STATUS_LABEL[scenario.status]}'
     elif scenario.parameters is not None:
         suffix = f' · {plural(len(scenario.parameters.cases), "case")}'
-    lines = [_heading(2, f'{glyph} {_narration_md(scenario.narration)}{suffix}')]
+    lines = [_heading(2, f'{glyph} {_narration_md(shown_title(scenario))}{suffix}')]
     subtitle = f'`{_source_md(scenario, with_lines)}`'
     if scenario.tags:
         subtitle += ' · ' + ', '.join(_text(tag) for tag in scenario.tags)
@@ -144,18 +143,17 @@ def _body_lines(scenario: Scenario, *, with_errors: bool) -> list[str]:
 
 
 def _source_md(scenario: Scenario, with_lines: bool) -> str:
-    """The subtitle source pointer: `relpath:line::test_name`, or the node ID
-    when there is no source or no line is wanted.
-
-    The parametrize suffix (`[case-id]`) is dropped — the grouped scenario
-    narrates every case, so the representative case ID is noise.
-    """
-    node = node_base(scenario.id)
+    """The subtitle source pointer: the scenario's `id`, or with a line, the
+    `id` with its leading file path followed by `:line`, as
+    `relpath:line::test_name` reads for pytest. An `id` that does not start
+    with the source's path follows the location after a space."""
     if scenario.source is None or not with_lines:
-        return node
-    _path, path_sep, name = node.partition('::')
-    located = f'{scenario.source.relpath}:{scenario.source.line}'
-    return f'{located}{path_sep}{name}'
+        return scenario.id
+    relpath = scenario.source.relpath
+    located = f'{relpath}:{scenario.source.line}'
+    if scenario.id.startswith(relpath):
+        return located + scenario.id.removeprefix(relpath)
+    return f'{located} {scenario.id}'
 
 
 def _param_table_md(table: ParameterTable, *, with_errors: bool) -> str:
@@ -180,7 +178,7 @@ def _param_table_md(table: ParameterTable, *, with_errors: bool) -> str:
     keys: list[str] = []
     for row, case in enumerate(table.cases, start=1):
         # A generated id too long to inline only repeats a value the row shows.
-        pytest_id = case_id(case.id)
+        pytest_id: str = case.id
         if case.custom_id or len(pytest_id) <= _MAX_INLINE:
             pytest_id = _cell(pytest_id)
         else:

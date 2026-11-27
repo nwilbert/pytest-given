@@ -16,10 +16,18 @@ from ...delta import (
     other_side,
     terms_read_the_same,
 )
-from ...model import Glossary, GlossaryTerm, TermId, build_term_crossrefs, plural
+from ...model import (
+    Glossary,
+    GlossaryTerm,
+    NodeId,
+    TermId,
+    build_term_crossrefs,
+    plural,
+    scenario_identity,
+)
 from ..glossary_view import KindGrouping, group_by_kind, plural_if_any
 from ..html_narration import TermRefTarget
-from .scenarios import REMOVED, ListedScenario
+from .scenarios import ListedScenario
 from .steps import MarkedRun, side_runs
 
 type FormChange = Literal['added', 'removed']
@@ -134,7 +142,7 @@ def term_reach(delta: DeltaData, listed: list[ListedScenario]) -> TermReach:
     reach: TermReach = {}
     for side, glossary in sides:
         read = {
-            scenario.id: (scenario, item)
+            NodeId(scenario_identity(scenario)): (scenario, item)
             for item in listed
             if (scenario := item.delta.on(side)) is not None
         }
@@ -151,7 +159,7 @@ def term_reach(delta: DeltaData, listed: list[ListedScenario]) -> TermReach:
 def delta_glossary_view(
     delta: DeltaData, listed: list[ListedScenario], reach: TermReach
 ) -> DeltaGlossaryView:
-    position = {item.slug: index for index, item in enumerate(listed)}
+    position = {item.fragment: index for index, item in enumerate(listed)}
     cards = [
         ListedTerm(term_delta, _referring(term_delta, position, reach))
         for term_delta in delta.glossary.terms
@@ -171,16 +179,16 @@ def shown_term_scenarios(reach: TermReach) -> dict[TermId, list[str]]:
     shown: dict[TermId, list[str]] = {}
     for side, by_term in reach.items():
         for term_id, items in by_term.items():
-            slugs = [item.slug for item in items if item.side == side]
-            if slugs:
-                shown.setdefault(term_id, []).extend(slugs)
+            keys = [item.fragment for item in items if item.side == side]
+            if keys:
+                shown.setdefault(term_id, []).extend(keys)
     return shown
 
 
 def card_key(term_delta: TermDelta) -> str:
-    """A term card's ID, prefixed as a removed scenario's slug is (`REMOVED`):
-    a term whose kind changed has a card under each kind."""
-    prefix = REMOVED if term_delta.after is None else ''
+    """A term card's ID, prefixed for a removed term: a term whose kind
+    changed has a card under each kind. A term ID never holds a `:`."""
+    prefix = 'removed:' if term_delta.after is None else ''
     return prefix + term_delta.shown.id
 
 
@@ -232,15 +240,15 @@ class _SideTargets:
 def _referring(
     term_delta: TermDelta, position: dict[str, int], reach: TermReach
 ) -> list[ListedScenario]:
-    """In the list's order, `position` by slug, each scenario once."""
+    """In the list's order, `position` by fragment, each scenario once."""
     sides: tuple[Side, ...] = ('before', 'after')
     found = {
-        item.slug: item
+        item.fragment: item
         for side in sides
         if (term := term_delta.on(side)) is not None
         for item in reach[side].get(term.id, [])
     }
-    return sorted(found.values(), key=lambda item: position[item.slug])
+    return sorted(found.values(), key=lambda item: position[item.fragment])
 
 
 def _read_otherwise(delta: DeltaData) -> list[GlossaryTerm]:

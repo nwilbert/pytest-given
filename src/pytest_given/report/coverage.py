@@ -4,10 +4,10 @@ from dataclasses import dataclass
 
 from ..model import (
     NarrationTermRef,
-    NodeId,
     Pin,
     ReportData,
     Scenario,
+    ScenarioIdentity,
     Sentence,
     SentenceId,
     Step,
@@ -15,10 +15,11 @@ from ..model import (
     StoryId,
     TermId,
     iter_steps,
+    scenario_identity,
 )
 
 # Which sentences a scenario covers, per story it is listed under.
-type CoverageMap = dict[NodeId, dict[StoryId, set[SentenceId]]]
+type CoverageMap = dict[ScenarioIdentity, dict[StoryId, set[SentenceId]]]
 
 
 @dataclass(frozen=True)
@@ -50,7 +51,7 @@ def build_coverage_map(report: ReportData) -> CoverageMap:
             covered = compute_coverage(scenario, index)
             if covered or index.story_id in scenario.story_ids:
                 per_story[index.story_id] = covered
-        result[scenario.id] = per_story
+        result[scenario_identity(scenario)] = per_story
     return result
 
 

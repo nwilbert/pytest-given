@@ -1252,7 +1252,7 @@
         ```
 - **when** the suite runs with --given-json
 - **then** both cases pass
-- **then** each «case» is its own «scenario», titled with its id, with no «parameter table»
+- **then** each «case» is its own «scenario», titled as authored and naming its «case ID» and «node ID», with no «parameter table»
 
 ## ✓ A run that writes no «report» still enforces the «grouping» rules
 `tests/integration/test_plugin.py::test_bare_run_still_enforces_the_grouping_rules` · parametrization, validation
@@ -3780,6 +3780,14 @@
 - **then** it records the two as a suggested match
 - **then** the scenarios stay removed and added, never paired
 
+## ✓ A «suggested match» between two «per-case scenarios» reads as the rename-log entry that confirms it
+`tests/unit/delta/test_suggestions.py::test_a_suggested_match_reads_as_a_rename_log_entry` · delta, spec/language-neutral-schema
+
+- **given** a «per-case scenario» t.py::test_stay of case 2-nights removed, and one of case two-nights added with the same steps, beside a plain scenario added with them too
+- **when** the delta is built
+- **then** it suggests a \[\[scenario\]\] entry on the scenario's id, with no new id and the case renamed in cases, to copy into the rename log as it is
+- **then** the plain scenario is no candidate, as no entry turns a per-case scenario into one
+
 ## ✓ An added column keeps the «parameter table» paired case by case
 `tests/unit/delta/test_table.py::test_an_added_column_keeps_the_table_paired_case_by_case` · delta, parametrization, spec/delta-report
 
@@ -3873,6 +3881,14 @@
 - **given** two test functions whose «cases» share one name
 - **when** the «grouping» pass runs
 - **then** each function keeps its own «scenario» and «parameter table»
+
+## ✓ A grouped «scenario» is named by its test alone, and each «case» of its «parameter table» by its «case ID» and «node ID»
+`tests/unit/grouping/test_grouping.py::test_a_grouped_scenarios_id_has_no_case` · parametrization, spec/language-neutral-schema
+
+- **given** two «cases» of t::x, touching-edges and apart, which «group» into one «scenario»
+- **when** they are grouped
+- **then** the grouped «scenario» is named t::x, without either «case ID», and names no case of its own
+- **then** each «case» keeps its «case ID» and its «node ID»
 
 ## ✓ The grouped tree comes from the first passed «case»
 `tests/unit/grouping/test_grouping.py::test_baseline_is_the_first_passed_case_not_the_first_case` · parametrization
@@ -4071,13 +4087,13 @@
 - **then** the table holds one derived column, with the Booleans
 - **then** each «step» still shows its own phrases
 
-## ✓ A per-case «scenario title» ends with its «case ID» as a value
-`tests/unit/grouping/test_percase.py::test_a_plain_string_title_carries_its_case_id_as_a_value` · parametrization
+## ✓ A per-case «scenario title» is recorded as authored, and its «case ID» is appended wherever the title shows
+`tests/unit/grouping/test_percase.py::test_a_per_case_title_is_authored_and_shown_with_its_case_id` · parametrization, spec/language-neutral-schema
 
 - **given** a «parametrized scenario» titled "Split" that declines the «grouping», with the case ID a*b*c
 - **when** its «case» becomes a «scenario» of its own
-- **then** the title reads "Split \[a*b*c\]"
-- **then** the case ID is a value part, and its asterisks are not read as emphasis
+- **then** its title is recorded as "Split", and its case ID as a*b*c
+- **then** the title shows as "Split \[a*b*c\]", the case ID a value part whose asterisks are not read as emphasis
 
 ## ✓ «Narration lint» flags a «step» whose body does nothing
 `tests/unit/lint/test_ast_rules.py::test_empty_step_fires_on_pass_only_body`
@@ -4295,6 +4311,8 @@
                 "parts": []
               },
               "module": "m",
+              "case_identity": null,
+              "slug": "t",
               "tags": [],
               "status": "passed",
               "duration_ms": 0,

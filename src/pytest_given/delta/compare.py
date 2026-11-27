@@ -8,7 +8,7 @@ from ..git import tags_by_commit
 from ..model import JsonObject, Tool, report_from_dict
 from .build import DeltaInputs, DeltaResult, build_delta
 from .check import check_schema_versions, version_warnings
-from .renames import read_rename_log
+from .renames import read_rename_log, refuse_case_node_ids
 from .revs import revs_outside_range
 
 
@@ -31,6 +31,7 @@ def compare_reports(
     after = report_from_dict(after_dict, after_source)
     warnings = list(version_warnings(before, after, before_source, after_source))
     renames = read_rename_log(rename_log)
+    refuse_case_node_ids(renames, [before, after])
     before_sha, after_sha = before.metadata.commit_sha, after.metadata.commit_sha
     skipped_revs, rev_warnings = revs_outside_range(
         renames.revs(), before_sha, after_sha, repo

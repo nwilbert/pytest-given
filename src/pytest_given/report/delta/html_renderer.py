@@ -32,6 +32,7 @@ from ...model import (
     SourceLocation,
     narration_of,
     narration_text,
+    shown_title,
     texts_in_context,
 )
 from ..app_data import term_app_data
@@ -176,8 +177,8 @@ def _app_data(
     tips: dict[str, GlossaryTerm],
 ) -> dict[str, object]:
     """What `delta.js` seeds `reportApp()` with: the report's projection, one
-    entry per listed scenario keyed by its slug, since a removed and an added
-    scenario can share a node ID, and one row per term card, keyed likewise.
+    entry per listed scenario keyed by its fragment, since a removed and an
+    added scenario can share a slug, and one row per term card, by its key.
     The glossary holds every term a tooltip shows, by the key a ref names it
     by."""
     return {
@@ -200,7 +201,7 @@ def _app_data(
         'term_scenarios': shown_term_scenarios(reach),
         'scenarios': [
             {
-                'id': item.slug,
+                'id': item.fragment,
                 'module': item.shown.module,
                 'tags': item.shown.tags,
                 'status': item.shown.status,
@@ -219,7 +220,7 @@ def _app_data(
 def _search_text(item: ListedScenario) -> str:
     """Both sides' titles, and the tags only the before side had."""
     sides = (item.delta.before, item.delta.after)
-    titles = [shown_text(side.narration) for side in sides if side is not None]
+    titles = [shown_text(shown_title(side)) for side in sides if side is not None]
     return ' '.join([*titles, *item.delta.tags_removed])
 
 

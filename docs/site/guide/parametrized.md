@@ -45,7 +45,7 @@ A title can't contain both a parameter value and a glossary term ref. A `Templat
 
 Grouping only works when all cases have the same steps, with different values. If the steps really differ from case to case, add `group_parametrized=False` to `@scenario`.
 
-Each case then becomes its own scenario, without a parameter table. Its title ends with the parametrize ID, like `Brew 200 ml [200]` for the example above. A `Template` title gets its placeholders filled in first; a plain-string title gets the ID added the same way. Every case gets the ID, even if its title already shows its values.
+Each case then becomes its own scenario, without a parameter table. Its title ends with the parametrize ID, like `Brew 200 ml [200]` for the example above. A `Template` title gets its placeholders filled in first; a plain-string title gets the ID added the same way. Every case gets the ID, even if its title already shows its values. The JSON report records the title without the ID, and the case's ID and node ID in its `case_identity`.
 
 `group_parametrized=False` on a test that isn't parametrized raises an error at collection.
 

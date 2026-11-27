@@ -28,7 +28,7 @@ from pytest_given.capture.story import (
 )
 from pytest_given.grouping import snapshot_param_value
 from pytest_given.lint import LintConfig
-from pytest_given.model import Narration, NodeId, PytestGivenError, Step, case_id
+from pytest_given.model import Narration, NodeId, PytestGivenError, Step
 from pytest_given.plugin import case_ids, collection, fixtures, runtest, session, state
 from pytest_given.report import SinkConfig
 
@@ -644,8 +644,8 @@ def _custom_ids(pytester: pytest.Pytester, source: str) -> dict[str, bool]:
         + textwrap.dedent(source)
     )
     return {
-        case_id(item.nodeid): case_ids.is_custom_id(
-            item.config, item.nodeid, cast(pytest.Function, item).callspec.params
+        (callspec := cast(pytest.Function, item).callspec).id: case_ids.is_custom_id(
+            item.config, callspec.id, callspec.params
         )
         for item in items
     }

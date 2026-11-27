@@ -403,6 +403,28 @@ def test_missing_phase_parametrized_scenario_reported_once(pytester):
     result = _run(pytester, PARAMETRIZED_TWO_PHASE, '--given-lint')
     result.assert_outcomes(passed=2)
     assert result.stdout.str().count('missing: when') == 1
+    result.stdout.fnmatch_lines(
+        ['*missing-phase  test_sample.py::test_param  missing*']
+    )
+
+
+def test_an_ignore_entry_names_one_case_of_an_ungrouped_parametrize(pytester):
+    source = PARAMETRIZED_TWO_PHASE.replace(
+        '@scenario("Parametrized two phase")',
+        '@scenario("Parametrized two phase", group_parametrized=False)',
+    )
+    result = _run(
+        pytester,
+        source,
+        '--given-lint',
+        '-o',
+        'given_lint_ignore=missing-phase: *::test_param[1]',
+    )
+    result.assert_outcomes(passed=2)
+    output = result.stdout.str()
+    assert 'stale-ignore' not in output
+    result.stdout.fnmatch_lines(['*missing-phase*test_sample.py::test_param[[]2[]]*'])
+    assert output.count('missing: when') == 1
 
 
 def test_tag_shadows_term_warns_on_slug_collision(pytester):

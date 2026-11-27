@@ -31,18 +31,15 @@ from ...model import (
     ParameterTable,
     Scenario,
     Step,
+    shown_title,
 )
 from ..html_narration import shown_text
-from ..slugs import build_scenario_slug_index
 from ..step_layout import column_phase_blocks, repr_columns
 from .attachments import DiffRow, diff_rows
 from .steps import BlockKey, StepsView, block_keys, steps_view
 
 type ColumnChange = Literal['added', 'removed']
 
-# Prefixes a removed scenario's slug and a removed term's card ID. A term ID
-# never holds a `:`, nor a slug's leading file or directory name.
-REMOVED = 'removed:'
 
 # Prefixes a column only the before side has, where the page keys it: the after
 # side can hold another column of the same ID.
@@ -142,9 +139,6 @@ class ListedScenario:
     # A changed scenario's before side carries its columns as the page keys
     # them (`_BeforeKeys`).
     delta: ScenarioDelta
-    # Prefixed `REMOVED` for a removed scenario, so a removed and an added
-    # scenario sharing one node ID still have a slug each.
-    slug: str
 
     @property
     def change(self) -> Change:
@@ -160,11 +154,14 @@ class ListedScenario:
 
     @property
     def fragment(self) -> str:
-        return f'scenario={self.slug}'
+        """What the page addresses and keys it by: a removed scenario by its
+        before slug, any other by its after slug, so the two can share one."""
+        name = 'removed' if self.change == 'removed' else 'scenario'
+        return f'{name}={self.shown.slug}'
 
     @cached_property
     def title_text(self) -> str:
-        return shown_text(self.shown.narration)
+        return shown_text(shown_title(self.shown))
 
     @cached_property
     def steps(self) -> StepsView | None:
@@ -220,27 +217,7 @@ class ListedScenario:
 
 
 def listed_scenarios(delta: DeltaData) -> list[ListedScenario]:
-    # Slugged per side, each from the scenarios it shows.
-    before_slugs = build_scenario_slug_index(
-        [_removed(listed) for listed in delta.scenarios if listed.after is None]
-    )
-    after_slugs = build_scenario_slug_index(
-        [listed.after for listed in delta.scenarios if listed.after is not None]
-    )
-    return [
-        ListedScenario(
-            _keyed(listed),
-            after_slugs[listed.after.id]
-            if listed.after is not None
-            else REMOVED + before_slugs[_removed(listed).id],
-        )
-        for listed in delta.scenarios
-    ]
-
-
-def _removed(scenario_delta: ScenarioDelta) -> Scenario:
-    assert scenario_delta.before is not None
-    return scenario_delta.before
+    return [ListedScenario(_keyed(listed)) for listed in delta.scenarios]
 
 
 def _table_view(

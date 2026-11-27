@@ -2,12 +2,12 @@
 detect by itself, authored and committed with the project."""
 
 import tomllib
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Literal, get_args
 
-from ..model import PytestGivenError, case_suffix
+from ..model import PytestGivenError, ReportData, case_node_ids
 
 DEFAULT_RENAMES_PATH = Path('given-renames.toml')
 
@@ -108,17 +108,32 @@ def _entry(
     if new is None and not cases:
         needs = '`new`' if table == 'term' else '`new` or `cases`'
         raise PytestGivenError(f'{where}: needs {needs}')
-    for key, value in (('old', old), ('new', new)):
-        if value is not None and case_suffix(value):
-            raise PytestGivenError(
-                f'{where}: `{key}` must not end in a parametrize tail '
-                f'({case_suffix(value)}), rename a case through `cases`'
-            )
     if rev is not None and rev.startswith('-'):
         raise PytestGivenError(f'{where}: `rev` must not start with "-": {rev!r}')
     return RenameEntry(
         table=table, position=position, old=old, new=new, cases=cases, rev=rev
     )
+
+
+def refuse_case_node_ids(log: RenameLog, reports: Iterable[ReportData]) -> None:
+    """A scenario entry renames a test by its scenario `id`: one naming a
+    case's node ID would never match, so it is refused."""
+    reports = list(reports)
+    ids = {scenario.id for report in reports for scenario in report.scenarios}
+    cases = {
+        node_id
+        for report in reports
+        for scenario in report.scenarios
+        for node_id in case_node_ids(scenario)
+        if node_id not in ids
+    }
+    for entry in log.of('scenario'):
+        for key, value in (('old', entry.old), ('new', entry.new)):
+            if value in cases:
+                raise PytestGivenError(
+                    f'{entry.label}: `{key}` names a case ({value}), rename a '
+                    f"case through `cases` on its scenario's id"
+                )
 
 
 def _string(raw: dict[str, object], key: str, where: str) -> str | None:

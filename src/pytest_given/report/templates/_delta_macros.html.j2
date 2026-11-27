@@ -119,7 +119,7 @@
                 <div class="refs-line">
                   <span class="refs-label">Listed scenarios:</span>
                   {% for item in card.scenarios %}
-                  <a class="use-chip delta-scenario-chip" href="#{{ item.fragment }}" data-goto-scenario="{{ item.slug }}" data-change="{{ item.change }}" title="{{ item.change | capitalize }} scenario">{{ change_glyph[item.change] }} {{ item.title_text }}</a>
+                  <a class="use-chip delta-scenario-chip" href="#{{ item.fragment }}" data-goto-scenario="{{ item.fragment }}" data-change="{{ item.change }}" title="{{ item.change | capitalize }} scenario">{{ change_glyph[item.change] }} {{ item.title_text }}</a>
                   {% else %}
                   <span class="delta-refs-none">none</span>
                   {% endfor %}
@@ -334,7 +334,7 @@
               <tr data-case-row{% if row.change in ('added', 'removed') %} data-change="{{ row.change }}"{% endif %}>
                 <th scope="row" class="param-id" data-block="frame"{% if row.pair.id_changed %} data-change="{{ table.mark }}"{% endif %}>
                   <span class="delta-row-lead">{{ change_glyph[row.change] if row.change else '' }}</span>
-                  {%- if row.change == 'removed' %}<del>{{ case.id | case_id }}</del>{% else %}{{ case.id | case_id }}{% endif -%}
+                  {%- if row.change == 'removed' %}<del>{{ case.id }}</del>{% else %}{{ case.id }}{% endif -%}
                 </th>
                 {%- for col, val, block, change in table.cells(case, row.pair) %}
                 {% if col.kind == 'attachment' %}{{ attachment_cell(col, val, diff_prefix ~ diff_columns.index(col.id) if col.id in diff_columns else cell_prefix ~ loop.index0, block, change) }}{% else %}{{ col | value_cell(val, block, change, col.id in table.repr_columns) }}{% endif %}

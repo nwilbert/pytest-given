@@ -9,6 +9,7 @@ exception: hover picks its phrase from the cell's Boolean.
 
 import math
 from collections.abc import Iterable, Mapping
+from collections.abc import Set as AbstractSet
 from dataclasses import dataclass, field
 from enum import Enum
 
@@ -36,7 +37,7 @@ from ..model import (
     render_interpolation,
 )
 from .context import Format, Group
-from .raw_params import RawParamValue
+from .raw_params import RawParamValue, case_key
 
 type _SharedDerivedKey = tuple[str, tuple[tuple[NodeId, CellValue], ...]]
 
@@ -90,16 +91,24 @@ class ColumnBuilder:
         columns = sorted(self._columns, key=lambda column: keys[column.id])
         return ParameterTable(
             columns=columns,
-            cases=[
-                ParameterCase(
-                    id=case.id,
-                    values=[self.cell(column.id, case.id) for column in columns],
-                    status=case.status,
-                    error=case.error,
-                    custom_id=case.id in custom,
-                )
-                for case in cases
-            ],
+            cases=[self._row(case, columns, custom) for case in cases],
+        )
+
+    def _row(
+        self,
+        case: CapturedScenario,
+        columns: list[ParameterColumn],
+        custom: AbstractSet[NodeId],
+    ) -> ParameterCase:
+        assert case.case_identity is not None
+        node_id = case.case_identity.node_id
+        return ParameterCase(
+            id=case.case_identity.id,
+            node_id=node_id,
+            values=[self.cell(column.id, node_id) for column in columns],
+            status=case.status,
+            error=case.error,
+            custom_id=node_id in custom,
         )
 
     def derived(self, name: str, cells: Mapping[NodeId, CellValue]) -> ParameterColumn:
@@ -134,9 +143,9 @@ class ColumnBuilder:
         for name in group.param_names:
             builder.new_column('param', name)
         for case in group.cases:
-            for name, value in group.case_params[case.id].items():
+            for name, value in group.case_params[case_key(case)].items():
                 builder.set_cell(
-                    param_id(name), case.id, param_cell(value, formats.get(name))
+                    param_id(name), case_key(case), param_cell(value, formats.get(name))
                 )
         return builder
 

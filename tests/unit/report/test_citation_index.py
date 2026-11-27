@@ -10,7 +10,6 @@ from pytest_given.model import (
     NarrationLiteral,
     NarrationPlaceholder,
     NarrationTermRef,
-    NarrationValue,
     Scenario,
     Sentence,
     SentenceId,
@@ -148,14 +147,7 @@ def test_a_term_ref_title_reads_as_its_display_text() -> None:
 
 def test_a_per_case_title_writes_its_case_id_literally() -> None:
     scenario = scenario_('t.py::test_split[a*b*c]')
-    scenario.narration = narration_of(
-        [
-            NarrationLiteral(value='Split *it*'),
-            NarrationLiteral(value=' ['),
-            NarrationValue(rendered='a*b*c', expression=''),
-            NarrationLiteral(value=']'),
-        ]
-    )
+    scenario.narration = narration_of([NarrationLiteral(value='Split *it*')])
     citation = _index(scenario).citation(Target('scenario', 't.py::test_split[a*b*c]'))
     assert citation.template_row()[2] == 'Split *it* \\[a\\*b\\*c\\]'
 
@@ -184,6 +176,14 @@ def test_a_fragment_round_trips_through_parse_qs(node_id: str) -> None:
     assert parse_qs(fragment)['scenario'] == [node_id]
     assert ' ' not in fragment
     assert fragment.startswith('scenario=tests/test_')
+
+
+def test_a_pytest_case_fragment_keeps_its_pre_identity_form() -> None:
+    """Citations written before scenario identities existed still match."""
+    assert (
+        report_fragment(Target('scenario', 'tests/test_x.py::test_y[a-b]'))
+        == 'scenario=tests/test_x.py::test_y%5Ba-b%5D'
+    )
 
 
 def test_the_readable_characters_stay_unencoded() -> None:

@@ -66,7 +66,7 @@ def _listed(delta: DeltaData) -> list[ListedScenario]:
     return listed
 
 
-def test_a_removed_and_an_added_scenario_sharing_a_node_id_have_a_fragment_each():
+def test_a_removed_scenario_is_addressed_by_its_before_slug_as_removed():
     """Only a rename log pairs the old `test_x` elsewhere and leaves the new
     one unpaired, so the delta is built by hand."""
     side = DeltaSide(metadata=meta(), modules=('t',))
@@ -83,11 +83,14 @@ def test_a_removed_and_an_added_scenario_sharing_a_node_id_have_a_fragment_each(
         ),
     )
     assert [item.fragment for item in _listed(delta)] == [
-        'scenario=removed:t/x',
+        'removed=t/x',
         'scenario=t/x',
     ]
     app_data = embedded_app_data(render_delta_html(delta, source_link_template=None))
-    assert [entry['id'] for entry in app_data['scenarios']] == ['removed:t/x', 't/x']
+    assert [entry['id'] for entry in app_data['scenarios']] == [
+        'removed=t/x',
+        'scenario=t/x',
+    ]
 
 
 def test_modules_are_marked_by_which_sides_have_them_and_a_moved_file_is_not():
@@ -306,7 +309,10 @@ def test_a_term_card_links_only_the_listed_scenarios_that_refer_to_it() -> None:
     )
     delta = built_delta(before, after)
     card = _card(_glossary(delta), 'bill')
-    assert sorted(item.slug for item in card.scenarios) == ['removed:t/gone', 't/stay']
+    assert sorted(item.fragment for item in card.scenarios) == [
+        'removed=t/gone',
+        'scenario=t/stay',
+    ]
     assert card.renamed_from is None
     assert [card.scenario_count(side) for side in card.sides] == [
         '3 scenarios',
@@ -314,7 +320,10 @@ def test_a_term_card_links_only_the_listed_scenarios_that_refer_to_it() -> None:
     ]
     # The Terms axis takes each scenario's terms from the side it is shown from.
     data = embedded_app_data(render_delta_html(delta, None))
-    assert sorted(data['term_scenarios']['bill']) == ['removed:t/gone', 't/stay']
+    assert sorted(data['term_scenarios']['bill']) == [
+        'removed=t/gone',
+        'scenario=t/stay',
+    ]
 
 
 def test_a_changed_term_reads_each_side_with_only_its_own_changes_marked():
@@ -495,10 +504,10 @@ def test_a_removed_case_follows_the_case_it_followed_before_in_the_after_order()
     after = report(_paying('pay', [3, 1, 4]))
     [item] = _listed(built_delta(before, after))
     assert _rows(item.table) == [
-        ('t.py::test_pay[3]', 't.py::test_pay[3]', None),
-        ('t.py::test_pay[1]', 't.py::test_pay[1]', None),
-        ('t.py::test_pay[2]', None, 'removed'),
-        (None, 't.py::test_pay[4]', 'added'),
+        ('3', '3', None),
+        ('1', '1', None),
+        ('2', None, 'removed'),
+        (None, '4', 'added'),
     ]
 
 
@@ -884,10 +893,10 @@ def test_each_scenario_lists_where_it_changed_and_each_part_counts_its_scenarios
     delta = built_delta(before, after)
     data = embedded_app_data(render_delta_html(delta, None))
     assert {entry['id']: entry['changed_in'] for entry in data['scenarios']} == {
-        't/a': ['steps', 'attachments'],
-        't/b': ['title'],
-        'removed:t/c': [],
-        't/d': [],
+        'scenario=t/a': ['steps', 'attachments'],
+        'scenario=t/b': ['title'],
+        'removed=t/c': [],
+        'scenario=t/d': [],
     }
     assert data['changed_parts'] == [
         'title',

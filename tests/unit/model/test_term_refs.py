@@ -105,6 +105,7 @@ def test_build_glossary_aggregations_collects_instances_and_forms() -> None:
             id=NodeId('t'),
             narration=Narration(text='s'),
             module='m',
+            slug='t',
             steps=[step],
             story_ids=(StoryId('book'),),
         )

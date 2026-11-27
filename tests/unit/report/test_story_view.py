@@ -7,6 +7,8 @@ import pytest
 
 from pytest_given import given, scenario, then, when
 from pytest_given.model import (
+    CaseId,
+    CaseIdentity,
     Clause,
     Glossary,
     GlossaryTerm,
@@ -28,7 +30,11 @@ from pytest_given.model import (
     Tool,
 )
 from pytest_given.report.coverage import build_coverage_map
-from pytest_given.report.html_renderer import TabVisibility, tab_visibility
+from pytest_given.report.html_renderer import (
+    TabVisibility,
+    render_html_string,
+    tab_visibility,
+)
 from pytest_given.report.story_view import (
     build_sentence_labels,
     build_story_rollups,
@@ -346,6 +352,48 @@ def test_build_story_rollups_counts_each_status_apart() -> None:
     assert cov.failed == 1
     assert cov.skipped == 1
     assert cov.xfailed == 1
+
+
+def _per_case_report() -> ReportData:
+    """Two cases of an ungrouped parametrize, both covering the one sentence."""
+    sentence = Sentence(
+        id=SentenceId(1),
+        clauses=(
+            Clause(
+                parts=(
+                    _ent('guest', 'Guest'),
+                    _activity_part('search'),
+                    _ent('room', 'Room'),
+                )
+            ),
+        ),
+    )
+    scns = [
+        dataclasses.replace(
+            _covering_scn('t.py::test_x', 'passed'),
+            slug=f't/x-{case}',
+            case_identity=CaseIdentity(
+                id=CaseId(case), node_id=NodeId(f't.py::test_x[{case}]')
+            ),
+        )
+        for case in ('a', 'b')
+    ]
+    story = Story(id=StoryId('book'), title='Book', sentences=(sentence,))
+    return ReportData(metadata=_meta(), scenarios=scns, stories=[story], glossary=_g())
+
+
+def test_each_case_of_an_ungrouped_parametrize_covers_a_sentence_by_its_node_id() -> (
+    None
+):
+    rd = _per_case_report()
+    rollups = build_story_rollups(rd, build_coverage_map(rd))
+    cov = rollups[StoryId('book')].per_sentence[SentenceId(1)]
+    assert cov.scenario_ids == ['t.py::test_x[a]', 't.py::test_x[b]']
+
+
+def test_a_story_lists_the_cases_of_an_ungrouped_parametrize() -> None:
+    html = render_html_string(_per_case_report(), None)
+    assert html.count('data-clone-of=') == 2
 
 
 @scenario(

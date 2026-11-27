@@ -26,6 +26,7 @@ from pytest_given.model import (
     Attachment,
     AttachmentLabel,
     AttachmentRef,
+    CaseId,
     Clause,
     ColumnId,
     Definition,
@@ -128,11 +129,12 @@ def every_field_populated() -> ReportData:
         children=[Step(phase='then', narration=Narration(text='it holds'))],
     )
     scenario = Scenario(
-        id=NodeId('t.py::test_a[1]'),
+        id=NodeId('t.py::test_a'),
         narration=Narration(
             text='A booking', parts=(NarrationLiteral(value='A booking'),)
         ),
         module='t',
+        slug='t.py::test_a',
         tags=['smoke'],
         status='failed',
         duration_ms=12,
@@ -145,7 +147,8 @@ def every_field_populated() -> ReportData:
             ],
             cases=[
                 ParameterCase(
-                    id=NodeId('t.py::test_x[5]'),
+                    id=CaseId('5'),
+                    node_id=NodeId('t.py::test_x[5]'),
                     values=[
                         2,
                         'four',
@@ -340,13 +343,9 @@ def full_delta() -> DeltaData:
         ),
         unchanged=(IdentityPair(before='t::a', after='t::a'),),
         suggestions=(
-            Suggestion(of='scenario', before='t::old', after='t::new'),
-            Suggestion(
-                of='case',
-                before='1',
-                after='2',
-                scenario=IdentityPair(before='t::a', after='t::a'),
-            ),
+            Suggestion(table='scenario', old='t::old', new='t::new'),
+            Suggestion(table='scenario', old='t::a', cases={'1': '2'}),
+            Suggestion(table='term', old='latte', new='flat-white'),
         ),
         glossary=GlossaryDelta(
             before=Glossary(terms=[term('coffee', 'coffee', definition='A drink.')]),

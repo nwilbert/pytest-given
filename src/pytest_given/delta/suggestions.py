@@ -9,18 +9,16 @@ from dataclasses import dataclass
 from itertools import groupby
 
 from ..model import (
+    CaseId,
     ColumnId,
     GlossaryTerm,
     Narration,
     NarrationPart,
     NarrationTermRef,
-    NodeId,
     ParameterTable,
     Scenario,
     TermId,
-    case_id,
     iter_steps,
-    scenario_identity,
 )
 from .narration import (
     Reading,
@@ -33,7 +31,6 @@ from .narration import (
 from .schema import (
     DiffSegment,
     GlossaryDelta,
-    IdentityPair,
     ScenarioDelta,
     Suggestion,
     walk_step_deltas,
@@ -82,7 +79,7 @@ def suggest(
             *by_steps.items,
             *_case_suggestions(scenarios),
             *(
-                Suggestion(of='term', before=before, after=after)
+                Suggestion(table='term', old=before, new=after)
                 for before, after in swaps
             ),
             *by_definition.items,
@@ -106,20 +103,35 @@ def _scenario_suggestions(
         for item in scenarios
         if item.after is not None and item.before is None
     ]
+    # No rename-log entry turns a per-case scenario into one that is not.
     matches = _mutual_best(
         [_step_words(scenario, before_reading) for scenario in removed],
         [_step_words(scenario, after_reading) for scenario in added],
+        lambda index_before, index_after: (
+            removed[index_before].is_per_case == added[index_after].is_per_case
+        ),
     )
     return _Found(
         [
-            Suggestion(
-                of='scenario',
-                before=scenario_identity(removed[index_before]),
-                after=scenario_identity(added[index_after]),
-            )
+            _scenario_entry(removed[index_before], added[index_after])
             for index_before, index_after in matches.items
         ],
         matches.limited,
+    )
+
+
+def _scenario_entry(before: Scenario, after: Scenario) -> Suggestion:
+    """The entry renaming `before` to `after`: its `id` where that changed,
+    its case ID where both are per-case and that changed."""
+    cases: dict[str, str] = {}
+    before_case, after_case = before.case_identity, after.case_identity
+    if before_case and after_case and before_case.id != after_case.id:
+        cases[before_case.id] = after_case.id
+    return Suggestion(
+        table='scenario',
+        old=before.id,
+        new=None if after.id == before.id else after.id,
+        cases=cases,
     )
 
 
@@ -167,13 +179,12 @@ def _case_suggestions(scenarios: Sequence[ScenarioDelta]) -> list[Suggestion]:
         )
         near = _near_cases(before_cells, after_cells, len(shared))
         suggestions.extend(
+            # On the before `id`, which a case map reaches whether or not the
+            # scenario was renamed too.
             Suggestion(
-                of='case',
-                before=case_id(removed[index_before]),
-                after=case_id(added[index_after]),
-                scenario=IdentityPair(
-                    before=scenario_identity(before), after=scenario_identity(after)
-                ),
+                table='scenario',
+                old=before.id,
+                cases={removed[index_before]: added[index_after]},
             )
             for index_before, index_after in _unambiguous(near)
         )
@@ -204,10 +215,10 @@ def _without(cells: list[CellKey], column: int) -> tuple[CellKey, ...]:
 
 
 def _shared_cells(
-    table: ParameterTable, case_ids: list[NodeId], column_ids: list[ColumnId]
+    table: ParameterTable, case_ids: list[CaseId], column_ids: list[ColumnId]
 ) -> list[list[CellKey]]:
     by_id = {case.id: case for case in table.cases}
-    cells = [cells_of(table, by_id[node_id]) for node_id in case_ids]
+    cells = [cells_of(table, by_id[case_id]) for case_id in case_ids]
     return [[case_cells[column_id] for column_id in column_ids] for case_cells in cells]
 
 
@@ -302,9 +313,9 @@ def _definition_suggestions(
     return _Found(
         [
             Suggestion(
-                of='term',
-                before=before_terms[index_before].id,
-                after=after_terms[index_after].id,
+                table='term',
+                old=before_terms[index_before].id,
+                new=after_terms[index_after].id,
             )
             for index_before, index_after in matches.items
         ],

@@ -23,6 +23,7 @@ from ..grouping import ParamSpec, snapshot_param_value
 from ..model import ErrorCause, ErrorInfo, NodeId, Status
 from .case_ids import is_custom_id
 from .fixtures import graft_fixture_recordings
+from .node_ids import base_id, case_identity_of
 from .state import given_config, scenario_marker, session_collector, session_state
 
 if TYPE_CHECKING:
@@ -50,7 +51,8 @@ def pytest_runtest_setup(item: pytest.Item) -> Generator[None]:
     relpath_raw, lineno0, _ = item.location
     source = item_source(relpath_raw, (lineno0 or 0) + 1)
     collector.start_scenario(
-        scenario_id=node_id,
+        scenario_id=base_id(item),
+        case_identity=case_identity_of(item),
         title=marker.title,
         module=module,
         tags=marker.tags,
@@ -109,7 +111,7 @@ def _capture_param_spec(item: pytest.Item, node_id: NodeId, *, group: bool) -> N
         ],
         group=group,
         # Read only by a group's table, so only worked out for one.
-        custom_id=group and is_custom_id(item.config, node_id, callspec.params),
+        custom_id=group and is_custom_id(item.config, callspec.id, callspec.params),
     )
 
 

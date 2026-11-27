@@ -207,6 +207,7 @@ def test_md_source_reads_the_test_files_under_the_source_root(tmp_path: Path) ->
         scenarios=[
             Scenario(
                 id=NodeId('test_a.py::test_a'),
+                slug='a/a',
                 narration=Narration(text='A'),
                 module='test_a',
                 status='passed',

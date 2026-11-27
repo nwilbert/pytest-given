@@ -2,17 +2,19 @@
 per-story tallies the Stories tab reads.
 """
 
+from collections import Counter
 from dataclasses import dataclass, field
 from typing import TypedDict
 
 from ..model import (
     Clause,
     NarrationTermRef,
-    NodeId,
     ReportData,
     Scenario,
+    ScenarioIdentity,
     SentenceId,
     StoryId,
+    scenario_identity,
 )
 from .coverage import CoverageMap, build_coverage_map, is_coverage_eligible
 
@@ -34,7 +36,7 @@ class SentenceCoverage:
     """Per-sentence coverage rollup: which scenarios cover it, per-status
     counts, total, and whether it is eligible for narration matching at all."""
 
-    scenario_ids: list[NodeId] = field(default_factory=list)
+    scenario_ids: list[ScenarioIdentity] = field(default_factory=list)
     passed: int = 0
     skipped: int = 0
     xfailed: int = 0
@@ -76,27 +78,18 @@ def build_story_rollups(
     rollups: dict[StoryId, StoryRollup] = {}
     for story in report.stories:
         scenarios = listed[story.id]
+        covers = [
+            (scn, coverage_maps[scenario_identity(scn)][story.id]) for scn in scenarios
+        ]
         per_sentence: dict[SentenceId, SentenceCoverage] = {}
         for sentence in story.sentences:
-            covered_by: list[NodeId] = []
-            passed = 0
-            skipped = 0
-            xfailed = 0
-            for scn in scenarios:
-                if sentence.id not in coverage_maps[scn.id][story.id]:
-                    continue
-                covered_by.append(scn.id)
-                if scn.status == 'passed':
-                    passed += 1
-                elif scn.status == 'skipped':
-                    skipped += 1
-                elif scn.status == 'xfailed':
-                    xfailed += 1
+            covering = [scn for scn, covered in covers if sentence.id in covered]
+            statuses = Counter(scn.status for scn in covering)
             per_sentence[sentence.id] = SentenceCoverage(
-                scenario_ids=covered_by,
-                passed=passed,
-                skipped=skipped,
-                xfailed=xfailed,
+                scenario_ids=[scenario_identity(scn) for scn in covering],
+                passed=statuses['passed'],
+                skipped=statuses['skipped'],
+                xfailed=statuses['xfailed'],
                 eligible=is_coverage_eligible(sentence),
             )
         rollups[story.id] = StoryRollup(scenarios=scenarios, per_sentence=per_sentence)
@@ -110,7 +103,7 @@ def scenarios_by_story(
     for."""
     listed: dict[StoryId, list[Scenario]] = {story.id: [] for story in report.stories}
     for scn in report.scenarios:
-        for story_id in coverage_maps[scn.id]:
+        for story_id in coverage_maps[scenario_identity(scn)]:
             listed[story_id].append(scn)
     return listed
 
@@ -122,7 +115,7 @@ class CoverageRecord(TypedDict):
     story_id: StoryId
     sentence_id: SentenceId
     tracked: bool
-    scenario_ids: list[NodeId]
+    scenario_ids: list[ScenarioIdentity]
 
 
 def build_coverage_records(report: ReportData) -> list[CoverageRecord]:
@@ -143,7 +136,7 @@ def build_coverage_records(report: ReportData) -> list[CoverageRecord]:
 
 def build_scenario_sentence_index(
     coverage_maps: CoverageMap,
-) -> dict[NodeId, dict[StoryId, list[SentenceId]]]:
+) -> dict[ScenarioIdentity, dict[StoryId, list[SentenceId]]]:
     return {
         scn_id: {story_id: sorted(covered) for story_id, covered in per_story.items()}
         for scn_id, per_story in coverage_maps.items()

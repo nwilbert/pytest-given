@@ -2339,8 +2339,8 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
     
     <div class="topbar-meta">
       <p class="delta-range"><span class="delta-range-side" tabindex="0" aria-describedby="range-tip-before"><span class="delta-range-name">v1</span>
-          <span class="delta-range-tip" id="range-tip-before" role="tooltip"><span class="delta-range-tip-head"><span class="delta-range-tip-name">v1</span> <span>before</span></span><span class="delta-range-row"> <span>Commit</span> <span class="delta-range-sha">e13e037f15df9e15ad79727d874f8457819b872c</span></span><span class="delta-range-row"> <span>Run</span> <span>2026-11-21 21:21 UTC</span></span><span class="delta-range-row"> <span>File</span> <span>before.json</span></span><span class="delta-range-row"> <span>Report</span> <span>Delta Example, 6 scenarios</span></span><span class="delta-range-row"> <span>Tools</span> <span>Python 3.14.10, pytest 9.2.0, pytest-given 0.6.0</span></span></span></span><span class="delta-range-to"> to </span><span class="delta-range-side" tabindex="0" aria-describedby="range-tip-after"><span class="delta-range-name">v2</span>
-          <span class="delta-range-tip" id="range-tip-after" role="tooltip"><span class="delta-range-tip-head"><span class="delta-range-tip-name">v2</span> <span>after</span></span><span class="delta-range-row"> <span>Commit</span> <span class="delta-range-sha">f801e68a529717ed6f9f00492be6753acc62e9c0</span></span><span class="delta-range-row"> <span>Run</span> <span>2026-11-21 21:21 UTC</span></span><span class="delta-range-row"> <span>File</span> <span>after.json</span></span><span class="delta-range-row"> <span>Report</span> <span>Delta Example, 6 scenarios</span></span><span class="delta-range-row"> <span>Tools</span> <span>Python 3.14.10, pytest 9.2.0, pytest-given 0.6.0</span></span></span></span>
+          <span class="delta-range-tip" id="range-tip-before" role="tooltip"><span class="delta-range-tip-head"><span class="delta-range-tip-name">v1</span> <span>before</span></span><span class="delta-range-row"> <span>Commit</span> <span class="delta-range-sha">e13e037f15df9e15ad79727d874f8457819b872c</span></span><span class="delta-range-row"> <span>Run</span> <span>2026-11-27 11:32 UTC</span></span><span class="delta-range-row"> <span>File</span> <span>before.json</span></span><span class="delta-range-row"> <span>Report</span> <span>Delta Example, 6 scenarios</span></span><span class="delta-range-row"> <span>Tools</span> <span>Python 3.14.10, pytest 9.2.0, pytest-given 0.6.0</span></span></span></span><span class="delta-range-to"> to </span><span class="delta-range-side" tabindex="0" aria-describedby="range-tip-after"><span class="delta-range-name">v2</span>
+          <span class="delta-range-tip" id="range-tip-after" role="tooltip"><span class="delta-range-tip-head"><span class="delta-range-tip-name">v2</span> <span>after</span></span><span class="delta-range-row"> <span>Commit</span> <span class="delta-range-sha">f801e68a529717ed6f9f00492be6753acc62e9c0</span></span><span class="delta-range-row"> <span>Run</span> <span>2026-11-27 11:32 UTC</span></span><span class="delta-range-row"> <span>File</span> <span>after.json</span></span><span class="delta-range-row"> <span>Report</span> <span>Delta Example, 6 scenarios</span></span><span class="delta-range-row"> <span>Tools</span> <span>Python 3.14.10, pytest 9.2.0, pytest-given 0.6.0</span></span></span></span>
       </p>
       <span class="topbar-version">pytest-given 0.6.0</span>
       <div class="seg-toggle" role="group" aria-label="Theme">
@@ -2702,7 +2702,7 @@ Rate: unchanged</pre></div>
         <span class="delta-title">
           <span class="delta-title-line">
             <del class="scenario-title" data-side="before">Late check-out is refused when the next guest arrives early</del>
-            <button type="button" class="anchor-link" title="Copy link" data-anchor="scenario=removed:delta_booking/late_checkout" @click.stop="copyAnchor($el)" aria-label="Copy link"><svg width="14" height="14" aria-hidden="true"><use href="#icon-link"/></svg></button>
+            <button type="button" class="anchor-link" title="Copy link" data-anchor="removed=delta_booking/late_checkout" @click.stop="copyAnchor($el)" aria-label="Copy link"><svg width="14" height="14" aria-hidden="true"><use href="#icon-link"/></svg></button>
           </span>
         </span>
       </div>
@@ -2792,7 +2792,7 @@ Rate: unchanged</pre></div>
         <span class="delta-change-label" data-change="changed">changed</span>
         <button type="button" class="btn-reset scenario-tag" data-tag="error-handling" :class="{ 'active-tag': tagFilters.includes($el.dataset.tag) }" :aria-pressed="tagFilters.includes($el.dataset.tag)" @click.stop="filterByTag($el.dataset.tag)">error-handling</button>
         <span class="scenario-status delta-status">⊗ expected failure → ✗ failed</span>
-        <span class="scenario-duration">47ms</span>
+        <span class="scenario-duration">13ms</span>
       </span>
     </div>
 
@@ -3339,9 +3339,9 @@ Status: pending</pre></div>
               <div class="refs-content"><div class="refs-line">
                   <span class="refs-label">Listed scenarios:</span>
                   
-                  <a class="use-chip delta-scenario-chip" href="#scenario=delta_booking/walk_in_booking" data-goto-scenario="delta_booking/walk_in_booking" data-change="changed" title="Changed scenario">~ A walk-in guest is offered the next free suite</a>
+                  <a class="use-chip delta-scenario-chip" href="#scenario=delta_booking/walk_in_booking" data-goto-scenario="scenario=delta_booking/walk_in_booking" data-change="changed" title="Changed scenario">~ A walk-in guest is offered the next free suite</a>
                   
-                  <a class="use-chip delta-scenario-chip" href="#scenario=removed:delta_booking/late_checkout" data-goto-scenario="removed:delta_booking/late_checkout" data-change="removed" title="Removed scenario">− Late check-out is refused when the next guest arrives early</a>
+                  <a class="use-chip delta-scenario-chip" href="#removed=delta_booking/late_checkout" data-goto-scenario="removed=delta_booking/late_checkout" data-change="removed" title="Removed scenario">− Late check-out is refused when the next guest arrives early</a>
                   
                 </div>
                 
@@ -3385,7 +3385,7 @@ Status: pending</pre></div>
               <div class="refs-content"><div class="refs-line">
                   <span class="refs-label">Listed scenarios:</span>
                   
-                  <a class="use-chip delta-scenario-chip" href="#scenario=delta_booking/loyalty_discount" data-goto-scenario="delta_booking/loyalty_discount" data-change="added" title="Added scenario">+ Returning guests get a loyalty discount on the invoice</a>
+                  <a class="use-chip delta-scenario-chip" href="#scenario=delta_booking/loyalty_discount" data-goto-scenario="scenario=delta_booking/loyalty_discount" data-change="added" title="Added scenario">+ Returning guests get a loyalty discount on the invoice</a>
                   
                 </div>
                 
@@ -3459,7 +3459,7 @@ Status: pending</pre></div>
               <div class="refs-content"><div class="refs-line">
                   <span class="refs-label">Listed scenarios:</span>
                   
-                  <a class="use-chip delta-scenario-chip" href="#scenario=delta_booking/walk_in_booking" data-goto-scenario="delta_booking/walk_in_booking" data-change="changed" title="Changed scenario">~ A walk-in guest is offered the next free suite</a>
+                  <a class="use-chip delta-scenario-chip" href="#scenario=delta_booking/walk_in_booking" data-goto-scenario="scenario=delta_booking/walk_in_booking" data-change="changed" title="Changed scenario">~ A walk-in guest is offered the next free suite</a>
                   
                 </div>
                 
@@ -3511,9 +3511,9 @@ Status: pending</pre></div>
               <div class="refs-content"><div class="refs-line">
                   <span class="refs-label">Listed scenarios:</span>
                   
-                  <a class="use-chip delta-scenario-chip" href="#scenario=delta_booking/cancel_booking" data-goto-scenario="delta_booking/cancel_booking" data-change="changed" title="Changed scenario">~ Cancelling a paid booking refunds it in full</a>
+                  <a class="use-chip delta-scenario-chip" href="#scenario=delta_booking/cancel_booking" data-goto-scenario="scenario=delta_booking/cancel_booking" data-change="changed" title="Changed scenario">~ Cancelling a paid booking refunds it in full</a>
                   
-                  <a class="use-chip delta-scenario-chip" href="#scenario=delta_booking/loyalty_discount" data-goto-scenario="delta_booking/loyalty_discount" data-change="added" title="Added scenario">+ Returning guests get a loyalty discount on the invoice</a>
+                  <a class="use-chip delta-scenario-chip" href="#scenario=delta_booking/loyalty_discount" data-goto-scenario="scenario=delta_booking/loyalty_discount" data-change="added" title="Added scenario">+ Returning guests get a loyalty discount on the invoice</a>
                   
                 </div>
                 
@@ -3662,7 +3662,7 @@ Status: pending</pre></div>
 </div>
 
 <script>
-window.__REPORT_DATA__ = JSON.parse("{\"status_labels\":{\"passed\":\"passed\",\"failed\":\"failed\",\"skipped\":\"skipped\",\"xfailed\":\"expected failure\"},\"views\":[\"scenarios\",\"glossary\"],\"glossary\":{\"terms\":[{\"id\":\"guest\",\"canonical\":\"Guest\",\"kind\":\"actor\",\"definition\":\"Person staying at the hotel.\",\"definition_html\":\"Person staying at the hotel.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"concierge\",\"canonical\":\"Concierge\",\"kind\":\"actor\",\"definition\":\"Staff member who arranges extras for guests.\",\"definition_html\":\"Staff member who arranges extras for guests.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"suite\",\"canonical\":\"Suite\",\"kind\":\"object\",\"definition\":\"A bookable hotel room.\",\"definition_html\":\"A bookable hotel room.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"booking\",\"canonical\":\"Booking\",\"kind\":\"object\",\"definition\":\"A reservation for one room.\",\"definition_html\":\"A reservation for one room.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"invoice\",\"canonical\":\"Invoice\",\"kind\":\"object\",\"definition\":\"The itemised bill of a stay, settled at check-out.\",\"definition_html\":\"The itemised bill of a stay, settled at check-out.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"payment\",\"canonical\":\"Payment\",\"kind\":\"object\",\"definition\":\"Money transferred for a booking.\",\"definition_html\":\"Money transferred for a booking.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"upgrade\",\"canonical\":\"upgrade\",\"kind\":\"activity\",\"definition\":\"Move a guest to a better room at the same rate.\",\"definition_html\":\"Move a guest to a better room at the same rate.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"receptionist\",\"canonical\":\"Receptionist\",\"kind\":\"actor\",\"definition\":\"Staff member who works the front desk.\",\"definition_html\":\"Staff member who works the front desk.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"room\",\"canonical\":\"Room\",\"kind\":\"object\",\"definition\":\"A bookable hotel room.\",\"definition_html\":\"A bookable hotel room.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"before:invoice\",\"canonical\":\"Invoice\",\"kind\":\"object\",\"definition\":\"A bill for a stay.\",\"definition_html\":\"A bill for a stay.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"before:upgrade\",\"canonical\":\"Upgrade\",\"kind\":\"object\",\"definition\":\"A better room offered at the same rate.\",\"definition_html\":\"A better room offered at the same rate.\",\"section_key\":null,\"avoid\":[]}]},\"expandable_term_ids\":[\"removed:receptionist\",\"concierge\",\"suite\",\"invoice\",\"removed:upgrade\",\"upgrade\"],\"term_rows\":[{\"key\":\"removed:receptionist\",\"kind\":\"actor\",\"change\":\"removed\",\"defined\":true,\"search\":\"receptionist\"},{\"key\":\"concierge\",\"kind\":\"actor\",\"change\":\"added\",\"defined\":true,\"search\":\"concierge\"},{\"key\":\"suite\",\"kind\":\"object\",\"change\":\"changed\",\"defined\":true,\"search\":\"room suite\"},{\"key\":\"invoice\",\"kind\":\"object\",\"change\":\"changed\",\"defined\":true,\"search\":\"invoice\"},{\"key\":\"removed:upgrade\",\"kind\":\"object\",\"change\":\"removed\",\"defined\":true,\"search\":\"upgrade\"},{\"key\":\"upgrade\",\"kind\":\"activity\",\"change\":\"added\",\"defined\":true,\"search\":\"upgrade\"}],\"term_scenarios\":{\"guest\":[\"removed:delta_booking/late_checkout\",\"delta_booking/check_in\",\"delta_booking/cancel_booking\",\"delta_booking/walk_in_booking\",\"delta_booking/loyalty_discount\",\"delta_booking/payment_declined\"],\"receptionist\":[\"removed:delta_booking/late_checkout\"],\"booking\":[\"delta_booking/check_in\",\"delta_booking/cancel_booking\",\"delta_booking/payment_declined\"],\"payment\":[\"delta_booking/cancel_booking\",\"delta_booking/payment_declined\"],\"invoice\":[\"delta_booking/cancel_booking\",\"delta_booking/loyalty_discount\"],\"suite\":[\"delta_booking/walk_in_booking\"],\"concierge\":[\"delta_booking/loyalty_discount\"]},\"scenarios\":[{\"id\":\"delta_booking/check_in\",\"module\":\"test_delta_booking\",\"tags\":[\"front-desk\"],\"status\":\"passed\",\"change\":\"changed\",\"changed_in\":[\"attachments\"],\"search_text\":\"Guests check in at the front desk Guests check in at the front desk\"},{\"id\":\"delta_booking/cancel_booking\",\"module\":\"test_delta_booking\",\"tags\":[\"cancellation\",\"refund\"],\"status\":\"passed\",\"change\":\"changed\",\"changed_in\":[\"title\",\"steps\",\"tags\"],\"search_text\":\"Cancelling a paid booking refunds it Cancelling a paid booking refunds it in full legacy\"},{\"id\":\"delta_booking/walk_in_booking\",\"module\":\"test_delta_booking\",\"tags\":[\"front-desk\"],\"status\":\"passed\",\"change\":\"changed\",\"changed_in\":[\"title\",\"steps\"],\"search_text\":\"A walk-in guest gets the next free room A walk-in guest is offered the next free suite\"},{\"id\":\"removed:delta_booking/late_checkout\",\"module\":\"test_delta_booking\",\"tags\":[],\"status\":\"passed\",\"change\":\"removed\",\"changed_in\":[],\"search_text\":\"Late check-out is refused when the next guest arrives early\"},{\"id\":\"delta_booking/loyalty_discount\",\"module\":\"test_delta_booking\",\"tags\":[],\"status\":\"passed\",\"change\":\"added\",\"changed_in\":[],\"search_text\":\"Returning guests get a loyalty discount on the invoice\"},{\"id\":\"delta_booking/payment_declined\",\"module\":\"test_delta_booking\",\"tags\":[\"error-handling\"],\"status\":\"failed\",\"change\":\"changed\",\"changed_in\":[\"steps\",\"status\",\"parameters\",\"attachments\"],\"search_text\":\"A declined payment leaves the booking pending A declined payment leaves the booking pending\"}],\"changed_parts\":[\"title\",\"steps\",\"tags\",\"status\",\"parameters\",\"attachments\"],\"module_changes\":{\"test_delta_booking\":\"changed\"},\"change_glyphs\":{\"added\":\"+\",\"changed\":\"~\",\"removed\":\"\\u2212\"}}");
+window.__REPORT_DATA__ = JSON.parse("{\"status_labels\":{\"passed\":\"passed\",\"failed\":\"failed\",\"skipped\":\"skipped\",\"xfailed\":\"expected failure\"},\"views\":[\"scenarios\",\"glossary\"],\"glossary\":{\"terms\":[{\"id\":\"guest\",\"canonical\":\"Guest\",\"kind\":\"actor\",\"definition\":\"Person staying at the hotel.\",\"definition_html\":\"Person staying at the hotel.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"concierge\",\"canonical\":\"Concierge\",\"kind\":\"actor\",\"definition\":\"Staff member who arranges extras for guests.\",\"definition_html\":\"Staff member who arranges extras for guests.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"suite\",\"canonical\":\"Suite\",\"kind\":\"object\",\"definition\":\"A bookable hotel room.\",\"definition_html\":\"A bookable hotel room.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"booking\",\"canonical\":\"Booking\",\"kind\":\"object\",\"definition\":\"A reservation for one room.\",\"definition_html\":\"A reservation for one room.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"invoice\",\"canonical\":\"Invoice\",\"kind\":\"object\",\"definition\":\"The itemised bill of a stay, settled at check-out.\",\"definition_html\":\"The itemised bill of a stay, settled at check-out.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"payment\",\"canonical\":\"Payment\",\"kind\":\"object\",\"definition\":\"Money transferred for a booking.\",\"definition_html\":\"Money transferred for a booking.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"upgrade\",\"canonical\":\"upgrade\",\"kind\":\"activity\",\"definition\":\"Move a guest to a better room at the same rate.\",\"definition_html\":\"Move a guest to a better room at the same rate.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"receptionist\",\"canonical\":\"Receptionist\",\"kind\":\"actor\",\"definition\":\"Staff member who works the front desk.\",\"definition_html\":\"Staff member who works the front desk.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"room\",\"canonical\":\"Room\",\"kind\":\"object\",\"definition\":\"A bookable hotel room.\",\"definition_html\":\"A bookable hotel room.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"before:invoice\",\"canonical\":\"Invoice\",\"kind\":\"object\",\"definition\":\"A bill for a stay.\",\"definition_html\":\"A bill for a stay.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"before:upgrade\",\"canonical\":\"Upgrade\",\"kind\":\"object\",\"definition\":\"A better room offered at the same rate.\",\"definition_html\":\"A better room offered at the same rate.\",\"section_key\":null,\"avoid\":[]}]},\"expandable_term_ids\":[\"removed:receptionist\",\"concierge\",\"suite\",\"invoice\",\"removed:upgrade\",\"upgrade\"],\"term_rows\":[{\"key\":\"removed:receptionist\",\"kind\":\"actor\",\"change\":\"removed\",\"defined\":true,\"search\":\"receptionist\"},{\"key\":\"concierge\",\"kind\":\"actor\",\"change\":\"added\",\"defined\":true,\"search\":\"concierge\"},{\"key\":\"suite\",\"kind\":\"object\",\"change\":\"changed\",\"defined\":true,\"search\":\"room suite\"},{\"key\":\"invoice\",\"kind\":\"object\",\"change\":\"changed\",\"defined\":true,\"search\":\"invoice\"},{\"key\":\"removed:upgrade\",\"kind\":\"object\",\"change\":\"removed\",\"defined\":true,\"search\":\"upgrade\"},{\"key\":\"upgrade\",\"kind\":\"activity\",\"change\":\"added\",\"defined\":true,\"search\":\"upgrade\"}],\"term_scenarios\":{\"guest\":[\"removed=delta_booking/late_checkout\",\"scenario=delta_booking/check_in\",\"scenario=delta_booking/cancel_booking\",\"scenario=delta_booking/walk_in_booking\",\"scenario=delta_booking/loyalty_discount\",\"scenario=delta_booking/payment_declined\"],\"receptionist\":[\"removed=delta_booking/late_checkout\"],\"booking\":[\"scenario=delta_booking/check_in\",\"scenario=delta_booking/cancel_booking\",\"scenario=delta_booking/payment_declined\"],\"payment\":[\"scenario=delta_booking/cancel_booking\",\"scenario=delta_booking/payment_declined\"],\"invoice\":[\"scenario=delta_booking/cancel_booking\",\"scenario=delta_booking/loyalty_discount\"],\"suite\":[\"scenario=delta_booking/walk_in_booking\"],\"concierge\":[\"scenario=delta_booking/loyalty_discount\"]},\"scenarios\":[{\"id\":\"scenario=delta_booking/check_in\",\"module\":\"test_delta_booking\",\"tags\":[\"front-desk\"],\"status\":\"passed\",\"change\":\"changed\",\"changed_in\":[\"attachments\"],\"search_text\":\"Guests check in at the front desk Guests check in at the front desk\"},{\"id\":\"scenario=delta_booking/cancel_booking\",\"module\":\"test_delta_booking\",\"tags\":[\"cancellation\",\"refund\"],\"status\":\"passed\",\"change\":\"changed\",\"changed_in\":[\"title\",\"steps\",\"tags\"],\"search_text\":\"Cancelling a paid booking refunds it Cancelling a paid booking refunds it in full legacy\"},{\"id\":\"scenario=delta_booking/walk_in_booking\",\"module\":\"test_delta_booking\",\"tags\":[\"front-desk\"],\"status\":\"passed\",\"change\":\"changed\",\"changed_in\":[\"title\",\"steps\"],\"search_text\":\"A walk-in guest gets the next free room A walk-in guest is offered the next free suite\"},{\"id\":\"removed=delta_booking/late_checkout\",\"module\":\"test_delta_booking\",\"tags\":[],\"status\":\"passed\",\"change\":\"removed\",\"changed_in\":[],\"search_text\":\"Late check-out is refused when the next guest arrives early\"},{\"id\":\"scenario=delta_booking/loyalty_discount\",\"module\":\"test_delta_booking\",\"tags\":[],\"status\":\"passed\",\"change\":\"added\",\"changed_in\":[],\"search_text\":\"Returning guests get a loyalty discount on the invoice\"},{\"id\":\"scenario=delta_booking/payment_declined\",\"module\":\"test_delta_booking\",\"tags\":[\"error-handling\"],\"status\":\"failed\",\"change\":\"changed\",\"changed_in\":[\"steps\",\"status\",\"parameters\",\"attachments\"],\"search_text\":\"A declined payment leaves the booking pending A declined payment leaves the booking pending\"}],\"changed_parts\":[\"title\",\"steps\",\"tags\",\"status\",\"parameters\",\"attachments\"],\"module_changes\":{\"test_delta_booking\":\"changed\"},\"change_glyphs\":{\"added\":\"+\",\"changed\":\"~\",\"removed\":\"\\u2212\"}}");
 
 function parseHash() {
   return new URLSearchParams(window.location.hash.slice(1));
@@ -3769,24 +3769,12 @@ function markCopyMenuClosed(trigger) {
 
 
 
+
 function scenarioFromParam(value) {
   const data = window.__REPORT_DATA__;
   return lookup(data.scenario_slugs || {}, value, null)
-    ?? citedScenario(value)
-    ?? citedScenario(nodeBase(value));
-}
-
-
-
-function nodeBase(nodeId) {
-  const start = nodeId.indexOf('[', nodeId.indexOf('::') + 1);
-  return start < 0 ? nodeId : nodeId.slice(0, start);
-}
-
-function citedScenario(nodeId) {
-  const data = window.__REPORT_DATA__;
-  return lookup(data.cited_scenario_ids || {}, nodeId, null)
-    ?? (data.scenarios.some(s => s.id === nodeId) ? nodeId : null);
+    ?? (data.scenarios.some(s => s.id === value) ? value : null)
+    ?? lookup(data.case_node_ids || {}, value, null);
 }
 
 
@@ -5008,23 +4996,28 @@ function reportApp() {
       if (this.termFilters.length && hasGlossary) this.view = 'terms';
       else if (this.tagFilters.length) this.view = 'tags';
       else if (this.moduleFilter) this.view = 'modules';
-      const targetSlug = params.get('scenario');
-      const targetScenario = targetSlug ? scenarioFromParam(targetSlug) : null;
-      if (targetSlug && !targetScenario) stale.push({ kind: 'scenario', value: targetSlug });
+      const target = this._scenarioTarget(params);
+      if (target && !target.id) stale.push({ kind: 'scenario', value: target.value });
       const targetTerm = params.get('term');
       const termKnown = targetTerm && keep('glossary term', [targetTerm], id => termRowsByKey.has(id)).length;
       if (termKnown) {
         this.goToTerm(targetTerm);
-      } else if (targetScenario) {
-        this.goToScenario(targetScenario);
+      } else if (target?.id) {
+        this.goToScenario(target.id);
       }
       this._showStaleLink(stale);
       this.$nextTick(() => {
         this._suppressHashWrite = false;
 
 
-        if (targetSlug || targetTerm || stale.length) this._writeHash('replace');
+        if (target || targetTerm || stale.length) this._writeHash('replace');
       });
+    },
+
+
+    _scenarioTarget(params) {
+      const value = params.get('scenario');
+      return value ? { value, id: scenarioFromParam(value) } : null;
     },
     _readFacets(params, keep) {
       this.shownStatuses = statusFacet.fromHash(params, 'status', keep);
@@ -5056,6 +5049,7 @@ function reportApp() {
     },
   };
 }
+
 
 
 
@@ -5148,6 +5142,17 @@ function deltaApp() {
       }
       alignSides();
       scrollTogether();
+    },
+
+
+    _scenarioTarget(params) {
+      for (const key of ['removed', 'scenario']) {
+        const value = params.get(key);
+        if (!value) continue;
+        const id = key + '=' + value;
+        return { value, id: data.scenarios.some(s => s.id === id) ? id : null };
+      }
+      return null;
     },
     _readFacets(params, keep) {
       base._readFacets.call(this, params, keep);

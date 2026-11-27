@@ -12,9 +12,11 @@ from pytest_given.delta.renames import (
     RenameLog,
     parse_rename_log,
     read_rename_log,
+    refuse_case_node_ids,
 )
 from pytest_given.model import PytestGivenError
 from tests.ubiquitous_language import pg
+from tests.unit.delta.builders import report, scn, table
 
 SOURCE = 'given-renames.toml'
 
@@ -125,16 +127,6 @@ def test_an_entry_labels_itself_by_table_position_and_old() -> None:
         pytest.param('[[scenario]\n', SOURCE, id='bad-toml'),
         pytest.param('[[scenario]]\nnew = "b.py::t"\n', '[[scenario]] #1', id='no-old'),
         pytest.param(
-            '[[scenario]]\nold = "a.py::t[1]"\nnew = "b.py::t"\n',
-            '[[scenario]] #1 (old = "a.py::t[1]")',
-            id='old-with-parametrize-tail',
-        ),
-        pytest.param(
-            '[[scenario]]\nold = "a.py::t"\nnew = "b.py::t[1]"\n',
-            '[[scenario]] #1 (old = "a.py::t")',
-            id='new-with-parametrize-tail',
-        ),
-        pytest.param(
             '[[scenario]]\nold = "a.py::t"\nnew = "b.py::t"\nrev = "--all"\n',
             '[[scenario]] #1 (old = "a.py::t")',
             id='option-like-rev',
@@ -228,3 +220,33 @@ def test_a_log_that_is_not_utf_8_is_refused_naming_the_path(tmp_path: Path) -> N
 
     with pytest.raises(PytestGivenError, match=re.escape(f'{path}: not valid UTF-8')):
         read_rename_log(path)
+
+
+@pytest.mark.parametrize(
+    ('text', 'named'),
+    [
+        pytest.param(
+            '[[scenario]]\nold = "a.py::t[1]"\nnew = "b.py::t"\n', 'old', id='old'
+        ),
+        pytest.param(
+            '[[scenario]]\nold = "a.py::t"\nnew = "a.py::t[1]"\n', 'new', id='new'
+        ),
+    ],
+)
+def test_a_case_node_id_of_either_report_is_refused_as_a_scenario_rename(
+    text: str, named: str
+) -> None:
+    """Told from the reports' own node IDs, not by the look of a tail: a
+    Jest-style ID may well hold a `[`."""
+    cases = table([('x', 'param')], ('1', ['1']))
+    grouped = report(scn('a.py::t', 'T', parameters=cases))
+    log = parse_rename_log(text, SOURCE)
+
+    with pytest.raises(PytestGivenError, match=rf'`{named}` names a case'):
+        refuse_case_node_ids(log, [report(), grouped])
+
+
+def test_an_id_holding_brackets_is_no_case_node_id() -> None:
+    log = parse_rename_log('[[scenario]]\nold = "a.ts > t[x]"\nnew = "b.ts"\n', SOURCE)
+
+    refuse_case_node_ids(log, [report(scn('a.ts > t[x]', 'T'))])

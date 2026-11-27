@@ -153,6 +153,8 @@
           ]
         },
         "module": "tests.integration.test_cli",
+        "case_identity": null,
+        "slug": "cli/cli_glossary_only_renders_just_the_glossary",
         "tags": [],
         "status": "passed",
         "duration_ms": 150,
@@ -285,7 +287,7 @@
     {
       "change": "changed",
       "before": {
-        "id": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains[check-current-readable-0-False]",
+        "id": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains",
         "narration": {
           "text": "The `citations` exit code says whether a citation finding remains, so CI can gate on it",
           "parts": [
@@ -303,6 +305,8 @@
           ]
         },
         "module": "tests.integration.test_cli_citations",
+        "case_identity": null,
+        "slug": "cli_citations/the_citations_exit_code_says_whether_a_finding_remains",
         "tags": [
           "spec/citations",
           "versions/0.5.0"
@@ -476,7 +480,8 @@
           ],
           "cases": [
             {
-              "id": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains[check-current-readable-0-False]",
+              "id": "check-current-readable-0-False",
+              "node_id": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains[check-current-readable-0-False]",
               "values": [
                 "current",
                 {
@@ -494,7 +499,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains[check-stale-readable-1-False]",
+              "id": "check-stale-readable-1-False",
+              "node_id": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains[check-stale-readable-1-False]",
               "values": [
                 "stale",
                 {
@@ -512,7 +518,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains[update-stale-readable-0-True]",
+              "id": "update-stale-readable-0-True",
+              "node_id": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains[update-stale-readable-0-True]",
               "values": [
                 "stale",
                 {
@@ -530,7 +537,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains[update-of a gone scenario-readable-1-True]",
+              "id": "update-of a gone scenario-readable-1-True",
+              "node_id": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains[update-of a gone scenario-readable-1-True]",
               "values": [
                 "of a gone scenario",
                 {
@@ -548,7 +556,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains[update-stale-unreadable-2-False]",
+              "id": "update-stale-unreadable-2-False",
+              "node_id": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains[update-stale-unreadable-2-False]",
               "values": [
                 "stale",
                 {
@@ -577,7 +586,7 @@
         "pins": null
       },
       "after": {
-        "id": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains[check-current-readable-0-False]",
+        "id": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains",
         "narration": {
           "text": "The `citations` exit code says whether a citation finding remains, so CI can gate on it",
           "parts": [
@@ -595,6 +604,8 @@
           ]
         },
         "module": "tests.integration.test_cli_citations",
+        "case_identity": null,
+        "slug": "cli_citations/the_citations_exit_code_says_whether_a_finding_remains",
         "tags": [
           "spec/citations",
           "versions/0.5.0"
@@ -768,7 +779,8 @@
           ],
           "cases": [
             {
-              "id": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains[check-current-readable-0-False]",
+              "id": "check-current-readable-0-False",
+              "node_id": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains[check-current-readable-0-False]",
               "values": [
                 "current",
                 {
@@ -786,7 +798,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains[check-stale-readable-1-False]",
+              "id": "check-stale-readable-1-False",
+              "node_id": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains[check-stale-readable-1-False]",
               "values": [
                 "stale",
                 {
@@ -804,7 +817,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains[update-stale-readable-0-True]",
+              "id": "update-stale-readable-0-True",
+              "node_id": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains[update-stale-readable-0-True]",
               "values": [
                 "stale",
                 {
@@ -822,7 +836,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains[update-of a gone scenario-readable-1-True]",
+              "id": "update-of a gone scenario-readable-1-True",
+              "node_id": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains[update-of a gone scenario-readable-1-True]",
               "values": [
                 "of a gone scenario",
                 {
@@ -840,7 +855,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains[update-stale-unreadable-2-False]",
+              "id": "update-stale-unreadable-2-False",
+              "node_id": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains[update-stale-unreadable-2-False]",
               "values": [
                 "stale",
                 {
@@ -1023,8 +1039,8 @@
         ],
         "cases": [
           {
-            "before": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains[check-current-readable-0-False]",
-            "after": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains[check-current-readable-0-False]",
+            "before": "check-current-readable-0-False",
+            "after": "check-current-readable-0-False",
             "paired_by": "values",
             "changed_cells": [],
             "changed_attachments": [],
@@ -1032,8 +1048,8 @@
             "status_changed": false
           },
           {
-            "before": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains[check-stale-readable-1-False]",
-            "after": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains[check-stale-readable-1-False]",
+            "before": "check-stale-readable-1-False",
+            "after": "check-stale-readable-1-False",
             "paired_by": "values",
             "changed_cells": [],
             "changed_attachments": [],
@@ -1041,8 +1057,8 @@
             "status_changed": false
           },
           {
-            "before": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains[update-stale-readable-0-True]",
-            "after": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains[update-stale-readable-0-True]",
+            "before": "update-stale-readable-0-True",
+            "after": "update-stale-readable-0-True",
             "paired_by": "values",
             "changed_cells": [],
             "changed_attachments": [],
@@ -1050,8 +1066,8 @@
             "status_changed": false
           },
           {
-            "before": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains[update-of a gone scenario-readable-1-True]",
-            "after": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains[update-of a gone scenario-readable-1-True]",
+            "before": "update-of a gone scenario-readable-1-True",
+            "after": "update-of a gone scenario-readable-1-True",
             "paired_by": "values",
             "changed_cells": [],
             "changed_attachments": [],
@@ -1059,8 +1075,8 @@
             "status_changed": false
           },
           {
-            "before": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains[update-stale-unreadable-2-False]",
-            "after": "tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains[update-stale-unreadable-2-False]",
+            "before": "update-stale-unreadable-2-False",
+            "after": "update-stale-unreadable-2-False",
             "paired_by": "values",
             "changed_cells": [],
             "changed_attachments": [],
@@ -1100,6 +1116,8 @@
           ]
         },
         "module": "tests.integration.test_plugin",
+        "case_identity": null,
+        "slug": "plugin/the_report_lists_scenarios_by_file_and_line",
         "tags": [
           "spec/xdist-reports"
         ],
@@ -1204,6 +1222,8 @@
           ]
         },
         "module": "tests.integration.test_plugin",
+        "case_identity": null,
+        "slug": "plugin/the_report_stores_a_definition_as_written_with_its_refs_as_parts",
         "tags": [
           "spec/definition-refs"
         ],
@@ -1357,6 +1377,8 @@
           ]
         },
         "module": "tests.integration.test_plugin",
+        "case_identity": null,
+        "slug": "plugin/glossary_in_a_test_module_is_discovered_without_a_story",
         "tags": [],
         "status": "passed",
         "duration_ms": 73,
@@ -1480,6 +1502,8 @@
           ]
         },
         "module": "tests.integration.test_plugin",
+        "case_identity": null,
+        "slug": "plugin/a_glossary_constructed_in_a_test_does_not_count",
         "tags": [],
         "status": "passed",
         "duration_ms": 81,
@@ -1587,6 +1611,8 @@
           ]
         },
         "module": "tests.integration.test_plugin",
+        "case_identity": null,
+        "slug": "plugin/two_glossaries_raise_naming_where_each_was_constructed",
         "tags": [
           "validation"
         ],
@@ -1685,7 +1711,7 @@
     {
       "change": "removed",
       "before": {
-        "id": "tests/integration/test_plugin.py::test_a_report_or_lint_under_xdist_fails_before_the_suite_runs[report]",
+        "id": "tests/integration/test_plugin.py::test_a_report_or_lint_under_xdist_fails_before_the_suite_runs",
         "narration": {
           "text": "Under pytest-xdist, a run that writes a report or runs the narration lint stops before it collects",
           "parts": [
@@ -1711,6 +1737,8 @@
           ]
         },
         "module": "tests.integration.test_plugin",
+        "case_identity": null,
+        "slug": "plugin/a_report_or_lint_under_xdist_fails_before_the_suite_runs",
         "tags": [
           "validation"
         ],
@@ -1826,7 +1854,8 @@
           ],
           "cases": [
             {
-              "id": "tests/integration/test_plugin.py::test_a_report_or_lint_under_xdist_fails_before_the_suite_runs[report]",
+              "id": "report",
+              "node_id": "tests/integration/test_plugin.py::test_a_report_or_lint_under_xdist_fails_before_the_suite_runs[report]",
               "values": [
                 2,
                 "--given-json=report.json",
@@ -1838,7 +1867,8 @@
               "custom_id": true
             },
             {
-              "id": "tests/integration/test_plugin.py::test_a_report_or_lint_under_xdist_fails_before_the_suite_runs[lint]",
+              "id": "lint",
+              "node_id": "tests/integration/test_plugin.py::test_a_report_or_lint_under_xdist_fails_before_the_suite_runs[lint]",
               "values": [
                 2,
                 "--given-lint",
@@ -1850,7 +1880,8 @@
               "custom_id": true
             },
             {
-              "id": "tests/integration/test_plugin.py::test_a_report_or_lint_under_xdist_fails_before_the_suite_runs[neither]",
+              "id": "neither",
+              "node_id": "tests/integration/test_plugin.py::test_a_report_or_lint_under_xdist_fails_before_the_suite_runs[neither]",
               "values": [
                 2,
                 "--no-given-lint",
@@ -1862,7 +1893,8 @@
               "custom_id": true
             },
             {
-              "id": "tests/integration/test_plugin.py::test_a_report_or_lint_under_xdist_fails_before_the_suite_runs[serial-report]",
+              "id": "serial-report",
+              "node_id": "tests/integration/test_plugin.py::test_a_report_or_lint_under_xdist_fails_before_the_suite_runs[serial-report]",
               "values": [
                 0,
                 "--given-json=report.json",
@@ -1925,6 +1957,8 @@
           ]
         },
         "module": "tests.integration.test_plugin",
+        "case_identity": null,
+        "slug": "plugin/a_boolean_column_reads_as_phrases_in_the_step",
         "tags": [
           "spec/boolean-phrases"
         ],
@@ -2100,6 +2134,8 @@
           ]
         },
         "module": "tests.integration.test_plugin",
+        "case_identity": null,
+        "slug": "plugin/a_phrase_spec_on_a_non_boolean_value_fails_the_case",
         "tags": [
           "spec/boolean-phrases",
           "validation"
@@ -2250,6 +2286,8 @@
           ]
         },
         "module": "tests.integration.test_plugin",
+        "case_identity": null,
+        "slug": "plugin/a_template_phrase_spec_on_a_non_boolean_value_fails_the_run",
         "tags": [
           "spec/boolean-phrases",
           "validation"
@@ -2390,6 +2428,8 @@
           ]
         },
         "module": "tests.integration.test_plugin_file_glossary",
+        "case_identity": null,
+        "slug": "plugin_file_glossary/saved_json_rerenders_sections_and_avoid",
         "tags": [
           "spec/glossary-sections"
         ],
@@ -2582,7 +2622,7 @@
       "change": "added",
       "before": null,
       "after": {
-        "id": "tests/integration/test_plugin_xdist.py::test_a_report_or_lint_under_xdist_runs_on_loadfile[bare]",
+        "id": "tests/integration/test_plugin_xdist.py::test_a_report_or_lint_under_xdist_runs_on_loadfile",
         "narration": {
           "text": "Under pytest-xdist, a report or the narration lint runs on --dist loadfile, which pytest-given picks when no --dist is given",
           "parts": [
@@ -2608,6 +2648,8 @@
           ]
         },
         "module": "tests.integration.test_plugin_xdist",
+        "case_identity": null,
+        "slug": "plugin_xdist/a_report_or_lint_under_xdist_runs_on_loadfile",
         "tags": [
           "spec/xdist-reports"
         ],
@@ -2683,7 +2725,8 @@
           ],
           "cases": [
             {
-              "id": "tests/integration/test_plugin_xdist.py::test_a_report_or_lint_under_xdist_runs_on_loadfile[bare]",
+              "id": "bare",
+              "node_id": "tests/integration/test_plugin_xdist.py::test_a_report_or_lint_under_xdist_runs_on_loadfile[bare]",
               "values": [
                 "-n 2 --given-json=report.json",
                 "loadfile"
@@ -2693,7 +2736,8 @@
               "custom_id": true
             },
             {
-              "id": "tests/integration/test_plugin_xdist.py::test_a_report_or_lint_under_xdist_runs_on_loadfile[loadfile]",
+              "id": "loadfile",
+              "node_id": "tests/integration/test_plugin_xdist.py::test_a_report_or_lint_under_xdist_runs_on_loadfile[loadfile]",
               "values": [
                 "-n 2 --dist loadfile --given-lint",
                 "loadfile"
@@ -2703,7 +2747,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/integration/test_plugin_xdist.py::test_a_report_or_lint_under_xdist_runs_on_loadfile[neither]",
+              "id": "neither",
+              "node_id": "tests/integration/test_plugin_xdist.py::test_a_report_or_lint_under_xdist_runs_on_loadfile[neither]",
               "values": [
                 "-n 2 --no-given-lint",
                 "load"
@@ -2732,7 +2777,7 @@
       "change": "added",
       "before": null,
       "after": {
-        "id": "tests/integration/test_plugin_xdist.py::test_a_report_or_lint_under_another_dist_stops[load]",
+        "id": "tests/integration/test_plugin_xdist.py::test_a_report_or_lint_under_another_dist_stops",
         "narration": {
           "text": "Under pytest-xdist, a report or the narration lint stops before it collects when another --dist is chosen",
           "parts": [
@@ -2758,6 +2803,8 @@
           ]
         },
         "module": "tests.integration.test_plugin_xdist",
+        "case_identity": null,
+        "slug": "plugin_xdist/a_report_or_lint_under_another_dist_stops",
         "tags": [
           "validation",
           "spec/xdist-reports"
@@ -2819,7 +2866,8 @@
           ],
           "cases": [
             {
-              "id": "tests/integration/test_plugin_xdist.py::test_a_report_or_lint_under_another_dist_stops[load]",
+              "id": "load",
+              "node_id": "tests/integration/test_plugin_xdist.py::test_a_report_or_lint_under_another_dist_stops[load]",
               "values": [
                 "-n 2 --dist load --given-json=report.json"
               ],
@@ -2828,7 +2876,8 @@
               "custom_id": true
             },
             {
-              "id": "tests/integration/test_plugin_xdist.py::test_a_report_or_lint_under_another_dist_stops[worksteal]",
+              "id": "worksteal",
+              "node_id": "tests/integration/test_plugin_xdist.py::test_a_report_or_lint_under_another_dist_stops[worksteal]",
               "values": [
                 "-n 2 --dist worksteal --given-lint"
               ],
@@ -2837,7 +2886,8 @@
               "custom_id": true
             },
             {
-              "id": "tests/integration/test_plugin_xdist.py::test_a_report_or_lint_under_another_dist_stops[distload]",
+              "id": "distload",
+              "node_id": "tests/integration/test_plugin_xdist.py::test_a_report_or_lint_under_another_dist_stops[distload]",
               "values": [
                 "-n 2 -d --given-json=report.json"
               ],
@@ -2915,6 +2965,8 @@
           ]
         },
         "module": "tests.integration.test_plugin_xdist",
+        "case_identity": null,
+        "slug": "plugin_xdist/an_xdist_run_reports_and_lints_like_a_serial_one",
         "tags": [
           "spec/xdist-reports"
         ],
@@ -3041,6 +3093,8 @@
           ]
         },
         "module": "tests.unit.capture.test_definition_refs",
+        "case_identity": null,
+        "slug": "definition_refs/a_definition_ref_names_its_term_by_canonical_name_or_s_form",
         "tags": [
           "spec/definition-refs"
         ],
@@ -3143,7 +3197,7 @@
     {
       "change": "changed",
       "before": {
-        "id": "tests/unit/capture/test_file_glossary.py::test_duplicate_rows_collapse_only_when_identical[True-one term]",
+        "id": "tests/unit/capture/test_file_glossary.py::test_duplicate_rows_collapse_only_when_identical",
         "narration": {
           "text": "Duplicate rows for one term collapse only when identical",
           "parts": [
@@ -3161,6 +3215,8 @@
           ]
         },
         "module": "tests.unit.capture.test_file_glossary",
+        "case_identity": null,
+        "slug": "file_glossary/duplicate_rows_collapse_only_when_identical",
         "tags": [
           "validation"
         ],
@@ -3278,7 +3334,8 @@
           ],
           "cases": [
             {
-              "id": "tests/unit/capture/test_file_glossary.py::test_duplicate_rows_collapse_only_when_identical[True-one term]",
+              "id": "True-one term",
+              "node_id": "tests/unit/capture/test_file_glossary.py::test_duplicate_rows_collapse_only_when_identical[True-one term]",
               "values": [
                 true,
                 {
@@ -3293,7 +3350,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/capture/test_file_glossary.py::test_duplicate_rows_collapse_only_when_identical[False-refused]",
+              "id": "False-refused",
+              "node_id": "tests/unit/capture/test_file_glossary.py::test_duplicate_rows_collapse_only_when_identical[False-refused]",
               "values": [
                 false,
                 {
@@ -3319,7 +3377,7 @@
         "pins": null
       },
       "after": {
-        "id": "tests/unit/capture/test_file_glossary.py::test_duplicate_rows_collapse_only_when_identical[True-one term]",
+        "id": "tests/unit/capture/test_file_glossary.py::test_duplicate_rows_collapse_only_when_identical",
         "narration": {
           "text": "Duplicate rows for one term collapse only when identical",
           "parts": [
@@ -3337,6 +3395,8 @@
           ]
         },
         "module": "tests.unit.capture.test_file_glossary",
+        "case_identity": null,
+        "slug": "file_glossary/duplicate_rows_collapse_only_when_identical",
         "tags": [
           "validation"
         ],
@@ -3454,7 +3514,8 @@
           ],
           "cases": [
             {
-              "id": "tests/unit/capture/test_file_glossary.py::test_duplicate_rows_collapse_only_when_identical[True-one term]",
+              "id": "True-one term",
+              "node_id": "tests/unit/capture/test_file_glossary.py::test_duplicate_rows_collapse_only_when_identical[True-one term]",
               "values": [
                 true,
                 {
@@ -3469,7 +3530,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/capture/test_file_glossary.py::test_duplicate_rows_collapse_only_when_identical[False-refused]",
+              "id": "False-refused",
+              "node_id": "tests/unit/capture/test_file_glossary.py::test_duplicate_rows_collapse_only_when_identical[False-refused]",
               "values": [
                 false,
                 {
@@ -3635,8 +3697,8 @@
         ],
         "cases": [
           {
-            "before": "tests/unit/capture/test_file_glossary.py::test_duplicate_rows_collapse_only_when_identical[True-one term]",
-            "after": "tests/unit/capture/test_file_glossary.py::test_duplicate_rows_collapse_only_when_identical[True-one term]",
+            "before": "True-one term",
+            "after": "True-one term",
             "paired_by": "values",
             "changed_cells": [],
             "changed_attachments": [],
@@ -3644,8 +3706,8 @@
             "status_changed": false
           },
           {
-            "before": "tests/unit/capture/test_file_glossary.py::test_duplicate_rows_collapse_only_when_identical[False-refused]",
-            "after": "tests/unit/capture/test_file_glossary.py::test_duplicate_rows_collapse_only_when_identical[False-refused]",
+            "before": "False-refused",
+            "after": "False-refused",
             "paired_by": "values",
             "changed_cells": [],
             "changed_attachments": [],
@@ -3693,6 +3755,8 @@
           ]
         },
         "module": "tests.unit.capture.test_file_glossary",
+        "case_identity": null,
+        "slug": "file_glossary/section_from_nearest_heading",
         "tags": [
           "spec/glossary-sections"
         ],
@@ -3808,6 +3872,8 @@
           ]
         },
         "module": "tests.unit.capture.test_file_glossary",
+        "case_identity": null,
+        "slug": "file_glossary/exact_repeat_in_other_section_raises",
         "tags": [
           "spec/glossary-sections"
         ],
@@ -3908,6 +3974,8 @@
           ]
         },
         "module": "tests.unit.capture.test_file_glossary",
+        "case_identity": null,
+        "slug": "file_glossary/paragraph_glossary_reads_term_paragraphs",
         "tags": [
           "spec/glossary-sections"
         ],
@@ -4051,7 +4119,7 @@
     {
       "change": "changed",
       "before": {
-        "id": "tests/unit/capture/test_glossary.py::test_re_registering_a_term_is_idempotent_only_with_matching_fields[True-one shared term]",
+        "id": "tests/unit/capture/test_glossary.py::test_re_registering_a_term_is_idempotent_only_with_matching_fields",
         "narration": {
           "text": "Re-registering a term is idempotent only with matching fields",
           "parts": [
@@ -4069,6 +4137,8 @@
           ]
         },
         "module": "tests.unit.capture.test_glossary",
+        "case_identity": null,
+        "slug": "glossary/re_registering_a_term_is_idempotent_only_with_matching_fields",
         "tags": [
           "validation"
         ],
@@ -4172,7 +4242,8 @@
           ],
           "cases": [
             {
-              "id": "tests/unit/capture/test_glossary.py::test_re_registering_a_term_is_idempotent_only_with_matching_fields[True-one shared term]",
+              "id": "True-one shared term",
+              "node_id": "tests/unit/capture/test_glossary.py::test_re_registering_a_term_is_idempotent_only_with_matching_fields[True-one shared term]",
               "values": [
                 true,
                 "one shared term"
@@ -4182,7 +4253,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/capture/test_glossary.py::test_re_registering_a_term_is_idempotent_only_with_matching_fields[False-refused]",
+              "id": "False-refused",
+              "node_id": "tests/unit/capture/test_glossary.py::test_re_registering_a_term_is_idempotent_only_with_matching_fields[False-refused]",
               "values": [
                 false,
                 "refused"
@@ -4205,7 +4277,7 @@
         "pins": null
       },
       "after": {
-        "id": "tests/unit/capture/test_glossary.py::test_re_registering_a_term_is_idempotent_only_with_matching_fields[True-one shared term]",
+        "id": "tests/unit/capture/test_glossary.py::test_re_registering_a_term_is_idempotent_only_with_matching_fields",
         "narration": {
           "text": "Re-registering a term is idempotent only with matching fields",
           "parts": [
@@ -4223,6 +4295,8 @@
           ]
         },
         "module": "tests.unit.capture.test_glossary",
+        "case_identity": null,
+        "slug": "glossary/re_registering_a_term_is_idempotent_only_with_matching_fields",
         "tags": [
           "validation"
         ],
@@ -4326,7 +4400,8 @@
           ],
           "cases": [
             {
-              "id": "tests/unit/capture/test_glossary.py::test_re_registering_a_term_is_idempotent_only_with_matching_fields[True-one shared term]",
+              "id": "True-one shared term",
+              "node_id": "tests/unit/capture/test_glossary.py::test_re_registering_a_term_is_idempotent_only_with_matching_fields[True-one shared term]",
               "values": [
                 true,
                 "one shared term"
@@ -4336,7 +4411,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/capture/test_glossary.py::test_re_registering_a_term_is_idempotent_only_with_matching_fields[False-refused]",
+              "id": "False-refused",
+              "node_id": "tests/unit/capture/test_glossary.py::test_re_registering_a_term_is_idempotent_only_with_matching_fields[False-refused]",
               "values": [
                 false,
                 "refused"
@@ -4470,8 +4546,8 @@
         ],
         "cases": [
           {
-            "before": "tests/unit/capture/test_glossary.py::test_re_registering_a_term_is_idempotent_only_with_matching_fields[True-one shared term]",
-            "after": "tests/unit/capture/test_glossary.py::test_re_registering_a_term_is_idempotent_only_with_matching_fields[True-one shared term]",
+            "before": "True-one shared term",
+            "after": "True-one shared term",
             "paired_by": "values",
             "changed_cells": [],
             "changed_attachments": [],
@@ -4479,8 +4555,8 @@
             "status_changed": false
           },
           {
-            "before": "tests/unit/capture/test_glossary.py::test_re_registering_a_term_is_idempotent_only_with_matching_fields[False-refused]",
-            "after": "tests/unit/capture/test_glossary.py::test_re_registering_a_term_is_idempotent_only_with_matching_fields[False-refused]",
+            "before": "False-refused",
+            "after": "False-refused",
             "paired_by": "values",
             "changed_cells": [],
             "changed_attachments": [],
@@ -4525,6 +4601,8 @@
           ]
         },
         "module": "tests.unit.capture.test_glossary",
+        "case_identity": null,
+        "slug": "glossary/section_terms_carry_it",
         "tags": [
           "spec/glossary-sections"
         ],
@@ -4658,6 +4736,8 @@
           ]
         },
         "module": "tests.unit.capture.test_story",
+        "case_identity": null,
+        "slug": "story/story_rejects_two_glossaries",
         "tags": [
           "validation"
         ],
@@ -4789,6 +4869,8 @@
           ]
         },
         "module": "tests.unit.capture.test_template",
+        "case_identity": null,
+        "slug": "template/template_refuses_identical_phrases_with_no_value_bound",
         "tags": [
           "spec/boolean-phrases",
           "validation"
@@ -4848,7 +4930,7 @@
     {
       "change": "changed",
       "before": {
-        "id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [Pay by card](https://example.org/report.html#scenario=t.py::test_pay)-True]",
+        "id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario",
         "narration": {
           "text": "`--covering` keeps each report link whose target counts the scenario, and each it cannot rule out",
           "parts": [
@@ -4874,6 +4956,8 @@
           ]
         },
         "module": "tests.unit.citations.test_check",
+        "case_identity": null,
+        "slug": "check/covering_keeps_the_links_that_may_cite_the_scenario",
         "tags": [
           "spec/citations-list",
           "versions/0.5.0"
@@ -4997,7 +5081,8 @@
           ],
           "cases": [
             {
-              "id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [Pay by card](https://example.org/report.html#scenario=t.py::test_pay)-True]",
+              "id": "\\u2705 [Pay by card](https://example.org/report.html#scenario=t.py::test_pay)-True",
+              "node_id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [Pay by card](https://example.org/report.html#scenario=t.py::test_pay)-True]",
               "values": [
                 "\u2705 [Pay by card](https://example.org/report.html#scenario=t.py::test_pay)",
                 true
@@ -5007,7 +5092,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[[paying](https://example.org/report.html#scenario=t.py::test_pay)-True]",
+              "id": "[paying](https://example.org/report.html#scenario=t.py::test_pay)-True",
+              "node_id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[[paying](https://example.org/report.html#scenario=t.py::test_pay)-True]",
               "values": [
                 "[paying](https://example.org/report.html#scenario=t.py::test_pay)",
                 true
@@ -5017,7 +5103,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [Refund](https://example.org/report.html#scenario=t.py::test_refund)-False]",
+              "id": "\\u2705 [Refund](https://example.org/report.html#scenario=t.py::test_refund)-False",
+              "node_id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [Refund](https://example.org/report.html#scenario=t.py::test_refund)-False]",
               "values": [
                 "\u2705 [Refund](https://example.org/report.html#scenario=t.py::test_refund)",
                 false
@@ -5027,7 +5114,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [checkout/card](https://example.org/report.html#tag=checkout/card) (1 \\u2705)-True]",
+              "id": "\\u2705 [checkout/card](https://example.org/report.html#tag=checkout/card) (1 \\u2705)-True",
+              "node_id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [checkout/card](https://example.org/report.html#tag=checkout/card) (1 \\u2705)-True]",
               "values": [
                 "\u2705 [checkout/card](https://example.org/report.html#tag=checkout/card) (1 \u2705)",
                 true
@@ -5037,7 +5125,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [checkout](https://example.org/report.html#tag=checkout) (2 \\u2705)-True]",
+              "id": "\\u2705 [checkout](https://example.org/report.html#tag=checkout) (2 \\u2705)-True",
+              "node_id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [checkout](https://example.org/report.html#tag=checkout) (2 \\u2705)-True]",
               "values": [
                 "\u2705 [checkout](https://example.org/report.html#tag=checkout) (2 \u2705)",
                 true
@@ -5047,7 +5136,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [checkout/refund](https://example.org/report.html#tag=checkout/refund) (1 \\u2705)-False]",
+              "id": "\\u2705 [checkout/refund](https://example.org/report.html#tag=checkout/refund) (1 \\u2705)-False",
+              "node_id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [checkout/refund](https://example.org/report.html#tag=checkout/refund) (1 \\u2705)-False]",
               "values": [
                 "\u2705 [checkout/refund](https://example.org/report.html#tag=checkout/refund) (1 \u2705)",
                 false
@@ -5057,7 +5147,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [s](https://example.org/report.html#view=stories&story=s) (1 \\u2705)-True]",
+              "id": "\\u2705 [s](https://example.org/report.html#view=stories&story=s) (1 \\u2705)-True",
+              "node_id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [s](https://example.org/report.html#view=stories&story=s) (1 \\u2705)-True]",
               "values": [
                 "\u2705 [s](https://example.org/report.html#view=stories&story=s) (1 \u2705)",
                 true
@@ -5067,7 +5158,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [Gone](https://example.org/report.html#scenario=t.py::test_gone)-True]",
+              "id": "\\u2705 [Gone](https://example.org/report.html#scenario=t.py::test_gone)-True",
+              "node_id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [Gone](https://example.org/report.html#scenario=t.py::test_gone)-True]",
               "values": [
                 "\u2705 [Gone](https://example.org/report.html#scenario=t.py::test_gone)",
                 true
@@ -5077,7 +5169,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [search](https://example.org/report.html#q=pay)-True]",
+              "id": "\\u2705 [search](https://example.org/report.html#q=pay)-True",
+              "node_id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [search](https://example.org/report.html#q=pay)-True]",
               "values": [
                 "\u2705 [search](https://example.org/report.html#q=pay)",
                 true
@@ -5098,7 +5191,7 @@
         "pins": null
       },
       "after": {
-        "id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [Pay by card](https://example.org/report.html#scenario=t.py::test_pay)-True]",
+        "id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario",
         "narration": {
           "text": "`--covering` keeps each report link whose target counts the scenario, and each it cannot rule out",
           "parts": [
@@ -5124,6 +5217,8 @@
           ]
         },
         "module": "tests.unit.citations.test_check",
+        "case_identity": null,
+        "slug": "check/covering_keeps_the_links_that_may_cite_the_scenario",
         "tags": [
           "spec/citations-list",
           "versions/0.5.0"
@@ -5247,7 +5342,8 @@
           ],
           "cases": [
             {
-              "id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [Pay by card](https://example.org/report.html#scenario=t.py::test_pay)-True]",
+              "id": "\\u2705 [Pay by card](https://example.org/report.html#scenario=t.py::test_pay)-True",
+              "node_id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [Pay by card](https://example.org/report.html#scenario=t.py::test_pay)-True]",
               "values": [
                 "\u2705 [Pay by card](https://example.org/report.html#scenario=t.py::test_pay)",
                 true
@@ -5257,7 +5353,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[[paying](https://example.org/report.html#scenario=t.py::test_pay)-True]",
+              "id": "[paying](https://example.org/report.html#scenario=t.py::test_pay)-True",
+              "node_id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[[paying](https://example.org/report.html#scenario=t.py::test_pay)-True]",
               "values": [
                 "[paying](https://example.org/report.html#scenario=t.py::test_pay)",
                 true
@@ -5267,7 +5364,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [Refund](https://example.org/report.html#scenario=t.py::test_refund)-False]",
+              "id": "\\u2705 [Refund](https://example.org/report.html#scenario=t.py::test_refund)-False",
+              "node_id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [Refund](https://example.org/report.html#scenario=t.py::test_refund)-False]",
               "values": [
                 "\u2705 [Refund](https://example.org/report.html#scenario=t.py::test_refund)",
                 false
@@ -5277,7 +5375,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [checkout/card](https://example.org/report.html#tag=checkout/card) (1 \\u2705)-True]",
+              "id": "\\u2705 [checkout/card](https://example.org/report.html#tag=checkout/card) (1 \\u2705)-True",
+              "node_id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [checkout/card](https://example.org/report.html#tag=checkout/card) (1 \\u2705)-True]",
               "values": [
                 "\u2705 [checkout/card](https://example.org/report.html#tag=checkout/card) (1 \u2705)",
                 true
@@ -5287,7 +5386,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [checkout](https://example.org/report.html#tag=checkout) (2 \\u2705)-True]",
+              "id": "\\u2705 [checkout](https://example.org/report.html#tag=checkout) (2 \\u2705)-True",
+              "node_id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [checkout](https://example.org/report.html#tag=checkout) (2 \\u2705)-True]",
               "values": [
                 "\u2705 [checkout](https://example.org/report.html#tag=checkout) (2 \u2705)",
                 true
@@ -5297,7 +5397,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [checkout/refund](https://example.org/report.html#tag=checkout/refund) (1 \\u2705)-False]",
+              "id": "\\u2705 [checkout/refund](https://example.org/report.html#tag=checkout/refund) (1 \\u2705)-False",
+              "node_id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [checkout/refund](https://example.org/report.html#tag=checkout/refund) (1 \\u2705)-False]",
               "values": [
                 "\u2705 [checkout/refund](https://example.org/report.html#tag=checkout/refund) (1 \u2705)",
                 false
@@ -5307,7 +5408,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [s](https://example.org/report.html#view=stories&story=s) (1 \\u2705)-True]",
+              "id": "\\u2705 [s](https://example.org/report.html#view=stories&story=s) (1 \\u2705)-True",
+              "node_id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [s](https://example.org/report.html#view=stories&story=s) (1 \\u2705)-True]",
               "values": [
                 "\u2705 [s](https://example.org/report.html#view=stories&story=s) (1 \u2705)",
                 true
@@ -5317,7 +5419,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [Gone](https://example.org/report.html#scenario=t.py::test_gone)-True]",
+              "id": "\\u2705 [Gone](https://example.org/report.html#scenario=t.py::test_gone)-True",
+              "node_id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [Gone](https://example.org/report.html#scenario=t.py::test_gone)-True]",
               "values": [
                 "\u2705 [Gone](https://example.org/report.html#scenario=t.py::test_gone)",
                 true
@@ -5327,7 +5430,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [search](https://example.org/report.html#q=pay)-True]",
+              "id": "\\u2705 [search](https://example.org/report.html#q=pay)-True",
+              "node_id": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [search](https://example.org/report.html#q=pay)-True]",
               "values": [
                 "\u2705 [search](https://example.org/report.html#q=pay)",
                 true
@@ -5475,8 +5579,8 @@
         ],
         "cases": [
           {
-            "before": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [Pay by card](https://example.org/report.html#scenario=t.py::test_pay)-True]",
-            "after": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [Pay by card](https://example.org/report.html#scenario=t.py::test_pay)-True]",
+            "before": "\\u2705 [Pay by card](https://example.org/report.html#scenario=t.py::test_pay)-True",
+            "after": "\\u2705 [Pay by card](https://example.org/report.html#scenario=t.py::test_pay)-True",
             "paired_by": "values",
             "changed_cells": [],
             "changed_attachments": [],
@@ -5484,8 +5588,8 @@
             "status_changed": false
           },
           {
-            "before": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[[paying](https://example.org/report.html#scenario=t.py::test_pay)-True]",
-            "after": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[[paying](https://example.org/report.html#scenario=t.py::test_pay)-True]",
+            "before": "[paying](https://example.org/report.html#scenario=t.py::test_pay)-True",
+            "after": "[paying](https://example.org/report.html#scenario=t.py::test_pay)-True",
             "paired_by": "values",
             "changed_cells": [],
             "changed_attachments": [],
@@ -5493,8 +5597,8 @@
             "status_changed": false
           },
           {
-            "before": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [Refund](https://example.org/report.html#scenario=t.py::test_refund)-False]",
-            "after": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [Refund](https://example.org/report.html#scenario=t.py::test_refund)-False]",
+            "before": "\\u2705 [Refund](https://example.org/report.html#scenario=t.py::test_refund)-False",
+            "after": "\\u2705 [Refund](https://example.org/report.html#scenario=t.py::test_refund)-False",
             "paired_by": "values",
             "changed_cells": [],
             "changed_attachments": [],
@@ -5502,8 +5606,8 @@
             "status_changed": false
           },
           {
-            "before": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [checkout/card](https://example.org/report.html#tag=checkout/card) (1 \\u2705)-True]",
-            "after": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [checkout/card](https://example.org/report.html#tag=checkout/card) (1 \\u2705)-True]",
+            "before": "\\u2705 [checkout/card](https://example.org/report.html#tag=checkout/card) (1 \\u2705)-True",
+            "after": "\\u2705 [checkout/card](https://example.org/report.html#tag=checkout/card) (1 \\u2705)-True",
             "paired_by": "values",
             "changed_cells": [],
             "changed_attachments": [],
@@ -5511,8 +5615,8 @@
             "status_changed": false
           },
           {
-            "before": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [checkout](https://example.org/report.html#tag=checkout) (2 \\u2705)-True]",
-            "after": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [checkout](https://example.org/report.html#tag=checkout) (2 \\u2705)-True]",
+            "before": "\\u2705 [checkout](https://example.org/report.html#tag=checkout) (2 \\u2705)-True",
+            "after": "\\u2705 [checkout](https://example.org/report.html#tag=checkout) (2 \\u2705)-True",
             "paired_by": "values",
             "changed_cells": [],
             "changed_attachments": [],
@@ -5520,8 +5624,8 @@
             "status_changed": false
           },
           {
-            "before": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [checkout/refund](https://example.org/report.html#tag=checkout/refund) (1 \\u2705)-False]",
-            "after": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [checkout/refund](https://example.org/report.html#tag=checkout/refund) (1 \\u2705)-False]",
+            "before": "\\u2705 [checkout/refund](https://example.org/report.html#tag=checkout/refund) (1 \\u2705)-False",
+            "after": "\\u2705 [checkout/refund](https://example.org/report.html#tag=checkout/refund) (1 \\u2705)-False",
             "paired_by": "values",
             "changed_cells": [],
             "changed_attachments": [],
@@ -5529,8 +5633,8 @@
             "status_changed": false
           },
           {
-            "before": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [s](https://example.org/report.html#view=stories&story=s) (1 \\u2705)-True]",
-            "after": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [s](https://example.org/report.html#view=stories&story=s) (1 \\u2705)-True]",
+            "before": "\\u2705 [s](https://example.org/report.html#view=stories&story=s) (1 \\u2705)-True",
+            "after": "\\u2705 [s](https://example.org/report.html#view=stories&story=s) (1 \\u2705)-True",
             "paired_by": "values",
             "changed_cells": [],
             "changed_attachments": [],
@@ -5538,8 +5642,8 @@
             "status_changed": false
           },
           {
-            "before": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [Gone](https://example.org/report.html#scenario=t.py::test_gone)-True]",
-            "after": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [Gone](https://example.org/report.html#scenario=t.py::test_gone)-True]",
+            "before": "\\u2705 [Gone](https://example.org/report.html#scenario=t.py::test_gone)-True",
+            "after": "\\u2705 [Gone](https://example.org/report.html#scenario=t.py::test_gone)-True",
             "paired_by": "values",
             "changed_cells": [],
             "changed_attachments": [],
@@ -5547,8 +5651,8 @@
             "status_changed": false
           },
           {
-            "before": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [search](https://example.org/report.html#q=pay)-True]",
-            "after": "tests/unit/citations/test_check.py::test_covering_keeps_the_links_that_may_cite_the_scenario[\\u2705 [search](https://example.org/report.html#q=pay)-True]",
+            "before": "\\u2705 [search](https://example.org/report.html#q=pay)-True",
+            "after": "\\u2705 [search](https://example.org/report.html#q=pay)-True",
             "paired_by": "values",
             "changed_cells": [],
             "changed_attachments": [],
@@ -5596,6 +5700,8 @@
           ]
         },
         "module": "tests.unit.citations.test_check",
+        "case_identity": null,
+        "slug": "check/a_term_citation_rolls_up_the_scenarios_that_reference_it",
         "tags": [
           "spec/term-citations"
         ],
@@ -5768,6 +5874,8 @@
           ]
         },
         "module": "tests.unit.citations.test_check",
+        "case_identity": null,
+        "slug": "check/a_term_no_scenario_references_reads_as_having_no_scenarios",
         "tags": [
           "spec/term-citations"
         ],
@@ -5943,6 +6051,8 @@
           ]
         },
         "module": "tests.unit.citations.test_check",
+        "case_identity": null,
+        "slug": "check/a_term_missing_from_the_report_is_a_finding",
         "tags": [
           "spec/term-citations"
         ],
@@ -6102,6 +6212,8 @@
           ]
         },
         "module": "tests.unit.citations.test_check",
+        "case_identity": null,
+        "slug": "check/update_writes_a_defining_citations_body",
         "tags": [
           "spec/term-citations"
         ],
@@ -6250,6 +6362,8 @@
           ]
         },
         "module": "tests.unit.citations.test_check",
+        "case_identity": null,
+        "slug": "check/an_undefined_terms_defining_citation_has_an_empty_body",
         "tags": [
           "spec/term-citations"
         ],
@@ -6421,6 +6535,8 @@
           ]
         },
         "module": "tests.unit.citations.test_check",
+        "case_identity": null,
+        "slug": "check/a_defining_citations_body_shows_the_definition_as_the_report_does",
         "tags": [
           "spec/term-citations"
         ],
@@ -6581,6 +6697,8 @@
           ]
         },
         "module": "tests.unit.citations.test_check",
+        "case_identity": null,
+        "slug": "check/covering_keeps_a_term_citation_that_counts_the_scenario",
         "tags": [
           "spec/term-citations"
         ],
@@ -6724,6 +6842,8 @@
           ]
         },
         "module": "tests.unit.citations.test_check",
+        "case_identity": null,
+        "slug": "check/a_failed_scenario_using_a_term_fails_its_citation",
         "tags": [
           "spec/term-citations"
         ],
@@ -6886,6 +7006,8 @@
           ]
         },
         "module": "tests.unit.test_grouping",
+        "case_identity": null,
+        "slug": "grouping/group_parametrized_keeps_source_order",
         "tags": [
           "parametrization"
         ],
@@ -7006,6 +7128,8 @@
           ]
         },
         "module": "tests.unit.grouping.test_grouping",
+        "case_identity": null,
+        "slug": "grouping/group_parametrized_keeps_source_order",
         "tags": [
           "parametrization"
         ],
@@ -7201,7 +7325,7 @@
     {
       "change": "changed",
       "before": {
-        "id": "tests/unit/test_grouping.py::test_a_failed_case_is_not_held_to_steps_it_does_not_share[stops-early]",
+        "id": "tests/unit/test_grouping.py::test_a_failed_case_is_not_held_to_steps_it_does_not_share",
         "narration": {
           "text": "A failed case that stops early or takes another path still groups",
           "parts": [
@@ -7224,6 +7348,8 @@
           ]
         },
         "module": "tests.unit.test_grouping",
+        "case_identity": null,
+        "slug": "grouping/a_failed_case_is_not_held_to_steps_it_does_not_share",
         "tags": [
           "parametrization",
           "validation"
@@ -7344,7 +7470,8 @@
           ],
           "cases": [
             {
-              "id": "tests/unit/test_grouping.py::test_a_failed_case_is_not_held_to_steps_it_does_not_share[stops-early]",
+              "id": "stops-early",
+              "node_id": "tests/unit/test_grouping.py::test_a_failed_case_is_not_held_to_steps_it_does_not_share[stops-early]",
               "values": [
                 false,
                 {
@@ -7358,7 +7485,8 @@
               "custom_id": true
             },
             {
-              "id": "tests/unit/test_grouping.py::test_a_failed_case_is_not_held_to_steps_it_does_not_share[parts-from-the-baseline]",
+              "id": "parts-from-the-baseline",
+              "node_id": "tests/unit/test_grouping.py::test_a_failed_case_is_not_held_to_steps_it_does_not_share[parts-from-the-baseline]",
               "values": [
                 true,
                 {
@@ -7383,7 +7511,7 @@
         "pins": null
       },
       "after": {
-        "id": "tests/unit/grouping/test_grouping.py::test_a_failed_case_is_not_held_to_steps_it_does_not_share[stops-early]",
+        "id": "tests/unit/grouping/test_grouping.py::test_a_failed_case_is_not_held_to_steps_it_does_not_share",
         "narration": {
           "text": "A failed case that stops early or takes another path still groups",
           "parts": [
@@ -7406,6 +7534,8 @@
           ]
         },
         "module": "tests.unit.grouping.test_grouping",
+        "case_identity": null,
+        "slug": "grouping/a_failed_case_is_not_held_to_steps_it_does_not_share",
         "tags": [
           "parametrization",
           "validation"
@@ -7526,7 +7656,8 @@
           ],
           "cases": [
             {
-              "id": "tests/unit/grouping/test_grouping.py::test_a_failed_case_is_not_held_to_steps_it_does_not_share[stops-early]",
+              "id": "stops-early",
+              "node_id": "tests/unit/grouping/test_grouping.py::test_a_failed_case_is_not_held_to_steps_it_does_not_share[stops-early]",
               "values": [
                 false,
                 {
@@ -7540,7 +7671,8 @@
               "custom_id": true
             },
             {
-              "id": "tests/unit/grouping/test_grouping.py::test_a_failed_case_is_not_held_to_steps_it_does_not_share[parts-from-the-baseline]",
+              "id": "parts-from-the-baseline",
+              "node_id": "tests/unit/grouping/test_grouping.py::test_a_failed_case_is_not_held_to_steps_it_does_not_share[parts-from-the-baseline]",
               "values": [
                 true,
                 {
@@ -7699,8 +7831,8 @@
         ],
         "cases": [
           {
-            "before": "tests/unit/test_grouping.py::test_a_failed_case_is_not_held_to_steps_it_does_not_share[stops-early]",
-            "after": "tests/unit/grouping/test_grouping.py::test_a_failed_case_is_not_held_to_steps_it_does_not_share[stops-early]",
+            "before": "stops-early",
+            "after": "stops-early",
             "paired_by": "case-id",
             "changed_cells": [],
             "changed_attachments": [],
@@ -7708,8 +7840,8 @@
             "status_changed": false
           },
           {
-            "before": "tests/unit/test_grouping.py::test_a_failed_case_is_not_held_to_steps_it_does_not_share[parts-from-the-baseline]",
-            "after": "tests/unit/grouping/test_grouping.py::test_a_failed_case_is_not_held_to_steps_it_does_not_share[parts-from-the-baseline]",
+            "before": "parts-from-the-baseline",
+            "after": "parts-from-the-baseline",
             "paired_by": "case-id",
             "changed_cells": [],
             "changed_attachments": [],
@@ -7754,6 +7886,8 @@
           ]
         },
         "module": "tests.unit.grouping.test_grouping",
+        "case_identity": null,
+        "slug": "grouping/slots_with_different_phrases_share_the_param_column",
         "tags": [
           "spec/boolean-phrases"
         ],
@@ -7880,6 +8014,8 @@
           ]
         },
         "module": "tests.unit.grouping.test_grouping",
+        "case_identity": null,
+        "slug": "grouping/a_varying_boolean_local_becomes_a_derived_column_of_booleans",
         "tags": [
           "spec/boolean-phrases"
         ],
@@ -8022,6 +8158,8 @@
           ]
         },
         "module": "tests.unit.grouping.test_grouping",
+        "case_identity": null,
+        "slug": "grouping/slots_wording_one_varying_local_share_its_derived_column",
         "tags": [
           "spec/boolean-phrases"
         ],
@@ -8158,6 +8296,8 @@
           ]
         },
         "module": "tests.unit.lint.test_runtime_rules",
+        "case_identity": null,
+        "slug": "runtime_rules/unresolved_definition_ref_flags_a_bold_span_naming_no_term",
         "tags": [
           "spec/definition-refs"
         ],
@@ -8315,6 +8455,8 @@
           ]
         },
         "module": "tests.unit.lint.test_runtime_rules",
+        "case_identity": null,
+        "slug": "runtime_rules/plain_text_finding",
         "tags": [
           "spec/glossary-sections"
         ],
@@ -8455,7 +8597,7 @@
     {
       "change": "changed",
       "before": {
-        "id": "tests/unit/report/test_coverage.py::test_a_sentence_is_covered_by_one_step_never_by_several_together[steps_naming0-True]",
+        "id": "tests/unit/report/test_coverage.py::test_a_sentence_is_covered_by_one_step_never_by_several_together",
         "narration": {
           "text": "A sentence is covered by one step naming all its terms, never by several steps together",
           "parts": [
@@ -8497,6 +8639,8 @@
           ]
         },
         "module": "tests.unit.report.test_coverage",
+        "case_identity": null,
+        "slug": "coverage/a_sentence_is_covered_by_one_step_never_by_several_together",
         "tags": [],
         "status": "passed",
         "duration_ms": 0,
@@ -8639,7 +8783,8 @@
           ],
           "cases": [
             {
-              "id": "tests/unit/report/test_coverage.py::test_a_sentence_is_covered_by_one_step_never_by_several_together[steps_naming0-True]",
+              "id": "steps_naming0-True",
+              "node_id": "tests/unit/report/test_coverage.py::test_a_sentence_is_covered_by_one_step_never_by_several_together[steps_naming0-True]",
               "values": [
                 "[['guest', 'search', 'room']]",
                 true
@@ -8649,7 +8794,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/report/test_coverage.py::test_a_sentence_is_covered_by_one_step_never_by_several_together[steps_naming1-False]",
+              "id": "steps_naming1-False",
+              "node_id": "tests/unit/report/test_coverage.py::test_a_sentence_is_covered_by_one_step_never_by_several_together[steps_naming1-False]",
               "values": [
                 "[['guest', 'search'], ['room']]",
                 false
@@ -8659,7 +8805,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/report/test_coverage.py::test_a_sentence_is_covered_by_one_step_never_by_several_together[steps_naming2-True]",
+              "id": "steps_naming2-True",
+              "node_id": "tests/unit/report/test_coverage.py::test_a_sentence_is_covered_by_one_step_never_by_several_together[steps_naming2-True]",
               "values": [
                 "[['guest'], ['guest', 'search', 'room']]",
                 true
@@ -8680,7 +8827,7 @@
         "pins": null
       },
       "after": {
-        "id": "tests/unit/report/test_coverage.py::test_a_sentence_is_covered_by_one_step_never_by_several_together[steps_naming0-True]",
+        "id": "tests/unit/report/test_coverage.py::test_a_sentence_is_covered_by_one_step_never_by_several_together",
         "narration": {
           "text": "A sentence is covered by one step naming all its terms, never by several steps together",
           "parts": [
@@ -8722,6 +8869,8 @@
           ]
         },
         "module": "tests.unit.report.test_coverage",
+        "case_identity": null,
+        "slug": "coverage/a_sentence_is_covered_by_one_step_never_by_several_together",
         "tags": [],
         "status": "passed",
         "duration_ms": 0,
@@ -8864,7 +9013,8 @@
           ],
           "cases": [
             {
-              "id": "tests/unit/report/test_coverage.py::test_a_sentence_is_covered_by_one_step_never_by_several_together[steps_naming0-True]",
+              "id": "steps_naming0-True",
+              "node_id": "tests/unit/report/test_coverage.py::test_a_sentence_is_covered_by_one_step_never_by_several_together[steps_naming0-True]",
               "values": [
                 "[['guest', 'search', 'room']]",
                 true
@@ -8874,7 +9024,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/report/test_coverage.py::test_a_sentence_is_covered_by_one_step_never_by_several_together[steps_naming1-False]",
+              "id": "steps_naming1-False",
+              "node_id": "tests/unit/report/test_coverage.py::test_a_sentence_is_covered_by_one_step_never_by_several_together[steps_naming1-False]",
               "values": [
                 "[['guest', 'search'], ['room']]",
                 false
@@ -8884,7 +9035,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/report/test_coverage.py::test_a_sentence_is_covered_by_one_step_never_by_several_together[steps_naming2-True]",
+              "id": "steps_naming2-True",
+              "node_id": "tests/unit/report/test_coverage.py::test_a_sentence_is_covered_by_one_step_never_by_several_together[steps_naming2-True]",
               "values": [
                 "[['guest'], ['guest', 'search', 'room']]",
                 true
@@ -9032,8 +9184,8 @@
         ],
         "cases": [
           {
-            "before": "tests/unit/report/test_coverage.py::test_a_sentence_is_covered_by_one_step_never_by_several_together[steps_naming0-True]",
-            "after": "tests/unit/report/test_coverage.py::test_a_sentence_is_covered_by_one_step_never_by_several_together[steps_naming0-True]",
+            "before": "steps_naming0-True",
+            "after": "steps_naming0-True",
             "paired_by": "values",
             "changed_cells": [],
             "changed_attachments": [],
@@ -9041,8 +9193,8 @@
             "status_changed": false
           },
           {
-            "before": "tests/unit/report/test_coverage.py::test_a_sentence_is_covered_by_one_step_never_by_several_together[steps_naming1-False]",
-            "after": "tests/unit/report/test_coverage.py::test_a_sentence_is_covered_by_one_step_never_by_several_together[steps_naming1-False]",
+            "before": "steps_naming1-False",
+            "after": "steps_naming1-False",
             "paired_by": "values",
             "changed_cells": [],
             "changed_attachments": [],
@@ -9050,8 +9202,8 @@
             "status_changed": false
           },
           {
-            "before": "tests/unit/report/test_coverage.py::test_a_sentence_is_covered_by_one_step_never_by_several_together[steps_naming2-True]",
-            "after": "tests/unit/report/test_coverage.py::test_a_sentence_is_covered_by_one_step_never_by_several_together[steps_naming2-True]",
+            "before": "steps_naming2-True",
+            "after": "steps_naming2-True",
             "paired_by": "values",
             "changed_cells": [],
             "changed_attachments": [],
@@ -9064,7 +9216,7 @@
     {
       "change": "changed",
       "before": {
-        "id": "tests/unit/report/test_coverage.py::test_coverage_eligibility_needs_two_distinct_terms[term_ids0-True]",
+        "id": "tests/unit/report/test_coverage.py::test_coverage_eligibility_needs_two_distinct_terms",
         "narration": {
           "text": "A sentence is coverage-eligible only with two distinct terms",
           "parts": [
@@ -9095,6 +9247,8 @@
           ]
         },
         "module": "tests.unit.report.test_coverage",
+        "case_identity": null,
+        "slug": "coverage/coverage_eligibility_needs_two_distinct_terms",
         "tags": [],
         "status": "passed",
         "duration_ms": 0,
@@ -9196,7 +9350,8 @@
           ],
           "cases": [
             {
-              "id": "tests/unit/report/test_coverage.py::test_coverage_eligibility_needs_two_distinct_terms[term_ids0-True]",
+              "id": "term_ids0-True",
+              "node_id": "tests/unit/report/test_coverage.py::test_coverage_eligibility_needs_two_distinct_terms[term_ids0-True]",
               "values": [
                 "['guest', 'room']",
                 true
@@ -9206,7 +9361,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/report/test_coverage.py::test_coverage_eligibility_needs_two_distinct_terms[term_ids1-False]",
+              "id": "term_ids1-False",
+              "node_id": "tests/unit/report/test_coverage.py::test_coverage_eligibility_needs_two_distinct_terms[term_ids1-False]",
               "values": [
                 "['guest', 'guest']",
                 false
@@ -9216,7 +9372,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/report/test_coverage.py::test_coverage_eligibility_needs_two_distinct_terms[term_ids2-False]",
+              "id": "term_ids2-False",
+              "node_id": "tests/unit/report/test_coverage.py::test_coverage_eligibility_needs_two_distinct_terms[term_ids2-False]",
               "values": [
                 "['guest']",
                 false
@@ -9226,7 +9383,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/report/test_coverage.py::test_coverage_eligibility_needs_two_distinct_terms[term_ids3-False]",
+              "id": "term_ids3-False",
+              "node_id": "tests/unit/report/test_coverage.py::test_coverage_eligibility_needs_two_distinct_terms[term_ids3-False]",
               "values": [
                 "[]",
                 false
@@ -9247,7 +9405,7 @@
         "pins": null
       },
       "after": {
-        "id": "tests/unit/report/test_coverage.py::test_coverage_eligibility_needs_two_distinct_terms[term_ids0-True]",
+        "id": "tests/unit/report/test_coverage.py::test_coverage_eligibility_needs_two_distinct_terms",
         "narration": {
           "text": "A sentence is coverage-eligible only with two distinct terms",
           "parts": [
@@ -9278,6 +9436,8 @@
           ]
         },
         "module": "tests.unit.report.test_coverage",
+        "case_identity": null,
+        "slug": "coverage/coverage_eligibility_needs_two_distinct_terms",
         "tags": [],
         "status": "passed",
         "duration_ms": 0,
@@ -9379,7 +9539,8 @@
           ],
           "cases": [
             {
-              "id": "tests/unit/report/test_coverage.py::test_coverage_eligibility_needs_two_distinct_terms[term_ids0-True]",
+              "id": "term_ids0-True",
+              "node_id": "tests/unit/report/test_coverage.py::test_coverage_eligibility_needs_two_distinct_terms[term_ids0-True]",
               "values": [
                 "['guest', 'room']",
                 true
@@ -9389,7 +9550,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/report/test_coverage.py::test_coverage_eligibility_needs_two_distinct_terms[term_ids1-False]",
+              "id": "term_ids1-False",
+              "node_id": "tests/unit/report/test_coverage.py::test_coverage_eligibility_needs_two_distinct_terms[term_ids1-False]",
               "values": [
                 "['guest', 'guest']",
                 false
@@ -9399,7 +9561,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/report/test_coverage.py::test_coverage_eligibility_needs_two_distinct_terms[term_ids2-False]",
+              "id": "term_ids2-False",
+              "node_id": "tests/unit/report/test_coverage.py::test_coverage_eligibility_needs_two_distinct_terms[term_ids2-False]",
               "values": [
                 "['guest']",
                 false
@@ -9409,7 +9572,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/report/test_coverage.py::test_coverage_eligibility_needs_two_distinct_terms[term_ids3-False]",
+              "id": "term_ids3-False",
+              "node_id": "tests/unit/report/test_coverage.py::test_coverage_eligibility_needs_two_distinct_terms[term_ids3-False]",
               "values": [
                 "[]",
                 false
@@ -9496,8 +9660,8 @@
         ],
         "cases": [
           {
-            "before": "tests/unit/report/test_coverage.py::test_coverage_eligibility_needs_two_distinct_terms[term_ids0-True]",
-            "after": "tests/unit/report/test_coverage.py::test_coverage_eligibility_needs_two_distinct_terms[term_ids0-True]",
+            "before": "term_ids0-True",
+            "after": "term_ids0-True",
             "paired_by": "values",
             "changed_cells": [],
             "changed_attachments": [],
@@ -9505,8 +9669,8 @@
             "status_changed": false
           },
           {
-            "before": "tests/unit/report/test_coverage.py::test_coverage_eligibility_needs_two_distinct_terms[term_ids1-False]",
-            "after": "tests/unit/report/test_coverage.py::test_coverage_eligibility_needs_two_distinct_terms[term_ids1-False]",
+            "before": "term_ids1-False",
+            "after": "term_ids1-False",
             "paired_by": "values",
             "changed_cells": [],
             "changed_attachments": [],
@@ -9514,8 +9678,8 @@
             "status_changed": false
           },
           {
-            "before": "tests/unit/report/test_coverage.py::test_coverage_eligibility_needs_two_distinct_terms[term_ids2-False]",
-            "after": "tests/unit/report/test_coverage.py::test_coverage_eligibility_needs_two_distinct_terms[term_ids2-False]",
+            "before": "term_ids2-False",
+            "after": "term_ids2-False",
             "paired_by": "values",
             "changed_cells": [],
             "changed_attachments": [],
@@ -9523,8 +9687,8 @@
             "status_changed": false
           },
           {
-            "before": "tests/unit/report/test_coverage.py::test_coverage_eligibility_needs_two_distinct_terms[term_ids3-False]",
-            "after": "tests/unit/report/test_coverage.py::test_coverage_eligibility_needs_two_distinct_terms[term_ids3-False]",
+            "before": "term_ids3-False",
+            "after": "term_ids3-False",
             "paired_by": "values",
             "changed_cells": [],
             "changed_attachments": [],
@@ -9571,6 +9735,8 @@
           ]
         },
         "module": "tests.unit.report.test_glossary_view",
+        "case_identity": null,
+        "slug": "glossary_view/build_glossary_aggregations_collects_instances_and_forms",
         "tags": [],
         "status": "passed",
         "duration_ms": 0,
@@ -9745,6 +9911,8 @@
           ]
         },
         "module": "tests.unit.report.test_glossary_view",
+        "case_identity": null,
+        "slug": "glossary_view/build_glossary_aggregations_collects_instances_and_forms",
         "tags": [],
         "status": "passed",
         "duration_ms": 0,
@@ -10116,6 +10284,8 @@
           ]
         },
         "module": "tests.unit.report.test_html_renderer",
+        "case_identity": null,
+        "slug": "html_renderer/the_glossary_tab_renders_each_definition_ref_as_a_term_ref",
         "tags": [
           "spec/definition-refs"
         ],
@@ -10241,6 +10411,8 @@
           ]
         },
         "module": "tests.unit.report.test_html_renderer",
+        "case_identity": null,
+        "slug": "html_renderer/a_report_without_scenarios_opens_on_its_glossary",
         "tags": [],
         "status": "passed",
         "duration_ms": 56,
@@ -10334,7 +10506,7 @@
     {
       "change": "changed",
       "before": {
-        "id": "tests/unit/report/test_html_renderer.py::test_a_column_narrated_with_r_or_a_is_a_repr_column[r-True]",
+        "id": "tests/unit/report/test_html_renderer.py::test_a_column_narrated_with_r_or_a_is_a_repr_column",
         "narration": {
           "text": "The renderer treats a parameter table column narrated with !r or !a as a repr column",
           "parts": [
@@ -10360,6 +10532,8 @@
           ]
         },
         "module": "tests.unit.report.test_html_renderer",
+        "case_identity": null,
+        "slug": "html_renderer/a_column_narrated_with_r_or_a_is_a_repr_column",
         "tags": [
           "parametrization"
         ],
@@ -10447,7 +10621,8 @@
           ],
           "cases": [
             {
-              "id": "tests/unit/report/test_html_renderer.py::test_a_column_narrated_with_r_or_a_is_a_repr_column[r-True]",
+              "id": "r-True",
+              "node_id": "tests/unit/report/test_html_renderer.py::test_a_column_narrated_with_r_or_a_is_a_repr_column[r-True]",
               "values": [
                 "'r'",
                 true
@@ -10457,7 +10632,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/report/test_html_renderer.py::test_a_column_narrated_with_r_or_a_is_a_repr_column[a-True]",
+              "id": "a-True",
+              "node_id": "tests/unit/report/test_html_renderer.py::test_a_column_narrated_with_r_or_a_is_a_repr_column[a-True]",
               "values": [
                 "'a'",
                 true
@@ -10467,7 +10643,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/report/test_html_renderer.py::test_a_column_narrated_with_r_or_a_is_a_repr_column[s-False]",
+              "id": "s-False",
+              "node_id": "tests/unit/report/test_html_renderer.py::test_a_column_narrated_with_r_or_a_is_a_repr_column[s-False]",
               "values": [
                 "'s'",
                 false
@@ -10477,7 +10654,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/report/test_html_renderer.py::test_a_column_narrated_with_r_or_a_is_a_repr_column[None-False]",
+              "id": "None-False",
+              "node_id": "tests/unit/report/test_html_renderer.py::test_a_column_narrated_with_r_or_a_is_a_repr_column[None-False]",
               "values": [
                 "None",
                 false
@@ -10498,7 +10676,7 @@
         "pins": null
       },
       "after": {
-        "id": "tests/unit/report/test_html_renderer.py::test_a_column_narrated_with_r_or_a_is_a_repr_column[r-True]",
+        "id": "tests/unit/report/test_html_renderer.py::test_a_column_narrated_with_r_or_a_is_a_repr_column",
         "narration": {
           "text": "The renderer treats a parameter table column narrated with !r or !a as a repr column",
           "parts": [
@@ -10524,6 +10702,8 @@
           ]
         },
         "module": "tests.unit.report.test_html_renderer",
+        "case_identity": null,
+        "slug": "html_renderer/a_column_narrated_with_r_or_a_is_a_repr_column",
         "tags": [
           "parametrization"
         ],
@@ -10611,7 +10791,8 @@
           ],
           "cases": [
             {
-              "id": "tests/unit/report/test_html_renderer.py::test_a_column_narrated_with_r_or_a_is_a_repr_column[r-True]",
+              "id": "r-True",
+              "node_id": "tests/unit/report/test_html_renderer.py::test_a_column_narrated_with_r_or_a_is_a_repr_column[r-True]",
               "values": [
                 "'r'",
                 true
@@ -10621,7 +10802,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/report/test_html_renderer.py::test_a_column_narrated_with_r_or_a_is_a_repr_column[a-True]",
+              "id": "a-True",
+              "node_id": "tests/unit/report/test_html_renderer.py::test_a_column_narrated_with_r_or_a_is_a_repr_column[a-True]",
               "values": [
                 "'a'",
                 true
@@ -10631,7 +10813,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/report/test_html_renderer.py::test_a_column_narrated_with_r_or_a_is_a_repr_column[s-False]",
+              "id": "s-False",
+              "node_id": "tests/unit/report/test_html_renderer.py::test_a_column_narrated_with_r_or_a_is_a_repr_column[s-False]",
               "values": [
                 "'s'",
                 false
@@ -10641,7 +10824,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/report/test_html_renderer.py::test_a_column_narrated_with_r_or_a_is_a_repr_column[None-False]",
+              "id": "None-False",
+              "node_id": "tests/unit/report/test_html_renderer.py::test_a_column_narrated_with_r_or_a_is_a_repr_column[None-False]",
               "values": [
                 "None",
                 false
@@ -10728,8 +10912,8 @@
         ],
         "cases": [
           {
-            "before": "tests/unit/report/test_html_renderer.py::test_a_column_narrated_with_r_or_a_is_a_repr_column[r-True]",
-            "after": "tests/unit/report/test_html_renderer.py::test_a_column_narrated_with_r_or_a_is_a_repr_column[r-True]",
+            "before": "r-True",
+            "after": "r-True",
             "paired_by": "values",
             "changed_cells": [],
             "changed_attachments": [],
@@ -10737,8 +10921,8 @@
             "status_changed": false
           },
           {
-            "before": "tests/unit/report/test_html_renderer.py::test_a_column_narrated_with_r_or_a_is_a_repr_column[a-True]",
-            "after": "tests/unit/report/test_html_renderer.py::test_a_column_narrated_with_r_or_a_is_a_repr_column[a-True]",
+            "before": "a-True",
+            "after": "a-True",
             "paired_by": "values",
             "changed_cells": [],
             "changed_attachments": [],
@@ -10746,8 +10930,8 @@
             "status_changed": false
           },
           {
-            "before": "tests/unit/report/test_html_renderer.py::test_a_column_narrated_with_r_or_a_is_a_repr_column[s-False]",
-            "after": "tests/unit/report/test_html_renderer.py::test_a_column_narrated_with_r_or_a_is_a_repr_column[s-False]",
+            "before": "s-False",
+            "after": "s-False",
             "paired_by": "values",
             "changed_cells": [],
             "changed_attachments": [],
@@ -10755,8 +10939,8 @@
             "status_changed": false
           },
           {
-            "before": "tests/unit/report/test_html_renderer.py::test_a_column_narrated_with_r_or_a_is_a_repr_column[None-False]",
-            "after": "tests/unit/report/test_html_renderer.py::test_a_column_narrated_with_r_or_a_is_a_repr_column[None-False]",
+            "before": "None-False",
+            "after": "None-False",
             "paired_by": "values",
             "changed_cells": [],
             "changed_attachments": [],
@@ -10769,7 +10953,7 @@
     {
       "change": "changed",
       "before": {
-        "id": "tests/unit/report/test_story_view.py::test_an_under_anchored_sentence_reads_as_untracked_until_pinned[False-True]",
+        "id": "tests/unit/report/test_story_view.py::test_an_under_anchored_sentence_reads_as_untracked_until_pinned",
         "narration": {
           "text": "An under-anchored sentence reads as untracked until a pin covers it",
           "parts": [
@@ -10795,6 +10979,8 @@
           ]
         },
         "module": "tests.unit.report.test_story_view",
+        "case_identity": null,
+        "slug": "story_view/an_under_anchored_sentence_reads_as_untracked_until_pinned",
         "tags": [],
         "status": "passed",
         "duration_ms": 0,
@@ -10944,7 +11130,8 @@
           ],
           "cases": [
             {
-              "id": "tests/unit/report/test_story_view.py::test_an_under_anchored_sentence_reads_as_untracked_until_pinned[False-True]",
+              "id": "False-True",
+              "node_id": "tests/unit/report/test_story_view.py::test_an_under_anchored_sentence_reads_as_untracked_until_pinned[False-True]",
               "values": [
                 false,
                 true
@@ -10954,7 +11141,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/report/test_story_view.py::test_an_under_anchored_sentence_reads_as_untracked_until_pinned[True-False]",
+              "id": "True-False",
+              "node_id": "tests/unit/report/test_story_view.py::test_an_under_anchored_sentence_reads_as_untracked_until_pinned[True-False]",
               "values": [
                 true,
                 false
@@ -10975,7 +11163,7 @@
         "pins": null
       },
       "after": {
-        "id": "tests/unit/report/test_story_view.py::test_an_under_anchored_sentence_reads_as_untracked_until_pinned[False-True]",
+        "id": "tests/unit/report/test_story_view.py::test_an_under_anchored_sentence_reads_as_untracked_until_pinned",
         "narration": {
           "text": "An under-anchored sentence reads as untracked until a pin covers it",
           "parts": [
@@ -11001,6 +11189,8 @@
           ]
         },
         "module": "tests.unit.report.test_story_view",
+        "case_identity": null,
+        "slug": "story_view/an_under_anchored_sentence_reads_as_untracked_until_pinned",
         "tags": [],
         "status": "passed",
         "duration_ms": 0,
@@ -11150,7 +11340,8 @@
           ],
           "cases": [
             {
-              "id": "tests/unit/report/test_story_view.py::test_an_under_anchored_sentence_reads_as_untracked_until_pinned[False-True]",
+              "id": "False-True",
+              "node_id": "tests/unit/report/test_story_view.py::test_an_under_anchored_sentence_reads_as_untracked_until_pinned[False-True]",
               "values": [
                 false,
                 true
@@ -11160,7 +11351,8 @@
               "custom_id": false
             },
             {
-              "id": "tests/unit/report/test_story_view.py::test_an_under_anchored_sentence_reads_as_untracked_until_pinned[True-False]",
+              "id": "True-False",
+              "node_id": "tests/unit/report/test_story_view.py::test_an_under_anchored_sentence_reads_as_untracked_until_pinned[True-False]",
               "values": [
                 true,
                 false
@@ -11415,8 +11607,8 @@
         ],
         "cases": [
           {
-            "before": "tests/unit/report/test_story_view.py::test_an_under_anchored_sentence_reads_as_untracked_until_pinned[False-True]",
-            "after": "tests/unit/report/test_story_view.py::test_an_under_anchored_sentence_reads_as_untracked_until_pinned[False-True]",
+            "before": "False-True",
+            "after": "False-True",
             "paired_by": "values",
             "changed_cells": [],
             "changed_attachments": [],
@@ -11424,8 +11616,8 @@
             "status_changed": false
           },
           {
-            "before": "tests/unit/report/test_story_view.py::test_an_under_anchored_sentence_reads_as_untracked_until_pinned[True-False]",
-            "after": "tests/unit/report/test_story_view.py::test_an_under_anchored_sentence_reads_as_untracked_until_pinned[True-False]",
+            "before": "True-False",
+            "after": "True-False",
             "paired_by": "values",
             "changed_cells": [],
             "changed_attachments": [],
@@ -11456,6 +11648,8 @@
           ]
         },
         "module": "tests.unit.report.test_inline_markdown",
+        "case_identity": null,
+        "slug": "inline_markdown/a_title_s_emphasis_renders_the_same_in_every_output",
         "tags": [
           "spec/inline-markdown",
           "versions/0.5.0"
@@ -11575,6 +11769,8 @@
           ]
         },
         "module": "tests.unit.report.test_title_spans",
+        "case_identity": null,
+        "slug": "title_spans/a_title_s_emphasis_renders_the_same_in_every_output",
         "tags": [
           "spec/inline-markdown",
           "versions/0.5.0"
@@ -11787,6 +11983,8 @@
           ]
         },
         "module": "tests.unit.report.test_inline_markdown",
+        "case_identity": null,
+        "slug": "inline_markdown/a_span_crossed_by_a_term_ref_stays_literal",
         "tags": [
           "spec/inline-markdown",
           "versions/0.5.0"
@@ -11911,6 +12109,8 @@
           ]
         },
         "module": "tests.unit.report.test_title_spans",
+        "case_identity": null,
+        "slug": "title_spans/a_span_crossed_by_a_term_ref_stays_literal",
         "tags": [
           "spec/inline-markdown",
           "versions/0.5.0"

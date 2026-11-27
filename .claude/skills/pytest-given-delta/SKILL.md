@@ -7,7 +7,7 @@ description: Use when building a pytest-given delta report — which scenarios a
 
 A **delta report** lists the scenarios and glossary terms added, removed or changed between two JSON reports, *before* and *after*. `pytest-given delta BEFORE.json AFTER.json` writes `given-report/delta-data.json` and `given-report/delta.html`, or only what `--json PATH` and `--html PATH` name. Given one delta JSON, it re-renders its HTML. It exits 0 whether or not anything changed, and 2 when it can't build the delta. Run `pytest` and `pytest-given` through the project's own runner, such as `uv run` or tox.
 
-A scenario pairs by its **scenario identity**, its node ID without the parametrize tail, and then by an equal scenario title. A rename the delta can't see reads as one scenario removed and one added. The **rename log**, `given-renames.toml` in the working directory (or `--renames PATH`), records those renames.
+A scenario pairs by its **scenario identity**, its `id` (or a per-case scenario's `case_identity.node_id`), and then by an equal scenario title. A rename the delta can't see reads as one scenario removed and one added. The **rename log**, `given-renames.toml` in the working directory (or `--renames PATH`), records those renames.
 
 ## Choosing the two commits
 
@@ -44,7 +44,7 @@ Both must come from full runs: a scenario that a partial run left out reads as r
 
 These are rename candidates:
 
-- every suggested match, in the delta JSON's `.suggestions[]` (`of` is `scenario`, `case` or `term`)
+- every suggested match, in the delta JSON's `.suggestions[]`: each is a rename-log entry (`table`, `old`, `new`, `cases`) to copy into `given-renames.toml` as it is once you confirm it
 - a removed scenario and an added one in the same module, or in a module split off from it
 - a removed term and an added one of the same kind, or one of them kindless
 - a removed case and an added case of a paired scenario, whose generated case IDs differ
@@ -76,7 +76,7 @@ new = "suite"
 rev = "8d41e07c2a9f4b6e1d3c5a7f9e0b2d4c6a8f1e35"
 ```
 
-- `old` and `new` are node IDs without the `[…]` tail. For a per-case scenario (`group_parametrized=False`), that is the part all its cases share.
+- `old` and `new` are scenario `id`s, which never name a case. For a per-case scenario (`group_parametrized=False`), that is the `id` all its cases share.
 - `cases` maps old case IDs to new ones. A case it doesn't name keeps its case ID under the new identity, so list only the changed ones. One entry records one rename of a scenario together with its cases.
 - `[[term]]` holds term IDs (`Late fee` is `late-fee`).
 - Entries apply in file order, so chains work (`A → B`, later `B → C`). A swap goes through a name neither test has: `A → tmp`, `B → A`, `tmp → B`.

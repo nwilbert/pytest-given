@@ -17,7 +17,7 @@ from ..model import (
     NarrationPlaceholder,
     NarrationTermRef,
     NarrationValue,
-    NodeId,
+    ScenarioIdentity,
     SourceLocation,
     Story,
     TermId,
@@ -30,6 +30,7 @@ from ..model import (
     name_key,
     name_keys,
     read_definition,
+    scenario_identity,
 )
 from .catalog import (
     AVOIDED_WORD,
@@ -85,7 +86,7 @@ def _missing_phase_findings(context: _Context) -> list[RawLintFinding]:
             findings.append(
                 RawLintFinding(
                     rule=MISSING_PHASE,
-                    subject=scenario.id,
+                    subject=scenario_identity(scenario),
                     location=scenario.source,
                     message=f'missing: {", ".join(missing)}',
                 )
@@ -103,9 +104,9 @@ class _ShadowingTag:
 
     tag: str
     term: GlossaryTerm
-    example: NodeId
+    example: ScenarioIdentity
     # A set, so a scenario carrying two spellings of the tag counts once.
-    scenarios: set[NodeId] = field(default_factory=set)
+    scenarios: set[ScenarioIdentity] = field(default_factory=set)
 
 
 def _tag_shadows_term_findings(context: _Context) -> list[RawLintFinding]:
@@ -131,9 +132,9 @@ def _tag_shadows_term_findings(context: _Context) -> list[RawLintFinding]:
             shadow = shadowing.get(slug)
             if shadow is None:
                 shadow = shadowing[slug] = _ShadowingTag(
-                    tag=tag, term=term, example=scenario.id
+                    tag=tag, term=term, example=scenario_identity(scenario)
                 )
-            shadow.scenarios.add(scenario.id)
+            shadow.scenarios.add(scenario_identity(scenario))
     findings: list[RawLintFinding] = []
     for slug, shadow in shadowing.items():
         count = len(shadow.scenarios)
@@ -245,7 +246,8 @@ def _avoided_word_findings(context: _Context) -> list[RawLintFinding]:
     if not words:
         return []
     subjects = [
-        (scenario.id, list(_scenario_texts(scenario))) for scenario in context.grouped
+        (scenario_identity(scenario), list(_scenario_texts(scenario)))
+        for scenario in context.grouped
     ] + [(story.id, list(_story_texts(story))) for story in context.stories]
     findings = (
         _avoided_word_finding(word, texts, subject)

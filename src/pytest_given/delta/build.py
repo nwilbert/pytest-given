@@ -6,18 +6,13 @@ from dataclasses import dataclass, field
 
 from ..model import (
     ColumnId,
-    Narration,
     NarrationPlaceholder,
     ReportData,
     Scenario,
     ScenarioIdentity,
     Tool,
-    case_id,
-    case_node_id,
-    case_suffix,
-    node_base,
     scenario_identity,
-    without_case_id,
+    shown_title,
 )
 from .chains import Rewrites, rewrite_case_id, rewrite_identities, undo_case_merges
 from .narration import (
@@ -50,18 +45,18 @@ from .suggestions import suggest
 from .table import align_table
 from .terms import TermAlignment, align_terms
 
+# A scenario as pairing keys it: its `id`, and a per-case scenario's case ID.
+type _Key = tuple[str, str | None]
 
-def is_per_case(scenario: Scenario) -> bool:
-    return bool(case_suffix(scenario.id)) and scenario.parameters is None
+
+def _key(scenario: Scenario) -> _Key:
+    case = scenario.case_identity
+    return (scenario.id, None if case is None else case.id)
 
 
-def comparable_title(scenario: Scenario) -> Narration:
-    """A per-case scenario's title without the case ID grouping appends to it,
-    for comparing two paired scenarios, whose identities already tell it.
-    Pairing by title keeps it."""
-    if is_per_case(scenario):
-        return without_case_id(scenario.narration, scenario.id)
-    return scenario.narration
+def _shown_key(key: _Key) -> str:
+    scenario_id, case = key
+    return f'"{scenario_id}"' + ('' if case is None else f' case "{case}"')
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -168,52 +163,51 @@ def _side(report: ReportData, label: str | None, file: str | None) -> DeltaSide:
 
 
 class _Identities:
-    """Each before scenario's identity once the rename log has rewritten it.
+    """Each before scenario's key once the rename log has rewritten it.
 
-    The log names a `node_base`: a per-case scenario's tail is rewritten
-    through the `cases` maps against the after cases sharing its new base.
-    A `cases` map merging two cases is undone, as a merge of identities is."""
+    The log names a scenario `id`: a per-case scenario's case ID is rewritten
+    through the `cases` maps against the after per-case scenarios sharing its
+    new `id`. A `cases` map merging two cases is undone, as a merge of
+    identities is."""
 
     def __init__(
         self, before: Sequence[Scenario], after: Sequence[Scenario], inputs: DeltaInputs
     ) -> None:
         self.rewrites: Rewrites = rewrite_identities(
-            [node_base(scenario.id) for scenario in before],
-            {node_base(scenario.id) for scenario in after},
+            [scenario.id for scenario in before],
+            {scenario.id for scenario in after},
             inputs.renames.of('scenario'),
             inputs.skipped_revs,
         )
         per_case_ids: dict[str, set[str]] = {}
         for scenario in after:
-            if is_per_case(scenario):
-                per_case_ids.setdefault(node_base(scenario.id), set()).add(
-                    case_id(scenario.id)
+            if scenario.case_identity is not None:
+                per_case_ids.setdefault(scenario.id, set()).add(
+                    scenario.case_identity.id
                 )
         moves = [self._rewritten(scenario, per_case_ids) for scenario in before]
         self.rewritten, case_warnings = undo_case_merges(
             [scenario_identity(scenario) for scenario in before],
             [start for start, _ in moves],
             [end for _, end in moves],
+            _shown_key,
         )
         self.warnings = (*self.rewrites.warnings, *case_warnings)
 
     def _rewritten(
         self, scenario: Scenario, per_case_ids: dict[str, set[str]]
-    ) -> tuple[str, str]:
-        """The identity with its base rewritten alone, and with its case ID too."""
-        base = node_base(scenario.id)
-        new_base = self.rewrites.targets.get(base, base)
-        if not is_per_case(scenario):
-            return new_base, new_base
-        tail = rewrite_case_id(
-            case_id(scenario.id),
-            self.rewrites.case_maps.get(base, ()),
-            per_case_ids.get(new_base, set()),
+    ) -> tuple[_Key, _Key]:
+        """The key with its `id` rewritten alone, and with its case ID too."""
+        new_id = self.rewrites.targets.get(scenario.id, scenario.id)
+        case = scenario.case_identity
+        if case is None:
+            return (new_id, None), (new_id, None)
+        rewritten = rewrite_case_id(
+            case.id,
+            self.rewrites.case_maps.get(scenario.id, ()),
+            per_case_ids.get(new_id, set()),
         )
-        return (
-            case_node_id(new_base, case_id(scenario.id)),
-            case_node_id(new_base, tail),
-        )
+        return (new_id, case.id), (new_id, rewritten)
 
     def case_renames(
         self, before: Scenario, after: Scenario
@@ -222,22 +216,19 @@ class _Identities:
         warnings for the `cases` merges undone."""
         if before.parameters is None or after.parameters is None:
             return {}, ()
-        case_maps = self.rewrites.case_maps.get(node_base(before.id), ())
-        after_ids = {case_id(case.id) for case in after.parameters.cases}
-        before_ids = [case_id(case.id) for case in before.parameters.cases]
-        base = node_base(after.id)
+        case_maps = self.rewrites.case_maps.get(before.id, ())
+        after_ids = {case.id for case in after.parameters.cases}
+        before_ids: list[str] = [case.id for case in before.parameters.cases]
         ends, warnings = undo_case_merges(
-            [case.id for case in before.parameters.cases],
-            [case_node_id(base, before_id) for before_id in before_ids],
-            [
-                case_node_id(base, rewrite_case_id(before_id, case_maps, after_ids))
-                for before_id in before_ids
-            ],
+            [case.node_id for case in before.parameters.cases],
+            before_ids,
+            [rewrite_case_id(case, case_maps, after_ids) for case in before_ids],
+            lambda case: f'"{after.id}" case "{case}"',
         )
         renames = {
-            before_id: case_id(end)
+            before_id: end
             for before_id, end in zip(before_ids, ends, strict=True)
-            if case_id(end) != before_id
+            if end != before_id
         }
         return renames, tuple(warnings)
 
@@ -252,20 +243,19 @@ def _pair(
     after_reading: Reading,
     identities: _Identities,
 ) -> _Pairing:
-    """By rewritten identity, then by a title unique on each side among the
-    unpaired. One-to-one even when a malformed report repeats an identity."""
+    """By rewritten key, then by a title unique on each side among the
+    unpaired."""
     pairing: _Pairing = {}
-    unpaired_after: dict[str, list[int]] = {}
-    for index, scenario in enumerate(after.scenarios):
-        unpaired_after.setdefault(scenario_identity(scenario), []).append(index)
+    unpaired_after = {
+        _key(scenario): index for index, scenario in enumerate(after.scenarios)
+    }
     for index, scenario in enumerate(before.scenarios):
-        identity = identities.rewritten[index]
-        candidates = unpaired_after.get(identity)
-        if candidates:
-            rewritten = identity != scenario_identity(scenario)
+        key = identities.rewritten[index]
+        partner = unpaired_after.pop(key, None)
+        if partner is not None:
             pairing[index] = (
-                candidates.pop(0),
-                'rename-log' if rewritten else 'node-id',
+                partner,
+                'rename-log' if key != _key(scenario) else 'node-id',
             )
 
     # Columns pair only once their scenarios have, so a placeholder reads by name.
@@ -274,12 +264,12 @@ def _pair(
     paired_after = {partner for partner, _ in pairing.values()}
     for before_index, after_index in _unique_titles(
         {
-            index: tokens(scenario.narration, before_reading)
+            index: tokens(shown_title(scenario), before_reading)
             for index, scenario in enumerate(before.scenarios)
             if index not in pairing
         },
         {
-            index: tokens(scenario.narration, after_reading)
+            index: tokens(shown_title(scenario), after_reading)
             for index, scenario in enumerate(after.scenarios)
             if index not in paired_after
         },
@@ -353,7 +343,7 @@ def _compare(
     before_reading = Reading(inputs.before.glossary, terms.term_id, before_column)
     after_reading = Reading(inputs.after.glossary, same_term_id, _column_id)
     title_changed = not narrations_equal(
-        comparable_title(before), before_reading, comparable_title(after), after_reading
+        before.narration, before_reading, after.narration, after_reading
     )
     steps = align_steps(
         before.steps, before_reading, after.steps, after_reading, column_of

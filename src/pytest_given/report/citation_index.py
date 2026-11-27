@@ -22,6 +22,7 @@ from ..model import (
     build_term_crossrefs,
     rolled_up_status,
     scenario_identity,
+    shown_title,
 )
 from .coverage import build_coverage_map
 from .glyphs import CITATION_GLYPH, CitationState
@@ -161,7 +162,10 @@ class CitationIndex:
     def terms(self) -> dict[TermId, tuple[GlossaryTerm, list[Scenario]]]:
         """Each with the scenarios the Glossary view lists for it."""
         glossary = self._report.glossary
-        by_id = {scenario.id: scenario for scenario in self._report.scenarios}
+        by_id = {
+            NodeId(scenario_identity(scenario)): scenario
+            for scenario in self._report.scenarios
+        }
         return {
             term.id: (
                 term,
@@ -190,7 +194,7 @@ class CitationIndex:
                 scenario = self.scenarios[NodeId(target.key)]
                 return Citation(
                     state=scenario.status,
-                    title=scenario.narration,
+                    title=shown_title(scenario),
                     fragment=fragment,
                     summary=None,
                 )
@@ -226,9 +230,7 @@ class CitationIndex:
 
 
 def _citable_scenarios(report: ReportData) -> dict[NodeId, Scenario]:
-    """Each scenario under the node ID a citation names it by: a grouped one as
-    a whole, by its base node ID, as its own `id` is its first case's. A title
-    is fixed at decoration, so a test function groups into one scenario."""
+    """Each scenario under the identity a citation names it by."""
     return {
         NodeId(scenario_identity(scenario)): scenario for scenario in report.scenarios
     }

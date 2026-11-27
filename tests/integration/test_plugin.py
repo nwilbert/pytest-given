@@ -386,7 +386,7 @@ def test_a_reordering_plugin_leaves_the_order_of_shared_lines(pytester, tmp_path
     json_path = tmp_path / 'report.json'
     pytester.runpytest(f'--given-json={json_path}').assert_outcomes(passed=3)
     scenarios = json.loads(json_path.read_text())['scenarios']
-    assert [scenario['id'].split('::')[1] for scenario in scenarios] == [
+    assert [s['case_identity']['node_id'].split('::')[1] for s in scenarios] == [
         'test_case[1]',
         'test_case[2]',
         'test_case[3]',
@@ -4310,13 +4310,19 @@ def test_group_parametrized_false_emits_one_scenario_per_case(pytester, tmp_path
     with then('both cases pass'):
         result.assert_outcomes(passed=2)
     with then(
-        t'each {pg["Case"].l} is its own {pg["Scenario"].l}, titled with its id, '
-        t'with no {pg["Parameter table"].l}'
+        t'each {pg["Case"].l} is its own {pg["Scenario"].l}, titled as authored '
+        t'and naming its {pg["Case ID"].l} and {pg["Node ID"].l}, with no '
+        t'{pg["Parameter table"].l}'
     ):
         data = json.loads(json_path.read_text())
         assert [s['narration']['text'] for s in data['scenarios']] == [
-            'Brew 200 ml [200]',
-            'Brew 300 ml [300]',
+            'Brew 200 ml',
+            'Brew 300 ml',
+        ]
+        test = 'test_group_parametrized_false_emits_one_scenario_per_case.py::test_brew'
+        assert [s['case_identity'] for s in data['scenarios']] == [
+            {'id': '200', 'node_id': f'{test}[200]'},
+            {'id': '300', 'node_id': f'{test}[300]'},
         ]
         assert all(s['parameters'] is None for s in data['scenarios'])
 
@@ -4618,7 +4624,7 @@ def test_a_template_phrase_spec_on_a_non_boolean_value_fails_the_run(
     with then('the run names the slot, the test and the type of the value'):
         output = result.stdout.str()
         assert '{pinned:pins it|does not pin it}' in output
-        assert "'test_pin'" in output
+        assert "::test_pin'" in output
         assert 'binds it to NoneType' in output
     with then(t'no {pg["Report"].l} is written'):
         assert 'report not written' in output
@@ -4641,12 +4647,39 @@ def test_phrased_columns_keep_their_generated_case_ids(pytester, tmp_path):
     )
     result.assert_outcomes(passed=2)
     cases = scenario_json['parameters']['cases']
-    assert [case['id'].rpartition('::')[2] for case in cases] == [
-        'test_pin[False-True]',
-        'test_pin[True-False]',
-    ]
+    assert [case['id'] for case in cases] == ['False-True', 'True-False']
 
 
 def _coverage(data: JsonObject) -> list[CoverageRecord]:
     """The report's story coverage, as `pytest-given coverage` prints it."""
     return build_coverage_records(report_from_dict(data))
+
+
+def test_a_hidden_case_id_keeps_the_identity_unique_and_the_title(pytester, tmp_path):
+    """A hidden and an empty case ID are both `''`; their node IDs differ."""
+    pytester.makepyfile(
+        """
+        import pytest
+        from pytest_given import scenario, given
+
+        @scenario('Brew', group_parametrized=False)
+        @pytest.mark.parametrize(
+            'size',
+            [pytest.param(200, id=pytest.HIDDEN_PARAM), pytest.param(250, id=''), 300],
+        )
+        def test_brew(size):
+            with given('a cup'):
+                assert size
+        """
+    )
+    json_path, md_path = tmp_path / 'report.json', tmp_path / 'report.md'
+    pytester.runpytest(
+        f'--given-json={json_path}', f'--given-md={md_path}'
+    ).assert_outcomes(passed=3)
+    scenarios = json.loads(json_path.read_text())['scenarios']
+    assert [s['case_identity']['id'] for s in scenarios] == ['', '', '300']
+    assert len({s['case_identity']['node_id'] for s in scenarios}) == 3
+    assert [s['narration']['text'] for s in scenarios] == ['Brew'] * 3
+    assert len({s['slug'] for s in scenarios}) == 3
+    headings = [line for line in md_path.read_text().splitlines() if line[:3] == '## ']
+    assert headings == ['## ✓ Brew \\[\\]', '## ✓ Brew \\[\\]', '## ✓ Brew \\[300\\]']

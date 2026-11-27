@@ -2,20 +2,20 @@
 
 from collections import Counter
 from collections.abc import Iterable, Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Annotated, Final, Literal
 
 from annotated_types import Ge
 
 from ..model import (
     SCHEMAS_URL,
+    CaseId,
     ColumnId,
     ColumnKind,
     Glossary,
     GlossaryTerm,
     Metadata,
     NarrationPart,
-    NodeId,
     Scenario,
     ScenarioIdentity,
     SchemaDoc,
@@ -24,6 +24,7 @@ from ..model import (
     Tool,
     schema_file_name,
 )
+from .renames import EntryTable
 
 type DeltaSchemaVersion = Literal[1]
 DELTA_SCHEMA_VERSION: Final[DeltaSchemaVersion] = 1
@@ -42,7 +43,6 @@ type StepChange = Literal['equal', 'modified', 'added', 'removed']
 type Mark = Literal['equal', 'removed', 'added']
 type LineChange = Literal['equal', 'modified', 'removed', 'added']
 type AttachmentChange = Literal['equal', 'changed', 'added', 'removed']
-type SuggestionOf = Literal['scenario', 'case', 'term']
 
 # In the order a delta lists its counts: what a release brings, then what it took away.
 CHANGES: tuple[Change, ...] = ('added', 'changed', 'removed')
@@ -166,8 +166,8 @@ class CellDelta:
 
 @dataclass(frozen=True, kw_only=True)
 class CasePair:
-    before: NodeId | None = None
-    after: NodeId | None = None
+    before: CaseId | None = None
+    after: CaseId | None = None
     paired_by: CasePairing | None = None
     changed_cells: Annotated[
         tuple[ColumnId, ...],
@@ -309,13 +309,18 @@ class IdentityPair[Id: str]:
 
 @dataclass(frozen=True, kw_only=True)
 class Suggestion:
-    of: SuggestionOf
-    before: str
-    after: str
-    scenario: Annotated[
-        IdentityPair[ScenarioIdentity] | None,
-        SchemaDoc("A case suggestion's scenario."),
+    """A suggested match, shaped as the rename-log entry that confirms it."""
+
+    table: Annotated[EntryTable, SchemaDoc("The rename log's table it goes in.")]
+    old: Annotated[str, SchemaDoc("The before side's scenario ID or term ID.")]
+    new: Annotated[
+        str | None,
+        SchemaDoc("The after side's, null where only case IDs changed."),
     ] = None
+    cases: Annotated[
+        dict[str, str],
+        SchemaDoc("A scenario entry's changed case IDs, old to new. Empty for a term."),
+    ] = field(default_factory=dict)
 
 
 @dataclass(frozen=True, kw_only=True)

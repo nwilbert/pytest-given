@@ -830,14 +830,20 @@ def test_several_edits_on_one_line_apply_together(tmp_path: Path) -> None:
 
 
 def test_an_unusual_node_id_is_cited_end_to_end(tmp_path: Path) -> None:
+    """Percent-encoded where a fragment value would misread it, and decoded
+    before it is matched."""
     report = report_(scenario_('t.py::test_y[a b+c&d#e]', 'Odd'))
-    _, written = _run(
-        tmp_path,
-        f'? []({URL}#scenario=t.py::test_y%5Ba%20b%2Bc%26d%23e%5D)\n',
-        report,
-        update=True,
-    )
-    assert written.startswith('✅ [Odd](')
+    link = f'{URL}#scenario=t.py::test_y%5Ba%20b%2Bc%26d%23e%5D'
+    _, written = _run(tmp_path, f'? []({link})\n', report, update=True)
+    assert written == f'✅ [Odd \\[a b+c\\&d#e\\]]({link})\n'
+
+
+def test_an_id_holding_spaces_and_hashes_is_cited_end_to_end(tmp_path: Path) -> None:
+    """A Jest-style ID, written by another recorder."""
+    report = report_(scenario_('cart.test.ts > adds & removes #2', 'Cart'))
+    link = f'{URL}#scenario=cart.test.ts%20%3E%20adds%20%26%20removes%20%232'
+    _, written = _run(tmp_path, f'? []({link})\n', report, update=True)
+    assert written == f'✅ [Cart]({link})\n'
 
 
 def test_markdown_documents_searches_directories_for_md(tmp_path: Path) -> None:
@@ -1047,6 +1053,21 @@ def test_a_test_functions_node_id_covers_each_of_its_per_case_scenarios(
     )
     result, _ = _run(tmp_path, document, report, covering=['t.py::test_pour'])
     assert [listed.line for listed in result.listed] == [1, 2]
+
+
+def test_one_cases_node_id_covers_that_case_alone(tmp_path: Path) -> None:
+    """Per-case scenarios of one test share their `id`."""
+    report = report_(
+        scenario_('t.py::test_pour[a]', 'Pour [a]'),
+        scenario_('t.py::test_pour[b]', 'Pour [b]'),
+        PAY,
+    )
+    document = (
+        f'[a]({URL}#scenario=t.py::test_pour%5Ba%5D)\n'
+        f'[b]({URL}#scenario=t.py::test_pour%5Bb%5D)\n'
+    )
+    result, _ = _run(tmp_path, document, report, covering=['t.py::test_pour[a]'])
+    assert [listed.line for listed in result.listed] == [1]
 
 
 # --- Narrated citations ---

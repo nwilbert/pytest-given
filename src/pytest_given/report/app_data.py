@@ -4,7 +4,13 @@ projection, and what each citation copy button copies."""
 from typing import TypedDict
 
 from ..markdown import definition_html
-from ..model import GlossaryTerm, ReportData, avoided_word
+from ..model import (
+    GlossaryTerm,
+    ReportData,
+    avoided_word,
+    scenario_identity,
+    shown_title,
+)
 from .citation_index import (
     CitationIndex,
     CitationTemplate,
@@ -37,11 +43,11 @@ def app_data(report: ReportData) -> dict[str, object]:
         ),
         'scenarios': [
             {
-                'id': scenario.id,
+                'id': scenario_identity(scenario),
                 'module': scenario.module,
                 'tags': scenario.tags,
                 'status': scenario.status,
-                'search_text': shown_text(scenario.narration),
+                'search_text': shown_text(shown_title(scenario)),
             }
             for scenario in report.scenarios
         ],

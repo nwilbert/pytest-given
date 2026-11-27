@@ -11,8 +11,6 @@ from pytest_given.delta.build import (
     DeltaInputs,
     DeltaResult,
     build_delta,
-    comparable_title,
-    is_per_case,
 )
 from pytest_given.delta.check import check_schema_versions, version_warnings
 from pytest_given.delta.renames import RenameEntry, RenameLog
@@ -25,7 +23,6 @@ from pytest_given.model import (
     ErrorInfo,
     Glossary,
     JsonObject,
-    NarrationValue,
     NodeId,
     Pin,
     PytestGivenError,
@@ -82,24 +79,16 @@ def _move(
 
 
 def _per_case(node_id: str, title: str, tags: Sequence[str] = ()) -> Scenario:
-    """A case of a scenario with `group_parametrized` off: its title ends in
-    its case ID, as grouping appends it."""
-    case = node_id[node_id.index('[') + 1 : -1]
-    titled = narr(
-        lit(title),
-        lit(' ['),
-        NarrationValue(rendered=case, expression=''),
-        lit(']'),
-    )
-    return scn(node_id, titled, tags=tags)
+    """A case of a scenario with `group_parametrized` off."""
+    return scn(node_id, title, tags=tags)
 
 
 def _rows(delta: DeltaData) -> list[tuple[str, str | None, str | None]]:
     return [
         (
             scenario_delta.change,
-            scenario_delta.before.id if scenario_delta.before else None,
-            scenario_delta.after.id if scenario_delta.after else None,
+            scenario_identity(scenario_delta.before) if scenario_delta.before else None,
+            scenario_identity(scenario_delta.after) if scenario_delta.after else None,
         )
         for scenario_delta in delta.scenarios
     ]
@@ -145,8 +134,8 @@ def test_a_grouped_identity_survives_its_first_case_changing() -> None:
         assert (changed.change, changed.paired_by) == ('changed', 'node-id')
         assert changed.parameters is not None
         assert [(case.before, case.after) for case in changed.parameters.cases] == [
-            (None, 't.py::t[0]'),
-            ('t.py::t[1]', 't.py::t[1]'),
+            (None, '0'),
+            ('1', '1'),
         ]
 
 
@@ -311,7 +300,7 @@ def test_what_does_not_make_a_scenario_changed() -> None:
         after = report(
             dataclasses.replace(
                 original,
-                id=NodeId('b.py::u[1]'),
+                id=NodeId('b.py::u'),
                 module='b',
                 source=SourceLocation('b.py', 9),
                 duration_ms=99,
@@ -817,8 +806,8 @@ def test_a_cases_map_pairs_cases_of_a_grouped_scenario() -> None:
     assert changed.parameters is not None
     (case,) = changed.parameters.cases
     assert (case.before, case.after, case.paired_by) == (
-        't.py::t[x]',
-        't.py::t[y]',
+        'x',
+        'y',
         'rename-log',
     )
 
@@ -848,12 +837,12 @@ def test_a_cases_map_onto_a_grouped_case_that_stays_is_a_merge() -> None:
     (changed,) = result.delta.scenarios
     assert changed.parameters is not None
     assert [(case.before, case.after) for case in changed.parameters.cases] == [
-        ('t.py::t[a]', None),
-        ('t.py::t[b]', 't.py::t[b]'),
-        (None, 't.py::t[c]'),
+        ('a', None),
+        ('b', 'b'),
+        (None, 'c'),
     ]
     (warning,) = result.warnings
-    assert '"t.py::t[a]", "t.py::t[b]" would all end at "t.py::t[b]"' in warning
+    assert '"t.py::t[a]", "t.py::t[b]" would all end at "t.py::t" case "b"' in warning
 
 
 def test_a_cases_map_onto_a_per_case_scenario_that_stays_is_a_merge() -> None:
@@ -868,7 +857,7 @@ def test_a_cases_map_onto_a_per_case_scenario_that_stays_is_a_merge() -> None:
         ('added', None, 't.py::t[c]'),
     ]
     (warning,) = result.warnings
-    assert '"t.py::t[a]", "t.py::t[b]" would all end at "t.py::t[b]"' in warning
+    assert '"t.py::t[a]", "t.py::t[b]" would all end at "t.py::t" case "b"' in warning
 
 
 def test_two_cases_mapped_onto_one_are_a_merge() -> None:
@@ -879,7 +868,7 @@ def test_two_cases_mapped_onto_one_are_a_merge() -> None:
 
     assert _pairs(result.delta) == []
     (warning,) = result.warnings
-    assert '"t.py::t[a]", "t.py::t[b]" would all end at "t.py::u[c]"' in warning
+    assert '"t.py::t[a]", "t.py::t[b]" would all end at "t.py::u" case "c"' in warning
 
 
 def test_a_per_case_scenario_follows_its_base_and_case_through_the_log() -> None:
@@ -945,30 +934,11 @@ def test_identity_and_per_case_of_each_kind_of_scenario() -> None:
         't.py::g',
         't.py::p[1]',
     ]
-    assert [is_per_case(item) for item in (plain, grouped, per_case)] == [
+    assert [item.is_per_case for item in (plain, grouped, per_case)] == [
         False,
         False,
         True,
     ]
-
-
-def test_a_comparable_title_drops_only_the_case_suffix_grouping_appends() -> None:
-    per_case = _per_case('t.py::p[1]', 'Per case')
-    lookalike = scn('t.py::q[1]', narr(lit('Per case'), lit(' ['), lit('1'), lit(']')))
-    other_value = _per_case('t.py::r[1]', 'Per case')
-    other_value.narration = narr(
-        lit('Per case'),
-        lit(' ['),
-        NarrationValue(rendered='2', expression=''),
-        lit(']'),
-    )
-    plain = scn('t.py::t', 'Plain')
-
-    assert comparable_title(per_case) == narr(lit('Per case'))
-    assert comparable_title(lookalike) == lookalike.narration
-    assert comparable_title(other_value) == other_value.narration
-    assert comparable_title(plain) == plain.narration
-    assert comparable_title(scn('t.py::s[1]', 'Short')) == narr(lit('Short'))
 
 
 def test_unchanged_identity_pairs_name_identities_not_node_ids() -> None:
@@ -1014,7 +984,7 @@ def test_a_per_case_scenario_that_became_grouped_is_removed_and_added() -> None:
 
     assert _rows(delta) == [
         ('removed', 't.py::t[1]', None),
-        ('added', None, 't.py::t[1]'),
+        ('added', None, 't.py::t'),
     ]
 
 

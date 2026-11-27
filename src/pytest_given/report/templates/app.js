@@ -101,27 +101,15 @@ function markCopyMenuClosed(trigger) {
   trigger.setAttribute('aria-expanded', 'false');
 }
 
-// `#scenario=` takes the slug the copy-link button writes or the node ID a
-// citation writes — a grouped scenario's without its first case's `[…]`. Any
-// case's node ID opens its group too, as `citations check` reads it.
+// `#scenario=` takes the slug the copy-link button writes or the scenario
+// identity a citation writes. A grouped scenario's case node ID opens it too,
+// as `citations check` reads it. Each is matched as given: the value arrives
+// decoded from the fragment.
 function scenarioFromParam(value) {
   const data = window.__REPORT_DATA__;
   return lookup(data.scenario_slugs || {}, value, null)
-    ?? citedScenario(value)
-    ?? citedScenario(nodeBase(value));
-}
-
-// As `node_base` cuts it: the tail starts at the first `[` past the path,
-// which may hold one, where a class or function name cannot.
-function nodeBase(nodeId) {
-  const start = nodeId.indexOf('[', nodeId.indexOf('::') + 1);
-  return start < 0 ? nodeId : nodeId.slice(0, start);
-}
-
-function citedScenario(nodeId) {
-  const data = window.__REPORT_DATA__;
-  return lookup(data.cited_scenario_ids || {}, nodeId, null)
-    ?? (data.scenarios.some(s => s.id === nodeId) ? nodeId : null);
+    ?? (data.scenarios.some(s => s.id === value) ? value : null)
+    ?? lookup(data.case_node_ids || {}, value, null);
 }
 
 // --- Alpine app ---
@@ -1343,23 +1331,28 @@ function reportApp() {
       if (this.termFilters.length && hasGlossary) this.view = 'terms';
       else if (this.tagFilters.length) this.view = 'tags';
       else if (this.moduleFilter) this.view = 'modules';
-      const targetSlug = params.get('scenario');
-      const targetScenario = targetSlug ? scenarioFromParam(targetSlug) : null;
-      if (targetSlug && !targetScenario) stale.push({ kind: 'scenario', value: targetSlug });
+      const target = this._scenarioTarget(params);
+      if (target && !target.id) stale.push({ kind: 'scenario', value: target.value });
       const targetTerm = params.get('term');
       const termKnown = targetTerm && keep('glossary term', [targetTerm], id => termRowsByKey.has(id)).length;
       if (termKnown) {
         this.goToTerm(targetTerm);
-      } else if (targetScenario) {
-        this.goToScenario(targetScenario);
+      } else if (target?.id) {
+        this.goToScenario(target.id);
       }
       this._showStaleLink(stale);
       this.$nextTick(() => {
         this._suppressHashWrite = false;
         // Drop one-shot target params (scenario=/term=) and stale values
         // without adding history.
-        if (targetSlug || targetTerm || stale.length) this._writeHash('replace');
+        if (target || targetTerm || stale.length) this._writeHash('replace');
       });
+    },
+    // The scenario a link opens: its value, and the scenario's id, or null
+    // when this report has none by that name.
+    _scenarioTarget(params) {
+      const value = params.get('scenario');
+      return value ? { value, id: scenarioFromParam(value) } : null;
     },
     _readFacets(params, keep) {
       this.shownStatuses = statusFacet.fromHash(params, 'status', keep);

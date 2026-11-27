@@ -96,7 +96,7 @@ A case suggestion is a scenario entry with the before scenario's `id` as `old`, 
 
 ## Slugs
 
-`Scenario.slug` is a required string: the value `#scenario=<slug>` addresses the scenario by. The schema requires it to be non-empty and free of the characters a fragment value cannot hold (`&`, `=`, `+`, `#`, whitespace). Reading a report checks that no two scenarios share a slug and refuses one where they do.
+`Scenario.slug` is a required string: the value `#scenario=<slug>` addresses the scenario by. The schema requires it to be non-empty and free of the characters a fragment value cannot hold as written (`&`, `=`, `+`, `#`, `%`, whitespace). Reading a report checks that no two scenarios share a slug and refuses one where they do.
 
 The pytest recorder computes slugs as `report/slugs.py` does today, at session finish, after grouping and before writing. The algorithm splits in two. Deriving a slug from a node ID moves into the pytest recorder (`plugin/`), since it parses node IDs. Making slugs unique, by taking more of a scenario's path where two collide, is shared with `ingest`, which makes the slugs of merged captures unique by the same escalation ([.NET integration](2026-11-10-dotnet-integration-design.md)). It lives in a package both entry points import.
 

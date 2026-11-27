@@ -21,13 +21,24 @@ def in_report_order[S: Step](
 
     def sort_key(scenario: Scenario[S]) -> _SortKey:
         node_file = scenario.id.split('::', 1)[0]
+        collected = collected_as(scenario)
         source = scenario.source
         foreign = source is None or source.relpath != node_file
         return (
             PurePosixPath(node_file).parts,
             foreign,
             0 if source is None or foreign else source.line,
-            collection_index.get(scenario.id, len(collection_index)),
+            collection_index.get(collected, len(collection_index)),
         )
 
     return sorted(scenarios, key=sort_key)
+
+
+def collected_as[S: Step](scenario: Scenario[S]) -> NodeId:
+    """The node ID pytest collected the scenario under: a grouped scenario's
+    first case's."""
+    if scenario.case_identity is not None:
+        return scenario.case_identity.node_id
+    if scenario.parameters is not None and scenario.parameters.cases:
+        return scenario.parameters.cases[0].node_id
+    return scenario.id

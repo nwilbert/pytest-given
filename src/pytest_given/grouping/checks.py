@@ -25,21 +25,18 @@ from ..model import (
     NarrationPlaceholder,
     NarrationTermRef,
     NarrationValue,
-    NodeId,
     Phase,
     Pin,
     PytestGivenError,
     StepPath,
     boolean_phrases,
-    case_suffix,
     iter_narrations,
     location_suffix,
-    node_base,
     phrase_value_mismatch,
     render_interpolation,
 )
 from .context import Format, Group, PartSite
-from .raw_params import RawParamValue
+from .raw_params import RawParamValue, case_key
 
 
 def check_same_template(group: Group) -> None:
@@ -65,16 +62,16 @@ def check_same_template(group: Group) -> None:
     # `build_group` already walked and keyed every case. A `walk_steps` mapping
     # is keyed by DFS pre-order path, which makes the path/shape list below
     # equivalent to a recursive structure signature.
-    baseline_steps = list(group.indexed[baseline.id].items())
+    baseline_steps = list(group.indexed[case_key(baseline)].items())
     signature = step_shape(baseline_steps)
     baseline_keys = [
         [part_key(part) for part in step.narration.parts]
         for _path, step in baseline_steps
     ]
     for case in group.comparable:
-        if case.id == baseline.id:
+        if case is baseline:
             continue
-        case_steps = group.indexed[case.id]
+        case_steps = group.indexed[case_key(case)]
         case_signature = step_shape(case_steps.items())
         if step_structure(case_signature) != step_structure(signature):
             raise _divergence_error(case, 'a different step structure', group)
@@ -88,7 +85,7 @@ def check_same_template(group: Group) -> None:
             # baseline path exists in it — index, never `.get`.
             _check_narration(case, step, keys, case_steps[path].narration, group)
     for case in group.cases:
-        if case.status != 'passed' and case.id != baseline.id:
+        if case.status != 'passed' and case is not baseline:
             _check_shared_steps(case, baseline_steps, baseline_keys, group)
 
 
@@ -101,7 +98,7 @@ def _check_shared_steps(
     """Rules 6 and 1 for a non-passed case, up to where its tree parts from
     the baseline's: from there on it aborted, or failed down another path,
     and its own error says so."""
-    case_steps = group.indexed[case.id].items()
+    case_steps = group.indexed[case_key(case)].items()
     for (path, step), keys, (case_path, case_step) in zip(
         baseline_steps, baseline_keys, case_steps, strict=False
     ):
@@ -141,7 +138,7 @@ def _varying_str_error(step: CapturedStep, group: Group) -> PytestGivenError:
         group,
         f'step narration in {_test_name(group.anchor)!r} varies across '
         f'parametrize cases but records no parts — a plain str bakes case '
-        f"{case_suffix(group.baseline.id)}'s values (an f-string is the usual "
+        f"{_case(group.baseline)}'s values (an f-string is the usual "
         f'cause). Use a t-string: {step.phase}(t"…"), or '
         f'@scenario(..., group_parametrized=False) to emit one scenario per '
         f'case.',
@@ -151,8 +148,8 @@ def _varying_str_error(step: CapturedStep, group: Group) -> PytestGivenError:
 def _varying_pins_error(case: CapturedScenario, group: Group) -> PytestGivenError:
     return _grouping_error(
         group,
-        f'case {case_suffix(case.id)} of {_test_name(group.anchor)!r} gives a '
-        f'step different pins= than case {case_suffix(group.baseline.id)} (a '
+        f'case {_case(case)} of {_test_name(group.anchor)!r} gives a '
+        f'step different pins= than case {_case(group.baseline)} (a '
         f'different sentence, or pins=[], which turns narration matching off, '
         f'against no pins=) — the grouped tree keeps one step, and story '
         f'coverage is credited from its pins. Pass the step the same pins= in '
@@ -166,8 +163,8 @@ def _divergence_error(
 ) -> PytestGivenError:
     return _grouping_error(
         group,
-        f'case {case_suffix(case.id)} of {_test_name(group.anchor)!r} narrates '
-        f'{difference} than case {case_suffix(group.baseline.id)} — a grouped '
+        f'case {_case(case)} of {_test_name(group.anchor)!r} narrates '
+        f'{difference} than case {_case(group.baseline)} — a grouped '
         f'scenario renders one tree for every row, so the cases cannot be '
         f'merged honestly. Use @scenario(..., group_parametrized=False) to '
         f'emit one scenario per case.',
@@ -220,8 +217,8 @@ def check_rebound_params(group: Group) -> None:
 
 
 def _check_case_params(scenario: CapturedScenario, group: Group) -> None:
-    params = group.case_params[scenario.id]
-    for step in group.indexed[scenario.id].values():
+    params = group.case_params[case_key(scenario)]
+    for step in group.indexed[case_key(scenario)].values():
         for part in step.narration.parts:
             if not isinstance(part, NarrationValue) or part.expression not in params:
                 continue
@@ -239,7 +236,7 @@ def _check_case_params(scenario: CapturedScenario, group: Group) -> None:
                 group,
                 f'{part.expression!r} in {_test_name(group.anchor)!r} matches a '
                 f'parametrize column but narrates a value that column does not '
-                f'hold (case {case_suffix(scenario.id)} narrates '
+                f'hold (case {_case(scenario)} narrates '
                 f'{part.rendered!r}) — the cell and the step would disagree, '
                 f'and row hover substitutes the cell into the slot the step '
                 f'rendered. Either a local rebinds the parametrize name, in '
@@ -274,7 +271,7 @@ def check_phrase_values(group: Group) -> None:
     slots = _phrase_slots(group.baseline)
     for case in group.comparable:
         for slot in slots:
-            _check_phrase_value(slot, case, group.case_params[case.id])
+            _check_phrase_value(slot, case, group.case_params[case_key(case)])
 
 
 def check_case_phrase_values(
@@ -307,7 +304,7 @@ def _check_phrase_value(
     raise PytestGivenError(
         f'{{{part.name}{_written_format(part.conversion, part.format_spec)}}} in '
         f'{_test_name(case)!r} is a phrase spec, which words a Boolean, so '
-        f'it takes a bool and no conversion, but case {case_suffix(case.id)} binds '
+        f'it takes a bool and no conversion, but case {_case(case)} binds '
         f'it to {got}. Parametrize a Boolean, or drop the phrase spec and let the '
         f'column hold the value.{location_suffix(case.source)}'
     )
@@ -315,7 +312,7 @@ def _check_phrase_value(
 
 def check_attachment_labels(
     baseline: AbstractSet[AttachmentLabel],
-    others: Iterable[tuple[NodeId, AbstractSet[AttachmentLabel]]],
+    others: Iterable[tuple[CapturedScenario, AbstractSet[AttachmentLabel]]],
     group: Group,
 ) -> None:
     """Rule 5: a step whose set of attachment labels differs across cases.
@@ -326,17 +323,17 @@ def check_attachment_labels(
     comparison is over the *distinct* labels, so a label attached a different
     number of times does not raise.
 
-    Takes label *sets*, each with its case ID so the message can name the case.
+    Takes label *sets*, each with its case so the message can name it.
     """
-    for case_id, other in others:
+    for case, other in others:
         differing = sorted(baseline ^ other)
         if not differing:
             continue
         raise _grouping_error(
             group,
             f'attachment label {differing[0]!r} in {_test_name(group.anchor)!r} is '
-            f'attached in case {case_suffix(case_id)} but not case '
-            f'{case_suffix(group.baseline.id)} (or the other way round) — a label '
+            f'attached in case {_case(case)} but not case '
+            f'{_case(group.baseline)} (or the other way round) — a label '
             f'names the payload and must read the same in every case. Use a '
             f'constant label and let the content vary: attach("<constant>", …).',
         )
@@ -392,7 +389,12 @@ def _grouping_error(group: Group, body: str) -> PytestGivenError:
 
 
 def _test_name(scenario: CapturedScenario) -> str:
-    return node_base(scenario.id).rpartition('::')[2]
+    return scenario.id
+
+
+def _case(scenario: CapturedScenario) -> str:
+    assert scenario.case_identity is not None
+    return f'[{scenario.case_identity.id}]'
 
 
 class StepSignature(NamedTuple):
@@ -465,20 +467,20 @@ def narration_difference(baseline_keys: list[PartKey], case: Narration) -> str |
     case_keys = [part_key(part) for part in case.parts]
     if [key.kind for key in baseline_keys] != [key.kind for key in case_keys]:
         return 'a differently shaped narration'
-    for baseline_key, case_key in zip(baseline_keys, case_keys, strict=True):
-        if baseline_key == case_key:
+    for baseline_key, other_key in zip(baseline_keys, case_keys, strict=True):
+        if baseline_key == other_key:
             continue
-        if baseline_key.label == case_key.label:
+        if baseline_key.label == other_key.label:
             # Same kind, same label: what differs is the `detail` — the
             # conversion and format spec — so naming the labels would quote
             # the same string twice.
             return (
                 f'a different formatting of {baseline_key.label!r} '
-                f'({detail_text(baseline_key)} vs {detail_text(case_key)})'
+                f'({detail_text(baseline_key)} vs {detail_text(other_key)})'
             )
         if baseline_key.kind == 'literal':
-            return f'different wording ({baseline_key.label!r} vs {case_key.label!r})'
-        return f'a different expression ({baseline_key.label!r} vs {case_key.label!r})'
+            return f'different wording ({baseline_key.label!r} vs {other_key.label!r})'
+        return f'a different expression ({baseline_key.label!r} vs {other_key.label!r})'
     return None
 
 

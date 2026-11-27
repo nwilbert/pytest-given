@@ -2,7 +2,7 @@
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json",
   "metadata": {
     "project": "pytest-given",
-    "timestamp": "2026-11-21T21:21:13.831339+00:00",
+    "timestamp": "2026-11-27T11:32:56.012986+00:00",
     "tools": [
       {
         "role": "language",
@@ -20,7 +20,7 @@
         "version": "0.6.0"
       }
     ],
-    "commit_sha": "0de8d45e7b814c29366964758cd691129de70345",
+    "commit_sha": "5e673f6c14f1fe402d3afc0864c7bca1617c76fc",
     "title": "Hotel Booking Example",
     "report_url": "https://nwilbert.github.io/pytest-given/dev/examples/hotel-booking.html",
     "kind": "report",
@@ -34,6 +34,8 @@
         "parts": []
       },
       "module": "test_hotel_booking",
+      "case_identity": null,
+      "slug": "hotel_booking/pick_suite",
       "tags": [],
       "status": "passed",
       "duration_ms": 0,
@@ -207,6 +209,8 @@
         "parts": []
       },
       "module": "test_hotel_booking",
+      "case_identity": null,
+      "slug": "hotel_booking/complete_booking",
       "tags": [],
       "status": "passed",
       "duration_ms": 0,
@@ -513,18 +517,20 @@
       "pins": null
     },
     {
-      "id": "examples/hotel-booking/test_hotel_booking.py::test_payment_declined[credit card-insufficient funds]",
+      "id": "examples/hotel-booking/test_hotel_booking.py::test_payment_declined",
       "narration": {
         "text": "A declined payment leaves the booking pending",
         "parts": []
       },
       "module": "test_hotel_booking",
+      "case_identity": null,
+      "slug": "hotel_booking/payment_declined",
       "tags": [
         "error-handling",
         "ticket/HB-17"
       ],
       "status": "failed",
-      "duration_ms": 50,
+      "duration_ms": 13,
       "steps": [
         {
           "phase": "given",
@@ -774,7 +780,8 @@
         ],
         "cases": [
           {
-            "id": "examples/hotel-booking/test_hotel_booking.py::test_payment_declined[credit card-insufficient funds]",
+            "id": "credit card-insufficient funds",
+            "node_id": "examples/hotel-booking/test_hotel_booking.py::test_payment_declined[credit card-insufficient funds]",
             "values": [
               "credit card",
               "insufficient funds"
@@ -784,7 +791,8 @@
             "custom_id": false
           },
           {
-            "id": "examples/hotel-booking/test_hotel_booking.py::test_payment_declined[debit card-expired card]",
+            "id": "debit card-expired card",
+            "node_id": "examples/hotel-booking/test_hotel_booking.py::test_payment_declined[debit card-expired card]",
             "values": [
               "debit card",
               "expired card"
@@ -794,7 +802,8 @@
             "custom_id": false
           },
           {
-            "id": "examples/hotel-booking/test_hotel_booking.py::test_payment_declined[bank transfer-fraud check failed]",
+            "id": "bank transfer-fraud check failed",
+            "node_id": "examples/hotel-booking/test_hotel_booking.py::test_payment_declined[bank transfer-fraud check failed]",
             "values": [
               "bank transfer",
               "fraud check failed"
@@ -804,7 +813,8 @@
             "custom_id": false
           },
           {
-            "id": "examples/hotel-booking/test_hotel_booking.py::test_payment_declined[gift card-partial balance]",
+            "id": "gift card-partial balance",
+            "node_id": "examples/hotel-booking/test_hotel_booking.py::test_payment_declined[gift card-partial balance]",
             "values": [
               "gift card",
               "partial balance"
@@ -846,6 +856,8 @@
         "parts": []
       },
       "module": "test_hotel_booking",
+      "case_identity": null,
+      "slug": "hotel_booking/cancel_booking",
       "tags": [],
       "status": "passed",
       "duration_ms": 0,
@@ -1031,9 +1043,11 @@
         "parts": []
       },
       "module": "test_hotel_booking",
+      "case_identity": null,
+      "slug": "hotel_booking/rebook_cancelled_booking",
       "tags": [],
       "status": "xfailed",
-      "duration_ms": 3,
+      "duration_ms": 2,
       "steps": [
         {
           "phase": "given",
@@ -1153,6 +1167,8 @@
         "parts": []
       },
       "module": "test_hotel_booking",
+      "case_identity": null,
+      "slug": "hotel_booking/check_in_then_cancel",
       "tags": [
         "error-handling"
       ],

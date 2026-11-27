@@ -15,6 +15,7 @@ from ..model import (
 )
 from .checks import check_attachment_labels
 from .columns import ColumnBuilder
+from .raw_params import case_key
 
 # One step's attachments grouped by label, in the order that case recorded
 # them — what `_by_label` builds and the promotion walk pairs by.
@@ -38,12 +39,12 @@ def templatize_attachments(
     """
     baseline = _by_label(step)
     others = {
-        case.id: _by_label(builder.group.indexed[case.id][path])
+        case_key(case): _by_label(builder.group.indexed[case_key(case)][path])
         for case in builder.group.comparable
     }
     check_attachment_labels(
         baseline.keys(),
-        [(case_id, other.keys()) for case_id, other in others.items()],
+        [(case, others[case_key(case)].keys()) for case in builder.group.comparable],
         builder.group,
     )
 

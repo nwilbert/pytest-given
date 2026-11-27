@@ -8,11 +8,18 @@ from typing import Literal
 from urllib.parse import parse_qsl
 
 from ..markdown import fold_whitespace, plain_html_text
-from ..model import Narration, NodeId, ReportData, StoryId, TermId, node_base
+from ..model import (
+    Narration,
+    NodeId,
+    ReportData,
+    StoryId,
+    TermId,
+    case_node_ids,
+    shown_title,
+)
 from ..report import (
     CitationIndex,
     Target,
-    build_scenario_slug_index,
     html_link_text,
 )
 
@@ -21,7 +28,7 @@ from ..report import (
 type TitleForm = Literal['markdown', 'html']
 
 
-def shown_title(title: Narration | str, form: TitleForm) -> str:
+def title_as_linked(title: Narration | str, form: TitleForm) -> str:
     """A title as a link text of `form` shows it, to compare a written one with."""
     if form == 'markdown':
         return fold_whitespace(title if isinstance(title, str) else title.text)
@@ -56,12 +63,13 @@ class TargetResolver:
 
     def __init__(self, report: ReportData) -> None:
         self.index = CitationIndex.of(report)
-        cited_as = {
-            scenario.id: cited for cited, scenario in self.index.scenarios.items()
-        }
         self._by_slug = {
-            slug: cited_as[node_id]
-            for node_id, slug in build_scenario_slug_index(report.scenarios).items()
+            scenario.slug: cited for cited, scenario in self.index.scenarios.items()
+        }
+        self._by_case_node_id: dict[str, NodeId] = {
+            node_id: cited
+            for cited, scenario in self.index.scenarios.items()
+            for node_id in case_node_ids(scenario)
         }
         self._titled: dict[TitleForm, dict[str, list[NodeId]]] = {}
 
@@ -126,9 +134,9 @@ class TargetResolver:
         if form not in self._titled:
             titled = self._titled[form] = {}
             for cited, scenario in self.index.scenarios.items():
-                titled.setdefault(shown_title(scenario.narration, form), []).append(
-                    cited
-                )
+                titled.setdefault(
+                    title_as_linked(shown_title(scenario), form), []
+                ).append(cited)
         return self._titled[form]
 
     @cached_property
@@ -146,9 +154,8 @@ class TargetResolver:
             return Target('scenario', key)
         if key in self._by_slug:
             return Target('scenario', self._by_slug[key])
-        base = node_base(key)
-        if base != key and base in self.index.scenarios:
-            return Target('scenario', base)
+        if key in self._by_case_node_id:
+            return Target('scenario', self._by_case_node_id[key])
         return None
 
 

@@ -120,6 +120,22 @@ def test_only_the_plugin_imports_pytest() -> None:
     assert violations == []
 
 
+# What takes a pytest node ID apart. Only the pytest recorder knows what one
+# means, so every other package reads the identity fields instead.
+NODE_ID_PARSERS = frozenset({'node_base', 'case_suffix', 'case_id', 'case_node_id'})
+
+
+def test_only_the_plugin_takes_a_node_id_apart() -> None:
+    violations = [
+        f'{source.relative_to(PACKAGE_ROOT).as_posix()}:{node.lineno} {node.name}'
+        for source in sorted(PACKAGE_ROOT.rglob('*.py'))
+        if source.relative_to(PACKAGE_ROOT).parts[0] != 'plugin'
+        for node in ast.walk(ast.parse(source.read_text(encoding='utf-8')))
+        if isinstance(node, ast.FunctionDef) and node.name in NODE_ID_PARSERS
+    ]
+    assert violations == []
+
+
 @pytest.mark.parametrize(
     ('statement', 'targets'),
     [

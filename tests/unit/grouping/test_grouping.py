@@ -28,6 +28,7 @@ from pytest_given.grouping import (
     templatize,
 )
 from pytest_given.grouping.context import build_group
+from pytest_given.grouping.raw_params import case_key
 from pytest_given.model import (
     Attachment,
     AttachmentRef,
@@ -50,18 +51,20 @@ from pytest_given.model import (
     TermId,
     narration_of,
     narration_text,
+    scenario_identity,
     walk_steps,
 )
-from pytest_given.report import in_report_order
+from pytest_given.plugin.order import in_report_order
 from tests.ubiquitous_language import adopt_pytest_given, pg
+from tests.unit.grouping.cases import captured
 
 
 def _promotion(param_names: list[str]) -> columns.ColumnBuilder:
     """A filled builder over a one-case group — enough for the scenario-title
     pass, which reads only `param_names` and each case's bindings."""
-    case = Scenario(id=NodeId('t.py::t[1]'), narration=Narration(text='x'), module='m')
+    case = captured(id=NodeId('t.py::t[1]'), narration=Narration(text='x'), module='m')
     spec = ParamSpec(names=param_names, values=[0] * len(param_names))
-    group = build_group([case], {case.id: spec})
+    group = build_group([case], {case_key(case): spec})
     return columns.ColumnBuilder.for_params(group, {})
 
 
@@ -79,8 +82,8 @@ def test_templatize_scenario_title_asserts_on_unknown_placeholder() -> None:
 def test_group_parametrized_all_skipped_groups_as_skipped() -> None:
     nid1, nid2 = NodeId('t::x[1]'), NodeId('t::x[2]')
     scenarios = [
-        Scenario(id=nid1, narration=Narration(text='x'), module='m', status='skipped'),
-        Scenario(id=nid2, narration=Narration(text='x'), module='m', status='skipped'),
+        captured(id=nid1, narration=Narration(text='x'), module='m', status='skipped'),
+        captured(id=nid2, narration=Narration(text='x'), module='m', status='skipped'),
     ]
     param_info = {
         nid1: ParamSpec(names=['n'], values=[1]),
@@ -97,7 +100,7 @@ def test_group_parametrized_all_skipped_keeps_the_skip_reason() -> None:
     the same test would with `group_parametrized=False`."""
     nid1, nid2 = NodeId('t::x[1]'), NodeId('t::x[2]')
     scenarios = [
-        Scenario(
+        captured(
             id=nid,
             narration=Narration(text='x'),
             module='m',
@@ -117,7 +120,7 @@ def test_group_parametrized_all_skipped_keeps_the_skip_reason() -> None:
 
 def _cases(*specs: tuple[Status, str | None]) -> tuple[list[Scenario], ParamInfo]:
     scenarios = [
-        Scenario(
+        captured(
             id=NodeId(f't::x[{index}]'),
             narration=Narration(text='x'),
             module='m',
@@ -127,7 +130,7 @@ def _cases(*specs: tuple[Status, str | None]) -> tuple[list[Scenario], ParamInfo
         for index, (status, reason) in enumerate(specs, start=1)
     ]
     param_info: ParamInfo = {
-        scenario.id: ParamSpec(names=['n'], values=[index])
+        case_key(scenario): ParamSpec(names=['n'], values=[index])
         for index, scenario in enumerate(scenarios, start=1)
     }
     return scenarios, param_info
@@ -220,14 +223,14 @@ def test_a_group_carries_a_reason_only_its_cases_share(
 def test_a_passed_group_does_not_inherit_a_skipped_anchors_reason() -> None:
     nid1, nid2 = NodeId('t::x[1]'), NodeId('t::x[2]')
     scenarios = [
-        Scenario(
+        captured(
             id=nid1,
             narration=Narration(text='x'),
             module='m',
             status='skipped',
             reason='needs a database',
         ),
-        Scenario(id=nid2, narration=Narration(text='x'), module='m', status='passed'),
+        captured(id=nid2, narration=Narration(text='x'), module='m', status='passed'),
     ]
     param_info: ParamInfo = {
         nid1: ParamSpec(names=['n'], values=[1]),
@@ -241,14 +244,14 @@ def test_a_passed_group_does_not_inherit_a_skipped_anchors_reason() -> None:
 def test_an_xfailed_group_does_not_inherit_a_skipped_anchors_reason() -> None:
     nid1, nid2 = NodeId('t::x[1]'), NodeId('t::x[2]')
     scenarios = [
-        Scenario(
+        captured(
             id=nid1,
             narration=Narration(text='x'),
             module='m',
             status='skipped',
             reason='needs a database',
         ),
-        Scenario(
+        captured(
             id=nid2,
             narration=Narration(text='x'),
             module='m',
@@ -276,8 +279,8 @@ def test_the_shared_reason_ignores_passed_cases() -> None:
 def test_group_parametrized_mixed_pass_skip_groups_as_passed() -> None:
     nid1, nid2 = NodeId('t::x[1]'), NodeId('t::x[2]')
     scenarios = [
-        Scenario(id=nid1, narration=Narration(text='x'), module='m', status='passed'),
-        Scenario(id=nid2, narration=Narration(text='x'), module='m', status='skipped'),
+        captured(id=nid1, narration=Narration(text='x'), module='m', status='passed'),
+        captured(id=nid2, narration=Narration(text='x'), module='m', status='skipped'),
     ]
     param_info = {
         nid1: ParamSpec(names=['n'], values=[1]),
@@ -297,7 +300,7 @@ def test_group_parametrized_keeps_source_order() -> None:
     with given(t'a plain {pg["Scenario"].l} between two parametrized ones'):
         first, mid, last = NodeId('t.py::a[1]'), NodeId('t.py::b'), NodeId('t.py::c[1]')
         scenarios = [
-            Scenario(
+            captured(
                 id=node_id,
                 narration=Narration(text=node_id),
                 module='m',
@@ -317,7 +320,7 @@ def test_group_parametrized_keeps_source_order() -> None:
         grouped = group_parametrized(scenarios, param_info)
         ordered = in_report_order(grouped, {first: 0, mid: 1, last: 2})
     with then(t'the {pg["Report"].l} lists them in the order the file declares'):
-        assert [s.id for s in ordered] == [first, mid, last]
+        assert [scenario_identity(s) for s in ordered] == ['t.py::a', mid, 't.py::c']
 
 
 @scenario(
@@ -331,8 +334,8 @@ def test_group_parametrized_distinct_functions_same_name_do_not_group() -> None:
     with given(t'two test functions whose {pg["Case"].l.s} share one name'):
         nid1, nid2 = NodeId('t::x[1]'), NodeId('t::y[1]')
         scenarios = [
-            Scenario(id=nid1, narration=Narration(text='same label'), module='m'),
-            Scenario(id=nid2, narration=Narration(text='same label'), module='m'),
+            captured(id=nid1, narration=Narration(text='same label'), module='m'),
+            captured(id=nid2, narration=Narration(text='same label'), module='m'),
         ]
         param_info = {
             nid1: ParamSpec(names=['n'], values=[1]),
@@ -343,7 +346,7 @@ def test_group_parametrized_distinct_functions_same_name_do_not_group() -> None:
     with then(
         t'each function keeps its own {pg["Scenario"].l} and {pg["Parameter table"].l}'
     ):
-        assert {s.id for s in grouped} == {nid1, nid2}
+        assert {s.id for s in grouped} == {'t::x', 't::y'}
         assert {
             tuple(c.name for c in s.parameters.columns) for s in grouped if s.parameters
         } == {
@@ -352,24 +355,47 @@ def test_group_parametrized_distinct_functions_same_name_do_not_group() -> None:
         }
 
 
-def test_each_case_keeps_its_node_id() -> None:
-    nid1, nid2 = NodeId('t::x[1]'), NodeId('t::x[2]')
-    scenarios = [
-        Scenario(id=nid, narration=Narration(text='x'), module='m', status='passed')
-        for nid in (nid1, nid2)
-    ]
-    param_info = {
-        nid1: ParamSpec(names=['n'], values=[1]),
-        nid2: ParamSpec(names=['n'], values=[2]),
-    }
-    grouped = group_parametrized(scenarios, param_info)
-    assert grouped[0].parameters is not None
-    assert [case.id for case in grouped[0].parameters.cases] == [nid1, nid2]
+@scenario(
+    t'A grouped {pg["Scenario"].l} is named by its test alone, and each '
+    t'{pg["Case"].l} of its {pg["Parameter table"].l} by its {pg["Case ID"].l} '
+    t'and {pg["Node ID"].l}',
+    tags=['parametrization', 'spec/language-neutral-schema'],
+)
+def test_a_grouped_scenarios_id_has_no_case() -> None:
+    with given(
+        t'two {pg["Case"]("cases")} of t::x, touching-edges and apart, which '
+        t'{pg["Group"].l} into one {pg["Scenario"].l}'
+    ):
+        nid1, nid2 = NodeId('t::x[touching-edges]'), NodeId('t::x[apart]')
+        scenarios = [
+            captured(id=nid, narration=Narration(text='x'), module='m')
+            for nid in (nid1, nid2)
+        ]
+        param_info = {
+            nid1: ParamSpec(names=['n'], values=[1]),
+            nid2: ParamSpec(names=['n'], values=[2]),
+        }
+    with when('they are grouped'):
+        [grouped] = group_parametrized(scenarios, param_info)
+    with then(
+        t'the grouped {pg["Scenario"].l} is named t::x, without either '
+        t'{pg["Case ID"].l}, and names no case of its own'
+    ):
+        assert grouped.id == 't::x'
+        assert grouped.case_identity is None
+    with then(
+        t'each {pg["Case"].l} keeps its {pg["Case ID"].l} and its {pg["Node ID"].l}'
+    ):
+        assert grouped.parameters is not None
+        assert [(case.id, case.node_id) for case in grouped.parameters.cases] == [
+            ('touching-edges', nid1),
+            ('apart', nid2),
+        ]
 
 
 def test_each_case_keeps_whether_its_id_is_custom() -> None:
     scenarios, param_info = _cases(('passed', None), ('passed', None))
-    second = scenarios[1].id
+    second = case_key(scenarios[1])
     param_info[second] = param_info[second]._replace(custom_id=True)
     [grouped] = group_parametrized(scenarios, param_info)
     assert grouped.parameters is not None
@@ -381,8 +407,8 @@ def test_param_cell_unwraps_a_term_instance_to_its_display() -> None:
     guest = glossary.actor('Guest')
     nid1, nid2 = NodeId('t::x[alice]'), NodeId('t::x[bob]')
     scenarios = [
-        Scenario(id=nid1, narration=Narration(text='x'), module='m', status='passed'),
-        Scenario(id=nid2, narration=Narration(text='x'), module='m', status='passed'),
+        captured(id=nid1, narration=Narration(text='x'), module='m', status='passed'),
+        captured(id=nid2, narration=Narration(text='x'), module='m', status='passed'),
     ]
     param_info = {
         nid1: ParamSpec(names=['guest'], values=[guest('Alice')]),
@@ -397,7 +423,7 @@ def test_a_non_scalar_parametrize_value_still_reaches_the_cell_as_a_string() -> 
     moment = datetime(2026, 1, 1, tzinfo=UTC)
     nid = NodeId('t::x[a]')
     scenarios = [
-        Scenario(id=nid, narration=Narration(text='x'), module='m', status='passed')
+        captured(id=nid, narration=Narration(text='x'), module='m', status='passed')
     ]
     param_info = {nid: ParamSpec(names=['when'], values=[moment])}
     grouped = group_parametrized(scenarios, param_info)
@@ -417,7 +443,7 @@ def test_an_enum_parametrize_value_reaches_the_cell_as_its_narrated_text() -> No
     values = [Color.RED, Size.LARGE]
     ids = [NodeId(f't::x[{index}]') for index in range(len(values))]
     scenarios = [
-        Scenario(id=nid, narration=Narration(text='x'), module='m', status='passed')
+        captured(id=nid, narration=Narration(text='x'), module='m', status='passed')
         for nid in ids
     ]
     param_info = {
@@ -440,7 +466,7 @@ def test_a_number_subclass_reaches_the_cell_as_its_number() -> None:
 
     nid = NodeId('t::x[0]')
     scenarios = [
-        Scenario(id=nid, narration=Narration(text='x'), module='m', status='passed')
+        captured(id=nid, narration=Narration(text='x'), module='m', status='passed')
     ]
     param_info = {nid: ParamSpec(names=['x'], values=[Meters(0.5)])}
     grouped = group_parametrized(scenarios, param_info)
@@ -453,7 +479,7 @@ def test_a_non_finite_float_reaches_the_cell_as_a_string() -> None:
     values = [math.inf, -math.inf, math.nan, 1.5]
     ids = [NodeId(f't::x[{index}]') for index in range(len(values))]
     scenarios = [
-        Scenario(id=nid, narration=Narration(text='x'), module='m', status='passed')
+        captured(id=nid, narration=Narration(text='x'), module='m', status='passed')
         for nid in ids
     ]
     param_info = {
@@ -502,10 +528,10 @@ def test_baseline_is_the_first_passed_case_not_the_first_case() -> None:
         nid1, nid2 = NodeId('t.py::test_brew[200]'), NodeId('t.py::test_brew[350]')
         ran = Step(phase='when', narration=Narration(text='I brew'))
         scenarios = [
-            Scenario(
+            captured(
                 id=nid1, narration=Narration(text='brew'), module='m', status='skipped'
             ),
-            Scenario(
+            captured(
                 id=nid2,
                 narration=Narration(text='brew'),
                 module='m',
@@ -530,7 +556,7 @@ def test_grouped_scenario_keeps_the_first_cases_identity_fields() -> None:
     src1 = SourceLocation(relpath='t.py', line=10)
     src2 = SourceLocation(relpath='t.py', line=99)
     scenarios = [
-        Scenario(
+        captured(
             id=nid1,
             narration=Narration(text='brew'),
             module='m',
@@ -538,7 +564,7 @@ def test_grouped_scenario_keeps_the_first_cases_identity_fields() -> None:
             source=src1,
             tags=['a'],
         ),
-        Scenario(
+        captured(
             id=nid2,
             narration=Narration(text='brew'),
             module='m',
@@ -552,7 +578,11 @@ def test_grouped_scenario_keeps_the_first_cases_identity_fields() -> None:
         nid2: ParamSpec(names=['cup_size'], values=[350]),
     }
     grouped = group_parametrized(scenarios, param_info)
-    assert (grouped[0].id, grouped[0].source, grouped[0].tags) == (nid1, src1, ['a'])
+    assert (grouped[0].id, grouped[0].source, grouped[0].tags) == (
+        't.py::test_brew',
+        src1,
+        ['a'],
+    )
 
 
 def test_no_case_passed_falls_back_to_the_first_case() -> None:
@@ -560,14 +590,14 @@ def test_no_case_passed_falls_back_to_the_first_case() -> None:
     others must still narrate its tree, or the group is refused."""
     nid1, nid2 = NodeId('t.py::test_brew[200]'), NodeId('t.py::test_brew[350]')
     scenarios = [
-        Scenario(
+        captured(
             id=nid1,
             narration=Narration(text='brew'),
             module='m',
             status='failed',
             steps=[Step(phase='when', narration=Narration(text='first'))],
         ),
-        Scenario(
+        captured(
             id=nid2,
             narration=Narration(text='brew'),
             module='m',
@@ -590,14 +620,14 @@ def test_with_no_passed_case_the_baseline_is_one_that_recorded_a_tree() -> None:
     opens a failed scenario for."""
     nid1, nid2 = NodeId('t.py::test_brew[200]'), NodeId('t.py::test_brew[350]')
     scenarios = [
-        Scenario(
+        captured(
             id=nid1,
             narration=Narration(text='brew'),
             module='m',
             status='skipped',
             steps=[],
         ),
-        Scenario(
+        captured(
             id=nid2,
             narration=Narration(text='brew'),
             module='m',
@@ -615,14 +645,14 @@ def test_with_no_passed_case_the_baseline_is_one_that_recorded_a_tree() -> None:
 
 def _comparable(cases: list[Scenario]) -> list[Scenario]:
     return build_group(
-        cases, {case.id: ParamSpec(names=[], values=[]) for case in cases}
+        cases, {case_key(case): ParamSpec(names=[], values=[]) for case in cases}
     ).comparable
 
 
 def test_comparable_is_every_passed_case() -> None:
     """Rule 6 refuses a group whose passed cases differ in shape, so by the
     time cells are filled every passed case is comparable by construction."""
-    base = Scenario(
+    base = captured(
         id=NodeId('t.py::t[1]'),
         narration=Narration(text='x'),
         module='m',
@@ -636,14 +666,14 @@ def test_comparable_is_every_passed_case() -> None:
 def test_comparable_excludes_a_non_passed_case() -> None:
     """A failed case with the exact same step structure as the baseline must
     still drop out — status is now the only thing that disqualifies a case."""
-    base = Scenario(
+    base = captured(
         id=NodeId('t.py::t[1]'),
         narration=Narration(text='x'),
         module='m',
         status='passed',
         steps=[Step(phase='given', narration=Narration(text='a'))],
     )
-    other = Scenario(
+    other = captured(
         id=NodeId('t.py::t[2]'),
         narration=Narration(text='x'),
         module='m',
@@ -653,25 +683,12 @@ def test_comparable_excludes_a_non_passed_case() -> None:
     assert _comparable([base, other]) == [base]
 
 
-def test_test_name_drops_the_path_and_the_case_suffix() -> None:
-    assert (
-        checks._test_name(
-            Scenario(
-                id=NodeId('tests/t.py::test_brew[200]'),
-                narration=Narration(text='x'),
-                module='m',
-            )
-        )
-        == 'test_brew'
-    )
-
-
 def _two_case_group(
     steps1: list[Step], steps2: list[Step]
 ) -> tuple[list[Scenario], ParamInfo]:
     nid1, nid2 = NodeId('t.py::test_brew[200]'), NodeId('t.py::test_brew[350]')
     scenarios = [
-        Scenario(
+        captured(
             id=nid1,
             narration=Narration(text='brew'),
             module='m',
@@ -679,7 +696,7 @@ def _two_case_group(
             steps=steps1,
             source=SourceLocation(relpath='tests/t.py', line=12),
         ),
-        Scenario(
+        captured(
             id=nid2,
             narration=Narration(text='brew'),
             module='m',
@@ -705,7 +722,7 @@ def _three_case_group(
         NodeId('t.py::test_brew[c]'),
     )
     scenarios = [
-        Scenario(
+        captured(
             id=nid,
             narration=Narration(text='brew'),
             module='m',
@@ -743,7 +760,8 @@ def test_a_varying_str_narration_raises_rule_one() -> None:
     with then('the error names the test, the missing parts and the t-string fix'):
         message = str(excinfo.value)
         assert (
-            "step narration in 'test_brew' varies across parametrize cases" in message
+            "step narration in 't.py::test_brew' varies across parametrize cases"
+            in message
         )
         assert 'records no parts' in message
         assert 'Use a t-string' in message
@@ -988,7 +1006,7 @@ def test_a_varying_compound_interpolation_raises_rule_two() -> None:
     with then('the error quotes the expression and shows the bind-a-local fix'):
         message = str(excinfo.value)
         assert (
-            "'cup_size * 0.01' in 'test_brew' varies across parametrize cases"
+            "'cup_size * 0.01' in 't.py::test_brew' varies across parametrize cases"
             in message
         )
         assert 'value = cup_size * 0.01' in message
@@ -1187,21 +1205,21 @@ def test_a_skipped_case_gets_blank_derived_cells() -> None:
         NodeId('t.py::test_brew[500]'),
     )
     scenarios = [
-        Scenario(
+        captured(
             id=nid1,
             narration=Narration(text='brew'),
             module='m',
             status='passed',
             steps=[_value_step('2.0')],
         ),
-        Scenario(
+        captured(
             id=nid2,
             narration=Narration(text='brew'),
             module='m',
             status='passed',
             steps=[_value_step('3.5')],
         ),
-        Scenario(
+        captured(
             id=nid3, narration=Narration(text='brew'), module='m', status='skipped'
         ),
     ]
@@ -1523,7 +1541,7 @@ def test_a_rebound_parametrize_name_raises_rule_three() -> None:
         group_parametrized(scenarios, info)
     with then('the error names the column and what the case actually narrated'):
         message = str(excinfo.value)
-        assert "'cup_size' in 'test_brew' matches a parametrize column" in message
+        assert "'cup_size' in 't.py::test_brew' matches a parametrize column" in message
         assert "case [200] narrates '400'" in message
         assert message.endswith('(t.py:12)')
 
@@ -1547,7 +1565,7 @@ def test_rule_three_fires_on_a_single_case_parametrize() -> None:
     """A per-case check, so one case is enough — no comparison rule can do this."""
     nid = NodeId('t.py::test_brew[200]')
     scenarios = [
-        Scenario(
+        captured(
             id=nid,
             narration=Narration(text='brew'),
             module='m',
@@ -1605,14 +1623,14 @@ def test_rule_three_applies_the_conversion_before_comparing() -> None:
         )
 
     scenarios = [
-        Scenario(
+        captured(
             id=nid1,
             narration=Narration(text='greet'),
             module='m',
             status='passed',
             steps=[step('guest')],
         ),
-        Scenario(
+        captured(
             id=nid2,
             narration=Narration(text='greet'),
             module='m',
@@ -1649,14 +1667,14 @@ def test_rule_three_reformats_a_non_scalar_parameter() -> None:
         )
 
     scenarios = [
-        Scenario(
+        captured(
             id=nid1,
             narration=Narration(text='at'),
             module='m',
             status='passed',
             steps=[step(when1)],
         ),
-        Scenario(
+        captured(
             id=nid2,
             narration=Narration(text='at'),
             module='m',
@@ -1678,7 +1696,7 @@ def test_rule_three_treats_an_unformattable_raw_value_as_a_rebinding() -> None:
     that spec to the raw int raises, which is itself evidence of a rebinding."""
     nid = NodeId('t.py::test_brew[200]')
     scenarios = [
-        Scenario(
+        captured(
             id=nid,
             narration=Narration(text='brew'),
             module='m',
@@ -1711,7 +1729,7 @@ def test_rule_three_treats_an_unformattable_type_as_a_rebinding() -> None:
     exactly the rebinding rule 3 exists to catch."""
     nid = NodeId('t.py::test_brew[200]')
     scenarios = [
-        Scenario(
+        captured(
             id=nid,
             narration=Narration(text='brew'),
             module='m',
@@ -1743,7 +1761,7 @@ def test_a_raw_value_whose_format_explodes_is_skipped_not_raised() -> None:
     escapes `pytest_sessionfinish` as a bare traceback."""
     nid = NodeId('t.py::test_brew[200]')
     scenarios = [
-        Scenario(
+        captured(
             id=nid,
             narration=Narration(text='brew'),
             module='m',
@@ -1763,14 +1781,14 @@ def test_rule_three_skips_a_failed_case() -> None:
     else from it either."""
     nid1, nid2 = NodeId('t.py::test_brew[200]'), NodeId('t.py::test_brew[350]')
     scenarios = [
-        Scenario(
+        captured(
             id=nid1,
             narration=Narration(text='brew'),
             module='m',
             status='passed',
             steps=[_param_value_step('200')],
         ),
-        Scenario(
+        captured(
             id=nid2,
             narration=Narration(text='brew'),
             module='m',
@@ -1793,7 +1811,7 @@ def test_rule_three_checks_every_passed_case_not_just_the_first() -> None:
     read case 2's tail `[350]`, not case 1's `[200]`."""
     nid1, nid2 = NodeId('t.py::test_brew[200]'), NodeId('t.py::test_brew[350]')
     scenarios = [
-        Scenario(
+        captured(
             id=nid1,
             narration=Narration(text='brew'),
             module='m',
@@ -1801,7 +1819,7 @@ def test_rule_three_checks_every_passed_case_not_just_the_first() -> None:
             steps=[_param_value_step('200')],
             source=SourceLocation(relpath='tests/t.py', line=12),
         ),
-        Scenario(
+        captured(
             id=nid2,
             narration=Narration(text='brew'),
             module='m',
@@ -1824,7 +1842,7 @@ def test_rule_three_checks_every_passed_case_not_just_the_first() -> None:
 def test_a_single_case_group_cannot_raise_a_comparison_rule() -> None:
     nid = NodeId('t.py::test_brew[200]')
     scenarios = [
-        Scenario(
+        captured(
             id=nid,
             narration=Narration(text='brew'),
             module='m',
@@ -1875,7 +1893,8 @@ def test_a_varying_term_ref_display_raises_rule_four() -> None:
     with then(t'the error names the {pg["Term ref"].l} and the split-it-out fix'):
         message = str(excinfo.value)
         assert (
-            "glossary term ref {pg['Customer'](name)} in 'test_brew' varies" in message
+            "glossary term ref {pg['Customer'](name)} in 't.py::test_brew' varies"
+            in message
         )
         assert 'Split the term ref from the value' in message
         assert message.endswith('(t.py:12)')
@@ -1987,7 +2006,7 @@ def test_rule_four_checks_every_comparable_case_not_just_an_end_one() -> None:
         NodeId('t.py::test_brew[c]'),
     )
     scenarios = [
-        Scenario(
+        captured(
             id=nid1,
             narration=Narration(text='brew'),
             module='m',
@@ -1995,7 +2014,7 @@ def test_rule_four_checks_every_comparable_case_not_just_an_end_one() -> None:
             steps=[_term_ref_step('customer', 'Alice')],
             source=SourceLocation(relpath='tests/t.py', line=12),
         ),
-        Scenario(
+        captured(
             id=nid2,
             narration=Narration(text='brew'),
             module='m',
@@ -2003,7 +2022,7 @@ def test_rule_four_checks_every_comparable_case_not_just_an_end_one() -> None:
             steps=[_term_ref_step('customer', 'Carol')],
             source=SourceLocation(relpath='tests/t.py', line=12),
         ),
-        Scenario(
+        captured(
             id=nid3,
             narration=Narration(text='brew'),
             module='m',
@@ -2185,7 +2204,10 @@ def test_a_label_present_in_one_case_only_raises_rule_five() -> None:
         group_parametrized(scenarios, info)
     with then('the error names the label, the case, and asks for a constant one'):
         message = str(excinfo.value)
-        assert "attachment label 'vanilla log' in 'test_brew' is attached in" in message
+        assert (
+            "attachment label 'vanilla log' in 't.py::test_brew' is attached in"
+            in message
+        )
         assert 'case [' in message
         assert 'attach("<constant>", …).' in message  # pins correction 4
         assert message.endswith('(t.py:12)')
@@ -3268,7 +3290,7 @@ def test_cases_giving_a_step_different_pins_say_so(first, second) -> None:
     is smaller than declining the grouping."""
     nid1, nid2 = NodeId('t::x[1]'), NodeId('t::x[2]')
     scenarios = [
-        Scenario(
+        captured(
             id=nid,
             narration=Narration(text='x'),
             module='m',
@@ -3310,7 +3332,7 @@ def _phrased_cases(
     """One case per entry of `values`, bound to a `pinned` parameter."""
     ids = [NodeId(f't.py::test_pin[{index}]') for index in range(len(values))]
     scenarios = [
-        Scenario(
+        captured(
             id=node_id,
             narration=title or Narration(text='pin'),
             module='m',

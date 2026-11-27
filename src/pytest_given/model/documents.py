@@ -12,7 +12,8 @@ Its field validators check what is not shape, on read alone.
 
 import dataclasses
 import json
-from collections.abc import Mapping
+from collections import Counter
+from collections.abc import Iterable, Mapping
 from typing import TYPE_CHECKING, Annotated, ClassVar, Final
 
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, ValidationError
@@ -32,6 +33,8 @@ from .schema import (
     Metadata,
     Scenario,
     Story,
+    scenario_identity,
+    slug_problem,
 )
 
 if TYPE_CHECKING:
@@ -65,6 +68,44 @@ def _with_citable_report_url(metadata: Metadata) -> Metadata:
     return with_resolved_report_url(metadata, 'report_url')
 
 
+def scenario_problems(scenario: Scenario) -> list[str]:
+    """What reading refuses in one scenario: a slug no fragment can hold, or a
+    case ID its table repeats."""
+    problems: list[str] = []
+    problem = slug_problem(scenario.slug)
+    if problem is not None:
+        problems.append(f'{scenario.id}: slug {scenario.slug!r} {problem}')
+    if scenario.parameters is not None:
+        problems += [
+            f'{scenario.id}: case ID {case_id!r} repeats in the parameter table'
+            for case_id in _repeated(case.id for case in scenario.parameters.cases)
+        ]
+    return problems
+
+
+def checked_scenarios(scenarios: list[Scenario]) -> list[Scenario]:
+    """Every scenario readable, and no two sharing a slug or an identity,
+    which every reader keys on."""
+    problems = [
+        problem for scenario in scenarios for problem in scenario_problems(scenario)
+    ]
+    problems += [
+        f'slug {slug!r} is shared by more than one scenario'
+        for slug in _repeated(scenario.slug for scenario in scenarios)
+    ]
+    problems += [
+        f'scenario identity {identity!r} is shared by more than one scenario'
+        for identity in _repeated(scenario_identity(scenario) for scenario in scenarios)
+    ]
+    if problems:
+        raise ValueError('; '.join(problems))
+    return scenarios
+
+
+def _repeated[T](values: Iterable[T]) -> list[T]:
+    return [value for value, count in Counter(values).items() if count > 1]
+
+
 class ReportDocument(Document):
     current_version: ClassVar[int | None] = REPORT_SCHEMA_VERSION
     stale_remedy: ClassVar[str] = (
@@ -72,7 +113,7 @@ class ReportDocument(Document):
     )
     schema_url: str = Field(default=REPORT_SCHEMA_URL, alias='$schema')
     metadata: Annotated[Metadata, AfterValidator(_with_citable_report_url)]
-    scenarios: list[Scenario]
+    scenarios: Annotated[list[Scenario], AfterValidator(checked_scenarios)]
     glossary: Glossary | None = None
     stories: list[Story] = []
 

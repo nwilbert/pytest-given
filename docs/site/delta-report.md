@@ -127,9 +127,9 @@ A value that differs on every run makes its scenario changed in every delta. Exa
 
 ## How scenarios pair
 
-A scenario pairs by its **scenario identity**: its node ID without the parametrize tail, so adding a case does not change it. With `group_parametrized=False`, each case is a *per-case scenario* and pairs by its full node ID. A scenario still unpaired then pairs by title, if exactly one unpaired scenario on each side has it. That covers a test moved to another file.
+A scenario pairs by its **scenario identity**: its `id`, which names its test without any case, so adding a case does not change it. With `group_parametrized=False`, each case is a *per-case scenario* and pairs by its case's node ID. A scenario still unpaired then pairs by title, if exactly one unpaired scenario on each side has it. That covers a test moved to another file.
 
-Anything still unpaired is listed as removed and added, such as a test renamed along with its title. Record such a rename in the [rename log](#the-rename-log). The delta JSON's `suggestions` lists the removed and added pairs that look like one rename, but never applies them.
+Anything still unpaired is listed as removed and added, such as a test renamed along with its title. Record such a rename in the [rename log](#the-rename-log). The delta JSON's `suggestions` lists the removed and added pairs that look like one rename, but never applies them. Each is shaped as the rename-log entry that would confirm it — `table`, `old`, `new` and `cases` — to copy into `given-renames.toml` as it is.
 
 Inside a paired scenario, a case whose values changed under a generated case ID, such as `2-True` to `3-True`, is likewise one case removed and one added. So is an attachment whose label changed.
 
@@ -156,7 +156,7 @@ new = "suite"
 rev = "8d41e07c2a9f4b6e1d3c5a7f9e0b2d4c6a8f1e35"  # v0.6.0
 ```
 
-- `[[scenario]]` holds scenario identities. `old` and `new` are node IDs without the `[…]` tail. For a `group_parametrized=False` scenario, that is the part all its cases share.
+- `[[scenario]]` holds scenario `id`s. `old` and `new` name the test, never a case. For a `group_parametrized=False` scenario, that is the `id` all its cases share.
 - `cases` maps old case IDs to new ones. A case it does not name keeps its case ID. One entry records a scenario's rename together with its cases.
 - `new` may be left out when `cases` is given. The identity then stays.
 - `[[term]]` holds term IDs. `Late fee` is `late-fee`.
@@ -183,7 +183,7 @@ A malformed log exits 2 and names the entry. Malformed means:
 
 - bad TOML
 - an entry without `old`, or with neither `new` nor `cases`
-- an `old` or `new` with a parametrize tail
+- an `old` or `new` that is the node ID of a case in either report
 - an unknown key or table
 
 An entry that is well formed but does not apply is not an error.

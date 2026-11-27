@@ -102,6 +102,24 @@
       ],
       "type": "object"
     },
+    "CaseIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The case's ID, as the runner shows it.",
+          "type": "string"
+        },
+        "node_id": {
+          "description": "The runner's own ID of the case, which names it by its case ID, or one the recorder builds from the scenario ID and the case ID.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "node_id"
+      ],
+      "type": "object"
+    },
     "CasePair": {
       "additionalProperties": false,
       "properties": {
@@ -457,6 +475,13 @@
         "after"
       ],
       "type": "object"
+    },
+    "EntryTable": {
+      "enum": [
+        "scenario",
+        "term"
+      ],
+      "type": "string"
     },
     "ErrorCause": {
       "additionalProperties": false,
@@ -982,6 +1007,11 @@
       "additionalProperties": false,
       "properties": {
         "id": {
+          "description": "The case's ID, as the runner shows it, unique within its table.",
+          "type": "string"
+        },
+        "node_id": {
+          "description": "The runner's own ID of the case, which names it by its case ID, or one the recorder builds from the scenario ID and the case ID.",
           "type": "string"
         },
         "values": {
@@ -1013,6 +1043,7 @@
       },
       "required": [
         "id",
+        "node_id",
         "values",
         "status",
         "error",
@@ -1116,13 +1147,32 @@
       "additionalProperties": false,
       "properties": {
         "id": {
-          "description": "The pytest node ID. A grouped parametrized scenario keeps its first case's.",
+          "description": "The test's identity, without any case. A grouped scenario's cases all share it.",
           "type": "string"
         },
         "narration": {
-          "$ref": "#/$defs/Narration"
+          "$ref": "#/$defs/Narration",
+          "description": "The title as authored, without a per-case scenario's case ID."
         },
         "module": {
+          "type": "string"
+        },
+        "case_identity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CaseIdentity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Only on a per-case scenario: the one case it narrates."
+        },
+        "slug": {
+          "default": "",
+          "description": "What `#scenario=<slug>` addresses the scenario by, unique within the report.",
+          "pattern": "^[^&=+#%\\s]+$",
           "type": "string"
         },
         "tags": {
@@ -1219,6 +1269,8 @@
         "id",
         "narration",
         "module",
+        "case_identity",
+        "slug",
         "tags",
         "status",
         "duration_ms",
@@ -1494,43 +1546,41 @@
     "Suggestion": {
       "additionalProperties": false,
       "properties": {
-        "of": {
-          "$ref": "#/$defs/SuggestionOf"
+        "table": {
+          "$ref": "#/$defs/EntryTable",
+          "description": "The rename log's table it goes in."
         },
-        "before": {
+        "old": {
+          "description": "The before side's scenario ID or term ID.",
           "type": "string"
         },
-        "after": {
-          "type": "string"
-        },
-        "scenario": {
+        "new": {
           "anyOf": [
             {
-              "$ref": "#/$defs/IdentityPair"
+              "type": "string"
             },
             {
               "type": "null"
             }
           ],
           "default": null,
-          "description": "A case suggestion's scenario."
+          "description": "The after side's, null where only case IDs changed."
+        },
+        "cases": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "A scenario entry's changed case IDs, old to new. Empty for a term.",
+          "type": "object"
         }
       },
       "required": [
-        "of",
-        "before",
-        "after",
-        "scenario"
+        "table",
+        "old",
+        "new",
+        "cases"
       ],
       "type": "object"
-    },
-    "SuggestionOf": {
-      "enum": [
-        "scenario",
-        "case",
-        "term"
-      ],
-      "type": "string"
     },
     "TermDelta": {
       "additionalProperties": false,

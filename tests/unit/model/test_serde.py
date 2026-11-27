@@ -6,6 +6,7 @@ from pytest_given.model import (
     Attachment,
     AttachmentRef,
     CapturedStep,
+    CaseId,
     Clause,
     Definition,
     ErrorInfo,
@@ -146,6 +147,7 @@ def test_scenario_with_source_and_no_steps() -> None:
                     'id': 'tests/t.py::test_x',
                     'narration': {'text': 'S', 'parts': []},
                     'module': 'm',
+                    'slug': 'tests/t.py::test_x',
                     'tags': ['smoke'],
                     'status': 'passed',
                     'duration_ms': 5,
@@ -174,6 +176,7 @@ def test_an_xfailed_scenario_round_trips_with_its_reason() -> None:
             id=NodeId('t.py::test_x'),
             narration=Narration(text='x'),
             module='t',
+            slug='t.py::test_x',
             status='xfailed',
             reason='not implemented yet',
         )
@@ -191,6 +194,7 @@ def test_scenario_source_optional_defaults_to_none() -> None:
                     'id': 'i',
                     'narration': {'text': 'n', 'parts': []},
                     'module': 'm',
+                    'slug': 'i',
                     'tags': [],
                     'status': 'passed',
                     'duration_ms': 0,
@@ -246,6 +250,7 @@ def test_parameter_table_round_trips() -> None:
                     'id': 'i',
                     'narration': {'text': 'n', 'parts': []},
                     'module': 'm',
+                    'slug': 'i',
                     'tags': [],
                     'status': 'passed',
                     'duration_ms': 0,
@@ -258,14 +263,16 @@ def test_parameter_table_round_trips() -> None:
                         ],
                         'cases': [
                             {
-                                'id': 't.py::test_x[1]',
+                                'id': '1',
+                                'node_id': 't.py::test_x[1]',
                                 'values': [1, False],
                                 'custom_id': False,
                                 'status': 'passed',
                                 'error': None,
                             },
                             {
-                                'id': 't.py::test_x[2]',
+                                'id': '2',
+                                'node_id': 't.py::test_x[2]',
                                 'values': [2, True],
                                 'custom_id': False,
                                 'status': 'failed',
@@ -286,10 +293,15 @@ def test_parameter_table_round_trips() -> None:
     assert [c.name for c in pt.columns] == ['euros', 'expect']
     assert pt.cases == [
         ParameterCase(
-            id=NodeId('t.py::test_x[1]'), values=[1, False], status='passed', error=None
+            id=CaseId('1'),
+            node_id=NodeId('t.py::test_x[1]'),
+            values=[1, False],
+            status='passed',
+            error=None,
         ),
         ParameterCase(
-            id=NodeId('t.py::test_x[2]'),
+            id=CaseId('2'),
+            node_id=NodeId('t.py::test_x[2]'),
             values=[2, True],
             status='failed',
             error=ErrorInfo(message='boom'),
@@ -306,6 +318,7 @@ def test_error_info_with_frames_round_trips() -> None:
                     'id': 'i',
                     'narration': {'text': 'n', 'parts': []},
                     'module': 'm',
+                    'slug': 'i',
                     'tags': [],
                     'status': 'failed',
                     'duration_ms': 0,
@@ -363,6 +376,7 @@ def test_narration_literal_part() -> None:
                         'parts': [{'value': 'hello'}],
                     },
                     'module': 'm',
+                    'slug': 'i',
                     'tags': [],
                     'status': 'passed',
                     'duration_ms': 0,
@@ -396,6 +410,7 @@ def test_narration_value_part() -> None:
                         ],
                     },
                     'module': 'm',
+                    'slug': 'i',
                     'tags': [],
                     'status': 'passed',
                     'duration_ms': 0,
@@ -436,6 +451,7 @@ def test_narration_placeholder_part() -> None:
                         ],
                     },
                     'module': 'm',
+                    'slug': 'i',
                     'tags': [],
                     'status': 'passed',
                     'duration_ms': 0,
@@ -491,6 +507,7 @@ def test_round_trip_via_to_dict() -> None:
                     ),
                 ),
                 module='m',
+                slug='i',
                 tags=['t'],
                 status='passed',
                 duration_ms=12,
@@ -549,12 +566,17 @@ def test_report_from_dict_rejects_an_out_of_range_literal(mutate, expected) -> N
 def test_a_hand_edited_string_bool_reads_by_its_meaning() -> None:
     table = ParameterTable(
         columns=[ParameterColumn(id='a', name='a', kind='param')],
-        cases=[ParameterCase(id=NodeId('t.py::t[1]'), values=[1], custom_id=True)],
+        cases=[
+            ParameterCase(
+                id=CaseId('1'), node_id=NodeId('t.py::t[1]'), values=[1], custom_id=True
+            )
+        ],
     )
     scenario = Scenario(
         id=NodeId('t.py::t'),
         narration=Narration(text='x'),
         module='m',
+        slug='t.py::t',
         parameters=table,
     )
     payload = report_to_dict(ReportData(metadata=_meta(), scenarios=[scenario]))
@@ -602,7 +624,7 @@ def test_narration_term_ref_round_trips():
             ),
         ),
     )
-    scn = Scenario(id=NodeId('n'), narration=narration, module='m')
+    scn = Scenario(id=NodeId('n'), narration=narration, module='m', slug='n')
     report = ReportData(metadata=_meta(), scenarios=[scn])
     rt = _round_trip(report)
     assert rt.scenarios[0].narration.parts == narration.parts
@@ -624,6 +646,7 @@ def test_scenario_story_ids_and_pins_round_trip():
         id=NodeId('n'),
         narration=Narration(text='x'),
         module='m',
+        slug='n',
         story_ids=(StoryId('book'),),
         pins=pins,
     )
@@ -641,7 +664,12 @@ def test_not_pinned_and_pinned_to_nothing_round_trip_apart():
         Step(phase='given', narration=Narration(text='opted out'), pins=()),
     ]
     scn = Scenario(
-        id=NodeId('n'), narration=Narration(text='x'), module='m', steps=steps, pins=()
+        id=NodeId('n'),
+        narration=Narration(text='x'),
+        module='m',
+        slug='n',
+        steps=steps,
+        pins=(),
     )
     data = report_to_dict(ReportData(metadata=_meta(), scenarios=[scn]))
     assert [step['pins'] for step in data['scenarios'][0]['steps']] == [None, []]
@@ -668,6 +696,7 @@ def test_step_pins_round_trip():
         id=NodeId('n'),
         narration=Narration(text='x'),
         module='m',
+        slug='n',
         steps=[
             Step(
                 phase='given',
@@ -836,7 +865,8 @@ def test_round_trip_preserves_column_kinds_and_cell_shapes() -> None:
         ],
         cases=[
             ParameterCase(
-                id=NodeId('t.py::test_x[3]'),
+                id=CaseId('3'),
+                node_id=NodeId('t.py::test_x[3]'),
                 values=[
                     200,
                     '2.0',
@@ -847,7 +877,8 @@ def test_round_trip_preserves_column_kinds_and_cell_shapes() -> None:
                 status='passed',
             ),
             ParameterCase(
-                id=NodeId('t.py::test_x[4]'),
+                id=CaseId('4'),
+                node_id=NodeId('t.py::test_x[4]'),
                 values=[350, None, None],
                 status='skipped',
                 custom_id=True,
@@ -858,6 +889,7 @@ def test_round_trip_preserves_column_kinds_and_cell_shapes() -> None:
         id=NodeId('t.py::test_brew'),
         narration=Narration(text='brew'),
         module='m',
+        slug='t.py::test_brew',
         parameters=table,
     )
     restored = _restored(scenario)
@@ -877,6 +909,7 @@ def test_round_trip_preserves_attachment_ref_and_inline_attachment() -> None:
         id=NodeId('t.py::test_brew'),
         narration=Narration(text='brew'),
         module='m',
+        slug='t.py::test_brew',
         steps=[step],
     )
     restored = _restored(scenario)
@@ -891,7 +924,7 @@ def test_round_trip_preserves_placeholder_column_id() -> None:
             NarrationPlaceholder(name='price', column_id='derived:0'),
         ),
     )
-    scenario = Scenario(id=NodeId('t.py::t'), narration=narration, module='m')
+    scenario = Scenario(id=NodeId('t.py::t'), narration=narration, module='m', slug='t')
     restored = _restored(scenario)
     assert restored.narration.parts[1] == narration.parts[1]
 

@@ -455,3 +455,25 @@ def test_a_worker_hit_by_ctrl_c_keeps_the_capture_it_sent(pytester, previous_rep
     pytester.runpytest('--given-json=report.json', plugins=[controller])
     report = json.loads(previous_report.read_text(encoding='utf-8'))
     assert report['scenarios'] == []
+
+
+def test_slugs_are_unique_across_workers(pytester):
+    """loadfile puts each file on its own worker, which sees only its own
+    scenarios, so slugs are made unique once the main process merged them."""
+    test_file = textwrap.dedent(
+        """
+        from pytest_given import scenario, given
+
+        @scenario('Pay')
+        def test_pay():
+            with given('a till'):
+                pass
+        """
+    )
+    pytester.makepyfile(**{'a/test_x.py': test_file, 'b/test_x.py': test_file})
+    for package in ('a', 'b'):
+        (pytester.path / package / '__init__.py').write_text('')
+    result = pytester.runpytest('-n', '2', '--given-json=report.json')
+    result.assert_outcomes(passed=2)
+    data = json.loads((pytester.path / 'report.json').read_text())
+    assert sorted(s['slug'] for s in data['scenarios']) == ['a/x/pay', 'b/x/pay']

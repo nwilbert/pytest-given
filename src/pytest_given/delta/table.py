@@ -5,15 +5,14 @@ from collections.abc import Callable, Hashable, Mapping, Sequence
 
 from ..model import (
     Attachment,
+    CaseId,
     CellValue,
     ColumnId,
     ColumnKind,
-    NodeId,
     ParameterCase,
     ParameterColumn,
     ParameterTable,
     ParamValue,
-    case_id,
 )
 from .attachments import line_diff
 from .order import interleaved
@@ -74,7 +73,7 @@ class _Alignment:
         self.after_cells = {case.id: cells_of(after, case) for case in after.cases}
         # Each pairing runs from the before ID to the after ID and how it paired.
         self.columns: dict[ColumnId, tuple[ColumnId, ColumnPairing]] = {}
-        self.cases: dict[NodeId, tuple[NodeId, CasePairing]] = {}
+        self.cases: dict[CaseId, tuple[CaseId, CasePairing]] = {}
 
     def pair_columns_by_name(self) -> None:
         for before_column, after_column in _unique_matches(
@@ -170,8 +169,8 @@ class _Alignment:
 
     def _case_pair(
         self,
-        before_id: NodeId | None,
-        after_id: NodeId | None,
+        before_id: CaseId | None,
+        after_id: CaseId | None,
         before_of: dict[ColumnId, ColumnId],
     ) -> CasePair:
         if before_id is None or after_id is None:
@@ -193,7 +192,7 @@ class _Alignment:
                 before_case, after_case, before_of
             ),
             id_changed=(before_case.custom_id or after_case.custom_id)
-            and case_id(before_id) != case_id(after_id),
+            and before_id != after_id,
             status_changed=before_case.status != after_case.status,
         )
 
@@ -222,7 +221,7 @@ class _Alignment:
         return tuple(changed)
 
     def _rewritten_id(self, case: ParameterCase) -> str | None:
-        return self.case_renames.get(case_id(case.id))
+        return self.case_renames.get(case.id)
 
     def _agree_in_paired_cases(
         self, before_column: ParameterColumn, after_column: ParameterColumn
@@ -271,11 +270,11 @@ def _name_and_kind(column: ParameterColumn) -> tuple[str, ColumnKind]:
 
 
 def _generated_id(case: ParameterCase) -> str:
-    return case_id(case.id)
+    return case.id
 
 
 def _custom_id(case: ParameterCase) -> str | None:
-    return case_id(case.id) if case.custom_id else None
+    return case.id if case.custom_id else None
 
 
 def _cell_key(value: CellValue) -> CellKey:

@@ -20,8 +20,10 @@ from pytest_given.model import (
     Step,
     TermId,
     narration_text,
+    shown_title,
 )
 from tests.ubiquitous_language import pg
+from tests.unit.grouping.cases import captured
 
 
 def _opted_out_group(
@@ -42,7 +44,7 @@ def _opted_out_group(
     cases = [v if isinstance(v, tuple) else (v,) for v in values]
     ids = [NodeId('t::x[{}]'.format('-'.join(str(v) for v in case))) for case in cases]
     scenarios = [
-        Scenario(
+        captured(
             id=node_id,
             narration=narration_from(name),
             module='m',
@@ -65,7 +67,7 @@ def test_a_phrased_title_renders_each_cases_own_phrase() -> None:
         names=('pinned',),
     )
     result = group_parametrized(scenarios, param_info)
-    assert [s.narration.text for s in result] == [
+    assert [shown_title(s).text for s in result] == [
         'it is pinned [True]',
         'it is not [False]',
     ]
@@ -91,7 +93,7 @@ def test_a_phrased_template_refuses_a_non_boolean_case_by_location(
         group_parametrized(located, param_info)
     message = str(excinfo.value)
     assert '{pinned:is pinned|is not}' in message
-    assert "'x'" in message
+    assert "'t::x'" in message
     assert 'case [None] binds it to NoneType' in message
     assert 't.py:12' in message
     assert 'bind it to a local' not in message
@@ -109,7 +111,7 @@ def test_str_name_takes_the_parametrize_id() -> None:
 
     result = group_parametrized(scenarios, param_info)
 
-    assert [s.narration.text for s in result] == [
+    assert [shown_title(s).text for s in result] == [
         'Brew coffee [200]',
         'Brew coffee [300]',
     ]
@@ -120,7 +122,7 @@ def test_template_name_substitutes_this_case_values() -> None:
 
     result = group_parametrized(scenarios, param_info)
 
-    assert [s.narration.text for s in result] == [
+    assert [shown_title(s).text for s in result] == [
         'Brew 200 ml [200]',
         'Brew 300 ml [300]',
     ]
@@ -165,7 +167,7 @@ def test_every_title_carries_its_parametrize_id() -> None:
 
     result = group_parametrized(scenarios, param_info)
 
-    assert [s.narration.text for s in result] == [
+    assert [shown_title(s).text for s in result] == [
         'Brew 200 ml [200-oat]',
         'Brew 200 ml [200-soy]',
     ]
@@ -185,7 +187,7 @@ def test_suffixed_glossary_name_keeps_its_term_ref_and_carries_the_suffix() -> N
     )
     scenarios, param_info = _opted_out_group(name, values=(200,), statuses=('passed',))
 
-    narration = group_parametrized(scenarios, param_info)[0].narration
+    narration = shown_title(group_parametrized(scenarios, param_info)[0])
 
     assert narration.text == 'Barista brews [200]'
     assert isinstance(narration.parts[0], NarrationTermRef)
@@ -193,13 +195,14 @@ def test_suffixed_glossary_name_keeps_its_term_ref_and_carries_the_suffix() -> N
 
 
 @scenario(
-    t'A per-case {pg["Scenario title"].l} ends with its {pg["Case ID"].l} as a value',
-    tags=['parametrization'],
+    t'A per-case {pg["Scenario title"].l} is recorded as authored, and its '
+    t'{pg["Case ID"].l} is appended wherever the title shows',
+    tags=['parametrization', 'spec/language-neutral-schema'],
 )
-def test_a_plain_string_title_carries_its_case_id_as_a_value() -> None:
-    """The id is generated from values, not written as prose, so no span is
-    read in it — and the title becomes a literal part, so title and id are
-    never read as one string."""
+def test_a_per_case_title_is_authored_and_shown_with_its_case_id() -> None:
+    """The case ID is a field of its own, so no reader cuts it out of a title.
+    It is generated from values, not written as prose, so no span is read in
+    it."""
     with given(
         t'a {pg["Parametrized scenario"].l} titled "Split" that declines the '
         t'{pg["Group"]("grouping")}, with the case ID a*b*c'
@@ -208,13 +211,16 @@ def test_a_plain_string_title_carries_its_case_id_as_a_value() -> None:
             'Split', values=('a*b*c',), statuses=('passed',)
         )
     with when(t'its {pg["Case"].l} becomes a {pg["Scenario"].l} of its own'):
-        narration = group_parametrized(scenarios, param_info)[0].narration
-    with then('the title reads "Split [a*b*c]"'):
-        assert narration.text == 'Split [a*b*c]'
+        [per_case] = group_parametrized(scenarios, param_info)
+    with then('its title is recorded as "Split", and its case ID as a*b*c'):
+        assert per_case.narration.text == 'Split'
+        assert per_case.case_identity is not None
+        assert per_case.case_identity.id == 'a*b*c'
     with then(
-        'the case ID is a value part, and its asterisks are not read as emphasis'
+        'the title shows as "Split [a*b*c]", the case ID a value part whose '
+        'asterisks are not read as emphasis'
     ):
-        assert narration.parts == (
+        assert shown_title(per_case).parts == (
             NarrationLiteral(value='Split'),
             NarrationLiteral(value=' ['),
             NarrationValue(rendered='a*b*c', expression=''),
@@ -227,7 +233,7 @@ def test_a_template_title_ends_with_its_case_id_as_a_value() -> None:
         Template('Brew {cup_size} ml'), values=(200,), statuses=('passed',)
     )
 
-    narration = group_parametrized(scenarios, param_info)[0].narration
+    narration = shown_title(group_parametrized(scenarios, param_info)[0])
 
     assert narration.text == 'Brew 200 ml [200]'
     assert narration.parts[-3:] == (
@@ -246,7 +252,7 @@ def test_substitution_applies_format_spec_and_conversion() -> None:
 
     result = group_parametrized(scenarios, param_info)
 
-    assert result[0].narration.text == 'Brew 007 ml [7]'
+    assert shown_title(result[0]).text == 'Brew 007 ml [7]'
 
 
 def test_failed_and_skipped_cases_are_emitted_with_their_own_outcome() -> None:

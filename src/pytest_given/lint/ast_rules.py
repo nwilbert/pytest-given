@@ -16,6 +16,7 @@ from ..model import (
     Phase,
     SourceLocation,
     StepPath,
+    scenario_identity,
     walk_steps,
 )
 from .catalog import (
@@ -377,7 +378,7 @@ def _anchored_finding(
 ) -> RawLintFinding:
     return RawLintFinding(
         rule=rule,
-        subject=scan.scenario.id,
+        subject=scenario_identity(scan.scenario),
         location=resolved.source,
         message=text,
     )

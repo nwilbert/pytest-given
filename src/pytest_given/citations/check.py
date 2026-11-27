@@ -13,11 +13,11 @@ from urllib.parse import SplitResult, unquote, urlsplit
 
 from ..markdown import Span
 from ..model import (
-    NodeId,
     PytestGivenError,
     ReportData,
     ReportUrl,
-    node_base,
+    ScenarioIdentity,
+    scenario_identity,
 )
 from ..report import CITATION_GLYPH, STATUS_GLYPH, Target, write_all_or_none
 from .details import LooseDetails, scan_details
@@ -182,7 +182,7 @@ class _Covering:
 
     def __init__(self, resolver: TargetResolver, covering: Sequence[str]) -> None:
         self._index = resolver.index
-        self._ids: set[NodeId] = set()
+        self._ids: set[ScenarioIdentity] = set()
         for node_id in covering:
             target = Target('scenario', node_id)
             resolved = resolver.resolve(target)
@@ -191,8 +191,8 @@ class _Covering:
             scenarios = (
                 [
                     scenario
-                    for cited, scenario in self._index.scenarios.items()
-                    if node_base(cited) == node_id
+                    for scenario in self._index.scenarios.values()
+                    if scenario.id == node_id
                 ]
                 if resolved is None
                 else self._index.counted(resolved)
@@ -206,7 +206,7 @@ class _Covering:
                         ]
                     )
                 )
-            self._ids.update(scenario.id for scenario in scenarios)
+            self._ids.update(scenario_identity(scenario) for scenario in scenarios)
         # A document links the same few tags, stories and terms, again and again.
         self._covers: dict[Target, bool] = {}
 
@@ -215,7 +215,8 @@ class _Covering:
             return True
         if resolved not in self._covers:
             self._covers[resolved] = any(
-                scenario.id in self._ids for scenario in self._index.counted(resolved)
+                scenario_identity(scenario) in self._ids
+                for scenario in self._index.counted(resolved)
             )
         return self._covers[resolved]
 

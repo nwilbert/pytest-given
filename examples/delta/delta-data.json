@@ -1,7 +1,7 @@
 {
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/delta-v1.schema.json",
   "metadata": {
-    "timestamp": "2026-11-21T21:21:17.056158+00:00",
+    "timestamp": "2026-11-27T11:32:57.903619+00:00",
     "tools": [
       {
         "role": "builder",
@@ -13,7 +13,7 @@
     "before": {
       "metadata": {
         "project": "delta-example",
-        "timestamp": "2026-11-21T21:21:16.144497+00:00",
+        "timestamp": "2026-11-27T11:32:57.400316+00:00",
         "tools": [
           {
             "role": "language",
@@ -46,7 +46,7 @@
     "after": {
       "metadata": {
         "project": "delta-example",
-        "timestamp": "2026-11-21T21:21:16.698194+00:00",
+        "timestamp": "2026-11-27T11:32:57.697745+00:00",
         "tools": [
           {
             "role": "language",
@@ -89,6 +89,8 @@
           "parts": []
         },
         "module": "test_delta_booking",
+        "case_identity": null,
+        "slug": "delta_booking/check_in",
         "tags": [
           "front-desk"
         ],
@@ -175,6 +177,8 @@
           "parts": []
         },
         "module": "test_delta_booking",
+        "case_identity": null,
+        "slug": "delta_booking/check_in",
         "tags": [
           "front-desk"
         ],
@@ -367,6 +371,8 @@
           "parts": []
         },
         "module": "test_delta_booking",
+        "case_identity": null,
+        "slug": "delta_booking/cancel_booking",
         "tags": [
           "cancellation",
           "legacy"
@@ -493,6 +499,8 @@
           "parts": []
         },
         "module": "test_delta_booking",
+        "case_identity": null,
+        "slug": "delta_booking/cancel_booking",
         "tags": [
           "cancellation",
           "refund"
@@ -682,6 +690,8 @@
           "parts": []
         },
         "module": "test_delta_booking",
+        "case_identity": null,
+        "slug": "delta_booking/walk_in",
         "tags": [
           "front-desk"
         ],
@@ -784,6 +794,8 @@
           "parts": []
         },
         "module": "test_delta_booking",
+        "case_identity": null,
+        "slug": "delta_booking/walk_in_booking",
         "tags": [
           "front-desk"
         ],
@@ -1067,6 +1079,8 @@
           "parts": []
         },
         "module": "test_delta_booking",
+        "case_identity": null,
+        "slug": "delta_booking/late_checkout",
         "tags": [],
         "status": "passed",
         "duration_ms": 0,
@@ -1160,6 +1174,8 @@
           "parts": []
         },
         "module": "test_delta_booking",
+        "case_identity": null,
+        "slug": "delta_booking/loyalty_discount",
         "tags": [],
         "status": "passed",
         "duration_ms": 0,
@@ -1242,17 +1258,19 @@
     {
       "change": "changed",
       "before": {
-        "id": "test_delta_booking.py::test_payment_declined[credit-card]",
+        "id": "test_delta_booking.py::test_payment_declined",
         "narration": {
           "text": "A declined payment leaves the booking pending",
           "parts": []
         },
         "module": "test_delta_booking",
+        "case_identity": null,
+        "slug": "delta_booking/payment_declined",
         "tags": [
           "error-handling"
         ],
         "status": "xfailed",
-        "duration_ms": 50,
+        "duration_ms": 13,
         "steps": [
           {
             "phase": "given",
@@ -1411,7 +1429,8 @@
           ],
           "cases": [
             {
-              "id": "test_delta_booking.py::test_payment_declined[credit-card]",
+              "id": "credit-card",
+              "node_id": "test_delta_booking.py::test_payment_declined[credit-card]",
               "values": [
                 {
                   "label": "booking",
@@ -1428,7 +1447,8 @@
               "custom_id": true
             },
             {
-              "id": "test_delta_booking.py::test_payment_declined[debit-card]",
+              "id": "debit-card",
+              "node_id": "test_delta_booking.py::test_payment_declined[debit-card]",
               "values": [
                 {
                   "label": "booking",
@@ -1445,7 +1465,8 @@
               "custom_id": true
             },
             {
-              "id": "test_delta_booking.py::test_payment_declined[bank-transfer]",
+              "id": "bank-transfer",
+              "node_id": "test_delta_booking.py::test_payment_declined[bank-transfer]",
               "values": [
                 {
                   "label": "booking",
@@ -1462,7 +1483,8 @@
               "custom_id": true
             },
             {
-              "id": "test_delta_booking.py::test_payment_declined[gift-card]",
+              "id": "gift-card",
+              "node_id": "test_delta_booking.py::test_payment_declined[gift-card]",
               "values": [
                 null,
                 "gift card",
@@ -1506,17 +1528,19 @@
         "pins": null
       },
       "after": {
-        "id": "test_delta_booking.py::test_payment_declined[credit]",
+        "id": "test_delta_booking.py::test_payment_declined",
         "narration": {
           "text": "A declined payment leaves the booking pending",
           "parts": []
         },
         "module": "test_delta_booking",
+        "case_identity": null,
+        "slug": "delta_booking/payment_declined",
         "tags": [
           "error-handling"
         ],
         "status": "failed",
-        "duration_ms": 47,
+        "duration_ms": 13,
         "steps": [
           {
             "phase": "given",
@@ -1675,7 +1699,8 @@
           ],
           "cases": [
             {
-              "id": "test_delta_booking.py::test_payment_declined[credit]",
+              "id": "credit",
+              "node_id": "test_delta_booking.py::test_payment_declined[credit]",
               "values": [
                 {
                   "label": "booking",
@@ -1692,7 +1717,8 @@
               "custom_id": true
             },
             {
-              "id": "test_delta_booking.py::test_payment_declined[debit-card]",
+              "id": "debit-card",
+              "node_id": "test_delta_booking.py::test_payment_declined[debit-card]",
               "values": [
                 {
                   "label": "booking",
@@ -1709,7 +1735,8 @@
               "custom_id": true
             },
             {
-              "id": "test_delta_booking.py::test_payment_declined[gift-card]",
+              "id": "gift-card",
+              "node_id": "test_delta_booking.py::test_payment_declined[gift-card]",
               "values": [
                 null,
                 "gift card",
@@ -1742,7 +1769,8 @@
               "custom_id": true
             },
             {
-              "id": "test_delta_booking.py::test_payment_declined[voucher]",
+              "id": "voucher",
+              "node_id": "test_delta_booking.py::test_payment_declined[voucher]",
               "values": [
                 {
                   "label": "booking",
@@ -1987,8 +2015,8 @@
         ],
         "cases": [
           {
-            "before": "test_delta_booking.py::test_payment_declined[credit-card]",
-            "after": "test_delta_booking.py::test_payment_declined[credit]",
+            "before": "credit-card",
+            "after": "credit",
             "paired_by": "rename-log",
             "changed_cells": [],
             "changed_attachments": [],
@@ -1996,8 +2024,8 @@
             "status_changed": false
           },
           {
-            "before": "test_delta_booking.py::test_payment_declined[debit-card]",
-            "after": "test_delta_booking.py::test_payment_declined[debit-card]",
+            "before": "debit-card",
+            "after": "debit-card",
             "paired_by": "case-id",
             "changed_cells": [
               "amount"
@@ -2047,7 +2075,7 @@
             "status_changed": false
           },
           {
-            "before": "test_delta_booking.py::test_payment_declined[bank-transfer]",
+            "before": "bank-transfer",
             "after": null,
             "paired_by": null,
             "changed_cells": [],
@@ -2056,8 +2084,8 @@
             "status_changed": false
           },
           {
-            "before": "test_delta_booking.py::test_payment_declined[gift-card]",
-            "after": "test_delta_booking.py::test_payment_declined[gift-card]",
+            "before": "gift-card",
+            "after": "gift-card",
             "paired_by": "case-id",
             "changed_cells": [],
             "changed_attachments": [],
@@ -2066,7 +2094,7 @@
           },
           {
             "before": null,
-            "after": "test_delta_booking.py::test_payment_declined[voucher]",
+            "after": "voucher",
             "paired_by": null,
             "changed_cells": [],
             "changed_attachments": [],

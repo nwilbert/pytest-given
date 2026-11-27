@@ -13,6 +13,7 @@ from pytest_given.model import (
     ReportData,
     SourceLocation,
     Tool,
+    scenario_identity,
 )
 from pytest_given.report.delta import sinks as delta_sinks
 from pytest_given.report.delta.html_renderer import (
@@ -126,14 +127,16 @@ def test_hostile_titles_and_case_ids_survive_the_json_and_are_escaped_in_the_htm
     reread = delta_from_dict(json.loads(json_path.read_text(encoding='utf-8')))
     [listed] = reread.scenarios
     assert listed.after is not None
-    assert listed.after.id == hostile_id
+    assert scenario_identity(listed.after) == hostile_id
     assert listed.after.narration == delta.scenarios[0].after.narration
     html = html_path.read_text(encoding='utf-8')
     # The search text in the page's data blob is script data, not markup.
     markup = html[: html.index('window.__REPORT_DATA__')]
     assert '<b>' not in markup
     assert '&lt;b&gt;' in markup
-    assert embedded_app_data(html)['scenarios'][0]['search_text'] == '<b>"x"</b>'
+    assert embedded_app_data(html)['scenarios'][0]['search_text'] == (
+        '<b>"x"</b> [a]::-é]'
+    )
 
 
 def test_a_title_renders_its_term_refs_and_placeholders_against_its_own_side() -> None:

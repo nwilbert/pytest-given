@@ -2,8 +2,9 @@
 // The report's Alpine component with a Change filter beside the Status one,
 // on each tab, and a Changed in filter under it on the Scenarios tab. Loaded
 // after app.js, whose helpers it reuses; `__REPORT_DATA__` here holds one
-// entry per listed scenario, keyed by its slug, since a removed and an added
-// scenario can share a node ID, and one per term card, keyed likewise.
+// entry per listed scenario, keyed by its fragment (`removed=<before slug>`,
+// or `scenario=<after slug>`), since a removed and an added scenario can share
+// a slug, and one per term card, keyed by its card key.
 function deltaApp() {
   const data = window.__REPORT_DATA__;
   const base = reportApp();
@@ -89,6 +90,17 @@ function deltaApp() {
       }
       alignSides();
       scrollTogether();
+    },
+    // A removed scenario is `#removed=` its before slug, any other
+    // `#scenario=` its after slug.
+    _scenarioTarget(params) {
+      for (const key of ['removed', 'scenario']) {
+        const value = params.get(key);
+        if (!value) continue;
+        const id = key + '=' + value;
+        return { value, id: data.scenarios.some(s => s.id === id) ? id : null };
+      }
+      return null;
     },
     _readFacets(params, keep) {
       base._readFacets.call(this, params, keep);

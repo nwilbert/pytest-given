@@ -8,6 +8,7 @@ from pytest_given import attach, given, scenario, then, when
 from pytest_given.model import (
     Attachment,
     AttachmentRef,
+    CaseId,
     Definition,
     ErrorInfo,
     GlossaryTerm,
@@ -165,11 +166,11 @@ def test_no_tags_omits_the_separator() -> None:
     ('with_lines', 'anchor'),
     [(True, 'tests/t.py:42::test_slug'), (False, 'tests/t.py::test_slug')],
 )
-def test_source_drops_parametrize_suffix_and_splices_line_on_request(
+def test_source_is_the_id_with_the_line_spliced_in_on_request(
     with_lines: bool, anchor: str
 ) -> None:
     scn = Scenario(
-        id='tests/t.py::test_slug[Guest-guest]',
+        id='tests/t.py::test_slug',
         narration=Narration(text='Slug'),
         module='tests/t.py',
         source=SourceLocation(relpath='tests/t.py', line=42),
@@ -177,15 +178,28 @@ def test_source_drops_parametrize_suffix_and_splices_line_on_request(
     )
     md = render_md(_report(scn), with_lines=with_lines)
     assert f'`{anchor}`\n' in md
-    assert 'Guest-guest' not in md
+
+
+def test_a_source_in_another_file_precedes_the_id() -> None:
+    """An inherited test's source is its base class's file, which no part of
+    the `id` names, so the pointer cannot splice its line in."""
+    scn = Scenario(
+        id='tests/t.py::Sub::test_x',
+        narration=Narration(text='Inherited'),
+        module='tests.t',
+        source=SourceLocation(relpath='tests/base.py', line=3),
+        steps=[Step(phase='when', narration=Narration(text='act'))],
+    )
+    md = render_md(_report(scn), with_lines=True)
+    assert '`tests/base.py:3 tests/t.py::Sub::test_x`\n' in md
 
 
 @pytest.mark.parametrize('with_lines', [True, False])
-def test_source_without_location_still_drops_parametrize_suffix(
+def test_source_without_location_is_the_id(
     with_lines: bool,
 ) -> None:
     scn = Scenario(
-        id='tests/t.py::test_slug[case]',
+        id='tests/t.py::test_slug',
         narration=Narration(text='Slug'),
         module='tests/t.py',
         steps=[Step(phase='when', narration=Narration(text='act'))],
@@ -260,7 +274,12 @@ def test_single_case_heading_says_one_case_not_one_cases() -> None:
         parameters=ParameterTable(
             columns=[ParameterColumn(id='euros', name='euros', kind='param')],
             cases=[
-                ParameterCase(id=NodeId('t.py::test_x[1]'), values=[1], status='passed')
+                ParameterCase(
+                    id=CaseId('1'),
+                    node_id=NodeId('t.py::test_x[1]'),
+                    values=[1],
+                    status='passed',
+                )
             ],
         ),
     )
@@ -288,10 +307,16 @@ def test_parametrized_scenario_renders_table() -> None:
                 ],
                 cases=[
                     ParameterCase(
-                        id=NodeId('t.py::test_x[2]'), values=[1, False], status='passed'
+                        id=CaseId('2'),
+                        node_id=NodeId('t.py::test_x[2]'),
+                        values=[1, False],
+                        status='passed',
                     ),
                     ParameterCase(
-                        id=NodeId('t.py::test_x[3]'), values=[2, True], status='passed'
+                        id=CaseId('3'),
+                        node_id=NodeId('t.py::test_x[3]'),
+                        values=[2, True],
+                        status='passed',
                     ),
                 ],
             ),
@@ -334,10 +359,16 @@ def test_param_table_shows_status_column_only_when_case_statuses_differ(
             columns=[ParameterColumn(id='coin', name='coin', kind='param')],
             cases=[
                 ParameterCase(
-                    id=NodeId('t.py::test_x[4]'), values=['euro'], status=first_status
+                    id=CaseId('4'),
+                    node_id=NodeId('t.py::test_x[4]'),
+                    values=['euro'],
+                    status=first_status,
                 ),
                 ParameterCase(
-                    id=NodeId('t.py::test_x[5]'), values=['token'], status=second_status
+                    id=CaseId('5'),
+                    node_id=NodeId('t.py::test_x[5]'),
+                    values=['token'],
+                    status=second_status,
                 ),
             ],
         )
@@ -506,10 +537,14 @@ def test_failing_case_renders_its_error_below_the_table() -> None:
             columns=[ParameterColumn(id='coin', name='coin', kind='param')],
             cases=[
                 ParameterCase(
-                    id=NodeId('t.py::test_x[6]'), values=['euro'], status='passed'
+                    id=CaseId('6'),
+                    node_id=NodeId('t.py::test_x[6]'),
+                    values=['euro'],
+                    status='passed',
                 ),
                 ParameterCase(
-                    id=NodeId('t.py::test_x[7]'),
+                    id=CaseId('7'),
+                    node_id=NodeId('t.py::test_x[7]'),
                     values=['token'],
                     status='failed',
                     error=ErrorInfo(
@@ -547,7 +582,10 @@ def test_param_table_escapes_pipe_in_value() -> None:
             columns=[ParameterColumn(id='label', name='label', kind='param')],
             cases=[
                 ParameterCase(
-                    id=NodeId('t.py::test_x[8]'), values=['a|b'], status='passed'
+                    id=CaseId('8'),
+                    node_id=NodeId('t.py::test_x[8]'),
+                    values=['a|b'],
+                    status='passed',
                 )
             ],
         ),
@@ -567,7 +605,10 @@ def test_param_table_escapes_newline_in_value() -> None:
             columns=[ParameterColumn(id='label', name='label', kind='param')],
             cases=[
                 ParameterCase(
-                    id=NodeId('t.py::test_x[9]'), values=['a\nb'], status='passed'
+                    id=CaseId('9'),
+                    node_id=NodeId('t.py::test_x[9]'),
+                    values=['a\nb'],
+                    status='passed',
                 )
             ],
         ),
@@ -592,7 +633,10 @@ def test_param_table_renders_none_value_as_text_not_blank() -> None:
             columns=[ParameterColumn(id='label', name='label', kind='param')],
             cases=[
                 ParameterCase(
-                    id=NodeId('t.py::test_x[10]'), values=[None], status='passed'
+                    id=CaseId('10'),
+                    node_id=NodeId('t.py::test_x[10]'),
+                    values=[None],
+                    status='passed',
                 )
             ],
         ),
@@ -646,10 +690,14 @@ def test_a_grouped_xfailed_scenario_keeps_its_case_count_and_labels_the_case() -
             columns=[ParameterColumn(id='coin', name='coin', kind='param')],
             cases=[
                 ParameterCase(
-                    id=NodeId('t.py::test_x[11]'), values=['euro'], status='passed'
+                    id=CaseId('11'),
+                    node_id=NodeId('t.py::test_x[11]'),
+                    values=['euro'],
+                    status='passed',
                 ),
                 ParameterCase(
-                    id=NodeId('t.py::test_x[12]'),
+                    id=CaseId('12'),
+                    node_id=NodeId('t.py::test_x[12]'),
                     values=['token'],
                     status='xfailed',
                     error=ErrorInfo(message='tokens are planned'),
@@ -680,7 +728,8 @@ def _attachment_table(*, short: str | None, long: str | None) -> ParameterTable:
         ],
         cases=[
             ParameterCase(
-                id=NodeId('t.py::test_x[13]'),
+                id=CaseId('13'),
+                node_id=NodeId('t.py::test_x[13]'),
                 values=[350, Attachment(label='state', content=content)],
                 status='passed',
             ),
@@ -776,7 +825,8 @@ def test_a_block_key_leaves_out_a_param_value_too_long_to_inline() -> None:
         ],
         cases=[
             ParameterCase(
-                id=NodeId('t.py::test_x[14]'),
+                id=CaseId('14'),
+                node_id=NodeId('t.py::test_x[14]'),
                 values=['no table', '# no table\n', Attachment('file', '# no\ntable')],
             ),
         ],
@@ -793,11 +843,13 @@ def test_a_block_key_falls_back_to_the_row_number() -> None:
         ],
         cases=[
             ParameterCase(
-                id=NodeId('t.py::test_x[15]'),
+                id=CaseId('15'),
+                node_id=NodeId('t.py::test_x[15]'),
                 values=['a\nb', Attachment('file', 'one\ntwo')],
             ),
             ParameterCase(
-                id=NodeId('t.py::test_x[16]'),
+                id=CaseId('16'),
+                node_id=NodeId('t.py::test_x[16]'),
                 values=['c\nd', Attachment('file', 'three\nfour')],
             ),
         ],
@@ -830,7 +882,8 @@ def test_two_columns_sharing_a_label_get_distinct_block_headers() -> None:
         ],
         cases=[
             ParameterCase(
-                id=NodeId('t.py::test_x[17]'),
+                id=CaseId('17'),
+                node_id=NodeId('t.py::test_x[17]'),
                 values=[
                     350,
                     Attachment(label='log', content='first\nline'),
@@ -871,7 +924,10 @@ def test_a_generated_column_with_no_value_for_a_case_renders_blank() -> None:
         ],
         cases=[
             ParameterCase(
-                id=NodeId('t.py::test_x[18]'), values=[350, None], status='passed'
+                id=CaseId('18'),
+                node_id=NodeId('t.py::test_x[18]'),
+                values=[350, None],
+                status='passed',
             )
         ],
     )
@@ -889,7 +945,10 @@ def test_a_derived_column_cell_renders_through_the_ordinary_cell_path() -> None:
         ],
         cases=[
             ParameterCase(
-                id=NodeId('t.py::test_x[19]'), values=[350, '3.5'], status='passed'
+                id=CaseId('19'),
+                node_id=NodeId('t.py::test_x[19]'),
+                values=[350, '3.5'],
+                status='passed',
             )
         ],
     )
@@ -1012,7 +1071,8 @@ def test_a_parameter_table_writes_its_names_and_values_literally() -> None:
             columns=[ParameterColumn(id='a_b', name='*a*', kind='param')],
             cases=[
                 ParameterCase(
-                    id=NodeId('t.py::test_x[1]'),
+                    id=CaseId('1'),
+                    node_id=NodeId('t.py::test_x[1]'),
                     values=['**v**'],
                     status='failed',
                     error=ErrorInfo(message='boom', frames=[]),
@@ -1083,7 +1143,12 @@ def _custom(
     error: ErrorInfo | None = None,
 ) -> ParameterCase:
     return ParameterCase(
-        id=NodeId(node_id), values=[value], status=status, error=error, custom_id=True
+        id=CaseId(node_id[node_id.index('[') + 1 : -1]),
+        node_id=NodeId(node_id),
+        values=[value],
+        status=status,
+        error=error,
+        custom_id=True,
     )
 
 
@@ -1091,7 +1156,12 @@ def test_a_table_with_custom_ids_leads_with_every_cases_id() -> None:
     """A generated id shows beside a custom one, as the terminal printed it."""
     table = _table_with_custom_ids(
         _custom('t.py::test_x[touching-edges]', 10),
-        ParameterCase(id=NodeId('t.py::test_x[11]'), values=[11], status='failed'),
+        ParameterCase(
+            id=CaseId('11'),
+            node_id=NodeId('t.py::test_x[11]'),
+            values=[11],
+            status='failed',
+        ),
     )
     md = render_md(_report_with(table))
     assert '| case ID | hours | |\n|---|---|---|' in md
@@ -1102,7 +1172,7 @@ def test_a_table_with_custom_ids_leads_with_every_cases_id() -> None:
 def test_a_hidden_id_leaves_its_cell_empty() -> None:
     table = _table_with_custom_ids(
         _custom('t.py::test_x[one]', 1),
-        ParameterCase(id=NodeId('t.py::test_x'), values=[2]),
+        ParameterCase(id=CaseId(''), node_id=NodeId('t.py::test_x'), values=[2]),
     )
     assert '|  | 2 |' in render_md(_report_with(table))
 
@@ -1117,7 +1187,8 @@ def test_notes_below_a_table_with_custom_ids_are_keyed_by_the_id() -> None:
             error=ErrorInfo(message='clash'),
         ),
         ParameterCase(
-            id=NodeId('t.py::test_x'),
+            id=CaseId(''),
+            node_id=NodeId('t.py::test_x'),
             values=[11],
             status='failed',
             error=ErrorInfo(message='clash'),
@@ -1139,7 +1210,8 @@ def test_a_long_generated_id_leaves_its_cell_and_notes_to_the_values() -> None:
     table = _table_with_custom_ids(
         _custom('t.py::test_x[edge]', 1),
         ParameterCase(
-            id=NodeId(f't.py::test_x[{long_id}]'),
+            id=CaseId(f'{long_id}'),
+            node_id=NodeId(f't.py::test_x[{long_id}]'),
             values=[10],
             status='failed',
             error=ErrorInfo(message='clash'),
@@ -1180,10 +1252,18 @@ def test_notes_sharing_a_key_add_their_row() -> None:
         table = _table_with_custom_ids(
             _custom('t.py::test_x[11]', 5, status='failed', error=error),
             ParameterCase(
-                id=NodeId('t.py::test_x'), values=[11], status='failed', error=error
+                id=CaseId(''),
+                node_id=NodeId('t.py::test_x'),
+                values=[11],
+                status='failed',
+                error=error,
             ),
             ParameterCase(
-                id=NodeId('t.py::test_x[3]'), values=[3], status='failed', error=error
+                id=CaseId('3'),
+                node_id=NodeId('t.py::test_x[3]'),
+                values=[3],
+                status='failed',
+                error=error,
             ),
         )
     with when(t'the Markdown {pg["Report"].l} is rendered'):
@@ -1245,12 +1325,14 @@ def _failed_case_scenario() -> Scenario:
             ],
             cases=[
                 ParameterCase(
-                    id=NodeId('t.py::test_x[1]'),
+                    id=CaseId('1'),
+                    node_id=NodeId('t.py::test_x[1]'),
                     values=['euro', Attachment(label='doc', content='a\nb')],
                     status='passed',
                 ),
                 ParameterCase(
-                    id=NodeId('t.py::test_x[2]'),
+                    id=CaseId('2'),
+                    node_id=NodeId('t.py::test_x[2]'),
                     values=['token', None],
                     status='failed',
                     error=ErrorInfo(message='assert 0 == 1'),

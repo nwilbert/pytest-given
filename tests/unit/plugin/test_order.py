@@ -1,10 +1,12 @@
 from pytest_given.model import (
+    CaseId,
+    CaseIdentity,
     Narration,
     NodeId,
     Scenario,
     SourceLocation,
 )
-from pytest_given.report import in_report_order
+from pytest_given.plugin.order import in_report_order
 
 
 def _scenario(
@@ -72,3 +74,23 @@ def test_a_scenario_without_a_collection_index_sorts_last_among_ties():
     scenarios = [_scenario('a.py::t[added]'), _scenario('a.py::t[1]')]
     ordered = in_report_order(scenarios, {NodeId('a.py::t[1]'): 0})
     assert [scenario.id for scenario in ordered] == ['a.py::t[1]', 'a.py::t[added]']
+
+
+def test_per_case_scenarios_of_one_test_tie_break_on_their_case_node_ids():
+    """They share an `id` and a line, so only their cases' collection
+    positions order them."""
+
+    def per_case(case: str) -> Scenario:
+        return Scenario(
+            id=NodeId('t.py::test_y'),
+            narration=Narration(text='y'),
+            module='m',
+            source=SourceLocation(relpath='t.py', line=3),
+            case_identity=CaseIdentity(
+                id=CaseId(case), node_id=NodeId(f't.py::test_y[{case}]')
+            ),
+        )
+
+    index = {NodeId('t.py::test_y[b]'): 0, NodeId('t.py::test_y[a]'): 1}
+    ordered = in_report_order([per_case('a'), per_case('b')], index)
+    assert [s.case_identity.id for s in ordered if s.case_identity] == ['b', 'a']

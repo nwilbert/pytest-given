@@ -101,14 +101,14 @@
         <span class="delta-title">
           <span class="delta-title-line">
             {%- if item.change == 'removed' %}
-            <del class="scenario-title" data-side="before">{{ scenario.narration | narration('before') }}</del>
+            <del class="scenario-title" data-side="before">{{ scenario | shown_title | narration('before') }}</del>
             {%- else %}
-            <span class="scenario-title" data-side="after">{{ scenario.narration | narration('after') }}</span>
+            <span class="scenario-title" data-side="after">{{ scenario | shown_title | narration('after') }}</span>
             {%- endif %}
             {{ anchor_link(item.fragment) }}
           </span>
           {%- if item.change != 'removed' and item.delta.title_changed %}
-          <span class="delta-was" data-side="before">was <del>{{ before.narration | narration('before') }}</del></span>
+          <span class="delta-was" data-side="before">was <del>{{ before | shown_title | narration('before') }}</del></span>
           {%- endif %}
         </span>
       </div>

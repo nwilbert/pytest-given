@@ -37,7 +37,9 @@ from ..model import (
     iter_steps,
     report_to_dict,
 )
-from ..report import emit_sinks, in_report_order, sink_failure, write_console_as_utf8
+from ..report import emit_sinks, sink_failure, write_console_as_utf8
+from .node_ids import with_slugs
+from .order import collected_as, in_report_order
 from .session_capture import SessionCapture
 from .state import (
     capture_bootstrapped,
@@ -238,9 +240,9 @@ def _local_capture(session: pytest.Session) -> SessionCapture:
     return SessionCapture(
         scenarios=scenarios,
         collection_index={
-            scenario.id: order[scenario.id]
+            collected: order[collected]
             for scenario in scenarios
-            if scenario.id in order
+            if (collected := collected_as(scenario)) in order
         },
         stories=stories,
         glossary=session_glossary(stories, session_state(config).glossaries),
@@ -254,7 +256,7 @@ def _build_report(
     sink skips it and keeps just what the lint reads."""
     config = session.config
     given = given_config(config)
-    scenarios = in_report_order(capture.scenarios, capture.collection_index)
+    scenarios = with_slugs(in_report_order(capture.scenarios, capture.collection_index))
     _warn_of_undeclared_stories(scenarios, capture.stories)
     report_dict = None
     if write and given.sinks.writes_anything():

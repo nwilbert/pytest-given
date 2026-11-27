@@ -16,28 +16,19 @@ from ..model import (
     NarrationPart,
     NarrationPlaceholder,
     placeholder_mismatch,
-    with_case_id,
 )
 from .checks import check_case_phrase_values
 from .narration import rebuilt
-from .raw_params import ParamInfo, ParamSpec, RawParamValue
+from .raw_params import ParamInfo, ParamSpec, RawParamValue, case_key
 
 
 def per_case_scenarios(
     cases: list[CapturedScenario], param_info: ParamInfo
 ) -> list[CapturedScenario]:
-    """Each case of an opted-out group as its own scenario, titled by its
-    parametrize id.
-
-    Every case takes the id, including one whose `Template` name already
-    renders its values: suffixing only on collision would make the title depend
-    on the selection, so `-k` down to one case would drop a suffix the full run
-    carries.
-    """
-    return [
-        replace(case, narration=with_case_id(case.narration, case.id))
-        for case in (_substituted(s, param_info[s.id]) for s in cases)
-    ]
+    """Each case of an opted-out group as its own scenario, its placeholders
+    filled from its own parameters. Its title stays as authored, and its case
+    ID comes from its `case_identity` wherever the title shows."""
+    return [_substituted(case, param_info[case_key(case)]) for case in cases]
 
 
 def _substituted(scenario: CapturedScenario, spec: ParamSpec) -> CapturedScenario:

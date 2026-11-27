@@ -14,8 +14,6 @@ from collections.abc import Mapping
 
 import pytest
 
-from ..model import case_id
-
 # What pytest's `ascii_escaped` writes for an ASCII byte outside printable range.
 _NON_PRINTABLE = {
     code: f'\\x{code:02x}' for code in range(128) if code not in range(32, 127)
@@ -23,9 +21,10 @@ _NON_PRINTABLE = {
 
 
 def is_custom_id(
-    config: pytest.Config, node_id: str, params: Mapping[str, object]
+    config: pytest.Config, pytest_id: str, params: Mapping[str, object]
 ) -> bool:
-    pytest_id = case_id(node_id)
+    """`pytest_id` is the case ID as pytest prints it, `''` where every part
+    of it is hidden."""
     tokens = [_token(config, value, name) for name, value in params.items()]
     return bool(pytest_id) and not _joins(pytest_id, tokens)
 

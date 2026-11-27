@@ -34,8 +34,8 @@ from .targets import (
     TargetResolver,
     TitleForm,
     parse_fragment,
-    shown_title,
     target_label,
+    title_as_linked,
 )
 
 type CitationFindingKind = Literal[
@@ -227,7 +227,7 @@ class _LinkCheck[L: _CitingLink](ABC):
                 Edit(*glyph.span, citation.glyph),
                 f'{glyph.text} → {citation.glyph}',
             )
-        shown = shown_title(citation.title, self.title_form)
+        shown = title_as_linked(citation.title, self.title_form)
         if written_title != shown:
             self._fix(
                 'stale link text',

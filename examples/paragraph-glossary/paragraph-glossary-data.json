@@ -2,7 +2,7 @@
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json",
   "metadata": {
     "project": "pytest-given",
-    "timestamp": "2026-11-21T21:21:15.470959+00:00",
+    "timestamp": "2026-11-27T11:32:57.024984+00:00",
     "tools": [
       {
         "role": "language",
@@ -20,7 +20,7 @@
         "version": "0.6.0"
       }
     ],
-    "commit_sha": "0de8d45e7b814c29366964758cd691129de70345",
+    "commit_sha": "5e673f6c14f1fe402d3afc0864c7bca1617c76fc",
     "title": "Paragraph Glossary Example",
     "report_url": "https://nwilbert.github.io/pytest-given/dev/examples/paragraph-glossary.html",
     "kind": "report",
@@ -34,6 +34,8 @@
         "parts": []
       },
       "module": "test_paragraph_glossary",
+      "case_identity": null,
+      "slug": "paragraph_glossary/lend_an_item",
       "tags": [],
       "status": "passed",
       "duration_ms": 0,
@@ -140,6 +142,8 @@
         "parts": []
       },
       "module": "test_paragraph_glossary",
+      "case_identity": null,
+      "slug": "paragraph_glossary/renewal",
       "tags": [],
       "status": "passed",
       "duration_ms": 0,
@@ -241,6 +245,8 @@
         "parts": []
       },
       "module": "test_paragraph_glossary",
+      "case_identity": null,
+      "slug": "paragraph_glossary/fine_for_late_return",
       "tags": [],
       "status": "passed",
       "duration_ms": 0,
@@ -350,6 +356,8 @@
         "parts": []
       },
       "module": "test_paragraph_glossary",
+      "case_identity": null,
+      "slug": "paragraph_glossary/no_fine_for_timely_return",
       "tags": [],
       "status": "passed",
       "duration_ms": 0,

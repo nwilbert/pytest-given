@@ -14,7 +14,15 @@ from typing import Literal
 
 import jinja2
 
-from ..model import AttachmentRef, Glossary, ReportData, case_id, plural
+from ..model import (
+    AttachmentRef,
+    Glossary,
+    ReportData,
+    case_node_ids,
+    plural,
+    scenario_identity,
+    shown_title,
+)
 from .app_data import app_data, citation_data
 from .citation_index import CitationIndex
 from .coverage import build_coverage_map
@@ -30,7 +38,6 @@ from .html_narration import (
     make_source_url_filter,
 )
 from .palette import param_column_colors
-from .slugs import build_scenario_slug_index
 from .step_layout import (
     ParamColorMap,
     build_param_color_map,
@@ -160,7 +167,8 @@ def base_env() -> jinja2.Environment:
     env.filters['phase_blocks'] = phase_blocks
     env.filters['column_phase_blocks'] = column_phase_blocks
     env.filters['repr_columns'] = repr_columns
-    env.filters['case_id'] = case_id
+    env.filters['shown_title'] = shown_title
+    env.filters['identity'] = scenario_identity
     env.filters['value_cell'] = value_cell
     # No column coloured until a page passes its colour map.
     env.filters['param_color_class'] = make_param_color_class(None)
@@ -178,7 +186,6 @@ def _render_context(
     coverage = build_coverage_map(report)
     scn_covers = build_scenario_sentence_index(coverage)
     sentence_labels = build_sentence_labels(report)
-    scenario_slugs = build_scenario_slug_index(report.scenarios)
     story_rollups = build_story_rollups(report, coverage)
     citation_index = CitationIndex(
         report,
@@ -196,8 +203,9 @@ def _render_context(
         'tab_visibility': visibility,
         'story_rollups': story_rollups,
         'scn_covers': scn_covers,
-        'scenario_index': {scn.id: index for index, scn in enumerate(report.scenarios)},
-        'scenario_slugs': scenario_slugs,
+        'scenario_index': {
+            scenario_identity(scn): index for index, scn in enumerate(report.scenarios)
+        },
         'citations': report.metadata.report_url is not None,
         # The colors themselves, one (light, dark) pair per column, emitted as
         # `--param-color-N` tokens beside the stylesheet. They are generated
@@ -220,13 +228,16 @@ def _render_context(
                 'scenario_sentences': scn_covers,
                 'sentence_labels': sentence_labels,
                 'scenario_slugs': {
-                    slug: node_id for node_id, slug in scenario_slugs.items()
+                    scenario.slug: scenario_identity(scenario)
+                    for scenario in report.scenarios
                 },
                 'citations': citation_data(report, citation_index),
-                'cited_scenario_ids': {
-                    cited: scenario.id
-                    for cited, scenario in citation_index.scenarios.items()
-                    if cited != scenario.id
+                # A grouped scenario's cases, which `#scenario=` also opens it by.
+                'case_node_ids': {
+                    node_id: scenario_identity(scenario)
+                    for scenario in report.scenarios
+                    if not scenario.is_per_case
+                    for node_id in case_node_ids(scenario)
                 },
             }
         ),

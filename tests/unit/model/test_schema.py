@@ -7,6 +7,7 @@ from pytest_given.capture.collector import RecordingState
 from pytest_given.model import (
     Attachment,
     AttachmentRef,
+    CaseId,
     Clause,
     Definition,
     ErrorInfo,
@@ -35,9 +36,6 @@ from pytest_given.model import (
     Tool,
     TracebackFrame,
     avoided_word,
-    case_id,
-    case_suffix,
-    node_base,
 )
 from tests.unit.citation_reports import term_
 
@@ -115,9 +113,15 @@ def test_scenario_defaults() -> None:
 
 
 def test_parameter_table() -> None:
-    case1 = ParameterCase(id=NodeId('t.py::test_x[1]'), values=[1, 0], status='passed')
+    case1 = ParameterCase(
+        id=CaseId('1'),
+        node_id=NodeId('t.py::test_x[1]'),
+        values=[1, 0],
+        status='passed',
+    )
     case2 = ParameterCase(
-        id=NodeId('t.py::test_x[2]'),
+        id=CaseId('2'),
+        node_id=NodeId('t.py::test_x[2]'),
         values=[2, 1],
         status='failed',
         error=ErrorInfo(message='fail'),
@@ -132,22 +136,6 @@ def test_parameter_table() -> None:
     assert [c.name for c in table.columns] == ['euros', 'coffees']
     assert len(table.cases) == 2
     assert table.cases[1].error is not None
-
-
-@pytest.mark.parametrize(
-    ('node_id', 'expected'),
-    [
-        pytest.param('t.py::test_x[touching-edges]', 'touching-edges', id='plain'),
-        pytest.param('t.py::C::test_x[edge-1]', 'edge-1', id='stacked'),
-        pytest.param('t.py::test_x[a[0]]', 'a[0]', id='bracketed'),
-        pytest.param('t.py::test_x', '', id='hidden'),
-        pytest.param('tests/[legacy]/t.py::test_x[1]', '1', id='bracketed-path'),
-    ],
-)
-def test_case_id_is_the_node_ids_suffix_unbracketed(
-    node_id: str, expected: str
-) -> None:
-    assert case_id(node_id) == expected
 
 
 def test_metadata() -> None:
@@ -470,7 +458,8 @@ def test_parameter_table_carries_typed_columns() -> None:
         ],
         cases=[
             ParameterCase(
-                id=NodeId('t.py::test_x[3]'),
+                id=CaseId('3'),
+                node_id=NodeId('t.py::test_x[3]'),
                 values=[
                     200,
                     '2.0',
@@ -494,30 +483,6 @@ def test_attachment_ref_has_no_content_field() -> None:
     assert ref.column_id == 'attachment:0'
 
 
-def test_node_base_drops_parametrize_tail() -> None:
-    assert node_base('tests/t.py::test_x[1-2]') == 'tests/t.py::test_x'
-
-
-def test_node_base_leaves_unparametrized_id_unchanged() -> None:
-    assert node_base('tests/t.py::test_x') == 'tests/t.py::test_x'
-
-
-def test_node_base_keeps_a_bracket_in_the_path() -> None:
-    assert node_base('tests/[legacy]/t.py::test_x[1]') == 'tests/[legacy]/t.py::test_x'
-
-
-def test_case_suffix_returns_the_bracketed_tail() -> None:
-    assert case_suffix('tests/t.py::test_x[1-2]') == '[1-2]'
-
-
-def test_case_suffix_is_empty_without_a_tail() -> None:
-    assert case_suffix('tests/t.py::test_x') == ''
-
-
-def test_case_suffix_is_empty_for_a_bracket_in_the_path_only() -> None:
-    assert case_suffix('tests/[legacy]/t.py::test_x') == ''
-
-
 @pytest.mark.parametrize(
     ('custom', 'expected'), [([False, False], False), ([False, True], True)]
 )
@@ -528,7 +493,10 @@ def test_a_table_has_custom_ids_when_any_case_has_one(
         columns=[],
         cases=[
             ParameterCase(
-                id=NodeId(f't.py::test_x[{index}]'), values=[], custom_id=flag
+                id=CaseId(f'{index}'),
+                node_id=NodeId(f't.py::test_x[{index}]'),
+                values=[],
+                custom_id=flag,
             )
             for index, flag in enumerate(custom)
         ],

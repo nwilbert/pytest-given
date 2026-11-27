@@ -4,6 +4,7 @@ Every field of these dataclasses is in the JSON, except `CapturedStep.source`,
 which only a session capture carries.
 """
 
+import re
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 from pathlib import PurePosixPath
@@ -44,6 +45,7 @@ class SchemaDoc:
 
     description: str | None = None
     format: str | None = None
+    pattern: str | None = None
 
     def __get_pydantic_json_schema__(
         self, schema: core_schema.CoreSchema, handler: GetJsonSchemaHandler
@@ -53,6 +55,8 @@ class SchemaDoc:
             generated['description'] = self.description
         if self.format is not None:
             generated['format'] = self.format
+        if self.pattern is not None:
+            generated['pattern'] = self.pattern
         return generated
 
 
@@ -107,54 +111,58 @@ class NarrationPlaceholder:
     conversion: str | None = None
 
 
-# Pytest node ID, e.g. "tests/test_billing.py::test_buy_coffee[1-2-3]"
+# The runner's own ID of a test or case, e.g. "tests/test_billing.py::test_buy[1]",
+# or one the recorder builds where the runner has none.
 NodeId = NewType('NodeId', str)
+# A parametrize case's ID as its runner shows it, unique within its table.
+CaseId = NewType('CaseId', str)
 # What pairs a scenario across two reports: see `scenario_identity`.
 ScenarioIdentity = NewType('ScenarioIdentity', str)
 
 
-def node_base(node_id: str) -> str:
-    """A node ID without its parametrize tail: ``'f.py::t[1-2]' -> 'f.py::t'``.
-    Two cases of one parametrized function share this; two different functions
-    never do.
+@dataclass(frozen=True, kw_only=True)
+class CaseIdentity:
+    """The one case a per-case scenario narrates."""
 
-    Lives beside `NodeId` because grouping and report both take node IDs apart,
-    and neither may import the other. The path ends at the first `::`, so a
-    function segment alone, whose tail may hold a `::`, is no input for it.
-    """
-    start = _tail_start(node_id)
-    return node_id if start < 0 else node_id[:start]
-
-
-def case_suffix(node_id: str) -> str:
-    """The parametrize tail of a node ID, brackets included, or ``''`` when it
-    has none: ``'f.py::t[1-2]' -> '[1-2]'``, ``'f.py::t' -> ''``."""
-    start = _tail_start(node_id)
-    return '' if start < 0 else node_id[start:]
+    id: Annotated[CaseId, SchemaDoc("The case's ID, as the runner shows it.")]
+    node_id: Annotated[
+        NodeId,
+        SchemaDoc(
+            "The runner's own ID of the case, which names it by its case ID, or one "
+            'the recorder builds from the scenario ID and the case ID.'
+        ),
+    ]
 
 
-def case_id(node_id: str) -> str:
-    """A case's pytest id, as the terminal prints it: the parametrize tail
-    without its brackets, ``''`` where every part of it is hidden."""
-    return case_suffix(node_id)[1:-1]
+def scenario_identity[S: Step](scenario: Scenario[S]) -> ScenarioIdentity:
+    """What names a scenario across reports, unique within one."""
+    if scenario.case_identity is not None:
+        return ScenarioIdentity(scenario.case_identity.node_id)
+    return ScenarioIdentity(scenario.id)
 
 
-def case_node_id(base: str, case: str) -> str:
-    return f'{base}[{case}]'
+def case_node_ids[S: Step](scenario: Scenario[S]) -> tuple[NodeId, ...]:
+    """The node IDs of the cases a scenario narrates: a per-case scenario's
+    one, a grouped scenario's each."""
+    if scenario.case_identity is not None:
+        return (scenario.case_identity.node_id,)
+    if scenario.parameters is not None:
+        return tuple(case.node_id for case in scenario.parameters.cases)
+    return ()
 
 
-def scenario_identity(scenario: Scenario) -> ScenarioIdentity:
-    """What names a scenario across reports: a grouped one as a whole, by its
-    base node ID, as its own `id` is its first case's."""
-    return ScenarioIdentity(
-        node_base(scenario.id) if scenario.parameters is not None else scenario.id
-    )
+# What a fragment value (`#scenario=<slug>`) cannot hold: `&` ends it, `=`
+# splits it, `+` decodes to a space, `#` ends the fragment.
+SLUG_PATTERN: Final = r'^[^&=+#%\s]+$'
 
 
-def _tail_start(node_id: str) -> int:
-    """Where the parametrize tail starts, or -1: the first `[` past the path,
-    which may hold one, where a class or function name cannot."""
-    return node_id.find('[', node_id.find('::') + 1)
+def slug_problem(slug: str) -> str | None:
+    """Why `slug` cannot address a scenario, or None when it can."""
+    if not slug:
+        return 'is empty'
+    if re.fullmatch(SLUG_PATTERN, slug) is None:
+        return 'holds &, =, +, #, % or whitespace'
+    return None
 
 
 TermId = NewType('TermId', str)
@@ -516,7 +524,17 @@ class ParameterCase:
     """One parametrize case: its cells, positionally aligned with the table's
     columns. `custom_id` is whether its id is custom, written by hand."""
 
-    id: NodeId
+    id: Annotated[
+        CaseId,
+        SchemaDoc("The case's ID, as the runner shows it, unique within its table."),
+    ]
+    node_id: Annotated[
+        NodeId,
+        SchemaDoc(
+            "The runner's own ID of the case, which names it by its case ID, or one "
+            'the recorder builds from the scenario ID and the case ID.'
+        ),
+    ]
     values: Annotated[
         list[CellValue],
         SchemaDoc(
@@ -561,12 +579,28 @@ class Scenario[S: Step = Step]:
     id: Annotated[
         NodeId,
         SchemaDoc(
-            'The pytest node ID. A grouped parametrized scenario keeps its first '
-            "case's."
+            "The test's identity, without any case. A grouped scenario's cases all "
+            'share it.'
         ),
     ]
-    narration: Narration
+    narration: Annotated[
+        Narration,
+        SchemaDoc("The title as authored, without a per-case scenario's case ID."),
+    ]
     module: str
+    case_identity: Annotated[
+        CaseIdentity | None,
+        SchemaDoc('Only on a per-case scenario: the one case it narrates.'),
+    ] = None
+    # Empty only between capture and session finish, which assigns it.
+    slug: Annotated[
+        str,
+        SchemaDoc(
+            'What `#scenario=<slug>` addresses the scenario by, unique within the '
+            'report.',
+            pattern=SLUG_PATTERN,
+        ),
+    ] = ''
     tags: list[str] = field(default_factory=list)
     status: Status = 'passed'
     duration_ms: Annotated[int, Ge(0)] = 0
@@ -588,6 +622,10 @@ class Scenario[S: Step = Step]:
     source: SourceLocation | None = None
     story_ids: tuple[StoryId, ...] = ()
     pins: Annotated[tuple[Pin, ...] | None, _PINS_DOC] = None
+
+    @property
+    def is_per_case(self) -> bool:
+        return self.case_identity is not None
 
     @property
     def skip_reason(self) -> str | None:

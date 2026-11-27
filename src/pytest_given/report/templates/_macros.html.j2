@@ -508,7 +508,7 @@
           {% for case in scenario.parameters.cases %}
           {%- set cell_prefix = 's' ~ scenario_idx ~ '_case' ~ loop.index0 ~ '_col' -%}
           <tr data-case-row class="{{ case.status ~ '-row' if case.status in ('failed', 'xfailed') else '' }}">
-            {% if show_ids %}<th scope="row" class="param-id" data-block="frame">{{ case.id | case_id }}</th>{% endif %}
+            {% if show_ids %}<th scope="row" class="param-id" data-block="frame">{{ case.id }}</th>{% endif %}
             {% for col, val in scenario.parameters.cells(case) %}
             {%- set block = col_blocks.get(col.id) %}
             {% if col.kind == 'attachment' %}{{ attachment_cell(col, val, cell_prefix ~ loop.index0, block) }}{% else %}{{ col | value_cell(val, block, shows_repr=col.id in repr_cols) }}{% endif %}

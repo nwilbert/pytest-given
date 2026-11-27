@@ -2,7 +2,7 @@
 the identity it has in the after report."""
 
 from bisect import bisect_right
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Callable, Hashable, Iterable, Mapping, Sequence
 from collections.abc import Set as AbstractSet
 from dataclasses import dataclass
 
@@ -61,17 +61,21 @@ def rewrite_case_id(
     return result
 
 
-def undo_case_merges(
-    names: Sequence[str], starts: Sequence[str], ends: Sequence[str]
-) -> tuple[list[str], list[str]]:
-    """`ends`, the rewritten IDs of the cases `names`, with each merge the
-    `cases` maps make undone, and a warning for each. Where distinct cases
-    would end at one ID, each moved there stays at its start instead, which
-    can make another merge, so to a fixpoint."""
+def undo_case_merges[K: Hashable](
+    names: Sequence[str],
+    starts: Sequence[K],
+    ends: Sequence[K],
+    shown: Callable[[K], str] | None = None,
+) -> tuple[list[K], list[str]]:
+    """`ends`, the rewritten keys of the cases `names`, with each merge the
+    `cases` maps make undone, and a warning for each, naming the key as
+    `shown` words it, quoted by default. Where distinct cases would end at one
+    key, each moved there stays at its start instead, which can make another
+    merge, so to a fixpoint."""
     current = list(ends)
     warnings: list[str] = []
     while True:
-        reached: dict[str, dict[str, None]] = {}
+        reached: dict[K, dict[str, None]] = {}
         for name, end in zip(names, current, strict=True):
             reached.setdefault(end, {})[name] = None
         merged = {end: list(group) for end, group in reached.items() if len(group) > 1}
@@ -81,7 +85,10 @@ def undo_case_merges(
         ]
         if undone == current:
             return current, warnings
-        warnings += [_merge_message(group, end) for end, group in merged.items()]
+        warnings += [
+            _merge_message(group, (shown or _quoted)(end))
+            for end, group in merged.items()
+        ]
         current = undone
 
 
@@ -174,15 +181,20 @@ def _merge_warning(
         if (stop := chains[identity].stop) and stop.identity == target
         for entry in stop.entries
     }
-    return _merge_message(identities, target, tuple(involved))
+    return _merge_message(identities, _quoted(target), tuple(involved))
+
+
+def _quoted(target: object) -> str:
+    return f'"{target}"'
 
 
 def _merge_message(
     identities: Sequence[str], target: str, entries: Sequence[str] = ()
 ) -> str:
+    """`target` as the warning words it, quotes included."""
     through = f' through {", ".join(entries)}' if entries else ''
     names = ', '.join(f'"{identity}"' for identity in identities)
     return (
-        f'rename log: {names} would all end at "{target}"{through}, a merge it '
+        f'rename log: {names} would all end at {target}{through}, a merge it '
         f'does not model, so none is rewritten to it'
     )

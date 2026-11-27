@@ -1,7 +1,7 @@
 """The grouping pass: the N scenario records of a parametrized test collapsed
 into one logical scenario carrying a parameter table.
 
-Cases group on `(node_base(id), narration.text)` — one test function, one name.
+Cases group on `(id, narration.text)` — one test, one name.
 Everything else in the run passes through untouched. A group's own assembly —
 baseline, comparable cases, cells, cases — happens here; the promoting is
 `templatize`'s.
@@ -10,12 +10,12 @@ baseline, comparable cases, cells, cases — happens here; the promoting is
 from collections.abc import Iterable
 from dataclasses import replace
 
-from ..model import CapturedScenario, iter_steps, node_base, rolled_up_status
+from ..model import CapturedScenario, iter_steps, rolled_up_status
 from .checks import check_phrase_values, check_rebound_params, check_same_template
 from .columns import ColumnBuilder, narrated_column_order, param_cell_formats
 from .context import build_group
 from .percase import per_case_scenarios
-from .raw_params import ParamInfo
+from .raw_params import ParamInfo, case_key
 from .templatize import templatize_scenario_title, templatize_steps
 
 # What cases group on: one test function, one name.
@@ -30,13 +30,13 @@ def group_parametrized(
     result: list[CapturedScenario] = []
     groups: dict[GroupKey, list[CapturedScenario]] = {}
     for scenario in scenarios:
-        if scenario.id in param_info:
-            key = (node_base(scenario.id), scenario.narration.text)
+        if scenario.case_identity is not None and case_key(scenario) in param_info:
+            key = (scenario.id, scenario.narration.text)
             groups.setdefault(key, []).append(scenario)
         else:
             result.append(scenario)
     for cases in groups.values():
-        if param_info[cases[0].id].group:
+        if param_info[case_key(cases[0])].group:
             result.append(_grouped_scenario(cases, param_info))
         else:
             result.extend(per_case_scenarios(cases, param_info))
@@ -64,11 +64,13 @@ def _grouped_scenario(
     table = builder.table(
         group.cases,
         narrated_column_order(grouped_narration, template_steps),
-        {case.id for case in cases if param_info[case.id].custom_id},
+        {case_key(case) for case in cases if param_info[case_key(case)].custom_id},
     )
     # `replace` rather than a field-by-field rebuild: the fields a group
     # derives rather than inherits are then the only ones spelled out, and a
     # field added to `Scenario` later cannot go missing here by omission.
+    # A grouped scenario names no case of its own: its `id` is the one its
+    # cases share, and each case's identity sits in its row.
     # `error` is dropped because a grouped scenario carries none of its own —
     # each case's sits in the table. A reason goes only with its status, and
     # only when every case with that status shares it: the one xfailed or
@@ -78,6 +80,7 @@ def _grouped_scenario(
     return replace(
         anchor,
         narration=grouped_narration,
+        case_identity=None,
         status=status,
         duration_ms=sum(case.duration_ms for case in group.cases),
         steps=template_steps,

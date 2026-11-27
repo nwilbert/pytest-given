@@ -1,123 +1,95 @@
-"""The URL-fragment slug each scenario is addressed by (`#scenario=<slug>`)."""
+"""Making the slugs a recorder writes unique (`#scenario=<slug>`): the step
+every entry point that writes a report runs, on parts its recorder derived."""
 
 import re
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Hashable, Mapping
+from dataclasses import dataclass
 from itertools import chain, count
 
-from ..model import NodeId, Scenario, node_base
+
+@dataclass(frozen=True)
+class SlugParts:
+    """`name` is the short slug, `tail` what tells a scenario from siblings of
+    the same name, `parents` the directories above it, outermost first, and
+    `fallback` a text unique by construction."""
+
+    name: str
+    tail: str
+    parents: tuple[str, ...]
+    fallback: str
 
 
-def build_scenario_slug_index(scenarios: Sequence[Scenario]) -> dict[NodeId, str]:
-    """Map each scenario's node ID to a short, readable slug for the URL
-    fragment (`#scenario=<slug>`).
+def unique_slugs[K: Hashable](parts: Mapping[K, SlugParts]) -> dict[K, str]:
+    """Each key's short slug, with what was dropped brought back only where it
+    has to disambiguate: the tail first, then parents, innermost first.
+    Colliding scenarios escalate together, never greedily, so which slug a
+    scenario gets does not depend on the order the report lists them in.
 
-    The short form is `<file>/<func>`: the node ID's basename with `.py` and a
-    leading `test_` removed, the part after `::` with a leading `test_`
-    removed, and the parametrization tail (`[water]`) dropped — a parametrized
-    test usually groups into one scenario, so the tail is just noise.
-
-    What was dropped comes back when it has to disambiguate, and only for the
-    scenarios that need it, so the common case stays short and stable across
-    re-runs. The tail returns first, for several scenarios out of one
-    parametrized function; then directory components, innermost first, for two
-    test files sharing a basename. Colliding scenarios escalate together, never
-    greedily — which slug a scenario gets must not depend on the order the
-    report lists them in.
-
-    A pair that survives a full path (`a/test_x.py` beside `a/x.py`, both
-    defining `test_y`) falls back to the node ID, which is unique by
-    construction.
+    A pair that survives every parent falls back to its `fallback`.
     """
-    bases = {s.id: _scenario_slug(s.id, with_tail=False) for s in scenarios}
-    base_counts = Counter(bases.values())
-    tails = {node_id: base_counts[base] > 1 for node_id, base in bases.items()}
-    slugs = {s.id: _scenario_slug(s.id, with_tail=tails[s.id]) for s in scenarios}
+    name_counts = Counter(part.name for part in parts.values())
+    tails = {key: name_counts[part.name] > 1 for key, part in parts.items()}
+    slugs = {key: _slug(part, with_tail=tails[key]) for key, part in parts.items()}
     depth = 0
-    while colliding := _colliding_ids(slugs):
+    while colliding := _colliding(slugs):
         depth += 1
         moved = False
-        for node_id in colliding:
-            candidate = _scenario_slug(node_id, with_tail=tails[node_id], depth=depth)
-            moved = moved or candidate != slugs[node_id]
-            slugs[node_id] = candidate
+        for key in colliding:
+            candidate = _slug(parts[key], with_tail=tails[key], depth=depth)
+            moved = moved or candidate != slugs[key]
+            slugs[key] = candidate
         if not moved:
-            # Every directory is already in the slug and the pair still reads
-            # the same. Nothing shorter than the node ID can separate them.
+            # Every parent is already in the slug and the pair still reads
+            # the same. Nothing shorter than the fallback can separate them.
             in_group = set(colliding)
-            settled = {
-                slug for node_id, slug in slugs.items() if node_id not in in_group
-            }
-            slugs.update(_fallback_slugs(colliding, reserved=settled))
+            settled = {slug for key, slug in slugs.items() if key not in in_group}
+            slugs.update(_fallback_slugs(parts, colliding, reserved=settled))
             break
     return slugs
 
 
-def _fallback_slugs(
-    colliding: list[NodeId], *, reserved: set[str]
-) -> dict[NodeId, str]:
-    """Fragment-safe, unique slugs for scenarios no path depth separates.
+def _fallback_slugs[K: Hashable](
+    parts: Mapping[K, SlugParts], colliding: list[K], *, reserved: set[str]
+) -> dict[K, str]:
+    """Fragment-safe, unique slugs for keys no parent separates.
 
-    A node ID is unique by construction but may carry the characters
-    `_fragment_safe` folds — and folding can make two of them collide all over
-    again, which is the one case the escalation above cannot reach. Such a
-    group is separated by an ordinal over the *sorted* ids, so the slug a
-    scenario gets still does not depend on the order the report lists them in.
-
-    A folded id can also land on a slug in `reserved`, one the escalation
-    settled for another scenario, so it skips those too.
+    Folding can make two fallbacks collide all over again, so such a group is
+    separated by an ordinal over the *sorted* fallbacks, and a folded fallback
+    skips any slug in `reserved`, one the escalation settled for another key.
     """
-    by_safe: dict[str, list[NodeId]] = {}
-    for node_id in sorted(colliding):
-        by_safe.setdefault(_fragment_safe(node_id), []).append(node_id)
-    slugs: dict[NodeId, str] = {}
+    by_safe: dict[str, list[K]] = {}
+    for key in sorted(colliding, key=lambda key: parts[key].fallback):
+        by_safe.setdefault(_fragment_safe(parts[key].fallback), []).append(key)
+    slugs: dict[K, str] = {}
     for safe, group in by_safe.items():
         candidates = chain(
             [safe] if len(group) == 1 else [],
             (f'{safe}-{ordinal}' for ordinal in count(1)),
         )
-        for node_id in group:
+        for key in group:
             slug = next(slug for slug in candidates if slug not in reserved)
             reserved.add(slug)
-            slugs[node_id] = slug
+            slugs[key] = slug
     return slugs
 
 
-def _colliding_ids(slugs: dict[NodeId, str]) -> list[NodeId]:
+def _colliding[K: Hashable](slugs: dict[K, str]) -> list[K]:
     counts = Counter(slugs.values())
-    return [node_id for node_id, slug in slugs.items() if counts[slug] > 1]
+    return [key for key, slug in slugs.items() if counts[slug] > 1]
 
 
-# What actually breaks a `#scenario=<slug>` round trip, rather than every
-# character a strict URI grammar would escape: `&` ends the value, `=`
-# splits it, `+` decodes to a space, and `#` ends the fragment. Brackets
-# and the rest of pytest's parametrize punctuation survive, so a slug
-# still reads like the node ID it came from.
+# Stricter than the reader's check (`slug_problem`): anything outside a set
+# that reads well in a URL folds. Brackets and the rest of pytest's parametrize
+# punctuation survive, so a slug still reads like the ID it came from.
 _UNSAFE_IN_FRAGMENT = re.compile(r'[^A-Za-z0-9._~()\[\]!$\'*,;:@/-]+|[+&=#]')
 
 
-def _scenario_slug(node_id: NodeId, *, with_tail: bool, depth: int = 0) -> str:
-    # Cut on the whole node ID: a tail may hold a `::` of its own.
-    file_part, _, func_part = (node_id if with_tail else node_base(node_id)).partition(
-        '::'
-    )
-    segments = file_part.split('/')
-    basename = segments[-1].removesuffix('.py').removeprefix('test_')
-    parents = segments[max(len(segments) - 1 - depth, 0) : -1]
-    func = func_part.removeprefix('test_')
-    return _fragment_safe('/'.join([*parents, basename, func]))
+def _slug(part: SlugParts, *, with_tail: bool, depth: int = 0) -> str:
+    parents = part.parents[max(len(part.parents) - depth, 0) :]
+    name = part.name + (part.tail if with_tail else '')
+    return _fragment_safe('/'.join([*parents, name]))
 
 
 def _fragment_safe(text: str) -> str:
-    """`text` with anything that would break the fragment folded to a `-`.
-
-    The slug is addressed as `#scenario=<slug>` and the page parses the
-    fragment with `URLSearchParams`, so an `&` in a parametrize tail or a file
-    name would truncate the value and a `+` would decode to a space — either
-    way the reverse map misses and the deep link silently does nothing. pytest
-    keeps all three, plus `#` and spaces, in a node ID.
-
-    Folding can make two slugs collide; the escalation loop above already
-    handles that, down to the node-id fallback.
-    """
     return _UNSAFE_IN_FRAGMENT.sub('-', text)

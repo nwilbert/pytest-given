@@ -7,7 +7,8 @@ import pytest
 from pytest_given import given, scenario, then, when
 from pytest_given.delta import DeltaData, suggestions
 from pytest_given.delta.build import DeltaInputs, DeltaResult, build_delta
-from pytest_given.delta.schema import IdentityPair, Suggestion
+from pytest_given.delta.renames import RenameEntry, RenameLog
+from pytest_given.delta.schema import Suggestion
 from pytest_given.model import ParameterTable, ReportData, Scenario, Step, Tool
 from tests.ubiquitous_language import pg
 from tests.unit.delta.builders import (
@@ -30,19 +31,20 @@ STEPS = (
 )
 
 
-def _built(before: ReportData, after: ReportData) -> DeltaResult:
+def _built(before: ReportData, after: ReportData, *renames: RenameEntry) -> DeltaResult:
     return build_delta(
         DeltaInputs(
             before=before,
             after=after,
+            renames=RenameLog(entries=renames),
             tools=(Tool(role='builder', name='pytest-given', version='0.9.0'),),
             timestamp='2026-10-31T00:00:00+00:00',
         )
     )
 
 
-def _delta(before: ReportData, after: ReportData) -> DeltaData:
-    return _built(before, after).delta
+def _delta(before: ReportData, after: ReportData, *renames: RenameEntry) -> DeltaData:
+    return _built(before, after, *renames).delta
 
 
 def _steps(*texts: str) -> list[Step]:
@@ -94,13 +96,68 @@ def test_nearly_the_same_steps_are_a_suggested_match_never_applied() -> None:
         delta = _delta(before, after)
     with then('it records the two as a suggested match'):
         assert delta.suggestions == (
-            Suggestion(of='scenario', before='t.py::test_old', after='t.py::test_new'),
+            Suggestion(table='scenario', old='t.py::test_old', new='t.py::test_new'),
         )
     with then('the scenarios stay removed and added, never paired'):
         assert [(listed.change, listed.paired_by) for listed in delta.scenarios] == [
             ('removed', None),
             ('added', None),
         ]
+
+
+@scenario(
+    t'A {pg["Suggested match"].l} between two '
+    t'{pg["Per-case scenario"]("per-case scenarios")} reads as the rename-log '
+    t'entry that confirms it',
+    tags=['delta', 'spec/language-neutral-schema'],
+)
+def test_a_suggested_match_reads_as_a_rename_log_entry() -> None:
+    with given(
+        t'a {pg["Per-case scenario"].l} t.py::test_stay of case 2-nights removed, '
+        t'and one of case two-nights added with the same steps, beside a plain '
+        t'scenario added with them too'
+    ):
+        before = report(scn('t.py::test_stay[2-nights]', 'Stay', *_steps(*STEPS)))
+        after = report(
+            scn('t.py::test_stay[two-nights]', 'Stay', *_steps(*STEPS)),
+            scn('t.py::test_plain', 'Plain', *_steps(*STEPS)),
+        )
+    with when('the delta is built'):
+        delta = _delta(before, after)
+    with then(
+        "it suggests a [[scenario]] entry on the scenario's id, with no new id "
+        'and the case renamed in cases'
+    ):
+        assert delta.suggestions == (
+            Suggestion(
+                table='scenario',
+                old='t.py::test_stay',
+                new=None,
+                cases={'2-nights': 'two-nights'},
+            ),
+        )
+    with then(
+        'the plain scenario is no candidate, as no entry turns a per-case '
+        'scenario into one'
+    ):
+        assert all(s.new != 't.py::test_plain' for s in delta.suggestions)
+    with then(
+        'copied into the rename log as it is, the entry pairs the two cases, '
+        'leaving the plain scenario the only change and nothing to suggest'
+    ):
+        [suggestion] = delta.suggestions
+        entry = RenameEntry(
+            table=suggestion.table,
+            position=1,
+            old=suggestion.old,
+            new=suggestion.new,
+            cases=suggestion.cases,
+        )
+        confirmed = _delta(before, after, entry)
+        assert [(item.change, item.after) for item in confirmed.scenarios] == [
+            ('added', after.scenarios[1])
+        ]
+        assert confirmed.suggestions == ()
 
 
 def test_scenarios_with_different_steps_are_no_match() -> None:
@@ -127,7 +184,7 @@ def test_only_the_mutual_best_scenario_is_suggested() -> None:
         report(_booking('t.py::test_new', *STEPS)),
     )
     assert delta.suggestions == (
-        Suggestion(of='scenario', before='t.py::test_exact', after='t.py::test_new'),
+        Suggestion(table='scenario', old='t.py::test_exact', new='t.py::test_new'),
     )
 
 
@@ -153,12 +210,7 @@ def test_a_removed_and_an_added_case_differing_in_one_value_are_a_match() -> Non
         report(_grouped(('3-True', 3, True), ('2-False', 2, False))),
     )
     assert delta.suggestions == (
-        Suggestion(
-            of='case',
-            before='1-True',
-            after='3-True',
-            scenario=IdentityPair(before='t.py::t', after='t.py::t'),
-        ),
+        Suggestion(table='scenario', old='t.py::t', cases={'1-True': '3-True'}),
     )
 
 
@@ -185,7 +237,7 @@ def test_a_term_swapped_in_a_modified_step_is_a_match() -> None:
             _swapping('suite', 'suite'), glossary=glossary_of(term('suite', 'suite'))
         ),
     )
-    assert delta.suggestions == (Suggestion(of='term', before='room', after='suite'),)
+    assert delta.suggestions == (Suggestion(table='term', old='room', new='suite'),)
 
 
 def test_a_swap_of_a_term_that_is_not_removed_is_no_match() -> None:
@@ -269,8 +321,8 @@ def test_a_renamed_column_s_placeholder_parts_two_swaps_beside_it() -> None:
         ),
     )
     assert delta.suggestions == (
-        Suggestion(of='term', before='card', after='credit'),
-        Suggestion(of='term', before='wallet', after='purse'),
+        Suggestion(table='term', old='card', new='credit'),
+        Suggestion(table='term', old='wallet', new='purse'),
     )
 
 
@@ -297,7 +349,7 @@ def test_a_term_swapped_in_a_nested_step_is_a_match() -> None:
         report(nested('room', 'room'), glossary=glossary_of(term('room', 'room'))),
         report(nested('suite', 'suite'), glossary=glossary_of(term('suite', 'suite'))),
     )
-    assert delta.suggestions == (Suggestion(of='term', before='room', after='suite'),)
+    assert delta.suggestions == (Suggestion(table='term', old='room', new='suite'),)
 
 
 DEFINITION = 'a place where a guest sleeps during a stay at the hotel'
@@ -312,7 +364,7 @@ def test_terms_of_one_kind_with_nearly_the_same_definition_are_a_match() -> None
             )
         ),
     )
-    assert delta.suggestions == (Suggestion(of='term', before='room', after='suite'),)
+    assert delta.suggestions == (Suggestion(table='term', old='room', new='suite'),)
 
 
 def test_terms_of_different_kinds_are_no_match() -> None:
@@ -328,7 +380,7 @@ def test_a_kindless_term_matches_a_term_of_any_kind() -> None:
         report(glossary=glossary_of(term('room', 'room', None, DEFINITION))),
         report(glossary=glossary_of(term('suite', 'suite', 'actor', DEFINITION))),
     )
-    assert delta.suggestions == (Suggestion(of='term', before='room', after='suite'),)
+    assert delta.suggestions == (Suggestion(table='term', old='room', new='suite'),)
 
 
 def test_terms_without_a_definition_are_no_match() -> None:
@@ -350,7 +402,7 @@ def test_a_term_already_suggested_by_a_swap_is_suggested_once() -> None:
             glossary=glossary_of(term('suite', 'suite', 'object', DEFINITION)),
         ),
     )
-    assert delta.suggestions == (Suggestion(of='term', before='room', after='suite'),)
+    assert delta.suggestions == (Suggestion(table='term', old='room', new='suite'),)
 
 
 def _unrelated(prefix: str, count: int) -> list[Scenario]:
@@ -407,9 +459,7 @@ def test_hundreds_of_look_alike_scenarios_stay_cheap_and_still_match() -> None:
     built = _built(before, after)
     assert time.perf_counter() - started < 5
     assert built.delta.suggestions == tuple(
-        Suggestion(
-            of='scenario', before=f't.py::test_old{i}', after=f't.py::test_new{i}'
-        )
+        Suggestion(table='scenario', old=f't.py::test_old{i}', new=f't.py::test_new{i}')
         for i in range(500)
     )
 

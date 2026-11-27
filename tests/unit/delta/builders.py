@@ -6,6 +6,8 @@ from collections.abc import Sequence
 from pytest_given.delta import DeltaData
 from pytest_given.delta.build import DeltaInputs, build_delta
 from pytest_given.model import (
+    CaseId,
+    CaseIdentity,
     CellValue,
     ColumnId,
     ColumnKind,
@@ -32,6 +34,7 @@ from pytest_given.model import (
     Tool,
     narration_of,
 )
+from pytest_given.plugin.node_ids import with_slugs
 
 type CaseSpec = tuple[str, list[CellValue]] | tuple[str, list[CellValue], Status]
 
@@ -59,7 +62,10 @@ def meta(sha: str | None = None, **overrides: object) -> Metadata:
 def report(
     *scenarios: Scenario, glossary: Glossary | None = None, sha: str | None = None
 ) -> ReportData:
-    return ReportData(metadata=meta(sha), scenarios=list(scenarios), glossary=glossary)
+    """Its slugs as the pytest recorder writes them."""
+    return ReportData(
+        metadata=meta(sha), scenarios=with_slugs(list(scenarios)), glossary=glossary
+    )
 
 
 def scn(
@@ -71,15 +77,59 @@ def scn(
     parameters: ParameterTable | None = None,
     module: str | None = None,
 ) -> Scenario:
+    """A plain scenario; a per-case one where `node_id` has a parametrize tail
+    and there is no table; or a grouped one with `parameters`, whose cases
+    take their node IDs from the scenario's."""
+    base, case = split_node_id(node_id)
+    if parameters is not None:
+        parameters = dataclasses.replace(
+            parameters,
+            cases=[
+                dataclasses.replace(c, node_id=NodeId(f'{base}[{c.id}]'))
+                for c in parameters.cases
+            ],
+        )
+    case_identity = (
+        CaseIdentity(id=CaseId(case), node_id=NodeId(node_id))
+        if case is not None and parameters is None
+        else None
+    )
     return Scenario(
-        id=NodeId(node_id),
+        id=NodeId(base),
         narration=_narration(title),
-        module=module or node_id.split('::')[0].removesuffix('.py').replace('/', '.'),
+        module=module or base.split('::')[0].removesuffix('.py').replace('/', '.'),
+        case_identity=case_identity,
+        slug=test_slug(node_id if case_identity else base),
         tags=list(tags),
         status=status,
         steps=list(steps),
         parameters=parameters,
     )
+
+
+def split_node_id(node_id: str) -> tuple[str, str | None]:
+    """A test's pytest node ID cut at its parametrize tail, as only the tests
+    may: `'t.py::test_y[1]'` → `('t.py::test_y', '1')`."""
+    path_end = node_id.find('::')
+    tail = node_id.find('[', path_end + 1)
+    if path_end < 0 or tail < 0 or not node_id.endswith(']'):
+        return node_id, None
+    return node_id[:tail], node_id[tail + 1 : -1]
+
+
+def test_slug(identity: str) -> str:
+    """The slug a scenario with this identity gets alone in a report: what the
+    recorder writes unless another scenario collides with it."""
+    base, case = split_node_id(identity)
+    alone = Scenario(
+        id=NodeId(base),
+        narration=Narration(text=''),
+        module='',
+        case_identity=None
+        if case is None
+        else CaseIdentity(id=CaseId(case), node_id=NodeId(identity)),
+    )
+    return slug_parts_alone(alone)
 
 
 def step(phase: Phase, text: str | Narration, *children: Step) -> Step:
@@ -122,7 +172,8 @@ def table(
     custom: bool = False,
     status: Status = 'passed',
 ) -> ParameterTable:
-    """Columns as (name, kind); a case as (node ID, cells[, status]).
+    """Columns as (name, kind); a case as (case ID or node ID, cells[,
+    status]). `scn` gives the cases its own node IDs.
 
     A `param` column's ID is its name, as in a real report. The other kinds get
     the generated `derived:N` / `attachment:N` IDs, counted per kind.
@@ -142,7 +193,10 @@ def table(
         columns=built_columns,
         cases=[
             ParameterCase(
-                id=NodeId(case[0]),
+                id=CaseId(split_node_id(case[0])[1] or case[0]),
+                node_id=NodeId(
+                    case[0] if '::' in case[0] else f'test_x.py::test_x[{case[0]}]'
+                ),
                 values=case[1],
                 status=case[2] if len(case) == 3 else status,
                 custom_id=custom,
@@ -177,3 +231,8 @@ def built_delta(
             timestamp='2026-01-02T00:00:00+00:00',
         )
     ).delta
+
+
+def slug_parts_alone(scenario: Scenario) -> str:
+    (slugged,) = with_slugs([scenario])
+    return slugged.slug

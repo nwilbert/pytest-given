@@ -81,7 +81,9 @@ def test_the_current_keys_resolve_as_they_are() -> None:
     assert resolver.resolve(Target('story', 'gone')) is None
 
 
-def test_a_slug_or_a_case_suffix_resolves_to_the_cited_node_id() -> None:
+def test_a_slug_or_a_case_node_id_resolves_to_the_cited_identity() -> None:
+    """A case's node ID resolves through the report's own node IDs, not by
+    cutting its tail, so a case the report lacks resolves to nothing."""
     resolver = _resolver(
         scenario_('pkg/test_pour.py::test_pour[water]', grouped=True),
         scenario_('pkg/test_shop.py::test_buy'),
@@ -90,8 +92,12 @@ def test_a_slug_or_a_case_suffix_resolves_to_the_cited_node_id() -> None:
         'scenario', 'pkg/test_shop.py::test_buy'
     )
     assert resolver.resolve(
-        Target('scenario', 'pkg/test_pour.py::test_pour[fire]')
+        Target('scenario', 'pkg/test_pour.py::test_pour[water]')
     ) == Target('scenario', 'pkg/test_pour.py::test_pour')
+    assert (
+        resolver.resolve(Target('scenario', 'pkg/test_pour.py::test_pour[fire]'))
+        is None
+    )
     assert resolver.resolve(Target('scenario', 'pkg/test_shop.py::test_gone')) is None
 
 

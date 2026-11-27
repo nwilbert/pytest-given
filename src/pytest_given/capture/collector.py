@@ -15,6 +15,7 @@ from ..model import (
     AttachmentLabel,
     CapturedScenario,
     CapturedStep,
+    CaseIdentity,
     ContentType,
     ErrorInfo,
     Narration,
@@ -27,6 +28,7 @@ from ..model import (
     SourceLocation,
     Status,
     StoryId,
+    scenario_identity,
 )
 from .source import PACKAGE_ROOT
 from .template import Template, narration_from
@@ -168,7 +170,7 @@ class Collector:
     def active_scenario_id(self) -> NodeId | None:
         if self._current_scenario is None:
             return None
-        return self._current_scenario.id
+        return NodeId(scenario_identity(self._current_scenario))
 
     @property
     def scenarios(self) -> list[CapturedScenario]:
@@ -191,6 +193,7 @@ class Collector:
         tags: list[str],
         source: SourceLocation | None = None,
         *,
+        case_identity: CaseIdentity | None = None,
         story_ids: tuple[StoryId, ...] = (),
         pins: tuple[Pin, ...] | None = None,
     ) -> None:
@@ -198,6 +201,7 @@ class Collector:
             id=scenario_id,
             narration=narration_from(title),
             module=module,
+            case_identity=case_identity,
             tags=tags,
             source=source,
             story_ids=story_ids,
@@ -234,7 +238,7 @@ class Collector:
         self._current_scenario.duration_ms = self._elapsed_ms()
         self._current_scenario.reason = reason
         scenario = self._current_scenario
-        self._scenarios[scenario.id] = scenario
+        self._scenarios[NodeId(scenario_identity(scenario))] = scenario
         self._current_scenario = None
         self._step_stack = []
         self._started_at = None
@@ -471,6 +475,7 @@ class Collector:
         scenario.status = 'xfailed'
 
     def _scenario_for(self, node_id: NodeId) -> CapturedScenario | None:
-        if self._current_scenario is not None and self._current_scenario.id == node_id:
+        current = self._current_scenario
+        if current is not None and scenario_identity(current) == node_id:
             return self._current_scenario
         return self._scenarios.get(node_id)

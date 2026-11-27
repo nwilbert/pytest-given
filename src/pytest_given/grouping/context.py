@@ -19,7 +19,7 @@ from ..model import (
     walk_steps,
 )
 from .narration import PartIndex
-from .raw_params import ParamInfo, RawParamValue
+from .raw_params import ParamInfo, RawParamValue, case_key
 
 # A slot's rendering details as the author wrote them: `(conversion,
 # format_spec)`. `None` for the pair as a whole means "no formatting at all",
@@ -74,20 +74,22 @@ class Group:
         every one of them and carries a part of the baseline's kind there.
         """
         for case in self.comparable:
-            step = self.indexed[case.id][site.path]
-            yield case.id, step.narration.parts[site.index]
+            step = self.indexed[case_key(case)][site.path]
+            yield case_key(case), step.narration.parts[site.index]
 
 
 def build_group(cases: list[CapturedScenario], param_info: ParamInfo) -> Group:
     comparable = [case for case in cases if case.status == 'passed']
     return Group(
         cases=cases,
-        param_names=list(param_info[cases[0].id].names),
+        param_names=list(param_info[case_key(cases[0])].names),
         anchor=cases[0],
         baseline=_baseline(cases, comparable),
         comparable=comparable,
-        case_params={case.id: param_info[case.id].mapping() for case in cases},
-        indexed={case.id: dict(walk_steps(case.steps)) for case in cases},
+        case_params={
+            case_key(case): param_info[case_key(case)].mapping() for case in cases
+        },
+        indexed={case_key(case): dict(walk_steps(case.steps)) for case in cases},
     )
 
 

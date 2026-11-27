@@ -2,7 +2,7 @@
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json",
   "metadata": {
     "project": "pytest-given",
-    "timestamp": "2026-11-21T21:21:12.297636+00:00",
+    "timestamp": "2026-11-27T11:32:55.050653+00:00",
     "tools": [
       {
         "role": "language",
@@ -20,7 +20,7 @@
         "version": "0.6.0"
       }
     ],
-    "commit_sha": "0de8d45e7b814c29366964758cd691129de70345",
+    "commit_sha": "5e673f6c14f1fe402d3afc0864c7bca1617c76fc",
     "title": "Coffee Shop Example",
     "report_url": "https://nwilbert.github.io/pytest-given/dev/examples/coffeeshop.html",
     "kind": "report",
@@ -34,6 +34,8 @@
         "parts": []
       },
       "module": "test_coffeeshop",
+      "case_identity": null,
+      "slug": "coffeeshop/buy_coffee",
       "tags": [
         "checkout"
       ],
@@ -97,6 +99,8 @@
         "parts": []
       },
       "module": "test_coffeeshop",
+      "case_identity": null,
+      "slug": "coffeeshop/text_attachment",
       "tags": [],
       "status": "passed",
       "duration_ms": 0,
@@ -169,6 +173,8 @@
         "parts": []
       },
       "module": "test_coffeeshop",
+      "case_identity": null,
+      "slug": "coffeeshop/generator_fixture",
       "tags": [],
       "status": "passed",
       "duration_ms": 0,
@@ -218,17 +224,19 @@
       "pins": null
     },
     {
-      "id": "examples/coffeeshop/test_coffeeshop.py::test_pricing[a-euro-short]",
+      "id": "examples/coffeeshop/test_coffeeshop.py::test_pricing",
       "narration": {
         "text": "Parametrized test (renders as a parameter table)",
         "parts": []
       },
       "module": "test_coffeeshop",
+      "case_identity": null,
+      "slug": "coffeeshop/pricing",
       "tags": [
         "pricing"
       ],
       "status": "xfailed",
-      "duration_ms": 88,
+      "duration_ms": 48,
       "steps": [
         {
           "phase": "given",
@@ -299,7 +307,8 @@
         ],
         "cases": [
           {
-            "id": "examples/coffeeshop/test_coffeeshop.py::test_pricing[a-euro-short]",
+            "id": "a-euro-short",
+            "node_id": "examples/coffeeshop/test_coffeeshop.py::test_pricing[a-euro-short]",
             "values": [
               1,
               false
@@ -309,7 +318,8 @@
             "custom_id": true
           },
           {
-            "id": "examples/coffeeshop/test_coffeeshop.py::test_pricing[2-True]",
+            "id": "2-True",
+            "node_id": "examples/coffeeshop/test_coffeeshop.py::test_pricing[2-True]",
             "values": [
               2,
               true
@@ -319,7 +329,8 @@
             "custom_id": false
           },
           {
-            "id": "examples/coffeeshop/test_coffeeshop.py::test_pricing[3-True]",
+            "id": "3-True",
+            "node_id": "examples/coffeeshop/test_coffeeshop.py::test_pricing[3-True]",
             "values": [
               3,
               true
@@ -329,7 +340,8 @@
             "custom_id": false
           },
           {
-            "id": "examples/coffeeshop/test_coffeeshop.py::test_pricing[happy-hour]",
+            "id": "happy-hour",
+            "node_id": "examples/coffeeshop/test_coffeeshop.py::test_pricing[happy-hour]",
             "values": [
               1.5,
               true
@@ -447,12 +459,14 @@
       "pins": null
     },
     {
-      "id": "examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label[200]",
+      "id": "examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label",
       "narration": {
         "text": "Parametrize value surfaced as a given (Annotated)",
         "parts": []
       },
       "module": "test_coffeeshop",
+      "case_identity": null,
+      "slug": "coffeeshop/annotated_given_label",
       "tags": [],
       "status": "passed",
       "duration_ms": 0,
@@ -525,7 +539,8 @@
         ],
         "cases": [
           {
-            "id": "examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label[200]",
+            "id": "200",
+            "node_id": "examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label[200]",
             "values": [
               200
             ],
@@ -534,7 +549,8 @@
             "custom_id": false
           },
           {
-            "id": "examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label[350]",
+            "id": "350",
+            "node_id": "examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label[350]",
             "values": [
               350
             ],
@@ -560,6 +576,8 @@
         "parts": []
       },
       "module": "test_coffeeshop",
+      "case_identity": null,
+      "slug": "coffeeshop/neutral_highlight",
       "tags": [],
       "status": "passed",
       "duration_ms": 0,
@@ -643,7 +661,7 @@
       "pins": null
     },
     {
-      "id": "examples/coffeeshop/test_coffeeshop.py::test_brew[200]",
+      "id": "examples/coffeeshop/test_coffeeshop.py::test_brew",
       "narration": {
         "text": "Brew {cup_size} ml (templated scenario title)",
         "parts": [
@@ -662,6 +680,8 @@
         ]
       },
       "module": "test_coffeeshop",
+      "case_identity": null,
+      "slug": "coffeeshop/brew",
       "tags": [],
       "status": "passed",
       "duration_ms": 0,
@@ -736,7 +756,8 @@
         ],
         "cases": [
           {
-            "id": "examples/coffeeshop/test_coffeeshop.py::test_brew[200]",
+            "id": "200",
+            "node_id": "examples/coffeeshop/test_coffeeshop.py::test_brew[200]",
             "values": [
               200
             ],
@@ -745,7 +766,8 @@
             "custom_id": false
           },
           {
-            "id": "examples/coffeeshop/test_coffeeshop.py::test_brew[300]",
+            "id": "300",
+            "node_id": "examples/coffeeshop/test_coffeeshop.py::test_brew[300]",
             "values": [
               300
             ],
@@ -765,9 +787,9 @@
       "pins": null
     },
     {
-      "id": "examples/coffeeshop/test_coffeeshop.py::test_serve[200]",
+      "id": "examples/coffeeshop/test_coffeeshop.py::test_serve",
       "narration": {
-        "text": "Serve a 200 ml cup (one scenario per case) [200]",
+        "text": "Serve a 200 ml cup (one scenario per case)",
         "parts": [
           {
             "value": "Serve a "
@@ -780,22 +802,15 @@
           },
           {
             "value": " ml cup (one scenario per case)"
-          },
-          {
-            "value": " ["
-          },
-          {
-            "rendered": "200",
-            "expression": "",
-            "format_spec": "",
-            "conversion": null
-          },
-          {
-            "value": "]"
           }
         ]
       },
       "module": "test_coffeeshop",
+      "case_identity": {
+        "id": "200",
+        "node_id": "examples/coffeeshop/test_coffeeshop.py::test_serve[200]"
+      },
+      "slug": "coffeeshop/serve[200]",
       "tags": [],
       "status": "passed",
       "duration_ms": 0,
@@ -871,9 +886,9 @@
       "pins": null
     },
     {
-      "id": "examples/coffeeshop/test_coffeeshop.py::test_serve[400]",
+      "id": "examples/coffeeshop/test_coffeeshop.py::test_serve",
       "narration": {
-        "text": "Serve a 400 ml cup (one scenario per case) [400]",
+        "text": "Serve a 400 ml cup (one scenario per case)",
         "parts": [
           {
             "value": "Serve a "
@@ -886,22 +901,15 @@
           },
           {
             "value": " ml cup (one scenario per case)"
-          },
-          {
-            "value": " ["
-          },
-          {
-            "rendered": "400",
-            "expression": "",
-            "format_spec": "",
-            "conversion": null
-          },
-          {
-            "value": "]"
           }
         ]
       },
       "module": "test_coffeeshop",
+      "case_identity": {
+        "id": "400",
+        "node_id": "examples/coffeeshop/test_coffeeshop.py::test_serve[400]"
+      },
+      "slug": "coffeeshop/serve[400]",
       "tags": [],
       "status": "passed",
       "duration_ms": 0,
@@ -988,7 +996,7 @@
       "pins": null
     },
     {
-      "id": "examples/coffeeshop/test_coffeeshop.py::test_flavor_columns[vanilla]",
+      "id": "examples/coffeeshop/test_coffeeshop.py::test_flavor_columns",
       "narration": {
         "text": "Brew a {flavor} coffee (per-case columns)",
         "parts": [
@@ -1007,6 +1015,8 @@
         ]
       },
       "module": "test_coffeeshop",
+      "case_identity": null,
+      "slug": "coffeeshop/flavor_columns",
       "tags": [
         "pricing"
       ],
@@ -1120,7 +1130,8 @@
         ],
         "cases": [
           {
-            "id": "examples/coffeeshop/test_coffeeshop.py::test_flavor_columns[vanilla]",
+            "id": "vanilla",
+            "node_id": "examples/coffeeshop/test_coffeeshop.py::test_flavor_columns[vanilla]",
             "values": [
               "vanilla",
               {
@@ -1135,7 +1146,8 @@
             "custom_id": false
           },
           {
-            "id": "examples/coffeeshop/test_coffeeshop.py::test_flavor_columns[mocha]",
+            "id": "mocha",
+            "node_id": "examples/coffeeshop/test_coffeeshop.py::test_flavor_columns[mocha]",
             "values": [
               "mocha",
               {
@@ -1167,6 +1179,8 @@
         "parts": []
       },
       "module": "test_coffeeshop",
+      "case_identity": null,
+      "slug": "coffeeshop/buy_with_validation",
       "tags": [
         "checkout",
         "validation",
@@ -1292,6 +1306,8 @@
         "parts": []
       },
       "module": "test_coffeeshop",
+      "case_identity": null,
+      "slug": "coffeeshop/complex_order",
       "tags": [
         "checkout",
         "loyalty",
@@ -1467,6 +1483,8 @@
         "parts": []
       },
       "module": "test_coffeeshop",
+      "case_identity": null,
+      "slug": "coffeeshop/sold_out_is_rejected",
       "tags": [
         "checkout",
         "validation",
@@ -1537,6 +1555,8 @@
         "parts": []
       },
       "module": "test_coffeeshop",
+      "case_identity": null,
+      "slug": "coffeeshop/discounted_purchase",
       "tags": [
         "checkout",
         "loyalty",
@@ -1620,9 +1640,11 @@
         "parts": []
       },
       "module": "test_coffeeshop",
+      "case_identity": null,
+      "slug": "coffeeshop/failing",
       "tags": [],
       "status": "failed",
-      "duration_ms": 41,
+      "duration_ms": 35,
       "steps": [
         {
           "phase": "given",
@@ -1761,6 +1783,8 @@
         "parts": []
       },
       "module": "test_coffeeshop",
+      "case_identity": null,
+      "slug": "coffeeshop/skipped",
       "tags": [],
       "status": "skipped",
       "duration_ms": 0,
@@ -1782,11 +1806,13 @@
         "parts": []
       },
       "module": "test_coffeeshop",
+      "case_identity": null,
+      "slug": "coffeeshop/loyalty_card_free_coffee",
       "tags": [
         "loyalty"
       ],
       "status": "xfailed",
-      "duration_ms": 38,
+      "duration_ms": 39,
       "steps": [
         {
           "phase": "given",
@@ -1937,12 +1963,14 @@
       "pins": null
     },
     {
-      "id": "examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped[1]",
+      "id": "examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped",
       "narration": {
         "text": "All cases skipped",
         "parts": []
       },
       "module": "test_coffeeshop",
+      "case_identity": null,
+      "slug": "coffeeshop/parametrized_all_skipped",
       "tags": [],
       "status": "skipped",
       "duration_ms": 0,
@@ -1957,7 +1985,8 @@
         ],
         "cases": [
           {
-            "id": "examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped[1]",
+            "id": "1",
+            "node_id": "examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped[1]",
             "values": [
               1
             ],
@@ -1966,7 +1995,8 @@
             "custom_id": false
           },
           {
-            "id": "examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped[2]",
+            "id": "2",
+            "node_id": "examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped[2]",
             "values": [
               2
             ],
