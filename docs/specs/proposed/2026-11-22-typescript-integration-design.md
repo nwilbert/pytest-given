@@ -41,7 +41,6 @@ closed before this design (see [What this asked of the schema](#what-this-asked-
 - Parameterized scenarios (`scenario.each` with object rows) merged into one scenario with a
   parameter table, under the rules pytest-given applies.
 - A valid v1 report JSON from a run with no Python installed.
-- The narration lint: its static half as an ESLint plugin, its runtime half in the reporter.
 
 **Non-goals**
 
@@ -54,6 +53,8 @@ closed before this design (see [What this asked of the schema](#what-this-asked-
   attachments spec's [non-goal](2026-11-27-image-attachments-design.md#non-goals).
 - Node.js below 22.
 - Merging the reports of a sharded Jest run (see [Shards](#shards)).
+- The narration lint, its runtime rules and an ESLint plugin alike. The
+  [TypeScript narration lint](2026-11-27-typescript-lint-design.md) holds its design for later.
 
 **Anti-goals**
 
@@ -101,7 +102,7 @@ closed before this design (see [What this asked of the schema](#what-this-asked-
 | Outcomes | the platform's message bus | the platform listener | the runner's reporter |
 | Glossary handles | source generator, PascalCase | build task, UPPER_SNAKE_CASE | generated module, term names as keys |
 | Pins | `[Pin<TStory>("name")]` | `@Pin(story = …, sentence = "…")` | `checkout.place`, a property the type checker checks |
-| Static lint | Roslyn analyzers | javac plugin | ESLint plugin and the type checker |
+| Static lint | Roslyn analyzers | javac plugin | the type checker, an ESLint plugin later |
 | `id` | fully qualified method name | `class#method` | file, `describe` titles and scenario title |
 
 Two differences matter beyond spelling. A JavaScript test has no method name, so its title is
@@ -117,13 +118,12 @@ and this design's choice speaks for it.
 ┌──────────────────────────────────────────────────────┐
 │ @given/core       steps, the tag, source reading,    │
 │                   recorder, grouping, glossary,      │      pytest-given report  → HTML / MD
-│                   kind inference, slugs, runtime     │─────▶ pytest-given delta
-│                   lint, report writer, generator     │ JSON  pytest-given citations
+│                   kind inference, slugs, report      │─────▶ pytest-given delta
+│                   writer, glossary generator         │ JSON  pytest-given citations
 │ @given/vitest     scenario, setup file, reporter,    │       pytest-given coverage
 │                   Vite plugin                        │
 │ @given/playwright scenario, fixture, reporter        │
 │ @given/jest       scenario, setup, reporter          │
-│ @given/eslint-plugin  static lint rules              │
 └──────────────────────────────────────────────────────┘
 ```
 
@@ -134,7 +134,7 @@ with TypeScript declarations.
 
 The work splits as in the pytest plugin. Workers record steps. The reporter, in the main process,
 gathers every case at the end of the run and builds the report: grouping, glossary resolution,
-kind inference, unique slugs, the runtime lint, then the JSON.
+kind inference, unique slugs, then the JSON.
 
 ## Authoring
 
@@ -217,7 +217,8 @@ read before any case runs: `{name}` names a row key, `{name:true phrase|false ph
 Boolean, `{@Term}`, `{@Term.l}`, `{@Term.s}` and `{@Term:other form}` are term refs, and `{{` and
 `}}` are literal braces. A title's type is a template literal type the row type constrains, so
 the type checker rejects a placeholder naming no row key, and, once the glossary module is
-generated, a term token naming no term.
+generated, a term token naming no term. `scenario.each` also fails at definition on a placeholder
+naming no row key, which catches it in a JavaScript file the type checker does not see.
 
 ### Steps
 
@@ -232,8 +233,8 @@ Then`it shows the 2.00 total`(() => expect(total).toBe(2.0));
 
 **A body that returns a promise** keeps its step open until the promise settles, and the step
 returns the promise. A step whose promise the test neither awaits nor returns is still open when
-the next sibling step opens, which raises `GivenError` and fails the test. The ESLint plugin
-reports it earlier, as typescript-eslint's `no-floating-promises` does.
+the next sibling step opens, which raises `GivenError` and fails the test. typescript-eslint's
+`no-floating-promises` reports it earlier, where a project uses it.
 
 **They are capitalized** because a module that exports `then` turns its namespace object into a
 thenable: `await import('@given/vitest')` and Vitest's `importOriginal` in a `vi.mock` factory
@@ -246,8 +247,8 @@ does, and its `Symbol.dispose` cannot tell whether the block threw. Nor can it e
 outer `let`, unlike a Java lambda. The type checker then reports the `let` as used before it is
 assigned, so a value a later step needs is the step's return value.
 
-**A step that is never called** opens nothing and records nothing. The ESLint plugin reports it
-(`given/step-without-body`).
+**A step that is never called** opens nothing and records nothing, so its text is missing from
+the report.
 
 **Nesting follows Python's rules.** A step may nest inside a step of the same phase, and a step of
 another phase raises `GivenError`, which fails the test. Concurrent branches inside one step
@@ -282,8 +283,7 @@ which grouping matches against row keys. The recorder reads it from the call sit
   holes.
 - **`${served ? 'is served' : 'is refused'}`**: a phrase. A conditional whose test is a bare name
   and whose branches are string literals records a value with the expression `served` and the
-  part's `phrases`. Any other conditional is an ordinary value. The ESLint plugin reports a phrase
-  whose test the type checker does not type as `boolean` (`given/non-boolean-phrase`).
+  part's `phrases`. Any other conditional is an ordinary value.
 - **`${fmt(price, { minimumFractionDigits: 2 })}`** and **`${fmt(price, (p) => p.toFixed(2))}`**: a
   formatted value. `fmt` takes `Intl.NumberFormatOptions`, `Intl.DateTimeFormatOptions` or a
   function, and returns the text. Its expression is `price`, and the recorder keeps the formatter
@@ -312,8 +312,8 @@ longer match).
 At each step call and each `scenario` call, the recorder takes the caller's frame from a V8 stack
 trace (`Error.captureStackTrace` with a structured `prepareStackTrace`, so no text is parsed) and
 maps it to the original file, line and column through `module.findSourceMap`, falling back to the
-runner's own source maps where Node's are switched off. That location is the scenario's source
-and the step's anchor for the runtime lint.
+runner's own source maps where Node's are switched off. That location is the scenario's
+`source`.
 
 For a step, it then parses that file, finds the tagged template at the column, and takes each
 hole's source text and shape (bare name, conditional, `fmt`, `literal`). It confirms the match by
@@ -387,7 +387,7 @@ message and sets a failing exit code. A report known to be false is never writte
 
 - **Per-test setup** (`beforeEach`, test-scoped fixtures of Vitest's `test.extend` and Playwright's
   `test.extend`) runs while the test is current, so `Given` steps record directly. Only `given`
-  steps are allowed there (`given/phase-in-setup`, and a runtime check).
+  steps are allowed there, by a runtime check.
 - **Shared setup** (`beforeAll`, worker-scoped Playwright fixtures) runs outside any test. A
   `Given` step during a `beforeAll` hook is recorded once and leads every scenario of that hook's
   `describe` block that runs after it, as a cached pytest fixture's step does. Whether each runner
@@ -644,48 +644,6 @@ The packages document the lowest `pytest-given` that reads the reports they writ
 writes a v1 addition raises it. The schema's versioning across recorders is the schema spec's
 [Other languages](../2026-11-22-language-neutral-schema-design.md#other-languages).
 
-## Static analysis
-
-The lint has two halves, as in pytest-given.
-
-**The runtime rules** read the built report and run in the reporter: `missing-phase`,
-`tag-shadows-term`, `avoided-word`, `unresolved-definition-ref` and the opt-in `dead-term`, with
-pytest-given's names, defaults and messages in TypeScript spellings. They are configured through
-the adapter's `lint` option (`rules`, `ignore`), which mirrors the `given_lint_*` settings, and an
-`ignore` entry that matches nothing is a `stale-ignore` finding. Findings print in a summary at the
-end of the run. An `error` finding fails the run, after the report is written, as pytest-given's
-`--given-lint` does.
-
-**The rules that read a step body's syntax** become rules in `@given/eslint-plugin`, built on
-typescript-eslint so they see types, with a `recommended` config. ESLint names rules, so each takes
-the Python rule's name where one exists, and the table gives the matching .NET and JVM id.
-`// eslint-disable-next-line given/conditional-check` silences a rule, replacing
-`given_lint_ignore` for these rules.
-
-| Rule | .NET/JVM id | Severity | Rule |
-|---|---|---|---|
-| `given/step-without-body` | `GIVEN001` | error | A step never called with a body, or an asynchronous step neither awaited nor returned. |
-| `given/phase-in-setup` | `GIVEN002` | error | A `When` or `Then` step in `beforeEach`, `beforeAll` or a fixture. |
-| `given/phase-nesting` | `GIVEN003` | error | A step of one phase nested lexically inside a step of another. |
-| `given/title-placeholder` | `GIVEN010` | error | A title placeholder naming no row key, or a malformed one, in a JavaScript file the type checker does not see. |
-| `given/unknown-term` | `GIVEN011` | error | A title's term token naming no glossary term, in a JavaScript file. |
-| `given/untagged-template` | | error | A template literal passed to a step as an argument, ``When(`I pay ${euros}`)``, which is a plain string. |
-| `given/dynamic-step-text` | `GIVEN013` | warn | A step called with a string built at run time. |
-| `given/non-boolean-phrase` | | error | A phrase whose test is not typed `boolean`. |
-| `given/empty-step` | `GIVEN101` | error | A step body with no statement that does anything, or, for `When` and `Then`, only an `attach` call. |
-| `given/then-without-check` | `GIVEN102` | error | A `Then` with no checking call. |
-| `given/conditional-check` | `GIVEN103` | warn | A `Then` whose checks all sit under an `if`, a loop, a `switch` or a `catch`. |
-| `given/check-outside-then` | `GIVEN104` | warn | A checking call inside a `Given` or `When`, the `WhenThen` body excepted. |
-| `given/action-in-then` | `GIVEN105` | warn | No `When` performs an action, and a `Then` folds it into its check. |
-| `given/unused-interpolation` | `GIVEN106` | warn | A hole naming a local or parameter the step's body never uses. |
-
-A *checking call* is a call to `expect` or `expect.soft` with a matcher, a call on `assert` (Node's
-`node:assert`, chai), or a call whose name starts with `assert`, `verify` or `should`. A rule
-option extends the list.
-
-The type checker does what `GIVEN011`, `GIVEN020` and `GIVEN021` do on the other platforms:
-a misspelled term or sentence is a missing property.
-
 ## Running it
 
 ```ts
@@ -745,7 +703,7 @@ supported runner version. This spec moves there when the repository is created.
   verification cases and pytest-given's glossary tests, so the two recorders' rules can be
   compared case by case.
 - **Unit tests** cover the tag, source reading, the value printer, the recorder and the report
-  writer without a runner. The ESLint rules use ESLint's `RuleTester`.
+  writer without a runner.
 - **End-to-end tests** run the example suites under each runner, sharded and not, and compare the
   reports with the committed ones.
 - **Self-report.** The TypeScript packages' own tests are narrated with them.
@@ -764,7 +722,7 @@ narration rules with the TypeScript spellings, and `npx given skills install` in
    shared steps.
 4. **Playwright.** The adapter, the reporter, projects as a parameter, image attachments,
    `test.step`, merged shards.
-5. **Lint and polish.** The runtime lint, the ESLint plugin, the Jest adapter, the skill.
+5. **Polish.** The Jest adapter, the skill.
 
 ## Spikes
 
@@ -798,8 +756,7 @@ narration rules with the TypeScript spellings, and `npx given skills install` in
   whose Python and TypeScript suites share a glossary is where a disagreement would show, as one
   term with two IDs.
 - **TypeScript 7.** The native compiler ships with a different, still-settling API, which is why
-  the recorder parses with a parser of its own. typescript-eslint's support for it decides when
-  the ESLint plugin can follow.
+  the recorder parses with a parser of its own.
 - **Runner churn.** Vitest has changed its reporter API in recent majors. Each adapter keeps
   runner-specific code to its setup file and reporter.
 - **Version skew** between an npm release and a PyPI release. A report that uses a v1 addition
