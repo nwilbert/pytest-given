@@ -54,8 +54,9 @@ cells, so nothing below has to imitate pytest's syntax.
   `dotnet test` runs natively and which xUnit v3, TUnit and MSTest all host.
 - Gherkin feature files.
 - Java and Kotlin, which the [JVM integration](2026-11-22-jvm-integration-design.md) designs on
-  the same capture file and `ingest`, and TypeScript, which the
-  [TypeScript integration](2026-11-22-typescript-integration-design.md) does.
+  the same capture file and `ingest`, and TypeScript, which
+  [Given.js](https://github.com/nwilbert/given-js/blob/main/docs/specs/proposed/2026-11-22-typescript-integration-design.md)
+  designs in a repository of its own.
 
 **Anti-goals**
 
@@ -656,7 +657,7 @@ list, `false` for a flag. That keeps `null` and empty apart where they mean diff
 absent `pins` is `null` (no pins of the scenario's own), never `[]` (explicitly none). One
 exception: `status` has no default in the capture, since a recorder that forgot it would report a
 pass. `ingest` builds the same report whether a recorder writes a default or leaves it out. The
-JVM and TypeScript recorders write the same capture file, so the rule holds for them too.
+JVM recorder writes the same capture file, so the rule holds for it too.
 
 ## Python-side changes
 
