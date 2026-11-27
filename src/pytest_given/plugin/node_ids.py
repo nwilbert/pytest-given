@@ -6,6 +6,7 @@ from dataclasses import replace
 import pytest
 
 from ..model import (
+    CapturedScenario,
     CaseId,
     CaseIdentity,
     NodeId,
@@ -28,7 +29,7 @@ def case_identity_of(item: pytest.Function) -> CaseIdentity | None:
     return CaseIdentity(id=CaseId(callspec.id), node_id=NodeId(item.nodeid))
 
 
-def with_slugs[S: Step](scenarios: list[Scenario[S]]) -> list[Scenario[S]]:
+def with_slugs(scenarios: list[CapturedScenario]) -> list[CapturedScenario]:
     """The scenarios with their slugs, unique among them, so run on a whole
     session's scenarios at once."""
     slugs = unique_slugs({scenario_identity(s): slug_parts(s) for s in scenarios})

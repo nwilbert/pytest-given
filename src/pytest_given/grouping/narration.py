@@ -3,7 +3,7 @@
 from collections.abc import Callable
 from typing import NewType
 
-from ..model import Narration, NarrationPart, narration_of
+from ..model import CapturedNarration, CapturedPart, narration_of
 
 # A part's position in its narration's `parts`. Distinct from a `StepPath`
 # component, which indexes a step among its siblings: grouping carries both at
@@ -14,8 +14,9 @@ PartIndex = NewType('PartIndex', int)
 
 
 def rebuilt(
-    narration: Narration, part_of: Callable[[PartIndex, NarrationPart], NarrationPart]
-) -> Narration:
+    narration: CapturedNarration,
+    part_of: Callable[[PartIndex, CapturedPart], CapturedPart],
+) -> CapturedNarration:
     """The narration with every part mapped, and its text re-derived from them.
 
     A part-less narration passes through: its text is all it has, and there is

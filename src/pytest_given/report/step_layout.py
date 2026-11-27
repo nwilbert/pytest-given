@@ -100,9 +100,6 @@ def column_phase_blocks(scenario: Scenario) -> dict[ColumnId, int]:
     return blocks
 
 
-_REPR_CONVERSIONS = ('r', 'a')
-
-
 def repr_columns(scenario: Scenario) -> set[ColumnId]:
     """The columns a slot shows as a repr, which its author narrated that way
     because the exact value matters: a padded string, an empty one."""
@@ -116,7 +113,7 @@ def repr_columns(scenario: Scenario) -> set[ColumnId]:
 
 
 def shows_repr(part: NarrationPlaceholder) -> bool:
-    return part.conversion in _REPR_CONVERSIONS
+    return part.literal
 
 
 def value_cell(

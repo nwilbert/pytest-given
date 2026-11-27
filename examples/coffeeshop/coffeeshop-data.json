@@ -2,7 +2,7 @@
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json",
   "metadata": {
     "project": "pytest-given",
-    "timestamp": "2026-11-27T11:32:55.050653+00:00",
+    "timestamp": "2026-11-27T11:48:47.645312+00:00",
     "tools": [
       {
         "role": "language",
@@ -20,7 +20,7 @@
         "version": "0.6.0"
       }
     ],
-    "commit_sha": "5e673f6c14f1fe402d3afc0864c7bca1617c76fc",
+    "commit_sha": "ca45adcd86f05a300db81b04039b5971e168df8c",
     "title": "Coffee Shop Example",
     "report_url": "https://nwilbert.github.io/pytest-given/dev/examples/coffeeshop.html",
     "kind": "report",
@@ -236,7 +236,7 @@
         "pricing"
       ],
       "status": "xfailed",
-      "duration_ms": 48,
+      "duration_ms": 51,
       "steps": [
         {
           "phase": "given",
@@ -260,8 +260,8 @@
               {
                 "name": "euros",
                 "column_id": "euros",
-                "format_spec": "",
-                "conversion": null
+                "literal": false,
+                "phrases": null
               }
             ]
           },
@@ -281,8 +281,11 @@
               {
                 "name": "expect",
                 "column_id": "expect",
-                "format_spec": "is allowed|is refused",
-                "conversion": null
+                "literal": false,
+                "phrases": {
+                  "true": "is allowed",
+                  "false": "is refused"
+                }
               }
             ]
           },
@@ -493,8 +496,8 @@
               {
                 "name": "cup_size",
                 "column_id": "cup_size",
-                "format_spec": "",
-                "conversion": null
+                "literal": false,
+                "phrases": null
               },
               {
                 "value": " ml cup"
@@ -613,10 +616,7 @@
                 "value": "I insert $"
               },
               {
-                "rendered": "5",
-                "expression": "amount",
-                "format_spec": "",
-                "conversion": null
+                "rendered": "5"
               }
             ]
           },
@@ -634,10 +634,7 @@
                 "value": "the machine has "
               },
               {
-                "rendered": "9",
-                "expression": "machine[\"coffees\"]",
-                "format_spec": "",
-                "conversion": null
+                "rendered": "9"
               },
               {
                 "value": " coffees left"
@@ -671,8 +668,8 @@
           {
             "name": "cup_size",
             "column_id": "cup_size",
-            "format_spec": "",
-            "conversion": null
+            "literal": false,
+            "phrases": null
           },
           {
             "value": " ml (templated scenario title)"
@@ -708,8 +705,8 @@
               {
                 "name": "cup_size",
                 "column_id": "cup_size",
-                "format_spec": "",
-                "conversion": null
+                "literal": false,
+                "phrases": null
               },
               {
                 "value": " ml cup"
@@ -732,8 +729,8 @@
               {
                 "name": "cup_size",
                 "column_id": "cup_size",
-                "format_spec": "",
-                "conversion": null
+                "literal": false,
+                "phrases": null
               },
               {
                 "value": " ml and the machine has one fewer coffee"
@@ -795,10 +792,7 @@
             "value": "Serve a "
           },
           {
-            "rendered": "200",
-            "expression": "cup_size",
-            "format_spec": "",
-            "conversion": null
+            "rendered": "200"
           },
           {
             "value": " ml cup (one scenario per case)"
@@ -835,10 +829,7 @@
                 "value": "I order a "
               },
               {
-                "rendered": "200",
-                "expression": "cup_size",
-                "format_spec": "",
-                "conversion": null
+                "rendered": "200"
               },
               {
                 "value": " ml cup"
@@ -859,10 +850,7 @@
                 "value": "the tank is down "
               },
               {
-                "rendered": "200",
-                "expression": "cup_size",
-                "format_spec": "",
-                "conversion": null
+                "rendered": "200"
               },
               {
                 "value": " ml and the machine has one fewer coffee"
@@ -894,10 +882,7 @@
             "value": "Serve a "
           },
           {
-            "rendered": "400",
-            "expression": "cup_size",
-            "format_spec": "",
-            "conversion": null
+            "rendered": "400"
           },
           {
             "value": " ml cup (one scenario per case)"
@@ -945,10 +930,7 @@
                 "value": "I order a "
               },
               {
-                "rendered": "400",
-                "expression": "cup_size",
-                "format_spec": "",
-                "conversion": null
+                "rendered": "400"
               },
               {
                 "value": " ml cup"
@@ -969,10 +951,7 @@
                 "value": "the tank is down "
               },
               {
-                "rendered": "400",
-                "expression": "cup_size",
-                "format_spec": "",
-                "conversion": null
+                "rendered": "400"
               },
               {
                 "value": " ml and the machine has one fewer coffee"
@@ -1006,8 +985,8 @@
           {
             "name": "flavor",
             "column_id": "flavor",
-            "format_spec": "",
-            "conversion": null
+            "literal": false,
+            "phrases": null
           },
           {
             "value": " coffee (per-case columns)"
@@ -1045,8 +1024,8 @@
               {
                 "name": "flavor",
                 "column_id": "flavor",
-                "format_spec": "",
-                "conversion": null
+                "literal": false,
+                "phrases": null
               }
             ]
           },
@@ -1072,8 +1051,8 @@
               {
                 "name": "flavor",
                 "column_id": "flavor",
-                "format_spec": "",
-                "conversion": null
+                "literal": false,
+                "phrases": null
               },
               {
                 "value": " coffee"
@@ -1096,8 +1075,8 @@
               {
                 "name": "price",
                 "column_id": "derived:0",
-                "format_spec": "",
-                "conversion": null
+                "literal": false,
+                "phrases": null
               },
               {
                 "value": " euros"
@@ -1216,10 +1195,7 @@
                     "value": "the coin is validated for $"
                   },
                   {
-                    "rendered": "2",
-                    "expression": "amount",
-                    "format_spec": "",
-                    "conversion": null
+                    "rendered": "2"
                   }
                 ]
               },
@@ -1644,7 +1620,7 @@
       "slug": "coffeeshop/failing",
       "tags": [],
       "status": "failed",
-      "duration_ms": 35,
+      "duration_ms": 36,
       "steps": [
         {
           "phase": "given",
@@ -1812,7 +1788,7 @@
         "loyalty"
       ],
       "status": "xfailed",
-      "duration_ms": 39,
+      "duration_ms": 35,
       "steps": [
         {
           "phase": "given",

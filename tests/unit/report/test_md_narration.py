@@ -7,6 +7,7 @@ from pytest_given.model import (
     NarrationPlaceholder,
     NarrationTermRef,
     NarrationValue,
+    Phrases,
     TermId,
     narration_of,
     param_id,
@@ -94,7 +95,7 @@ def test_a_narration_writes_values_placeholders_and_term_refs_literally() -> Non
         text='a *b* {c} d_',
         parts=(
             NarrationLiteral(value='a '),
-            NarrationValue(rendered='*b*', expression='b'),
+            NarrationValue(rendered='*b*'),
             NarrationLiteral(value=' '),
             NarrationPlaceholder(name='c', column_id=param_id('c')),
             NarrationLiteral(value=' '),
@@ -111,7 +112,7 @@ def test_a_phrased_placeholder_writes_both_phrases_with_no_escape() -> None:
             NarrationPlaceholder(
                 name='pinned',
                 column_id=param_id('pinned'),
-                format_spec='pins it|does not pin it',
+                phrases=Phrases(true='pins it', false='does not pin it'),
             ),
         )
     )
@@ -124,7 +125,7 @@ def test_a_line_break_in_a_phrase_stays_on_one_line() -> None:
             NarrationPlaceholder(
                 name='pinned',
                 column_id=param_id('pinned'),
-                format_spec='pins\nit|does not',
+                phrases=Phrases(true='pins\nit', false='does not'),
             ),
         )
     )
@@ -135,9 +136,9 @@ def test_a_marker_at_a_literal_s_edge_flanks_by_the_part_beside_it() -> None:
     narration = Narration(
         text='a**(b)** and (c)**(d)**',
         parts=(
-            NarrationValue(rendered='a', expression='a'),
+            NarrationValue(rendered='a'),
             NarrationLiteral(value='**(b)** and '),
-            NarrationValue(rendered='(c)', expression='c'),
+            NarrationValue(rendered='(c)'),
             NarrationLiteral(value='**(d)**'),
         ),
     )
@@ -152,7 +153,7 @@ def test_a_narration_reads_on_one_line() -> None:
         text='a\nb\r\nc',
         parts=(
             NarrationLiteral(value='a\n'),
-            NarrationValue(rendered='b\r\nc', expression='b'),
+            NarrationValue(rendered='b\r\nc'),
         ),
     )
     assert narration_markdown(parts_less) == 'act **one** act two'
@@ -167,7 +168,7 @@ def test_no_two_spans_touch_across_an_empty_value(marker: str, written: str) -> 
         text=f'{marker}a{marker}{marker}b{marker}',
         parts=(
             NarrationLiteral(value=f'{marker}a{marker}'),
-            NarrationValue(rendered='', expression='nothing'),
+            NarrationValue(rendered=''),
             NarrationLiteral(value=f'{marker}b{marker}'),
         ),
     )
@@ -182,7 +183,7 @@ def test_an_underscore_between_a_value_and_a_literal_is_intraword() -> None:
     narration = Narration(
         text='foo_suffix and _x',
         parts=(
-            NarrationValue(rendered='foo', expression='name'),
+            NarrationValue(rendered='foo'),
             NarrationLiteral(value='_suffix and '),
             NarrationTermRef(term_id=TermId('t'), display='T'),
             NarrationLiteral(value='_x'),

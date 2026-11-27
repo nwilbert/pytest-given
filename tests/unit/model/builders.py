@@ -104,18 +104,9 @@ def every_field_populated() -> ReportData:
             text='a Guest with 2 rooms',
             parts=(
                 NarrationLiteral(value='a '),
-                NarrationTermRef(
-                    term_id=TermId('guest'), display='Guest', expression='pg'
-                ),
-                NarrationValue(
-                    rendered='2', expression='count', conversion='r', format_spec='d'
-                ),
-                NarrationPlaceholder(
-                    name='rooms',
-                    column_id='rooms',
-                    conversion='s',
-                    format_spec='>4',
-                ),
+                NarrationTermRef(term_id=TermId('guest'), display='Guest'),
+                NarrationValue(rendered='2'),
+                NarrationPlaceholder(name='rooms', column_id='rooms'),
             ),
         ),
         attachments=[
@@ -212,9 +203,7 @@ def every_field_populated() -> ReportData:
 
 
 def full_delta() -> DeltaData:
-    value = NarrationValue(
-        rendered='3', expression='n', format_spec='02', conversion='r'
-    )
+    value = NarrationValue(rendered='3')
     words = (
         DiffSegment(
             mark='equal',

@@ -10,6 +10,7 @@ from pytest_given.lint.catalog import DEFAULTS, RuleId
 from pytest_given.lint.runtime_rules import _unresolved_bold_spans, run_runtime_rules
 from pytest_given.model import (
     CapturedStep,
+    CapturedValue,
     Clause,
     ColumnId,
     Definition,
@@ -17,9 +18,7 @@ from pytest_given.model import (
     GlossaryTerm,
     Narration,
     NarrationLiteral,
-    NarrationPlaceholder,
     NarrationTermRef,
-    NarrationValue,
     NodeId,
     Scenario,
     Sentence,
@@ -27,6 +26,7 @@ from pytest_given.model import (
     SourceLocation,
     Story,
     StoryId,
+    captured_placeholder,
     id_derive,
 )
 from tests.ubiquitous_language import adopt_pytest_given, pg
@@ -516,12 +516,12 @@ def test_term_ref_clean() -> None:
 @pytest.mark.parametrize(
     'part',
     [
-        NarrationValue(
+        CapturedValue(
             rendered='still open',
             expression='paid',
             format_spec='paid by the Customer|still open',
         ),
-        NarrationPlaceholder(
+        captured_placeholder(
             name='paid',
             column_id=ColumnId('paid'),
             format_spec='paid by the Customer|still open',
@@ -540,7 +540,7 @@ def test_boolean_phrase_finding(part) -> None:
 
 def test_value_clean() -> None:
     glossary = _avoid_glossary('Customer')
-    value = NarrationValue(rendered='Customer', expression='name')
+    value = CapturedValue(rendered='Customer', expression='name')
     narration = Narration(text='Customer', parts=(value,))
     assert _avoided_findings(glossary, _worded_scenario(narrations=[narration])) == []
 

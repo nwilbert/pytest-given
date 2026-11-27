@@ -10,18 +10,19 @@ so has nothing to be compared against.
 from dataclasses import replace
 
 from ..model import (
+    CapturedNarration,
+    CapturedPart,
+    CapturedPlaceholder,
     CapturedStep,
+    CapturedTermRef,
+    CapturedValue,
     CellValue,
-    Narration,
     NarrationLiteral,
-    NarrationPart,
-    NarrationPlaceholder,
-    NarrationTermRef,
-    NarrationValue,
     NodeId,
     ParameterColumn,
     StepPath,
     boolean_phrases,
+    captured_placeholder,
     param_id,
     placeholder_mismatch,
 )
@@ -61,7 +62,7 @@ def templatize_steps(
 
 def _templatize_step_narration(
     step: CapturedStep, path: StepPath, builder: ColumnBuilder
-) -> Narration:
+) -> CapturedNarration:
     """The baseline step's narration with varying values promoted.
 
     A step with no parts is a `str` narration: rule 1 has already rejected it if
@@ -77,8 +78,8 @@ def _templatize_step_narration(
 
 
 def _templatize_part(
-    part: NarrationPart, site: PartSite, builder: ColumnBuilder
-) -> NarrationPart:
+    part: CapturedPart, site: PartSite, builder: ColumnBuilder
+) -> CapturedPart:
     """One baseline part, against the same position in every comparable case.
 
     A literal has nothing that could vary. A value bound to a parametrize
@@ -88,39 +89,37 @@ def _templatize_part(
     match part:
         case NarrationLiteral():
             return part
-        case NarrationValue(expression=expression) if (
+        case CapturedValue(expression=expression) if (
             expression in builder.group.param_names
         ):
             return _templatize_param_value(part, site, builder)
-        case NarrationValue():
+        case CapturedValue():
             return _templatize_value(part, site, builder)
-        case NarrationPlaceholder(name=name):
+        case CapturedPlaceholder(name=name):
             if name not in builder.group.param_names:
                 raise placeholder_mismatch(name, builder.group.param_names)
             # A `Template` slot in a step body (an `Annotated[..., given(...)]`
             # label). It records no per-case rendering, so it reconciles the
             # way the scenario title's slots do rather than the way a
-            # `NarrationValue` does.
+            # `CapturedValue` does.
             return _reconciled_slot(part, builder)
-        case NarrationTermRef():
+        case CapturedTermRef():
             # Rule 4 requires it to read identically across cases whether a
             # column binds it or not, so it is always compared.
             check_constant_term_ref(part, site, builder.group)
             return part
 
 
-def _param_slot(part: NarrationValue) -> NarrationPlaceholder:
-    return NarrationPlaceholder(
-        name=part.expression,
-        column_id=param_id(part.expression),
-        format_spec=part.format_spec,
-        conversion=part.conversion,
+def _param_slot(part: CapturedValue) -> CapturedPlaceholder:
+    assert part.expression is not None, 'a parametrize name binds it'
+    return captured_placeholder(
+        part.expression, param_id(part.expression), part.format_spec, part.conversion
     )
 
 
 def _templatize_param_value(
-    part: NarrationValue, site: PartSite, builder: ColumnBuilder
-) -> NarrationPart:
+    part: CapturedValue, site: PartSite, builder: ColumnBuilder
+) -> CapturedPart:
     """A slot bound to a `param` column: it keeps pointing there when the cell
     reads the way this slot rendered, and gets a column of its own when it does
     not.
@@ -130,6 +129,7 @@ def _templatize_param_value(
     its keep where two steps format one parameter differently, which no shared
     cell can serve.
     """
+    assert part.expression is not None, 'a parametrize name binds it'
     cells = _case_cells(site, builder)
     if builder.reads_as(param_id(part.expression), cells):
         return _param_slot(part)
@@ -137,8 +137,8 @@ def _templatize_param_value(
 
 
 def _templatize_value(
-    part: NarrationValue, site: PartSite, builder: ColumnBuilder
-) -> NarrationPart:
+    part: CapturedValue, site: PartSite, builder: ColumnBuilder
+) -> CapturedPart:
     """An interpolation no parametrize column binds: kept as it is when every
     case renders it the same, promoted to a `derived` column when they do not."""
     cells = _case_cells(site, builder)
@@ -146,6 +146,7 @@ def _templatize_value(
     if all(cell == baseline_cell for cell in cells.values()):
         return part
     check_promotable_expression(part, site.phase, builder.group)
+    assert part.expression is not None, 'rule 2 refuses an unknown expression'
     if boolean_phrases(part.format_spec) is None:
         return _slot(part, builder.derived(part.expression, cells))
     return _slot(part, builder.shared_derived(part.expression, cells))
@@ -159,21 +160,21 @@ def _case_cells(site: PartSite, builder: ColumnBuilder) -> dict[NodeId, CellValu
     """
     out: dict[NodeId, CellValue] = {}
     for node_id, part in builder.group.parts_at(site):
-        assert isinstance(part, NarrationValue), (
+        assert isinstance(part, CapturedValue), (
             'rule 6 admits only cases shaped like the baseline'
         )
         out[node_id] = _cell_of(part)
     return out
 
 
-def _cell_of(part: NarrationValue) -> CellValue:
+def _cell_of(part: CapturedValue) -> CellValue:
     """What a column holds for this interpolation: the text it rendered, or the
     Boolean behind a phrase, which only that text still records."""
     phrases = boolean_phrases(part.format_spec)
     return part.rendered if phrases is None else part.rendered == phrases[0]
 
 
-def _slot(part: NarrationValue, column: ParameterColumn) -> NarrationPlaceholder:
+def _slot(part: CapturedValue, column: ParameterColumn) -> CapturedPlaceholder:
     """A placeholder pointing at `column`, carrying the part's own formatting.
 
     The name is the *column's*, not the expression's: one expression promoted
@@ -181,17 +182,14 @@ def _slot(part: NarrationValue, column: ParameterColumn) -> NarrationPlaceholder
     the reader at the first one twice. A phrased slot's token shows its phrases
     instead of the name.
     """
-    return NarrationPlaceholder(
-        name=column.name,
-        column_id=column.id,
-        format_spec=part.format_spec,
-        conversion=part.conversion,
+    return captured_placeholder(
+        column.name, column.id, part.format_spec, part.conversion
     )
 
 
 def templatize_scenario_title(
-    narration: Narration, builder: ColumnBuilder
-) -> Narration:
+    narration: CapturedNarration, builder: ColumnBuilder
+) -> CapturedNarration:
     """The scenario title as a template, its slots pointed at columns that
     read the way they do.
 
@@ -210,13 +208,13 @@ def templatize_scenario_title(
     )
 
 
-def _title_part(part: NarrationPart, param_names: list[str]) -> NarrationPart:
+def _title_part(part: CapturedPart, param_names: list[str]) -> CapturedPart:
     """One part of a scenario title: a value a column binds becomes that column's
     slot, a placeholder has to name a column, everything else stands."""
     match part:
-        case NarrationValue(expression=expression) if expression in param_names:
+        case CapturedValue(expression=expression) if expression in param_names:
             return _param_slot(part)
-        case NarrationPlaceholder(name=name):
+        case CapturedPlaceholder(name=name):
             # Collection already validated a scenario title's placeholders
             # against this same list, and reported them with a locator this
             # far-downstream raise could not produce.
@@ -226,7 +224,7 @@ def _title_part(part: NarrationPart, param_names: list[str]) -> NarrationPart:
     return part
 
 
-def _reconciled_slot(part: NarrationPart, builder: ColumnBuilder) -> NarrationPart:
+def _reconciled_slot(part: CapturedPart, builder: ColumnBuilder) -> CapturedPart:
     """One `Template` slot re-pointed at a column that reads the way it does.
 
     Shared by the scenario title and by a step's `Template` slots: neither
@@ -236,7 +234,7 @@ def _reconciled_slot(part: NarrationPart, builder: ColumnBuilder) -> NarrationPa
     # Every placeholder that survives `_title_part` names a known column: both
     # callers reject a name absent from `param_names`, and a column exists for
     # each of those.
-    if not isinstance(part, NarrationPlaceholder):
+    if not isinstance(part, CapturedPlaceholder):
         return part
     rendered = _slot_renderings(part, builder.group.case_params)
     if builder.reads_as(part.column_id, rendered):
@@ -246,7 +244,7 @@ def _reconciled_slot(part: NarrationPart, builder: ColumnBuilder) -> NarrationPa
 
 
 def _slot_renderings(
-    part: NarrationPlaceholder,
+    part: CapturedPlaceholder,
     case_params: dict[NodeId, dict[str, RawParamValue]],
 ) -> dict[NodeId, str]:
     """What this slot renders for each case, built exactly as `param_cell`
@@ -266,7 +264,7 @@ def _slot_renderings(
     return out
 
 
-def _slot_format(part: NarrationPlaceholder) -> Format | None:
+def _slot_format(part: CapturedPlaceholder) -> Format | None:
     """The formatting this slot needs from its cell, or None when it leaves the
     cell plain.
 

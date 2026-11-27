@@ -17,6 +17,7 @@ from pytest_given.model import (
     PytestGivenError,
     TermId,
     boolean_phrases,
+    captured_placeholder,
     merged_literals,
     narration_of,
     narration_text,
@@ -38,7 +39,7 @@ def test_narration_text_rejects_unknown_variant() -> None:
 
 
 def _value(expression: str) -> NarrationValue:
-    return NarrationValue(rendered='v', expression=expression)
+    return NarrationValue(rendered='v')
 
 
 @pytest.mark.parametrize(
@@ -56,9 +57,7 @@ def _value(expression: str) -> NarrationValue:
         (
             [
                 NarrationLiteral(value='**'),
-                NarrationTermRef(
-                    term_id=TermId('guest'), display='Guest', expression='guest'
-                ),
+                NarrationTermRef(term_id=TermId('guest'), display='Guest'),
                 NarrationLiteral(value='** books'),
             ],
             'bold',
@@ -139,7 +138,7 @@ def test_texts_in_context_flanks_each_text_by_its_neighbours() -> None:
         ],
         [
             NarrationLiteral(value='`x` '),
-            NarrationValue(rendered='`', expression='tick'),
+            NarrationValue(rendered='`'),
         ],
     ],
     ids=['literal-only', 'code-beside-value', 'spaced-asterisks', 'backtick-in-value'],
@@ -238,9 +237,7 @@ def test_render_interpolation_refuses_a_phrase_spec_on_anything_but_a_bare_boole
 def test_placeholder_token_shows_both_phrases_of_a_phrase_spec(
     format_spec: str, token: str
 ) -> None:
-    part = NarrationPlaceholder(
-        name='pinned', column_id=ColumnId('pinned'), format_spec=format_spec
-    )
+    part = captured_placeholder('pinned', ColumnId('pinned'), format_spec)
     assert placeholder_token(part) == token
     assert narration_text([part]) == token
 

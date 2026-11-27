@@ -287,7 +287,7 @@ def test_cli_renders_the_definition_refs_a_saved_report_stores(tmp_path: Path) -
                     'text': 'Books a **suite**.',
                     'parts': [
                         {'value': 'Books a '},
-                        {'term_id': 'room', 'display': 'suite', 'expression': ''},
+                        {'term_id': 'room', 'display': 'suite'},
                         {'value': '.'},
                     ],
                 },

@@ -400,14 +400,7 @@ def test_narration_value_part() -> None:
                     'id': 'i',
                     'narration': {
                         'text': 'S',
-                        'parts': [
-                            {
-                                'rendered': '12.0',
-                                'expression': 'price * 1.2',
-                                'format_spec': '',
-                                'conversion': None,
-                            }
-                        ],
+                        'parts': [{'rendered': '12.0'}],
                     },
                     'module': 'm',
                     'slug': 'i',
@@ -422,14 +415,7 @@ def test_narration_value_part() -> None:
         }
     )
     parts = report.scenarios[0].narration.parts
-    assert parts == (
-        NarrationValue(
-            rendered='12.0',
-            expression='price * 1.2',
-            format_spec='',
-            conversion=None,
-        ),
-    )
+    assert parts == (NarrationValue(rendered='12.0'),)
 
 
 def test_narration_placeholder_part() -> None:
@@ -445,8 +431,8 @@ def test_narration_placeholder_part() -> None:
                             {
                                 'name': 'euros',
                                 'column_id': 'euros',
-                                'format_spec': '03d',
-                                'conversion': 'r',
+                                'literal': True,
+                                'phrases': None,
                             }
                         ],
                     },
@@ -464,9 +450,7 @@ def test_narration_placeholder_part() -> None:
     )
     parts = report.scenarios[0].narration.parts
     assert parts == (
-        NarrationPlaceholder(
-            name='euros', column_id='euros', format_spec='03d', conversion='r'
-        ),
+        NarrationPlaceholder(name='euros', column_id='euros', literal=True),
     )
 
 
@@ -501,9 +485,7 @@ def test_round_trip_via_to_dict() -> None:
                     text='S',
                     parts=(
                         NarrationLiteral(value='Brew '),
-                        NarrationPlaceholder(
-                            name='cup', column_id='cup', format_spec='', conversion=None
-                        ),
+                        NarrationPlaceholder(name='cup', column_id='cup'),
                     ),
                 ),
                 module='m',
@@ -617,11 +599,7 @@ def test_narration_term_ref_round_trips():
         text='Alice arrives',
         parts=(
             NarrationLiteral(value='Hello '),
-            NarrationTermRef(
-                term_id=TermId('guest'),
-                display='Alice',
-                expression='guest',
-            ),
+            NarrationTermRef(term_id=TermId('guest'), display='Alice'),
         ),
     )
     scn = Scenario(id=NodeId('n'), narration=narration, module='m', slug='n')
@@ -725,9 +703,9 @@ def test_a_clause_is_written_in_narration_parts():
     payload = report_to_dict(every_field_populated())
     parts = payload['stories'][0]['sentences'][0]['clauses'][0]['parts']
     assert parts == [
-        {'term_id': 'guest', 'display': 'Guest', 'expression': ''},
+        {'term_id': 'guest', 'display': 'Guest'},
         {'value': 'books'},
-        {'term_id': 'room', 'display': 'Room', 'expression': ''},
+        {'term_id': 'room', 'display': 'Room'},
     ]
 
 
@@ -783,10 +761,9 @@ def test_a_definition_with_ref_parts_round_trips():
     )
     report = ReportData(metadata=_meta(), glossary=Glossary(terms=[term]))
     as_dict = report_to_dict(report)
-    assert as_dict['glossary']['terms'][0]['definition']['parts'][1] == {  # type: ignore[call-overload, index]
+    assert as_dict['glossary']['terms'][0]['definition']['parts'][1] == {
         'term_id': 'room',
         'display': 'Room',
-        'expression': '',
     }
     restored = report_from_dict(as_dict)
     assert restored.glossary is not None
@@ -803,7 +780,7 @@ def test_a_value_part_in_a_definition_is_refused():
                 'canonical': 'book',
                 'definition': {
                     'text': 'x',
-                    'parts': [{'rendered': 'x', 'expression': 'x'}],
+                    'parts': [{'rendered': 'x'}],
                 },
             }
         ]

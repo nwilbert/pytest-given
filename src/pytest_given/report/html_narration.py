@@ -34,7 +34,6 @@ from ..model import (
     SourceLocation,
     TermId,
     TermKind,
-    boolean_phrases,
     definition_part_text,
     placeholder_token,
     read_definition,
@@ -214,10 +213,10 @@ def _render_narration_piece(
 
 def _phrase_attributes(part: NarrationPlaceholder) -> str:
     """What row hover shows for a phrased slot, whose cell holds the Boolean."""
-    phrases = boolean_phrases(part.format_spec)
+    phrases = part.phrases
     if phrases is None:
         return ''
-    true_phrase, false_phrase = phrases
+    true_phrase, false_phrase = phrases.true, phrases.false
     return (
         f' data-true-phrase="{escape(true_phrase)}"'
         f' data-false-phrase="{escape(false_phrase)}"'

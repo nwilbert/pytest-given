@@ -10,11 +10,11 @@ from dataclasses import replace
 
 from ..capture import resolved_placeholder_part
 from ..model import (
+    CapturedNarration,
+    CapturedPart,
+    CapturedPlaceholder,
     CapturedScenario,
     CapturedStep,
-    Narration,
-    NarrationPart,
-    NarrationPlaceholder,
     placeholder_mismatch,
 )
 from .checks import check_case_phrase_values
@@ -57,16 +57,16 @@ def _substituted_steps(
 
 
 def _substituted_narration(
-    narration: Narration, params: dict[str, RawParamValue]
-) -> Narration:
+    narration: CapturedNarration, params: dict[str, RawParamValue]
+) -> CapturedNarration:
     """Every placeholder replaced by what this case's parameters render."""
     return rebuilt(narration, lambda _index, part: _substituted_part(part, params))
 
 
 def _substituted_part(
-    part: NarrationPart, params: dict[str, RawParamValue]
-) -> NarrationPart:
-    if not isinstance(part, NarrationPlaceholder):
+    part: CapturedPart, params: dict[str, RawParamValue]
+) -> CapturedPart:
+    if not isinstance(part, CapturedPlaceholder):
         return part
     if part.name not in params:
         raise placeholder_mismatch(part.name, list(params))

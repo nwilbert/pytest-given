@@ -656,8 +656,7 @@
             },
             {
               "term_id": "room",
-              "display": "Room",
-              "expression": ""
+              "display": "Room"
             },
             {
               "value": " for a stay."
@@ -4324,18 +4323,15 @@
                     "parts": [
                       {
                         "term_id": "guest",
-                        "display": "Alice",
-                        "expression": ""
+                        "display": "Alice"
                       },
                       {
                         "term_id": "search",
-                        "display": "searches",
-                        "expression": ""
+                        "display": "searches"
                       },
                       {
                         "term_id": "room",
-                        "display": "Deluxe Suite",
-                        "expression": ""
+                        "display": "Deluxe Suite"
                       }
                     ]
                   },
@@ -4398,18 +4394,15 @@
                       "parts": [
                         {
                           "term_id": "guest",
-                          "display": "Alice",
-                          "expression": ""
+                          "display": "Alice"
                         },
                         {
                           "term_id": "search",
-                          "display": "searches for",
-                          "expression": ""
+                          "display": "searches for"
                         },
                         {
                           "term_id": "room",
-                          "display": "Deluxe Suite",
-                          "expression": ""
+                          "display": "Deluxe Suite"
                         }
                       ]
                     }
@@ -4605,7 +4598,7 @@
 ## ✓ The «renderer» treats a «parameter table» column narrated with !r or !a as a repr column · 4 cases
 `tests/unit/report/test_html_renderer.py::test_a_column_narrated_with_r_or_a_is_a_repr_column` · parametrization
 
-- **given** a step whose placeholder has the conversion {conversion}
+- **given** a step whose placeholder has the conversion {conversion}, which the recorder writes as literal
 - **when** the «renderer» picks the repr columns
 - **then** the column {is one of them / is not one of them}
 

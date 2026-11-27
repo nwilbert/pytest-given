@@ -13,14 +13,14 @@ from pytest_given.lint.ast_rules import run_ast_rules
 from pytest_given.lint.catalog import DEFAULTS, RawLintFinding, RuleId
 from pytest_given.model import (
     CapturedStep,
+    CapturedTermRef,
+    CapturedValue,
     Narration,
-    NarrationPlaceholder,
-    NarrationTermRef,
-    NarrationValue,
     NodeId,
     Scenario,
     SourceLocation,
     TermId,
+    captured_placeholder,
 )
 from tests.ubiquitous_language import adopt_pytest_given, pg
 
@@ -956,7 +956,7 @@ def test_action_in_then_reports_once_per_scenario(tmp_path) -> None:
 
 def _value_step(phase, text, line, expressions, children=()):
     parts = [
-        NarrationValue(rendered='<v>', expression=expression)
+        CapturedValue(rendered='<v>', expression=expression)
         for expression in expressions
     ]
     step = _step(phase, text, line, children)
@@ -1020,7 +1020,7 @@ def test_unused_interpolation_fires_on_a_grouped_placeholder(tmp_path) -> None:
         step,
         narration=Narration(
             text='a {size} ml cup',
-            parts=(NarrationPlaceholder(name='size', column_id='size'),),
+            parts=(captured_placeholder(name='size', column_id='size'),),
         ),
     )
     findings = _rule_findings(
@@ -1044,7 +1044,7 @@ def test_unused_interpolation_reads_a_phrased_slot_by_its_bare_name(tmp_path) ->
         narration=Narration(
             text='{pins it / does not pin it}',
             parts=(
-                NarrationPlaceholder(
+                captured_placeholder(
                     name='pinned',
                     column_id='pinned',
                     format_spec='pins it|does not pin it',
@@ -1078,7 +1078,7 @@ def test_unused_interpolation_skips_a_disambiguated_column_name(tmp_path) -> Non
         step,
         narration=Narration(
             text='a {size #2} ml cup',
-            parts=(NarrationPlaceholder(name='size #2', column_id='derived:0'),),
+            parts=(captured_placeholder(name='size #2', column_id='derived:0'),),
         ),
     )
     assert (
@@ -1196,7 +1196,7 @@ def test_unused_interpolation_skips_term_refs(tmp_path) -> None:
         narration=Narration(
             text='a Markdown glossary on disk',
             parts=(
-                NarrationTermRef(
+                CapturedTermRef(
                     term_id=TermId('markdown-glossary'),
                     display='Markdown glossary',
                     expression='pg["Markdown glossary"]',

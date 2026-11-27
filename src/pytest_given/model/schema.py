@@ -84,31 +84,47 @@ class NarrationLiteral:
 
 @dataclass(frozen=True, kw_only=True)
 class NarrationValue:
-    """A t-string interpolation — value already known at construction time."""
+    """An interpolation whose value was known when it was narrated."""
 
     rendered: str
-    expression: str
-    format_spec: str = ''
-    conversion: str | None = None
+
+
+@dataclass(frozen=True, kw_only=True)
+class Phrases:
+    """What a Boolean reads as, by its value."""
+
+    true: str
+    false: str
 
 
 @dataclass(frozen=True, kw_only=True)
 class NarrationPlaceholder:
     """A deferred placeholder — resolved at render time from a per-case mapping.
 
-    `name` supplies the `{price}` token, unless a phrase spec's phrases replace
-    it, and the color-palette entry; `column_id` identifies the
-    parameter-table column the DOM keys on. For a `param` column
-    the two coincide; a `derived` column's id is generated (`derived:0`), so the
-    field is always populated rather than falling back to `name`.
+    `name` supplies the `{price}` token, unless `phrases` replace it, and the
+    color-palette entry; `column_id` identifies the parameter-table column the
+    DOM keys on. For a `param` column the two coincide; a `derived` column's
+    id is generated (`derived:0`), so the field is always populated rather
+    than falling back to `name`.
     """
 
     name: str
     column_id: Annotated[
         ColumnId, SchemaDoc('The parameter column whose cells fill it in.')
     ]
-    format_spec: str = ''
-    conversion: str | None = None
+    literal: Annotated[
+        bool,
+        SchemaDoc(
+            'The value shows exactly as it is: in monospace, with its whitespace kept.'
+        ),
+    ] = False
+    phrases: Annotated[
+        Phrases | None,
+        SchemaDoc(
+            'A Boolean worded by phrases: the token reads both, and a case shows '
+            'the one its Boolean picks.'
+        ),
+    ] = None
 
 
 # The runner's own ID of a test or case, e.g. "tests/test_billing.py::test_buy[1]",
@@ -179,7 +195,6 @@ class NarrationTermRef:
 
     term_id: TermId
     display: str
-    expression: str = ''
 
 
 type NarrationPart = (
@@ -187,8 +202,39 @@ type NarrationPart = (
 )
 
 
+# The capture model's parts: what the report says, and the interpolation as
+# the author wrote it, which grouping and the lint read and the report leaves
+# out, as it leaves out `CapturedStep.source`.
+
+
+@dataclass(frozen=True, kw_only=True)
+class CapturedValue(NarrationValue):
+    """`expression` is the interpolation's source text, None where the
+    recorder could not learn it."""
+
+    expression: str | None
+    format_spec: str = ''
+    conversion: str | None = None
+
+
+@dataclass(frozen=True, kw_only=True)
+class CapturedPlaceholder(NarrationPlaceholder):
+    format_spec: str = ''
+    conversion: str | None = None
+
+
+@dataclass(frozen=True, kw_only=True)
+class CapturedTermRef(NarrationTermRef):
+    expression: str | None = ''
+
+
+type CapturedPart = (
+    NarrationLiteral | CapturedValue | CapturedPlaceholder | CapturedTermRef
+)
+
+
 @dataclass(frozen=True)
-class Narration:
+class Narration[P: NarrationPart = NarrationPart]:
     """The text of a step or scenario, plus optional structured parts.
 
     `text` is the rendered string for display. `parts` is empty for plain-string
@@ -197,7 +243,10 @@ class Narration:
     """
 
     text: str
-    parts: tuple[NarrationPart, ...] = ()
+    parts: tuple[P, ...] = ()
+
+
+type CapturedNarration = Narration[CapturedPart]
 
 
 # What a glossary term is: who acts, what is acted on, or the action itself.
@@ -486,6 +535,7 @@ class Step:
 
 @dataclass
 class CapturedStep(Step):
+    narration: CapturedNarration
     # Anchor of the step's body for the narration lint; captured only when
     # lint is enabled, so the report, which has no field for it, stays
     # byte-identical either way.
@@ -636,9 +686,14 @@ class Scenario[S: Step = Step]:
         return self.reason if self.status == 'xfailed' else None
 
 
-# What capture, grouping, the lint and the plugin hold: a scenario whose steps
-# keep their sources, before the report leaves them out.
-type CapturedScenario = Scenario[CapturedStep]
+@dataclass
+class CapturedScenario(Scenario[CapturedStep]):
+    """What capture, grouping, the lint and the plugin hold: a scenario whose
+    narration keeps its raw interpolations and whose steps keep their
+    sources, before the report leaves them out."""
+
+    narration: CapturedNarration
+    steps: list[CapturedStep] = field(default_factory=list)
 
 
 # What a tool did for a report or delta: the language its tests are written

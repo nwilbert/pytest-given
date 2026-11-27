@@ -8,6 +8,7 @@ from pytest_given import Glossary, Template, given, scenario, then, when
 from pytest_given.capture.template import narration_from
 from pytest_given.grouping import ParamInfo, ParamSpec, group_parametrized
 from pytest_given.model import (
+    CapturedTermRef,
     Narration,
     NarrationLiteral,
     NarrationPlaceholder,
@@ -179,7 +180,7 @@ def test_suffixed_glossary_name_keeps_its_term_ref_and_carries_the_suffix() -> N
     name = Narration(
         text='Barista brews',
         parts=(
-            NarrationTermRef(
+            CapturedTermRef(
                 term_id=TermId('barista'), display='Barista', expression='pg["Barista"]'
             ),
             NarrationLiteral(value=' brews'),
@@ -223,7 +224,7 @@ def test_a_per_case_title_is_authored_and_shown_with_its_case_id() -> None:
         assert shown_title(per_case).parts == (
             NarrationLiteral(value='Split'),
             NarrationLiteral(value=' ['),
-            NarrationValue(rendered='a*b*c', expression=''),
+            NarrationValue(rendered='a*b*c'),
             NarrationLiteral(value=']'),
         )
 
@@ -238,7 +239,7 @@ def test_a_template_title_ends_with_its_case_id_as_a_value() -> None:
     assert narration.text == 'Brew 200 ml [200]'
     assert narration.parts[-3:] == (
         NarrationLiteral(value=' ['),
-        NarrationValue(rendered='200', expression=''),
+        NarrationValue(rendered='200'),
         NarrationLiteral(value=']'),
     )
 

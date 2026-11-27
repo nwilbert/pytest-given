@@ -5,15 +5,16 @@ from collections.abc import Mapping, Sequence
 from string import Formatter, templatelib
 
 from ..model import (
+    CapturedNarration,
+    CapturedPart,
+    CapturedPlaceholder,
+    CapturedTermRef,
+    CapturedValue,
     InterpolatedPart,
     Narration,
     NarrationLiteral,
-    NarrationPart,
-    NarrationPlaceholder,
-    NarrationTermRef,
-    NarrationValue,
     PytestGivenError,
-    boolean_phrases,
+    captured_placeholder,
     narration_of,
     param_id,
     render_interpolation,
@@ -26,7 +27,7 @@ _FORMATTER = Formatter()
 # What an author may write as step or scenario text.
 type StepText = str | templatelib.Template | Template
 # What `@scenario` hands on once a decorator-time t-string has been rendered.
-type ResolvedTitle = str | Template | Narration
+type ResolvedTitle = str | Template | CapturedNarration
 
 
 def reject_baked_values(
@@ -43,7 +44,7 @@ def reject_baked_values(
     what a scenario *title* can are not the same thing.
     """
     for part in narration.parts:
-        if not isinstance(part, NarrationValue):
+        if not isinstance(part, CapturedValue):
             continue
         raise PytestGivenError(
             f'{form}(t"...") interpolates non-glossary value '
@@ -56,7 +57,7 @@ def reject_baked_values(
         )
 
 
-def reject_spanned_parts(parts: Sequence[NarrationPart]) -> None:
+def reject_spanned_parts(parts: Sequence[CapturedPart]) -> None:
     """Refuse a span whose markers sit on either side of a value, placeholder
     or term ref: Markdown is read within each literal alone, so the span would
     silently not render."""
@@ -73,15 +74,19 @@ def reject_spanned_parts(parts: Sequence[NarrationPart]) -> None:
 
 
 def _as_written(part: InterpolatedPart) -> str:
-    if isinstance(part, NarrationTermRef):
-        return '{' + part.expression + '}'
-    name = part.name if isinstance(part, NarrationPlaceholder) else part.expression
+    if isinstance(part, CapturedTermRef):
+        return '{' + (part.expression or part.display) + '}'
+    assert isinstance(part, CapturedPlaceholder | CapturedValue), part
+    if isinstance(part, CapturedPlaceholder):
+        name = part.name
+    else:
+        name = part.expression or part.rendered
     conversion = f'!{part.conversion}' if part.conversion else ''
     spec = f':{part.format_spec}' if part.format_spec else ''
     return '{' + name + conversion + spec + '}'
 
 
-def narration_from(value: StepText | Narration) -> Narration:
+def narration_from(value: StepText | CapturedNarration) -> CapturedNarration:
     """Build a Narration from a plain string, a Template, a t-string, or an
     already-rendered Narration (which passes through unchanged — used for eager
     glossary-t-string scenario titles)."""
@@ -100,7 +105,7 @@ def narration_from(value: StepText | Narration) -> Narration:
         # leave a `text` carrying a spec that nothing displays
         # — and `text` is what the report's search box and a `jq` query read.
         return narration_of(value.parts)
-    return Narration(text=value)
+    return Narration[CapturedPart](text=value)
 
 
 class Template:
@@ -113,7 +118,7 @@ class Template:
 
     def __init__(self, template: str) -> None:
         self.template = template
-        parts: list[NarrationPart] = []
+        parts: list[CapturedPart] = []
         # An escaped brace ends a literal of its own, so the text up to each
         # placeholder is joined back: each literal is read for spans alone.
         text = ''
@@ -136,38 +141,31 @@ class Template:
                     f'or expressions, use a t-string in the test body '
                     f'(where the value is in scope).'
                 )
-            format_spec = spec or ''
-            # Refuses identical phrases here, before any value is bound.
-            boolean_phrases(format_spec)
             if text:
                 parts.append(NarrationLiteral(value=text))
                 text = ''
+            # Refuses identical phrases here, before any value is bound.
             parts.append(
-                NarrationPlaceholder(
-                    name=name,
-                    column_id=param_id(name),
-                    format_spec=format_spec,
-                    conversion=conversion,
-                )
+                captured_placeholder(name, param_id(name), spec or '', conversion)
             )
         if text:
             parts.append(NarrationLiteral(value=text))
-        self.parts: tuple[NarrationPart, ...] = tuple(parts)
+        self.parts: tuple[CapturedPart, ...] = tuple(parts)
         reject_spanned_parts(self.parts)
 
     def get_identifiers(self) -> list[str]:
-        return [p.name for p in self.parts if isinstance(p, NarrationPlaceholder)]
+        return [p.name for p in self.parts if isinstance(p, CapturedPlaceholder)]
 
 
 def parse_tstring(
     tstring: templatelib.Template,
-) -> tuple[NarrationPart, ...]:
+) -> tuple[CapturedPart, ...]:
     """Convert a t-string Template into its structured parts.
 
     An interpolation of a glossary handle (or one of its instances) records a
-    `NarrationTermRef`; every other value records a `NarrationValue`.
+    `CapturedTermRef`; every other value records a `CapturedValue`.
     """
-    parts: list[NarrationPart] = []
+    parts: list[CapturedPart] = []
     for chunk in tstring:
         match chunk:
             case str() as literal:
@@ -187,7 +185,7 @@ def parse_tstring(
                     continue
                 rendered = render_interpolation(value, conversion, format_spec)
                 parts.append(
-                    NarrationValue(
+                    CapturedValue(
                         rendered=rendered,
                         expression=expression,
                         format_spec=format_spec,
@@ -203,9 +201,9 @@ def try_term_ref(
     *,
     format_spec: str = '',
     conversion: str | None = None,
-) -> NarrationTermRef | None:
-    """Return a NarrationTermRef if `value` is a glossary handle, instance, or
-    inflection — else None (fall back to NarrationValue).
+) -> CapturedTermRef | None:
+    """Return a CapturedTermRef if `value` is a glossary handle, instance, or
+    inflection — else None (fall back to CapturedValue).
 
     Glossary handles render as kind-colored term refs carrying the term's
     canonical or instance display; format_spec and conversion have no
@@ -224,20 +222,20 @@ def try_term_ref(
             f'render as kind-colored term refs with a fixed display ({display!r}). '
             f'Drop the spec, or interpolate the underlying value separately.'
         )
-    return NarrationTermRef(term_id=value.id, display=display, expression=expression)
+    return CapturedTermRef(term_id=value.id, display=display, expression=expression)
 
 
 def resolve_template_parts(
-    parts: Sequence[NarrationPart],
+    parts: Sequence[CapturedPart],
     mapping: Mapping[str, object],
-) -> tuple[NarrationPart, ...]:
+) -> tuple[CapturedPart, ...]:
     """Each `Template` part resolved against the value bound to its name."""
-    out: list[NarrationPart] = []
+    out: list[CapturedPart] = []
     for part in parts:
         match part:
             case NarrationLiteral():
                 out.append(part)
-            case NarrationPlaceholder(name=name):
+            case CapturedPlaceholder(name=name):
                 out.append(resolved_placeholder_part(part, mapping[name]))
             case _:
                 raise AssertionError(
@@ -247,9 +245,7 @@ def resolve_template_parts(
     return tuple(out)
 
 
-def resolved_placeholder_part(
-    part: NarrationPlaceholder, value: object
-) -> NarrationPart:
+def resolved_placeholder_part(part: CapturedPlaceholder, value: object) -> CapturedPart:
     """One `Template` slot resolved against the value bound to its name.
 
     A glossary term instance becomes a real term ref, the same thing a t-string
@@ -263,7 +259,7 @@ def resolved_placeholder_part(
         term_ref = try_term_ref(value, part.name)
         if term_ref is not None:
             return term_ref
-    return NarrationValue(
+    return CapturedValue(
         rendered=render_interpolation(value, part.conversion, part.format_spec),
         expression=part.name,
         format_spec=part.format_spec,

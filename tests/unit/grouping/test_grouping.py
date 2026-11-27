@@ -32,6 +32,8 @@ from pytest_given.grouping.raw_params import case_key
 from pytest_given.model import (
     Attachment,
     AttachmentRef,
+    CapturedTermRef,
+    CapturedValue,
     Narration,
     NarrationLiteral,
     NarrationPart,
@@ -49,6 +51,7 @@ from pytest_given.model import (
     StepPath,
     StoryId,
     TermId,
+    captured_placeholder,
     narration_of,
     narration_text,
     scenario_identity,
@@ -73,7 +76,7 @@ def test_templatize_scenario_title_asserts_on_unknown_placeholder() -> None:
     already, and does it with a locator this code path cannot reproduce. A
     future path that built parts directly should fail loudly here."""
     narration = Narration(
-        text='', parts=(NarrationPlaceholder(name='cup_zize', column_id='cup_zize'),)
+        text='', parts=(captured_placeholder(name='cup_zize', column_id='cup_zize'),)
     )
     with pytest.raises(AssertionError, match='cup_zize'):
         templatize.templatize_scenario_title(narration, _promotion(['cup_size']))
@@ -505,10 +508,8 @@ def test_templatize_keeps_a_scenario_title_term_ref_verbatim() -> None:
     narration = Narration(
         text='Alice arrives',
         parts=(
-            NarrationTermRef(
-                term_id=TermId('guest'),
-                display='Alice',
-                expression='guest',
+            CapturedTermRef(
+                term_id=TermId('guest'), display='Alice', expression='guest'
             ),
             NarrationLiteral(value=' arrives'),
         ),
@@ -850,7 +851,7 @@ def _value_step(
             text=f'the drink costs {rendered} euros',
             parts=(
                 NarrationLiteral(value='the drink costs '),
-                NarrationValue(
+                CapturedValue(
                     rendered=rendered,
                     expression=expression,
                     format_spec=format_spec,
@@ -932,7 +933,7 @@ def test_a_param_placeholders_step_text_is_rebuilt_too() -> None:
             text='I insert $   200',
             parts=(
                 NarrationLiteral(value='I insert $'),
-                NarrationValue(
+                CapturedValue(
                     rendered='   200',
                     expression='cup_size',
                     format_spec='>6',
@@ -947,7 +948,7 @@ def test_a_param_placeholders_step_text_is_rebuilt_too() -> None:
             text='I insert $   350',
             parts=(
                 NarrationLiteral(value='I insert $'),
-                NarrationValue(
+                CapturedValue(
                     rendered='   350',
                     expression='cup_size',
                     format_spec='>6',
@@ -1024,7 +1025,7 @@ def test_rule_two_names_the_violating_steps_own_phase() -> None:
                     text='a 2.0 euro cup',
                     parts=(
                         NarrationLiteral(value='a '),
-                        NarrationValue(rendered='2.0', expression='cup_size * 0.01'),
+                        CapturedValue(rendered='2.0', expression='cup_size * 0.01'),
                         NarrationLiteral(value=' euro cup'),
                     ),
                 ),
@@ -1037,7 +1038,7 @@ def test_rule_two_names_the_violating_steps_own_phase() -> None:
                     text='a 3.5 euro cup',
                     parts=(
                         NarrationLiteral(value='a '),
-                        NarrationValue(rendered='3.5', expression='cup_size * 0.01'),
+                        CapturedValue(rendered='3.5', expression='cup_size * 0.01'),
                         NarrationLiteral(value=' euro cup'),
                     ),
                 ),
@@ -1135,7 +1136,7 @@ def test_derived_column_ids_are_assigned_pre_order_across_nesting() -> None:
                     text=f'the drink costs {parent_price} euros',
                     parts=(
                         NarrationLiteral(value='the drink costs '),
-                        NarrationValue(rendered=parent_price, expression='price'),
+                        CapturedValue(rendered=parent_price, expression='price'),
                         NarrationLiteral(value=' euros'),
                     ),
                 ),
@@ -1146,7 +1147,7 @@ def test_derived_column_ids_are_assigned_pre_order_across_nesting() -> None:
                             text=f'a {child_discount} discount applies',
                             parts=(
                                 NarrationLiteral(value='a '),
-                                NarrationValue(
+                                CapturedValue(
                                     rendered=child_discount, expression='discount'
                                 ),
                                 NarrationLiteral(value=' discount applies'),
@@ -1246,14 +1247,14 @@ def test_a_step_placeholder_naming_an_unknown_column_raises() -> None:
         phase='given',
         narration=Narration(
             text='',
-            parts=(NarrationPlaceholder(name='cup_zize', column_id='cup_zize'),),
+            parts=(captured_placeholder(name='cup_zize', column_id='cup_zize'),),
         ),
     )
     other = Step(
         phase='given',
         narration=Narration(
             text='',
-            parts=(NarrationPlaceholder(name='cup_zize', column_id='cup_zize'),),
+            parts=(captured_placeholder(name='cup_zize', column_id='cup_zize'),),
         ),
     )
     scenarios, info = _two_case_group([step], [other])
@@ -1296,15 +1297,15 @@ def test_a_grouped_steps_text_rebuild_covers_every_part_kind() -> None:
                 text=f'cost {price} for Alice at 1.2 with Bob tax',
                 parts=(
                     NarrationLiteral(value='cost '),
-                    NarrationValue(rendered=price, expression='price'),
+                    CapturedValue(rendered=price, expression='price'),
                     NarrationLiteral(value=' for '),
-                    NarrationTermRef(
+                    CapturedTermRef(
                         term_id=TermId('guest'), display='Alice', expression='cup_size'
                     ),
                     NarrationLiteral(value=' at '),
-                    NarrationValue(rendered='1.2', expression='tax_rate'),
+                    CapturedValue(rendered='1.2', expression='tax_rate'),
                     NarrationLiteral(value=' with '),
-                    NarrationTermRef(
+                    CapturedTermRef(
                         term_id=TermId('host'), display='Bob', expression='unrelated'
                     ),
                     NarrationLiteral(value=' tax'),
@@ -1328,9 +1329,9 @@ def test_templatize_scenario_title_converts_a_matching_value_to_a_placeholder() 
         text='Brew 200 ml for $12.5',
         parts=(
             NarrationLiteral(value='Brew '),
-            NarrationValue(rendered='200', expression='cup_size'),
+            CapturedValue(rendered='200', expression='cup_size'),
             NarrationLiteral(value=' ml for $'),
-            NarrationValue(rendered='12.5', expression='price'),
+            CapturedValue(rendered='12.5', expression='price'),
         ),
     )
     out = templatize.templatize_scenario_title(narration, _promotion(['cup_size']))
@@ -1349,7 +1350,7 @@ def _param_value_step(
             text=f'the machine brews {rendered} ml',
             parts=(
                 NarrationLiteral(value='the machine brews '),
-                NarrationValue(
+                CapturedValue(
                     rendered=rendered,
                     expression='cup_size',
                     format_spec=spec,
@@ -1374,7 +1375,7 @@ def _titled_group(
 def _price_title(spec: str) -> Narration:
     parts: list[NarrationPart] = [
         NarrationLiteral(value='charge '),
-        NarrationPlaceholder(name='cup_size', column_id='cup_size', format_spec=spec),
+        captured_placeholder(name='cup_size', column_id='cup_size', format_spec=spec),
         NarrationLiteral(value=' ml'),
     ]
     return Narration(text=narration_text(parts), parts=parts)
@@ -1431,7 +1432,7 @@ def _placeholder_step(spec: str) -> Step:
     `Annotated[..., given(Template(...))]` label grafts in."""
     parts: list[NarrationPart] = [
         NarrationLiteral(value='a cup of '),
-        NarrationPlaceholder(name='cup_size', column_id='cup_size', format_spec=spec),
+        captured_placeholder(name='cup_size', column_id='cup_size', format_spec=spec),
         NarrationLiteral(value=' ml'),
     ]
     return Step(
@@ -1612,7 +1613,7 @@ def test_rule_three_applies_the_conversion_before_comparing() -> None:
                 text=f'the guest is {rendered}',
                 parts=(
                     NarrationLiteral(value='the guest is '),
-                    NarrationValue(
+                    CapturedValue(
                         rendered=rendered,
                         expression='name',
                         format_spec='>8',
@@ -1659,7 +1660,7 @@ def test_rule_three_reformats_a_non_scalar_parameter() -> None:
                 text=f'it happens in {rendered}',
                 parts=(
                     NarrationLiteral(value='it happens in '),
-                    NarrationValue(
+                    CapturedValue(
                         rendered=rendered, expression='when', format_spec='%Y'
                     ),
                 ),
@@ -1864,7 +1865,7 @@ def _term_ref_step(
         narration=Narration(
             text=f'{display} places an order',
             parts=(
-                NarrationTermRef(
+                CapturedTermRef(
                     term_id=TermId(term_id), display=display, expression=expression
                 ),
                 NarrationLiteral(value=' places an order'),
@@ -2056,7 +2057,7 @@ def test_a_varying_term_ref_in_a_nested_step_raises_rule_four() -> None:
                 narration=Narration(
                     text='an order for Coffee',
                     parts=(
-                        NarrationTermRef(
+                        CapturedTermRef(
                             term_id=TermId('item'),
                             display='Coffee',
                             expression="pg['Item'](item)",
@@ -2070,7 +2071,7 @@ def test_a_varying_term_ref_in_a_nested_step_raises_rule_four() -> None:
                         narration=Narration(
                             text=f'contains {child_display}',
                             parts=(
-                                NarrationTermRef(
+                                CapturedTermRef(
                                     term_id=TermId('item'),
                                     display=child_display,
                                     expression="pg['Item'](item)",
@@ -2885,7 +2886,7 @@ def _tstring_step(phase: str, literal: str, expression: str, rendered: str) -> S
         narration=Narration(
             text=f'{rendered}{literal}',
             parts=(
-                NarrationValue(rendered=rendered, expression=expression),
+                CapturedValue(rendered=rendered, expression=expression),
                 NarrationLiteral(value=literal),
             ),
         ),
@@ -3141,7 +3142,7 @@ def _term_group(
 def _who_slot(text_before: str) -> list[NarrationPart]:
     return [
         NarrationLiteral(value=text_before),
-        NarrationPlaceholder(name='who', column_id='who'),
+        captured_placeholder(name='who', column_id='who'),
         NarrationLiteral(value=' arrives'),
     ]
 
@@ -3206,7 +3207,7 @@ def test_a_formatted_step_slot_over_a_term_instance_falls_back_to_the_display() 
     plain coercion, agree, and the slot keeps the shared column."""
     parts: list[NarrationPart] = [
         NarrationLiteral(value='the '),
-        NarrationPlaceholder(name='who', column_id='who', format_spec='>8'),
+        captured_placeholder(name='who', column_id='who', format_spec='>8'),
         NarrationLiteral(value=' arrives'),
     ]
     step = Step(

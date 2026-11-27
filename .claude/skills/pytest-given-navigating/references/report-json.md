@@ -18,17 +18,17 @@
 `narration.parts[]` holds a text in structured form. Match a part by its keys, not by position:
 
 - `{value}`: plain text.
-- `{rendered, expression, format_spec, conversion}`: a t-string interpolation with the same value in every case.
-- `{term_id, display, expression}`: a term ref.
-- `{name, column_id, format_spec, conversion}`: a placeholder for a parameter column. One whose `format_spec` holds Boolean phrases (`a|b`) reads `{a / b}`, and its column holds the Booleans.
+- `{rendered}`: an interpolated value, the same in every case. How the author wrote the interpolation is not in the report.
+- `{term_id, display}`: a term ref.
+- `{name, column_id, literal, phrases}`: a placeholder for a parameter column. `literal` means the value shows exactly as it is (pytest's `!r` or `!a`). One with `phrases` (`{true, false}`) words a Boolean: it reads `{a / b}`, and its column holds the Booleans.
 
 Term ids and story ids are slugs: the name in lowercase, with each run of non-alphanumeric characters replaced by `-` (`Late fee` becomes `late-fee`).
 
 ## Glossary and stories
 
 - A term's `kind` is `actor`, `activity`, `object` or `null`.
-- A term's `definition` is `null` or `{text, parts}`. `parts` split the text into `{value}` literals and a `{term_id, display, expression}` term ref for each definition ref.
-- A story sentence's clause part is a `{term_id, display, expression}` term ref or a `{value}` literal, a bare word that has no id and never counts for coverage: filter parts on `term_id`.
+- A term's `definition` is `null` or `{text, parts}`. `parts` split the text into `{value}` literals and a `{term_id, display}` term ref for each definition ref.
+- A story sentence's clause part is a `{term_id, display}` term ref or a `{value}` literal, a bare word that has no id and never counts for coverage: filter parts on `term_id`.
 
 ## Story coverage
 

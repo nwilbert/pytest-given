@@ -1580,8 +1580,7 @@ def test_tstring_in_non_parametrized_scenario_renders_value_with_no_placeholder(
     parts = step['narration']['parts']
     # Three parts: literal / value / literal — value preserved (no parametrize match)
     assert len(parts) == 3
-    assert parts[1].get('rendered') == '200'
-    assert parts[1].get('expression') == 'cup_size'
+    assert parts[1] == {'rendered': '200'}
 
 
 def test_tstring_expression_not_a_param_but_constant_stays_as_value(pytester, tmp_path):
@@ -1607,7 +1606,7 @@ def test_tstring_expression_not_a_param_but_constant_stays_as_value(pytester, tm
     parts = data['scenarios'][0]['steps'][0]['narration']['parts']
     val_parts = [p for p in parts if 'rendered' in p]
     assert len(val_parts) == 1
-    assert val_parts[0]['expression'] == '1.2'
+    assert val_parts[0] == {'rendered': '1.2'}
 
 
 def test_tstring_varying_compound_expression_fails_the_run(pytester, tmp_path):
@@ -2230,8 +2229,7 @@ def test_helper_function_decorator_with_template_substitutes_args(pytester, tmp_
     assert helper_step['narration']['text'] == 'I insert $2'
     parts = helper_step['narration']['parts']
     assert parts[0] == {'value': 'I insert $'}
-    assert parts[1]['rendered'] == '2'
-    assert parts[1]['expression'] == 'amount'
+    assert parts[1] == {'rendered': '2'}
 
 
 def test_helper_function_template_placeholder_not_in_signature_raises(
@@ -2452,7 +2450,7 @@ def test_the_report_stores_a_definition_as_written_with_its_refs_as_parts(
     ):
         assert guest['definition']['parts'] == [
             {'value': 'Books a '},
-            {'term_id': 'room', 'display': 'Room', 'expression': ''},
+            {'term_id': 'room', 'display': 'Room'},
             {'value': ' for a stay.'},
         ]
 

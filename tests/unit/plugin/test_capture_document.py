@@ -1,4 +1,5 @@
 from pytest_given.model import (
+    CapturedScenario,
     CapturedStep,
     Clause,
     Definition,
@@ -8,7 +9,6 @@ from pytest_given.model import (
     NarrationLiteral,
     NarrationTermRef,
     NodeId,
-    Scenario,
     Sentence,
     SentenceId,
     SourceLocation,
@@ -35,7 +35,7 @@ def _capture(glossary: Glossary | None) -> SessionCapture:
         children=[nested],
         source=SourceLocation(relpath='t.py', line=7),
     )
-    scenario = Scenario(
+    scenario = CapturedScenario(
         id=NodeId('t.py::f'),
         narration=Narration(text='n'),
         module='t',

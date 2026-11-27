@@ -19,7 +19,7 @@ from typing import (
 )
 
 from ..model import (
-    Narration,
+    CapturedNarration,
     Phase,
     Pin,
     PytestGivenError,
@@ -124,7 +124,7 @@ class StepDescriptor:
     ) -> None:
         self.phase = phase
         self._source: StepText = text
-        self.narration: Narration = narration_from(text)
+        self.narration: CapturedNarration = narration_from(text)
         self.pins = pins
 
     @property
@@ -326,7 +326,7 @@ class StepDescriptor:
         sig: inspect.Signature,
         args: tuple[object, ...],
         kwargs: Mapping[str, object],
-    ) -> Narration:
+    ) -> CapturedNarration:
         assert isinstance(self._source, Template)
         bound = sig.bind(*args, **kwargs)
         bound.apply_defaults()

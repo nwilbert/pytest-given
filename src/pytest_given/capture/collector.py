@@ -13,18 +13,17 @@ from typing import TYPE_CHECKING, Literal, NoReturn
 from ..model import (
     Attachment,
     AttachmentLabel,
+    CapturedNarration,
     CapturedScenario,
     CapturedStep,
     CaseIdentity,
     ContentType,
     ErrorInfo,
-    Narration,
     NodeId,
     Phase,
     Pin,
     PytestGivenError,
     PytestGivenWarning,
-    Scenario,
     SourceLocation,
     Status,
     StoryId,
@@ -188,7 +187,7 @@ class Collector:
     def start_scenario(
         self,
         scenario_id: NodeId,
-        title: str | Template | Narration,
+        title: str | Template | CapturedNarration,
         module: str,
         tags: list[str],
         source: SourceLocation | None = None,
@@ -197,7 +196,7 @@ class Collector:
         story_ids: tuple[StoryId, ...] = (),
         pins: tuple[Pin, ...] | None = None,
     ) -> None:
-        self._current_scenario = Scenario(
+        self._current_scenario = CapturedScenario(
             id=scenario_id,
             narration=narration_from(title),
             module=module,
@@ -321,7 +320,7 @@ class Collector:
         self._current_scenario.steps.append(grafted)
 
     def graft_given_annotation(
-        self, narration: Narration, *, pins: tuple[Pin, ...] | None = None
+        self, narration: CapturedNarration, *, pins: tuple[Pin, ...] | None = None
     ) -> None:
         """Append a childless `given` step to the active scenario.
 
@@ -336,7 +335,7 @@ class Collector:
     def push_step(
         self,
         phase: Phase,
-        narration: Narration,
+        narration: CapturedNarration,
         *,
         pins: tuple[Pin, ...] | None = None,
         source: SourceLocation | None = None,

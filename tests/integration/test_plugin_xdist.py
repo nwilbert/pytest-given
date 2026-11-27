@@ -477,3 +477,24 @@ def test_slugs_are_unique_across_workers(pytester):
     result.assert_outcomes(passed=2)
     data = json.loads((pytester.path / 'report.json').read_text())
     assert sorted(s['slug'] for s in data['scenarios']) == ['a/x/pay', 'b/x/pay']
+
+
+def test_a_lint_rule_reading_an_expression_fires_under_xdist(pytester):
+    """The lint runs on the main process, from the capture each worker sent,
+    so that capture keeps what the report leaves out."""
+    pytester.makepyfile(
+        """
+        from pytest_given import scenario, given, when, then
+
+        @scenario('Pour')
+        def test_pour():
+            with given('a cup'):
+                size = 200
+            with when(t'it pours {size} ml'):
+                pass
+            with then('it is full'):
+                assert size
+        """
+    )
+    result = pytester.runpytest('-n', '2', '--given-lint')
+    result.stdout.fnmatch_lines(['*unused-interpolation*'])

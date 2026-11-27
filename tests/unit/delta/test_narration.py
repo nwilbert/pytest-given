@@ -23,6 +23,7 @@ from pytest_given.model import (
     NarrationPart,
     NarrationPlaceholder,
     NarrationValue,
+    Phrases,
     TermId,
     narration_text,
 )
@@ -70,9 +71,7 @@ def test_a_value_compares_by_what_it_renders() -> None:
     with given(
         t'a {pg["Narration"].l} that interpolates 200 ml from the expression volume'
     ):
-        valued = narr(
-            lit('Brew '), NarrationValue(rendered='200 ml', expression='volume')
-        )
+        valued = narr(lit('Brew '), NarrationValue(rendered='200 ml'))
     with given('a plain narration that reads the same'):
         plain = _plain('Brew 200 ml')
     with when('the two are compared'):
@@ -83,10 +82,10 @@ def test_a_value_compares_by_what_it_renders() -> None:
 
 def test_a_value_s_changed_word_is_marked_alone_and_keeps_it_a_value() -> None:
     def price(rendered: str) -> Narration:
-        return narr(lit('pays '), NarrationValue(rendered=rendered, expression='p'))
+        return narr(lit('pays '), NarrationValue(rendered=rendered))
 
     def value(rendered: str) -> NarrationValue:
-        return NarrationValue(rendered=rendered, expression='p')
+        return NarrationValue(rendered=rendered)
 
     assert word_diff(price('5 EUR'), _reading(), price('6 EUR'), _reading()) == (
         _segment('equal', lit('pays ')),
@@ -109,9 +108,7 @@ def test_a_placeholder_compares_by_its_column() -> None:
     with given('an after placeholder of another name and format spec in that column'):
         after = narr(
             lit('pour '),
-            NarrationPlaceholder(
-                name='size2', column_id=ColumnId('derived:1'), format_spec='>3'
-            ),
+            NarrationPlaceholder(name='size2', column_id=ColumnId('derived:1')),
         )
     with when('the two are compared'):
         same = narrations_equal(before, before_reading, after, _reading())
@@ -124,8 +121,11 @@ def test_a_placeholder_compares_by_its_column() -> None:
 
 
 def _phrased(format_spec: str) -> NarrationPlaceholder:
+    true, false = (phrase.strip() for phrase in format_spec.split('|'))
     return NarrationPlaceholder(
-        name='pinned', column_id=ColumnId('pinned'), format_spec=format_spec
+        name='pinned',
+        column_id=ColumnId('pinned'),
+        phrases=Phrases(true=true, false=false),
     )
 
 
@@ -324,9 +324,7 @@ def test_literals_split_into_words_spaces_and_whole_spans() -> None:
 
 def test_a_span_reads_with_its_neighbouring_parts() -> None:
     # Followed by a letter, the closing `*` after punctuation cannot close.
-    read = tokens(
-        narr(lit('*x.*'), NarrationValue(rendered='y', expression='y')), _reading()
-    )
+    read = tokens(narr(lit('*x.*'), NarrationValue(rendered='y')), _reading())
     assert [(token.kind, token.key) for token in read] == [
         ('word', '*x.*'),
         ('word', 'y'),
@@ -411,3 +409,28 @@ def test_similarity_counts_shared_tokens_without_spaces() -> None:
     assert similar('a b', 'c d') == 0.0
     assert similar('a b', 'a  c d') == 0.4
     assert similar('', '') == 1.0
+
+
+def test_two_values_written_back_to_back_stay_two_values() -> None:
+    """Each value's words join back into it, and only into it: a value holds
+    nothing but its rendering, so only where the words came from tells two
+    values apart."""
+    narration = narr(NarrationValue(rendered='3 '), NarrationValue(rendered='cups'))
+
+    diff = word_diff(narration, _reading(), narration, _reading())
+
+    assert diff == (
+        _segment(
+            'equal', NarrationValue(rendered='3 '), NarrationValue(rendered='cups')
+        ),
+    )
+
+
+def test_one_values_words_join_back_into_it() -> None:
+    narration = narr(lit('a '), NarrationValue(rendered='flat white'))
+
+    diff = word_diff(narration, _reading(), narration, _reading())
+
+    assert diff == (
+        _segment('equal', lit('a '), NarrationValue(rendered='flat white')),
+    )

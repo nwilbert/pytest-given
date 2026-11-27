@@ -17,14 +17,14 @@ from typing import NamedTuple
 
 from ..model import (
     AttachmentLabel,
+    CapturedNarration,
+    CapturedPart,
+    CapturedPlaceholder,
     CapturedScenario,
     CapturedStep,
-    Narration,
+    CapturedTermRef,
+    CapturedValue,
     NarrationLiteral,
-    NarrationPart,
-    NarrationPlaceholder,
-    NarrationTermRef,
-    NarrationValue,
     Phase,
     Pin,
     PytestGivenError,
@@ -113,7 +113,7 @@ def _check_narration(
     case: CapturedScenario,
     step: CapturedStep,
     keys: list[PartKey],
-    other: Narration,
+    other: CapturedNarration,
     group: Group,
 ) -> None:
     if not keys and not other.parts:
@@ -172,7 +172,7 @@ def _divergence_error(
 
 
 def check_promotable_expression(
-    part: NarrationValue, phase: Phase, group: Group
+    part: CapturedValue, phase: Phase, group: Group
 ) -> None:
     """Rule 2: a varying interpolation whose expression is not a bare name.
 
@@ -182,12 +182,19 @@ def check_promotable_expression(
     the author can point a reader at — a column headed `cup_size * 0.01` names
     no local the test body binds, and its `{name}` token would read as one.
     """
-    if part.expression.isidentifier():
+    if part.expression is not None and part.expression.isidentifier():
         return
     fix = 'bind it to a local and narrate that'
     if phase == 'then':
         fix = f'parametrize an expected outcome as its own column; otherwise {fix}'
     slot_format = _written_format(part.conversion, part.format_spec)
+    if part.expression is None:
+        raise _grouping_error(
+            group,
+            f'the value {part.rendered!r} in {_test_name(group.anchor)!r} varies '
+            f'across parametrize cases, and its expression is unknown, so it '
+            f'names no column — {fix}.',
+        )
     raise _grouping_error(
         group,
         f'{part.expression!r} in {_test_name(group.anchor)!r} varies across '
@@ -220,7 +227,7 @@ def _check_case_params(scenario: CapturedScenario, group: Group) -> None:
     params = group.case_params[case_key(scenario)]
     for step in group.indexed[case_key(scenario)].values():
         for part in step.narration.parts:
-            if not isinstance(part, NarrationValue) or part.expression not in params:
+            if not isinstance(part, CapturedValue) or part.expression not in params:
                 continue
             try:
                 reformatted = _reformat(params[part.expression], part)
@@ -246,7 +253,7 @@ def _check_case_params(scenario: CapturedScenario, group: Group) -> None:
             )
 
 
-def _reformat(value: RawParamValue, part: NarrationValue) -> str | None:
+def _reformat(value: RawParamValue, part: CapturedValue) -> str | None:
     """The interpolation re-applied to the raw parameter, or None when the raw
     value cannot produce that rendering at all (itself evidence of a
     rebinding). Any *other* exception belongs to the value itself and is left
@@ -283,18 +290,18 @@ def check_case_phrase_values(
         _check_phrase_value(slot, case, params)
 
 
-def _phrase_slots(case: CapturedScenario) -> list[NarrationPlaceholder]:
+def _phrase_slots(case: CapturedScenario) -> list[CapturedPlaceholder]:
     return [
         part
         for narration in iter_narrations(case)
         for part in narration.parts
-        if isinstance(part, NarrationPlaceholder)
+        if isinstance(part, CapturedPlaceholder)
         and boolean_phrases(part.format_spec) is not None
     ]
 
 
 def _check_phrase_value(
-    part: NarrationPlaceholder, case: CapturedScenario, params: dict[str, RawParamValue]
+    part: CapturedPlaceholder, case: CapturedScenario, params: dict[str, RawParamValue]
 ) -> None:
     if part.name not in params:
         return
@@ -340,7 +347,7 @@ def check_attachment_labels(
 
 
 def check_constant_term_ref(
-    part: NarrationTermRef, site: PartSite, group: Group
+    part: CapturedTermRef, site: PartSite, group: Group
 ) -> None:
     """Rule 4: a term ref must name the same term and read the same in every case.
 
@@ -356,7 +363,7 @@ def check_constant_term_ref(
             continue
         raise _grouping_error(
             group,
-            f'glossary term ref {{{part.expression}}} in '
+            f'glossary term ref {{{part.expression or part.display}}} in '
             f'{_test_name(group.anchor)!r} varies across parametrize '
             f'cases — a term ref must name the same term and read the '
             f'same in every case. Split the term ref from the value: '
@@ -365,7 +372,7 @@ def check_constant_term_ref(
         )
 
 
-def _case_term_refs(site: PartSite, group: Group) -> Iterator[NarrationTermRef]:
+def _case_term_refs(site: PartSite, group: Group) -> Iterator[CapturedTermRef]:
     """The term ref at the baseline's position in each comparable case.
 
     Rule 6 pins every comparable case to the baseline's template, so a term ref
@@ -373,7 +380,7 @@ def _case_term_refs(site: PartSite, group: Group) -> Iterator[NarrationTermRef]:
     how it reads.
     """
     for _node_id, case_part in group.parts_at(site):
-        assert isinstance(case_part, NarrationTermRef), (
+        assert isinstance(case_part, CapturedTermRef), (
             'rule 6 admits only cases shaped like the baseline'
         )
         yield case_part
@@ -438,7 +445,7 @@ def step_structure(signature: list[StepSignature]) -> list[tuple[StepPath, Phase
     return [(step.path, step.phase) for step in signature]
 
 
-def part_key(part: NarrationPart) -> PartKey:
+def part_key(part: CapturedPart) -> PartKey:
     """A part reduced to its template.
 
     Never `rendered`, which is exactly what grouping promotes into a column,
@@ -449,19 +456,21 @@ def part_key(part: NarrationPart) -> PartKey:
     match part:
         case NarrationLiteral(value=value):
             return PartKey('literal', value)
-        case NarrationValue(
+        case CapturedValue(
             expression=expression, conversion=conversion, format_spec=format_spec
         ):
-            return PartKey('value', expression, (conversion, format_spec))
-        case NarrationPlaceholder(
+            return PartKey('value', expression or '', (conversion, format_spec))
+        case CapturedPlaceholder(
             name=name, conversion=conversion, format_spec=format_spec
         ):
             return PartKey('placeholder', name, (conversion, format_spec))
-        case NarrationTermRef(expression=expression):
-            return PartKey('term', expression)
+        case CapturedTermRef(expression=expression):
+            return PartKey('term', expression or '')
 
 
-def narration_difference(baseline_keys: list[PartKey], case: Narration) -> str | None:
+def narration_difference(
+    baseline_keys: list[PartKey], case: CapturedNarration
+) -> str | None:
     """How the case's narration differs from the baseline's keys as a template,
     or None when they agree."""
     case_keys = [part_key(part) for part in case.parts]

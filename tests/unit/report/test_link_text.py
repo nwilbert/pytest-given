@@ -12,6 +12,7 @@ from pytest_given.model import (
     NarrationPlaceholder,
     NarrationTermRef,
     NarrationValue,
+    Phrases,
     TermId,
     narration_of,
     param_id,
@@ -26,7 +27,7 @@ def test_a_phrased_title_stays_one_cell_in_a_table_row() -> None:
             NarrationPlaceholder(
                 name='pinned',
                 column_id=param_id('pinned'),
-                format_spec='pins it|does not pin it',
+                phrases=Phrases(true='pins it', false='does not pin it'),
             ),
         )
     )
@@ -41,7 +42,7 @@ def test_a_line_break_in_a_phrase_stays_out_of_a_summary() -> None:
             NarrationPlaceholder(
                 name='pinned',
                 column_id=param_id('pinned'),
-                format_spec='pins\nit|does not',
+                phrases=Phrases(true='pins\nit', false='does not'),
             ),
         )
     )
@@ -72,7 +73,7 @@ _NARRATIONS: list[tuple[NarrationPart, ...]] = [
     ),
     (
         NarrationLiteral(value='Split *a* '),
-        NarrationValue(rendered='[a*b`|c]', expression=''),
+        NarrationValue(rendered='[a*b`|c]'),
     ),
 ]
 
@@ -106,7 +107,7 @@ def test_html_link_text_shows_pieces_plainly_and_folds_line_breaks() -> None:
         [
             NarrationLiteral(value='A\nb '),
             NarrationTermRef(term_id=TermId('guest'), display='<guest>'),
-            NarrationValue(rendered='[x]', expression=''),
+            NarrationValue(rendered='[x]'),
             NarrationPlaceholder(name='liquid', column_id=param_id('liquid')),
         ]
     )

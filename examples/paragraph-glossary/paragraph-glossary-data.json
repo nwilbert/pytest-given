@@ -2,7 +2,7 @@
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json",
   "metadata": {
     "project": "pytest-given",
-    "timestamp": "2026-11-27T11:32:57.024984+00:00",
+    "timestamp": "2026-11-27T11:48:49.476166+00:00",
     "tools": [
       {
         "role": "language",
@@ -20,7 +20,7 @@
         "version": "0.6.0"
       }
     ],
-    "commit_sha": "5e673f6c14f1fe402d3afc0864c7bca1617c76fc",
+    "commit_sha": "ca45adcd86f05a300db81b04039b5971e168df8c",
     "title": "Paragraph Glossary Example",
     "report_url": "https://nwilbert.github.io/pytest-given/dev/examples/paragraph-glossary.html",
     "kind": "report",
@@ -50,16 +50,14 @@
               },
               {
                 "term_id": "member",
-                "display": "Member",
-                "expression": "g[\"Member\"]"
+                "display": "Member"
               },
               {
                 "value": " and an "
               },
               {
                 "term_id": "item",
-                "display": "Item",
-                "expression": "g[\"Item\"]"
+                "display": "Item"
               }
             ]
           },
@@ -78,16 +76,14 @@
               },
               {
                 "term_id": "lend",
-                "display": "lends",
-                "expression": "g[\"lend\"].s"
+                "display": "lends"
               },
               {
                 "value": " the "
               },
               {
                 "term_id": "item",
-                "display": "Item",
-                "expression": "g[\"Item\"]"
+                "display": "Item"
               }
             ]
           },
@@ -106,16 +102,14 @@
               },
               {
                 "term_id": "loan",
-                "display": "Loan",
-                "expression": "g[\"Loan\"]"
+                "display": "Loan"
               },
               {
                 "value": " ends on its "
               },
               {
                 "term_id": "due-date",
-                "display": "Due Date",
-                "expression": "g[\"Due Date\"]"
+                "display": "Due Date"
               }
             ]
           },
@@ -158,16 +152,14 @@
               },
               {
                 "term_id": "loan",
-                "display": "Loan",
-                "expression": "g[\"Loan\"]"
+                "display": "Loan"
               },
               {
                 "value": " of an "
               },
               {
                 "term_id": "item",
-                "display": "Item",
-                "expression": "g[\"Item\"]"
+                "display": "Item"
               }
             ]
           },
@@ -186,16 +178,14 @@
               },
               {
                 "term_id": "member",
-                "display": "Member",
-                "expression": "g[\"Member\"]"
+                "display": "Member"
               },
               {
                 "value": " asks for a "
               },
               {
                 "term_id": "renewal",
-                "display": "Renewal",
-                "expression": "g[\"Renewal\"]"
+                "display": "Renewal"
               }
             ]
           },
@@ -214,8 +204,7 @@
               },
               {
                 "term_id": "due-date",
-                "display": "Due Date",
-                "expression": "g[\"Due Date\"]"
+                "display": "Due Date"
               },
               {
                 "value": " moves three weeks later"
@@ -261,16 +250,14 @@
               },
               {
                 "term_id": "loan",
-                "display": "Loan",
-                "expression": "g[\"Loan\"]"
+                "display": "Loan"
               },
               {
                 "value": " that is past its "
               },
               {
                 "term_id": "due-date",
-                "display": "Due Date",
-                "expression": "g[\"Due Date\"]"
+                "display": "Due Date"
               }
             ]
           },
@@ -289,16 +276,14 @@
               },
               {
                 "term_id": "member",
-                "display": "Member",
-                "expression": "g[\"Member\"]"
+                "display": "Member"
               },
               {
                 "value": " returns the "
               },
               {
                 "term_id": "item",
-                "display": "Item",
-                "expression": "g[\"Item\"]"
+                "display": "Item"
               },
               {
                 "value": " four days late"
@@ -320,16 +305,14 @@
               },
               {
                 "term_id": "member",
-                "display": "Member",
-                "expression": "g[\"Member\"]"
+                "display": "Member"
               },
               {
                 "value": " owes a "
               },
               {
                 "term_id": "fine",
-                "display": "Fine",
-                "expression": "g[\"Fine\"]"
+                "display": "Fine"
               }
             ]
           },
@@ -372,16 +355,14 @@
               },
               {
                 "term_id": "loan",
-                "display": "Loan",
-                "expression": "g[\"Loan\"]"
+                "display": "Loan"
               },
               {
                 "value": " that is not yet past its "
               },
               {
                 "term_id": "due-date",
-                "display": "Due Date",
-                "expression": "g[\"Due Date\"]"
+                "display": "Due Date"
               }
             ]
           },
@@ -400,16 +381,14 @@
               },
               {
                 "term_id": "member",
-                "display": "Member",
-                "expression": "g[\"Member\"]"
+                "display": "Member"
               },
               {
                 "value": " returns the "
               },
               {
                 "term_id": "item",
-                "display": "Item",
-                "expression": "g[\"Item\"]"
+                "display": "Item"
               }
             ]
           },
@@ -428,16 +407,14 @@
               },
               {
                 "term_id": "member",
-                "display": "Member",
-                "expression": "g[\"Member\"]"
+                "display": "Member"
               },
               {
                 "value": " owes no "
               },
               {
                 "term_id": "fine",
-                "display": "Fine",
-                "expression": "g[\"Fine\"]"
+                "display": "Fine"
               }
             ]
           },
@@ -494,8 +471,7 @@
             },
             {
               "term_id": "member",
-              "display": "Member",
-              "expression": ""
+              "display": "Member"
             },
             {
               "value": " can borrow."
@@ -523,16 +499,14 @@
             },
             {
               "term_id": "member",
-              "display": "Member",
-              "expression": ""
+              "display": "Member"
             },
             {
               "value": " holds an "
             },
             {
               "term_id": "item",
-              "display": "Item",
-              "expression": ""
+              "display": "Item"
             },
             {
               "value": "."
@@ -561,24 +535,21 @@
             },
             {
               "term_id": "item",
-              "display": "Item",
-              "expression": ""
+              "display": "Item"
             },
             {
               "value": " to a "
             },
             {
               "term_id": "member",
-              "display": "Member",
-              "expression": ""
+              "display": "Member"
             },
             {
               "value": " as a "
             },
             {
               "term_id": "loan",
-              "display": "Loan",
-              "expression": ""
+              "display": "Loan"
             },
             {
               "value": "."
@@ -604,16 +575,14 @@
             },
             {
               "term_id": "loan",
-              "display": "Loan",
-              "expression": ""
+              "display": "Loan"
             },
             {
               "value": " ends, after which a "
             },
             {
               "term_id": "fine",
-              "display": "Fine",
-              "expression": ""
+              "display": "Fine"
             },
             {
               "value": " accrues."
@@ -639,24 +608,21 @@
             },
             {
               "term_id": "member",
-              "display": "Member",
-              "expression": ""
+              "display": "Member"
             },
             {
               "value": " for keeping a "
             },
             {
               "term_id": "loan",
-              "display": "Loan",
-              "expression": ""
+              "display": "Loan"
             },
             {
               "value": " past its "
             },
             {
               "term_id": "due-date",
-              "display": "Due Date",
-              "expression": ""
+              "display": "Due Date"
             },
             {
               "value": "."
@@ -685,16 +651,14 @@
             },
             {
               "term_id": "loan",
-              "display": "Loan",
-              "expression": ""
+              "display": "Loan"
             },
             {
               "value": ", which moves its "
             },
             {
               "term_id": "due-date",
-              "display": "Due Date",
-              "expression": ""
+              "display": "Due Date"
             },
             {
               "value": " later."

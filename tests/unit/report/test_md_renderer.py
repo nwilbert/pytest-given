@@ -117,7 +117,7 @@ def test_a_newline_in_a_title_or_step_reads_as_a_space() -> None:
                         text='act one\nact two',
                         parts=(
                             NarrationLiteral(value='act one\n'),
-                            NarrationValue(rendered='act\r\ntwo', expression='x'),
+                            NarrationValue(rendered='act\r\ntwo'),
                         ),
                     ),
                 )
@@ -229,7 +229,7 @@ def test_narration_parts_resolve_terms_and_values() -> None:
                         parts=(
                             NarrationLiteral(value='a '),
                             NarrationTermRef(term_id='guest', display='Guest'),
-                            NarrationValue(rendered='42', expression='n'),
+                            NarrationValue(rendered='42'),
                             NarrationPlaceholder(name='amount', column_id='amount'),
                         ),
                     ),
@@ -1016,7 +1016,7 @@ def test_a_value_holding_a_marker_is_literal() -> None:
             text='split *',
             parts=(
                 NarrationLiteral(value='split '),
-                NarrationValue(rendered='*', expression='sep'),
+                NarrationValue(rendered='*'),
             ),
         ),
     )

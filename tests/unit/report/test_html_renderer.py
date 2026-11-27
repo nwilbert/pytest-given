@@ -13,6 +13,8 @@ from pytest_given.grouping import ParamInfo, ParamSpec, group_parametrized
 from pytest_given.model import (
     REPORT_SCHEMA_VERSION,
     AttachmentRef,
+    CapturedStep,
+    CapturedValue,
     CaseId,
     Clause,
     ColumnId,
@@ -226,7 +228,7 @@ def test_narration_filter_renders_the_spans_of_a_literal_part() -> None:
         text='a `cup` costs 2',
         parts=(
             NarrationLiteral(value='a `cup` costs '),
-            NarrationValue(rendered='2', expression='price'),
+            NarrationValue(rendered='2'),
         ),
     )
     assert str(render(narration)).startswith('a <code>cup</code> costs ')
@@ -234,9 +236,7 @@ def test_narration_filter_renders_the_spans_of_a_literal_part() -> None:
 
 def test_narration_filter_reads_no_markdown_in_a_value() -> None:
     render = make_narration_filter(param_color_map={}, glossary=None)
-    narration = Narration(
-        text='*x*', parts=(NarrationValue(rendered='*x*', expression='name'),)
-    )
+    narration = Narration(text='*x*', parts=(NarrationValue(rendered='*x*'),))
     out = str(render(narration))
     assert '*x*' in out
     assert '<em>' not in out
@@ -247,7 +247,7 @@ def test_narration_filter_flanks_a_literal_s_edge_by_the_part_beside_it() -> Non
     narration = Narration(
         text='a**(b)**',
         parts=(
-            NarrationValue(rendered='a', expression='a'),
+            NarrationValue(rendered='a'),
             NarrationLiteral(value='**(b)**'),
         ),
     )
@@ -405,8 +405,8 @@ def _parametrized_report() -> dict[str, object]:
                                 {
                                     'name': 'euros',
                                     'column_id': 'euros',
-                                    'format_spec': '',
-                                    'conversion': None,
+                                    'literal': False,
+                                    'phrases': None,
                                 },
                                 {'value': ' into shop'},
                             ],
@@ -488,15 +488,15 @@ def test_render_grouped_placeholder_drops_format_spec_and_conversion(
                                 {
                                     'name': 'n',
                                     'column_id': 'n',
-                                    'format_spec': '03d',
-                                    'conversion': None,
+                                    'literal': False,
+                                    'phrases': None,
                                 },
                                 {'value': ' '},
                                 {
                                     'name': 'obj',
                                     'column_id': 'obj',
-                                    'format_spec': '',
-                                    'conversion': 'r',
+                                    'literal': True,
+                                    'phrases': None,
                                 },
                             ],
                         ),
@@ -570,12 +570,7 @@ def test_render_value_part_uses_value_highlight_class(tmp_path: Path) -> None:
                             'cost: 12.0',
                             [
                                 {'value': 'cost: '},
-                                {
-                                    'rendered': '12.0',
-                                    'expression': 'price * 1.2',
-                                    'format_spec': '',
-                                    'conversion': None,
-                                },
+                                {'rendered': '12.0'},
                             ],
                         ),
                         'children': [],
@@ -1115,8 +1110,8 @@ def test_render_placeholder_gets_data_param_attribute(tmp_path: Path) -> None:
                                 {
                                     'name': 'euros',
                                     'column_id': 'euros',
-                                    'format_spec': '',
-                                    'conversion': None,
+                                    'literal': False,
+                                    'phrases': None,
                                 },
                             ],
                         ),
@@ -1342,7 +1337,9 @@ def _placeholder_narration(column_id: str, conversion: str | None) -> Narration:
         text=column_id,
         parts=(
             NarrationPlaceholder(
-                name=column_id, column_id=ColumnId(column_id), conversion=conversion
+                name=column_id,
+                column_id=ColumnId(column_id),
+                literal=conversion in ('r', 'a'),
             ),
         ),
     )
@@ -1360,7 +1357,10 @@ def _placeholder_narration(column_id: str, conversion: str | None) -> Narration:
 def test_a_column_narrated_with_r_or_a_is_a_repr_column(
     conversion, repr_column
 ) -> None:
-    with given(t'a step whose placeholder has the conversion {conversion!r}'):
+    with given(
+        t'a step whose placeholder has the conversion {conversion!r}, which the '
+        t'recorder writes as literal'
+    ):
         table_scenario = _table_scenario(
             [
                 Step(
@@ -2377,16 +2377,14 @@ def _slot_phrases(report: ReportData) -> list[tuple[str | None, str | None]]:
 
 
 def _phrased_report(format_spec: str, true_text: str, false_text: str) -> ReportData:
-    def step(rendered: str) -> Step:
-        return Step(
+    def step(rendered: str) -> CapturedStep:
+        return CapturedStep(
             phase='given',
             narration=narration_of(
                 (
                     NarrationLiteral(value='a step that '),
-                    NarrationValue(
-                        rendered=rendered,
-                        expression='pinned',
-                        format_spec=format_spec,
+                    CapturedValue(
+                        rendered=rendered, expression='pinned', format_spec=format_spec
                     ),
                 )
             ),

@@ -2,7 +2,7 @@
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json",
   "metadata": {
     "project": "pytest-given",
-    "timestamp": "2026-11-27T11:32:56.622955+00:00",
+    "timestamp": "2026-11-27T11:48:49.073282+00:00",
     "tools": [
       {
         "role": "language",
@@ -20,7 +20,7 @@
         "version": "0.6.0"
       }
     ],
-    "commit_sha": "5e673f6c14f1fe402d3afc0864c7bca1617c76fc",
+    "commit_sha": "ca45adcd86f05a300db81b04039b5971e168df8c",
     "title": "Table Glossary Example",
     "report_url": "https://nwilbert.github.io/pytest-given/dev/examples/table-glossary.html",
     "kind": "report",
@@ -50,8 +50,7 @@
               },
               {
                 "term_id": "room",
-                "display": "Room",
-                "expression": "g[\"Room\"]"
+                "display": "Room"
               },
               {
                 "value": " is available"
@@ -70,24 +69,21 @@
             "parts": [
               {
                 "term_id": "guest",
-                "display": "Guest",
-                "expression": "g[\"Guest\"]"
+                "display": "Guest"
               },
               {
                 "value": " "
               },
               {
                 "term_id": "book",
-                "display": "books",
-                "expression": "g[\"book\"].s"
+                "display": "books"
               },
               {
                 "value": " the "
               },
               {
                 "term_id": "room",
-                "display": "Room",
-                "expression": "g[\"Room\"]"
+                "display": "Room"
               }
             ]
           },
@@ -106,16 +102,14 @@
               },
               {
                 "term_id": "guest",
-                "display": "Guest",
-                "expression": "g[\"Guest\"]"
+                "display": "Guest"
               },
               {
                 "value": " receives a "
               },
               {
                 "term_id": "confirmation",
-                "display": "Confirmation",
-                "expression": "g[\"Confirmation\"]"
+                "display": "Confirmation"
               }
             ]
           },
@@ -134,16 +128,14 @@
               },
               {
                 "term_id": "cancellation-policy",
-                "display": "Cancellation Policy",
-                "expression": "g[\"Cancellation Policy\"]"
+                "display": "Cancellation Policy"
               },
               {
                 "value": " applies to the "
               },
               {
                 "term_id": "room",
-                "display": "Room",
-                "expression": "g[\"Room\"]"
+                "display": "Room"
               }
             ]
           },
@@ -188,8 +180,7 @@
               },
               {
                 "term_id": "room",
-                "display": "Room",
-                "expression": "g[\"Room\"]"
+                "display": "Room"
               },
               {
                 "value": " is available"
@@ -208,24 +199,21 @@
             "parts": [
               {
                 "term_id": "guest",
-                "display": "Guest",
-                "expression": "g[\"Guest\"]"
+                "display": "Guest"
               },
               {
                 "value": " "
               },
               {
                 "term_id": "book",
-                "display": "books",
-                "expression": "g[\"book\"].s"
+                "display": "books"
               },
               {
                 "value": " a "
               },
               {
                 "term_id": "room",
-                "display": "Room",
-                "expression": "g[\"Room\"]"
+                "display": "Room"
               }
             ]
           },
@@ -244,8 +232,7 @@
               },
               {
                 "term_id": "confirmation",
-                "display": "Confirmation",
-                "expression": "g[\"Confirmation\"]"
+                "display": "Confirmation"
               },
               {
                 "value": " is issued"
@@ -285,8 +272,7 @@
             },
             {
               "term_id": "room",
-              "display": "room",
-              "expression": ""
+              "display": "room"
             },
             {
               "value": " reservation."
@@ -334,8 +320,7 @@
             },
             {
               "term_id": "room",
-              "display": "Room",
-              "expression": ""
+              "display": "Room"
             },
             {
               "value": " for a given stay."
@@ -382,8 +367,7 @@
             },
             {
               "term_id": "room",
-              "display": "Room",
-              "expression": ""
+              "display": "Room"
             },
             {
               "value": " rate, such as `flexible` or `non-refundable`."
@@ -411,8 +395,7 @@
             },
             {
               "term_id": "room",
-              "display": "rooms",
-              "expression": ""
+              "display": "rooms"
             },
             {
               "value": " available."
@@ -440,8 +423,7 @@
               "parts": [
                 {
                   "term_id": "guest",
-                  "display": "Guest",
-                  "expression": ""
+                  "display": "Guest"
                 },
                 {
                   "value": "browses"
@@ -461,18 +443,15 @@
               "parts": [
                 {
                   "term_id": "guest",
-                  "display": "Guest",
-                  "expression": ""
+                  "display": "Guest"
                 },
                 {
                   "term_id": "book",
-                  "display": "books",
-                  "expression": ""
+                  "display": "books"
                 },
                 {
                   "term_id": "room",
-                  "display": "Room",
-                  "expression": ""
+                  "display": "Room"
                 }
               ]
             }
@@ -486,16 +465,14 @@
               "parts": [
                 {
                   "term_id": "guest",
-                  "display": "Guest",
-                  "expression": ""
+                  "display": "Guest"
                 },
                 {
                   "value": "receives"
                 },
                 {
                   "term_id": "confirmation",
-                  "display": "Confirmation",
-                  "expression": ""
+                  "display": "Confirmation"
                 }
               ]
             }

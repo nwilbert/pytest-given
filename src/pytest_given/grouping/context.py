@@ -10,9 +10,9 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 
 from ..model import (
+    CapturedPart,
     CapturedScenario,
     CapturedStep,
-    NarrationPart,
     NodeId,
     Phase,
     StepPath,
@@ -65,7 +65,7 @@ class Group:
     # case" is a lookup rather than a parallel descent through several trees.
     indexed: dict[NodeId, dict[StepPath, CapturedStep]]
 
-    def parts_at(self, site: PartSite) -> Iterator[tuple[NodeId, NarrationPart]]:
+    def parts_at(self, site: PartSite) -> Iterator[tuple[NodeId, CapturedPart]]:
         """Each comparable case's narration part at the baseline's position.
 
         The one way across cases, so no caller spells the double lookup out.

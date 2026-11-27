@@ -26,12 +26,14 @@ from ..grouping import group_parametrized
 from ..lint import LintFinding, error_count, run_lint, summary_rows, summary_title
 from ..model import (
     CapturedScenario,
+    CapturedStep,
     Glossary,
     JsonObject,
     Metadata,
     PytestGivenError,
     PytestGivenWarning,
     ReportData,
+    Scenario,
     Story,
     Tool,
     iter_steps,
@@ -281,7 +283,7 @@ def _build_report(
                 title=given.title,
                 report_url=given.report_url,
             ),
-            scenarios=scenarios,
+            scenarios=list[Scenario[CapturedStep]](scenarios),
             stories=capture.stories,
             glossary=capture.glossary,
         )

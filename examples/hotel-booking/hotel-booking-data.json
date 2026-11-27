@@ -2,7 +2,7 @@
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json",
   "metadata": {
     "project": "pytest-given",
-    "timestamp": "2026-11-27T11:32:56.012986+00:00",
+    "timestamp": "2026-11-27T11:48:48.457041+00:00",
     "tools": [
       {
         "role": "language",
@@ -20,7 +20,7 @@
         "version": "0.6.0"
       }
     ],
-    "commit_sha": "5e673f6c14f1fe402d3afc0864c7bca1617c76fc",
+    "commit_sha": "ca45adcd86f05a300db81b04039b5971e168df8c",
     "title": "Hotel Booking Example",
     "report_url": "https://nwilbert.github.io/pytest-given/dev/examples/hotel-booking.html",
     "kind": "report",
@@ -50,8 +50,7 @@
               },
               {
                 "term_id": "organizer",
-                "display": "Carol",
-                "expression": "organizer(\"Carol\")"
+                "display": "Carol"
               }
             ]
           },
@@ -70,8 +69,7 @@
               },
               {
                 "term_id": "room",
-                "display": "Deluxe Suite",
-                "expression": "room(\"Deluxe Suite\")"
+                "display": "Deluxe Suite"
               },
               {
                 "value": " is listed as available"
@@ -90,16 +88,14 @@
             "parts": [
               {
                 "term_id": "organizer",
-                "display": "Carol",
-                "expression": "organizer(\"Carol\")"
+                "display": "Carol"
               },
               {
                 "value": " searches for a "
               },
               {
                 "term_id": "room",
-                "display": "Room",
-                "expression": "room"
+                "display": "Room"
               }
             ]
           },
@@ -123,8 +119,7 @@
               },
               {
                 "term_id": "room",
-                "display": "Deluxe Suite",
-                "expression": "room(\"Deluxe Suite\")"
+                "display": "Deluxe Suite"
               },
               {
                 "value": " is offered"
@@ -143,16 +138,14 @@
             "parts": [
               {
                 "term_id": "organizer",
-                "display": "Carol",
-                "expression": "organizer(\"Carol\")"
+                "display": "Carol"
               },
               {
                 "value": " selects the "
               },
               {
                 "term_id": "room",
-                "display": "Deluxe Suite",
-                "expression": "room(\"Deluxe Suite\")"
+                "display": "Deluxe Suite"
               }
             ]
           },
@@ -176,8 +169,7 @@
               },
               {
                 "term_id": "room",
-                "display": "Deluxe Suite",
-                "expression": "room(\"Deluxe Suite\")"
+                "display": "Deluxe Suite"
               },
               {
                 "value": " is selected for the group"
@@ -225,8 +217,7 @@
               },
               {
                 "term_id": "organizer",
-                "display": "Carol",
-                "expression": "organizer(\"Carol\")"
+                "display": "Carol"
               }
             ]
           },
@@ -245,8 +236,7 @@
               },
               {
                 "term_id": "guest",
-                "display": "Alice",
-                "expression": "guest(\"Alice\")"
+                "display": "Alice"
               }
             ]
           },
@@ -265,8 +255,7 @@
               },
               {
                 "term_id": "guest",
-                "display": "Bob",
-                "expression": "guest(\"Bob\")"
+                "display": "Bob"
               }
             ]
           },
@@ -282,16 +271,14 @@
             "parts": [
               {
                 "term_id": "organizer",
-                "display": "Carol",
-                "expression": "organizer(\"Carol\")"
+                "display": "Carol"
               },
               {
                 "value": " has selected the "
               },
               {
                 "term_id": "room",
-                "display": "Deluxe Suite",
-                "expression": "room(\"Deluxe Suite\")"
+                "display": "Deluxe Suite"
               }
             ]
           },
@@ -312,32 +299,28 @@
             "parts": [
               {
                 "term_id": "organizer",
-                "display": "Carol",
-                "expression": "organizer(\"Carol\")"
+                "display": "Carol"
               },
               {
                 "value": " adds "
               },
               {
                 "term_id": "guest",
-                "display": "Alice",
-                "expression": "guest(\"Alice\")"
+                "display": "Alice"
               },
               {
                 "value": " and "
               },
               {
                 "term_id": "guest",
-                "display": "Bob",
-                "expression": "guest(\"Bob\")"
+                "display": "Bob"
               },
               {
                 "value": " to the "
               },
               {
                 "term_id": "booking",
-                "display": "Booking",
-                "expression": "booking"
+                "display": "Booking"
               }
             ]
           },
@@ -353,24 +336,21 @@
             "parts": [
               {
                 "term_id": "organizer",
-                "display": "Carol",
-                "expression": "organizer(\"Carol\")"
+                "display": "Carol"
               },
               {
                 "value": " submits the "
               },
               {
                 "term_id": "payment",
-                "display": "Payment",
-                "expression": "payment"
+                "display": "Payment"
               },
               {
                 "value": " for the "
               },
               {
                 "term_id": "booking",
-                "display": "Booking",
-                "expression": "booking"
+                "display": "Booking"
               }
             ]
           },
@@ -389,24 +369,21 @@
               },
               {
                 "term_id": "booking-system",
-                "display": "Booking System",
-                "expression": "booking_system"
+                "display": "Booking System"
               },
               {
                 "value": " "
               },
               {
                 "term_id": "confirm",
-                "display": "confirms",
-                "expression": "confirm.s"
+                "display": "confirms"
               },
               {
                 "value": " the "
               },
               {
                 "term_id": "booking",
-                "display": "Booking",
-                "expression": "booking"
+                "display": "Booking"
               }
             ]
           },
@@ -425,32 +402,28 @@
               },
               {
                 "term_id": "booking-system",
-                "display": "Booking System",
-                "expression": "booking_system"
+                "display": "Booking System"
               },
               {
                 "value": " sends the "
               },
               {
                 "term_id": "confirmation",
-                "display": "Confirmation",
-                "expression": "confirmation"
+                "display": "Confirmation"
               },
               {
                 "value": " to "
               },
               {
                 "term_id": "guest",
-                "display": "Alice",
-                "expression": "guest(\"Alice\")"
+                "display": "Alice"
               },
               {
                 "value": " and "
               },
               {
                 "term_id": "guest",
-                "display": "Bob",
-                "expression": "guest(\"Bob\")"
+                "display": "Bob"
               }
             ]
           },
@@ -466,24 +439,21 @@
             "parts": [
               {
                 "term_id": "guest",
-                "display": "Alice",
-                "expression": "guest(\"Alice\")"
+                "display": "Alice"
               },
               {
                 "value": " and "
               },
               {
                 "term_id": "guest",
-                "display": "Bob",
-                "expression": "guest(\"Bob\")"
+                "display": "Bob"
               },
               {
                 "value": " check in to the "
               },
               {
                 "term_id": "room",
-                "display": "Deluxe Suite",
-                "expression": "room(\"Deluxe Suite\")"
+                "display": "Deluxe Suite"
               }
             ]
           },
@@ -542,8 +512,7 @@
               },
               {
                 "term_id": "organizer",
-                "display": "Carol",
-                "expression": "organizer(\"Carol\")"
+                "display": "Carol"
               }
             ]
           },
@@ -562,8 +531,7 @@
               },
               {
                 "term_id": "guest",
-                "display": "Alice",
-                "expression": "guest(\"Alice\")"
+                "display": "Alice"
               }
             ]
           },
@@ -582,8 +550,7 @@
               },
               {
                 "term_id": "guest",
-                "display": "Bob",
-                "expression": "guest(\"Bob\")"
+                "display": "Bob"
               }
             ]
           },
@@ -599,32 +566,28 @@
             "parts": [
               {
                 "term_id": "organizer",
-                "display": "Carol",
-                "expression": "organizer(\"Carol\")"
+                "display": "Carol"
               },
               {
                 "value": " has added "
               },
               {
                 "term_id": "guest",
-                "display": "Alice",
-                "expression": "guest(\"Alice\")"
+                "display": "Alice"
               },
               {
                 "value": " and "
               },
               {
                 "term_id": "guest",
-                "display": "Bob",
-                "expression": "guest(\"Bob\")"
+                "display": "Bob"
               },
               {
                 "value": " to the "
               },
               {
                 "term_id": "booking",
-                "display": "Booking",
-                "expression": "booking"
+                "display": "Booking"
               }
             ]
           },
@@ -640,16 +603,14 @@
             "parts": [
               {
                 "term_id": "organizer",
-                "display": "Carol",
-                "expression": "organizer(\"Carol\")"
+                "display": "Carol"
               },
               {
                 "value": " submits the "
               },
               {
                 "term_id": "payment",
-                "display": "Payment",
-                "expression": "payment"
+                "display": "Payment"
               },
               {
                 "value": " by "
@@ -657,16 +618,15 @@
               {
                 "name": "payment_method",
                 "column_id": "payment_method",
-                "format_spec": "",
-                "conversion": null
+                "literal": false,
+                "phrases": null
               },
               {
                 "value": " for the "
               },
               {
                 "term_id": "booking",
-                "display": "Booking",
-                "expression": "booking"
+                "display": "Booking"
               }
             ]
           },
@@ -685,24 +645,21 @@
               },
               {
                 "term_id": "booking-system",
-                "display": "Booking System",
-                "expression": "booking_system"
+                "display": "Booking System"
               },
               {
                 "value": " "
               },
               {
                 "term_id": "decline",
-                "display": "declines",
-                "expression": "decline.s"
+                "display": "declines"
               },
               {
                 "value": " the "
               },
               {
                 "term_id": "payment",
-                "display": "Payment",
-                "expression": "payment"
+                "display": "Payment"
               },
               {
                 "value": " because of "
@@ -710,8 +667,8 @@
               {
                 "name": "decline_reason",
                 "column_id": "decline_reason",
-                "format_spec": "",
-                "conversion": null
+                "literal": false,
+                "phrases": null
               }
             ]
           },
@@ -730,32 +687,28 @@
               },
               {
                 "term_id": "booking",
-                "display": "Booking",
-                "expression": "booking"
+                "display": "Booking"
               },
               {
                 "value": " stays pending and no "
               },
               {
                 "term_id": "confirmation",
-                "display": "Confirmation",
-                "expression": "confirmation"
+                "display": "Confirmation"
               },
               {
                 "value": " is sent to "
               },
               {
                 "term_id": "guest",
-                "display": "Alice",
-                "expression": "guest(\"Alice\")"
+                "display": "Alice"
               },
               {
                 "value": " or "
               },
               {
                 "term_id": "guest",
-                "display": "Bob",
-                "expression": "guest(\"Bob\")"
+                "display": "Bob"
               }
             ]
           },
@@ -872,8 +825,7 @@
               },
               {
                 "term_id": "guest",
-                "display": "Alice",
-                "expression": "guest(\"Alice\")"
+                "display": "Alice"
               }
             ]
           },
@@ -889,16 +841,14 @@
             "parts": [
               {
                 "term_id": "guest",
-                "display": "Alice",
-                "expression": "guest(\"Alice\")"
+                "display": "Alice"
               },
               {
                 "value": " has a confirmed "
               },
               {
                 "term_id": "booking",
-                "display": "Booking",
-                "expression": "booking"
+                "display": "Booking"
               },
               {
                 "value": " she paid for"
@@ -917,24 +867,21 @@
             "parts": [
               {
                 "term_id": "guest",
-                "display": "Alice",
-                "expression": "guest(\"Alice\")"
+                "display": "Alice"
               },
               {
                 "value": " "
               },
               {
                 "term_id": "cancel",
-                "display": "cancels",
-                "expression": "cancel.s"
+                "display": "cancels"
               },
               {
                 "value": " the "
               },
               {
                 "term_id": "booking",
-                "display": "Booking",
-                "expression": "booking"
+                "display": "Booking"
               }
             ]
           },
@@ -953,32 +900,28 @@
               },
               {
                 "term_id": "booking-system",
-                "display": "Booking System",
-                "expression": "booking_system"
+                "display": "Booking System"
               },
               {
                 "value": " "
               },
               {
                 "term_id": "refund",
-                "display": "refunds",
-                "expression": "refund.s"
+                "display": "refunds"
               },
               {
                 "value": " the "
               },
               {
                 "term_id": "payment",
-                "display": "Payment",
-                "expression": "payment"
+                "display": "Payment"
               },
               {
                 "value": " for the "
               },
               {
                 "term_id": "booking",
-                "display": "Booking",
-                "expression": "booking"
+                "display": "Booking"
               }
             ]
           },
@@ -997,24 +940,21 @@
               },
               {
                 "term_id": "booking-system",
-                "display": "Booking System",
-                "expression": "booking_system"
+                "display": "Booking System"
               },
               {
                 "value": " sends a "
               },
               {
                 "term_id": "confirmation",
-                "display": "Confirmation",
-                "expression": "confirmation"
+                "display": "Confirmation"
               },
               {
                 "value": " to "
               },
               {
                 "term_id": "guest",
-                "display": "Alice",
-                "expression": "guest(\"Alice\")"
+                "display": "Alice"
               }
             ]
           },
@@ -1059,8 +999,7 @@
               },
               {
                 "term_id": "guest",
-                "display": "Alice",
-                "expression": "guest(\"Alice\")"
+                "display": "Alice"
               }
             ]
           },
@@ -1076,8 +1015,7 @@
             "parts": [
               {
                 "term_id": "guest",
-                "display": "Alice",
-                "expression": "guest(\"Alice\")"
+                "display": "Alice"
               },
               {
                 "value": " has cancelled her stay"
@@ -1096,24 +1034,21 @@
             "parts": [
               {
                 "term_id": "guest",
-                "display": "Alice",
-                "expression": "guest(\"Alice\")"
+                "display": "Alice"
               },
               {
                 "value": " "
               },
               {
                 "term_id": "rebook",
-                "display": "rebooks",
-                "expression": "rebook.s"
+                "display": "rebooks"
               },
               {
                 "value": " the "
               },
               {
                 "term_id": "booking",
-                "display": "Booking",
-                "expression": "booking"
+                "display": "Booking"
               }
             ]
           },
@@ -1185,8 +1120,7 @@
               },
               {
                 "term_id": "guest",
-                "display": "Alice",
-                "expression": "guest(\"Alice\")"
+                "display": "Alice"
               }
             ]
           },
@@ -1202,16 +1136,14 @@
             "parts": [
               {
                 "term_id": "guest",
-                "display": "Alice",
-                "expression": "guest(\"Alice\")"
+                "display": "Alice"
               },
               {
                 "value": " has a confirmed "
               },
               {
                 "term_id": "booking",
-                "display": "Booking",
-                "expression": "booking"
+                "display": "Booking"
               },
               {
                 "value": " now and one next month"
@@ -1230,16 +1162,14 @@
             "parts": [
               {
                 "term_id": "guest",
-                "display": "Alice",
-                "expression": "guest(\"Alice\")"
+                "display": "Alice"
               },
               {
                 "value": " checks in to the "
               },
               {
                 "term_id": "room",
-                "display": "Deluxe Suite",
-                "expression": "room(\"Deluxe Suite\")"
+                "display": "Deluxe Suite"
               }
             ]
           },
@@ -1266,24 +1196,21 @@
             "parts": [
               {
                 "term_id": "guest",
-                "display": "Alice",
-                "expression": "guest(\"Alice\")"
+                "display": "Alice"
               },
               {
                 "value": " "
               },
               {
                 "term_id": "cancel",
-                "display": "cancels",
-                "expression": "cancel.s"
+                "display": "cancels"
               },
               {
                 "value": " her later "
               },
               {
                 "term_id": "booking",
-                "display": "Booking",
-                "expression": "booking"
+                "display": "Booking"
               }
             ]
           },
@@ -1433,8 +1360,7 @@
             },
             {
               "term_id": "room",
-              "display": "rooms",
-              "expression": ""
+              "display": "rooms"
             },
             {
               "value": " for given dates."
@@ -1462,8 +1388,7 @@
             },
             {
               "term_id": "booking",
-              "display": "booking",
-              "expression": ""
+              "display": "booking"
             },
             {
               "value": "."
@@ -1491,16 +1416,14 @@
             },
             {
               "term_id": "booking",
-              "display": "booking",
-              "expression": ""
+              "display": "booking"
             },
             {
               "value": " so its "
             },
             {
               "term_id": "room",
-              "display": "rooms",
-              "expression": ""
+              "display": "rooms"
             },
             {
               "value": " are held for arrival."
@@ -1526,8 +1449,7 @@
             },
             {
               "term_id": "booking",
-              "display": "booking",
-              "expression": ""
+              "display": "booking"
             },
             {
               "value": " before arrival."
@@ -1553,16 +1475,14 @@
             },
             {
               "term_id": "booking",
-              "display": "booking",
-              "expression": ""
+              "display": "booking"
             },
             {
               "value": " for the same "
             },
             {
               "term_id": "room",
-              "display": "rooms",
-              "expression": ""
+              "display": "rooms"
             },
             {
               "value": " and dates."
@@ -1588,8 +1508,7 @@
             },
             {
               "term_id": "booking",
-              "display": "booking",
-              "expression": ""
+              "display": "booking"
             },
             {
               "value": "."
@@ -1615,16 +1534,14 @@
             },
             {
               "term_id": "payment",
-              "display": "payment",
-              "expression": ""
+              "display": "payment"
             },
             {
               "value": ", leaving its "
             },
             {
               "term_id": "booking",
-              "display": "booking",
-              "expression": ""
+              "display": "booking"
             },
             {
               "value": " pending."
@@ -1650,16 +1567,14 @@
             },
             {
               "term_id": "payment",
-              "display": "payment",
-              "expression": ""
+              "display": "payment"
             },
             {
               "value": " for a cancelled "
             },
             {
               "term_id": "booking",
-              "display": "booking",
-              "expression": ""
+              "display": "booking"
             },
             {
               "value": "."
@@ -1711,16 +1626,14 @@
               "parts": [
                 {
                   "term_id": "organizer",
-                  "display": "Carol",
-                  "expression": ""
+                  "display": "Carol"
                 },
                 {
                   "value": "searches for"
                 },
                 {
                   "term_id": "room",
-                  "display": "Room",
-                  "expression": ""
+                  "display": "Room"
                 }
               ]
             }
@@ -1734,16 +1647,14 @@
               "parts": [
                 {
                   "term_id": "organizer",
-                  "display": "Carol",
-                  "expression": ""
+                  "display": "Carol"
                 },
                 {
                   "value": "selects"
                 },
                 {
                   "term_id": "room",
-                  "display": "Deluxe Suite",
-                  "expression": ""
+                  "display": "Deluxe Suite"
                 }
               ]
             }
@@ -1757,24 +1668,21 @@
               "parts": [
                 {
                   "term_id": "organizer",
-                  "display": "Carol",
-                  "expression": ""
+                  "display": "Carol"
                 },
                 {
                   "value": "adds"
                 },
                 {
                   "term_id": "guest",
-                  "display": "Alice",
-                  "expression": ""
+                  "display": "Alice"
                 },
                 {
                   "value": "to"
                 },
                 {
                   "term_id": "booking",
-                  "display": "Booking",
-                  "expression": ""
+                  "display": "Booking"
                 }
               ]
             },
@@ -1782,24 +1690,21 @@
               "parts": [
                 {
                   "term_id": "organizer",
-                  "display": "Carol",
-                  "expression": ""
+                  "display": "Carol"
                 },
                 {
                   "value": "adds"
                 },
                 {
                   "term_id": "guest",
-                  "display": "Bob",
-                  "expression": ""
+                  "display": "Bob"
                 },
                 {
                   "value": "to"
                 },
                 {
                   "term_id": "booking",
-                  "display": "Booking",
-                  "expression": ""
+                  "display": "Booking"
                 }
               ]
             }
@@ -1813,24 +1718,21 @@
               "parts": [
                 {
                   "term_id": "organizer",
-                  "display": "Carol",
-                  "expression": ""
+                  "display": "Carol"
                 },
                 {
                   "value": "submits"
                 },
                 {
                   "term_id": "payment",
-                  "display": "Payment",
-                  "expression": ""
+                  "display": "Payment"
                 },
                 {
                   "value": "for"
                 },
                 {
                   "term_id": "booking",
-                  "display": "Booking",
-                  "expression": ""
+                  "display": "Booking"
                 }
               ]
             }
@@ -1844,18 +1746,15 @@
               "parts": [
                 {
                   "term_id": "booking-system",
-                  "display": "Booking System",
-                  "expression": ""
+                  "display": "Booking System"
                 },
                 {
                   "term_id": "confirm",
-                  "display": "confirms",
-                  "expression": ""
+                  "display": "confirms"
                 },
                 {
                   "term_id": "booking",
-                  "display": "Booking",
-                  "expression": ""
+                  "display": "Booking"
                 }
               ]
             }
@@ -1869,24 +1768,21 @@
               "parts": [
                 {
                   "term_id": "booking-system",
-                  "display": "Booking System",
-                  "expression": ""
+                  "display": "Booking System"
                 },
                 {
                   "value": "sends"
                 },
                 {
                   "term_id": "confirmation",
-                  "display": "Confirmation",
-                  "expression": ""
+                  "display": "Confirmation"
                 },
                 {
                   "value": "to"
                 },
                 {
                   "term_id": "guest",
-                  "display": "Alice",
-                  "expression": ""
+                  "display": "Alice"
                 }
               ]
             },
@@ -1894,24 +1790,21 @@
               "parts": [
                 {
                   "term_id": "booking-system",
-                  "display": "Booking System",
-                  "expression": ""
+                  "display": "Booking System"
                 },
                 {
                   "value": "sends"
                 },
                 {
                   "term_id": "confirmation",
-                  "display": "Confirmation",
-                  "expression": ""
+                  "display": "Confirmation"
                 },
                 {
                   "value": "to"
                 },
                 {
                   "term_id": "guest",
-                  "display": "Bob",
-                  "expression": ""
+                  "display": "Bob"
                 }
               ]
             }
@@ -1925,18 +1818,15 @@
               "parts": [
                 {
                   "term_id": "organizer",
-                  "display": "Carol",
-                  "expression": ""
+                  "display": "Carol"
                 },
                 {
                   "term_id": "redeems",
-                  "display": "redeems",
-                  "expression": ""
+                  "display": "redeems"
                 },
                 {
                   "term_id": "loyalty-points",
-                  "display": "loyalty points",
-                  "expression": ""
+                  "display": "loyalty points"
                 }
               ]
             }
@@ -1950,16 +1840,14 @@
               "parts": [
                 {
                   "term_id": "guest",
-                  "display": "Alice",
-                  "expression": ""
+                  "display": "Alice"
                 },
                 {
                   "value": "checks in to"
                 },
                 {
                   "term_id": "room",
-                  "display": "Deluxe Suite",
-                  "expression": ""
+                  "display": "Deluxe Suite"
                 }
               ]
             },
@@ -1967,16 +1855,14 @@
               "parts": [
                 {
                   "term_id": "guest",
-                  "display": "Bob",
-                  "expression": ""
+                  "display": "Bob"
                 },
                 {
                   "value": "checks in to"
                 },
                 {
                   "term_id": "room",
-                  "display": "Deluxe Suite",
-                  "expression": ""
+                  "display": "Deluxe Suite"
                 }
               ]
             }
@@ -2000,18 +1886,15 @@
               "parts": [
                 {
                   "term_id": "guest",
-                  "display": "Alice",
-                  "expression": ""
+                  "display": "Alice"
                 },
                 {
                   "term_id": "cancel",
-                  "display": "cancels",
-                  "expression": ""
+                  "display": "cancels"
                 },
                 {
                   "term_id": "booking",
-                  "display": "Booking",
-                  "expression": ""
+                  "display": "Booking"
                 }
               ]
             }
@@ -2025,26 +1908,22 @@
               "parts": [
                 {
                   "term_id": "booking-system",
-                  "display": "Booking System",
-                  "expression": ""
+                  "display": "Booking System"
                 },
                 {
                   "term_id": "refund",
-                  "display": "refunds",
-                  "expression": ""
+                  "display": "refunds"
                 },
                 {
                   "term_id": "payment",
-                  "display": "Payment",
-                  "expression": ""
+                  "display": "Payment"
                 },
                 {
                   "value": "for"
                 },
                 {
                   "term_id": "booking",
-                  "display": "Booking",
-                  "expression": ""
+                  "display": "Booking"
                 }
               ]
             }
@@ -2058,24 +1937,21 @@
               "parts": [
                 {
                   "term_id": "booking-system",
-                  "display": "Booking System",
-                  "expression": ""
+                  "display": "Booking System"
                 },
                 {
                   "value": "sends"
                 },
                 {
                   "term_id": "confirmation",
-                  "display": "Confirmation",
-                  "expression": ""
+                  "display": "Confirmation"
                 },
                 {
                   "value": "to"
                 },
                 {
                   "term_id": "guest",
-                  "display": "Alice",
-                  "expression": ""
+                  "display": "Alice"
                 }
               ]
             }
@@ -2089,18 +1965,15 @@
               "parts": [
                 {
                   "term_id": "guest",
-                  "display": "Alice",
-                  "expression": ""
+                  "display": "Alice"
                 },
                 {
                   "term_id": "rebook",
-                  "display": "asks to rebook",
-                  "expression": ""
+                  "display": "asks to rebook"
                 },
                 {
                   "term_id": "booking",
-                  "display": "Booking",
-                  "expression": ""
+                  "display": "Booking"
                 }
               ]
             }

@@ -427,27 +427,29 @@
           "description": "The parameter column whose cells fill it in.",
           "type": "string"
         },
-        "format_spec": {
-          "default": "",
-          "type": "string"
+        "literal": {
+          "default": false,
+          "description": "The value shows exactly as it is: in monospace, with its whitespace kept.",
+          "type": "boolean"
         },
-        "conversion": {
+        "phrases": {
           "anyOf": [
             {
-              "type": "string"
+              "$ref": "#/$defs/Phrases"
             },
             {
               "type": "null"
             }
           ],
-          "default": null
+          "default": null,
+          "description": "A Boolean worded by phrases: the token reads both, and a case shows the one its Boolean picks."
         }
       },
       "required": [
         "name",
         "column_id",
-        "format_spec",
-        "conversion"
+        "literal",
+        "phrases"
       ],
       "type": "object"
     },
@@ -459,16 +461,11 @@
         },
         "display": {
           "type": "string"
-        },
-        "expression": {
-          "default": "",
-          "type": "string"
         }
       },
       "required": [
         "term_id",
-        "display",
-        "expression"
+        "display"
       ],
       "type": "object"
     },
@@ -477,31 +474,10 @@
       "properties": {
         "rendered": {
           "type": "string"
-        },
-        "expression": {
-          "type": "string"
-        },
-        "format_spec": {
-          "default": "",
-          "type": "string"
-        },
-        "conversion": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null
         }
       },
       "required": [
-        "rendered",
-        "expression",
-        "format_spec",
-        "conversion"
+        "rendered"
       ],
       "type": "object"
     },
@@ -621,6 +597,22 @@
         "then"
       ],
       "type": "string"
+    },
+    "Phrases": {
+      "additionalProperties": false,
+      "properties": {
+        "true": {
+          "type": "string"
+        },
+        "false": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "true",
+        "false"
+      ],
+      "type": "object"
     },
     "Pin": {
       "additionalProperties": false,

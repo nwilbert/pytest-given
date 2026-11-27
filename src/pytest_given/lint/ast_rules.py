@@ -9,10 +9,10 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from ..model import (
+    CapturedPlaceholder,
     CapturedScenario,
     CapturedStep,
-    NarrationPlaceholder,
-    NarrationValue,
+    CapturedValue,
     Phase,
     SourceLocation,
     StepPath,
@@ -282,10 +282,18 @@ def _unused_interpolation(resolved: _Resolved, scan: _Scan) -> Iterable[RawLintF
     node = resolved.node
     if not isinstance(node, ast.With):
         return
+    # An expression the recorder could not learn names no variable to check.
     expressions = [
-        part.expression if isinstance(part, NarrationValue) else part.name
+        expression
         for part in resolved.step.narration.parts
-        if isinstance(part, (NarrationValue, NarrationPlaceholder))
+        if (
+            expression := part.expression
+            if isinstance(part, CapturedValue)
+            else part.name
+            if isinstance(part, CapturedPlaceholder)
+            else None
+        )
+        is not None
     ]
     if not expressions:
         return

@@ -9,11 +9,11 @@ from pytest_given.capture import collector as collector_mod
 from pytest_given.capture.collector import Collector
 from pytest_given.capture.steps import StepDescriptor
 from pytest_given.model import (
+    CapturedValue,
     ErrorInfo,
     Narration,
     NarrationLiteral,
     NarrationPart,
-    NarrationValue,
     NodeId,
     Pin,
     PytestGivenError,
@@ -397,7 +397,7 @@ def test_push_step_with_structured_narration() -> None:
     collector.start_scenario('id', 'name', 'mod', [])
     parts: list[NarrationPart] = [
         NarrationLiteral(value='a '),
-        NarrationValue(rendered='200', expression='cup_size'),
+        CapturedValue(rendered='200', expression='cup_size'),
         NarrationLiteral(value=' ml cup'),
     ]
     narration = Narration(text='a 200 ml cup', parts=parts)

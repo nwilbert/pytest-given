@@ -852,7 +852,7 @@ def test_each_side_s_table_knows_the_columns_its_own_steps_narrate_as_a_repr() -
                 'given',
                 narr(
                     NarrationPlaceholder(
-                        name='code', column_id=ColumnId('code'), conversion='r'
+                        name='code', column_id=ColumnId('code'), literal=True
                     )
                 ),
             ),

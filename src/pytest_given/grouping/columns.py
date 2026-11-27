@@ -17,15 +17,15 @@ from ..capture import try_term_ref
 from ..model import (
     Attachment,
     AttachmentRef,
+    CapturedNarration,
+    CapturedPart,
+    CapturedPlaceholder,
     CapturedScenario,
     CapturedStep,
+    CapturedValue,
     CellValue,
     ColumnId,
     ColumnKind,
-    Narration,
-    NarrationPart,
-    NarrationPlaceholder,
-    NarrationValue,
     NodeId,
     ParameterCase,
     ParameterColumn,
@@ -218,7 +218,7 @@ class ColumnBuilder:
 
 
 def narrated_column_order(
-    narration: Narration, steps: list[CapturedStep]
+    narration: CapturedNarration, steps: list[CapturedStep]
 ) -> list[ColumnId]:
     """Column ids in the order a reader meets them: the scenario title, then
     each step's narration and attachments, depth-first."""
@@ -228,7 +228,7 @@ def narrated_column_order(
         *((step.narration, step.attachments) for step in iter_steps(steps)),
     ]:
         for part in step_narration.parts:
-            if isinstance(part, NarrationPlaceholder):
+            if isinstance(part, CapturedPlaceholder):
                 order.setdefault(part.column_id)
         for attachment in attachments:
             if isinstance(attachment, AttachmentRef):
@@ -237,7 +237,7 @@ def narrated_column_order(
 
 
 def param_cell_formats(
-    narrations: Iterable[Narration], param_names: list[str]
+    narrations: Iterable[CapturedNarration], param_names: list[str]
 ) -> dict[str, Format]:
     """The formatting each `param` column's cells are rendered with, for the
     columns whose slots agree on one.
@@ -249,8 +249,8 @@ def param_cell_formats(
     ever narrated. Rule 3 has already established that the narration is the raw
     value rendered through the interpolation's own conversion and spec, so
     re-applying that spec to the cell reproduces the narrated text exactly.
-    Both slot kinds count — a step's `NarrationValue` and a `Template`'s
-    `NarrationPlaceholder`.
+    Both slot kinds count — a step's `CapturedValue` and a `Template`'s
+    `CapturedPlaceholder`.
 
     Only a formatting every slot for that column shares is used. Two slots
     formatting one parameter differently leave no single text a shared cell
@@ -318,12 +318,12 @@ def _param_value(value: RawParamValue) -> ParamValue:
 
 
 def _bound_slot(
-    part: NarrationPart, param_names: list[str]
+    part: CapturedPart, param_names: list[str]
 ) -> tuple[str, Format] | None:
     """The `param` column this part points at and the formatting it renders
     with, or None when the part is not a slot bound to one."""
-    if isinstance(part, NarrationValue) and part.expression in param_names:
+    if isinstance(part, CapturedValue) and part.expression in param_names:
         return part.expression, (part.conversion, part.format_spec)
-    if isinstance(part, NarrationPlaceholder) and part.name in param_names:
+    if isinstance(part, CapturedPlaceholder) and part.name in param_names:
         return part.name, (part.conversion, part.format_spec)
     return None

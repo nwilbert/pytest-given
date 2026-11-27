@@ -8,15 +8,15 @@ from dataclasses import dataclass, field
 from ..markdown import unwrapped_text
 from ..model import (
     PHASES,
+    CapturedPlaceholder,
     CapturedScenario,
+    CapturedValue,
     Definition,
     Glossary,
     GlossaryTerm,
     Narration,
     NarrationLiteral,
-    NarrationPlaceholder,
     NarrationTermRef,
-    NarrationValue,
     ScenarioIdentity,
     SourceLocation,
     Story,
@@ -329,7 +329,7 @@ def _narration_texts(
     for part in narration.parts:
         if isinstance(part, NarrationLiteral):
             yield _Text(kind, location, unwrapped_text(part.value, code=False))
-        elif isinstance(part, NarrationValue | NarrationPlaceholder):
+        elif isinstance(part, CapturedValue | CapturedPlaceholder):
             # Both phrases are the author's prose, whichever one a row shows.
             for phrase in boolean_phrases(part.format_spec) or ():
                 yield _Text(kind, location, phrase)

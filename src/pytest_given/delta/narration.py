@@ -26,7 +26,6 @@ from ..model import (
     NarrationTermRef,
     NarrationValue,
     TermId,
-    boolean_phrases,
     l_form,
     merged_literals,
     parts_in_context,
@@ -74,17 +73,20 @@ class Token:
     )  # a term ref's; none on a side: `display` compares
     display: str = ''  # a term ref's, or a placeholder's Boolean phrases
     parts: tuple[NarrationPart, ...] = field(default=(), compare=False)
+    # The index of the part a value's word came from, which tells the words
+    # of one value from two values written back to back.
+    source: int | None = field(default=None, compare=False)
 
 
 def tokens(narration: Narration, reading: Reading) -> list[Token]:
     """Each literal is read with its neighbouring parts' text as context, as
     `model.read_narration` reads it, so a span never crosses into a value."""
     read: list[Token] = []
-    for part, before, after in parts_in_context(narration):
+    for index, (part, before, after) in enumerate(parts_in_context(narration)):
         if isinstance(part, NarrationLiteral):
             read.extend(_literal_tokens(part.value, before, after))
         elif isinstance(part, NarrationValue):
-            read.extend(_value_tokens(part))
+            read.extend(_value_tokens(part, index))
         else:
             read.append(_interpolated_token(part, reading))
     return read
@@ -196,23 +198,24 @@ _LINK = re.compile(r'\[[^\[\]]+\]\([^()\s]+\)')
 _SPACES = re.compile(r'(\s+)')
 
 
-def _value_tokens(value: NarrationValue) -> Iterator[Token]:
+def _value_tokens(value: NarrationValue, source: int) -> Iterator[Token]:
     """Read by word, as a literal reading the same is: each word keeps the
     value it is a piece of."""
     for kind, piece in pieces(value.rendered):
-        yield Token(kind, piece, parts=(replace(value, rendered=piece),))
+        yield Token(kind, piece, parts=(replace(value, rendered=piece),), source=source)
 
 
 def _interpolated_token(
     part: NarrationPlaceholder | NarrationTermRef, reading: Reading
 ) -> Token:
     match part:
-        case NarrationPlaceholder(format_spec=format_spec):
+        case NarrationPlaceholder(phrases=phrases):
             return Token(
                 'placeholder',
                 reading.column(part),
-                # Unlike any other format spec's effect, these show in the step.
-                display=' / '.join(boolean_phrases(format_spec) or ()),
+                # Unlike anything else about how a value prints, these show
+                # in the step.
+                display='' if phrases is None else f'{phrases.true} / {phrases.false}',
                 parts=(part,),
             )
         case NarrationTermRef(term_id=term_id, display=display):
@@ -282,14 +285,18 @@ def _segment(
 def _parts(shown: list[Token]) -> tuple[NarrationPart, ...]:
     """A value's adjacent words joined back into one value."""
     joined: list[NarrationPart] = []
-    for part in merged_literals(part for token in shown for part in token.parts):
-        last = joined[-1] if joined else None
-        if (
-            isinstance(part, NarrationValue)
-            and isinstance(last, NarrationValue)
-            and replace(last, rendered=part.rendered) == part
-        ):
-            joined[-1] = replace(last, rendered=last.rendered + part.rendered)
-        else:
-            joined.append(part)
-    return tuple(joined)
+    joined_from: int | None = None
+    for token in shown:
+        for part in token.parts:
+            last = joined[-1] if joined else None
+            if (
+                isinstance(part, NarrationValue)
+                and isinstance(last, NarrationValue)
+                and token.source is not None
+                and token.source == joined_from
+            ):
+                joined[-1] = replace(last, rendered=last.rendered + part.rendered)
+            else:
+                joined.append(part)
+        joined_from = token.source
+    return merged_literals(joined)

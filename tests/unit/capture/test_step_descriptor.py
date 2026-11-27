@@ -37,10 +37,10 @@ from pytest_given.capture.story import (
     story as story_fn,
 )
 from pytest_given.model import (
+    CapturedValue,
     Narration,
     NarrationLiteral,
     NarrationTermRef,
-    NarrationValue,
     PytestGivenError,
     PytestGivenWarning,
     SourceLocation,
@@ -567,11 +567,8 @@ def test_step_descriptor_with_tstring_records_rendered_text_and_parts() -> None:
     assert desc.narration.text == 'a 200 ml cup'
     assert desc.narration.parts == (
         NarrationLiteral(value='a '),
-        NarrationValue(
-            rendered='200',
-            expression='cup_size',
-            format_spec='',
-            conversion=None,
+        CapturedValue(
+            rendered='200', expression='cup_size', format_spec='', conversion=None
         ),
         NarrationLiteral(value=' ml cup'),
     )
@@ -851,11 +848,8 @@ def test_decorator_template_records_structured_value_parts() -> None:
     assert step.narration.text == 'I insert $7'
     assert step.narration.parts == (
         NarrationLiteral(value='I insert $'),
-        NarrationValue(
-            rendered='7',
-            expression='amount',
-            format_spec='',
-            conversion=None,
+        CapturedValue(
+            rendered='7', expression='amount', format_spec='', conversion=None
         ),
     )
 

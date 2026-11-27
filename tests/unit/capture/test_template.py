@@ -15,6 +15,8 @@ from pytest_given.capture.template import (
 )
 from pytest_given.markdown import CodeSpan, PlainSpan
 from pytest_given.model import (
+    CapturedTermRef,
+    CapturedValue,
     Narration,
     NarrationLiteral,
     NarrationPlaceholder,
@@ -22,6 +24,7 @@ from pytest_given.model import (
     NarrationValue,
     PytestGivenError,
     TermId,
+    captured_placeholder,
     narration_text,
     read_narration,
 )
@@ -53,7 +56,7 @@ def test_template_parses_single_placeholder() -> None:
     with then(t'it splits into literal and placeholder {pg["Narration"].l} parts'):
         assert t.parts == (
             NarrationLiteral(value='Brew '),
-            NarrationPlaceholder(
+            captured_placeholder(
                 name='cup_size', column_id='cup_size', format_spec='', conversion=None
             ),
             NarrationLiteral(value=' ml'),
@@ -64,11 +67,11 @@ def test_template_parses_format_spec_and_conversion() -> None:
     t = Template('n={n:03d} r={obj!r}')
     assert t.parts == (
         NarrationLiteral(value='n='),
-        NarrationPlaceholder(
+        captured_placeholder(
             name='n', column_id='n', format_spec='03d', conversion=None
         ),
         NarrationLiteral(value=' r='),
-        NarrationPlaceholder(
+        captured_placeholder(
             name='obj', column_id='obj', format_spec='', conversion='r'
         ),
     )
@@ -201,11 +204,8 @@ def test_parse_tstring_single_interpolation() -> None:
         assert rendered == 'a 200 ml cup'
         assert parts == (
             NarrationLiteral(value='a '),
-            NarrationValue(
-                rendered='200',
-                expression='cup_size',
-                format_spec='',
-                conversion=None,
+            CapturedValue(
+                rendered='200', expression='cup_size', format_spec='', conversion=None
             ),
             NarrationLiteral(value=' ml cup'),
         )
@@ -218,11 +218,8 @@ def test_parse_tstring_format_spec() -> None:
     assert rendered == 'n=007'
     assert parts == (
         NarrationLiteral(value='n='),
-        NarrationValue(
-            rendered='007',
-            expression='n',
-            format_spec='03d',
-            conversion=None,
+        CapturedValue(
+            rendered='007', expression='n', format_spec='03d', conversion=None
         ),
     )
 
@@ -234,11 +231,8 @@ def test_parse_tstring_conversion() -> None:
     assert rendered == "r='hi'"
     assert parts == (
         NarrationLiteral(value='r='),
-        NarrationValue(
-            rendered="'hi'",
-            expression='obj',
-            format_spec='',
-            conversion='r',
+        CapturedValue(
+            rendered="'hi'", expression='obj', format_spec='', conversion='r'
         ),
     )
 
@@ -250,8 +244,8 @@ def test_parse_tstring_consecutive_interpolations() -> None:
     rendered = narration_text(parts)
     assert rendered == '12'
     assert parts == (
-        NarrationValue(rendered='1', expression='a', format_spec='', conversion=None),
-        NarrationValue(rendered='2', expression='b', format_spec='', conversion=None),
+        CapturedValue(rendered='1', expression='a', format_spec='', conversion=None),
+        CapturedValue(rendered='2', expression='b', format_spec='', conversion=None),
     )
 
 
@@ -266,11 +260,8 @@ def test_parse_tstring_expression() -> None:
         rendered = narration_text(parts)
     with then('it renders the result, its value part recording the full expression'):
         assert rendered == 'cost: 12.0'
-        assert parts[1] == NarrationValue(
-            rendered='12.0',
-            expression='price * 1.2',
-            format_spec='',
-            conversion=None,
+        assert parts[1] == CapturedValue(
+            rendered='12.0', expression='price * 1.2', format_spec='', conversion=None
         )
 
 
@@ -427,7 +418,7 @@ def test_tstring_with_file_term_instance_emits_term_ref_with_override_display(
 def test_resolve_template_parts_rejects_a_part_template_cannot_produce() -> None:
     # Template parses only literals and placeholders; anything else reaching
     # here is a bug, and the asserts say so rather than dropping the part.
-    ref = NarrationTermRef(term_id=TermId('guest'), display='Guest', expression='g')
+    ref = CapturedTermRef(term_id=TermId('guest'), display='Guest', expression='g')
     with pytest.raises(AssertionError):
         resolve_template_parts([ref], {})
     with pytest.raises(AssertionError):

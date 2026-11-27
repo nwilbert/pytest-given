@@ -11,7 +11,7 @@ Only rules that need nothing but the parts. `try_term_ref` stays in
 
 from collections.abc import Iterable, Iterator, Sequence
 from string import Formatter
-from typing import Literal, assert_never
+from typing import Final, Literal, assert_never
 
 from ..markdown import (
     CodeSpan,
@@ -23,6 +23,8 @@ from ..markdown import (
 )
 from .errors import PytestGivenError
 from .schema import (
+    CapturedPlaceholder,
+    ColumnId,
     Definition,
     Narration,
     NarrationLiteral,
@@ -30,6 +32,7 @@ from .schema import (
     NarrationPlaceholder,
     NarrationTermRef,
     NarrationValue,
+    Phrases,
     Scenario,
     Step,
     definition_part_text,
@@ -41,9 +44,30 @@ type NarrationPiece = InlineSpan | InterpolatedPart
 _FORMATTER = Formatter()
 
 
+def captured_placeholder(
+    name: str, column_id: ColumnId, format_spec: str = '', conversion: str | None = None
+) -> CapturedPlaceholder:
+    """A placeholder as the author wrote it, saying for the report whether it
+    shows its value literally (`!r`, `!a`) and which phrases word it."""
+    phrases = boolean_phrases(format_spec)
+    return CapturedPlaceholder(
+        name=name,
+        column_id=column_id,
+        literal=conversion in _LITERAL_CONVERSIONS,
+        phrases=None if phrases is None else Phrases(true=phrases[0], false=phrases[1]),
+        format_spec=format_spec,
+        conversion=conversion,
+    )
+
+
+# The conversions that show a value as Python spells it, quotes and escapes
+# included.
+_LITERAL_CONVERSIONS: Final = frozenset({'r', 'a'})
+
+
 def placeholder_token(part: NarrationPlaceholder) -> str:
-    """A grouped-template slot as its token: `{name}`, or both phrases of a
-    phrase spec.
+    """A grouped-template slot as its token: `{name}`, or both of its
+    phrases.
 
     The grouped view is schematic: it marks *which* column varies, not how any
     one value prints, so a conversion and any other format spec are dropped —
@@ -54,8 +78,12 @@ def placeholder_token(part: NarrationPlaceholder) -> str:
 
     ` / ` rather than the spec's `|`, which Markdown would write as `\\|`.
     """
-    phrases = boolean_phrases(part.format_spec)
-    return '{' + (part.name if phrases is None else ' / '.join(phrases)) + '}'
+    phrases = part.phrases
+    return (
+        '{'
+        + (part.name if phrases is None else f'{phrases.true} / {phrases.false}')
+        + '}'
+    )
 
 
 def boolean_phrases(format_spec: str) -> tuple[str, str] | None:
@@ -196,7 +224,7 @@ def _span_kind(span: CodeSpan | EmphasisSpan) -> SpanKind:
     return 'bold' if span.strong else 'italics'
 
 
-def narration_of(parts: Iterable[NarrationPart]) -> Narration:
+def narration_of[P: NarrationPart](parts: Iterable[P]) -> Narration[P]:
     """A narration carrying those parts, with `text` derived from them.
 
     `text` must equal `narration_text(parts)` — grouping partitions cases on
@@ -219,15 +247,17 @@ def shown_title[S: Step](scenario: Scenario[S]) -> Narration:
         (
             *parts,
             NarrationLiteral(value=' ['),
-            NarrationValue(rendered=scenario.case_identity.id, expression=''),
+            NarrationValue(rendered=scenario.case_identity.id),
             NarrationLiteral(value=']'),
         )
     )
 
 
-def merged_literals(parts: Iterable[NarrationPart]) -> tuple[NarrationPart, ...]:
+def merged_literals[P: NarrationPart](
+    parts: Iterable[P],
+) -> tuple[P | NarrationLiteral, ...]:
     """The parts with each run of adjacent literals joined into one."""
-    merged: list[NarrationPart] = []
+    merged: list[P | NarrationLiteral] = []
     for part in parts:
         last = merged[-1] if merged else None
         if isinstance(part, NarrationLiteral) and isinstance(last, NarrationLiteral):
