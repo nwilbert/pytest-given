@@ -199,13 +199,21 @@
             "$ref": "#/$defs/ErrorCause"
           },
           "type": "array"
+        },
+        "further": {
+          "description": "The errors the same test recorded after this one, in order, each with an empty `further`: a soft assertion in another runner, or an exception that carries several failures. pytest records none.",
+          "items": {
+            "$ref": "#/$defs/ErrorInfo"
+          },
+          "type": "array"
         }
       },
       "required": [
         "message",
         "frames",
         "error_tail",
-        "causes"
+        "causes",
+        "further"
       ],
       "type": "object"
     },

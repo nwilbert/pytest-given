@@ -20,6 +20,7 @@ form `## [x.y.z] - YYYY-MM-DD`.
 - `pytest-given coverage` prints which scenarios cover each story sentence of a JSON report, and exits 1 when a tracked sentence has none.
 - JSON Schemas for the report and the delta are published on the documentation site, and every written report and delta names its schema under a top-level `$schema` key.
 - A scenario whose setup or teardown raised gets the new status `error` (⚠), with its own sidebar filter and the citation glyph ⚠️, and `pytest-given citations check` reports a cited one as it does a failure.
+- An error in the JSON report lists the further errors its test recorded in `further`, which the reports show below it; pytest records none, so the field is for recorders of other runners.
 
 ### Changed
 

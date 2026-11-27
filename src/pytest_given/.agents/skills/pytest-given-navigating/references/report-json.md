@@ -11,6 +11,7 @@
 - **`slug`** is what `#scenario=<slug>` in the HTML report addresses the scenario by, unique within the report.
 - **`status` is `passed`, `failed`, `error`, `skipped` or `xfailed`.** `error` means a fixture raised in setup or teardown, so the test reached no verdict; a failure in the test body is `failed`. A grouped scenario rolls its cases up: `failed`, then `error`, then `xfailed`, then `passed`, and `skipped` only when every case is.
 - **On a parametrized scenario, `error` is always `null`**, even when it failed. Its errors are in each case's `parameters.cases[].error`. A step has no status or error of its own.
+- **An `error` is the first error its test recorded; `error.further` lists the ones after it**, in order, for a runner with soft assertions. pytest writes none, so it is `[]` in a pytest report.
 - **`narration.text` keeps its `**`, `*` and `` ` `` markers as written**, in titles and steps alike, so strip them before you search for words. In a grouped scenario, the title and the steps hold the template (`the drink costs {price} euros`), not the first case's text.
 - **`tags[]` are report metadata, not pytest marks.**
 - **`story_ids` lists only the stories of `stories=`.** A scenario that pins a sentence of a story it doesn't name is missing from it. `pins` is `null` when nothing pins and `[]` when pinning turned matching off, on a scenario and a step alike.

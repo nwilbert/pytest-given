@@ -1099,3 +1099,24 @@ def test_a_source_line_below_one_is_refused_at_its_path():
 def test_report_from_dict_refuses_a_delta_json():
     with pytest.raises(PytestGivenError, match=r'pytest-given delta d.json'):
         report_from_dict({'metadata': {'kind': 'delta'}, 'scenarios': []}, 'd.json')
+
+
+def test_further_error_round_trips() -> None:
+    error = ErrorInfo(
+        message='first',
+        further=[ErrorInfo(message='second', error_tail='E   AssertionError')],
+    )
+    report = ReportData(
+        metadata=_meta(),
+        scenarios=[
+            Scenario(
+                id=NodeId('t.py::t'),
+                narration=Narration(text='t'),
+                module='t',
+                slug='t/t',
+                status='failed',
+                error=error,
+            )
+        ],
+    )
+    assert report_from_dict(report_to_dict(report)).scenarios[0].error == error

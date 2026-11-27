@@ -2,7 +2,7 @@
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json",
   "metadata": {
     "project": "pytest-given",
-    "timestamp": "2026-11-27T13:32:10.535923+00:00",
+    "timestamp": "2026-11-27T13:36:49.559665+00:00",
     "tools": [
       {
         "role": "language",
@@ -20,7 +20,7 @@
         "version": "0.6.0"
       }
     ],
-    "commit_sha": "42bfb546df2f704060e46b71405ca8400d867d49",
+    "commit_sha": "5414dd1f05e50c1c1b41726cee497de3d1560103",
     "title": "pytest-given Self-Report",
     "report_url": "https://nwilbert.github.io/pytest-given/dev/examples/self-report.html",
     "kind": "report",
@@ -51,7 +51,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 56,
+      "duration_ms": 57,
       "steps": [
         {
           "phase": "given",
@@ -514,7 +514,7 @@
       "slug": "cli/cli_glossary_only_renders_just_the_glossary",
       "tags": [],
       "status": "passed",
-      "duration_ms": 49,
+      "duration_ms": 50,
       "steps": [
         {
           "phase": "given",
@@ -1620,7 +1620,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 145,
+      "duration_ms": 146,
       "steps": [
         {
           "phase": "given",
@@ -1794,7 +1794,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 65,
+      "duration_ms": 64,
       "steps": [
         {
           "phase": "given",
@@ -1884,7 +1884,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 130,
+      "duration_ms": 131,
       "steps": [
         {
           "phase": "given",
@@ -2114,7 +2114,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 90,
+      "duration_ms": 89,
       "steps": [
         {
           "phase": "given",
@@ -2240,7 +2240,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 152,
+      "duration_ms": 151,
       "steps": [
         {
           "phase": "given",
@@ -2633,7 +2633,7 @@
       "slug": "plugin/a_scenario_reaches_the_report_with_its_tags_and_term_refs",
       "tags": [],
       "status": "passed",
-      "duration_ms": 27,
+      "duration_ms": 26,
       "steps": [
         {
           "phase": "given",
@@ -2893,7 +2893,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 40,
+      "duration_ms": 41,
       "steps": [
         {
           "phase": "given",
@@ -3155,7 +3155,7 @@
       "slug": "plugin/unannotated_test_not_in_report",
       "tags": [],
       "status": "passed",
-      "duration_ms": 22,
+      "duration_ms": 23,
       "steps": [
         {
           "phase": "given",
@@ -3260,7 +3260,7 @@
       "slug": "plugin/step_fixture_appears_as_given_step",
       "tags": [],
       "status": "passed",
-      "duration_ms": 23,
+      "duration_ms": 24,
       "steps": [
         {
           "phase": "given",
@@ -3385,7 +3385,7 @@
       "slug": "plugin/a_scenario_is_timed_from_past_its_step_fixture_setup",
       "tags": [],
       "status": "passed",
-      "duration_ms": 547,
+      "duration_ms": 549,
       "steps": [
         {
           "phase": "given",
@@ -3688,7 +3688,7 @@
         "spec/parameter-table-case-ids"
       ],
       "status": "passed",
-      "duration_ms": 54,
+      "duration_ms": 56,
       "steps": [
         {
           "phase": "given",
@@ -3872,7 +3872,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 15,
+      "duration_ms": 16,
       "steps": [
         {
           "phase": "given",
@@ -4048,7 +4048,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 14,
+      "duration_ms": 15,
       "steps": [
         {
           "phase": "given",
@@ -4192,7 +4192,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 7,
+      "duration_ms": 8,
       "steps": [
         {
           "phase": "given",
@@ -4262,7 +4262,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 15,
+      "duration_ms": 16,
       "steps": [
         {
           "phase": "given",
@@ -4381,7 +4381,7 @@
         "spec/language-neutral-schema"
       ],
       "status": "passed",
-      "duration_ms": 26,
+      "duration_ms": 25,
       "steps": [
         {
           "phase": "given",
@@ -4641,7 +4641,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 37,
+      "duration_ms": 35,
       "steps": [
         {
           "phase": "given",
@@ -4900,7 +4900,7 @@
         "spec/definition-refs"
       ],
       "status": "passed",
-      "duration_ms": 24,
+      "duration_ms": 26,
       "steps": [
         {
           "phase": "given",
@@ -5000,7 +5000,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 2491
+        "line": 2494
       },
       "story_ids": [],
       "pins": null
@@ -5027,7 +5027,7 @@
       "slug": "plugin/editor_source_link_resolves_against_the_rootdir",
       "tags": [],
       "status": "passed",
-      "duration_ms": 74,
+      "duration_ms": 75,
       "steps": [
         {
           "phase": "given",
@@ -5068,7 +5068,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 2625
+        "line": 2628
       },
       "story_ids": [],
       "pins": null
@@ -5226,7 +5226,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 2793
+        "line": 2796
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -5262,7 +5262,7 @@
       "slug": "plugin/a_declared_story_no_scenario_covers_appears",
       "tags": [],
       "status": "passed",
-      "duration_ms": 23,
+      "duration_ms": 24,
       "steps": [
         {
           "phase": "given",
@@ -5354,7 +5354,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 2865
+        "line": 2868
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -5394,7 +5394,7 @@
       "slug": "plugin/a_pinned_scenario_still_counts_its_step_pins",
       "tags": [],
       "status": "passed",
-      "duration_ms": 25,
+      "duration_ms": 24,
       "steps": [
         {
           "phase": "given",
@@ -5489,7 +5489,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 2903
+        "line": 2906
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -5634,7 +5634,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 2949
+        "line": 2952
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -5772,7 +5772,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 2990
+        "line": 2993
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -5815,7 +5815,7 @@
       "slug": "plugin/a_pin_on_a_given_annotation_pins_its_step",
       "tags": [],
       "status": "passed",
-      "duration_ms": 23,
+      "duration_ms": 24,
       "steps": [
         {
           "phase": "given",
@@ -5911,7 +5911,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3052
+        "line": 3055
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -5954,7 +5954,7 @@
       "slug": "plugin/a_given_annotation_retells_the_step_fixture_pins",
       "tags": [],
       "status": "passed",
-      "duration_ms": 71,
+      "duration_ms": 69,
       "steps": [
         {
           "phase": "given",
@@ -6150,7 +6150,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3092
+        "line": 3095
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -6259,7 +6259,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3255
+        "line": 3258
       },
       "story_ids": [],
       "pins": null
@@ -6377,7 +6377,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3362
+        "line": 3365
       },
       "story_ids": [],
       "pins": null
@@ -6481,7 +6481,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3393
+        "line": 3396
       },
       "story_ids": [],
       "pins": null
@@ -6585,7 +6585,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3429
+        "line": 3432
       },
       "story_ids": [],
       "pins": null
@@ -6626,7 +6626,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 80,
+      "duration_ms": 81,
       "steps": [
         {
           "phase": "given",
@@ -6721,7 +6721,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3685
+        "line": 3688
       },
       "story_ids": [],
       "pins": null
@@ -6751,7 +6751,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 74,
+      "duration_ms": 76,
       "steps": [
         {
           "phase": "given",
@@ -6891,7 +6891,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3727
+        "line": 3730
       },
       "story_ids": [],
       "pins": null
@@ -6984,7 +6984,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3845
+        "line": 3848
       },
       "story_ids": [],
       "pins": null
@@ -7011,7 +7011,7 @@
       "slug": "plugin/given_md_prints_fenced_block",
       "tags": [],
       "status": "passed",
-      "duration_ms": 25,
+      "duration_ms": 23,
       "steps": [
         {
           "phase": "given",
@@ -7060,7 +7060,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3858
+        "line": 3861
       },
       "story_ids": [],
       "pins": null
@@ -7089,7 +7089,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 111,
+      "duration_ms": 110,
       "steps": [
         {
           "phase": "given",
@@ -7235,7 +7235,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3881
+        "line": 3884
       },
       "story_ids": [],
       "pins": null
@@ -7269,7 +7269,7 @@
       "slug": "plugin/given_md_lines_ini_drops_the_anchor_line",
       "tags": [],
       "status": "passed",
-      "duration_ms": 22,
+      "duration_ms": 24,
       "steps": [
         {
           "phase": "given",
@@ -7321,7 +7321,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3953
+        "line": 3956
       },
       "story_ids": [],
       "pins": null
@@ -7355,7 +7355,7 @@
       "slug": "plugin/given_md_source_shows_the_test_function",
       "tags": [],
       "status": "passed",
-      "duration_ms": 23,
+      "duration_ms": 25,
       "steps": [
         {
           "phase": "given",
@@ -7421,7 +7421,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3990
+        "line": 3993
       },
       "story_ids": [],
       "pins": null
@@ -7445,7 +7445,7 @@
       "slug": "plugin/given_html_alone_writes_no_json",
       "tags": [],
       "status": "passed",
-      "duration_ms": 105,
+      "duration_ms": 107,
       "steps": [
         {
           "phase": "given",
@@ -7505,7 +7505,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4022
+        "line": 4025
       },
       "story_ids": [],
       "pins": null
@@ -7591,7 +7591,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4042
+        "line": 4045
       },
       "story_ids": [],
       "pins": null
@@ -7618,7 +7618,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 14,
+      "duration_ms": 15,
       "steps": [
         {
           "phase": "given",
@@ -7676,7 +7676,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4075
+        "line": 4078
       },
       "story_ids": [],
       "pins": null
@@ -7703,7 +7703,7 @@
       "slug": "plugin/given_title_cli_flag_names_the_report",
       "tags": [],
       "status": "passed",
-      "duration_ms": 24,
+      "duration_ms": 23,
       "steps": [
         {
           "phase": "given",
@@ -7774,7 +7774,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4107
+        "line": 4110
       },
       "story_ids": [],
       "pins": null
@@ -7876,7 +7876,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4246
+        "line": 4249
       },
       "story_ids": [],
       "pins": null
@@ -7903,7 +7903,7 @@
       "slug": "plugin/md_on_stdout_is_utf8_on_a_codepage_console",
       "tags": [],
       "status": "passed",
-      "duration_ms": 298,
+      "duration_ms": 294,
       "steps": [
         {
           "phase": "given",
@@ -7955,7 +7955,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4294
+        "line": 4297
       },
       "story_ids": [],
       "pins": null
@@ -8047,7 +8047,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4311
+        "line": 4314
       },
       "story_ids": [],
       "pins": null
@@ -8094,7 +8094,7 @@
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 25,
+      "duration_ms": 26,
       "steps": [
         {
           "phase": "given",
@@ -8215,7 +8215,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4364
+        "line": 4367
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -8254,7 +8254,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 15,
+      "duration_ms": 16,
       "steps": [
         {
           "phase": "given",
@@ -8301,7 +8301,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4452
+        "line": 4455
       },
       "story_ids": [],
       "pins": null
@@ -8422,7 +8422,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4502
+        "line": 4505
       },
       "story_ids": [],
       "pins": null
@@ -8581,7 +8581,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4587
+        "line": 4590
       },
       "story_ids": [],
       "pins": null
@@ -8625,7 +8625,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 32,
+      "duration_ms": 33,
       "steps": [
         {
           "phase": "given",
@@ -8734,7 +8734,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4622
+        "line": 4625
       },
       "story_ids": [],
       "pins": null
@@ -8764,7 +8764,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 15,
+      "duration_ms": 16,
       "steps": [
         {
           "phase": "given",
@@ -8844,7 +8844,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4679
+        "line": 4682
       },
       "story_ids": [],
       "pins": null
@@ -8892,7 +8892,7 @@
       "slug": "plugin_file_glossary/file_glossary_kinds_resolved_in_report",
       "tags": [],
       "status": "passed",
-      "duration_ms": 302,
+      "duration_ms": 300,
       "steps": [
         {
           "phase": "given",
@@ -9066,7 +9066,7 @@
         "spec/glossary-sections"
       ],
       "status": "passed",
-      "duration_ms": 358,
+      "duration_ms": 351,
       "steps": [
         {
           "phase": "given",
@@ -9254,7 +9254,7 @@
       "slug": "plugin_lint/disabled_by_default_records_no_sources_and_reports_nothing",
       "tags": [],
       "status": "passed",
-      "duration_ms": 19,
+      "duration_ms": 15,
       "steps": [
         {
           "phase": "given",
@@ -9354,7 +9354,7 @@
       "slug": "plugin_lint/enabled_error_finding_fails_the_run",
       "tags": [],
       "status": "passed",
-      "duration_ms": 18,
+      "duration_ms": 14,
       "steps": [
         {
           "phase": "given",
@@ -9457,7 +9457,7 @@
       "slug": "plugin_lint/enabled_clean_suite_exits_zero_and_captures_sources",
       "tags": [],
       "status": "passed",
-      "duration_ms": 15,
+      "duration_ms": 14,
       "steps": [
         {
           "phase": "given",
@@ -9702,7 +9702,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 62,
+      "duration_ms": 60,
       "steps": [
         {
           "phase": "given",
@@ -9935,7 +9935,7 @@
       "slug": "plugin_lint/the_flag_overrides_the_ini_in_both_directions",
       "tags": [],
       "status": "passed",
-      "duration_ms": 28,
+      "duration_ms": 27,
       "steps": [
         {
           "phase": "given",
@@ -10141,7 +10141,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 75,
+      "duration_ms": 73,
       "steps": [
         {
           "phase": "given",
@@ -10229,7 +10229,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 47,
+      "duration_ms": 42,
       "steps": [
         {
           "phase": "given",
@@ -10375,7 +10375,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 32,
+      "duration_ms": 25,
       "steps": [
         {
           "phase": "given",
@@ -10523,7 +10523,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 463,
+      "duration_ms": 431,
       "steps": [
         {
           "phase": "given",
@@ -22338,7 +22338,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 0,
       "steps": [
         {
           "phase": "given",
@@ -23597,7 +23597,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 0,
       "steps": [
         {
           "phase": "given",
@@ -24256,7 +24256,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 0,
       "steps": [
         {
           "phase": "given",
@@ -24382,7 +24382,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 0,
       "steps": [
         {
           "phase": "given",
@@ -24696,7 +24696,7 @@
         "spec/citations-list"
       ],
       "status": "passed",
-      "duration_ms": 2,
+      "duration_ms": 0,
       "steps": [
         {
           "phase": "given",
@@ -25931,7 +25931,7 @@
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 4,
+      "duration_ms": 3,
       "steps": [
         {
           "phase": "given",
@@ -26131,7 +26131,7 @@
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 5,
+      "duration_ms": 4,
       "steps": [
         {
           "phase": "given",
@@ -26473,7 +26473,7 @@
         "spec/term-citations"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 0,
       "steps": [
         {
           "phase": "given",
@@ -26918,7 +26918,7 @@
         "spec/term-citations"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 0,
       "steps": [
         {
           "phase": "given",
@@ -28505,7 +28505,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 0,
       "steps": [
         {
           "phase": "given",
@@ -39291,7 +39291,7 @@
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 78,
+      "duration_ms": 72,
       "steps": [
         {
           "phase": "given",
@@ -39424,7 +39424,7 @@
       "slug": "html_renderer/a_report_without_scenarios_opens_on_its_glossary",
       "tags": [],
       "status": "passed",
-      "duration_ms": 51,
+      "duration_ms": 46,
       "steps": [
         {
           "phase": "given",
@@ -40566,7 +40566,7 @@
           "attachments": [
             {
               "label": "Error record",
-              "content": "{\n  \"message\": \"ValueError: not sold out\\nassert 1 == 0\",\n  \"frames\": [\n    {\n      \"path\": \"/x/_pytest/runner.py\",\n      \"lineno\": 1,\n      \"func\": \"run\",\n      \"code\": \"\",\n      \"is_internal\": true\n    },\n    {\n      \"path\": \"/x/tests/test_shop.py\",\n      \"lineno\": 88,\n      \"func\": \"test_sold_out\",\n      \"code\": \"buy(m)\",\n      \"is_internal\": false\n    }\n  ],\n  \"error_tail\": null,\n  \"causes\": []\n}",
+              "content": "{\n  \"message\": \"ValueError: not sold out\\nassert 1 == 0\",\n  \"frames\": [\n    {\n      \"path\": \"/x/_pytest/runner.py\",\n      \"lineno\": 1,\n      \"func\": \"run\",\n      \"code\": \"\",\n      \"is_internal\": true\n    },\n    {\n      \"path\": \"/x/tests/test_shop.py\",\n      \"lineno\": 88,\n      \"func\": \"test_sold_out\",\n      \"code\": \"buy(m)\",\n      \"is_internal\": false\n    }\n  ],\n  \"error_tail\": null,\n  \"causes\": [],\n  \"further\": []\n}",
               "content_type": "json"
             }
           ],
@@ -40932,7 +40932,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/report/test_md_renderer.py",
-        "line": 1292
+        "line": 1313
       },
       "story_ids": [],
       "pins": null
@@ -41024,7 +41024,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/report/test_md_renderer.py",
-        "line": 1330
+        "line": 1351
       },
       "story_ids": [],
       "pins": null
@@ -41142,7 +41142,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/report/test_md_renderer.py",
-        "line": 1403
+        "line": 1424
       },
       "story_ids": [],
       "pins": null

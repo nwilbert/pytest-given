@@ -519,6 +519,14 @@ class ErrorInfo:
     error_tail: str | None = None
     # Root cause first, the order pytest prints them in above `frames`.
     causes: list[ErrorCause] = field(default_factory=list)
+    further: Annotated[
+        list[ErrorInfo],
+        SchemaDoc(
+            'The errors the same test recorded after this one, in order, each '
+            'with an empty `further`: a soft assertion in another runner, or an '
+            'exception that carries several failures. pytest records none.'
+        ),
+    ] = field(default_factory=list)
 
 
 @dataclass

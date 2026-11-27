@@ -2,7 +2,7 @@
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json",
   "metadata": {
     "project": "pytest-given",
-    "timestamp": "2026-11-27T13:22:42.174191+00:00",
+    "timestamp": "2026-11-27T13:35:43.473994+00:00",
     "tools": [
       {
         "role": "language",
@@ -20,7 +20,7 @@
         "version": "0.6.0"
       }
     ],
-    "commit_sha": "bc8d41ecdc88bbc535df1aba9d6d17b09fc639a0",
+    "commit_sha": "5414dd1f05e50c1c1b41726cee497de3d1560103",
     "title": "Coffee Shop Example",
     "report_url": "https://nwilbert.github.io/pytest-given/dev/examples/coffeeshop.html",
     "kind": "report",
@@ -236,7 +236,7 @@
         "pricing"
       ],
       "status": "xfailed",
-      "duration_ms": 52,
+      "duration_ms": 51,
       "steps": [
         {
           "phase": "given",
@@ -446,7 +446,8 @@
                 }
               ],
               "error_tail": "E   assert False == True",
-              "causes": []
+              "causes": [],
+              "further": []
             },
             "custom_id": true
           }
@@ -1620,7 +1621,7 @@
       "slug": "coffeeshop/failing",
       "tags": [],
       "status": "failed",
-      "duration_ms": 35,
+      "duration_ms": 34,
       "steps": [
         {
           "phase": "given",
@@ -1742,7 +1743,8 @@
           }
         ],
         "error_tail": "E   assert 10 == 20",
-        "causes": []
+        "causes": [],
+        "further": []
       },
       "reason": null,
       "source": {
@@ -1788,7 +1790,7 @@
         "loyalty"
       ],
       "status": "xfailed",
-      "duration_ms": 36,
+      "duration_ms": 35,
       "steps": [
         {
           "phase": "given",
@@ -1928,7 +1930,8 @@
           }
         ],
         "error_tail": "E   NotImplementedError: the machine does not read loyalty cards yet",
-        "causes": []
+        "causes": [],
+        "further": []
       },
       "reason": "loyalty cards not implemented yet",
       "source": {

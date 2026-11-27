@@ -165,6 +165,10 @@
       {%- endfor -%}
       {{ render_frames(error.frames, error.error_tail) }}
     </div>
+    {#- Each further error the test recorded, in order, as a block of its own. -#}
+    {%- for further in error.further -%}
+      {{ render_error(further, status) }}
+    {%- endfor -%}
   {%- endmacro -%}
 
   {%- macro render_frames(frames, tail) -%}

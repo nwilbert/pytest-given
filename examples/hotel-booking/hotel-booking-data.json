@@ -2,7 +2,7 @@
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json",
   "metadata": {
     "project": "pytest-given",
-    "timestamp": "2026-11-27T11:48:48.457041+00:00",
+    "timestamp": "2026-11-27T13:35:44.278332+00:00",
     "tools": [
       {
         "role": "language",
@@ -20,7 +20,7 @@
         "version": "0.6.0"
       }
     ],
-    "commit_sha": "ca45adcd86f05a300db81b04039b5971e168df8c",
+    "commit_sha": "5414dd1f05e50c1c1b41726cee497de3d1560103",
     "title": "Hotel Booking Example",
     "report_url": "https://nwilbert.github.io/pytest-given/dev/examples/hotel-booking.html",
     "kind": "report",
@@ -785,7 +785,8 @@
                 }
               ],
               "error_tail": "E   AssertionError: assert 'unsupported payment method' == 'partial balance'\nE     \nE     - partial balance\nE     + unsupported payment method",
-              "causes": []
+              "causes": [],
+              "further": []
             },
             "custom_id": false
           }
@@ -1083,7 +1084,8 @@
           }
         ],
         "error_tail": "E   NotImplementedError: rebooking a cancelled booking is not supported yet",
-        "causes": []
+        "causes": [],
+        "further": []
       },
       "reason": "rebooking is not implemented yet",
       "source": {

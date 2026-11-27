@@ -1111,6 +1111,27 @@ def test_every_other_text_is_literal() -> None:
     assert '> t.py:3 in \\<module>' in md
 
 
+def test_further_errors_follow_the_first() -> None:
+    """A soft assertion in another runner records several errors for one
+    test; the first stays the scenario's error, the rest follow in order."""
+    scn = Scenario(
+        id='tests/t.py::test_soft',
+        narration=Narration(text='Soft checks'),
+        module='tests/t.py',
+        status='failed',
+        steps=[Step(phase='then', narration=Narration(text='it checks'))],
+        error=ErrorInfo(
+            message='first miss',
+            further=[ErrorInfo(message='second miss'), ErrorInfo(message='third miss')],
+        ),
+    )
+    md = render_md(_report(scn))
+    first, second, third = (
+        md.index(f'> {n} miss') for n in ('first', 'second', 'third')
+    )
+    assert first < second < third
+
+
 def test_a_parameter_table_writes_its_names_and_values_literally() -> None:
     scn = Scenario(
         id='tests/t.py::test_x',

@@ -347,9 +347,18 @@ def _attachment_lines(attachment: StepAttachment, indent: str) -> list[str]:
 
 def _error_lines(error: ErrorInfo, prefix: str = '') -> list[str]:
     """A failure as blockquote lines: its first message line, then the
-    innermost non-internal frame. `prefix` is the full leading indent, so a
-    case's block can sit under a table bullet and a scenario's at the margin.
+    innermost non-internal frame, then each further error the same way. `prefix`
+    is the full leading indent, so a case's block can sit under a table bullet
+    and a scenario's at the margin.
     """
+    lines = _one_error_lines(error, prefix)
+    for further in error.further:
+        lines.append(f'{prefix}>')
+        lines.extend(_one_error_lines(further, prefix))
+    return lines
+
+
+def _one_error_lines(error: ErrorInfo, prefix: str) -> list[str]:
     lines = []
     first = error.message.splitlines()[0] if error.message else ''
     if first:

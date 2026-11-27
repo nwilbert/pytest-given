@@ -178,7 +178,12 @@ def every_field_populated() -> ReportData:
                 )
             ],
         ),
-        error=ErrorInfo(message='boom', frames=[], error_tail=None),
+        error=ErrorInfo(
+            message='boom',
+            frames=[],
+            error_tail=None,
+            further=[ErrorInfo(message='and another')],
+        ),
         reason=None,
         source=SourceLocation(relpath='t.py', line=5),
         story_ids=(StoryId('booking'),),
