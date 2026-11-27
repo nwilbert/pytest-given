@@ -332,18 +332,16 @@
     "DeltaMetadata": {
       "additionalProperties": false,
       "properties": {
-        "before": {
-          "$ref": "#/$defs/DeltaSide"
-        },
-        "after": {
-          "$ref": "#/$defs/DeltaSide"
-        },
-        "plugin_version": {
-          "type": "string"
-        },
         "timestamp": {
           "format": "date-time",
           "type": "string"
+        },
+        "tools": {
+          "description": "The pytest-given that built the delta, as its builder.",
+          "items": {
+            "$ref": "#/$defs/Tool"
+          },
+          "type": "array"
         },
         "title": {
           "anyOf": [
@@ -356,6 +354,12 @@
           ],
           "default": null
         },
+        "before": {
+          "$ref": "#/$defs/DeltaSide"
+        },
+        "after": {
+          "$ref": "#/$defs/DeltaSide"
+        },
         "kind": {
           "const": "delta",
           "default": "delta",
@@ -367,11 +371,11 @@
         }
       },
       "required": [
+        "timestamp",
+        "tools",
+        "title",
         "before",
         "after",
-        "plugin_version",
-        "timestamp",
-        "title",
         "kind",
         "schema_version"
       ],
@@ -756,11 +760,12 @@
           "format": "date-time",
           "type": "string"
         },
-        "pytest_version": {
-          "type": "string"
-        },
-        "plugin_version": {
-          "type": "string"
+        "tools": {
+          "description": "The language, the runner and the recorder, each once. pytest-given is the recorder on a pytest run, and otherwise the builder, last.",
+          "items": {
+            "$ref": "#/$defs/Tool"
+          },
+          "type": "array"
         },
         "commit_sha": {
           "anyOf": [
@@ -809,8 +814,7 @@
       "required": [
         "project",
         "timestamp",
-        "pytest_version",
-        "plugin_version",
+        "tools",
         "commit_sha",
         "title",
         "report_url",
@@ -1660,6 +1664,35 @@
         "text"
       ],
       "type": "object"
+    },
+    "Tool": {
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "$ref": "#/$defs/ToolRole"
+        },
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "name",
+        "version"
+      ],
+      "type": "object"
+    },
+    "ToolRole": {
+      "enum": [
+        "language",
+        "runner",
+        "recorder",
+        "builder"
+      ],
+      "type": "string"
     },
     "TracebackFrame": {
       "additionalProperties": false,

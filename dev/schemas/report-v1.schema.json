@@ -288,11 +288,12 @@
           "format": "date-time",
           "type": "string"
         },
-        "pytest_version": {
-          "type": "string"
-        },
-        "plugin_version": {
-          "type": "string"
+        "tools": {
+          "description": "The language, the runner and the recorder, each once. pytest-given is the recorder on a pytest run, and otherwise the builder, last.",
+          "items": {
+            "$ref": "#/$defs/Tool"
+          },
+          "type": "array"
         },
         "commit_sha": {
           "anyOf": [
@@ -341,8 +342,7 @@
       "required": [
         "project",
         "timestamp",
-        "pytest_version",
-        "plugin_version",
+        "tools",
         "commit_sha",
         "title",
         "report_url",
@@ -903,6 +903,35 @@
         "actor",
         "object",
         "activity"
+      ],
+      "type": "string"
+    },
+    "Tool": {
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "$ref": "#/$defs/ToolRole"
+        },
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "name",
+        "version"
+      ],
+      "type": "object"
+    },
+    "ToolRole": {
+      "enum": [
+        "language",
+        "runner",
+        "recorder",
+        "builder"
       ],
       "type": "string"
     },

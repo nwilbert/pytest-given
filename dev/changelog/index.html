@@ -1293,6 +1293,7 @@
 <li><strong>Breaking.</strong> The JSON report has no top-level <code>coverage</code> section. Read story coverage from <code>pytest-given coverage report.json</code> instead.</li>
 <li><strong>Breaking.</strong> A scenario's <code>skip_reason</code> and <code>xfail_reason</code> in the JSON report are now one <code>reason</code>, which its <code>status</code> says is a skip's or an expected failure's. A script must read <code>.reason</code> instead.</li>
 <li><strong>Breaking.</strong> A story clause's parts in the JSON report are now the narration's literal and term ref parts, so a bare word reads <code>.value</code> instead of <code>.text</code>.</li>
+<li><strong>Breaking.</strong> The JSON report's <code>metadata.pytest_version</code> and <code>metadata.plugin_version</code> are now one <code>metadata.tools</code> list, naming the language, the runner and the recorder with their roles and versions. A script reads the pytest version as <code>.metadata.tools[] | select(.role == "runner") | .version</code>, and pytest-given's with <code>.role == "recorder"</code>.</li>
 <li>The HTML report's browser tab and the Markdown report's heading show only the report's title, without "pytest-given".</li>
 <li><code>pytest-given report</code> now removes the previous output when its input can't be read, as it already did when rendering failed.</li>
 <li>The <code>pytest-given-authoring</code> skill asks for attachment content that is the same on every run.</li>
