@@ -116,18 +116,18 @@ and this design's choice speaks for it.
 ```
  Node.js test project                                         optional, needs Python
 ┌──────────────────────────────────────────────────────┐
-│ @given/core       steps, the tag, source reading,    │
+│ @given-js/core       steps, the tag, source reading,    │
 │                   recorder, grouping, glossary,      │      pytest-given report  → HTML / MD
 │                   kind inference, slugs, report      │─────▶ pytest-given delta
 │                   writer, glossary generator         │ JSON  pytest-given citations
-│ @given/vitest     scenario, setup file, reporter,    │       pytest-given coverage
+│ @given-js/vitest     scenario, setup file, reporter,    │       pytest-given coverage
 │                   Vite plugin                        │
-│ @given/playwright scenario, fixture, reporter        │
-│ @given/jest       scenario, setup, reporter          │
+│ @given-js/playwright scenario, fixture, reporter        │
+│ @given-js/jest       scenario, setup, reporter          │
 └──────────────────────────────────────────────────────┘
 ```
 
-Package names are working names (see [Open questions](#open-questions)). `@given/core` depends on
+The packages live under the `@given-js` scope, and the project is Given.js. `@given-js/core` depends on
 no test runner. Each adapter depends on Core and has its runner as a peer dependency, and
 re-exports Core's authoring API, so a test file imports from one package. All packages are ESM,
 with TypeScript declarations.
@@ -142,7 +142,7 @@ kind inference, unique slugs, then the JSON.
 
 ```ts
 import { describe, beforeEach, expect } from 'vitest';
-import { scenario, named, Given, When, Then, attach } from '@given/vitest';
+import { scenario, named, Given, When, Then, attach } from '@given-js/vitest';
 import { CoffeeMachine } from '../src/coffee';
 
 describe('Coffee machine', () => {
@@ -237,7 +237,7 @@ the next sibling step opens, which raises `GivenError` and fails the test. types
 `no-floating-promises` reports it earlier, where a project uses it.
 
 **They are capitalized** because a module that exports `then` turns its namespace object into a
-thenable: `await import('@given/vitest')` and Vitest's `importOriginal` in a `vi.mock` factory
+thenable: `await import('@given-js/vitest')` and Vitest's `importOriginal` in a `vi.mock` factory
 would call it. cucumber-js capitalizes them for the same reason, as do C# and Kotlin.
 
 **The callback is the only shape.** TypeScript's `using` declaration looks like the .NET and JVM
@@ -417,7 +417,7 @@ Calling a helper of another phase inside an open step raises, as in Python.
 ```ts
 // vitest.config.ts
 import { defineConfig } from 'vitest/config';
-import { given } from '@given/vitest/plugin';
+import { given } from '@given-js/vitest/plugin';
 
 export default defineConfig({
   plugins: [
@@ -444,7 +444,8 @@ export const Pg = {
 
 So `Pg.Guest` and `Pg['Markdown glossary']` autocomplete, show the definition on hover, and a
 misspelled term is a type error. Since no name is transformed, two terms cannot collide, which the
-other platforms report as `GIVEN020`. Committing the module lets `tsc` check a project without
+other platforms report as `GIVEN020`. A `module` path ending in `.js` gets JavaScript with a
+`.d.ts` beside it, so an editor still autocompletes in a JavaScript project. Committing the module lets `tsc` check a project without
 running the generator.
 
 **The reporter builds the report's glossary** from the same file: it parses the table with
@@ -491,7 +492,7 @@ which the adapter sets before each test's hooks and clears after its teardown:
 
 - **Vitest**: the Vite plugin adds a setup file whose `beforeEach` runs before the file's own and
   takes `ctx.task`. `scenario` stored the scenario's metadata in the task's `meta` at definition.
-- **Playwright**: `@given/playwright` exports `test`, Playwright's `test` extended with an
+- **Playwright**: `@given-js/playwright` exports `test`, Playwright's `test` extended with an
   automatic fixture that takes `testInfo`. A suite imports `scenario` and `test` from it.
 - **Jest**: a `setupFilesAfterEnv` file whose `beforeEach` reads `expect.getState()`.
 
@@ -593,7 +594,7 @@ The recorder builds `ErrorInfo` from the error the runner reports:
   a recorder may parse its own runner's output. Paths are relative to the project root, and `code`
   is the source line.
 - **`is_internal`** is true for frames under `node_modules`, in `node:` modules, and in the
-  `@given` packages.
+  `@given-js` packages.
 - **`message`** is the error's `message`, without its name.
 - **`error_tail`** is `Name: message`, as V8 prints it, then the runner's diff of expected and
   actual values, so the diff shows below the frames rather than as the headline.
@@ -653,7 +654,7 @@ plugins: [given({ output: 'reports/given', formats: ['html'] })]
 
 ```ts
 // playwright.config.ts
-reporter: [['list'], ['@given/playwright/reporter', { output: 'reports/given' }]],
+reporter: [['list'], ['@given-js/playwright/reporter', { output: 'reports/given' }]],
 ```
 
 Outputs are opt-in, as with pytest-given: without an `output` option or the `GIVEN_OUTPUT`
@@ -686,7 +687,7 @@ non-goal. Nothing else in pytest-given changes for this design.
 
 ## Repository and testing
 
-The TypeScript code lives in a repository of its own, a pnpm workspace with one package per box of
+The TypeScript code lives in a repository of its own, `given-js`, a pnpm workspace with one package per box of
 the [Architecture](#architecture). Its CI runs on Node.js 22 and the current release, against each
 supported runner version. This spec moves there when the repository is created.
 
@@ -708,7 +709,7 @@ supported runner version. This spec moves there when the repository is created.
   reports with the committed ones.
 - **Self-report.** The TypeScript packages' own tests are narrated with them.
 
-`@given/core` ships a TypeScript companion to pytest-given's authoring skill, restating the
+`@given-js/core` ships a TypeScript companion to pytest-given's authoring skill, restating the
 narration rules with the TypeScript spellings, and `npx given skills install` installs it.
 
 ## Phases
@@ -764,8 +765,6 @@ narration rules with the TypeScript spellings, and `npx given skills install` in
 
 ## Open questions
 
-- **The name.** The npm scope, the package names and the repository's name need to say "the
-  TypeScript side of pytest-given". `@given` is a placeholder.
 - **Concurrent tests.** A body that receives the test context could bind its steps to it, as
   Vitest asks of `expect` in concurrent tests. Worth it only if users ask.
 - **Array rows.** `scenario.each` could read column names from the body's parameter list, as the
