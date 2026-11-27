@@ -446,8 +446,12 @@ other platforms report as `GIVEN020`. A `module` path ending in `.js` gets JavaS
 lets `tsc` check a project without running the generator.
 
 **The reporter builds the report's glossary** from the same file: it parses the table with
-markdown-it, of which Python's markdown-it-py is a port, derives each term's ID by pytest-given's
-rule, resolves every term ref and definition ref, and infers kinds from the stories. A term that a
+markdown-it, of which Python's markdown-it-py is a port, derives each term's ID, resolves every
+term ref and definition ref, and infers kinds from the stories. A term's ID is pytest-given's
+`derived_id` of its name: lowercased, each run of characters other than ASCII letters and digits
+folded to one `-`, and trimmed of `-` at both ends, so `Markdown glossary` is `markdown-glossary`.
+A name with no ASCII letter or digit has no ID and fails the run. Unlike a slug, which keeps the
+letters of every script, an ID keeps ASCII only. A term that a
 stale generated module still names but the glossary no longer has raises in the step that refers
 to it, as `g['…']` does for an unknown term under pytest. The ID rule matters beyond the report:
 a citation's `#view=glossary&term=<id>` must name the same term in a pytest report and a
@@ -611,6 +615,20 @@ with the `typescript` package's version where one is installed, `JavaScript` wit
 edition the runtime supports), the runtime (`Node.js` and its version), the runner (`vitest` and
 its version) and the recorder (the adapter package and its version). It names no `builder`, since the recorder built the report.
 
+The rest of `metadata` follows the pytest recorder's:
+
+- **`project`** is the `name` in the project root's `package.json`, or the root directory's name
+  where it has none. It also fills `{project}` in a source-link template.
+- **`commit_sha`** comes from the CI variables pytest-given reads (`GITHUB_SHA`, `CI_COMMIT_SHA`,
+  `BUILDKITE_COMMIT`), then `git rev-parse HEAD`, and is `null` outside a Git checkout. It fills
+  `{sha}`, so `pytest-given report --source-link github` links each scenario to its line at the
+  commit that ran it.
+- **`title`** and **`report_url`** come from the adapter's `title` and `reportUrl` options, as from
+  `--given-title` and `--given-report-url`.
+
+Each scenario's `source` is its `scenario` call, relative to the project root, which is all a
+source link needs.
+
 The packages document the lowest `pytest-given` that reads the reports they write. A release that
 writes a v1 addition raises it. The schema's versioning across recorders is the schema spec's
 [Other languages](../2026-11-22-language-neutral-schema-design.md#other-languages).
@@ -674,8 +692,19 @@ release, against each supported Vitest version. This spec moves there when the r
   reports with the committed ones.
 - **Self-report.** The TypeScript packages' own tests are narrated with them.
 
-`@given-js/core` ships a TypeScript companion to pytest-given's authoring skill, restating the
-narration rules with the TypeScript spellings, and `npx given skills install` installs it.
+**Skills.** pytest-given's skills say `pytest` and Python spellings throughout, so Given.js ships
+its own, installed by `npx given skills install`:
+
+- **Authoring** restates the narration rules with the TypeScript spellings: tagged templates,
+  `scenario.each`, phrases, `fmt`, `literal`, `Pg`.
+- **Reviewing** keeps pytest-given's rubrics for judging step text against step bodies and drops
+  its tooling. It has no lint to run until the [narration lint](2026-11-27-typescript-lint-design.md)
+  lands, and no source view to read beside the narration: pytest-given's `--given-md-source` reads a
+  Python test function and exists only in the plugin, so a reviewer opens the test file at each
+  scenario's `source`.
+
+pytest-given's navigating, citing and delta skills work on any report JSON. Given.js's skills say
+how to write one (`output`) and then point to them.
 
 ## Phases
 
@@ -687,7 +716,7 @@ narration rules with the TypeScript spellings, and `npx given skills install` in
    glossary.
 3. **Domain model.** The glossary generator, code glossaries, kind inference, stories and pins,
    shared steps.
-4. **Shards and the skill.** Merged shards, the authoring skill.
+4. **Shards and the skills.** Merged shards, the authoring and reviewing skills.
 
 ## Spikes
 
