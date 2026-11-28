@@ -259,18 +259,19 @@ def _case_attachment_blocks(
 
 
 def _case_key(table: ParameterTable, case: ParameterCase, row: int) -> str:
-    """A case's parametrize values, joined — how a note below the table names
-    the row it belongs to when no id does.
+    """A case's parametrize values as the table prints them, joined — how a
+    note below the table names the row it belongs to when no id does.
 
-    A value too long to inline is left out: the key points into the table, and
-    a document in it would repeat the table instead. With none left, the row
-    number names the row.
+    A blank value, or one too long to inline, is left out: the key points into
+    the table, and a document in it would repeat the table instead. With none
+    left, the row number names the row.
     """
-    key = ', '.join(
-        _cell(value)
+    printed = [
+        print_cell(value)
         for column, value in table.cells(case)
-        if column.kind == 'param' and _fits_inline(str(value))
-    )
+        if column.kind == 'param' and not isinstance(value, Attachment)
+    ]
+    key = ', '.join(_text(text) for text in printed if text and _fits_inline(text))
     return key or f'row {row}'
 
 

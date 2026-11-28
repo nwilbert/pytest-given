@@ -1158,6 +1158,35 @@ def test_a_parameter_table_writes_its_names_and_values_literally() -> None:
     assert '- **\\*\\*v\\*\\*** — failed:' in md
 
 
+def test_a_note_names_its_row_by_its_values_as_the_table_prints_them() -> None:
+    scn = Scenario(
+        id='tests/t.py::test_x',
+        narration=Narration(text='X'),
+        suite=['tests/t.py'],
+        status='failed',
+        steps=[Step(phase='when', narration=Narration(text='act'))],
+        parameters=ParameterTable(
+            columns=[
+                ParameterColumn(id='iced', name='iced', kind='param'),
+                ParameterColumn(id='milk', name='milk', kind='param'),
+                ParameterColumn(id='size', name='size', kind='param'),
+            ],
+            cases=[
+                ParameterCase(
+                    id=CaseId('True-None-200'),
+                    node_id=NodeId('t.py::test_x[True-None-200]'),
+                    values=[True, None, '200'],
+                    status='failed',
+                    error=ErrorInfo(message='boom', frames=[]),
+                )
+            ],
+        ),
+    )
+    md = render_md(_report(scn))
+    assert '| true |  | 200 |' in md
+    assert '- **true, 200** — failed:' in md
+
+
 @pytest.mark.parametrize(
     'message',
     [
