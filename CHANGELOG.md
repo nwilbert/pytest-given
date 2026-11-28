@@ -56,7 +56,7 @@ The [self-report delta](https://nwilbert.github.io/pytest-given/latest/deltas/0.
 
 ## [0.6.0] - 2026-11-21
 
-The [self-report delta](https://nwilbert.github.io/pytest-given/dev/deltas/0.6.0.html) lists the scenarios and glossary terms this release added, removed or changed.
+The [self-report delta](https://nwilbert.github.io/pytest-given/latest/deltas/0.6.0.html) lists the scenarios and glossary terms this release added, removed or changed.
 
 ### Added
 

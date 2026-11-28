@@ -2,7 +2,7 @@
 
 A **delta report** shows what a release changed about what the system does. It lists the scenarios and glossary terms added, removed or changed between two JSON reports, the *before* and the *after*. A changed scenario shows what changed inside it, down to the word.
 
-The [example delta](examples/delta.html){ target=_blank } compares two versions of a small hotel suite.
+The [example delta](examples/delta.html){ target=_blank } compares two versions of a small hotel suite. pytest-given's [Changelog](changelog.md) links a delta of its own self-report for each release.
 
 ```bash
 pytest-given delta before.json after.json
@@ -14,11 +14,11 @@ The command takes its flags from the command line only. See [Standalone CLI](cli
 
 ## Getting the two reports
 
-Both reports come from `--given-json`, from full runs of the whole suite. A scenario that a partial run left out is listed as removed.
+Both reports come from `--given-json`, from full runs of the whole suite. A scenario that a partial run left out is listed as removed. Build the report of an older commit in a `git worktree` of it, as the [pull request workflow](#for-a-pull-request) does. In CI, unset `GITHUB_SHA`, `CI_COMMIT_SHA` and `BUILDKITE_COMMIT` for that run, or the report carries the current commit's SHA.
 
 Build both with the same pytest-given and the same pytest. Another version can narrate a test or name its cases differently, and the delta cannot tell that from a change to the suite. When the two versions differ, the command prints a warning.
 
-Both reports must have the report format (the schema version) of the pytest-given that compares them. Otherwise the delta exits 2, and the older report needs regenerating.
+Both reports must have the report format (the schema version) of the pytest-given that compares them. Otherwise the command exits 2, and the older report needs regenerating.
 
 Each report carries the commit SHA it ran at. The delta header names each side by its version label. The label is the git tag on that commit, or what `--before-label` and `--after-label` name. For a release not tagged yet, pass `--after-label v<version>`. Hover a side for its commit, run time, report file, and pytest and pytest-given versions.
 

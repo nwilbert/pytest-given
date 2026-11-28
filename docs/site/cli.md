@@ -84,7 +84,7 @@ It prints a summary of the counts and exits 0 whether or not anything changed. I
 pytest-given coverage [path/to/report-data.json]
 ```
 
-It prints a JSON array to stdout, one record per sentence in story then sentence order: `story_id`, `sentence_id`, `tracked` (false for a sentence narration matching never reaches) and `scenario_ids`. The report defaults to `given-report/report-data.json`, where a bare `--given-json` writes it.
+It prints a JSON array to stdout, one record per sentence in story then sentence order: `story_id`, `sentence_id`, `tracked` (false for a sentence with fewer than two glossary terms, which only a [pin](guide/domain-storytelling.md#pins) can cover) and `scenario_ids`. The report defaults to `given-report/report-data.json`, where a bare `--given-json` writes it.
 
 It exits 1 when a tracked sentence has no scenario, and says on stderr how many. It exits 2 when it cannot read the report, under the same rules as `report`.
 
