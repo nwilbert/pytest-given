@@ -1,19 +1,19 @@
 {
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/delta-v1.schema.json",
   "metadata": {
-    "timestamp": "2026-11-27T14:59:10.515224+00:00",
+    "timestamp": "2026-11-28T12:20:10.387809+00:00",
     "tools": [
       {
         "role": "builder",
         "name": "pytest-given",
-        "version": "0.6.0"
+        "version": "0.7.0"
       }
     ],
     "title": "Delta Example for v2",
     "before": {
       "metadata": {
         "project": "delta-example",
-        "timestamp": "2026-11-27T14:59:09.884664+00:00",
+        "timestamp": "2026-11-28T12:20:08.365707+00:00",
         "tools": [
           {
             "role": "language",
@@ -28,7 +28,7 @@
           {
             "role": "recorder",
             "name": "pytest-given",
-            "version": "0.6.0"
+            "version": "0.7.0"
           }
         ],
         "commit_sha": "e13e037f15df9e15ad79727d874f8457819b872c",
@@ -48,7 +48,7 @@
     "after": {
       "metadata": {
         "project": "delta-example",
-        "timestamp": "2026-11-27T14:59:10.265568+00:00",
+        "timestamp": "2026-11-28T12:20:09.739595+00:00",
         "tools": [
           {
             "role": "language",
@@ -63,7 +63,7 @@
           {
             "role": "recorder",
             "name": "pytest-given",
-            "version": "0.6.0"
+            "version": "0.7.0"
           }
         ],
         "commit_sha": "f801e68a529717ed6f9f00492be6753acc62e9c0",
@@ -1249,7 +1249,7 @@
           "error-handling"
         ],
         "status": "xfailed",
-        "duration_ms": 19,
+        "duration_ms": 57,
         "steps": [
           {
             "phase": "given",
@@ -1520,7 +1520,7 @@
           "error-handling"
         ],
         "status": "failed",
-        "duration_ms": 14,
+        "duration_ms": 100,
         "steps": [
           {
             "phase": "given",
