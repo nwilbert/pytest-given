@@ -150,14 +150,11 @@ def _nodes(value: object) -> Iterator[dict[str, object]]:
 
 
 @pytest.mark.parametrize(
-    ('kind', 'version', 'page'),
-    [
-        ('report', REPORT_SCHEMA_VERSION, 'configuration/pytest-options.md'),
-        ('delta', DELTA_SCHEMA_VERSION, 'delta-report.md'),
-    ],
+    ('kind', 'version'),
+    [('report', REPORT_SCHEMA_VERSION), ('delta', DELTA_SCHEMA_VERSION)],
 )
 def test_the_docs_link_the_current_schema(
-    kind: Literal['report', 'delta'], version: int, page: str
+    kind: Literal['report', 'delta'], version: int
 ) -> None:
-    text = (SCHEMAS.parent / page).read_text(encoding='utf-8')
+    text = (SCHEMAS.parent / 'json-schemas.md').read_text(encoding='utf-8')
     assert f'schemas/{schema_file_name(kind, version)})' in text

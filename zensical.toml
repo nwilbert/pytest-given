@@ -32,6 +32,7 @@ nav = [
   { "Reference" = [
     { "pytest options" = "configuration/pytest-options.md" },
     { "Standalone CLI" = "cli.md" },
+    { "JSON schemas" = "json-schemas.md" },
     { "Compared with BDD" = "bdd.md" },
   ] },
   { "Changelog" = "changelog.md" },

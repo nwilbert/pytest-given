@@ -8,7 +8,7 @@ The checks, however, always run. Every run builds the report, even if it doesn't
 
 | Flag | Default | Description |
 |------|---------|-------------|
-| `--given-json[=PATH]` | off | Write the JSON report data. Without a path: `given-report/report-data.json`. The [standalone CLI](../cli.md) renders HTML or Markdown from it later, without running the tests. |
+| `--given-json[=PATH]` | off | Write the JSON report data. Without a path: `given-report/report-data.json`. It follows a published [JSON schema](../json-schemas.md). The [standalone CLI](../cli.md) renders HTML or Markdown from it later, without running the tests. |
 | `--given-html[=PATH]` | off | Write the HTML report. Without a path: `given-report/report.html`. |
 | `--given-md[=PATH]` | off | Write the [Markdown report](../markdown-report.md). **Without a path, it prints to stdout**, between `<!-- pytest-given:md:start -->` and `<!-- pytest-given:md:end -->` markers. |
 | `--given-md-lines` / `--no-given-md-lines` | on | Show the line in the `file.py:line::test_name` anchor under each Markdown heading. Off, the anchor is the node ID, so a Markdown diff doesn't show every anchor below an inserted test. |
@@ -84,7 +84,3 @@ When a `-n` run asks for a report (`--given-json`, `--given-html`, `--given-md`)
 - a run interrupted before every worker reported keeps the previous report.
 
 Without a report or the lint, `--dist` is left alone.
-
-## JSON schema
-
-The JSON report follows a published [JSON Schema](../schemas/report-v1.schema.json). Every report names it under a top-level `$schema` key, so an editor can validate and complete the file. `metadata.kind` is `report`, where a delta's is `delta`. `metadata.schema_version` holds the report's version. pytest-given reads only reports of its own version. `pytest-given report`, `citations`, `coverage` and `delta` refuse any other with one line saying to regenerate it.
