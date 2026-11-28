@@ -1,6 +1,6 @@
 ---
 name: pytest-given-delta
-description: Use when building a pytest-given delta report — which scenarios and glossary terms were added, removed or changed between two commits or releases — or when recording a renamed test, case or term in `given-renames.toml`
+description: Use when building or reading a pytest-given delta report — which scenarios and glossary terms were added, removed or changed between two commits or releases — or when recording a renamed test, case or term in `given-renames.toml`
 ---
 
 # Building a pytest-given delta report
@@ -40,13 +40,23 @@ Both must come from full runs: a scenario that a partial run left out reads as r
 
 **One pytest-given and one pytest version for both.** Another version can narrate a test or name its cases differently. On a schema version refusal or a version warning, regenerate the older report in its worktree's own environment, with the current versions installed in place of its lockfile's. Under uv, run it with `uv run --no-sync`: a plain `uv run` reinstalls the locked versions. If the older suite can't run under the current pytest-given, convert the older JSON report by hand instead, with a scratch script that applies the changelog's breaking changes to the JSON report, until `pytest-given delta` reads it. If that fails too, no delta spans the change: say so.
 
+## Reading the delta
+
+The command prints a one-line summary (`delta: 1 added, 4 changed, 1 removed scenarios; …`). In the JSON, each of `.scenarios[]` and `.glossary.terms[]` has a `change` (`added`, `removed` or `changed`) and its `before` and `after` sides, and a scenario lists what changed in `changed_in`:
+
+```bash
+jq -r '.scenarios[] | [.change, (.changed_in | join(",")), (.after // .before).narration.text] | @tsv' given-report/delta-data.json
+```
+
+A scenario changes in its title, steps, tags, status or reason, parameters or attachments, never in its node ID, source location, duration, error or stories.
+
 ## Triage
 
 These are rename candidates:
 
 - every suggested match, in the delta JSON's `.suggestions[]`: each is a rename-log entry (`table`, `old`, `new`, `cases`) to copy into `given-renames.toml` as it is once you confirm it
 - a removed scenario and an added one in the same suite, or in a suite split off from it
-- a removed term and an added one of the same kind, or one of them kindless
+- a removed term and an added one of the same kind, or one of them kindless (a term removed and added under one ID changed its kind, and no entry pairs it)
 - a removed case and an added case of a paired scenario, whose generated case IDs differ
 
 Resolve the terms first: a renamed term changes every scenario that refers to it.

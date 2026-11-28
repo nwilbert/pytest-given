@@ -16,7 +16,7 @@ form `## [x.y.z] - YYYY-MM-DD`.
 ### Added
 
 - `pytest-given delta BEFORE.json AFTER.json` writes a delta report — the added, removed and changed scenarios and glossary terms between two JSON reports — with a `given-renames.toml` rename log for renamed tests and terms.
-- The `pytest-given-delta` agent skill: building a delta between two commits or for a pull request, and recording renames in `given-renames.toml`.
+- The `pytest-given-delta` agent skill: building a delta between two commits or for a pull request, reading it, and recording renames in `given-renames.toml`.
 - `pytest-given coverage` prints which scenarios cover each story sentence of a JSON report, and exits 1 when a tracked sentence has none.
 - JSON Schemas for the report and the delta are published on the documentation site, and every written report and delta names its schema under a top-level `$schema` key.
 - A scenario whose setup or teardown raised gets the new status `error` (⚠), with its own sidebar filter and the citation glyph ⚠️, and `pytest-given citations check` reports a cited one as it does a failure.
@@ -42,6 +42,7 @@ form `## [x.y.z] - YYYY-MM-DD`.
 - The HTML report's browser tab and the Markdown report's heading show only the report's title, without "pytest-given".
 - `pytest-given report` now removes the previous output when its input can't be read, as it already did when rendering failed.
 - The `pytest-given-authoring` skill asks for attachment content that is the same on every run.
+- The `pytest-given-authoring` and `pytest-given-reviewing` skills ask that every step of a parameter table hold for every row, and the reviewing skill asks for a rename-log entry for each renamed scenario.
 - The HTML report's parameter tables are visually tidied.
 - pytest-given's development status is now Beta.
 - pytest-given now depends on Pydantic 2.12 or later.
