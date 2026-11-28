@@ -14,7 +14,7 @@ The command takes its flags from the command line only. See [Standalone CLI](cli
 
 ## Getting the two reports
 
-Both reports come from `--given-json`, from full runs of the whole suite. A scenario that a partial run left out is listed as removed. Build the report of an older commit in a `git worktree` of it, as the [pull request workflow](#for-a-pull-request) does. In CI, unset `GITHUB_SHA`, `CI_COMMIT_SHA` and `BUILDKITE_COMMIT` for that run, or the report carries the current commit's SHA.
+Both reports come from `--given-json`, from full runs of the whole suite. A scenario that a partial run left out is listed as removed. Build the report of an older commit in a `git worktree` of it. In CI, unset `GITHUB_SHA`, `CI_COMMIT_SHA` and `BUILDKITE_COMMIT` for that run, or the report carries the current commit's SHA.
 
 Build both with the same pytest-given and the same pytest. Another version can narrate a test or name its cases differently, and the delta cannot tell that from a change to the suite. When the two versions differ, the command prints a warning.
 
@@ -34,79 +34,11 @@ The command compares the two reports you give it. Which commits they come from i
 
 ### For a pull request
 
-A delta on a pull request shows reviewers what merging it changes about the system's behavior. A GitHub `pull_request` run checks out a merge commit of the pull request into its base branch. Compare that commit, the *after*, with its first parent `HEAD^1`, the *before*. A comparison of the pull request's head with the base branch's tip would also list the base branch's newer changes, in reverse.
+A delta on a pull request shows reviewers what merging it changes. A GitHub `pull_request` run checks out a merge commit of the pull request into its base branch. Compare that commit, the *after*, with its first parent `HEAD^1`, the *before*, and check out with `fetch-depth: 0` so that `HEAD^1` is there. A comparison of the pull request's head with the base branch's tip would also list the base branch's newer changes, in reverse.
 
-Neither commit has a tag, so label the sides with `--before-label` and `--after-label`. Record a rename in the rename log in the pull request itself, without `rev`. See [When an entry applies](#when-an-entry-applies).
+Neither commit has a tag, so label the sides, such as `--before-label main --after-label "#123"`. Record a rename in the pull request's own rename log, without `rev` (see [When an entry applies](#when-an-entry-applies)).
 
-This workflow builds both reports and keeps the delta's HTML as a workflow artifact. A second job posts the delta's summary as a comment on the pull request and edits that comment on later runs. It runs none of the pull request's code, because it holds a token that can write. A pull request from a fork gets no such token, so the second job skips it. `--edit-last` edits the newest comment by `github-actions`, so no other workflow should comment on pull requests as `github-actions`. Replace `uv run` with your project's runner.
-
-```yaml
-name: Delta
-
-on:
-  pull_request:
-
-permissions:
-  contents: read
-
-jobs:
-  delta:
-    runs-on: ubuntu-latest
-    outputs:
-      summary: ${{ steps.delta.outputs.summary }}
-      url: ${{ steps.artifact.outputs.artifact-url }}
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          persist-credentials: false
-          fetch-depth: 0  # HEAD^1 and the rename log's rev checks need history
-      - uses: astral-sh/setup-uv@v7
-      - name: After report
-        run: uv run pytest -m pytest_given --given-json="$RUNNER_TEMP/after.json"
-      - name: Before report
-        run: |
-          # A report's project is its rootdir's name, so keep the repository's.
-          before="$RUNNER_TEMP/before/${GITHUB_REPOSITORY#*/}"
-          git worktree add "$before" HEAD^1
-          cd "$before"
-          # GITHUB_SHA names the merge commit, not this one.
-          env -u GITHUB_SHA uv run pytest -m pytest_given \
-            --given-json="$RUNNER_TEMP/before.json"
-      - name: Delta
-        id: delta
-        env:
-          BASE_REF: ${{ github.base_ref }}
-          PR_NUMBER: ${{ github.event.number }}
-        run: |
-          uv run pytest-given delta "$RUNNER_TEMP/before.json" "$RUNNER_TEMP/after.json" \
-            --before-label "$BASE_REF" --after-label "#$PR_NUMBER" \
-            > "$RUNNER_TEMP/delta.txt"
-          cat "$RUNNER_TEMP/delta.txt" >> "$GITHUB_STEP_SUMMARY"
-          echo "summary=$(grep -m1 '^delta: ' "$RUNNER_TEMP/delta.txt")" >> "$GITHUB_OUTPUT"
-      - id: artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: delta
-          path: given-report/delta.html
-
-  comment:
-    needs: delta
-    if: github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
-    permissions:
-      pull-requests: write
-    steps:
-      - env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.number }}
-          SUMMARY: ${{ needs.delta.outputs.summary }}
-          ARTIFACT_URL: ${{ needs.delta.outputs.url }}
-        run: |
-          body=$(printf '`%s`\n\nDownload [delta.html](%s) and open it locally.\n' \
-            "$SUMMARY" "$ARTIFACT_URL")
-          gh pr comment "$PR_NUMBER" --edit-last --create-if-none --body "$body"
-```
+pytest-given's own [CI workflow](https://github.com/nwilbert/pytest-given/blob/main/.github/workflows/ci.yml) does this in its `reports` job, and keeps the delta's HTML as a workflow artifact. It reads the before report from the self-report committed at `HEAD^1`. A project that commits no report builds it in a worktree instead. A second job, `delta-comment`, posts the delta's summary on the pull request. It runs none of the pull request's code, because it holds a token that can write, and it skips a pull request from a fork, which gets no such token.
 
 ## What counts as a change
 

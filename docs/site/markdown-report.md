@@ -30,6 +30,8 @@ Commit the Markdown report, and a pull request shows what changed in the narrati
 
 By default, every anchor carries a line, so inserting one test changes the anchor of every scenario below it in the file. Set `given_md_lines = false` (or pass `--no-given-md-lines`) to leave the lines out. When diffing two reports rendered by the CLI, pass `--no-lines` to both.
 
+A [delta report](delta-report.md) shows the same change without a committed report, glossary terms included. It lists only the scenarios and terms that changed, marks the changed words, and pairs a renamed test with its old name through the rename log.
+
 ## Reviewing narration
 
 Add `--given-md-source` to end each scenario with its test function, each line under its number in the file. Step text and step body then sit side by side, which makes it quick to check that the narration says what the code does. Only the test function is shown, not the step fixtures or helpers it uses.

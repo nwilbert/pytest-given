@@ -24,9 +24,9 @@ nav = [
   { "Reports" = [
     { "HTML report" = "html-report.md" },
     { "Markdown report" = "markdown-report.md" },
+    { "Source links & tracebacks" = "configuration/source-links.md" },
     { "Delta report" = "delta-report.md" },
     { "Citations" = "guide/citations.md" },
-    { "Source links & tracebacks" = "configuration/source-links.md" },
     { "Example reports" = "examples.md" },
   ] },
   { "Reference" = [
