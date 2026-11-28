@@ -76,6 +76,8 @@ docs = [
     # fork of mike, git-only by design. Pinned to a commit; bump deliberately.
     "mike @ git+https://github.com/squidfunk/mike.git@2d4ad799442f4592db8ad53b179bfb33db8c69ac",
 ]
+# docs/animation/build_animation.py measures the fonts with fontTools.
+animation = ["fonttools[woff]>=4.68.0"]
 dev = [
     { include-group = "nox" },
     { include-group = "lint" },
@@ -181,6 +183,8 @@ select = [
 # narration step (`with when(...):` capturing excinfo for a following `then`) so
 # the report step and the assertion read as separate, load-bearing constructs.
 "tests/**" = ["SIM117"]
+# The animation generator writes SVG markup, whose lines are as long as its elements.
+"docs/animation/**" = ["E501"]
 
 [tool.pytest]
 testpaths = ["tests"]

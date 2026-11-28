@@ -198,23 +198,15 @@
   text-align: right;
 }
 
-.md-typeset .pg-report-shot {
+/* Home animation: an inline SVG (assets/pytest-given-animation.svg) that
+   carries its own colour tokens for both schemes. */
+.md-typeset .pg-anim {
   width: 100%; /* the theme's figure is fit-content */
   margin: 1.5rem 0 2rem;
 }
-.md-typeset .pg-report-shot img {
+.pg-anim-svg {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid var(--md-default-fg-color--lightest);
-  border-radius: 0.4rem;
-}
-.md-typeset .pg-report-shot .pg-report-shot-dark {
-  display: none;
-}
-[data-md-color-scheme="slate"] .md-typeset .pg-report-shot .pg-report-shot-light {
-  display: none;
-}
-[data-md-color-scheme="slate"] .md-typeset .pg-report-shot .pg-report-shot-dark {
-  display: block;
+  cursor: pointer; /* opens the docs page of the beat on screen (javascripts/animation.js) */
 }

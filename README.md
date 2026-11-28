@@ -15,8 +15,8 @@ Inspired by [JGiven](https://jgiven.org/) (Java).
 <p align="center">
   <a href="https://nwilbert.github.io/pytest-given/latest/examples/hotel-booking.html#scenario=examples/hotel-booking/test_hotel_booking.py::test_cancel_booking">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nwilbert/pytest-given/main/docs/site/assets/report-screenshot-dark.png">
-      <img src="https://raw.githubusercontent.com/nwilbert/pytest-given/main/docs/site/assets/report-screenshot-light.png" alt="The HTML report of the Hotel booking example: a sidebar of status filters and browse options beside a list of scenarios, one expanded to its Given, When and Then steps with glossary terms underlined." width="840">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nwilbert/pytest-given/main/docs/pytest-given-animation-dark.svg">
+      <img src="https://raw.githubusercontent.com/nwilbert/pytest-given/main/docs/pytest-given-animation.svg" alt="An animation: an AI agent uses the pytest-given-authoring skill to write a narrated test, which becomes an HTML report with glossary terms underlined. The narration lint flags a then step without an assertion, the citations check finds a design spec still showing the passing test as failed and updates it, and a delta report shows a changed step for people to review." width="840">
     </picture>
   </a>
 </p>
@@ -83,7 +83,7 @@ The Coffeeshop example's report shows this same scenario:
 
 Classical BDD tools (Cucumber, behave, pytest-bdd) center on Gherkin, a natural-language DSL: stakeholders write the tests, and engineers maintain the glue code behind each step. The [BDD page](https://nwilbert.github.io/pytest-given/latest/bdd/) writes the quick start's scenario that way, for comparison.
 
-pytest-given works the other way round: **engineers or their agents write normal tests, and pytest-given turns them into readable documentation.** Stakeholders and domain experts can follow the HTML report without ever opening the test suite. Engineers get a view of the system's behavior that is easier to scan than test code, browsable by tag, glossary term, or suite. The approach is the one [JGiven](https://jgiven.org/) pioneered for Java, brought to pytest.
+pytest-given works the other way round: **engineers or their agents write normal tests, and pytest-given turns them into interactive documentation.** Stakeholders and domain experts can follow the HTML report without ever opening the test suite. Engineers get a view of the system's behavior that is easier to scan than test code, browsable by tag, glossary term, or suite. The approach is the one [JGiven](https://jgiven.org/) pioneered for Java, brought to pytest.
 
 - Plain Python: no Gherkin, no `.feature` files, no parser.
 - Tests stay first-class pytest tests, and the report is a by-product.
