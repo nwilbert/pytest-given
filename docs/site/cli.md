@@ -35,38 +35,52 @@ The CLI takes its settings from flags only, never from your pytest config, and i
 `pytest-given citations check` verifies every link into the report in a set of Markdown files against a JSON report, and `citations update` rewrites the [citations](guide/citations.md) among them to match it:
 
 ```bash
-pytest-given citations check docs/specs/ README.md \
-    [--report PATH] [--report-url URL] [--report-path PATH]
-pytest-given citations update …   # same arguments
+pytest-given citations check docs/specs/ README.md
+pytest-given citations update docs/specs/ README.md
 ```
 
-A directory is searched recursively for `*.md`. Neither command runs tests: both read the JSON report of an earlier run, which must hold every scenario a document may cite (`pytest -m pytest_given --given-json`). `--report` defaults to `given-report/report-data.json`, where a bare `--given-json` writes it. `--report-url` defaults to the URL stored in the report (`--given-report-url`); `--report-path` names where the HTML report sits in the repository once your docs build has placed it, so relative links to it are read too.
+Neither command runs tests. Both read the JSON report of an earlier run, which must hold every scenario a document may cite (`pytest -m pytest_given --given-json`).
 
-`check` writes nothing and exits 1 on any citation finding; `update` exits 1 when a citation finding remains that it cannot fix, such as a target no longer in the report. Both exit 2, writing nothing, when the report or a document cannot be read, when neither a report URL nor a report path is known, or when no document links the report, as a mistyped URL or path would otherwise pass every document. A malformed report and a report of another schema version count as unreadable.
+| Option | Default | Description |
+|--------|---------|-------------|
+| `DOCUMENT …` | | The Markdown files to read. A directory is searched recursively for `*.md`. |
+| `--report PATH` | `given-report/report-data.json` | The JSON report. The default is where a bare `--given-json` writes it. |
+| `--report-url URL` | the URL in the JSON report | The URL the HTML report is served from, like `--given-report-url`. |
+| `--report-path PATH` | none | Where the HTML report sits in the repository once your docs build has placed it, so relative links to it are read too. |
+| `--list` | off | `check` only. Print every report link on a line of its own, `path:line: glyph kind key` (`link` in place of the glyph for a plain report link), with its citation findings indented under it. The summary and exit code stay as they are. |
+| `--covering NODE_ID` | none | `check` only. Narrow that list to the links that [may cite the scenario](guide/citations.md#finding-the-citations-of-a-scenario), and imply `--list`. Repeat it for several scenarios. A test function's node ID covers each of its scenarios, one per case under `group_parametrized=False`. |
 
-`check` takes two more options, which leave its summary and exit code as they are:
+`check` writes nothing and exits 1 on any citation finding. `update` exits 1 when a citation finding remains that it cannot fix, such as a target no longer in the report. Both exit 2, writing nothing, when:
 
-- `--list` prints every report link on a line of its own, `path:line: glyph kind key` (`link` in place of the glyph for a plain report link), with its citation findings indented under it.
-- `--covering NODE_ID` narrows that list to the links that [may cite the scenario](guide/citations.md#finding-the-citations-of-a-scenario), and implies `--list`. Repeat it for several scenarios. A test function's node ID covers each of its scenarios, one per case under `group_parametrized=False`. It exits 2 when the report holds no scenario of that node ID.
+- the report or a document cannot be read. A malformed report and a report of another schema version count as unreadable.
+- neither a report URL nor a report path is known.
+- no document links the report, as a mistyped URL or path would otherwise pass every document.
+- `--covering` names a node ID of no scenario in the report.
 
 ## Delta
 
 `pytest-given delta` builds a [delta report](delta-report.md) from two JSON reports, or re-renders the HTML of a delta JSON:
 
 ```bash
-pytest-given delta before.json after.json [--json PATH] [--html PATH] \
-    [--renames PATH] [--before-label LABEL] [--after-label LABEL] \
-    [--title TITLE] [--source-link PRESET] [--theme light|dark|auto]
-pytest-given delta given-report/delta-data.json [--html PATH]
+pytest-given delta before.json after.json
+pytest-given delta given-report/delta-data.json
 ```
 
-- `--json` and `--html` name the delta JSON and HTML paths. With neither, two inputs write `given-report/delta-data.json` and `given-report/delta.html`, and one input writes the HTML. With only one of them, only that file is written.
-- `--renames` names the [rename log](delta-report.md#the-rename-log). It defaults to `given-renames.toml` in the working directory, when that exists.
-- `--before-label` and `--after-label` set the version label of each side. They default to the git tag on that side's commit.
-- `--title` sets the delta's title, kept in its JSON. It defaults to the after report's title.
-- `--source-link` and `--theme` work as for `report`. The source link defaults to none.
+Run it from your current checkout, so it reads the current rename log.
 
-One input only re-renders, so `--json`, `--renames`, `--before-label`, `--after-label` and `--title` with one input are refused. Run the command from your current checkout, so it reads the current rename log.
+| Option | Default | Description |
+|--------|---------|-------------|
+| `BEFORE AFTER` | | The two JSON reports to compare. Given one delta JSON instead, the command re-renders its HTML. |
+| `--json PATH` | `given-report/delta-data.json` | The delta JSON to write. Two inputs only. |
+| `--html PATH` | `given-report/delta.html` | The delta HTML to write. |
+| `--renames PATH` | `given-renames.toml`, when it exists | The [rename log](delta-report.md#the-rename-log). Two inputs only. |
+| `--before-label LABEL` | the git tag on the before commit | The before side's version label. Two inputs only. |
+| `--after-label LABEL` | the git tag on the after commit | The after side's version label. Two inputs only. |
+| `--title TITLE` | the after report's title | The delta's title, kept in its JSON. Two inputs only. |
+| `--source-link=PRESET` | `none` | As for `report`. |
+| `--theme=light\|dark\|auto` | `auto` | As for `report`. |
+
+With only one of `--json` and `--html`, only that file is written. An option marked *two inputs only* is refused with one input.
 
 It prints a summary of the counts and exits 0 whether or not anything changed. It exits 2 when it cannot build the delta:
 
@@ -81,16 +95,31 @@ It prints a summary of the counts and exits 0 whether or not anything changed. I
 `pytest-given coverage` prints the [story coverage](guide/domain-storytelling.md#coverage-in-the-report) of a JSON report, as the Stories tab shows it:
 
 ```bash
-pytest-given coverage [path/to/report-data.json]
+pytest-given coverage
 ```
 
-It prints a JSON array to stdout, one record per sentence in story then sentence order: `story_id`, `sentence_id`, `tracked` (false for a sentence with fewer than two glossary terms, which only a [pin](guide/domain-storytelling.md#pins) can cover) and `scenario_ids`. The report defaults to `given-report/report-data.json`, where a bare `--given-json` writes it.
+| Option | Default | Description |
+|--------|---------|-------------|
+| `JSON_FILE` | `given-report/report-data.json` | The JSON report. The default is where a bare `--given-json` writes it. |
+
+It prints a JSON array to stdout, one record per sentence in story then sentence order: `story_id`, `sentence_id`, `tracked` (false for a sentence with fewer than two glossary terms, which only a [pin](guide/domain-storytelling.md#pins) can cover) and `scenario_ids`.
 
 It exits 1 when a tracked sentence has no scenario, and says on stderr how many. It exits 2 when it cannot read the report, under the same rules as `report`.
 
 ## Skills
 
-`pytest-given skills install` installs the bundled agent skills. See [Agent skills](ai-agents.md#agent-skills) for its options.
+`pytest-given skills install` copies the bundled [agent skills](ai-agents.md#agent-skills) into your repository. Reinstalling after an upgrade overwrites them.
+
+```bash
+pytest-given skills install
+```
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `--dest PATH` | `.claude/skills` | The skills directory to install into. |
+| `--check` | off | Compare the installed skills with the bundled ones instead of writing, and exit 1 when they differ, for a CI guard. |
+
+It exits 2 when it cannot read or write the skills directory.
 
 ## Exit status
 

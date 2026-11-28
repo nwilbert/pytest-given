@@ -11,13 +11,13 @@ The checks, however, always run. Every run builds the report, even if it doesn't
 | `--given-json[=PATH]` | off | Write the JSON report data. Without a path: `given-report/report-data.json`. The [standalone CLI](../cli.md) renders HTML or Markdown from it later, without running the tests. |
 | `--given-html[=PATH]` | off | Write the HTML report. Without a path: `given-report/report.html`. |
 | `--given-md[=PATH]` | off | Write the [Markdown report](../markdown-report.md). **Without a path, it prints to stdout**, between `<!-- pytest-given:md:start -->` and `<!-- pytest-given:md:end -->` markers. |
-| `--given-md-lines` / `--no-given-md-lines` | `true` | Show the line in the `file.py:line::test_name` anchor under each Markdown heading. Off, the anchor is the node ID, so a Markdown diff doesn't show every anchor below an inserted test. |
+| `--given-md-lines` / `--no-given-md-lines` | on | Show the line in the `file.py:line::test_name` anchor under each Markdown heading. Off, the anchor is the node ID, so a Markdown diff doesn't show every anchor below an inserted test. |
 | `--given-md-source` | off | End each Markdown scenario with its test function, decorators included, each line under its number in the file, for reviewing step text against step body. Only the test function is shown, not the step fixtures or helpers it uses. |
 | `--given-title=TEXT` | rootdir name | The report's name: the Markdown heading, and the HTML report's browser tab title and top bar. |
 | `--given-report-url=URL` | unset | The public URL the HTML report will be served from, such as its page on your docs site. The report then shows copy buttons that put a Markdown [citation](../guide/citations.md) linking there on the clipboard, and `pytest-given citations` checks links to it. |
 | `--given-source-link=PRESET` | `none` | An editor preset (`vscode`, `cursor`, `zed`, `pycharm`, `github`) or a URL template. **HTML only.** Adds a clickable file:line link to each scenario card, story panel, and expanded glossary term. See [Source links](source-links.md). |
 | `--given-all-frames` | off | Keep pytest's and pytest-given's internal frames (`pluggy`, `_pytest`, pytest-given) in failure tracebacks. See [Traceback frames](source-links.md#traceback-frames). |
-| `--given-lint` / `--no-given-lint` | `false` | Turn the narration lint on or off. A lint finding with severity `error` fails the run. See [Narration lint](narration-lint.md). |
+| `--given-lint` / `--no-given-lint` | off | Turn the narration lint on or off. A lint finding with severity `error` fails the run. See [Narration lint](narration-lint.md). |
 | `--given-theme=light\|dark\|auto` | `auto` | The theme the HTML report opens in. `auto` follows the viewer's system setting. The report's own Light / Dark / System switch overrides it in each browser. |
 
 ## Configuration file
