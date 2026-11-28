@@ -1045,6 +1045,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../json-schemas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  JSON schemas
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../bdd/" class="md-nav__link">
         
   
@@ -1291,7 +1318,6 @@
 <li>The <code>pytest-given-delta</code> agent skill: building a delta between two commits or for a pull request, reading it, and recording renames in <code>given-renames.toml</code>.</li>
 <li><code>pytest-given coverage</code> prints which scenarios cover each story sentence of a JSON report, and exits 1 when a tracked sentence has none.</li>
 <li>JSON Schemas for the report and the delta are published on the documentation site, and every written report and delta names its schema under a top-level <code>$schema</code> key.</li>
-<li>A recorder for another runner can list further errors under an error's <code>further</code> in the JSON report, and the reports show them below it.</li>
 <li>A parameter table shows a skipped or expected-to-fail case's reason beside its status, in both the HTML and the Markdown report.</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
@@ -1299,17 +1325,10 @@
 <li><strong>Breaking.</strong> <code>pytest-given report</code> and <code>pytest-given citations</code> refuse a JSON report of another schema version, which includes every report written by 0.6.0 or earlier, and name the path and reason of each problem in a malformed one. Regenerate the report under the current pytest-given.</li>
 <li><strong>Breaking.</strong> A grouped parametrized scenario's narration lint findings name its test without a case, so a <code>given_lint_ignore</code> entry for it with a bracket, such as <code>tests/test_x.py::test_y[*]</code>, now fails the run as a <code>stale-ignore</code>. Drop the bracket: <code>tests/test_x.py::test_y</code>.</li>
 <li><strong>Breaking.</strong> A grouped parametrize with both a <code>pytest.HIDDEN_PARAM</code> case and an <code>id=''</code> case now fails the run, since both have the case ID <code>''</code>. Give one of them an <code>id</code>, or use <code>group_parametrized=False</code>.</li>
-<li><strong>Breaking.</strong> A scenario whose setup or teardown raised gets the new status <code>error</code> (⚠) instead of <code>failed</code>, with its own sidebar filter and the citation glyph ⚠️, and <code>pytest-given citations check</code> reports a cited one as it does a failure. A script selecting failures reads <code>.status == "failed" or .status == "error"</code>.</li>
-<li><strong>Breaking.</strong> A scenario's <code>module</code> in the JSON report is now <code>suite</code>, a list of segments, the HTML report browses it as Suites, and a <code>#module=</code> link is now <code>#suite=</code> with the segments joined by <code>›</code>. A script reads the old value as <code>.suite | join(".")</code>, and a <code>#module=a.b</code> link becomes <code>#suite=a › b</code>.</li>
-<li><strong>Breaking.</strong> Every scenario in the JSON report carries the <code>slug</code> that <code>#scenario=</code> addresses it by, and a grouped scenario's slug beside a plain scenario of the same file and test name now gains its directories (<code>a/x/y</code> and <code>b/x/y</code> instead of <code>x/y[1]</code> and <code>x/y</code>).</li>
-<li><strong>Breaking.</strong> A <code>param</code> cell in the JSON report holds its value as printed, a string or a JSON Boolean, and parameter tables print a Boolean as <code>true</code> or <code>false</code>. A <code>jq</code> filter compares a cell to <code>"1"</code> instead of <code>1</code>, and to <code>"None"</code> instead of <code>null</code>.</li>
-<li><strong>Breaking.</strong> The JSON report has no top-level <code>coverage</code> section. Read story coverage from <code>pytest-given coverage report.json</code> instead.</li>
-<li><strong>Breaking.</strong> A scenario's <code>skip_reason</code> and <code>xfail_reason</code> in the JSON report are now one <code>reason</code>, which its <code>status</code> says is a skip's or an expected failure's, and a grouped scenario's is null, its cases each holding their own. A script must read <code>.reason</code> instead, and a grouped scenario's reasons from <code>.parameters.cases[].reason</code>.</li>
-<li><strong>Breaking.</strong> A scenario's <code>id</code> in the JSON report names its test without any case, a <code>group_parametrized=False</code> scenario names its case in <code>case_identity</code> (<code>{id, node_id}</code>) and records its title without the case ID, and a parameter table's case holds its case <code>id</code> and its <code>node_id</code>. A script matches a grouped scenario's <code>.id</code> by equality instead of by prefix, and reads a case's node ID from <code>.node_id</code>.</li>
-<li><strong>Breaking.</strong> The JSON report's <code>metadata.pytest_version</code> and <code>metadata.plugin_version</code> are now one <code>metadata.tools</code> list, naming each language, the runtime, the runner and the recorder with their roles and versions, a version being null where the recorder cannot know it. A script reads the pytest version as <code>.metadata.tools[] | select(.role == "runner") | .version</code>, and pytest-given's with <code>.role == "recorder"</code>.</li>
-<li><strong>Breaking.</strong> Narration parts in the JSON report no longer carry <code>expression</code>, <code>format_spec</code> or <code>conversion</code>: a value is <code>{rendered}</code>, a term ref <code>{term_id, display}</code>, and a placeholder says <code>literal</code> (for <code>!r</code> and <code>!a</code>) and <code>phrases</code> (<code>{true, false}</code>, for a Boolean phrase spec) instead.</li>
-<li><strong>Breaking.</strong> A story clause's parts in the JSON report are now the narration's literal and term ref parts, so a bare word reads <code>.value</code> instead of <code>.text</code>.</li>
-<li><strong>Breaking.</strong> A traceback frame's <code>.frames[].lineno</code> in the JSON report is now <code>.line</code>.</li>
+<li><strong>Breaking.</strong> A scenario whose setup or teardown raised gets the new status <code>error</code> (⚠) instead of <code>failed</code>, with its own sidebar filter and the citation glyph ⚠️, and <code>pytest-given citations check</code> reports a cited one as it does a failure. Run <code>pytest-given citations update</code> to rewrite the glyphs of cited ones.</li>
+<li><strong>Breaking.</strong> The HTML report browses modules as Suites, and a <code>#module=</code> link is now <code>#suite=</code> with the segments joined by <code>›</code>, so a <code>#module=a.b</code> link becomes <code>#suite=a › b</code>.</li>
+<li><strong>Breaking.</strong> A grouped scenario's <code>#scenario=</code> slug beside a plain scenario of the same file and test name now gains its directories (<code>a/x/y</code> and <code>b/x/y</code> instead of <code>x/y[1]</code> and <code>x/y</code>). Update links to such scenarios.</li>
+<li>Parameter tables print a Boolean as <code>true</code> or <code>false</code>.</li>
 <li>The HTML report's browser tab and the Markdown report's heading show only the report's title, without "pytest-given".</li>
 <li>The HTML report's header shows the run's project, commit, tools by role and published URL on hover over its run time, as a delta's sides now do too.</li>
 <li><code>pytest-given report</code> now removes the previous output when its input can't be read, as it already did when rendering failed.</li>
@@ -1320,7 +1339,7 @@
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
-<li>A <code>str</code> or <code>int</code> enum parametrize value shows in the parameter table, the JSON report and a re-rendered report as the narration renders it, not as its plain value.</li>
+<li>A <code>str</code> or <code>int</code> enum parametrize value shows in the parameter table and a re-rendered report as the narration renders it, not as its plain value.</li>
 <li>A test session writing a report no longer crashes on a git remote URL that the system's locale encoding can't decode.</li>
 <li><code>pytest-given report</code> refuses an <code>-o</code> path that is its input file, which a failed render could delete.</li>
 <li>A <code>#scenario=</code> link to one of the HTML report's last scenarios now scrolls it to the top instead of stopping short.</li>

@@ -1111,17 +1111,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#json-schema" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        JSON schema
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -1146,6 +1135,33 @@
     
   
   Standalone CLI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../json-schemas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  JSON schemas
 
     
   </span>
@@ -1260,7 +1276,7 @@
 <tr>
 <td><code>--given-json[=PATH]</code></td>
 <td>off</td>
-<td>Write the JSON report data. Without a path: <code>given-report/report-data.json</code>. The <a href="../../cli/">standalone CLI</a> renders HTML or Markdown from it later, without running the tests.</td>
+<td>Write the JSON report data. Without a path: <code>given-report/report-data.json</code>. It follows a published <a href="../../json-schemas/">JSON schema</a>. The <a href="../../cli/">standalone CLI</a> renders HTML or Markdown from it later, without running the tests.</td>
 </tr>
 <tr>
 <td><code>--given-html[=PATH]</code></td>
@@ -1403,8 +1419,6 @@
 <li>a run interrupted before every worker reported keeps the previous report.</li>
 </ul>
 <p>Without a report or the lint, <code>--dist</code> is left alone.</p>
-<h2 id="json-schema">JSON schema<a class="headerlink" href="#json-schema" title="Permanent link">&para;</a></h2>
-<p>The JSON report follows a published <a href="../../schemas/report-v1.schema.json">JSON Schema</a>. Every report names it under a top-level <code>$schema</code> key, so an editor can validate and complete the file. <code>metadata.kind</code> is <code>report</code>, where a delta's is <code>delta</code>. <code>metadata.schema_version</code> holds the report's version. pytest-given reads only reports of its own version. <code>pytest-given report</code>, <code>citations</code>, <code>coverage</code> and <code>delta</code> refuse any other with one line saying to regenerate it.</p>
 
 
 

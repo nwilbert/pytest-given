@@ -960,17 +960,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#json-schema" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        JSON schema
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -1154,6 +1143,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../json-schemas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  JSON schemas
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../bdd/" class="md-nav__link">
         
   
@@ -1258,7 +1274,7 @@
 <p>Neither commit has a tag, so label the sides, such as <code>--before-label main --after-label "#123"</code>. Record a rename in the pull request's own rename log, without <code>rev</code> (see <a href="#when-an-entry-applies">When an entry applies</a>).</p>
 <p>pytest-given's own <a href="https://github.com/nwilbert/pytest-given/blob/main/.github/workflows/ci.yml">CI workflow</a> does this in its <code>reports</code> job, and keeps the delta's HTML as a workflow artifact. It reads the before report from the self-report committed at <code>HEAD^1</code>. A project that commits no report builds it in a worktree instead. A second job, <code>delta-comment</code>, posts the delta's summary on the pull request. It runs none of the pull request's code, because it holds a token that can write, and it skips a pull request from a fork, which gets no such token.</p>
 <h2 id="what-counts-as-a-change">What counts as a change<a class="headerlink" href="#what-counts-as-a-change" title="Permanent link">&para;</a></h2>
-<p>A scenario found on both sides is <em>changed</em> when one of these parts differs. The delta JSON lists them in <code>changed_in</code>.</p>
+<p>A scenario found on both sides is <em>changed</em> when one of these parts differs. The delta JSON, which follows a published <a href="../json-schemas/#delta">JSON schema</a>, lists them in <code>changed_in</code>.</p>
 <ul>
 <li><strong>Title</strong></li>
 <li><strong>Steps</strong>: their phase, narration and nesting.</li>
@@ -1318,8 +1334,6 @@
 </ul>
 <p>An entry that is well formed but does not apply is not an error.</p>
 <p>A working directory without <code>given-renames.toml</code> is no error. <code>--renames</code> naming a file that does not exist is.</p>
-<h2 id="json-schema">JSON schema<a class="headerlink" href="#json-schema" title="Permanent link">&para;</a></h2>
-<p>The delta JSON follows a published <a href="../schemas/delta-v1.schema.json">JSON Schema</a> and names it under a top-level <code>$schema</code> key. <code>metadata.schema_version</code> holds the delta's version. <code>pytest-given delta</code> re-renders only a delta of its own version. It refuses another with one line saying to build it again from its two reports.</p>
 
 
 
