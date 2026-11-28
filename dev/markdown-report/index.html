@@ -1239,11 +1239,11 @@
 <p>To render it from a saved JSON report instead, without running the tests, use the <a href="../cli/">standalone CLI</a>: <code>pytest-given report report-data.json --format md</code>.</p>
 <h2 id="reading-it">Reading it<a class="headerlink" href="#reading-it" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>The heading</strong> is the scenario title, led by its status: ✓ passed, ✗ failed, ○ skipped, ⊗ expected failure. A <a href="../guide/parametrized/">parametrized scenario</a> adds its number of cases.</li>
+<li><strong>The heading</strong> is the scenario title, led by its status: ✓ passed, ✗ failed, ⚠ error, ○ skipped, ⊗ expected failure. A <a href="../guide/parametrized/">parametrized scenario</a> adds its number of cases.</li>
 <li><strong>The line below it</strong> points at the test as <code>file.py:line::test_name</code>, then lists the scenario's tags and any skip or xfail reason. The examples are rendered with <code>given_md_lines = false</code>, so their anchors carry no line (see <a href="#diffs">Diffs</a>).</li>
 <li><strong>Steps</strong> are a list, each led by its phase in bold. Steps recorded inside another step, like those of a helper function, are nested under it. A <a href="../guide/glossary/">term ref</a> shows in guillemets, like <code>«room»</code>.</li>
 <li><strong>Attachments</strong> follow their step after a 📎. A short one sits on the same line, and a longer one goes in a code block below it.</li>
-<li><strong>A parametrized scenario</strong> narrates its cases once, with <code>{placeholders}</code> where they differ, and then a parameter table. The table leads with a case ID column only when some case has a custom ID. It ends with a status column only when the cases differ in status. A failed case's error and any attachment too long for its cell follow the table, keyed by the row.</li>
+<li><strong>A parametrized scenario</strong> narrates its cases once, with <code>{placeholders}</code> where they differ, and then a parameter table. The table leads with a case ID column only when some case has a custom ID. It ends with a status column only when the cases differ in status or in their skip or xfail reasons, and a case's reason follows its status there. A failed case's error and any attachment too long for its cell follow the table, keyed by the row.</li>
 <li><strong>An error</strong> is a quote: the first line of the message, then the innermost frame of your code.</li>
 </ul>
 <p>The Markdown report holds only scenarios. The glossary and the domain stories appear in the HTML report and the JSON, along with source links and full tracebacks.</p>
@@ -1302,10 +1302,10 @@
 <a id="__codelineno-1-45" name="__codelineno-1-45" href="#__codelineno-1-45"></a>
 <a id="__codelineno-1-46" name="__codelineno-1-46" href="#__codelineno-1-46"></a>| case ID | euros | expect | |
 <a id="__codelineno-1-47" name="__codelineno-1-47" href="#__codelineno-1-47"></a>|---|---|---|---|
-<a id="__codelineno-1-48" name="__codelineno-1-48" href="#__codelineno-1-48"></a>| a-euro-short | 1 | False | ✓ |
-<a id="__codelineno-1-49" name="__codelineno-1-49" href="#__codelineno-1-49"></a>| 2-True | 2 | True | ✓ |
-<a id="__codelineno-1-50" name="__codelineno-1-50" href="#__codelineno-1-50"></a>| 3-True | 3 | True | ✓ |
-<a id="__codelineno-1-51" name="__codelineno-1-51" href="#__codelineno-1-51"></a>| happy-hour | 1.5 | True | ⊗ |
+<a id="__codelineno-1-48" name="__codelineno-1-48" href="#__codelineno-1-48"></a>| a-euro-short | 1 | false | ✓ |
+<a id="__codelineno-1-49" name="__codelineno-1-49" href="#__codelineno-1-49"></a>| 2-True | 2 | true | ✓ |
+<a id="__codelineno-1-50" name="__codelineno-1-50" href="#__codelineno-1-50"></a>| 3-True | 3 | true | ✓ |
+<a id="__codelineno-1-51" name="__codelineno-1-51" href="#__codelineno-1-51"></a>| happy-hour | 1.5 | true | ⊗ expected failure: happy-hour pricing not implemented yet |
 <a id="__codelineno-1-52" name="__codelineno-1-52" href="#__codelineno-1-52"></a>
 <a id="__codelineno-1-53" name="__codelineno-1-53" href="#__codelineno-1-53"></a><span class="k">-</span><span class="w"> </span><span class="gs">**happy-hour**</span> — expected failure:
 <a id="__codelineno-1-54" name="__codelineno-1-54" href="#__codelineno-1-54"></a><span class="k">    &gt; </span><span class="ge">assert False == True</span>

@@ -617,6 +617,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Errors
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#expected-failures" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1331,6 +1342,8 @@
 <a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>        <span class="n">buy_coffee</span><span class="p">(</span><span class="n">machine</span><span class="p">)</span>
 </code></pre></div>
 <p>The body runs as the <code>when</code> step. The <code>then</code> step is recorded after the body finishes without an error (here: after <code>pytest.raises</code> catches the exception). If an exception escapes the body, only the <code>when</code> is recorded, and the exception propagates as usual.</p>
+<h2 id="errors">Errors<a class="headerlink" href="#errors" title="Permanent link">&para;</a></h2>
+<p>A scenario whose fixture raises in setup or teardown gets the status <code>error</code> (⚠): the test reached no verdict on the behavior it checks. A failure in the test body stays <code>failed</code>, even when a teardown raises after it. A retried test, as with pytest-rerunfailures, reports its last attempt.</p>
 <h2 id="expected-failures">Expected failures<a class="headerlink" href="#expected-failures" title="Permanent link">&para;</a></h2>
 <p>A scenario that fails as expected gets the status <code>xfailed</code>. That covers <code>@pytest.mark.xfail</code>, a <code>pytest.param(..., marks=pytest.mark.xfail)</code> row of a parametrized test, and <code>pytest.xfail()</code> in the body. The report keeps its steps up to where it broke, the error that broke it and the reason, and does not count it as failing.</p>
 <p>The main use is test-first development at the scenario level: a scenario written ahead of its implementation, as an executable statement of planned behavior. The report lists it under <em>Expected failure</em> with its reason, so planned behavior reads alongside working behavior until the implementation lands.</p>

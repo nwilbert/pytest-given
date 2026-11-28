@@ -1326,15 +1326,15 @@
 <li><strong>Steps</strong>: their phase, narration and nesting.</li>
 <li><strong>Tags</strong></li>
 <li><strong>Status</strong>, including a skip or xfail reason.</li>
-<li><strong>Parameters</strong>: the parameter table's columns, cases, cell values and case statuses.</li>
+<li><strong>Parameters</strong>: the parameter table's columns, cases, cell values, and case statuses and reasons.</li>
 <li><strong>Attachments</strong>: an attachment's content or content type, or an <code>attachment</code> column or cell.</li>
 </ul>
 <p>Steps compare by their text, with each value as the report shows it. A term ref compares by its term, so renaming a term does not change the scenarios that use it. A case ID that pytest generates from the values does not count, only the values do. A custom case ID counts. Nothing else counts, such as the node ID, the source location, the duration, the error or the stories.</p>
 <p>A term is <em>changed</em> when its name or definition differs.</p>
 <p>A value that differs on every run makes its scenario changed in every delta. Examples are a timestamp, a generated ID, or a default <code>str()</code> with a memory address. Fix it at its source, with a fixed clock, a seeded ID generator or a stable <code>__str__</code>, or replace it with a fixed placeholder before attaching. Until then, the HTML's <em>Changed in</em> filter can hide the scenarios that changed only in their attachments.</p>
 <h2 id="how-scenarios-pair">How scenarios pair<a class="headerlink" href="#how-scenarios-pair" title="Permanent link">&para;</a></h2>
-<p>A scenario pairs by its <strong>scenario identity</strong>: its node ID without the parametrize tail, so adding a case does not change it. With <code>group_parametrized=False</code>, each case is a <em>per-case scenario</em> and pairs by its full node ID. A scenario still unpaired then pairs by title, if exactly one unpaired scenario on each side has it. That covers a test moved to another file.</p>
-<p>Anything still unpaired is listed as removed and added, such as a test renamed along with its title. Record such a rename in the <a href="#the-rename-log">rename log</a>. The delta JSON's <code>suggestions</code> lists the removed and added pairs that look like one rename, but never applies them.</p>
+<p>A scenario pairs by its <strong>scenario identity</strong>: its <code>id</code>, which names its test without any case, so adding a case does not change it. With <code>group_parametrized=False</code>, each case is a <em>per-case scenario</em> and pairs by its case's node ID. A scenario still unpaired then pairs by title, if exactly one unpaired scenario on each side has it. That covers a test moved to another file.</p>
+<p>Anything still unpaired is listed as removed and added, such as a test renamed along with its title. Record such a rename in the <a href="#the-rename-log">rename log</a>. The delta JSON's <code>suggestions</code> lists the removed and added pairs that look like one rename, but never applies them. Each is shaped as the rename-log entry that would confirm it — <code>table</code>, <code>old</code>, <code>new</code> and <code>cases</code> — to copy into <code>given-renames.toml</code> as it is.</p>
 <p>Inside a paired scenario, a case whose values changed under a generated case ID, such as <code>2-True</code> to <code>3-True</code>, is likewise one case removed and one added. So is an attachment whose label changed.</p>
 <p>Glossary terms pair by term ID. A term whose kind changed is listed as removed and added. A term that only gains or loses a kind still pairs.</p>
 <h2 id="the-rename-log">The rename log<a class="headerlink" href="#the-rename-log" title="Permanent link">&para;</a></h2>
@@ -1355,7 +1355,7 @@
 <a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="n">rev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"8d41e07c2a9f4b6e1d3c5a7f9e0b2d4c6a8f1e35"</span><span class="w">  </span><span class="c1"># v0.6.0</span>
 </code></pre></div>
 <ul>
-<li><code>[[scenario]]</code> holds scenario identities. <code>old</code> and <code>new</code> are node IDs without the <code>[…]</code> tail. For a <code>group_parametrized=False</code> scenario, that is the part all its cases share.</li>
+<li><code>[[scenario]]</code> holds scenario <code>id</code>s. <code>old</code> and <code>new</code> name the test, never a case. For a <code>group_parametrized=False</code> scenario, that is the <code>id</code> all its cases share.</li>
 <li><code>cases</code> maps old case IDs to new ones. A case it does not name keeps its case ID. One entry records a scenario's rename together with its cases.</li>
 <li><code>new</code> may be left out when <code>cases</code> is given. The identity then stays.</li>
 <li><code>[[term]]</code> holds term IDs. <code>Late fee</code> is <code>late-fee</code>.</li>
@@ -1375,7 +1375,7 @@
 <ul>
 <li>bad TOML</li>
 <li>an entry without <code>old</code>, or with neither <code>new</code> nor <code>cases</code></li>
-<li>an <code>old</code> or <code>new</code> with a parametrize tail</li>
+<li>an <code>old</code> or <code>new</code> that is the node ID of a case in either report</li>
 <li>an unknown key or table</li>
 </ul>
 <p>An entry that is well formed but does not apply is not an error.</p>

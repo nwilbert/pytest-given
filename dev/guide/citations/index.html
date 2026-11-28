@@ -1366,6 +1366,10 @@
 <td>failed</td>
 </tr>
 <tr>
+<td>⚠️</td>
+<td>error: setup or teardown raised</td>
+</tr>
+<tr>
 <td>🟠</td>
 <td>skipped — or, for a story or term, no scenario yet</td>
 </tr>
@@ -1379,7 +1383,7 @@
 </tr>
 </tbody>
 </table>
-<p>A tag, story or term reads <code>❌</code> if any of its scenarios failed, else <code>🔵</code> if any is an expected failure, else <code>✅</code> if any passed, else <code>🟠</code>.</p>
+<p>A tag, story or term reads <code>❌</code> if any of its scenarios failed, else <code>⚠️</code> if any is an error, else <code>🔵</code> if any is an expected failure, else <code>✅</code> if any passed, else <code>🟠</code>.</p>
 <p>Its summary counts its scenarios per status, as in <code>(5 ✅ · 2 🔵)</code>, or reads <code>(no scenarios)</code> for a story nothing covers yet or a term no scenario uses. A tag counts the scenarios below it too, as its link opens them: <code>spec</code> counts those tagged <code>spec/citations</code>. A term counts the scenarios the Glossary view lists for it: those with a term ref to it in their title or steps. A term ref in a story's sentence does not count. A scenario citation has no summary.</p>
 <h2 id="adding-a-report-link">Adding a report link<a class="headerlink" href="#adding-a-report-link" title="Permanent link">&para;</a></h2>
 <p>pytest-given reads five kinds of link into the report:</p>

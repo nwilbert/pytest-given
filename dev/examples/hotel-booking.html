@@ -85,6 +85,8 @@
   --color-skipped-tint: #fbecd5;
   --color-xfailed: #3d5f86;
   --color-xfailed-tint: #e3ebf4;
+  --color-error: #8e3a8a;
+  --color-error-tint: #f6e6f4;
 
   
 
@@ -145,6 +147,8 @@
   --color-skipped-tint: #40332f;
   --color-xfailed: #8fb4dc;
   --color-xfailed-tint: #283240;
+  --color-error: #d79ad2;
+  --color-error-tint: #3a2c3c;
 
   --term-actor-ink: #f5b47a;    --term-actor-line: #cb773e;
   --term-object-ink: #7fded0;   --term-object-line: #53a397;
@@ -394,6 +398,7 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
 .status-pill.active-passed { background: var(--color-passed-tint); color: var(--color-passed); border-color: var(--color-passed); }
 .status-pill.active-failed { background: var(--color-failed-tint); color: var(--color-failed); border-color: var(--color-failed); }
 .status-pill.active-skipped { background: var(--color-skipped-tint); color: var(--color-skipped); border-color: var(--color-skipped); }
+.status-pill.active-error { background: var(--color-error-tint); color: var(--color-error); border-color: var(--color-error); }
 .status-pill.active-xfailed { background: var(--color-xfailed-tint); color: var(--color-xfailed); border-color: var(--color-xfailed); }
 
 .status-pill:not([class*="active-"]) { text-decoration: line-through; }
@@ -658,6 +663,7 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
 }
 .scenario.failed::before { background: var(--color-failed); }
 .scenario.skipped::before { background: var(--color-skipped); }
+.scenario.error::before { background: var(--color-error); }
 .scenario.xfailed::before { background: var(--color-xfailed); }
 
 
@@ -677,6 +683,7 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
 }
 .scenario.multi-case.failed > .scenario-header::before { background: var(--color-failed); }
 .scenario.multi-case.skipped > .scenario-header::before { background: var(--color-skipped); }
+.scenario.multi-case.error > .scenario-header::before { background: var(--color-error); }
 .scenario.multi-case.xfailed > .scenario-header::before { background: var(--color-xfailed); }
 .scenario-header {
   display: flex;
@@ -760,6 +767,7 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
 .scenario-status.passed { color: var(--color-passed); }
 .scenario-status.failed { color: var(--color-failed); }
 .scenario-status.skipped { color: var(--color-skipped); }
+.scenario-status.error { color: var(--color-error); }
 .scenario-status.xfailed { color: var(--color-xfailed); }
 
 
@@ -908,6 +916,8 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
 
 
 .param-table .param-status { text-align: center; }
+.param-table:has(.param-reason) .param-status { text-align: left; }
+.param-reason { margin-left: var(--space-xs); color: var(--text-muted); }
 
 .param-table tbody th.param-id {
   font-weight: normal;
@@ -915,11 +925,12 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   border-top: 1px solid var(--border);
 }
 .param-table tr.failed-row { background: var(--color-failed-tint); }
+.param-table tr.error-row { background: var(--color-error-tint); }
 .param-table tr.xfailed-row { background: var(--color-xfailed-tint); }
 .param-table tbody tr { transition: background-color 120ms ease-out; }
 
 
-.param-table tbody tr:hover:not(.failed-row):not(.xfailed-row):not(.attachment-panel-row) { background: var(--color-accent-tint); }
+.param-table tbody tr:hover:not(.failed-row):not(.error-row):not(.xfailed-row):not(.attachment-panel-row) { background: var(--color-accent-tint); }
 
 
 
@@ -947,6 +958,7 @@ span.param-highlight {
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
   padding: var(--space-md);
 }
+.error-block.error { --error-ink: var(--color-error); }
 .error-block.xfailed { --error-ink: var(--color-xfailed); --error-ground: var(--bg-page); }
 .error-message { color: var(--error-ink); font-family: var(--font-mono); font-weight: 600; font-size: var(--font-size-sm); margin-bottom: var(--space-xs); white-space: pre-wrap; }
 .error-toggle {
@@ -1100,6 +1112,7 @@ span.param-highlight {
 .dot-passed { color: var(--color-passed); }
 .dot-failed { color: var(--color-failed); }
 .dot-skipped { color: var(--color-skipped); }
+.dot-error { color: var(--color-error); }
 .dot-xfailed { color: var(--color-xfailed); }
 
 
@@ -1932,6 +1945,7 @@ span.param-highlight {
       <div class="status-pills">
         <button type="button" class="btn-reset status-pill" :class="{ 'active-passed': shownStatuses.passed }" :aria-pressed="shownStatuses.passed" @click="shownStatuses.passed = !shownStatuses.passed" :disabled="counts.passed === 0">✓ Passed <span x-text="counts.passed"></span></button>
         <button type="button" class="btn-reset status-pill" :class="{ 'active-failed': shownStatuses.failed }" :aria-pressed="shownStatuses.failed" @click="shownStatuses.failed = !shownStatuses.failed" :disabled="counts.failed === 0">✗ Failed <span x-text="counts.failed"></span></button>
+        <button type="button" class="btn-reset status-pill" :class="{ 'active-error': shownStatuses.error }" :aria-pressed="shownStatuses.error" @click="shownStatuses.error = !shownStatuses.error" x-show="counts.error > 0">⚠ Error <span x-text="counts.error"></span></button>
         <button type="button" class="btn-reset status-pill" :class="{ 'active-skipped': shownStatuses.skipped }" :aria-pressed="shownStatuses.skipped" @click="shownStatuses.skipped = !shownStatuses.skipped" x-show="counts.skipped > 0">○ Skipped <span x-text="counts.skipped"></span></button>
         <button type="button" class="btn-reset status-pill" :class="{ 'active-xfailed': shownStatuses.xfailed }" :aria-pressed="shownStatuses.xfailed" @click="shownStatuses.xfailed = !shownStatuses.xfailed" x-show="counts.xfailed > 0">⊗ Expected failure <span x-text="counts.xfailed"></span></button>
       </div>
@@ -1948,7 +1962,7 @@ span.param-highlight {
                   aria-label="Sort groups by scenario count">Count</button>
         </div>
       </div>
-      <div class="seg-toggle"><button type="button" class="btn-reset seg-btn" :class="{ active: view === 'modules' }" :aria-pressed="view === 'modules'" @click="view = 'modules'">Modules</button>
+      <div class="seg-toggle"><button type="button" class="btn-reset seg-btn" :class="{ active: view === 'suites' }" :aria-pressed="view === 'suites'" @click="view = 'suites'">Suites</button>
         
         <button type="button" class="btn-reset seg-btn" :class="{ active: view === 'terms' }" :aria-pressed="view === 'terms'" @click="view = 'terms'">Terms</button>
         
@@ -1994,9 +2008,9 @@ span.param-highlight {
   <div class="header">
     <div style="display:flex; align-items:baseline; gap:var(--space-lg);">
       <div class="header-title" x-text="filteredCount + ' Scenario' + (filteredCount !== 1 ? 's' : '')"></div>
-      <div class="header-context" x-text="filterSummary"></div><span class="filter-chip" x-show="moduleFilter" x-cloak>
-        Module: <span x-text="moduleFilter"></span>
-        <button type="button" class="filter-chip-x" @click="clearModuleFilter()" aria-label="Clear module filter">×</button>
+      <div class="header-context" x-text="filterSummary"></div><span class="filter-chip" x-show="suiteFilter" x-cloak>
+        Suite: <span x-text="suiteFilter"></span>
+        <button type="button" class="filter-chip-x" @click="clearSuiteFilter()" aria-label="Clear suite filter">×</button>
       </span>
       <template x-for="tag in tagFilters" :key="tag">
         <span class="filter-chip" x-cloak>
@@ -2067,7 +2081,7 @@ span.param-highlight {
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/0de8d45e7b814c29366964758cd691129de70345/examples/hotel-booking/test_hotel_booking.py#L217">examples/hotel-booking/test_hotel_booking.py:217</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/bd8488c0729dd4d2076129840753a4fc3683b94b/examples/hotel-booking/test_hotel_booking.py#L217">examples/hotel-booking/test_hotel_booking.py:217</a></div>
       
     </div>
     </div>
@@ -2126,7 +2140,7 @@ span.param-highlight {
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/0de8d45e7b814c29366964758cd691129de70345/examples/hotel-booking/test_hotel_booking.py#L239">examples/hotel-booking/test_hotel_booking.py:239</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/bd8488c0729dd4d2076129840753a4fc3683b94b/examples/hotel-booking/test_hotel_booking.py#L239">examples/hotel-booking/test_hotel_booking.py:239</a></div>
       
     </div>
     </div>
@@ -2134,7 +2148,7 @@ span.param-highlight {
   <div class="scenario failed multi-case"
        x-show="isVisible(2)"
        id="scenario-2"
-       data-scenario-id="examples/hotel-booking/test_hotel_booking.py::test_payment_declined[credit card-insufficient funds]">
+       data-scenario-id="examples/hotel-booking/test_hotel_booking.py::test_payment_declined">
     <div class="scenario-header" @click="toggleScenario(2)">
       <div style="display:flex; align-items:center;">
         <button type="button" class="disclosure-btn" aria-controls="scenario-body-2" :aria-expanded="!!expandedScenarios[2]" :aria-label="(expandedScenarios[2] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(2)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[2] }"></span></button>
@@ -2149,7 +2163,7 @@ span.param-highlight {
         
         
         <span class="scenario-status failed">✗ failed</span>
-        <span class="scenario-duration">50ms</span>
+        <span class="scenario-duration">13ms</span>
       </span>
     </div>
 
@@ -2262,7 +2276,7 @@ E     + unsupported payment method</pre>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/0de8d45e7b814c29366964758cd691129de70345/examples/hotel-booking/test_hotel_booking.py#L278">examples/hotel-booking/test_hotel_booking.py:278</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/bd8488c0729dd4d2076129840753a4fc3683b94b/examples/hotel-booking/test_hotel_booking.py#L278">examples/hotel-booking/test_hotel_booking.py:278</a></div>
       
     </div>
     </div>
@@ -2309,7 +2323,7 @@ E     + unsupported payment method</pre>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/0de8d45e7b814c29366964758cd691129de70345/examples/hotel-booking/test_hotel_booking.py#L332">examples/hotel-booking/test_hotel_booking.py:332</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/bd8488c0729dd4d2076129840753a4fc3683b94b/examples/hotel-booking/test_hotel_booking.py#L332">examples/hotel-booking/test_hotel_booking.py:332</a></div>
       
     </div>
     </div>
@@ -2328,7 +2342,7 @@ E     + unsupported payment method</pre>
         
         
         <span class="scenario-status xfailed">⊗ expected failure</span>
-        <span class="scenario-duration">3ms</span>
+        <span class="scenario-duration">2ms</span>
       </span>
     </div>
 
@@ -2364,7 +2378,7 @@ E     + unsupported payment method</pre>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/0de8d45e7b814c29366964758cd691129de70345/examples/hotel-booking/test_hotel_booking.py#L351">examples/hotel-booking/test_hotel_booking.py:351</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/bd8488c0729dd4d2076129840753a4fc3683b94b/examples/hotel-booking/test_hotel_booking.py#L351">examples/hotel-booking/test_hotel_booking.py:351</a></div>
       
     </div>
     </div>
@@ -2423,7 +2437,7 @@ E     + unsupported payment method</pre>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/0de8d45e7b814c29366964758cd691129de70345/examples/hotel-booking/test_hotel_booking.py#L371">examples/hotel-booking/test_hotel_booking.py:371</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/bd8488c0729dd4d2076129840753a4fc3683b94b/examples/hotel-booking/test_hotel_booking.py#L371">examples/hotel-booking/test_hotel_booking.py:371</a></div>
       
     </div>
     </div>
@@ -2789,7 +2803,7 @@ E     + unsupported payment method</pre>
               
               <button type="button" class="btn-reset use-chip scenario-jump"
                       x-show="expandedScenarios[2]" x-cloak
-                      data-goto-scenario="examples/hotel-booking/test_hotel_booking.py::test_payment_declined[credit card-insufficient funds]">Open in Scenarios <span aria-hidden="true">→</span></button>
+                      data-goto-scenario="examples/hotel-booking/test_hotel_booking.py::test_payment_declined">Open in Scenarios <span aria-hidden="true">→</span></button>
             </div>
           </div>
           
@@ -2816,7 +2830,7 @@ E     + unsupported payment method</pre>
           </div>
         </div>
         
-        <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/0de8d45e7b814c29366964758cd691129de70345/examples/hotel-booking/test_hotel_booking.py#L122">examples/hotel-booking/test_hotel_booking.py:122</a></div>
+        <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/bd8488c0729dd4d2076129840753a4fc3683b94b/examples/hotel-booking/test_hotel_booking.py#L122">examples/hotel-booking/test_hotel_booking.py:122</a></div>
         
       </div>
       <div data-story-id="cancel-a-booking" x-show="selectedStory === $el.dataset.storyId"
@@ -3012,7 +3026,7 @@ E     + unsupported payment method</pre>
           </div>
         </div>
         
-        <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/0de8d45e7b814c29366964758cd691129de70345/examples/hotel-booking/test_hotel_booking.py#L165">examples/hotel-booking/test_hotel_booking.py:165</a></div>
+        <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/bd8488c0729dd4d2076129840753a4fc3683b94b/examples/hotel-booking/test_hotel_booking.py#L165">examples/hotel-booking/test_hotel_booking.py:165</a></div>
         
       </div>
       
@@ -3213,7 +3227,7 @@ E     + unsupported payment method</pre>
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/0de8d45e7b814c29366964758cd691129de70345/examples/hotel-booking/test_hotel_booking.py#L93">examples/hotel-booking/test_hotel_booking.py:93</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/bd8488c0729dd4d2076129840753a4fc3683b94b/examples/hotel-booking/test_hotel_booking.py#L93">examples/hotel-booking/test_hotel_booking.py:93</a></div>
                 
               </div>
             </div>
@@ -3273,7 +3287,7 @@ E     + unsupported payment method</pre>
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/0de8d45e7b814c29366964758cd691129de70345/examples/hotel-booking/test_hotel_booking.py#L98">examples/hotel-booking/test_hotel_booking.py:98</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/bd8488c0729dd4d2076129840753a4fc3683b94b/examples/hotel-booking/test_hotel_booking.py#L98">examples/hotel-booking/test_hotel_booking.py:98</a></div>
                 
               </div>
             </div>
@@ -3326,7 +3340,7 @@ E     + unsupported payment method</pre>
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/0de8d45e7b814c29366964758cd691129de70345/examples/hotel-booking/test_hotel_booking.py#L101">examples/hotel-booking/test_hotel_booking.py:101</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/bd8488c0729dd4d2076129840753a4fc3683b94b/examples/hotel-booking/test_hotel_booking.py#L101">examples/hotel-booking/test_hotel_booking.py:101</a></div>
                 
               </div>
             </div>
@@ -3379,7 +3393,7 @@ E     + unsupported payment method</pre>
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/0de8d45e7b814c29366964758cd691129de70345/examples/hotel-booking/test_hotel_booking.py#L105">examples/hotel-booking/test_hotel_booking.py:105</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/bd8488c0729dd4d2076129840753a4fc3683b94b/examples/hotel-booking/test_hotel_booking.py#L105">examples/hotel-booking/test_hotel_booking.py:105</a></div>
                 
               </div>
             </div>
@@ -3439,7 +3453,7 @@ E     + unsupported payment method</pre>
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/0de8d45e7b814c29366964758cd691129de70345/examples/hotel-booking/test_hotel_booking.py#L106">examples/hotel-booking/test_hotel_booking.py:106</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/bd8488c0729dd4d2076129840753a4fc3683b94b/examples/hotel-booking/test_hotel_booking.py#L106">examples/hotel-booking/test_hotel_booking.py:106</a></div>
                 
               </div>
             </div>
@@ -3505,7 +3519,7 @@ E     + unsupported payment method</pre>
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/0de8d45e7b814c29366964758cd691129de70345/examples/hotel-booking/test_hotel_booking.py#L111">examples/hotel-booking/test_hotel_booking.py:111</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/bd8488c0729dd4d2076129840753a4fc3683b94b/examples/hotel-booking/test_hotel_booking.py#L111">examples/hotel-booking/test_hotel_booking.py:111</a></div>
                 
               </div>
             </div>
@@ -3551,7 +3565,7 @@ E     + unsupported payment method</pre>
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/0de8d45e7b814c29366964758cd691129de70345/examples/hotel-booking/test_hotel_booking.py#L114">examples/hotel-booking/test_hotel_booking.py:114</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/bd8488c0729dd4d2076129840753a4fc3683b94b/examples/hotel-booking/test_hotel_booking.py#L114">examples/hotel-booking/test_hotel_booking.py:114</a></div>
                 
               </div>
             </div>
@@ -3604,7 +3618,7 @@ E     + unsupported payment method</pre>
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/0de8d45e7b814c29366964758cd691129de70345/examples/hotel-booking/test_hotel_booking.py#L117">examples/hotel-booking/test_hotel_booking.py:117</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/bd8488c0729dd4d2076129840753a4fc3683b94b/examples/hotel-booking/test_hotel_booking.py#L117">examples/hotel-booking/test_hotel_booking.py:117</a></div>
                 
               </div>
             </div>
@@ -3675,7 +3689,7 @@ E     + unsupported payment method</pre>
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/0de8d45e7b814c29366964758cd691129de70345/examples/hotel-booking/test_hotel_booking.py#L84">examples/hotel-booking/test_hotel_booking.py:84</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/bd8488c0729dd4d2076129840753a4fc3683b94b/examples/hotel-booking/test_hotel_booking.py#L84">examples/hotel-booking/test_hotel_booking.py:84</a></div>
                 
               </div>
             </div>
@@ -3744,7 +3758,7 @@ E     + unsupported payment method</pre>
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/0de8d45e7b814c29366964758cd691129de70345/examples/hotel-booking/test_hotel_booking.py#L85">examples/hotel-booking/test_hotel_booking.py:85</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/bd8488c0729dd4d2076129840753a4fc3683b94b/examples/hotel-booking/test_hotel_booking.py#L85">examples/hotel-booking/test_hotel_booking.py:85</a></div>
                 
               </div>
             </div>
@@ -3799,7 +3813,7 @@ E     + unsupported payment method</pre>
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/0de8d45e7b814c29366964758cd691129de70345/examples/hotel-booking/test_hotel_booking.py#L88">examples/hotel-booking/test_hotel_booking.py:88</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/bd8488c0729dd4d2076129840753a4fc3683b94b/examples/hotel-booking/test_hotel_booking.py#L88">examples/hotel-booking/test_hotel_booking.py:88</a></div>
                 
               </div>
             </div>
@@ -3859,7 +3873,7 @@ E     + unsupported payment method</pre>
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/0de8d45e7b814c29366964758cd691129de70345/examples/hotel-booking/test_hotel_booking.py#L90">examples/hotel-booking/test_hotel_booking.py:90</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/bd8488c0729dd4d2076129840753a4fc3683b94b/examples/hotel-booking/test_hotel_booking.py#L90">examples/hotel-booking/test_hotel_booking.py:90</a></div>
                 
               </div>
             </div>
@@ -3907,7 +3921,7 @@ E     + unsupported payment method</pre>
                 <div class="refs-line refs-scenarios refs-none">No scenario uses this term.</div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/0de8d45e7b814c29366964758cd691129de70345/examples/hotel-booking/test_hotel_booking.py#L149">examples/hotel-booking/test_hotel_booking.py:149</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/bd8488c0729dd4d2076129840753a4fc3683b94b/examples/hotel-booking/test_hotel_booking.py#L149">examples/hotel-booking/test_hotel_booking.py:149</a></div>
                 
               </div>
             </div>
@@ -3955,7 +3969,7 @@ E     + unsupported payment method</pre>
                 <div class="refs-line refs-scenarios refs-none">No scenario uses this term.</div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/0de8d45e7b814c29366964758cd691129de70345/examples/hotel-booking/test_hotel_booking.py#L150">examples/hotel-booking/test_hotel_booking.py:150</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/bd8488c0729dd4d2076129840753a4fc3683b94b/examples/hotel-booking/test_hotel_booking.py#L150">examples/hotel-booking/test_hotel_booking.py:150</a></div>
                 
               </div>
             </div>
@@ -4101,7 +4115,7 @@ E     + unsupported payment method</pre>
 </div>
 
 <script>
-window.__REPORT_DATA__ = JSON.parse("{\"metadata\":{\"timestamp\":\"2026-11-21T21:21:13.831339+00:00\"},\"status_labels\":{\"passed\":\"passed\",\"failed\":\"failed\",\"skipped\":\"skipped\",\"xfailed\":\"expected failure\"},\"glossary\":{\"terms\":[{\"id\":\"organizer\",\"canonical\":\"Organizer\",\"kind\":\"actor\",\"definition\":\"Person booking accommodation on behalf of a group.\",\"definition_html\":\"Person booking accommodation on behalf of a group.\",\"section_key\":\"Other\",\"avoid\":[]},{\"id\":\"guest\",\"canonical\":\"Guest\",\"kind\":\"actor\",\"definition\":\"Individual traveler in the group.\",\"definition_html\":\"Individual traveler in the group.\",\"section_key\":\"Other\",\"avoid\":[\"Customer\",\"Client\"]},{\"id\":\"booking-system\",\"canonical\":\"Booking System\",\"kind\":\"actor\",\"definition\":\"Automated back-end for stays.\",\"definition_html\":\"Automated back-end for stays.\",\"section_key\":\"Other\",\"avoid\":[]},{\"id\":\"room\",\"canonical\":\"Room\",\"kind\":\"object\",\"definition\":\"A bookable hotel room.\",\"definition_html\":\"A bookable hotel room.\",\"section_key\":\"Other\",\"avoid\":[]},{\"id\":\"booking\",\"canonical\":\"Booking\",\"kind\":\"object\",\"definition\":\"A claim on one or more **rooms** for given dates.\",\"definition_html\":\"A claim on one or more <strong>rooms<\/strong> for given dates.\",\"section_key\":\"Booking\",\"avoid\":[\"Reservation\"]},{\"id\":\"confirmation\",\"canonical\":\"Confirmation\",\"kind\":\"object\",\"definition\":\"Notification of a successful **booking**.\",\"definition_html\":\"Notification of a successful <strong>booking<\/strong>.\",\"section_key\":\"Booking\",\"avoid\":[\"Receipt\"]},{\"id\":\"confirm\",\"canonical\":\"confirm\",\"kind\":\"activity\",\"definition\":\"Guarantee a paid **booking** so its **rooms** are held for arrival.\",\"definition_html\":\"Guarantee a paid <strong>booking<\/strong> so its <strong>rooms<\/strong> are held for arrival.\",\"section_key\":\"Booking\",\"avoid\":[]},{\"id\":\"cancel\",\"canonical\":\"cancel\",\"kind\":\"activity\",\"definition\":\"Withdraw a **booking** before arrival.\",\"definition_html\":\"Withdraw a <strong>booking<\/strong> before arrival.\",\"section_key\":\"Booking\",\"avoid\":[]},{\"id\":\"rebook\",\"canonical\":\"rebook\",\"kind\":\"activity\",\"definition\":\"Restore a cancelled **booking** for the same **rooms** and dates.\",\"definition_html\":\"Restore a cancelled <strong>booking<\/strong> for the same <strong>rooms<\/strong> and dates.\",\"section_key\":\"Booking\",\"avoid\":[]},{\"id\":\"payment\",\"canonical\":\"Payment\",\"kind\":\"object\",\"definition\":\"Money transferred for a **booking**.\",\"definition_html\":\"Money transferred for a <strong>booking<\/strong>.\",\"section_key\":\"Payment\",\"avoid\":[]},{\"id\":\"decline\",\"canonical\":\"decline\",\"kind\":\"activity\",\"definition\":\"Refuse a **payment**, leaving its **booking** pending.\",\"definition_html\":\"Refuse a <strong>payment<\/strong>, leaving its <strong>booking<\/strong> pending.\",\"section_key\":\"Payment\",\"avoid\":[]},{\"id\":\"refund\",\"canonical\":\"refund\",\"kind\":\"activity\",\"definition\":\"Return the **payment** for a cancelled **booking**.\",\"definition_html\":\"Return the <strong>payment<\/strong> for a cancelled <strong>booking<\/strong>.\",\"section_key\":\"Payment\",\"avoid\":[]},{\"id\":\"redeems\",\"canonical\":\"redeems\",\"kind\":\"activity\",\"definition\":null,\"definition_html\":\"\",\"section_key\":\"Other\",\"avoid\":[]},{\"id\":\"loyalty-points\",\"canonical\":\"loyalty points\",\"kind\":\"object\",\"definition\":null,\"definition_html\":\"\",\"section_key\":\"Other\",\"avoid\":[]}]},\"scenarios\":[{\"id\":\"examples/hotel-booking/test_hotel_booking.py::test_pick_suite\",\"module\":\"test_hotel_booking\",\"tags\":[],\"status\":\"passed\",\"search_text\":\"A search offers only the available rooms\"},{\"id\":\"examples/hotel-booking/test_hotel_booking.py::test_complete_booking\",\"module\":\"test_hotel_booking\",\"tags\":[],\"status\":\"passed\",\"search_text\":\"A paid booking is confirmed to every guest\"},{\"id\":\"examples/hotel-booking/test_hotel_booking.py::test_payment_declined[credit card-insufficient funds]\",\"module\":\"test_hotel_booking\",\"tags\":[\"error-handling\",\"ticket/HB-17\"],\"status\":\"failed\",\"search_text\":\"A declined payment leaves the booking pending\"},{\"id\":\"examples/hotel-booking/test_hotel_booking.py::test_cancel_booking\",\"module\":\"test_hotel_booking\",\"tags\":[],\"status\":\"passed\",\"search_text\":\"Cancelling a paid booking refunds it and notifies the guest\"},{\"id\":\"examples/hotel-booking/test_hotel_booking.py::test_rebook_cancelled_booking\",\"module\":\"test_hotel_booking\",\"tags\":[],\"status\":\"xfailed\",\"search_text\":\"Rebooking restores a cancelled booking\"},{\"id\":\"examples/hotel-booking/test_hotel_booking.py::test_check_in_then_cancel\",\"module\":\"test_hotel_booking\",\"tags\":[\"error-handling\"],\"status\":\"passed\",\"search_text\":\"A booking can be cancelled only before its guest checks in\"}],\"views\":[\"scenarios\",\"stories\",\"glossary\"],\"story_ids\":[\"book-a-group-trip\",\"cancel-a-booking\"],\"expandable_term_ids\":[\"organizer\",\"guest\",\"booking-system\",\"room\",\"booking\",\"confirmation\",\"confirm\",\"cancel\",\"rebook\",\"payment\",\"decline\",\"refund\",\"redeems\",\"loyalty-points\"],\"term_scenarios\":{\"organizer\":[\"examples/hotel-booking/test_hotel_booking.py::test_pick_suite\",\"examples/hotel-booking/test_hotel_booking.py::test_complete_booking\",\"examples/hotel-booking/test_hotel_booking.py::test_payment_declined[credit card-insufficient funds]\"],\"room\":[\"examples/hotel-booking/test_hotel_booking.py::test_pick_suite\",\"examples/hotel-booking/test_hotel_booking.py::test_complete_booking\",\"examples/hotel-booking/test_hotel_booking.py::test_check_in_then_cancel\"],\"guest\":[\"examples/hotel-booking/test_hotel_booking.py::test_complete_booking\",\"examples/hotel-booking/test_hotel_booking.py::test_payment_declined[credit card-insufficient funds]\",\"examples/hotel-booking/test_hotel_booking.py::test_cancel_booking\",\"examples/hotel-booking/test_hotel_booking.py::test_rebook_cancelled_booking\",\"examples/hotel-booking/test_hotel_booking.py::test_check_in_then_cancel\"],\"booking\":[\"examples/hotel-booking/test_hotel_booking.py::test_complete_booking\",\"examples/hotel-booking/test_hotel_booking.py::test_payment_declined[credit card-insufficient funds]\",\"examples/hotel-booking/test_hotel_booking.py::test_cancel_booking\",\"examples/hotel-booking/test_hotel_booking.py::test_rebook_cancelled_booking\",\"examples/hotel-booking/test_hotel_booking.py::test_check_in_then_cancel\"],\"payment\":[\"examples/hotel-booking/test_hotel_booking.py::test_complete_booking\",\"examples/hotel-booking/test_hotel_booking.py::test_payment_declined[credit card-insufficient funds]\",\"examples/hotel-booking/test_hotel_booking.py::test_cancel_booking\"],\"booking-system\":[\"examples/hotel-booking/test_hotel_booking.py::test_complete_booking\",\"examples/hotel-booking/test_hotel_booking.py::test_payment_declined[credit card-insufficient funds]\",\"examples/hotel-booking/test_hotel_booking.py::test_cancel_booking\"],\"confirm\":[\"examples/hotel-booking/test_hotel_booking.py::test_complete_booking\"],\"confirmation\":[\"examples/hotel-booking/test_hotel_booking.py::test_complete_booking\",\"examples/hotel-booking/test_hotel_booking.py::test_payment_declined[credit card-insufficient funds]\",\"examples/hotel-booking/test_hotel_booking.py::test_cancel_booking\"],\"decline\":[\"examples/hotel-booking/test_hotel_booking.py::test_payment_declined[credit card-insufficient funds]\"],\"cancel\":[\"examples/hotel-booking/test_hotel_booking.py::test_cancel_booking\",\"examples/hotel-booking/test_hotel_booking.py::test_check_in_then_cancel\"],\"refund\":[\"examples/hotel-booking/test_hotel_booking.py::test_cancel_booking\"],\"rebook\":[\"examples/hotel-booking/test_hotel_booking.py::test_rebook_cancelled_booking\"]},\"scenario_sentences\":{\"examples/hotel-booking/test_hotel_booking.py::test_pick_suite\":{\"book-a-group-trip\":[1,2]},\"examples/hotel-booking/test_hotel_booking.py::test_complete_booking\":{\"book-a-group-trip\":[2,3,4,5,6,8]},\"examples/hotel-booking/test_hotel_booking.py::test_payment_declined[credit card-insufficient funds]\":{\"book-a-group-trip\":[3,4]},\"examples/hotel-booking/test_hotel_booking.py::test_cancel_booking\":{\"cancel-a-booking\":[1,2,3]},\"examples/hotel-booking/test_hotel_booking.py::test_rebook_cancelled_booking\":{\"cancel-a-booking\":[4]},\"examples/hotel-booking/test_hotel_booking.py::test_check_in_then_cancel\":{\"book-a-group-trip\":[8],\"cancel-a-booking\":[1]}},\"sentence_labels\":{\"book-a-group-trip:1\":\"Book a Group Trip, sentence 1: Carol searches for Room\",\"book-a-group-trip:2\":\"Book a Group Trip, sentence 2: Carol selects Deluxe Suite\",\"book-a-group-trip:3\":\"Book a Group Trip, sentence 3: Carol adds Alice to Booking \\u00b7 Carol adds Bob to Booking\",\"book-a-group-trip:4\":\"Book a Group Trip, sentence 4: Carol submits Payment for Booking\",\"book-a-group-trip:5\":\"Book a Group Trip, sentence 5: Booking System confirms Booking\",\"book-a-group-trip:6\":\"Book a Group Trip, sentence 6: Booking System sends Confirmation to Alice \\u00b7 Booking System sends Confirmation to Bob\",\"book-a-group-trip:7\":\"Book a Group Trip, sentence 7: Carol redeems loyalty points\",\"book-a-group-trip:8\":\"Book a Group Trip, sentence 8: Alice checks in to Deluxe Suite \\u00b7 Bob checks in to Deluxe Suite\",\"cancel-a-booking:1\":\"Cancel a Booking, sentence 1: Alice cancels Booking\",\"cancel-a-booking:2\":\"Cancel a Booking, sentence 2: Booking System refunds Payment for Booking\",\"cancel-a-booking:3\":\"Cancel a Booking, sentence 3: Booking System sends Confirmation to Alice\",\"cancel-a-booking:4\":\"Cancel a Booking, sentence 4: Alice asks to rebook Booking\"},\"scenario_slugs\":{\"hotel_booking/pick_suite\":\"examples/hotel-booking/test_hotel_booking.py::test_pick_suite\",\"hotel_booking/complete_booking\":\"examples/hotel-booking/test_hotel_booking.py::test_complete_booking\",\"hotel_booking/payment_declined\":\"examples/hotel-booking/test_hotel_booking.py::test_payment_declined[credit card-insufficient funds]\",\"hotel_booking/cancel_booking\":\"examples/hotel-booking/test_hotel_booking.py::test_cancel_booking\",\"hotel_booking/rebook_cancelled_booking\":\"examples/hotel-booking/test_hotel_booking.py::test_rebook_cancelled_booking\",\"hotel_booking/check_in_then_cancel\":\"examples/hotel-booking/test_hotel_booking.py::test_check_in_then_cancel\"},\"citations\":{\"templates\":{\"citation\":[\"\",\"glyph\",\" [\",\"title\",\"](https://nwilbert.github.io/pytest-given/dev/examples/hotel-booking.html#\",\"fragment\",\")\",\"summary\",\"\"],\"narrated\":[\"<details markdown=\\\"1\\\">\\n<summary>\",\"glyph\",\" <a href=\\\"https://nwilbert.github.io/pytest-given/dev/examples/hotel-booking.html#\",\"fragment\",\"\\\">\",\"html_title\",\"<\/a><\/summary>\\n\\n<\/details>\"],\"defining\":[\"<details markdown=\\\"1\\\">\\n<summary>\",\"glyph\",\" <a href=\\\"https://nwilbert.github.io/pytest-given/dev/examples/hotel-booking.html#\",\"fragment\",\"\\\">\",\"html_title\",\"<\/a>\",\"summary\",\"<\/summary>\\n\\n<\/details>\"]},\"scenario\":[[\"\\u2705\",\"scenario=examples/hotel-booking/test_hotel_booking.py::test_pick_suite\",\"A search offers only the available rooms\"],[\"\\u2705\",\"scenario=examples/hotel-booking/test_hotel_booking.py::test_complete_booking\",\"A paid booking is confirmed to every guest\"],[\"\\u274c\",\"scenario=examples/hotel-booking/test_hotel_booking.py::test_payment_declined\",\"A declined payment leaves the booking pending\"],[\"\\u2705\",\"scenario=examples/hotel-booking/test_hotel_booking.py::test_cancel_booking\",\"Cancelling a paid booking refunds it and notifies the guest\"],[\"\\ud83d\\udd35\",\"scenario=examples/hotel-booking/test_hotel_booking.py::test_rebook_cancelled_booking\",\"Rebooking restores a cancelled booking\"],[\"\\u2705\",\"scenario=examples/hotel-booking/test_hotel_booking.py::test_check_in_then_cancel\",\"A booking can be cancelled only before its guest checks in\"]],\"tag\":{\"error-handling\":[\"\\u274c\",\"tag=error-handling\",\"error-handling\",\" (1 \\u2705 \\u00b7 1 \\u274c)\"],\"ticket\":[\"\\u274c\",\"tag=ticket\",\"ticket\",\" (1 \\u274c)\"],\"ticket/HB-17\":[\"\\u274c\",\"tag=ticket/HB-17\",\"ticket/HB-17\",\" (1 \\u274c)\"]},\"story\":{\"book-a-group-trip\":[\"\\u274c\",\"view=stories&story=book-a-group-trip\",\"Book a Group Trip\",\" (3 \\u2705 \\u00b7 1 \\u274c)\"],\"cancel-a-booking\":[\"\\ud83d\\udd35\",\"view=stories&story=cancel-a-booking\",\"Cancel a Booking\",\" (2 \\u2705 \\u00b7 1 \\ud83d\\udd35)\"]},\"term\":{\"organizer\":[\"\\u274c\",\"view=glossary&term=organizer\",\"Organizer\",\" (2 \\u2705 \\u00b7 1 \\u274c)\"],\"guest\":[\"\\u274c\",\"view=glossary&term=guest\",\"Guest\",\" (3 \\u2705 \\u00b7 1 \\u274c \\u00b7 1 \\ud83d\\udd35)\"],\"booking-system\":[\"\\u274c\",\"view=glossary&term=booking-system\",\"Booking System\",\" (2 \\u2705 \\u00b7 1 \\u274c)\"],\"room\":[\"\\u2705\",\"view=glossary&term=room\",\"Room\",\" (3 \\u2705)\"],\"booking\":[\"\\u274c\",\"view=glossary&term=booking\",\"Booking\",\" (3 \\u2705 \\u00b7 1 \\u274c \\u00b7 1 \\ud83d\\udd35)\"],\"confirmation\":[\"\\u274c\",\"view=glossary&term=confirmation\",\"Confirmation\",\" (2 \\u2705 \\u00b7 1 \\u274c)\"],\"confirm\":[\"\\u2705\",\"view=glossary&term=confirm\",\"confirm\",\" (1 \\u2705)\"],\"cancel\":[\"\\u2705\",\"view=glossary&term=cancel\",\"cancel\",\" (2 \\u2705)\"],\"rebook\":[\"\\ud83d\\udd35\",\"view=glossary&term=rebook\",\"rebook\",\" (1 \\ud83d\\udd35)\"],\"payment\":[\"\\u274c\",\"view=glossary&term=payment\",\"Payment\",\" (2 \\u2705 \\u00b7 1 \\u274c)\"],\"decline\":[\"\\u274c\",\"view=glossary&term=decline\",\"decline\",\" (1 \\u274c)\"],\"refund\":[\"\\u2705\",\"view=glossary&term=refund\",\"refund\",\" (1 \\u2705)\"],\"redeems\":[\"\\ud83d\\udfe0\",\"view=glossary&term=redeems\",\"redeems\",\" (no scenarios)\"],\"loyalty-points\":[\"\\ud83d\\udfe0\",\"view=glossary&term=loyalty-points\",\"loyalty points\",\" (no scenarios)\"]}},\"cited_scenario_ids\":{\"examples/hotel-booking/test_hotel_booking.py::test_payment_declined\":\"examples/hotel-booking/test_hotel_booking.py::test_payment_declined[credit card-insufficient funds]\"}}");
+window.__REPORT_DATA__ = JSON.parse("{\"metadata\":{\"timestamp\":\"2026-11-27T14:59:08.470734+00:00\"},\"status_labels\":{\"passed\":\"passed\",\"failed\":\"failed\",\"error\":\"error\",\"skipped\":\"skipped\",\"xfailed\":\"expected failure\"},\"suite_sep\":\" \\u203a \",\"glossary\":{\"terms\":[{\"id\":\"organizer\",\"canonical\":\"Organizer\",\"kind\":\"actor\",\"definition\":\"Person booking accommodation on behalf of a group.\",\"definition_html\":\"Person booking accommodation on behalf of a group.\",\"section_key\":\"Other\",\"avoid\":[]},{\"id\":\"guest\",\"canonical\":\"Guest\",\"kind\":\"actor\",\"definition\":\"Individual traveler in the group.\",\"definition_html\":\"Individual traveler in the group.\",\"section_key\":\"Other\",\"avoid\":[\"Customer\",\"Client\"]},{\"id\":\"booking-system\",\"canonical\":\"Booking System\",\"kind\":\"actor\",\"definition\":\"Automated back-end for stays.\",\"definition_html\":\"Automated back-end for stays.\",\"section_key\":\"Other\",\"avoid\":[]},{\"id\":\"room\",\"canonical\":\"Room\",\"kind\":\"object\",\"definition\":\"A bookable hotel room.\",\"definition_html\":\"A bookable hotel room.\",\"section_key\":\"Other\",\"avoid\":[]},{\"id\":\"booking\",\"canonical\":\"Booking\",\"kind\":\"object\",\"definition\":\"A claim on one or more **rooms** for given dates.\",\"definition_html\":\"A claim on one or more <strong>rooms<\/strong> for given dates.\",\"section_key\":\"Booking\",\"avoid\":[\"Reservation\"]},{\"id\":\"confirmation\",\"canonical\":\"Confirmation\",\"kind\":\"object\",\"definition\":\"Notification of a successful **booking**.\",\"definition_html\":\"Notification of a successful <strong>booking<\/strong>.\",\"section_key\":\"Booking\",\"avoid\":[\"Receipt\"]},{\"id\":\"confirm\",\"canonical\":\"confirm\",\"kind\":\"activity\",\"definition\":\"Guarantee a paid **booking** so its **rooms** are held for arrival.\",\"definition_html\":\"Guarantee a paid <strong>booking<\/strong> so its <strong>rooms<\/strong> are held for arrival.\",\"section_key\":\"Booking\",\"avoid\":[]},{\"id\":\"cancel\",\"canonical\":\"cancel\",\"kind\":\"activity\",\"definition\":\"Withdraw a **booking** before arrival.\",\"definition_html\":\"Withdraw a <strong>booking<\/strong> before arrival.\",\"section_key\":\"Booking\",\"avoid\":[]},{\"id\":\"rebook\",\"canonical\":\"rebook\",\"kind\":\"activity\",\"definition\":\"Restore a cancelled **booking** for the same **rooms** and dates.\",\"definition_html\":\"Restore a cancelled <strong>booking<\/strong> for the same <strong>rooms<\/strong> and dates.\",\"section_key\":\"Booking\",\"avoid\":[]},{\"id\":\"payment\",\"canonical\":\"Payment\",\"kind\":\"object\",\"definition\":\"Money transferred for a **booking**.\",\"definition_html\":\"Money transferred for a <strong>booking<\/strong>.\",\"section_key\":\"Payment\",\"avoid\":[]},{\"id\":\"decline\",\"canonical\":\"decline\",\"kind\":\"activity\",\"definition\":\"Refuse a **payment**, leaving its **booking** pending.\",\"definition_html\":\"Refuse a <strong>payment<\/strong>, leaving its <strong>booking<\/strong> pending.\",\"section_key\":\"Payment\",\"avoid\":[]},{\"id\":\"refund\",\"canonical\":\"refund\",\"kind\":\"activity\",\"definition\":\"Return the **payment** for a cancelled **booking**.\",\"definition_html\":\"Return the <strong>payment<\/strong> for a cancelled <strong>booking<\/strong>.\",\"section_key\":\"Payment\",\"avoid\":[]},{\"id\":\"redeems\",\"canonical\":\"redeems\",\"kind\":\"activity\",\"definition\":null,\"definition_html\":\"\",\"section_key\":\"Other\",\"avoid\":[]},{\"id\":\"loyalty-points\",\"canonical\":\"loyalty points\",\"kind\":\"object\",\"definition\":null,\"definition_html\":\"\",\"section_key\":\"Other\",\"avoid\":[]}]},\"scenarios\":[{\"id\":\"examples/hotel-booking/test_hotel_booking.py::test_pick_suite\",\"suite\":[\"test_hotel_booking\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"A search offers only the available rooms\"},{\"id\":\"examples/hotel-booking/test_hotel_booking.py::test_complete_booking\",\"suite\":[\"test_hotel_booking\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"A paid booking is confirmed to every guest\"},{\"id\":\"examples/hotel-booking/test_hotel_booking.py::test_payment_declined\",\"suite\":[\"test_hotel_booking\"],\"tags\":[\"error-handling\",\"ticket/HB-17\"],\"status\":\"failed\",\"search_text\":\"A declined payment leaves the booking pending\"},{\"id\":\"examples/hotel-booking/test_hotel_booking.py::test_cancel_booking\",\"suite\":[\"test_hotel_booking\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Cancelling a paid booking refunds it and notifies the guest\"},{\"id\":\"examples/hotel-booking/test_hotel_booking.py::test_rebook_cancelled_booking\",\"suite\":[\"test_hotel_booking\"],\"tags\":[],\"status\":\"xfailed\",\"search_text\":\"Rebooking restores a cancelled booking\"},{\"id\":\"examples/hotel-booking/test_hotel_booking.py::test_check_in_then_cancel\",\"suite\":[\"test_hotel_booking\"],\"tags\":[\"error-handling\"],\"status\":\"passed\",\"search_text\":\"A booking can be cancelled only before its guest checks in\"}],\"views\":[\"scenarios\",\"stories\",\"glossary\"],\"story_ids\":[\"book-a-group-trip\",\"cancel-a-booking\"],\"expandable_term_ids\":[\"organizer\",\"guest\",\"booking-system\",\"room\",\"booking\",\"confirmation\",\"confirm\",\"cancel\",\"rebook\",\"payment\",\"decline\",\"refund\",\"redeems\",\"loyalty-points\"],\"term_scenarios\":{\"organizer\":[\"examples/hotel-booking/test_hotel_booking.py::test_pick_suite\",\"examples/hotel-booking/test_hotel_booking.py::test_complete_booking\",\"examples/hotel-booking/test_hotel_booking.py::test_payment_declined\"],\"room\":[\"examples/hotel-booking/test_hotel_booking.py::test_pick_suite\",\"examples/hotel-booking/test_hotel_booking.py::test_complete_booking\",\"examples/hotel-booking/test_hotel_booking.py::test_check_in_then_cancel\"],\"guest\":[\"examples/hotel-booking/test_hotel_booking.py::test_complete_booking\",\"examples/hotel-booking/test_hotel_booking.py::test_payment_declined\",\"examples/hotel-booking/test_hotel_booking.py::test_cancel_booking\",\"examples/hotel-booking/test_hotel_booking.py::test_rebook_cancelled_booking\",\"examples/hotel-booking/test_hotel_booking.py::test_check_in_then_cancel\"],\"booking\":[\"examples/hotel-booking/test_hotel_booking.py::test_complete_booking\",\"examples/hotel-booking/test_hotel_booking.py::test_payment_declined\",\"examples/hotel-booking/test_hotel_booking.py::test_cancel_booking\",\"examples/hotel-booking/test_hotel_booking.py::test_rebook_cancelled_booking\",\"examples/hotel-booking/test_hotel_booking.py::test_check_in_then_cancel\"],\"payment\":[\"examples/hotel-booking/test_hotel_booking.py::test_complete_booking\",\"examples/hotel-booking/test_hotel_booking.py::test_payment_declined\",\"examples/hotel-booking/test_hotel_booking.py::test_cancel_booking\"],\"booking-system\":[\"examples/hotel-booking/test_hotel_booking.py::test_complete_booking\",\"examples/hotel-booking/test_hotel_booking.py::test_payment_declined\",\"examples/hotel-booking/test_hotel_booking.py::test_cancel_booking\"],\"confirm\":[\"examples/hotel-booking/test_hotel_booking.py::test_complete_booking\"],\"confirmation\":[\"examples/hotel-booking/test_hotel_booking.py::test_complete_booking\",\"examples/hotel-booking/test_hotel_booking.py::test_payment_declined\",\"examples/hotel-booking/test_hotel_booking.py::test_cancel_booking\"],\"decline\":[\"examples/hotel-booking/test_hotel_booking.py::test_payment_declined\"],\"cancel\":[\"examples/hotel-booking/test_hotel_booking.py::test_cancel_booking\",\"examples/hotel-booking/test_hotel_booking.py::test_check_in_then_cancel\"],\"refund\":[\"examples/hotel-booking/test_hotel_booking.py::test_cancel_booking\"],\"rebook\":[\"examples/hotel-booking/test_hotel_booking.py::test_rebook_cancelled_booking\"]},\"scenario_sentences\":{\"examples/hotel-booking/test_hotel_booking.py::test_pick_suite\":{\"book-a-group-trip\":[1,2]},\"examples/hotel-booking/test_hotel_booking.py::test_complete_booking\":{\"book-a-group-trip\":[2,3,4,5,6,8]},\"examples/hotel-booking/test_hotel_booking.py::test_payment_declined\":{\"book-a-group-trip\":[3,4]},\"examples/hotel-booking/test_hotel_booking.py::test_cancel_booking\":{\"cancel-a-booking\":[1,2,3]},\"examples/hotel-booking/test_hotel_booking.py::test_rebook_cancelled_booking\":{\"cancel-a-booking\":[4]},\"examples/hotel-booking/test_hotel_booking.py::test_check_in_then_cancel\":{\"book-a-group-trip\":[8],\"cancel-a-booking\":[1]}},\"sentence_labels\":{\"book-a-group-trip:1\":\"Book a Group Trip, sentence 1: Carol searches for Room\",\"book-a-group-trip:2\":\"Book a Group Trip, sentence 2: Carol selects Deluxe Suite\",\"book-a-group-trip:3\":\"Book a Group Trip, sentence 3: Carol adds Alice to Booking \\u00b7 Carol adds Bob to Booking\",\"book-a-group-trip:4\":\"Book a Group Trip, sentence 4: Carol submits Payment for Booking\",\"book-a-group-trip:5\":\"Book a Group Trip, sentence 5: Booking System confirms Booking\",\"book-a-group-trip:6\":\"Book a Group Trip, sentence 6: Booking System sends Confirmation to Alice \\u00b7 Booking System sends Confirmation to Bob\",\"book-a-group-trip:7\":\"Book a Group Trip, sentence 7: Carol redeems loyalty points\",\"book-a-group-trip:8\":\"Book a Group Trip, sentence 8: Alice checks in to Deluxe Suite \\u00b7 Bob checks in to Deluxe Suite\",\"cancel-a-booking:1\":\"Cancel a Booking, sentence 1: Alice cancels Booking\",\"cancel-a-booking:2\":\"Cancel a Booking, sentence 2: Booking System refunds Payment for Booking\",\"cancel-a-booking:3\":\"Cancel a Booking, sentence 3: Booking System sends Confirmation to Alice\",\"cancel-a-booking:4\":\"Cancel a Booking, sentence 4: Alice asks to rebook Booking\"},\"scenario_names\":{\"examples/hotel-booking/test_hotel_booking.py::test_payment_declined[credit card-insufficient funds]\":\"examples/hotel-booking/test_hotel_booking.py::test_payment_declined\",\"examples/hotel-booking/test_hotel_booking.py::test_payment_declined[debit card-expired card]\":\"examples/hotel-booking/test_hotel_booking.py::test_payment_declined\",\"examples/hotel-booking/test_hotel_booking.py::test_payment_declined[bank transfer-fraud check failed]\":\"examples/hotel-booking/test_hotel_booking.py::test_payment_declined\",\"examples/hotel-booking/test_hotel_booking.py::test_payment_declined[gift card-partial balance]\":\"examples/hotel-booking/test_hotel_booking.py::test_payment_declined\",\"hotel_booking/pick_suite\":\"examples/hotel-booking/test_hotel_booking.py::test_pick_suite\",\"hotel_booking/complete_booking\":\"examples/hotel-booking/test_hotel_booking.py::test_complete_booking\",\"hotel_booking/payment_declined\":\"examples/hotel-booking/test_hotel_booking.py::test_payment_declined\",\"hotel_booking/cancel_booking\":\"examples/hotel-booking/test_hotel_booking.py::test_cancel_booking\",\"hotel_booking/rebook_cancelled_booking\":\"examples/hotel-booking/test_hotel_booking.py::test_rebook_cancelled_booking\",\"hotel_booking/check_in_then_cancel\":\"examples/hotel-booking/test_hotel_booking.py::test_check_in_then_cancel\",\"examples/hotel-booking/test_hotel_booking.py::test_pick_suite\":\"examples/hotel-booking/test_hotel_booking.py::test_pick_suite\",\"examples/hotel-booking/test_hotel_booking.py::test_complete_booking\":\"examples/hotel-booking/test_hotel_booking.py::test_complete_booking\",\"examples/hotel-booking/test_hotel_booking.py::test_payment_declined\":\"examples/hotel-booking/test_hotel_booking.py::test_payment_declined\",\"examples/hotel-booking/test_hotel_booking.py::test_cancel_booking\":\"examples/hotel-booking/test_hotel_booking.py::test_cancel_booking\",\"examples/hotel-booking/test_hotel_booking.py::test_rebook_cancelled_booking\":\"examples/hotel-booking/test_hotel_booking.py::test_rebook_cancelled_booking\",\"examples/hotel-booking/test_hotel_booking.py::test_check_in_then_cancel\":\"examples/hotel-booking/test_hotel_booking.py::test_check_in_then_cancel\"},\"citations\":{\"templates\":{\"citation\":[\"\",\"glyph\",\" [\",\"title\",\"](https://nwilbert.github.io/pytest-given/dev/examples/hotel-booking.html#\",\"fragment\",\")\",\"summary\",\"\"],\"narrated\":[\"<details markdown=\\\"1\\\">\\n<summary>\",\"glyph\",\" <a href=\\\"https://nwilbert.github.io/pytest-given/dev/examples/hotel-booking.html#\",\"fragment\",\"\\\">\",\"html_title\",\"<\/a><\/summary>\\n\\n<\/details>\"],\"defining\":[\"<details markdown=\\\"1\\\">\\n<summary>\",\"glyph\",\" <a href=\\\"https://nwilbert.github.io/pytest-given/dev/examples/hotel-booking.html#\",\"fragment\",\"\\\">\",\"html_title\",\"<\/a>\",\"summary\",\"<\/summary>\\n\\n<\/details>\"]},\"scenario\":[[\"\\u2705\",\"scenario=examples/hotel-booking/test_hotel_booking.py::test_pick_suite\",\"A search offers only the available rooms\"],[\"\\u2705\",\"scenario=examples/hotel-booking/test_hotel_booking.py::test_complete_booking\",\"A paid booking is confirmed to every guest\"],[\"\\u274c\",\"scenario=examples/hotel-booking/test_hotel_booking.py::test_payment_declined\",\"A declined payment leaves the booking pending\"],[\"\\u2705\",\"scenario=examples/hotel-booking/test_hotel_booking.py::test_cancel_booking\",\"Cancelling a paid booking refunds it and notifies the guest\"],[\"\\ud83d\\udd35\",\"scenario=examples/hotel-booking/test_hotel_booking.py::test_rebook_cancelled_booking\",\"Rebooking restores a cancelled booking\"],[\"\\u2705\",\"scenario=examples/hotel-booking/test_hotel_booking.py::test_check_in_then_cancel\",\"A booking can be cancelled only before its guest checks in\"]],\"tag\":{\"error-handling\":[\"\\u274c\",\"tag=error-handling\",\"error-handling\",\" (1 \\u2705 \\u00b7 1 \\u274c)\"],\"ticket\":[\"\\u274c\",\"tag=ticket\",\"ticket\",\" (1 \\u274c)\"],\"ticket/HB-17\":[\"\\u274c\",\"tag=ticket/HB-17\",\"ticket/HB-17\",\" (1 \\u274c)\"]},\"story\":{\"book-a-group-trip\":[\"\\u274c\",\"view=stories&story=book-a-group-trip\",\"Book a Group Trip\",\" (3 \\u2705 \\u00b7 1 \\u274c)\"],\"cancel-a-booking\":[\"\\ud83d\\udd35\",\"view=stories&story=cancel-a-booking\",\"Cancel a Booking\",\" (2 \\u2705 \\u00b7 1 \\ud83d\\udd35)\"]},\"term\":{\"organizer\":[\"\\u274c\",\"view=glossary&term=organizer\",\"Organizer\",\" (2 \\u2705 \\u00b7 1 \\u274c)\"],\"guest\":[\"\\u274c\",\"view=glossary&term=guest\",\"Guest\",\" (3 \\u2705 \\u00b7 1 \\u274c \\u00b7 1 \\ud83d\\udd35)\"],\"booking-system\":[\"\\u274c\",\"view=glossary&term=booking-system\",\"Booking System\",\" (2 \\u2705 \\u00b7 1 \\u274c)\"],\"room\":[\"\\u2705\",\"view=glossary&term=room\",\"Room\",\" (3 \\u2705)\"],\"booking\":[\"\\u274c\",\"view=glossary&term=booking\",\"Booking\",\" (3 \\u2705 \\u00b7 1 \\u274c \\u00b7 1 \\ud83d\\udd35)\"],\"confirmation\":[\"\\u274c\",\"view=glossary&term=confirmation\",\"Confirmation\",\" (2 \\u2705 \\u00b7 1 \\u274c)\"],\"confirm\":[\"\\u2705\",\"view=glossary&term=confirm\",\"confirm\",\" (1 \\u2705)\"],\"cancel\":[\"\\u2705\",\"view=glossary&term=cancel\",\"cancel\",\" (2 \\u2705)\"],\"rebook\":[\"\\ud83d\\udd35\",\"view=glossary&term=rebook\",\"rebook\",\" (1 \\ud83d\\udd35)\"],\"payment\":[\"\\u274c\",\"view=glossary&term=payment\",\"Payment\",\" (2 \\u2705 \\u00b7 1 \\u274c)\"],\"decline\":[\"\\u274c\",\"view=glossary&term=decline\",\"decline\",\" (1 \\u274c)\"],\"refund\":[\"\\u2705\",\"view=glossary&term=refund\",\"refund\",\" (1 \\u2705)\"],\"redeems\":[\"\\ud83d\\udfe0\",\"view=glossary&term=redeems\",\"redeems\",\" (no scenarios)\"],\"loyalty-points\":[\"\\ud83d\\udfe0\",\"view=glossary&term=loyalty-points\",\"loyalty points\",\" (no scenarios)\"]}}}");
 
 function parseHash() {
   return new URLSearchParams(window.location.hash.slice(1));
@@ -4207,25 +4221,8 @@ function markCopyMenuClosed(trigger) {
 
 
 
-
 function scenarioFromParam(value) {
-  const data = window.__REPORT_DATA__;
-  return lookup(data.scenario_slugs || {}, value, null)
-    ?? citedScenario(value)
-    ?? citedScenario(nodeBase(value));
-}
-
-
-
-function nodeBase(nodeId) {
-  const start = nodeId.indexOf('[', nodeId.indexOf('::') + 1);
-  return start < 0 ? nodeId : nodeId.slice(0, start);
-}
-
-function citedScenario(nodeId) {
-  const data = window.__REPORT_DATA__;
-  return lookup(data.cited_scenario_ids || {}, nodeId, null)
-    ?? (data.scenarios.some(s => s.id === nodeId) ? nodeId : null);
+  return lookup(window.__REPORT_DATA__.scenario_names || {}, value, null);
 }
 
 
@@ -4252,7 +4249,7 @@ const theme = window.__REPORT_THEME__;
 
 
 
-const MODULE_SEP = '.';
+
 const TAG_SEP = '/';
 function underPrefix(key, filter, sep) {
   return key === filter || key.startsWith(filter + sep);
@@ -4268,19 +4265,19 @@ function prefixesOf(key, sep) {
 
 
 
-function commonDepth(modules) {
-  if (!modules.length) return 0;
-  const split = modules.map(m => m.split(MODULE_SEP));
-  const first = split[0];
+function commonDepth(suites) {
+  if (!suites.length) return 0;
+  const first = suites[0];
   let i = 0;
   while (i < first.length - 1
-         && split.every(parts => parts.length > i + 1 && parts[i] === first[i])) i++;
+         && suites.every(parts => parts.length > i + 1 && parts[i] === first[i])) i++;
   return i;
 }
 
 function reportApp() {
 
   const data = window.__REPORT_DATA__;
+  const SUITE_SEP = data.suite_sep;
   const storyIds = data.story_ids || [];
   const glossaryTerms = (data.glossary && data.glossary.terms) || [];
 
@@ -4289,7 +4286,8 @@ function reportApp() {
   const sentenceLabels = data.sentence_labels || {};
   const hasGlossary = glossaryTerms.length > 0;
   const expandableTermIds = new Set(data.expandable_term_ids || []);
-  const allModules = [...new Set(data.scenarios.map(s => s.module))];
+  const suiteKeys = new Map(data.scenarios.map(s => [s, s.suite.join(SUITE_SEP)]));
+  const allSuites = [...new Map(data.scenarios.map(s => [suiteKeys.get(s), s.suite])).values()];
 
   const termNames = {};
   for (const t of glossaryTerms) termNames[t.id] = t.canonical;
@@ -4317,7 +4315,7 @@ function reportApp() {
   const STATUSES = Object.keys(STATUS_LABELS);
   const statusFacet = shownFacet(STATUSES, data.scenarios, 'status');
   const { counts: statusCounts, present: statusesPresent, allShown: allStatusesShown } = statusFacet;
-  const moduleSkipDepth = commonDepth(allModules);
+  const suiteSkipDepth = commonDepth(allSuites);
   function termLabel(id) {
     if (id === NO_TERMS) return 'no terms';
 
@@ -4336,10 +4334,10 @@ function reportApp() {
 
   const reachOf = (keys, sep) => [...new Set(keys.flatMap(key => prefixesOf(key, sep)))];
   const axes = {
-    modules: {
-      sep: MODULE_SEP, skip: moduleSkipDepth, label: name => name,
-      reach: data.scenarios.map(s => prefixesOf(s.module, MODULE_SEP)),
-      nests: allModules.some(m => m.split(MODULE_SEP).length > moduleSkipDepth + 1),
+    suites: {
+      sep: SUITE_SEP, skip: suiteSkipDepth, label: name => name,
+      reach: data.scenarios.map(s => prefixesOf(suiteKeys.get(s), SUITE_SEP)),
+      nests: allSuites.some(segments => segments.length > suiteSkipDepth + 1),
     },
     tags: {
       sep: TAG_SEP, skip: 0, label: tagLabel,
@@ -4354,7 +4352,7 @@ function reportApp() {
   };
 
   const knownTags = new Set(axes.tags.reach.flat());
-  const knownModules = new Set(axes.modules.reach.flat());
+  const knownSuites = new Set(axes.suites.reach.flat());
 
 
   let visibleCache = null;
@@ -4379,7 +4377,7 @@ function reportApp() {
 
 
 
-    view: 'modules',
+    view: 'suites',
     mainView: reportViews()[0],
 
 
@@ -4409,7 +4407,7 @@ function reportApp() {
     expandedTags: {},
     tagFilters: [],
     termFilters: [],
-    moduleFilter: null,
+    suiteFilter: null,
 
 
 
@@ -4605,7 +4603,7 @@ function reportApp() {
     },
     _chipped() {
       return this.termFilters.length || this.tagFilters.length
-        || this.moduleFilter || this.sentenceFilter;
+        || this.suiteFilter || this.sentenceFilter;
     },
     get formattedTimestamp() {
       const d = new Date(data.metadata.timestamp);
@@ -4640,7 +4638,7 @@ function reportApp() {
     _filterState() {
       return [
         ...STATUSES.map(s => this.shownStatuses[s]),
-        this.moduleFilter, this.sentenceFilter, this.search,
+        this.suiteFilter, this.sentenceFilter, this.search,
         this.tagFilters, this.termFilters,
       ];
     },
@@ -4661,7 +4659,7 @@ function reportApp() {
     _activeFilters() {
       if (this.view === 'terms') return this.termFilters;
       if (this.view === 'tags') return this.tagFilters;
-      return this.moduleFilter ? [this.moduleFilter] : [];
+      return this.suiteFilter ? [this.suiteFilter] : [];
     },
 
 
@@ -4679,10 +4677,10 @@ function reportApp() {
       for (const id of Object.keys(counts)) {
         let node = root;
         const prefixes = prefixesOf(id, sep);
+        const names = id.split(sep);
         for (let i = skip; i < prefixes.length; i++) {
           const key = prefixes[i];
-          const name = key.slice(key.lastIndexOf(sep) + 1);
-          node = (node[key] || (node[key] = { __id: key, __name: name, __kids: {} })).__kids;
+          node = (node[key] || (node[key] = { __id: key, __name: names[i], __kids: {} })).__kids;
         }
       }
       const rows = [];
@@ -4728,7 +4726,7 @@ function reportApp() {
 
 
 
-      if (this.moduleFilter && !underPrefix(s.module, this.moduleFilter, MODULE_SEP)) {
+      if (this.suiteFilter && !underPrefix(suiteKeys.get(s), this.suiteFilter, SUITE_SEP)) {
         return false;
       }
 
@@ -4866,7 +4864,7 @@ function reportApp() {
     resetFilters() {
       this.tagFilters = [];
       this.termFilters = [];
-      this.moduleFilter = null;
+      this.suiteFilter = null;
       this.sentenceFilter = null;
       this.search = '';
       this.shownStatuses = allStatusesShown();
@@ -4936,8 +4934,8 @@ function reportApp() {
     removeTagFilter(tag) {
       this.tagFilters = this.tagFilters.filter(t => t !== tag);
     },
-    clearModuleFilter() {
-      this.moduleFilter = null;
+    clearSuiteFilter() {
+      this.suiteFilter = null;
     },
     termLabel,
     tagLabel,
@@ -4957,7 +4955,7 @@ function reportApp() {
       } else if (this.view === 'tags') {
         this.filterByTag(group.id);
       } else {
-        this.moduleFilter = selecting ? group.id : null;
+        this.suiteFilter = selecting ? group.id : null;
       }
 
 
@@ -5202,7 +5200,7 @@ function reportApp() {
 
 
       this.$watch('search', () => { if (!this._suppressHashWrite) this._writeHash('replace'); });
-      ['tagFilters', 'termFilters', 'moduleFilter', 'sentenceFilter', 'shownStatuses', 'sectionFilters'].forEach(key => {
+      ['tagFilters', 'termFilters', 'suiteFilter', 'sentenceFilter', 'shownStatuses', 'sectionFilters'].forEach(key => {
         this.$watch(key, () => { if (!this._suppressHashWrite) this._writeHash('push'); });
       });
       ['mainView', 'selectedStory'].forEach(key => {
@@ -5418,7 +5416,7 @@ function reportApp() {
 
 
       this.tagFilters = keep('tag', params.getAll('tag').filter(Boolean), tag => knownTags.has(tag));
-      this.moduleFilter = keep('module', first('module'), m => knownModules.has(m))[0] ?? null;
+      this.suiteFilter = keep('suite', first('suite'), m => knownSuites.has(m))[0] ?? null;
       this.termFilters = keep('glossary term', params.getAll('term-filter').filter(Boolean),
         id => id === NO_TERMS || Object.hasOwn(termNames, id));
       this.sentenceFilter = keep('story sentence', first('sentence-filter'),
@@ -5446,24 +5444,29 @@ function reportApp() {
 
       if (this.termFilters.length && hasGlossary) this.view = 'terms';
       else if (this.tagFilters.length) this.view = 'tags';
-      else if (this.moduleFilter) this.view = 'modules';
-      const targetSlug = params.get('scenario');
-      const targetScenario = targetSlug ? scenarioFromParam(targetSlug) : null;
-      if (targetSlug && !targetScenario) stale.push({ kind: 'scenario', value: targetSlug });
+      else if (this.suiteFilter) this.view = 'suites';
+      const target = this._scenarioTarget(params);
+      if (target && !target.id) stale.push({ kind: 'scenario', value: target.value });
       const targetTerm = params.get('term');
       const termKnown = targetTerm && keep('glossary term', [targetTerm], id => termRowsByKey.has(id)).length;
       if (termKnown) {
         this.goToTerm(targetTerm);
-      } else if (targetScenario) {
-        this.goToScenario(targetScenario);
+      } else if (target?.id) {
+        this.goToScenario(target.id);
       }
       this._showStaleLink(stale);
       this.$nextTick(() => {
         this._suppressHashWrite = false;
 
 
-        if (targetSlug || targetTerm || stale.length) this._writeHash('replace');
+        if (target || targetTerm || stale.length) this._writeHash('replace');
       });
+    },
+
+
+    _scenarioTarget(params) {
+      const value = params.get('scenario');
+      return value ? { value, id: scenarioFromParam(value) } : null;
     },
     _readFacets(params, keep) {
       this.shownStatuses = statusFacet.fromHash(params, 'status', keep);
@@ -5483,7 +5486,7 @@ function reportApp() {
       if (this.mainView !== reportViews()[0]) params.set('view', this.mainView);
       if (this.mainView === 'stories' && this.selectedStory) params.set('story', this.selectedStory);
       for (const tag of this.tagFilters) params.append('tag', tag);
-      if (this.moduleFilter) params.set('module', this.moduleFilter);
+      if (this.suiteFilter) params.set('suite', this.suiteFilter);
       for (const termId of this.termFilters) params.append('term-filter', termId);
       if (this.sentenceFilter) params.set('sentence-filter', this.sentenceFilter);
       for (const key of this.sectionFilters) params.append('section', key);

@@ -1226,7 +1226,8 @@
 <li>a t-string value that differs between cases. The step shows a <code>{name}</code> placeholder that points to the column, or both phrases of a <a href="../step-text/#boolean-phrases">Boolean phrase</a>.</li>
 <li>an attachment whose content differs between cases. The step shows a badge that points to the column, instead of the content.</li>
 </ul>
-<p>The group fails if any case failed. Otherwise it is an expected failure (<code>xfailed</code>) if any case is one, skipped if every case was skipped, and passed if not. When the cases differ in status, the table gets a status column that shows which case is which.</p>
+<p>A cell shows its value as <code>str()</code> prints it, and a Boolean as <code>true</code> or <code>false</code>.</p>
+<p>The group fails if any case failed. Otherwise it is an <code>error</code> if any case is one, an expected failure (<code>xfailed</code>) if any case is one, skipped if every case was skipped, and passed if not. When the cases differ in status, the table gets a status column that shows which case is which, with a skipped or xfailed case's reason beside its status. A reason every case of the group's status gives shows beside the group's status instead.</p>
 <p>When you give any case a custom ID, with <code>pytest.param(..., id=...)</code> or with <code>ids=</code> on a mark or a fixture, the table starts with a <code>case ID</code> column. It shows each case's ID as pytest prints it, so <code>test_overlap[touching-edges]</code> in a failure summary points straight at its row. Without any custom ID, the column is left out, since generated IDs only repeat the values.</p>
 <p>The columns appear in the order the narration first shows them: the scenario title, then the steps from top to bottom, so inputs come before outcomes.</p>
 <p>When the exact value matters, as with a padded or an empty string, narrate it with <code>{name!r}</code>. The column then shows each value's repr, with its quotes, and the HTML report sets it in a monospace font so that its whitespace is easy to see. <code>!a</code> does the same.</p>
@@ -1250,10 +1251,10 @@
 <p>A title can't contain both a parameter value and a glossary term ref. A <code>Template</code> title has no term refs, and a t-string title (see <a href="../step-text/">Step text</a>) can only contain glossary handles.</p>
 <h2 id="declining-the-merge">Declining the merge<a class="headerlink" href="#declining-the-merge" title="Permanent link">&para;</a></h2>
 <p>Grouping only works when all cases have the same steps, with different values. If the steps really differ from case to case, add <code>group_parametrized=False</code> to <code>@scenario</code>.</p>
-<p>Each case then becomes its own scenario, without a parameter table. Its title ends with the parametrize ID, like <code>Brew 200 ml [200]</code> for the example above. A <code>Template</code> title gets its placeholders filled in first; a plain-string title gets the ID added the same way. Every case gets the ID, even if its title already shows its values.</p>
+<p>Each case then becomes its own scenario, without a parameter table. Its title ends with the parametrize ID, like <code>Brew 200 ml [200]</code> for the example above. A <code>Template</code> title gets its placeholders filled in first; a plain-string title gets the ID added the same way. Every case gets the ID, even if its title already shows its values. The JSON report records the title without the ID, and the case's ID and node ID in its <code>case_identity</code>.</p>
 <p><code>group_parametrized=False</code> on a test that isn't parametrized raises an error at collection.</p>
 <h2 id="rejected-authoring-forms">Rejected authoring forms<a class="headerlink" href="#rejected-authoring-forms" title="Permanent link">&para;</a></h2>
-<p>Some ways of writing steps would make the grouped scenario show the wrong text. pytest-given rejects them: the run fails, no report is written, and the error message tells you how to fix it.</p>
+<p>Some ways of writing a parametrized test would make the grouped scenario show the wrong text. pytest-given rejects them: the run fails, no report is written, and the error message tells you how to fix it.</p>
 <table>
 <thead>
 <tr>
@@ -1297,6 +1298,11 @@
 <td>7</td>
 <td>A <code>Template</code> in <code>@scenario(...)</code> or <code>Annotated[..., given(...)]</code> with <a href="../step-text/#boolean-phrases">Boolean phrases</a>, when a case that passed binds it to anything but a <code>bool</code>, or the placeholder has a conversion</td>
 <td>Parametrize a Boolean, or drop the phrases and let the column hold the value</td>
+</tr>
+<tr>
+<td>8</td>
+<td>A case with <code>id=pytest.HIDDEN_PARAM</code> and a case with <code>id=''</code> in the same parametrize. Both have the case ID <code>''</code>, which the parameter table names a row by</td>
+<td>Give one of them an <code>id</code>, or add <code>group_parametrized=False</code> to <code>@scenario</code></td>
 </tr>
 </tbody>
 </table>
