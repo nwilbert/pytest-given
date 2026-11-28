@@ -111,6 +111,8 @@ jobs:
   # earlier comment on later pushes. A job of its own, so the write token never
   # meets the pull request's code. A fork's pull request gets no write token,
   # so its delta stays on the run summary.
+  # `--edit-last` edits the newest comment by `github-actions`, so no other
+  # workflow may comment on pull requests as `github-actions`.
   delta-comment:
     needs: reports
     if: >-
