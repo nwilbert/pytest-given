@@ -31,7 +31,6 @@ def app_data(report: ReportData) -> dict[str, object]:
     the markup, and a second copy would dominate a large report's size."""
     keys = section_keys(report.glossary.terms) if report.glossary else {}
     return {
-        'metadata': {'timestamp': report.metadata.timestamp},
         'status_labels': STATUS_LABEL,
         'suite_sep': SUITE_SEP,
         'glossary': (

@@ -39,6 +39,7 @@ from .html_narration import (
     make_source_url_filter,
 )
 from .palette import param_column_colors
+from .run_facts import run_sheet
 from .step_layout import (
     ParamColorMap,
     build_param_color_map,
@@ -196,6 +197,7 @@ def _render_context(
     visibility = tab_visibility(report)
     return {
         'metadata': report.metadata,
+        'run_sheet': run_sheet(report.metadata),
         'theme_default': theme,
         'scenarios': report.scenarios,
         'stories': report.stories,

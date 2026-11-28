@@ -141,6 +141,25 @@
           </button>
   {%- endmacro -%}
 
+  {#- A run's metadata in full, shown while its trigger (`.run-trigger`, the
+      tooltip's parent, `aria-describedby` its id) is hovered or focused: an
+      optional heading from the caller, then a labelled row per fact, a rule
+      between the sheet's groups. Inline throughout, so it can sit in a `<p>`,
+      and a label and its value are a word space apart for a screen reader. -#}
+  {%- macro run_tip(id, sheet) -%}
+    <span class="run-tip" id="{{ id }}" role="tooltip">
+      {%- if caller %}<span class="run-tip-head">{{ caller() }}</span>{% endif %}
+      {%- for group in sheet %}
+      {%- if not loop.first %}<span class="run-tip-rule"></span>{% endif %}
+      {%- for fact in group %}
+      <span class="run-tip-row"> <span>{{ fact.label }}</span> <span{% if fact.code %} class="run-tip-code"{% endif %}>
+        {%- if fact.datetime %}<time datetime="{{ fact.datetime }}" data-local-time="zoned">{{ fact.value }}</time>{% else %}{{ fact.value }}{% endif -%}
+      </span></span>
+      {%- endfor %}
+      {%- endfor -%}
+    </span>
+  {%- endmacro -%}
+
   {#- The hover tooltip every term ref shares, filled and placed by `app.js`.
       At body level, so no collapsible scenario body clips it. -#}
   {%- macro term_tip() -%}

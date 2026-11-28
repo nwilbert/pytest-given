@@ -73,6 +73,19 @@ function lookup(map, key, fallback) {
   return Object.hasOwn(map, key) ? map[key] : fallback;
 }
 
+// Each recorded time in the viewer's zone, a tooltip's naming the zone. The
+// page keeps the time at its recorded offset where the browser cannot read it.
+function showLocalTimes(root) {
+  root.querySelectorAll('time[data-local-time]').forEach(el => {
+    const when = new Date(el.dateTime);
+    if (isNaN(when)) return;
+    const timeOptions = { hour: '2-digit', minute: '2-digit', hour12: false };
+    if (el.dataset.localTime === 'zoned') timeOptions.timeZoneName = 'short';
+    el.textContent = when.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+      + ' at ' + when.toLocaleTimeString('en-US', timeOptions);
+  });
+}
+
 // A citation template alternates literal text and slot names. The row is
 // `template_row`'s: glyph, fragment, title, the summary, and the HTML title,
 // the last two left out when empty or matching.
@@ -486,12 +499,6 @@ function reportApp() {
     _chipped() {
       return this.termFilters.length || this.tagFilters.length
         || this.suiteFilter || this.sentenceFilter;
-    },
-    get formattedTimestamp() {
-      const d = new Date(data.metadata.timestamp);
-      if (isNaN(d)) return data.metadata.timestamp;
-      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
-        + ' at ' + d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
     },
     get counts() {
       return statusCounts;
@@ -1077,6 +1084,7 @@ function reportApp() {
       scope.querySelectorAll('.phase-outline').forEach(e => e.remove());
     },
     init() {
+      showLocalTimes(document);
       this._readHash();
       // Search typing replaces the current entry (no per-keystroke history
       // spam); discrete navigations and filters push a back-able one. All

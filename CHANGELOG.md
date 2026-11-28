@@ -41,6 +41,7 @@ The [self-report delta](https://nwilbert.github.io/pytest-given/latest/deltas/0.
 - **Breaking.** A story clause's parts in the JSON report are now the narration's literal and term ref parts, so a bare word reads `.value` instead of `.text`.
 - **Breaking.** A traceback frame's `.frames[].lineno` in the JSON report is now `.line`.
 - The HTML report's browser tab and the Markdown report's heading show only the report's title, without "pytest-given".
+- The HTML report's header shows the run's project, commit, tools by role and published URL on hover over its run time, as a delta's sides now do too.
 - `pytest-given report` now removes the previous output when its input can't be read, as it already did when rendering failed.
 - The `pytest-given-authoring` and `pytest-given-reviewing` skills ask for attachment content that is the same on every run and for every step of a parameter table to hold for every row, and the reviewing skill asks for a rename-log entry for each renamed scenario.
 - The HTML report's parameter tables are visually tidied.

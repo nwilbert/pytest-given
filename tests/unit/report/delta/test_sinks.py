@@ -24,6 +24,7 @@ from pytest_given.report.delta.html_renderer import (
     render_delta_html,
 )
 from pytest_given.report.delta.sinks import DeltaSinkConfig, emit_delta_sinks
+from pytest_given.report.run_facts import RunFact, time_fact
 from tests.unit.delta.builders import (
     built_delta,
     lit,
@@ -86,15 +87,34 @@ def test_a_range_side_s_tooltip_holds_its_run_in_full() -> None:
     assert range_side(delta, 'after') == RangeSide(
         side='after',
         name='v2',
-        commit_sha='e4f5a6b7c8d9',
-        ran_at='2026-01-01 00:00 UTC',
-        report_file=None,
-        report_title='Shop',
-        scenario_count=1,
-        tools='Python 3.14.0, pytest 9.0.0, pytest-given 0.1.0',
+        sheet=(
+            (
+                RunFact('Report', 'Shop, 1 scenario'),
+                RunFact('Project', 'project'),
+                RunFact('Commit', 'e4f5a6b7c8d9', code=True),
+                RunFact(
+                    'Ran', '2026-01-01 00:00 UTC', datetime='2026-01-01T00:00:00+00:00'
+                ),
+            ),
+            (
+                RunFact('Language', 'Python 3.14.0'),
+                RunFact('Runner', 'pytest 9.0.0'),
+                RunFact('Recorder', 'pytest-given 0.1.0'),
+            ),
+        ),
     )
-    assert range_side(delta, 'before').report_title == 'project'
-    assert range_side(delta, 'before').scenario_count == 2
+    [before_run, _] = range_side(delta, 'before').sheet
+    assert before_run[0] == RunFact('Report', 'project, 2 scenarios')
+
+
+def test_a_range_side_s_tooltip_names_its_report_file_last_in_its_run() -> None:
+    delta = built_delta(report(), report())
+    side = dataclasses.replace(delta.metadata.after, report_file='after.json')
+    delta = dataclasses.replace(
+        delta, metadata=dataclasses.replace(delta.metadata, after=side)
+    )
+    [run, _] = range_side(delta, 'after').sheet
+    assert run[-1] == RunFact('File', 'after.json')
 
 
 def test_the_header_shows_the_range_the_delta_s_version_and_the_after_title() -> None:
@@ -105,6 +125,11 @@ def test_the_header_shows_the_range_the_delta_s_version_and_the_after_title() ->
     assert [side.name for side in context['range']] == ['a1b2c3d', 'v2']
     assert context['tools'] == (
         Tool(role='builder', name='pytest-given', version='0.1.0'),
+    )
+    # The delta's own run, on hover over its version.
+    assert context['built'] == (
+        time_fact('Built', '2026-01-02T00:00:00+00:00'),
+        RunFact('Builder', 'pytest-given 0.1.0'),
     )
     assert context['title'] == 'Shop'
 

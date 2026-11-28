@@ -42,6 +42,7 @@ from ..glyphs import STATUS_LABEL
 from ..html_assets import bundled_assets, bundled_script, script_json_parse
 from ..html_narration import make_narration_filter, make_source_url_filter, shown_text
 from ..html_renderer import base_env
+from ..run_facts import SHORT_SHA, RunFact, RunSheet, run_sheet, time_fact, tool_facts
 from ..theme import DEFAULT_THEME, Theme
 from .attachments import FoldRow
 from .glossary import (
@@ -55,8 +56,6 @@ from .glossary import (
 )
 from .scenarios import ListedScenario, listed_scenarios
 from .steps import MarkedRun, joined_marks
-
-_SHORT_SHA = 7
 
 # How a change is marked beside its word, wherever colour is not enough.
 CHANGE_GLYPH: dict[Change, str] = {
@@ -89,6 +88,10 @@ def delta_render_context(
         'range': (range_side(delta, 'before'), range_side(delta, 'after')),
         # What built the delta: each side's run lists its own.
         'tools': delta.metadata.tools,
+        'built': (
+            time_fact('Built', delta.metadata.timestamp),
+            *tool_facts(delta.metadata.tools),
+        ),
         'listed': listed,
         'change_counts': change_counts(item.change for item in listed),
         # A scenario counts under each part it changed in.
@@ -118,12 +121,7 @@ class RangeSide(NamedTuple):
 
     side: Side
     name: str
-    commit_sha: str | None
-    ran_at: str
-    report_file: str | None
-    report_title: str
-    scenario_count: int
-    tools: str
+    sheet: RunSheet
 
 
 def range_side(delta: DeltaData, side: Side) -> RangeSide:
@@ -132,18 +130,27 @@ def range_side(delta: DeltaData, side: Side) -> RangeSide:
     metadata = delta_side.metadata
     sha = metadata.commit_sha
     when = datetime.fromisoformat(metadata.timestamp)
+    # Every scenario of the side is listed or unchanged.
+    count = len(delta.unchanged) + sum(
+        item.on(side) is not None for item in delta.scenarios
+    )
+    title = metadata.title or metadata.project
     return RangeSide(
         side=side,
-        name=delta_side.label
-        or (sha[:_SHORT_SHA] if sha else f'{when:%Y-%m-%d %H:%M}'),
-        commit_sha=sha,
-        ran_at=f'{when:%Y-%m-%d %H:%M %Z}'.rstrip(),
-        report_file=delta_side.report_file,
-        report_title=metadata.title or metadata.project,
-        # Every scenario of the side is listed or unchanged.
-        scenario_count=len(delta.unchanged)
-        + sum(item.on(side) is not None for item in delta.scenarios),
-        tools=', '.join(map(str, metadata.tools)),
+        name=delta_side.label or (sha[:SHORT_SHA] if sha else f'{when:%Y-%m-%d %H:%M}'),
+        sheet=run_sheet(
+            metadata,
+            leading=[
+                RunFact(
+                    'Report', f'{title}, {count} scenario{"" if count == 1 else "s"}'
+                )
+            ],
+            trailing=(
+                [RunFact('File', delta_side.report_file)]
+                if delta_side.report_file
+                else []
+            ),
+        ),
     )
 
 

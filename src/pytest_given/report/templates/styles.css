@@ -1324,6 +1324,65 @@ span.param-highlight {
 @media (max-width: 1100px) {
   .topbar-version { display: none; }
 }
+/* A run's trigger: text that holds its tooltip, marked by a dotted
+   underline as the one part of the row with more behind it. */
+.run-trigger {
+  position: relative;
+  border-radius: var(--radius-sm);
+  cursor: default;
+  text-decoration: underline dotted var(--text-muted);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.run-trigger:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+/* Source Code Pro runs larger than Source Sans at one size. */
+.run-tip-code { font-family: var(--font-mono); font-size: 0.92em; }
+/* A run in full: the term tooltip's inverted sheet, hung from the trigger's
+   right edge, so it opens away from the window's. A row per fact, its label
+   in a quiet column; a rule between the groups: the run, what ran it, where
+   its report is published. */
+.run-tip {
+  position: absolute;
+  top: calc(100% + var(--space-sm));
+  right: 0;
+  z-index: 1000;
+  display: none;
+  grid-template-columns: max-content minmax(0, max-content);
+  column-gap: var(--space-md);
+  row-gap: 1px;
+  width: max-content;
+  max-width: min(30rem, calc(100vw - 2 * var(--space-md)));
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--text-primary);
+  color: var(--bg-surface);
+  box-shadow: var(--shadow-tip);
+  font-size: var(--font-size-sm);
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: left;
+  text-decoration: none;
+  white-space: normal;
+  pointer-events: none;
+}
+.run-trigger:is(:hover, :focus-visible) .run-tip { display: grid; }
+/* One tip at a time: the hovered trigger's over a focused one's. */
+.topbar-meta:hover .run-trigger:not(:hover) .run-tip { display: none; }
+.run-tip-head {
+  grid-column: 1 / -1;
+  margin-bottom: var(--space-xs);
+  font-size: var(--font-size-base);
+}
+.run-tip-name { font-weight: 700; }
+.run-tip-name + span { margin-left: var(--space-xs); opacity: 0.72; }
+.run-tip-row { display: contents; }
+.run-tip-row > :first-child { opacity: 0.72; }
+.run-tip-row > :last-child { overflow-wrap: anywhere; }
+.run-tip-rule {
+  grid-column: 1 / -1;
+  margin: var(--space-xs) 0;
+  border-top: 1px solid color-mix(in srgb, var(--bg-surface) 20%, transparent);
+}
 /* The theme control is the sidebar's segmented toggle, sized to sit inline
    with the meta text rather than fill a sidebar row. */
 .topbar-meta .seg-btn { flex: none; padding: 2px 9px; }
