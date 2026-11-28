@@ -1311,6 +1311,7 @@
 <li><strong>Breaking.</strong> A story clause's parts in the JSON report are now the narration's literal and term ref parts, so a bare word reads <code>.value</code> instead of <code>.text</code>.</li>
 <li><strong>Breaking.</strong> A traceback frame's <code>.frames[].lineno</code> in the JSON report is now <code>.line</code>.</li>
 <li>The HTML report's browser tab and the Markdown report's heading show only the report's title, without "pytest-given".</li>
+<li>The HTML report's header shows the run's project, commit, tools by role and published URL on hover over its run time, as a delta's sides now do too.</li>
 <li><code>pytest-given report</code> now removes the previous output when its input can't be read, as it already did when rendering failed.</li>
 <li>The <code>pytest-given-authoring</code> and <code>pytest-given-reviewing</code> skills ask for attachment content that is the same on every run and for every step of a parameter table to hold for every row, and the reviewing skill asks for a rename-log entry for each renamed scenario.</li>
 <li>The HTML report's parameter tables are visually tidied.</li>
