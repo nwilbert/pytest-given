@@ -60,7 +60,8 @@ lint = ["ruff>=0.15.13"]
 nox = ["nox>=2026.4.10"]
 typecheck = ["mypy>=2.1.0", { include-group = "nox" }]
 coverage = ["coverage>=7.14.0"]
-# The suite's own: the xdist tests run inner pytester runs with `-n`.
+# The suite's own: nox runs it on xdist workers, and the xdist tests run inner
+# pytester runs with `-n`.
 test = [
     "jsonschema>=4.26.0",
     "pytest-xdist>=3.8.0",
@@ -204,6 +205,11 @@ given_lint_ignore = [
     # name the rule can see in the step body.
     "unused-interpolation: tests/unit/capture/test_step_descriptor.py::test_phase_with_pytest_given_template_as_context_manager_raises*",
 ]
+
+[tool.coverage.run]
+source = ["pytest_given"]
+# Measures the xdist workers `nox -s coverage` runs the suite on.
+patch = ["subprocess"]
 
 [tool.mypy]
 python_version = "3.14"

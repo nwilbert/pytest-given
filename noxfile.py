@@ -95,7 +95,7 @@ def mypy(session: nox.Session) -> None:
 @nox.session
 def test(session: nox.Session) -> None:
     _sync(session, 'test', include_project=True)
-    session.run('pytest')
+    session.run('pytest', '-n', 'auto', '--maxprocesses=8')
 
 
 @nox.session(python=['3.14', '3.15'])
@@ -133,20 +133,15 @@ def compat(session: nox.Session, pytest_version: str) -> None:
             f'pydantic~={oldest_pydantic}',
         ]
     session.run('uv', 'pip', 'install', *installs, external=True)
-    session.run('pytest')
+    session.run('pytest', '-n', 'auto', '--maxprocesses=8')
 
 
 @nox.session
 def coverage(session: nox.Session) -> None:
     _sync(session, 'coverage', 'test', include_project=True)
-    session.run(
-        'coverage',
-        'run',
-        '--source',
-        'pytest_given',
-        '-m',
-        'pytest',
-    )
+    session.run('coverage', 'erase')
+    session.run('coverage', 'run', '-m', 'pytest', '-n', 'auto', '--maxprocesses=8')
+    session.run('coverage', 'combine', '--quiet')
     try:
         session.run('coverage', 'report', '--fail-under', '100', '--show-missing')
     finally:

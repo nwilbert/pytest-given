@@ -6,6 +6,7 @@ __pycache__/
 .venv/
 .wsl-venv/
 .coverage
+.coverage.*
 /htmlcov
 .mypy_cache/
 /dist/
