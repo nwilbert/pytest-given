@@ -2,6 +2,7 @@
 
 from collections.abc import Sequence
 
+from pytest_given import given, scenario, then, when
 from pytest_given.model import (
     CaseId,
     CaseIdentity,
@@ -17,6 +18,7 @@ from pytest_given.model import (
     scenario_identity,
 )
 from pytest_given.plugin.node_ids import with_slugs
+from tests.ubiquitous_language import pg
 
 
 def _meta() -> Metadata:
@@ -67,16 +69,33 @@ def build_scenario_slug_index(scenarios: Sequence[Scenario]) -> dict[str, str]:
     return {scenario_identity(s): s.slug for s in with_slugs(list(scenarios))}
 
 
-def test_a_grouped_scenario_beside_a_plain_one_escalates_to_directories() -> None:
-    """A grouped scenario's id has no case, so it no longer ends in its first
-    case's tail to tell it apart."""
-    index = build_scenario_slug_index(
-        [_grouped('tests/a/test_x.py::test_y', '1'), _scn('tests/b/test_x.py::test_y')]
-    )
-    assert index == {
-        'tests/a/test_x.py::test_y': 'a/x/y',
-        'tests/b/test_x.py::test_y': 'b/x/y',
-    }
+@scenario(
+    t'A {pg["Slug"].l} is the file and test name, gaining a case or directories '
+    t'only to stay unique',
+    tags=['spec/language-neutral-schema'],
+)
+def test_a_slug_gains_a_case_or_directories_only_to_stay_unique() -> None:
+    with given(
+        t'two {pg["Per-case scenario"]("per-case scenarios")} of one test, a test '
+        t'beside them, and two tests named alike in two directories'
+    ):
+        scenarios = [
+            _scn('pkg/test_pour.py::test_pour[water]'),
+            _scn('pkg/test_pour.py::test_pour[fire]'),
+            _scn('pkg/test_pour.py::test_drain'),
+            _grouped('tests/a/test_x.py::test_y', '1'),
+            _scn('tests/b/test_x.py::test_y'),
+        ]
+    with when(t'the {pg["Slug"].l.s} are written'):
+        index = build_scenario_slug_index(scenarios)
+    with then('the test beside them is its file and test name, without test_ and .py'):
+        assert index['pkg/test_pour.py::test_drain'] == 'pour/drain'
+    with then(t'each {pg["Per-case scenario"].l} adds its {pg["Case ID"].l}'):
+        assert index['pkg/test_pour.py::test_pour[water]'] == 'pour/pour[water]'
+        assert index['pkg/test_pour.py::test_pour[fire]'] == 'pour/pour[fire]'
+    with then('the tests named alike each add their directory'):
+        assert index['tests/a/test_x.py::test_y'] == 'a/x/y'
+        assert index['tests/b/test_x.py::test_y'] == 'b/x/y'
 
 
 def test_scenario_slug_strips_test_prefix_and_py_and_dir() -> None:
@@ -108,23 +127,6 @@ def test_scenario_slug_drops_a_tail_holding_a_double_colon() -> None:
     )
     index = build_scenario_slug_index(rd.scenarios)
     assert index[NodeId('pkg/test_ip.py::test_parse[::1]')] == 'ip/parse'
-
-
-def test_scenario_slug_keeps_tail_only_for_colliding_scenarios() -> None:
-    # Two scenarios from the same parametrized function (narration varies per
-    # case, so they don't merge) would share a slug — both keep their tails.
-    rd = ReportData(
-        metadata=_meta(),
-        scenarios=[
-            _scn('pkg/test_pour.py::test_pour[water]'),
-            _scn('pkg/test_pour.py::test_pour[fire]'),
-            _scn('pkg/test_pour.py::test_drain[once]'),  # unique base → no tail
-        ],
-    )
-    index = build_scenario_slug_index(rd.scenarios)
-    assert index[NodeId('pkg/test_pour.py::test_pour[water]')] == 'pour/pour[water]'
-    assert index[NodeId('pkg/test_pour.py::test_pour[fire]')] == 'pour/pour[fire]'
-    assert index[NodeId('pkg/test_pour.py::test_drain[once]')] == 'pour/drain'
 
 
 def test_scenario_slug_folds_unsafe_characters_in_the_path_too() -> None:

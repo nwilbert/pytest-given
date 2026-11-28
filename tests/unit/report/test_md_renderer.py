@@ -1111,25 +1111,37 @@ def test_every_other_text_is_literal() -> None:
     assert '> t.py:3 in \\<module>' in md
 
 
+@scenario(
+    t'The Markdown {pg["Report"].l} lists further errors after a '
+    t"{pg['Scenario'].l}'s error, in order",
+    tags=['spec/language-neutral-schema'],
+)
 def test_further_errors_follow_the_first() -> None:
     """A soft assertion in another runner records several errors for one
-    test; the first stays the scenario's error, the rest follow in order."""
-    scn = Scenario(
-        id='tests/t.py::test_soft',
-        narration=Narration(text='Soft checks'),
-        suite=['tests/t.py'],
-        status='failed',
-        steps=[Step(phase='then', narration=Narration(text='it checks'))],
-        error=ErrorInfo(
-            message='first miss',
-            further=[ErrorInfo(message='second miss'), ErrorInfo(message='third miss')],
-        ),
-    )
-    md = render_md(_report(scn))
-    first, second, third = (
-        md.index(f'> {n} miss') for n in ('first', 'second', 'third')
-    )
-    assert first < second < third
+    test; the first stays the scenario's error."""
+    with given(t'a failed {pg["Scenario"].l} whose error lists two further errors'):
+        scn = Scenario(
+            id='tests/t.py::test_soft',
+            narration=Narration(text='Soft checks'),
+            suite=['tests/t.py'],
+            status='failed',
+            steps=[Step(phase='then', narration=Narration(text='it checks'))],
+            error=ErrorInfo(
+                message='first miss',
+                further=[
+                    ErrorInfo(message='second miss'),
+                    ErrorInfo(message='third miss'),
+                ],
+            ),
+        )
+    with when(t'the Markdown {pg["Report"].l} is rendered'):
+        md = render_md(_report(scn))
+    with then('the three errors follow one another, first to third'):
+        attach('Rendered Markdown', md)
+        first, second, third = (
+            md.index(f'> {n} miss') for n in ('first', 'second', 'third')
+        )
+        assert first < second < third
 
 
 def test_a_parameter_table_writes_its_names_and_values_literally() -> None:

@@ -106,9 +106,9 @@ def test_nearly_the_same_steps_are_a_suggested_match_never_applied() -> None:
 
 
 @scenario(
-    t'A {pg["Suggested match"].l} between two '
-    t'{pg["Per-case scenario"]("per-case scenarios")} reads as the rename-log '
-    t'entry that confirms it',
+    t'A {pg["Suggested match"].l} of two '
+    t'{pg["Per-case scenario"]("per-case scenarios")} is the rename-log entry '
+    t'pairing them',
     tags=['delta', 'spec/language-neutral-schema'],
 )
 def test_a_suggested_match_reads_as_a_rename_log_entry() -> None:

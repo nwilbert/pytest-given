@@ -195,8 +195,8 @@ def test_xfailed_outranks_skipped() -> None:
 
 
 @scenario(
-    t'A {pg["Parametrized scenario"].l} shows a skip or xfail reason beside its '
-    t'status only when its {pg["Case"].l.s} all give it',
+    t'A {pg["Parametrized scenario"].l} shows only the skip or xfail reason all '
+    t'its {pg["Case"].l.s} share',
     tags=['parametrization'],
 )
 @pytest.mark.parametrize(
@@ -393,9 +393,8 @@ def test_group_parametrized_distinct_functions_same_name_do_not_group() -> None:
 
 
 @scenario(
-    t'A grouped {pg["Scenario"].l} is named by its test alone, and each '
-    t'{pg["Case"].l} of its {pg["Parameter table"].l} by its {pg["Case ID"].l} '
-    t'and {pg["Node ID"].l}',
+    t'A grouped {pg["Scenario"].l} names its test, and each {pg["Case"].l} its '
+    t'{pg["Case ID"].l} and {pg["Node ID"].l}',
     tags=['parametrization', 'spec/language-neutral-schema'],
 )
 def test_a_grouped_scenarios_id_has_no_case() -> None:

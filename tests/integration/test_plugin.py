@@ -1144,60 +1144,30 @@ def test_full_html_report_generation(pytester, tmp_path):
 # --- Fixture failures, and what may record in a fixture ---
 
 
-def test_fixture_setup_failure_appears_in_report(pytester, tmp_path):
-    """A scenario whose fixture errors during setup still appears, as an
-    error, not silently dropped — pytest_runtest_logreport must finish the
-    scenario at the setup phase when no call phase will run."""
-    pytester.makepyfile(
-        """
-        import pytest
-        from pytest_given import scenario, then
-
-        @pytest.fixture
-        def broken():
-            raise RuntimeError("fixture boom")
-
-        @scenario("Setup-failed")
-        def test_a(broken):
-            with then("never runs"):
-                pass
-        """
-    )
-    json_path = tmp_path / 'report.json'
-    pytester.runpytest(f'--given-json={json_path}')
-    data = json.loads(json_path.read_text(encoding='utf-8'))
-    assert len(data['scenarios']) == 1
-    s = data['scenarios'][0]
-    assert s['narration']['text'] == 'Setup-failed'
-    assert s['status'] == 'error'
-    assert s['error'] is not None
-    assert 'fixture boom' in s['error']['message']
-
-
 @scenario(
-    t'A fixture failing in teardown records an error on its finished '
+    t'A fixture failing in setup or teardown records an error on its '
     t'{pg["Scenario"].l}',
     tags=['spec/language-neutral-schema'],
 )
-def test_teardown_failure_records_error(pytester, tmp_path):
-    """A scenario whose fixture errors *after* its yield must not stay green,
-    and did not fail the behavior it checks either.
-
-    The teardown report arrives once `finish_scenario` has already cleared the
-    active scenario, so without an explicit teardown path the error is dropped
-    and the report shows `passed` for a run pytest counted as an error.
-    """
-    with given(t'a {pg["Scenario"].l} whose fixture raises after its yield'):
-        suite = """
+@pytest.mark.parametrize(('phase', 'passed'), [('setup', 0), ('teardown', 1)])
+def test_a_failing_fixture_records_an_error(pytester, tmp_path, phase, passed):
+    """A setup error leaves no call phase to finish the scenario, and a teardown
+    error arrives after `finish_scenario` cleared it: each needs its own path,
+    or the scenario is dropped or stays `passed`."""
+    with given(t'a {pg["Scenario"].l} whose fixture raises in {phase}'):
+        fixture_body = ['yield 1', 'raise RuntimeError("fixture boom")']
+        if phase == 'setup':
+            fixture_body.reverse()
+        suite = f"""
             import pytest
             from pytest_given import scenario, given, then
 
             @pytest.fixture
             def resource():
-                yield 1
-                raise RuntimeError("teardown boom")
+                {fixture_body[0]}
+                {fixture_body[1]}
 
-            @scenario("Teardown-failed")
+            @scenario("Fixture fails")
             def test_a(resource):
                 with given("a resource"):
                     value = resource
@@ -1209,17 +1179,18 @@ def test_teardown_failure_records_error(pytester, tmp_path):
         json_path = tmp_path / 'report.json'
     with when('the suite runs with --given-json'):
         result = pytester.runpytest(f'--given-json={json_path}')
-    with then('pytest counts the test passed and its teardown an error'):
-        result.assert_outcomes(passed=1, errors=1)
+    with then(t'pytest counts {passed} passed and one error'):
+        result.assert_outcomes(passed=passed, errors=1)
     with then(
-        t'the {pg["Report"].l} marks the {pg["Scenario"].l} an error with the '
-        t'teardown error'
+        t'the {pg["Report"].l} holds the {pg["Scenario"].l}, marked an error with '
+        t"the fixture's error"
     ):
         data = json.loads(json_path.read_text(encoding='utf-8'))
-        s = data['scenarios'][0]
-        assert s['status'] == 'error'
-        assert s['error'] is not None
-        assert 'teardown boom' in s['error']['message']
+        [recorded] = data['scenarios']
+        assert recorded['narration']['text'] == 'Fixture fails'
+        assert recorded['status'] == 'error'
+        assert recorded['error'] is not None
+        assert 'fixture boom' in recorded['error']['message']
 
 
 def test_unannotated_after_setup_failure_is_not_contaminated(pytester, tmp_path):

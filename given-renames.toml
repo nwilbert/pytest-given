@@ -4,3 +4,15 @@
 old = "file-glossary"
 new = "markdown-glossary"
 rev = "93a7e9f87825ee9fbbaa526d92b64da4263b604e"  # v0.6.0
+
+[[scenario]]
+old = "tests/integration/test_plugin.py::test_fixture_teardown_failure_fails_the_scenario"
+new = "tests/integration/test_plugin.py::test_a_failing_fixture_records_an_error"
+
+[[scenario]]
+old = "tests/unit/grouping/test_grouping.py::test_a_group_carries_a_reason_only_its_cases_share"
+new = "tests/unit/grouping/test_grouping.py::test_a_group_shows_a_reason_only_its_cases_share"
+
+[[scenario]]
+old = "tests/unit/grouping/test_percase.py::test_a_plain_string_title_carries_its_case_id_as_a_value"
+new = "tests/unit/grouping/test_percase.py::test_a_per_case_title_is_authored_and_shown_with_its_case_id"

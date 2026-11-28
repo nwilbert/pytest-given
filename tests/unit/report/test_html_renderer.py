@@ -1385,10 +1385,7 @@ def _placeholder_narration(column_id: str, conversion: str | None) -> Narration:
 def test_a_column_narrated_with_r_or_a_is_a_repr_column(
     conversion, repr_column
 ) -> None:
-    with given(
-        t'a step whose placeholder has the conversion {conversion!r}, which the '
-        t'recorder writes as literal'
-    ):
+    with given(t'a step whose placeholder has the conversion {conversion!r}'):
         table_scenario = _table_scenario(
             [
                 Step(

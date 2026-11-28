@@ -1,6 +1,6 @@
 # Language-Neutral Report Schema — Design Spec
 
-✅ [spec/language-neutral-schema](https://nwilbert.github.io/pytest-given/dev/examples/self-report.html#tag=spec/language-neutral-schema) (7 ✅)
+✅ [spec/language-neutral-schema](https://nwilbert.github.io/pytest-given/dev/examples/self-report.html#tag=spec/language-neutral-schema) (9 ✅)
 
 ## Goal
 

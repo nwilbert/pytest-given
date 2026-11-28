@@ -71,27 +71,27 @@
 | of a gone scenario | document | readable | update | 1 | true |
 | stale | document | unreadable | update | 2 | false |
 
-- **current, readable, check, 0, False** — document:
+- **current, readable, check, 0, false** — document:
     ```
     ✅ [Pay by card](https://example.org/report.html#scenario=t.py::test_pay)
     ```
 
-- **stale, readable, check, 1, False** — document:
+- **stale, readable, check, 1, false** — document:
     ```
     ✓ [old](https://example.org/report.html#scenario=t.py::test_pay)
     ```
 
-- **stale, readable, update, 0, True** — document:
+- **stale, readable, update, 0, true** — document:
     ```
     ✓ [old](https://example.org/report.html#scenario=t.py::test_pay)
     ```
 
-- **of a gone scenario, readable, update, 1, True** — document:
+- **of a gone scenario, readable, update, 1, true** — document:
     ```
     ✅ [Gone](https://example.org/report.html#scenario=t.py::test_gone)
     ```
 
-- **stale, unreadable, update, 2, False** — document:
+- **stale, unreadable, update, 2, false** — document:
     ```
     ✓ [old](https://example.org/report.html#scenario=t.py::test_pay)
     ```
@@ -495,30 +495,55 @@
 - **then** the run fails, saying no report was written
 - **then** neither the stale pair nor a half-written new one survives
 
-## ✓ A fixture failing in teardown records an error on its finished «scenario»
-`tests/integration/test_plugin.py::test_teardown_failure_records_error` · spec/language-neutral-schema
+## ✓ A fixture failing in setup or teardown records an error on its «scenario» · 2 cases
+`tests/integration/test_plugin.py::test_a_failing_fixture_records_an_error` · spec/language-neutral-schema
 
-- **given** a «scenario» whose fixture raises after its yield
-    - 📎 suite:
-        ```
-        import pytest
-        from pytest_given import scenario, given, then
-
-        @pytest.fixture
-        def resource():
-            yield 1
-            raise RuntimeError("teardown boom")
-
-        @scenario("Teardown-failed")
-        def test_a(resource):
-            with given("a resource"):
-                value = resource
-            with then("it is one"):
-                assert value == 1
-        ```
+- **given** a «scenario» whose fixture raises in {phase}
+    - 📎 suite — *see parameter table*
 - **when** the suite runs with --given-json
-- **then** pytest counts the test passed and its teardown an error
-- **then** the «report» marks the «scenario» an error with the teardown error
+- **then** pytest counts {passed} passed and one error
+- **then** the «report» holds the «scenario», marked an error with the fixture's error
+
+| phase | suite | passed |
+|---|---|---|
+| setup | suite | 0 |
+| teardown | suite | 1 |
+
+- **setup, 0** — suite:
+    ```
+    import pytest
+    from pytest_given import scenario, given, then
+
+    @pytest.fixture
+    def resource():
+        raise RuntimeError("fixture boom")
+        yield 1
+
+    @scenario("Fixture fails")
+    def test_a(resource):
+        with given("a resource"):
+            value = resource
+        with then("it is one"):
+            assert value == 1
+    ```
+
+- **teardown, 1** — suite:
+    ```
+    import pytest
+    from pytest_given import scenario, given, then
+
+    @pytest.fixture
+    def resource():
+        yield 1
+        raise RuntimeError("fixture boom")
+
+    @scenario("Fixture fails")
+    def test_a(resource):
+        with given("a resource"):
+            value = resource
+        with then("it is one"):
+            assert value == 1
+    ```
 
 ## ✓ A «step fixture» refuses «steps» and «attachments» in its teardown · 2 cases
 `tests/integration/test_plugin.py::test_step_fixture_teardown_refuses_steps_and_attachments` · validation
@@ -1998,7 +2023,7 @@
 | true | Glossary file | one term |
 | false | Glossary file | refused |
 
-- **True, one term** — Glossary file:
+- **true, one term** — Glossary file:
     ```
     | Term | Meaning |
     |---|---|
@@ -2006,7 +2031,7 @@
     | Guest | First definition. |
     ```
 
-- **False, refused** — Glossary file:
+- **false, refused** — Glossary file:
     ```
     | Term | Meaning |
     |---|---|
@@ -3786,7 +3811,7 @@
 - **then** it records the two as a suggested match
 - **then** the scenarios stay removed and added, never paired
 
-## ✓ A «suggested match» between two «per-case scenarios» reads as the rename-log entry that confirms it
+## ✓ A «suggested match» of two «per-case scenarios» is the rename-log entry pairing them
 `tests/unit/delta/test_suggestions.py::test_a_suggested_match_reads_as_a_rename_log_entry` · delta, spec/language-neutral-schema
 
 - **given** a «per-case scenario» t.py::test_stay of case 2-nights removed, and one of case two-nights added with the same steps, beside a plain scenario added with them too
@@ -3861,7 +3886,7 @@
 | skipped, passed | passed | None |
 | skipped, skipped | skipped | None |
 
-## ✓ A «parametrized scenario» shows a skip or xfail reason beside its status only when its «cases» all give it · 4 cases
+## ✓ A «parametrized scenario» shows only the skip or xfail reason all its «cases» share · 4 cases
 `tests/unit/grouping/test_grouping.py::test_a_group_shows_a_reason_only_its_cases_share` · parametrization
 
 - **given** two {status} «cases», one saying {first} and one saying {second}
@@ -3897,7 +3922,7 @@
 - **when** the «grouping» pass runs
 - **then** each function keeps its own «scenario» and «parameter table»
 
-## ✓ A grouped «scenario» is named by its test alone, and each «case» of its «parameter table» by its «case ID» and «node ID»
+## ✓ A grouped «scenario» names its test, and each «case» its «case ID» and «node ID»
 `tests/unit/grouping/test_grouping.py::test_a_grouped_scenarios_id_has_no_case` · parametrization, spec/language-neutral-schema
 
 - **given** two «cases» of t::x, touching-edges and apart, which «group» into one «scenario»
@@ -4102,7 +4127,7 @@
 - **then** the table holds one derived column, with the Booleans
 - **then** each «step» still shows its own phrases
 
-## ✓ A per-case «scenario title» is recorded as authored, and its «case ID» is appended wherever the title shows
+## ✓ A per-case «scenario title» is recorded as authored and shown with its «case ID»
 `tests/unit/grouping/test_percase.py::test_a_per_case_title_is_authored_and_shown_with_its_case_id` · parametrization, spec/language-neutral-schema
 
 - **given** a «parametrized scenario» titled "Split" that declines the «grouping», with the case ID a*b*c
@@ -4486,6 +4511,15 @@
 - **when** the term-scenario index is built
 - **then** each «term» maps to the scenario exactly once
 
+## ✓ A «slug» is the file and test name, gaining a case or directories only to stay unique
+`tests/unit/plugin/test_node_ids.py::test_a_slug_gains_a_case_or_directories_only_to_stay_unique` · spec/language-neutral-schema
+
+- **given** two «per-case scenarios» of one test, a test beside them, and two tests named alike in two directories
+- **when** the «slugs» are written
+- **then** the test beside them is its file and test name, without test\_ and .py
+- **then** each «per-case scenario» adds its «case ID»
+- **then** the tests named alike each add their directory
+
 ## ✓ A «sentence» references its «terms», whatever surface form they take
 `tests/unit/report/test_coverage.py::test_sentence_term_refs_collects_term_ids_whatever_the_display`
 
@@ -4623,7 +4657,7 @@
 ## ✓ The «renderer» treats a «parameter table» column narrated with !r or !a as a repr column · 4 cases
 `tests/unit/report/test_html_renderer.py::test_a_column_narrated_with_r_or_a_is_a_repr_column` · parametrization
 
-- **given** a step whose placeholder has the conversion {conversion}, which the recorder writes as literal
+- **given** a step whose placeholder has the conversion {conversion}
 - **when** the «renderer» picks the repr columns
 - **then** the column {is one of them / is not one of them}
 
@@ -4898,6 +4932,28 @@
         `tests/t.py::test_skip` — reason: needs fixture data
 
         - **when** act
+        ```
+
+## ✓ The Markdown «report» lists further errors after a «scenario»'s error, in order
+`tests/unit/report/test_md_renderer.py::test_further_errors_follow_the_first` · spec/language-neutral-schema
+
+- **given** a failed «scenario» whose error lists two further errors
+- **when** the Markdown «report» is rendered
+- **then** the three errors follow one another, first to third
+    - 📎 Rendered Markdown:
+        ```
+        # proj
+
+        ## ✗ Soft checks
+        `tests/t.py::test_soft`
+
+        - **then** it checks
+
+        > first miss
+        >
+        > second miss
+        >
+        > third miss
         ```
 
 ## ✓ Failure notes below a «parameter table» that would share a key add their row number

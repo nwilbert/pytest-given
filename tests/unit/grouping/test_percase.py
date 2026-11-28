@@ -196,8 +196,8 @@ def test_suffixed_glossary_name_keeps_its_term_ref_and_carries_the_suffix() -> N
 
 
 @scenario(
-    t'A per-case {pg["Scenario title"].l} is recorded as authored, and its '
-    t'{pg["Case ID"].l} is appended wherever the title shows',
+    t'A per-case {pg["Scenario title"].l} is recorded as authored and shown '
+    t'with its {pg["Case ID"].l}',
     tags=['parametrization', 'spec/language-neutral-schema'],
 )
 def test_a_per_case_title_is_authored_and_shown_with_its_case_id() -> None:
