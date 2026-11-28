@@ -10,9 +10,9 @@ What the agent itself gets out of it:
 - **Structured queries.** `--given-json` + `jq` filter scenarios by tag, status, or glossary term.
 - **A controlled vocabulary.** A [`Glossary`](guide/glossary.md) — or a `TableGlossary` or `ParagraphGlossary` over the `GLOSSARY.md` you already keep — gives the agent a stable set of domain terms to narrate with, keeping naming consistent across sessions.
 - **Specs that stay true.** A design spec the agent writes can [cite](guide/citations.md) the scenarios that implement it. `pytest-given citations check` fails CI when one of them stops passing or disappears, so the spec doesn't drift from the code the way separate documentation does.
-- **Early, typed errors.** Misusing a step-text form (a t-string on a decorator, a `Template` in a test body) raises `PytestGivenError` immediately with a clear message — cheap for an agent to learn from.
+- **Reviewable changes.** A [delta report](delta-report.md) lists only the scenarios and glossary terms a change added, removed or changed, so a reviewer reads what the agent changed about behavior, not the whole report.
 
-Adopt selectively: decorate the tests that assert behavior, and leave plumbing (trivial getters, constructors, round-trips) as plain tests — they add report noise, not signal. pytest-given's own suite decorates about a sixth of its tests. Codify your narration conventions where agents will read them; the bundled [authoring skill](https://github.com/nwilbert/pytest-given/blob/main/src/pytest_given/.agents/skills/pytest-given-authoring/SKILL.md) ships a battle-tested set of rules for keeping narration truthful.
+Adopt selectively: decorate the tests that assert behavior, and leave plumbing (trivial getters, constructors, round-trips) as plain tests. pytest-given's own suite decorates about a sixth of its tests. Codify your narration conventions where agents will read them; the bundled [authoring skill](https://github.com/nwilbert/pytest-given/blob/main/src/pytest_given/.agents/skills/pytest-given-authoring/SKILL.md) ships a battle-tested set of rules for keeping narration truthful.
 
 ## Agent skills
 
