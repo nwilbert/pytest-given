@@ -52,7 +52,7 @@ def test_a_scenario_reaches_the_report_with_its_tags_and_term_refs(pytester, tmp
         t'the {pg["Scenario"].l} carries its title, its {pg["Tag"].l} and its '
         t'three {pg["Step"].l.s}'
     ):
-        s = json.loads(json_path.read_text())['scenarios'][0]
+        s = json.loads(json_path.read_text(encoding='utf-8'))['scenarios'][0]
         assert s['narration']['text'] == 'Check in'
         assert s['tags'] == ['smoke']
         assert [step['phase'] for step in s['steps']] == ['given', 'when', 'then']
@@ -85,7 +85,7 @@ def test_the_json_report_records_its_kind_and_schema_version(pytester, tmp_path)
         t"`metadata.schema_version` is this pytest-given's `REPORT_SCHEMA_VERSION`"
     ):
         result.assert_outcomes(passed=1)
-        metadata = json.loads(json_path.read_text())['metadata']
+        metadata = json.loads(json_path.read_text(encoding='utf-8'))['metadata']
         assert (metadata['kind'], metadata['schema_version']) == (
             'report',
             REPORT_SCHEMA_VERSION,
@@ -107,7 +107,7 @@ def test_report_metadata_lists_python_pytest_and_pytest_given(pytester, tmp_path
 
     pytester.runpytest(f'--given-json={json_path}').assert_outcomes(passed=1)
 
-    metadata = json.loads(json_path.read_text())['metadata']
+    metadata = json.loads(json_path.read_text(encoding='utf-8'))['metadata']
     assert metadata['tools'] == [
         {'role': 'language', 'name': 'Python', 'version': platform.python_version()},
         {'role': 'runner', 'name': 'pytest', 'version': pytest.__version__},
@@ -135,7 +135,7 @@ def test_nested_steps(pytester, tmp_path):
     json_path = tmp_path / 'report.json'
     result = pytester.runpytest(f'--given-json={json_path}')
     result.assert_outcomes(passed=1)
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     steps = data['scenarios'][0]['steps']
     assert len(steps) == 1
     assert steps[0]['narration']['text'] == 'outer'
@@ -158,7 +158,7 @@ def test_failed_scenario(pytester, tmp_path):
     json_path = tmp_path / 'report.json'
     result = pytester.runpytest(f'--given-json={json_path}')
     result.assert_outcomes(failed=1)
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     s = data['scenarios'][0]
     assert s['status'] == 'failed'
     error = s['error']
@@ -187,7 +187,7 @@ def _failing_scenario_error(pytester, tmp_path, *extra):
     json_path = tmp_path / 'report.json'
     result = pytester.runpytest(f'--given-json={json_path}', *extra)
     result.assert_outcomes(failed=1)
-    return json.loads(json_path.read_text())['scenarios'][0]['error']
+    return json.loads(json_path.read_text(encoding='utf-8'))['scenarios'][0]['error']
 
 
 def test_internal_frames_dropped_by_default(pytester, tmp_path):
@@ -238,7 +238,9 @@ def test_chained_failure_keeps_the_frames_of_its_own_error(pytester, tmp_path):
     with when('the suite fails and the report is written'):
         result = pytester.runpytest(f'--given-json={json_path}')
         result.assert_outcomes(failed=1)
-        error = json.loads(json_path.read_text())['scenarios'][0]['error']
+        error = json.loads(json_path.read_text(encoding='utf-8'))['scenarios'][0][
+            'error'
+        ]
     with then("the error's frames hold the line that raised it"):
         [frame] = error['frames']
         assert 'the actual error' in frame['code']
@@ -271,7 +273,9 @@ def test_a_causes_internal_frames_follow_the_all_frames_flag(
     pytester.makepyfile(_FAILURE_CAUSED_INSIDE_PYTEST_GIVEN)
     json_path = tmp_path / 'report.json'
     pytester.runpytest(f'--given-json={json_path}', *flags).assert_outcomes(failed=1)
-    [cause] = json.loads(json_path.read_text())['scenarios'][0]['error']['causes']
+    [cause] = json.loads(json_path.read_text(encoding='utf-8'))['scenarios'][0][
+        'error'
+    ]['causes']
     assert any(frame['func'] == 'test_chained' for frame in cause['frames'])
     assert any(frame['is_internal'] for frame in cause['frames']) is internal
 
@@ -309,7 +313,7 @@ def test_refusal_frame_points_at_the_test(
     with when('the suite runs with --given-json'):
         json_path = tmp_path / 'report.json'
         result = pytester.runpytest(f'--given-json={json_path}')
-        scenarios = json.loads(json_path.read_text())['scenarios']
+        scenarios = json.loads(json_path.read_text(encoding='utf-8'))['scenarios']
     with then('both scenarios fail'):
         result.assert_outcomes(failed=2)
     with then('each failure ends on its own test function'):
@@ -355,7 +359,7 @@ def test_the_report_lists_scenarios_by_file_and_line(pytester, tmp_path):
     with when('the suite runs with test_b.py named before test_a.py'):
         json_path = tmp_path / 'report.json'
         pytester.runpytest('test_b.py', 'test_a.py', f'--given-json={json_path}')
-        scenarios = json.loads(json_path.read_text())['scenarios']
+        scenarios = json.loads(json_path.read_text(encoding='utf-8'))['scenarios']
     with then("test_a.py's scenarios come first, in the order the file declares them"):
         assert [scenario['id'] for scenario in scenarios] == [
             'test_a.py::TestX::test_m',
@@ -385,7 +389,7 @@ def test_a_reordering_plugin_leaves_the_order_of_shared_lines(pytester, tmp_path
     )
     json_path = tmp_path / 'report.json'
     pytester.runpytest(f'--given-json={json_path}').assert_outcomes(passed=3)
-    scenarios = json.loads(json_path.read_text())['scenarios']
+    scenarios = json.loads(json_path.read_text(encoding='utf-8'))['scenarios']
     assert [s['case_identity']['node_id'].split('::')[1] for s in scenarios] == [
         'test_case[1]',
         'test_case[2]',
@@ -418,7 +422,7 @@ def test_an_item_a_plugin_adds_after_collection_sorts_last_among_ties(
     )
     json_path = tmp_path / 'report.json'
     pytester.runpytest(f'--given-json={json_path}').assert_outcomes(passed=2)
-    scenarios = json.loads(json_path.read_text())['scenarios']
+    scenarios = json.loads(json_path.read_text(encoding='utf-8'))['scenarios']
     assert [scenario['id'].split('::')[1] for scenario in scenarios] == [
         'test_case',
         'test_case[added]',
@@ -440,7 +444,7 @@ def test_unannotated_test_not_in_report(pytester, tmp_path):
     with then('the test itself passes'):
         result.assert_outcomes(passed=1)
     with then(t'the {pg["Report"].l} holds no {pg["Scenario"].l}'):
-        data = json.loads(json_path.read_text())
+        data = json.loads(json_path.read_text(encoding='utf-8'))
         assert len(data['scenarios']) == 0
 
 
@@ -462,7 +466,7 @@ def test_attachment_in_report(pytester, tmp_path):
     json_path = tmp_path / 'report.json'
     result = pytester.runpytest(f'--given-json={json_path}')
     result.assert_outcomes(passed=1)
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     att = data['scenarios'][0]['steps'][0]['attachments']
     assert len(att) == 1
     assert att[0]['label'] == 'my log'
@@ -523,7 +527,7 @@ def test_step_fixture_appears_as_given_step(pytester, tmp_path):
     with then('the test passes'):
         result.assert_outcomes(passed=1)
     with then(t'the {pg["Step"].l} from the fixture leads the recorded steps'):
-        data = json.loads(json_path.read_text())
+        data = json.loads(json_path.read_text(encoding='utf-8'))
         steps = data['scenarios'][0]['steps']
         assert steps[0]['phase'] == 'given'
         assert steps[0]['narration']['text'] == 'a prepared value'
@@ -560,7 +564,7 @@ def test_a_scenario_is_timed_from_past_its_step_fixture_setup(pytester, tmp_path
     with then('the test passes'):
         result.assert_outcomes(passed=1)
     with then('the recorded duration leaves out the half second of setup'):
-        scenario_ = json.loads(json_path.read_text())['scenarios'][0]
+        scenario_ = json.loads(json_path.read_text(encoding='utf-8'))['scenarios'][0]
         assert scenario_['duration_ms'] < 500
 
 
@@ -595,7 +599,7 @@ def test_parametrized_test_as_table(pytester, tmp_path):
     with then('both cases pass'):
         result.assert_outcomes(passed=2)
     with then(t'the two runs collapse into one {pg["Scenario"].l}'):
-        data = json.loads(json_path.read_text())
+        data = json.loads(json_path.read_text(encoding='utf-8'))
         assert len(data['scenarios']) == 1
         s = data['scenarios'][0]
         assert s['narration']['text'] == 'Param test'
@@ -700,7 +704,7 @@ def test_parametrized_non_json_values_are_captured_as_str(pytester, tmp_path):
     json_path = tmp_path / 'report.json'
     result = pytester.runpytest(f'--given-json={json_path}')
     result.assert_outcomes(passed=1)
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     cases = data['scenarios'][0]['parameters']['cases']
     assert cases[0]['values'] == ['2026-03-15', '0']
 
@@ -731,7 +735,7 @@ def test_indirect_parametrize_narrates_the_fixture_value(pytester, tmp_path):
     result = pytester.runpytest(f'--given-json={json_path}')
     result.assert_outcomes(passed=2)
     assert 'report not written' not in result.stdout.str()
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     cases = data['scenarios'][0]['parameters']['cases']
     # The cell holds the test argument as printed, so row hover substitutes the
     # value the step actually narrated.
@@ -761,7 +765,7 @@ def test_a_mutated_parametrize_value_is_captured_as_it_was_at_setup(pytester, tm
     result = pytester.runpytest(f'--given-json={json_path}')
     result.assert_outcomes(passed=2)
     assert 'report not written' not in result.stdout.str()
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     cases = data['scenarios'][0]['parameters']['cases']
     assert [c['values'] for c in cases] == [["['latte']"], ["['mocha']"]]
 
@@ -1078,7 +1082,7 @@ def test_parametrized_with_failure(pytester, tmp_path):
     json_path = tmp_path / 'report.json'
     result = pytester.runpytest(f'--given-json={json_path}')
     result.assert_outcomes(passed=1, failed=1)
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     assert len(data['scenarios']) == 1
     s = data['scenarios'][0]
     assert s['status'] == 'failed'
@@ -1124,7 +1128,7 @@ def test_full_html_report_generation(pytester, tmp_path):
     assert html_path.exists()
 
     # Verify JSON structure
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     assert len(data['scenarios']) == 2
     names = {s['narration']['text'] for s in data['scenarios']}
     assert names == {'Basic addition', 'Failing test'}
@@ -1161,7 +1165,7 @@ def test_fixture_setup_failure_appears_in_report(pytester, tmp_path):
     )
     json_path = tmp_path / 'report.json'
     pytester.runpytest(f'--given-json={json_path}')
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     assert len(data['scenarios']) == 1
     s = data['scenarios'][0]
     assert s['narration']['text'] == 'Setup-failed'
@@ -1211,7 +1215,7 @@ def test_teardown_failure_records_error(pytester, tmp_path):
         t'the {pg["Report"].l} marks the {pg["Scenario"].l} an error with the '
         t'teardown error'
     ):
-        data = json.loads(json_path.read_text())
+        data = json.loads(json_path.read_text(encoding='utf-8'))
         s = data['scenarios'][0]
         assert s['status'] == 'error'
         assert s['error'] is not None
@@ -1247,7 +1251,7 @@ def test_unannotated_after_setup_failure_is_not_contaminated(pytester, tmp_path)
     )
     json_path = tmp_path / 'report.json'
     pytester.runpytest(f'--given-json={json_path}')
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     failing = [
         s for s in data['scenarios'] if s['narration']['text'] == 'Failing scenario'
     ]
@@ -1298,7 +1302,7 @@ def test_with_given_inside_fixture_body_is_captured(pytester, tmp_path):
     json_path = tmp_path / 'report.json'
     result = pytester.runpytest(f'--given-json={json_path}')
     result.assert_outcomes(passed=1)
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     steps = data['scenarios'][0]['steps']
     assert steps[0]['narration']['text'] == 'a shop'
     assert len(steps[0]['children']) == 1
@@ -1434,7 +1438,7 @@ def test_session_scoped_fixture_records_for_each_consumer(pytester, tmp_path):
     json_path = tmp_path / 'report.json'
     result = pytester.runpytest(f'--given-json={json_path}')
     result.assert_outcomes(passed=2)
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     scenarios = {s['narration']['text']: s for s in data['scenarios']}
     for name in ('First consumer', 'Second consumer'):
         steps = scenarios[name]['steps']
@@ -1470,7 +1474,7 @@ def test_class_scoped_fixture_records_for_each_consumer(pytester, tmp_path):
     json_path = tmp_path / 'report.json'
     result = pytester.runpytest(f'--given-json={json_path}')
     result.assert_outcomes(passed=2)
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     for s in data['scenarios']:
         assert s['steps'][0]['children'][0]['narration']['text'] == 'navigated to /'
 
@@ -1505,7 +1509,7 @@ def test_step_fixture_with_unhashable_params_records_each_instance(
     json_path = tmp_path / 'report.json'
     result = pytester.runpytest(f'--given-json={json_path}')
     result.assert_outcomes(passed=2)
-    [grouped] = json.loads(json_path.read_text())['scenarios']
+    [grouped] = json.loads(json_path.read_text(encoding='utf-8'))['scenarios']
     assert grouped['steps'][0]['narration']['text'] == 'a list'
     assert grouped['steps'][0]['children'][0]['narration']['text'] == 'holding {items}'
     assert [case['values'] for case in grouped['parameters']['cases']] == [
@@ -1544,7 +1548,7 @@ def test_nested_step_fixtures_appear_as_siblings(pytester, tmp_path):
     json_path = tmp_path / 'report.json'
     result = pytester.runpytest(f'--given-json={json_path}')
     result.assert_outcomes(passed=1)
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     steps = data['scenarios'][0]['steps']
     top_texts = [s['narration']['text'] for s in steps]
     assert 'a database' in top_texts
@@ -1579,7 +1583,7 @@ def test_tstring_in_non_parametrized_scenario_renders_value_with_no_placeholder(
     json_path = tmp_path / 'report.json'
     result = pytester.runpytest(f'--given-json={json_path}')
     result.assert_outcomes(passed=1)
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     step = data['scenarios'][0]['steps'][0]
     assert step['narration']['text'] == 'a 200 ml cup'
     parts = step['narration']['parts']
@@ -1607,7 +1611,7 @@ def test_tstring_expression_not_a_param_but_constant_stays_as_value(pytester, tm
     json_path = tmp_path / 'report.json'
     result = pytester.runpytest(f'--given-json={json_path}')
     result.assert_outcomes(passed=2)
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     parts = data['scenarios'][0]['steps'][0]['narration']['parts']
     val_parts = [p for p in parts if 'rendered' in p]
     assert len(val_parts) == 1
@@ -1654,7 +1658,7 @@ def test_tstring_same_value_different_names_disambiguates(pytester, tmp_path):
     json_path = tmp_path / 'report.json'
     result = pytester.runpytest(f'--given-json={json_path}')
     result.assert_outcomes(passed=1)
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     parts = data['scenarios'][0]['steps'][0]['narration']['parts']
     placeholder_names = [p['name'] for p in parts if 'name' in p]
     assert placeholder_names == ['cup_size', 'beans_g']
@@ -1676,7 +1680,7 @@ def test_scenario_with_template_name_groups_and_renders(pytester, tmp_path):
     json_path = tmp_path / 'report.json'
     result = pytester.runpytest(f'--given-json={json_path}')
     result.assert_outcomes(passed=2)
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     # All cases share the Template's raw text as grouping key → one scenario
     assert len(data['scenarios']) == 1
     s = data['scenarios'][0]
@@ -1745,7 +1749,7 @@ def test_static_str_with_literal_braces_renders_verbatim(pytester, tmp_path):
     json_path = tmp_path / 'report.json'
     result = pytester.runpytest(f'--given-json={json_path}')
     result.assert_outcomes(passed=1)
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     step = data['scenarios'][0]['steps'][0]
     assert step['narration']['text'] == 'config: {key: value}'
     assert step['narration']['parts'] == []
@@ -1808,7 +1812,7 @@ def test_skipped_scenario_captures_mark_reason(pytester, tmp_path):
     )
     json_path = tmp_path / 'report.json'
     pytester.runpytest(f'--given-json={json_path}').assert_outcomes(skipped=1)
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     assert data['scenarios'][0]['status'] == 'skipped'
     assert data['scenarios'][0]['reason'] == 'awaiting fixture'
     # A skip carries a structured reason, never a traceback — makereport
@@ -1832,7 +1836,7 @@ def test_skipped_scenario_without_reason_has_none(pytester, tmp_path):
     )
     json_path = tmp_path / 'report.json'
     pytester.runpytest(f'--given-json={json_path}').assert_outcomes(skipped=1)
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     assert data['scenarios'][0]['reason'] is None
 
 
@@ -1851,7 +1855,7 @@ def test_call_time_pytest_skip_captures_reason(pytester, tmp_path):
     )
     json_path = tmp_path / 'report.json'
     pytester.runpytest(f'--given-json={json_path}').assert_outcomes(skipped=1)
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     assert data['scenarios'][0]['reason'] == 'missing prerequisite'
 
 
@@ -1877,7 +1881,7 @@ def test_parametrized_all_cases_skipped_groups_as_skipped(pytester, tmp_path):
     )
     json_path = tmp_path / 'report.json'
     pytester.runpytest(f'--given-json={json_path}').assert_outcomes(skipped=2)
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     assert len(data['scenarios']) == 1
     assert data['scenarios'][0]['status'] == 'skipped'
 
@@ -1914,7 +1918,7 @@ def test_marked_expected_failure_is_xfailed(pytester, tmp_path):
         t'the {pg["Report"].l} marks the {pg["Scenario"].l} xfailed with '
         t'its reason, its steps and the error that broke it'
     ):
-        s = json.loads(json_path.read_text())['scenarios'][0]
+        s = json.loads(json_path.read_text(encoding='utf-8'))['scenarios'][0]
         assert s['status'] == 'xfailed'
         assert s['reason'] == 'not implemented yet'
         assert [step['phase'] for step in s['steps']] == ['given', 'then']
@@ -1943,7 +1947,7 @@ def _run_one_scenario(
     pytester.makepyfile(source)
     json_path = tmp_path / 'report.json'
     result = pytester.runpytest(f'--given-json={json_path}', *args)
-    [scenario_json] = json.loads(json_path.read_text())['scenarios']
+    [scenario_json] = json.loads(json_path.read_text(encoding='utf-8'))['scenarios']
     return result, scenario_json
 
 
@@ -2313,7 +2317,7 @@ def test_helper_function_decorator_with_template_substitutes_args(pytester, tmp_
     json_path = tmp_path / 'report.json'
     result = pytester.runpytest(f'--given-json={json_path}', '-v')
     assert result.ret == 0
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     [scn] = data['scenarios']
     helper_step = scn['steps'][0]
     assert helper_step['narration']['text'] == 'I insert $2'
@@ -2399,7 +2403,7 @@ def test_scenario_source_captured_in_json(pytester, tmp_path):
     json_path = tmp_path / 'report.json'
     result = pytester.runpytest(f'--given-json={json_path}')
     result.assert_outcomes(passed=1)
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     src = data['scenarios'][0]['source']
     assert src is not None
     assert src['relpath'].endswith('test_src_link.py')
@@ -2424,7 +2428,7 @@ def test_parametrized_scenario_source_captured_in_json(pytester, tmp_path):
     json_path = tmp_path / 'report.json'
     result = pytester.runpytest(f'--given-json={json_path}')
     result.assert_outcomes(passed=2)
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     assert len(data['scenarios']) == 1
     src = data['scenarios'][0]['source']
     assert src is not None
@@ -2454,7 +2458,7 @@ def test_story_source_captured_in_json(pytester, tmp_path):
     json_path = tmp_path / 'report.json'
     result = pytester.runpytest(f'--given-json={json_path}')
     result.assert_outcomes(passed=1)
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     assert len(data['stories']) == 1
     src = data['stories'][0]['source']
     assert src is not None
@@ -2484,7 +2488,7 @@ def test_glossary_term_source_captured_in_json(pytester, tmp_path):
     json_path = tmp_path / 'report.json'
     result = pytester.runpytest(f'--given-json={json_path}')
     result.assert_outcomes(passed=1)
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     terms = data['glossary']['terms']
     assert terms, 'expected at least one glossary term'
     for term in terms:
@@ -2531,7 +2535,9 @@ def test_the_report_stores_a_definition_as_written_with_its_refs_as_parts(
     with when('the suite runs with --given-json'):
         result = pytester.runpytest(f'--given-json={json_path}')
         result.assert_outcomes(passed=1)
-        [guest, _] = json.loads(json_path.read_text())['glossary']['terms']
+        [guest, _] = json.loads(json_path.read_text(encoding='utf-8'))['glossary'][
+            'terms'
+        ]
         attach('definition', guest['definition'])
     with then("the definition's text is as written, bold included"):
         assert guest['definition']['text'] == 'Books a **Room** for a stay.'
@@ -2573,7 +2579,7 @@ def test_glossary_term_source_captured_when_declared_in_conftest(pytester, tmp_p
     json_path = tmp_path / 'report.json'
     result = pytester.runpytest(f'--given-json={json_path}')
     result.assert_outcomes(passed=1)
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     terms = data['glossary']['terms']
     assert terms, 'expected at least one glossary term'
     for term in terms:
@@ -2601,7 +2607,7 @@ def test_metadata_commit_sha_captured(pytester, tmp_path, monkeypatch):
     )
     json_path = tmp_path / 'report.json'
     pytester.runpytest(f'--given-json={json_path}')
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     assert data['metadata']['commit_sha'] == 'integration-sha'
 
 
@@ -2759,7 +2765,7 @@ def test_step_pins_propagate_to_report(pytester):
     """)
     result = pytester.runpytest('--given-json=report.json')
     result.assert_outcomes(passed=1)
-    data = json.loads(pytester.path.joinpath('report.json').read_text())
+    data = json.loads(pytester.path.joinpath('report.json').read_text(encoding='utf-8'))
     steps = data['scenarios'][0]['steps']
     assert steps[0]['pins'] == [{'story_id': 'pin-propagation', 'sentence_id': 1}]
     assert steps[1]['pins'] == [
@@ -2789,7 +2795,7 @@ def test_scenario_story_ids_and_pins_appear_in_report(pytester):
                 pass
     """)
     pytester.runpytest('--given-json=report.json')
-    data = json.loads(pytester.path.joinpath('report.json').read_text())
+    data = json.loads(pytester.path.joinpath('report.json').read_text(encoding='utf-8'))
     scn = data['scenarios'][0]
     # A scenario pin covers its story without naming it in stories=.
     assert scn['story_ids'] == []
@@ -2832,7 +2838,7 @@ def test_scenario_matched_against_two_stories(pytester, tmp_path):
         t'the {pg["Scenario"].l} {pg["Scenario↔sentence binding"]("binds")} both '
         t'{pg["Story"].l.s} and covers the {pg["Sentence"].l} of each'
     ):
-        data = json.loads(json_path.read_text())
+        data = json.loads(json_path.read_text(encoding='utf-8'))
         scenario_id = data['scenarios'][0]['id']
         assert data['scenarios'][0]['story_ids'] == ['book', 'stay']
         assert [
@@ -2902,7 +2908,7 @@ def test_a_declared_story_no_scenario_covers_appears(pytester, tmp_path):
         t'the report lists the {pg["Story"].l}, its {pg["Sentence"].l} covered '
         t'by nothing'
     ):
-        data = json.loads(json_path.read_text())
+        data = json.loads(json_path.read_text(encoding='utf-8'))
         assert [one['title'] for one in data['stories']] == ['Unread']
         assert [record['scenario_ids'] for record in _coverage(data)] == [[]]
 
@@ -2944,7 +2950,7 @@ def test_a_pinned_scenario_still_counts_its_step_pins(pytester, tmp_path):
         t'the {pg["Scenario"].l} covers both pinned {pg["Sentence"].l.s} '
         t'and not the one its narration would match'
     ):
-        data = json.loads(json_path.read_text())
+        data = json.loads(json_path.read_text(encoding='utf-8'))
         scenario_id = data['scenarios'][0]['id']
         assert [
             record['sentence_id']
@@ -2987,7 +2993,7 @@ def test_a_step_pin_into_a_story_outside_stories_covers_it(pytester, tmp_path):
         t'{pg["Sentence"].l}, in the {pg["Story"].l} it did not name'
     ):
         result.assert_outcomes(passed=1)
-        data = json.loads(json_path.read_text())
+        data = json.loads(json_path.read_text(encoding='utf-8'))
         scenario_id = data['scenarios'][0]['id']
         assert [
             (record['story_id'], record['scenario_ids']) for record in _coverage(data)
@@ -3043,7 +3049,7 @@ def test_a_wide_fixture_pin_counts_in_every_scenario_it_reaches(pytester, tmp_pa
         t'{pg["Sentence"].l}, whichever {pg["Story"].l} they name'
     ):
         result.assert_outcomes(passed=3)
-        data = json.loads(json_path.read_text())
+        data = json.loads(json_path.read_text(encoding='utf-8'))
         covering = {
             record['story_id']: record['scenario_ids'] for record in _coverage(data)
         }
@@ -3090,7 +3096,9 @@ def test_a_pin_on_a_given_annotation_pins_its_step(pytester):
         result = pytester.runpytest('--given-json=report.json')
     with then(t"the annotation's {pg['Step'].l} carries the {pg['Pin'].l}"):
         result.assert_outcomes(passed=1)
-        data = json.loads(pytester.path.joinpath('report.json').read_text())
+        data = json.loads(
+            pytester.path.joinpath('report.json').read_text(encoding='utf-8')
+        )
         assert data['scenarios'][0]['steps'][0]['pins'] == [
             {'story_id': 'book', 'sentence_id': 1}
         ]
@@ -3148,7 +3156,9 @@ def test_a_given_annotation_retells_the_step_fixture_pins(
         result = pytester.runpytest('--given-json=report.json')
     with then(t'the grafted root pins the sentences {root_sentences} of `a`'):
         result.assert_outcomes(passed=1)
-        data = json.loads(pytester.path.joinpath('report.json').read_text())
+        data = json.loads(
+            pytester.path.joinpath('report.json').read_text(encoding='utf-8')
+        )
         root = data['scenarios'][0]['steps'][0]
         assert root['narration']['text'] == 'a retold label'
         assert root['pins'] == [
@@ -3183,7 +3193,7 @@ def test_fixture_label_pin_reaches_the_grafted_step_and_coverage(pytester):
     """)
     result = pytester.runpytest('--given-json=report.json')
     result.assert_outcomes(passed=1)
-    data = json.loads(pytester.path.joinpath('report.json').read_text())
+    data = json.loads(pytester.path.joinpath('report.json').read_text(encoding='utf-8'))
     scenario_record = data['scenarios'][0]
     assert scenario_record['steps'][0]['pins'] == [
         {'story_id': 'book', 'sentence_id': 2}
@@ -3212,7 +3222,7 @@ def test_session_finish_populates_report_stories_and_glossary(pytester):
             pass
     """)
     pytester.runpytest('--given-json=report.json')
-    data = json.loads(pytester.path.joinpath('report.json').read_text())
+    data = json.loads(pytester.path.joinpath('report.json').read_text(encoding='utf-8'))
     assert len(data['stories']) == 1
     assert data['stories'][0]['title'] == 'Book'
     assert data['glossary'] is not None
@@ -3255,7 +3265,7 @@ def test_session_finish_warns_of_a_story_declared_before_the_session(pytester):
     result.stdout.fnmatch_lines(
         ["*scenarios name stories this run never declared: 'early'*"]
     )
-    data = json.loads(pytester.path.joinpath('report.json').read_text())
+    data = json.loads(pytester.path.joinpath('report.json').read_text(encoding='utf-8'))
     assert data['stories'] == []
 
 
@@ -3281,7 +3291,7 @@ def test_a_conftest_registered_plugin_warns_instead_of_degrading_silently(
         )
     with then('the run passes and the report is still written'):
         result.assert_outcomes(passed=1)
-        data = json.loads(json_path.read_text())
+        data = json.loads(json_path.read_text(encoding='utf-8'))
         assert data['scenarios'][0]['narration']['text'] == 'Buy coffee'
     with then(t'the {pg["Scenario"].l} keeps its rootdir-relative source'):
         assert data['scenarios'][0]['source']['relpath'] == (
@@ -3324,7 +3334,7 @@ def test_session_finish_with_no_stories_leaves_glossary_none(pytester):
             pass
     """)
     pytester.runpytest('--given-json=report.json')
-    data = json.loads(pytester.path.joinpath('report.json').read_text())
+    data = json.loads(pytester.path.joinpath('report.json').read_text(encoding='utf-8'))
     assert data['stories'] == []
     assert data['glossary'] is None
 
@@ -3345,7 +3355,7 @@ def test_report_json_excludes_underscore_fields(pytester):
             pass
     """)
     pytester.runpytest('--given-json=report.json')
-    raw = pytester.path.joinpath('report.json').read_text()
+    raw = pytester.path.joinpath('report.json').read_text(encoding='utf-8')
     assert '_by_id' not in raw
 
 
@@ -3380,7 +3390,9 @@ def test_glossary_in_a_test_module_is_discovered_without_a_story(pytester):
     with when('the suite runs with --given-json'):
         pytester.runpytest('--given-json=report.json')
     with then(t'the {pg["Report"].l} carries the {pg["Glossary"].l}'):
-        data = json.loads(pytester.path.joinpath('report.json').read_text())
+        data = json.loads(
+            pytester.path.joinpath('report.json').read_text(encoding='utf-8')
+        )
         assert [term['id'] for term in data['glossary']['terms']] == ['guest']
 
 
@@ -3411,7 +3423,9 @@ def test_a_glossary_constructed_in_a_test_does_not_count(pytester):
         result = pytester.runpytest('--given-json=report.json')
     with then(t"the {pg['Report'].l} carries the module's {pg['Glossary'].l}"):
         assert result.ret == pytest.ExitCode.OK
-        data = json.loads(pytester.path.joinpath('report.json').read_text())
+        data = json.loads(
+            pytester.path.joinpath('report.json').read_text(encoding='utf-8')
+        )
         assert [term['id'] for term in data['glossary']['terms']] == ['guest']
 
 
@@ -3488,7 +3502,7 @@ def test_annotated_given_on_parametrize_value_synthesizes_leaf(pytester, tmp_pat
     )
     json_path = tmp_path / 'out.json'
     pytester.runpytest(f'--given-json={json_path}')
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     (grouped,) = data['scenarios']
     given_step = grouped['steps'][0]
     assert given_step['phase'] == 'given'
@@ -3523,7 +3537,7 @@ def test_annotated_given_on_multiple_param_columns(pytester, tmp_path):
     )
     json_path = tmp_path / 'out.json'
     pytester.runpytest(f'--given-json={json_path}')
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     (grouped,) = data['scenarios']
     given_texts = [
         s['narration']['text'] for s in grouped['steps'] if s['phase'] == 'given'
@@ -3547,7 +3561,7 @@ def test_annotated_given_plain_string_on_param_renders_verbatim(pytester, tmp_pa
     )
     json_path = tmp_path / 'out.json'
     pytester.runpytest(f'--given-json={json_path}')
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     (grouped,) = data['scenarios']
     assert grouped['steps'][0]['narration']['text'] == 'a {cup} ml cup'
 
@@ -3568,7 +3582,7 @@ def test_annotated_given_on_builtin_fixture_synthesizes_leaf(pytester, tmp_path)
     json_path = tmp_path / 'out.json'
     result = pytester.runpytest(f'--given-json={json_path}')
     result.assert_outcomes(passed=1)
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     (s,) = data['scenarios']
     assert s['steps'][0]['phase'] == 'given'
     assert s['steps'][0]['narration']['text'] == 'a temporary directory'
@@ -3598,7 +3612,7 @@ def test_annotated_given_overrides_decorated_fixture_label_keeps_body(
     )
     json_path = tmp_path / 'out.json'
     pytester.runpytest(f'--given-json={json_path}')
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     (s,) = data['scenarios']
     root = s['steps'][0]
     assert root['narration']['text'] == 'a fancy machine'
@@ -3628,7 +3642,7 @@ def test_annotated_given_indirect_parametrize_override_keeps_body(pytester, tmp_
     )
     json_path = tmp_path / 'out.json'
     pytester.runpytest(f'--given-json={json_path}')
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     (s,) = data['scenarios']
     root = s['steps'][0]
     assert root['narration']['text'] == 'an overridden machine'
@@ -3792,7 +3806,7 @@ def test_param_without_annotated_stays_table_only(pytester, tmp_path):
     )
     json_path = tmp_path / 'out.json'
     pytester.runpytest(f'--given-json={json_path}')
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     (grouped,) = data['scenarios']
     assert [s['phase'] for s in grouped['steps']] == ['when']
 
@@ -3823,7 +3837,7 @@ def test_mixed_fixture_and_param_annotated_order(pytester, tmp_path):
     )
     json_path = tmp_path / 'out.json'
     pytester.runpytest(f'--given-json={json_path}')
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     (grouped,) = data['scenarios']
     given_texts = [
         s['narration']['text'] for s in grouped['steps'] if s['phase'] == 'given'
@@ -4135,7 +4149,7 @@ def test_given_title_cli_flag_names_the_report(pytester, tmp_path):
     with then('the test passes'):
         result.assert_outcomes(passed=1)
     with then('the title reaches the JSON metadata'):
-        data = json.loads(json_path.read_text())
+        data = json.loads(json_path.read_text(encoding='utf-8'))
         assert data['metadata']['title'] == 'Coffee Shop Example'
     with then('the title also heads the Markdown rendering'):
         assert md_path.read_text(encoding='utf-8').startswith('# Coffee Shop Example')
@@ -4156,7 +4170,7 @@ def test_given_title_absent_leaves_the_title_unset(pytester, tmp_path):
     )
     json_path = tmp_path / 'report.json'
     pytester.runpytest(f'--given-json={json_path}')
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     assert data['metadata']['title'] is None
 
 
@@ -4179,7 +4193,7 @@ def test_given_title_ini_value(pytester, tmp_path):
     )
     json_path = tmp_path / 'report.json'
     pytester.runpytest(f'--given-json={json_path}')
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     assert data['metadata']['title'] == 'Hotel Booking Example'
 
 
@@ -4205,7 +4219,7 @@ def test_given_title_cli_overrides_ini(pytester, tmp_path):
         f'--given-json={json_path}',
         '--given-title=From CLI',
     )
-    data = json.loads(json_path.read_text())
+    data = json.loads(json_path.read_text(encoding='utf-8'))
     assert data['metadata']['title'] == 'From CLI'
 
 
@@ -4402,7 +4416,7 @@ def test_group_parametrized_false_emits_one_scenario_per_case(pytester, tmp_path
         t'and naming its {pg["Case ID"].l} and {pg["Node ID"].l}, with no '
         t'{pg["Parameter table"].l}'
     ):
-        data = json.loads(json_path.read_text())
+        data = json.loads(json_path.read_text(encoding='utf-8'))
         assert [s['narration']['text'] for s in data['scenarios']] == [
             'Brew 200 ml',
             'Brew 300 ml',
@@ -4764,12 +4778,16 @@ def test_a_hidden_case_id_keeps_the_identity_unique_and_the_title(pytester, tmp_
     pytester.runpytest(
         f'--given-json={json_path}', f'--given-md={md_path}'
     ).assert_outcomes(passed=3)
-    scenarios = json.loads(json_path.read_text())['scenarios']
+    scenarios = json.loads(json_path.read_text(encoding='utf-8'))['scenarios']
     assert [s['case_identity']['id'] for s in scenarios] == ['', '', '300']
     assert len({s['case_identity']['node_id'] for s in scenarios}) == 3
     assert [s['narration']['text'] for s in scenarios] == ['Brew'] * 3
     assert len({s['slug'] for s in scenarios}) == 3
-    headings = [line for line in md_path.read_text().splitlines() if line[:3] == '## ']
+    headings = [
+        line
+        for line in md_path.read_text(encoding='utf-8').splitlines()
+        if line[:3] == '## '
+    ]
     assert headings == ['## ✓ Brew \\[\\]', '## ✓ Brew \\[\\]', '## ✓ Brew \\[300\\]']
 
 

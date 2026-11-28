@@ -475,7 +475,7 @@ def test_slugs_are_unique_across_workers(pytester):
         (pytester.path / package / '__init__.py').write_text('')
     result = pytester.runpytest('-n', '2', '--given-json=report.json')
     result.assert_outcomes(passed=2)
-    data = json.loads((pytester.path / 'report.json').read_text())
+    data = json.loads((pytester.path / 'report.json').read_text(encoding='utf-8'))
     assert sorted(s['slug'] for s in data['scenarios']) == ['a/x/pay', 'b/x/pay']
 
 
