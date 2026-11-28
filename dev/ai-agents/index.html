@@ -516,6 +516,39 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#what-the-agent-gets" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What the agent gets
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-reviewers-get" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What reviewers get
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adopting-selectively" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Adopting selectively
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -884,6 +917,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../configuration/source-links/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Source links & tracebacks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../delta-report/" class="md-nav__link">
         
   
@@ -919,33 +979,6 @@
     
   
   Citations
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../configuration/source-links/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Source links & tracebacks
 
     
   </span>
@@ -1185,31 +1218,59 @@
 
 
 <h1 id="working-with-ai-agents">Working with AI agents<a class="headerlink" href="#working-with-ai-agents" title="Permanent link">&para;</a></h1>
-<p>The <code>with given(...)</code> / <code>with when(...)</code> / <code>with then(...)</code> blocks keep the <em>claim</em> about behavior directly adjacent to the code that implements it. That proximity is what makes the <a href="../#written-by-agents-reviewed-by-people">people–agents–artifacts loop</a> work: auditing "does the code under <code>with when('I insert $2')</code> actually insert $2?" is cheaper and higher-leverage than reading raw test code, and far less prone to drift than documentation kept in separate files.</p>
-<p><strong>Know what the narration is and isn't.</strong> Narration is <em>auditable, not verified</em>: in an agentic workflow the same agent writes both the code and the claim about the code, and nothing mechanically checks that a step's text matches its body. The <a href="../configuration/narration-lint/">narration lint</a> catches structural lies (an empty step, a <code>then</code> that checks nothing, a missing phase), never semantic truth. The report is worth as much as your review process's habit of reading step text against step bodies — treat it as a review aid, not as evidence.</p>
-<p>What the agent itself gets out of it:</p>
-<ul>
-<li><strong>Context economy.</strong> <code>pytest --given-md</code> renders a run's narration as <a href="../markdown-report/">Markdown</a> to stdout — a fraction of the tokens of the test code it summarizes, useful for orienting in an unfamiliar suite or handing a run summary to a human. Combine with pytest's own selection (<code>-k</code>, <code>--lf</code>, node IDs).</li>
-<li><strong>Structured queries.</strong> <code>--given-json</code> + <code>jq</code> filter scenarios by tag, status, or glossary term.</li>
-<li><strong>A controlled vocabulary.</strong> A <a href="../guide/glossary/"><code>Glossary</code></a> — or a <code>TableGlossary</code> or <code>ParagraphGlossary</code> over the <code>GLOSSARY.md</code> you already keep — gives the agent a stable set of domain terms to narrate with, keeping naming consistent across sessions.</li>
-<li><strong>Specs that stay true.</strong> A design spec the agent writes can <a href="../guide/citations/">cite</a> the scenarios that implement it. <code>pytest-given citations check</code> fails CI when one of them stops passing or disappears, so the spec doesn't drift from the code the way separate documentation does.</li>
-<li><strong>Reviewable changes.</strong> A <a href="../delta-report/">delta report</a> lists only the scenarios and glossary terms a change added, removed or changed, so a reviewer reads what the agent changed about behavior, not the whole report.</li>
-</ul>
-<p>Adopt selectively: decorate the tests that assert behavior, and leave plumbing (trivial getters, constructors, round-trips) as plain tests. pytest-given's own suite decorates about a sixth of its tests. Codify your narration conventions where agents will read them; the bundled <a href="https://github.com/nwilbert/pytest-given/blob/main/src/pytest_given/.agents/skills/pytest-given-authoring/SKILL.md">authoring skill</a> ships a battle-tested set of rules for keeping narration truthful.</p>
+<p>Agents write most tests now. With pytest-given, the tests they write narrate the behavior they check, and people review that narration in the report before the test code behind it. The <a href="../#written-by-agents-reviewed-by-people">diagram on the home page</a> shows this loop.</p>
 <h2 id="agent-skills">Agent skills<a class="headerlink" href="#agent-skills" title="Permanent link">&para;</a></h2>
-<p>Five <a href="https://agentskills.io">Agent Skills</a> ship in the wheel, under <code>pytest_given/.agents/skills/</code>:</p>
+<p>Five <a href="https://agentskills.io">Agent Skills</a> ship in the wheel, under <code>pytest_given/.agents/skills/</code>. They teach an agent to work with pytest-given as this documentation describes:</p>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pytest-given-authoring</code></td>
+<td>writing scenarios, glossaries and domain stories, and converting plain tests into scenarios</td>
+</tr>
+<tr>
+<td><code>pytest-given-navigating</code></td>
+<td>learning a codebase from its reports instead of reading its test bodies</td>
+</tr>
+<tr>
+<td><code>pytest-given-reviewing</code></td>
+<td>reviewing narrated tests: the narration lint, step text against step bodies, what the report leaves out, and the glossary, tags and stories</td>
+</tr>
+<tr>
+<td><code>pytest-given-citing</code></td>
+<td>writing citations in Markdown documents, and fixing the citation findings of <code>pytest-given citations check</code></td>
+</tr>
+<tr>
+<td><code>pytest-given-delta</code></td>
+<td>building a delta report, and recording renamed tests, cases and terms in the rename log</td>
+</tr>
+</tbody>
+</table>
+<p>Install them into your repository, where Claude Code and other harnesses that follow the format find them:</p>
 <ul>
-<li><strong><code>pytest-given-authoring</code></strong> — a slim router plus on-demand guides for writing truthful scenarios, glossaries, and domain stories.</li>
-<li><strong><code>pytest-given-citing</code></strong> — keeping the scenario, tag, story and term citations in Markdown documents current: triaging <code>pytest-given citations check</code> citation findings, repairing a citation whose target is gone, and writing new ones.</li>
-<li><strong><code>pytest-given-delta</code></strong> — building a delta report between two commits or releases, and recording renamed tests, cases and terms in the <code>given-renames.toml</code> rename log.</li>
-<li><strong><code>pytest-given-navigating</code></strong> — exploring a codebase through its rendered reports instead of grepping test bodies.</li>
-<li><strong><code>pytest-given-reviewing</code></strong> — a layered review of narrated tests: the narration lint as the structural gate, a semantic audit of step text against step bodies, a completeness audit of what the report leaves out, then a hygiene pass over the glossary, tags and stories.</li>
+<li><strong><code>pytest-given skills install</code></strong> copies them into <code>.claude/skills/</code>, or into the directory <code>--dest</code> names. Reinstalling after an upgrade overwrites them, so keep your own conventions in your project's instructions file. <code>--check</code> exits 1 when the installed skills differ from the wheel's, for a CI guard.</li>
+<li><strong><code>uvx library-skills install --claude</code></strong> runs <a href="https://library-skills.io">library-skills</a>, which links the skills of every dependency that ships some into <code>.agents/skills/</code> and, with <code>--claude</code>, <code>.claude/skills/</code>. The links follow upgrades. On Windows without developer mode, add <code>--copy</code>.</li>
 </ul>
-<p>Two ways to get them into your repo, where Claude Code (and other harnesses following the same format) auto-discover them:</p>
+<h2 id="what-the-agent-gets">What the agent gets<a class="headerlink" href="#what-the-agent-gets" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong><code>pytest-given skills install</code></strong> copies them into <code>.claude/skills/</code>. The files are library-owned — reinstalling after an upgrade overwrites them (keep your own conventions in your project's instructions file), and <code>--check</code> exits 1 on drift, for a CI guard. Either form exits 2 when it cannot read or write the skills directory. Use <code>--dest</code> for a non-default skills directory.</li>
-<li><strong><code>uvx library-skills install --claude</code></strong> — <a href="https://library-skills.io">library-skills</a> scans your project's dependencies for bundled skills and links them into <code>.agents/skills/</code> (and, with <code>--claude</code>, <code>.claude/skills/</code>), so one command covers pytest-given and every other library that ships skills. Symlinks track upgrades automatically; on Windows without developer mode add <code>--copy</code>.</li>
+<li><strong>A short summary of the suite.</strong> <code>pytest --given-md</code> prints a run's narration as <a href="../markdown-report/">Markdown</a>, a fraction of the tokens of the test code it summarizes. Combine it with pytest's own selection (<code>-k</code>, <code>--lf</code>, node IDs).</li>
+<li><strong>Queries.</strong> <code>--given-json</code> and <code>jq</code> filter scenarios by tag, status or glossary term.</li>
+<li><strong>A controlled vocabulary.</strong> A <a href="../guide/glossary/">glossary</a>, declared in code or read from the <code>GLOSSARY.md</code> you already keep, gives the agent the same domain terms in every session.</li>
 </ul>
+<h2 id="what-reviewers-get">What reviewers get<a class="headerlink" href="#what-reviewers-get" title="Permanent link">&para;</a></h2>
+<p>Each <code>given</code>, <code>when</code> and <code>then</code> block keeps a claim about behavior next to the code that checks it. Asking whether the code under <code>with when('I insert $2')</code> inserts $2 is quicker than reading the test code, and the claim can't drift from the code the way separate documentation does.</p>
+<ul>
+<li><strong>Changes in prose.</strong> A <a href="../delta-report/">delta report</a> lists only the scenarios and glossary terms a change added, removed or changed.</li>
+<li><strong>Specs that stay true.</strong> A design spec can <a href="../guide/citations/">cite</a> the scenarios that implement it, and <code>pytest-given citations check</code> fails CI when one of them stops passing or disappears.</li>
+</ul>
+<p><strong>Narration is auditable, not verified.</strong> The agent writes both the code and the claim about it, and nothing checks that a step's text matches its body. The <a href="../configuration/narration-lint/">narration lint</a> catches structural problems, such as an empty step, a <code>then</code> that checks nothing or a missing phase, but not a false claim. So read step text against step bodies in review, as the <code>pytest-given-reviewing</code> skill does, and treat the report as a review aid, not as evidence.</p>
+<h2 id="adopting-selectively">Adopting selectively<a class="headerlink" href="#adopting-selectively" title="Permanent link">&para;</a></h2>
+<p>Decorate the tests that state behavior, and leave plumbing, such as trivial getters, constructors and round-trips, as plain tests. pytest-given's own suite decorates about a sixth of its tests.</p>
 
 
 

@@ -20,7 +20,7 @@
         <link rel="prev" href="../html-report/">
       
       
-        <link rel="next" href="../delta-report/">
+        <link rel="next" href="../configuration/source-links/">
       
       
         
@@ -933,6 +933,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../configuration/source-links/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Source links & tracebacks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../delta-report/" class="md-nav__link">
         
   
@@ -968,33 +995,6 @@
     
   
   Citations
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../configuration/source-links/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Source links & tracebacks
 
     
   </span>
@@ -1254,6 +1254,7 @@
 <h2 id="diffs">Diffs<a class="headerlink" href="#diffs" title="Permanent link">&para;</a></h2>
 <p>Commit the Markdown report, and a pull request shows what changed in the narration next to the code that changed it. This project commits its own <a href="https://github.com/nwilbert/pytest-given/blob/main/examples/self-report/self-report.md">self-report</a> for that reason.</p>
 <p>By default, every anchor carries a line, so inserting one test changes the anchor of every scenario below it in the file. Set <code>given_md_lines = false</code> (or pass <code>--no-given-md-lines</code>) to leave the lines out. When diffing two reports rendered by the CLI, pass <code>--no-lines</code> to both.</p>
+<p>A <a href="../delta-report/">delta report</a> shows the same change without a committed report, glossary terms included. It lists only the scenarios and terms that changed, marks the changed words, and pairs a renamed test with its old name through the rename log.</p>
 <h2 id="reviewing-narration">Reviewing narration<a class="headerlink" href="#reviewing-narration" title="Permanent link">&para;</a></h2>
 <p>Add <code>--given-md-source</code> to end each scenario with its test function, each line under its number in the file. Step text and step body then sit side by side, which makes it quick to check that the narration says what the code does. Only the test function is shown, not the step fixtures or helpers it uses.</p>
 <p>All Markdown flags are listed under <a href="../configuration/pytest-options/#flags">pytest options</a>.</p>
