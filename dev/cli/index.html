@@ -1350,7 +1350,7 @@
 <p><code>pytest-given coverage</code> prints the <a href="../guide/domain-storytelling/#coverage-in-the-report">story coverage</a> of a JSON report, as the Stories tab shows it:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>pytest-given<span class="w"> </span>coverage<span class="w"> </span><span class="o">[</span>path/to/report-data.json<span class="o">]</span>
 </code></pre></div>
-<p>It prints a JSON array to stdout, one record per sentence in story then sentence order: <code>story_id</code>, <code>sentence_id</code>, <code>tracked</code> (false for a sentence narration matching never reaches) and <code>scenario_ids</code>. The report defaults to <code>given-report/report-data.json</code>, where a bare <code>--given-json</code> writes it.</p>
+<p>It prints a JSON array to stdout, one record per sentence in story then sentence order: <code>story_id</code>, <code>sentence_id</code>, <code>tracked</code> (false for a sentence with fewer than two glossary terms, which only a <a href="../guide/domain-storytelling/#pins">pin</a> can cover) and <code>scenario_ids</code>. The report defaults to <code>given-report/report-data.json</code>, where a bare <code>--given-json</code> writes it.</p>
 <p>It exits 1 when a tracked sentence has no scenario, and says on stderr how many. It exits 2 when it cannot read the report, under the same rules as <code>report</code>.</p>
 <h2 id="skills">Skills<a class="headerlink" href="#skills" title="Permanent link">&para;</a></h2>
 <p><code>pytest-given skills install</code> installs the bundled agent skills. See <a href="../ai-agents/#agent-skills">Agent skills</a> for its options.</p>
