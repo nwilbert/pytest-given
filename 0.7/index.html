@@ -1,0 +1,2243 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A pytest plugin that generates interactive HTML reports from Given&#x2f;When&#x2f;Then annotated tests.">
+      
+      
+      
+        <link rel="canonical" href="https://nwilbert.github.io/pytest-given/latest/">
+      
+      
+      
+      
+      
+        <link rel="next" href="./getting-started/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="./assets/logo.svg">
+      <meta name="generator" content="zensical-0.1.3">
+    
+    
+      
+        <title>Home - pytest-given</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="./assets/stylesheets/modern/main.e2cf241e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="./assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="./stylesheets/extra.css">
+    
+    <script>__md_scope=new URL(".",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="" title="pytest-given" class="md-header__button md-logo" aria-label="pytest-given" data-md-component="logo">
+      
+  <img src="./assets/logo.svg" alt="pytest-given">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            pytest-given
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Home
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun-moon" viewBox="0 0 24 24"><path d="M12 2v2M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715M16 12a4 4 0 0 0-4-4M19 5l-1.256 1.256M20 12h2"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/nwilbert/pytest-given" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="" class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./getting-started/" class="md-tabs__link">
+        
+  
+  Getting started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./ai-agents/" class="md-tabs__link">
+        
+  
+  AI agents
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="./guide/scenarios/" class="md-tabs__link">
+          
+  
+  Narration
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="./html-report/" class="md-tabs__link">
+          
+  
+  Reports
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="./configuration/pytest-options/" class="md-tabs__link">
+          
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./changelog/" class="md-tabs__link">
+        
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="" title="pytest-given" class="md-nav__button md-logo" aria-label="pytest-given" data-md-component="logo">
+      
+  <img src="./assets/logo.svg" alt="pytest-given">
+
+    </a>
+    pytest-given
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/nwilbert/pytest-given" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why-pytest-given" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Why pytest-given?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#example-reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Example reports
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#development-and-license" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Development and license
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting started
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./ai-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AI agents
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Narration
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Narration
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./guide/scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Scenarios & steps
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./guide/step-text/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Step text & placeholders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./guide/parametrized/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Parametrized scenarios
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./guide/attachments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Attachments
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./guide/glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Glossary
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./guide/domain-storytelling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Domain Storytelling
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./configuration/narration-lint/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Narration lint
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reports
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reports
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./html-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  HTML report
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./markdown-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Markdown report
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./configuration/source-links/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Source links & tracebacks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./delta-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Delta report
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./guide/citations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Citations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Example reports
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./configuration/pytest-options/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  pytest options
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Standalone CLI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./json-schemas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  JSON schemas
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./bdd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compared with BDD
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+    <a href="https://github.com/nwilbert/pytest-given/edit/main/docs/site/index.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-pen" viewBox="0 0 24 24"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"/></svg>
+    </a>
+  
+  
+
+
+<div class="pg-hero">
+<div class="pg-hero-title">
+<p class="pg-hero-logo-wrap"><svg class="pg-hero-logo" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h3"/><path d="M11 6h5"/><path d="M4 12h3"/><path d="M11 12h9"/><path d="M3.5 18.5l2 2 4-4.5"/><path d="M13 18h7"/></svg></p>
+<h1 id="pytest-given">pytest-given<a class="headerlink" href="#pytest-given" title="Permanent link">&para;</a></h1>
+</div>
+<p class="pg-hero-gwt">
+<span><b>Given</b> your pytest tests,</span>
+<span><b>when</b> you narrate them with <code>given</code> / <code>when</code> / <code>then</code>,</span>
+<span><b>then</b> documentation and behavior fuse into one report.</span>
+</p>
+<p class="pg-hero-punch">What people and agents read is what the code does.</p>
+<p class="pg-hero-actions">
+<a class="md-button md-button--primary" href="getting-started/">Getting started</a>
+<a class="md-button" href="examples/coffeeshop.html" target="_blank">See a report</a>
+</p>
+</div>
+<figure class="pg-anim">
+  <svg class="pg-anim-svg" xml:space="preserve" data-loop="70.24" viewBox="0 0 1120 620" role="img" aria-labelledby="pg-anim-title pg-anim-desc">
+    <title id="pg-anim-title">From a narrated test to report, glossary, lint, citations and delta</title>
+    <desc id="pg-anim-desc">An AI agent, prompted to make cancelling a paid booking refund it, loads the pytest-given-authoring skill and writes a narrated pytest test. The test produces the HTML report, where the steps read as Given, When and Then sentences with glossary terms underlined, and hovering a term shows its definition. The narration lint flags the then step, whose code reads the refund without asserting it, and the agent turns it into an assert. A design spec cites the scenario but still shows it failed: the citations check finds the stale glyph, and the update turns it to passed. Finally a delta report between two versions shows the changed step as a word diff, an added scenario and an added glossary term, for people to review.</desc>
+    <style>
+      /* Generated by docs/animation/build_animation.py: every animation runs on
+         one 70.24 s loop, so nothing drifts. The light tokens are the default;
+         the site's slate scheme switches to the dark ones. */
+      .pg-anim-svg {
+        --pg-anim-stage: #eaedf1;
+        --pg-anim-ed-bg: #1f1a26;
+        --pg-anim-ed-bar: #2a2333;
+        --pg-anim-ed-ink: #ece6f3;
+        --pg-anim-ed-dim: #9a90ab;
+        --pg-anim-ed-kw: #c9a6dc;
+        --pg-anim-ed-str: #a8d8a0;
+        --pg-anim-ed-ref: #f0c070;
+        --pg-anim-ed-fn: #8fc8ff;
+        --pg-anim-ed-lineno: #5d5468;
+        --pg-anim-ed-hl: rgba(201,166,220,0.16);
+        --pg-anim-ed-hl-ok: rgba(111,207,151,0.16);
+        --pg-anim-dot: #9aa1ad;
+        --pg-anim-rp-page: #f4f6f9;
+        --pg-anim-rp-bar: #d3d9e1;
+        --pg-anim-rp-surface: #ffffff;
+        --pg-anim-rp-border: #e1e5eb;
+        --pg-anim-rp-ink: #1a1d24;
+        --pg-anim-rp-narr: #3d4450;
+        --pg-anim-rp-muted: #646b78;
+        --pg-anim-accent: #5b2c6f;
+        --pg-anim-accent-strong: #5b2c6f;
+        --pg-anim-on-accent: #ffffff;
+        --pg-anim-passed: #1a6f43;
+        --pg-anim-failed: #b3261e;
+        --pg-anim-xfailed: #3d5f86;
+        --pg-anim-changed: #855000;
+        --pg-anim-changed-line: #d49a2a;
+        --pg-anim-added: #17693f;
+        --pg-anim-added-line: #3f9e6b;
+        --pg-anim-added-tint: #e3f3e8;
+        --pg-anim-added-tint-strong: #bfe4cb;
+        --pg-anim-term-actor: #cf763c;
+        --pg-anim-term-object: #4ca095;
+        --pg-anim-term-object-ink: #0f6e64;
+        --pg-anim-tip-bg: #1a1d24;
+        --pg-anim-tip-ink: #ffffff;
+        --pg-anim-term-bg: #17131c;
+        --pg-anim-term-ink: #e8e2ef;
+        --pg-anim-term-dim: #8a809b;
+        --pg-anim-term-ok: #6fcf97;
+        --pg-anim-term-err: #f28b82;
+        --pg-anim-flash: rgba(91,44,111,0.08);
+        --pg-anim-chip: #dde1e7;
+        --pg-anim-chip-ink: #58606d;
+        --pg-anim-stage-ink: #2b2f37;
+        --pg-anim-chip-hover: #cfd4dc;
+        --pg-anim-ed-rule: #352d40;
+        --pg-anim-removed: #a8231c;
+        --pg-anim-removed-line: #d0584f;
+        --pg-anim-rp-bar-ink: #4b525e;
+        --pg-anim-rp-frame: #c6ccd6;
+        --pg-anim-ed-frame: transparent;
+        --pg-anim-term-box: #c9a6dc;
+      }
+      [data-md-color-scheme="slate"] .pg-anim-svg {
+        --pg-anim-stage: #1a1520;
+        --pg-anim-ed-bg: #120f17;
+        --pg-anim-ed-bar: #251f2d;
+        --pg-anim-ed-hl: rgba(201,166,220,0.14);
+        --pg-anim-ed-hl-ok: rgba(111,207,151,0.14);
+        --pg-anim-dot: #5d5468;
+        --pg-anim-rp-page: #16121b;
+        --pg-anim-rp-bar: #2a2333;
+        --pg-anim-rp-surface: #1f1a27;
+        --pg-anim-rp-border: #332b3e;
+        --pg-anim-rp-ink: #ece8f1;
+        --pg-anim-rp-narr: #cfc9d8;
+        --pg-anim-rp-muted: #948da1;
+        --pg-anim-accent: #c9a6dc;
+        --pg-anim-accent-strong: #c9a6dc;
+        --pg-anim-on-accent: #16121b;
+        --pg-anim-passed: #6fcf97;
+        --pg-anim-failed: #f28b82;
+        --pg-anim-xfailed: #8fb4dc;
+        --pg-anim-changed: #f0c070;
+        --pg-anim-changed-line: #d1a046;
+        --pg-anim-added: #7ad7a0;
+        --pg-anim-added-line: #4fae7c;
+        --pg-anim-added-tint: #1f3329;
+        --pg-anim-added-tint-strong: #2d5641;
+        --pg-anim-term-actor: #cb773e;
+        --pg-anim-term-object: #53a397;
+        --pg-anim-term-object-ink: #7fded0;
+        --pg-anim-tip-bg: #ece8f1;
+        --pg-anim-tip-ink: #16121b;
+        --pg-anim-term-bg: #0e0b12;
+        --pg-anim-flash: rgba(201,166,220,0.10);
+        --pg-anim-chip: #2a2333;
+        --pg-anim-chip-ink: #a9a2b5;
+        --pg-anim-stage-ink: #d8d1e2;
+        --pg-anim-chip-hover: #3a3145;
+        --pg-anim-ed-rule: #2a2333;
+        --pg-anim-removed: #f4968d;
+        --pg-anim-removed-line: #d8675d;
+        --pg-anim-rp-bar-ink: #948da1;
+        --pg-anim-rp-frame: #453b52;
+        --pg-anim-ed-frame: #453b52;
+      }
+      .pg-anim-svg text { font-kerning: none; letter-spacing: 0; word-spacing: 0; }
+      .pg-anim-sans { font-family: "Source Sans 3", system-ui, sans-serif; }
+      .pg-anim-mono { font-family: "Source Code Pro", ui-monospace, monospace; }
+      .pg-anim-stage { fill: var(--pg-anim-stage); }
+      .pg-anim-ed-bg { fill: var(--pg-anim-ed-bg); }
+      .pg-anim-ed-bar { fill: var(--pg-anim-ed-bar); }
+      .pg-anim-ed-rule { fill: none; stroke: var(--pg-anim-ed-rule); stroke-width: 1; }
+      .pg-anim-rp-bg { fill: var(--pg-anim-rp-page); }
+      .pg-anim-rp-bar { fill: var(--pg-anim-rp-bar); }
+      .pg-anim-ed-frame { fill: none; stroke: var(--pg-anim-ed-frame); stroke-width: 1; }
+      .pg-anim-rp-frame { fill: none; stroke: var(--pg-anim-rp-frame); stroke-width: 1; }
+      .pg-anim-rp-page { fill: var(--pg-anim-rp-page); }
+      .pg-anim-rp-surface { fill: var(--pg-anim-rp-surface); }
+      .pg-anim-term-bg { fill: var(--pg-anim-term-bg); }
+      .pg-anim-term-bar { fill: var(--pg-anim-ed-bar); }
+      .pg-anim-dot { fill: var(--pg-anim-dot); }
+      .pg-anim-bar-title { font-family: "Source Code Pro", ui-monospace, monospace; font-size: 12.5px; }
+      .pg-anim-bar-title-ed { fill: var(--pg-anim-ed-dim); }
+      .pg-anim-bar-title-rp { fill: var(--pg-anim-rp-bar-ink); }
+      .pg-anim-strip { font-size: 15px; fill: var(--pg-anim-ed-ink); }
+      .pg-anim-s-prompt { fill: var(--pg-anim-ed-ink); font-weight: 600; }
+      .pg-anim-s-dim { fill: var(--pg-anim-ed-dim); }
+      .pg-anim-s-accent { fill: var(--pg-anim-ed-kw); font-weight: 600; }
+      .pg-anim-s-code { fill: var(--pg-anim-ed-ink); }
+      .pg-anim-s-err { fill: var(--pg-anim-term-err); font-weight: 600; }
+      .pg-anim-prompt { fill: none; stroke: var(--pg-anim-ed-kw); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .pg-anim-bullet { fill: var(--pg-anim-ed-kw); }
+      .pg-anim-bullet-ok { fill: var(--pg-anim-term-ok); }
+      .pg-anim-tab-title { font-size: 13px; fill: var(--pg-anim-ed-ink); }
+      .pg-anim-tab-line { fill: none; stroke: var(--pg-anim-ed-kw); stroke-width: 2; }
+      .pg-anim-code { font-size: 16px; fill: var(--pg-anim-ed-ink); white-space: pre; }
+      .pg-anim-c-kw { fill: var(--pg-anim-ed-kw); }
+      .pg-anim-c-str { fill: var(--pg-anim-ed-str); }
+      .pg-anim-c-ref { fill: var(--pg-anim-ed-ref); }
+      .pg-anim-c-fn { fill: var(--pg-anim-ed-fn); }
+      .pg-anim-lineno { font-size: 13px; fill: var(--pg-anim-ed-lineno); }
+      .pg-anim-cover { fill: var(--pg-anim-ed-bg); }
+      .pg-anim-caret { fill: var(--pg-anim-ed-kw); }
+      .pg-anim-hl { fill: var(--pg-anim-ed-hl); }
+      .pg-anim-hl-ok { fill: var(--pg-anim-ed-hl-ok); }
+      .pg-anim-cross { fill: none; stroke: var(--pg-anim-term-err); stroke-width: 2.4; stroke-linecap: round; }
+      .pg-anim-squiggle { fill: none; stroke: var(--pg-anim-term-err); stroke-width: 1.6; }
+      .pg-anim-arrow { fill: none; stroke: var(--pg-anim-accent); stroke-width: 4; stroke-linecap: butt; stroke-linejoin: miter; }
+      .pg-anim-ink { fill: var(--pg-anim-rp-ink); }
+      .pg-anim-narr { fill: var(--pg-anim-rp-narr); }
+      .pg-anim-muted { fill: var(--pg-anim-rp-muted); }
+      .pg-anim-accent { fill: var(--pg-anim-accent); }
+      .pg-anim-accent-line { stroke: var(--pg-anim-accent); stroke-width: 2; }
+      .pg-anim-rule { stroke: var(--pg-anim-rp-border); stroke-width: 1; }
+      .pg-anim-card { fill: var(--pg-anim-rp-surface); stroke: var(--pg-anim-rp-border); stroke-width: 1; }
+      .pg-anim-passed { fill: var(--pg-anim-passed); }
+      .pg-anim-changed { fill: var(--pg-anim-changed); }
+      .pg-anim-added { fill: var(--pg-anim-added); }
+      .pg-anim-fill-passed { fill: var(--pg-anim-passed); }
+      .pg-anim-fill-failed { fill: var(--pg-anim-failed); }
+      .pg-anim-fill-xfailed { fill: var(--pg-anim-xfailed); }
+      .pg-anim-fill-changed { fill: var(--pg-anim-changed-line); }
+      .pg-anim-fill-added { fill: var(--pg-anim-added-line); }
+      .pg-anim-fill-removed { fill: var(--pg-anim-removed-line); }
+      .pg-anim-removed { fill: var(--pg-anim-removed); }
+      .pg-anim-strike { stroke: var(--pg-anim-rp-muted); stroke-width: 1.3; }
+      .pg-anim-s-ok { fill: var(--pg-anim-term-ok); font-weight: 600; }
+      .pg-anim-chip-added { fill: var(--pg-anim-added-tint); stroke: var(--pg-anim-added-line); stroke-width: 1; }
+      .pg-anim-stroke-passed { fill: none; stroke: var(--pg-anim-passed); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .pg-anim-stroke-muted { fill: none; stroke: var(--pg-anim-rp-muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+      .pg-anim-stroke-dim { fill: none; stroke: var(--pg-anim-ed-dim); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+      .pg-anim-stroke-white { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .pg-anim-fill-glyph-ok { fill: #3fa34d; }
+      .pg-anim-stroke-glyph-fail { fill: none; stroke: #e5484d; stroke-width: 3.2; stroke-linecap: round; }
+      .pg-anim-ul-actor { stroke: var(--pg-anim-term-actor); stroke-width: 1.2; }
+      .pg-anim-ul-object { stroke: var(--pg-anim-term-object); stroke-width: 1.2; }
+      .pg-anim-ul-object-hover { stroke: var(--pg-anim-term-object-ink); stroke-width: 2.2; }
+      .pg-anim-term-box { fill: none; stroke: var(--pg-anim-term-box); stroke-width: 1.5; }
+      .pg-anim-ins-bg { fill: var(--pg-anim-added-tint-strong); }
+      .pg-anim-ins { fill: var(--pg-anim-added); }
+      .pg-anim-tip { fill: var(--pg-anim-tip-bg); }
+      .pg-anim-tip-ink { fill: var(--pg-anim-tip-ink); }
+      .pg-anim-cursor { fill: #fff; stroke: #1a1d24; stroke-width: 1.3; stroke-linejoin: round; }
+      .pg-anim-term { fill: var(--pg-anim-term-ink); white-space: pre; }
+      .pg-anim-t-ink { fill: var(--pg-anim-term-ink); }
+      .pg-anim-t-dim { fill: var(--pg-anim-term-dim); }
+      .pg-anim-t-ok { fill: var(--pg-anim-term-ok); }
+      .pg-anim-t-err { fill: var(--pg-anim-term-err); }
+      .pg-anim-t-err-b { fill: var(--pg-anim-term-err); font-weight: 700; }
+      .pg-anim-md { fill: var(--pg-anim-rp-ink); white-space: pre; }
+      .pg-anim-md-h { fill: var(--pg-anim-accent); white-space: pre; }
+      .pg-anim-md-dim { fill: var(--pg-anim-rp-muted); }
+      .pg-anim-md-link { fill: var(--pg-anim-accent); font-weight: 600; }
+      .pg-anim-flash { fill: var(--pg-anim-flash); }
+      .pg-anim-chip { fill: var(--pg-anim-chip); }
+      .pg-anim-chip-ink { fill: var(--pg-anim-chip-ink); }
+      .pg-anim-chip-on { fill: var(--pg-anim-accent-strong); }
+      .pg-anim-chip-on-ink { fill: var(--pg-anim-on-accent); }
+      .pg-anim-chip-btn { cursor: pointer; outline: none; }
+      .pg-anim-caption { fill: var(--pg-anim-stage-ink); }
+      .pg-anim-chip-btn:hover .pg-anim-chip { fill: var(--pg-anim-chip-hover); }
+      .pg-anim-chip-btn:focus-visible .pg-anim-chip, .pg-anim-chip-btn:focus-visible .pg-anim-chip-on { stroke: var(--pg-anim-accent); stroke-width: 2; }
+      .pg-anim-a1{opacity:1}
+      .pg-anim-a2{opacity:1}
+      .pg-anim-a3{opacity:0;transform-box:fill-box;transform-origin:100% 50%}
+      .pg-anim-a4{opacity:0}
+      .pg-anim-a5{opacity:1}
+      .pg-anim-a6{opacity:0;transform-box:fill-box;transform-origin:100% 50%}
+      .pg-anim-a7{opacity:0}
+      .pg-anim-a8{opacity:1}
+      .pg-anim-a9{opacity:0;transform-box:fill-box;transform-origin:100% 50%}
+      .pg-anim-a10{opacity:0}
+      .pg-anim-a11{opacity:1}
+      .pg-anim-a12{opacity:0;transform-box:fill-box;transform-origin:100% 50%}
+      .pg-anim-a13{opacity:0}
+      .pg-anim-a14{opacity:1}
+      .pg-anim-a15{opacity:0;transform-box:fill-box;transform-origin:100% 50%}
+      .pg-anim-a16{opacity:0}
+      .pg-anim-a17{opacity:1}
+      .pg-anim-a18{opacity:0;transform-box:fill-box;transform-origin:100% 50%}
+      .pg-anim-a19{opacity:0}
+      .pg-anim-a20{opacity:1}
+      .pg-anim-a21{opacity:0;transform-box:fill-box;transform-origin:100% 50%}
+      .pg-anim-a22{opacity:0}
+      .pg-anim-a23{opacity:1}
+      .pg-anim-a24{opacity:0;transform-box:fill-box;transform-origin:100% 50%}
+      .pg-anim-a25{opacity:0}
+      .pg-anim-a26{transform:translateX(67.2px)}
+      .pg-anim-a27{opacity:1}
+      .pg-anim-a28{opacity:0;transform-box:fill-box;transform-origin:100% 50%}
+      .pg-anim-a29{opacity:0}
+      .pg-anim-a30{opacity:0}
+      .pg-anim-a31{opacity:0}
+      .pg-anim-a32{opacity:0;transform-box:fill-box;transform-origin:100% 50%}
+      .pg-anim-a33{opacity:0}
+      .pg-anim-a34{opacity:0}
+      .pg-anim-a35{opacity:0}
+      .pg-anim-a36{opacity:0;transform-box:fill-box;transform-origin:100% 50%}
+      .pg-anim-a37{opacity:0}
+      .pg-anim-a38{opacity:0}
+      .pg-anim-a39{opacity:0}
+      .pg-anim-a40{opacity:0}
+      .pg-anim-a41{opacity:0}
+      .pg-anim-a42{opacity:0}
+      .pg-anim-a43{opacity:0}
+      .pg-anim-a44{opacity:0}
+      .pg-anim-a45{opacity:0}
+      .pg-anim-a46{opacity:1}
+      .pg-anim-a47{opacity:1}
+      .pg-anim-a48{opacity:0}
+      .pg-anim-a49{opacity:0}
+      .pg-anim-a50{opacity:0}
+      .pg-anim-a51{opacity:0}
+      .pg-anim-a52{opacity:0}
+      .pg-anim-a53{opacity:0}
+      .pg-anim-a54{opacity:0}
+      .pg-anim-a55{opacity:0}
+      .pg-anim-a56{opacity:0}
+      .pg-anim-a57{opacity:0}
+      .pg-anim-a58{opacity:0}
+      .pg-anim-a59{opacity:0}
+      .pg-anim-a60{opacity:0}
+      .pg-anim-a61{opacity:1}
+      .pg-anim-a62{opacity:1}
+      .pg-anim-a63{opacity:1}
+      .pg-anim-a64{opacity:1}
+      .pg-anim-a65{opacity:1}
+      .pg-anim-a66{opacity:1}
+      .pg-anim-a67{opacity:1}
+      .pg-anim-a68{opacity:1}
+      .pg-anim-a69{opacity:0}
+      .pg-anim-a70{opacity:0}
+      .pg-anim-a71{opacity:0}
+      .pg-anim-a72{opacity:0}
+      .pg-anim-a73{opacity:0}
+      .pg-anim-a74{opacity:0}
+      .pg-anim-a75{opacity:0}
+      .pg-anim-a76{opacity:0}
+      .pg-anim-a77{opacity:0}
+      .pg-anim-a78{opacity:0}
+      .pg-anim-a79{opacity:0}
+      .pg-anim-a80{opacity:0}
+      .pg-anim-a81{opacity:0}
+      .pg-anim-a82{opacity:0}
+      .pg-anim-a83{opacity:0}
+      .pg-anim-a84{opacity:0}
+      .pg-anim-a85{opacity:0}
+      .pg-anim-a86{opacity:0}
+      .pg-anim-a87{opacity:0}
+      .pg-anim-a88{opacity:0}
+      .pg-anim-a89{opacity:0}
+      .pg-anim-a90{opacity:0}
+      .pg-anim-a91{opacity:0}
+      .pg-anim-a92{opacity:0}
+      .pg-anim-a93{opacity:0}
+      .pg-anim-a94{opacity:0}
+      .pg-anim-a95{opacity:0}
+      .pg-anim-a96{opacity:0}
+      .pg-anim-a97{opacity:0}
+      .pg-anim-a98{opacity:0}
+      .pg-anim-a99{opacity:0}
+      .pg-anim-a100{opacity:0}
+      .pg-anim-a101{opacity:1}
+      .pg-anim-a102{opacity:0}
+      .pg-anim-a103{opacity:0}
+      .pg-anim-a104{opacity:0}
+      .pg-anim-a105{opacity:0}
+      .pg-anim-a106{opacity:0}
+      .pg-anim-a107{opacity:1}
+      .pg-anim-a108{opacity:0}
+      .pg-anim-a109{opacity:0}
+      .pg-anim-a110{opacity:0}
+      .pg-anim-a111{opacity:0}
+      @keyframes pg-anim-a1{0%{opacity:1} 48.337%{opacity:1} 49.413%{opacity:0} 70.017%{opacity:0} 71.093%{opacity:1} 100%{opacity:1}}
+      @keyframes pg-anim-a2{0%{opacity:0} 4.51%{opacity:0} 4.556%{opacity:1} 98.155%{opacity:1} 98.216%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a3{0%{opacity:1;transform:scaleX(1)} 4.556%{opacity:1;transform:scaleX(1)} 6.106%{opacity:1;transform:scaleX(0)} 99.846%{opacity:1;transform:scaleX(0)} 100%{opacity:1;transform:scaleX(1)}}
+      @keyframes pg-anim-a4{0%{opacity:0;transform:translateX(0)} 4.556%{opacity:0;transform:translateX(0)} 4.579%{opacity:1;transform:translateX(0)} 6.106%{opacity:1;transform:translateX(470.4px)} 6.676%{opacity:0;transform:translateX(470.4px)} 100%{opacity:0;transform:translateX(470.4px)}}
+      @keyframes pg-anim-a5{0%{opacity:0} 6.197%{opacity:0} 6.243%{opacity:1} 98.155%{opacity:1} 98.216%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a6{0%{opacity:1;transform:scaleX(1)} 6.243%{opacity:1;transform:scaleX(1)} 7.065%{opacity:1;transform:scaleX(0)} 99.846%{opacity:1;transform:scaleX(0)} 100%{opacity:1;transform:scaleX(1)}}
+      @keyframes pg-anim-a7{0%{opacity:0;transform:translateX(0)} 6.243%{opacity:0;transform:translateX(0)} 6.266%{opacity:1;transform:translateX(0)} 7.065%{opacity:1;transform:translateX(249.6px)} 7.635%{opacity:0;transform:translateX(249.6px)} 100%{opacity:0;transform:translateX(249.6px)}}
+      @keyframes pg-anim-a8{0%{opacity:0} 7.156%{opacity:0} 7.202%{opacity:1} 98.155%{opacity:1} 98.216%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a9{0%{opacity:1;transform:scaleX(1)} 7.202%{opacity:1;transform:scaleX(1)} 8.784%{opacity:1;transform:scaleX(0)} 99.846%{opacity:1;transform:scaleX(0)} 100%{opacity:1;transform:scaleX(1)}}
+      @keyframes pg-anim-a10{0%{opacity:0;transform:translateX(0)} 7.202%{opacity:0;transform:translateX(0)} 7.225%{opacity:1;transform:translateX(0)} 8.784%{opacity:1;transform:translateX(480.0px)} 9.353%{opacity:0;transform:translateX(480.0px)} 100%{opacity:0;transform:translateX(480.0px)}}
+      @keyframes pg-anim-a11{0%{opacity:0} 8.875%{opacity:0} 8.921%{opacity:1} 98.155%{opacity:1} 98.216%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a12{0%{opacity:1;transform:scaleX(1)} 8.921%{opacity:1;transform:scaleX(1)} 9.87%{opacity:1;transform:scaleX(0)} 99.846%{opacity:1;transform:scaleX(0)} 100%{opacity:1;transform:scaleX(1)}}
+      @keyframes pg-anim-a13{0%{opacity:0;transform:translateX(0)} 8.921%{opacity:0;transform:translateX(0)} 8.943%{opacity:1;transform:translateX(0)} 9.87%{opacity:1;transform:translateX(288.0px)} 10.439%{opacity:0;transform:translateX(288.0px)} 100%{opacity:0;transform:translateX(288.0px)}}
+      @keyframes pg-anim-a14{0%{opacity:0} 9.961%{opacity:0} 10.006%{opacity:1} 98.155%{opacity:1} 98.216%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a15{0%{opacity:1;transform:scaleX(1)} 10.006%{opacity:1;transform:scaleX(1)} 11.651%{opacity:1;transform:scaleX(0)} 99.846%{opacity:1;transform:scaleX(0)} 100%{opacity:1;transform:scaleX(1)}}
+      @keyframes pg-anim-a16{0%{opacity:0;transform:translateX(0)} 10.006%{opacity:0;transform:translateX(0)} 10.029%{opacity:1;transform:translateX(0)} 11.651%{opacity:1;transform:translateX(499.2px)} 12.221%{opacity:0;transform:translateX(499.2px)} 100%{opacity:0;transform:translateX(499.2px)}}
+      @keyframes pg-anim-a17{0%{opacity:0} 11.743%{opacity:0} 11.788%{opacity:1} 98.155%{opacity:1} 98.216%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a18{0%{opacity:1;transform:scaleX(1)} 11.788%{opacity:1;transform:scaleX(1)} 12.421%{opacity:1;transform:scaleX(0)} 99.846%{opacity:1;transform:scaleX(0)} 100%{opacity:1;transform:scaleX(1)}}
+      @keyframes pg-anim-a19{0%{opacity:0;transform:translateX(0)} 11.788%{opacity:0;transform:translateX(0)} 11.811%{opacity:1;transform:translateX(0)} 12.421%{opacity:1;transform:translateX(192.0px)} 12.99%{opacity:0;transform:translateX(192.0px)} 100%{opacity:0;transform:translateX(192.0px)}}
+      @keyframes pg-anim-a20{0%{opacity:0} 12.512%{opacity:0} 12.558%{opacity:1} 98.155%{opacity:1} 98.216%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a21{0%{opacity:1;transform:scaleX(1)} 12.558%{opacity:1;transform:scaleX(1)} 13.95%{opacity:1;transform:scaleX(0)} 99.846%{opacity:1;transform:scaleX(0)} 100%{opacity:1;transform:scaleX(1)}}
+      @keyframes pg-anim-a22{0%{opacity:0;transform:translateX(0)} 12.558%{opacity:0;transform:translateX(0)} 12.58%{opacity:1;transform:translateX(0)} 13.95%{opacity:1;transform:translateX(422.4px)} 14.519%{opacity:0;transform:translateX(422.4px)} 100%{opacity:0;transform:translateX(422.4px)}}
+      @keyframes pg-anim-a23{0%{opacity:0} 39.973%{opacity:0} 40.034%{opacity:1} 98.155%{opacity:1} 98.216%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a24{0%{opacity:1;transform:scaleX(1)} 40.034%{opacity:1;transform:scaleX(1)} 40.931%{opacity:1;transform:scaleX(0)} 99.846%{opacity:1;transform:scaleX(0)} 100%{opacity:1;transform:scaleX(1)}}
+      @keyframes pg-anim-a25{0%{opacity:0;transform:translateX(0)} 40.034%{opacity:0;transform:translateX(0)} 40.065%{opacity:1;transform:translateX(0)} 40.931%{opacity:1;transform:translateX(67.2px)} 41.7%{opacity:0;transform:translateX(67.2px)} 100%{opacity:0;transform:translateX(67.2px)}}
+      @keyframes pg-anim-a26{0%{transform:translateX(0)} 40.034%{transform:translateX(0)} 40.931%{transform:translateX(67.2px)} 99.846%{transform:translateX(67.2px)} 100%{transform:translateX(0)}}
+      @keyframes pg-anim-a27{0%{opacity:0} 14.041%{opacity:0} 14.086%{opacity:1} 98.155%{opacity:1} 98.216%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a28{0%{opacity:1;transform:scaleX(1)} 14.086%{opacity:1;transform:scaleX(1)} 14.498%{opacity:1;transform:scaleX(0)} 99.846%{opacity:1;transform:scaleX(0)} 100%{opacity:1;transform:scaleX(1)}}
+      @keyframes pg-anim-a29{0%{opacity:0;transform:translateX(0)} 14.086%{opacity:0;transform:translateX(0)} 14.109%{opacity:1;transform:translateX(0)} 14.498%{opacity:1;transform:translateX(124.8px)} 15.067%{opacity:0;transform:translateX(124.8px)} 100%{opacity:0;transform:translateX(124.8px)}}
+      @keyframes pg-anim-a30{0%{opacity:0} 74.169%{opacity:0} 74.322%{opacity:1} 98.155%{opacity:1} 98.309%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a31{0%{opacity:0} 74.261%{opacity:0} 74.322%{opacity:1} 98.155%{opacity:1} 98.216%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a32{0%{opacity:1;transform:scaleX(1)} 74.322%{opacity:1;transform:scaleX(1)} 76.202%{opacity:1;transform:scaleX(0)} 99.846%{opacity:1;transform:scaleX(0)} 100%{opacity:1;transform:scaleX(1)}}
+      @keyframes pg-anim-a33{0%{opacity:0;transform:translateX(0)} 74.322%{opacity:0;transform:translateX(0)} 74.353%{opacity:1;transform:translateX(0)} 76.202%{opacity:1;transform:translateX(105.6px)} 76.97%{opacity:0;transform:translateX(105.6px)} 100%{opacity:0;transform:translateX(105.6px)}}
+      @keyframes pg-anim-a34{0%{opacity:0} 76.936%{opacity:0} 77.09%{opacity:1} 98.155%{opacity:1} 98.309%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a35{0%{opacity:0} 77.028%{opacity:0} 77.09%{opacity:1} 98.155%{opacity:1} 98.216%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a36{0%{opacity:1;transform:scaleX(1)} 77.09%{opacity:1;transform:scaleX(1)} 78.525%{opacity:1;transform:scaleX(0)} 99.846%{opacity:1;transform:scaleX(0)} 100%{opacity:1;transform:scaleX(1)}}
+      @keyframes pg-anim-a37{0%{opacity:0;transform:translateX(0)} 77.09%{opacity:0;transform:translateX(0)} 77.121%{opacity:1;transform:translateX(0)} 78.525%{opacity:1;transform:translateX(134.4px)} 79.294%{opacity:0;transform:translateX(134.4px)} 100%{opacity:0;transform:translateX(134.4px)}}
+      @keyframes pg-anim-a38{0%{opacity:0} 17.768%{opacity:0} 18.223%{opacity:1} 19.818%{opacity:1} 20.273%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a39{0%{opacity:0} 19.818%{opacity:0} 20.273%{opacity:1} 21.868%{opacity:1} 22.323%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a40{0%{opacity:0} 21.868%{opacity:0} 22.323%{opacity:1} 23.918%{opacity:1} 24.374%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a41{0%{opacity:0} 73.554%{opacity:0} 74.169%{opacity:1} 77.244%{opacity:1} 77.859%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a42{0%{opacity:0} 76.321%{opacity:0} 76.936%{opacity:1} 80.011%{opacity:1} 80.626%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a43{0%{opacity:0} 40.957%{opacity:0} 41.572%{opacity:1} 44.339%{opacity:1} 44.954%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a44{0%{opacity:0} 26.424%{opacity:0} 26.879%{opacity:1} 30.979%{opacity:1} 31.435%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a45{0%{opacity:0} 36.651%{opacity:0} 37.267%{opacity:1} 40.034%{opacity:1} 40.649%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a46{0%{opacity:0;transform:translateY(4px)} 0.683%{opacity:0;transform:translateY(4px)} 1.253%{opacity:1;transform:translateY(0)} 31.663%{opacity:1;transform:translateY(0)} 32.232%{opacity:0;transform:translateY(4px)} 100%{opacity:0;transform:translateY(4px)}}
+      @keyframes pg-anim-a47{0%{opacity:0;transform:translateY(4px)} 2.278%{opacity:0;transform:translateY(4px)} 2.847%{opacity:1;transform:translateY(0)} 14.351%{opacity:1;transform:translateY(0)} 14.92%{opacity:0;transform:translateY(4px)} 100%{opacity:0;transform:translateY(4px)}}
+      @keyframes pg-anim-a48{0%{opacity:0;transform:translateY(4px)} 3.645%{opacity:0;transform:translateY(4px)} 4.214%{opacity:1;transform:translateY(0)} 14.351%{opacity:1;transform:translateY(0)} 14.92%{opacity:0;transform:translateY(4px)} 100%{opacity:0;transform:translateY(4px)}}
+      @keyframes pg-anim-a49{0%{opacity:0;transform:translateY(4px)} 15.034%{opacity:0;transform:translateY(4px)} 15.604%{opacity:1;transform:translateY(0)} 31.663%{opacity:1;transform:translateY(0)} 32.232%{opacity:0;transform:translateY(4px)} 100%{opacity:0;transform:translateY(4px)}}
+      @keyframes pg-anim-a50{0%{opacity:0;transform:translateY(4px)} 22.323%{opacity:0;transform:translateY(4px)} 22.893%{opacity:1;transform:translateY(0)} 31.663%{opacity:1;transform:translateY(0)} 32.232%{opacity:0;transform:translateY(4px)} 100%{opacity:0;transform:translateY(4px)}}
+      @keyframes pg-anim-a51{0%{opacity:0;transform:translateY(4px)} 32.346%{opacity:0;transform:translateY(4px)} 33.115%{opacity:1;transform:translateY(0)} 47.415%{opacity:1;transform:translateY(0)} 48.183%{opacity:0;transform:translateY(4px)} 100%{opacity:0;transform:translateY(4px)}}
+      @keyframes pg-anim-a52{0%{opacity:0;transform:translateY(4px)} 37.267%{opacity:0;transform:translateY(4px)} 38.035%{opacity:1;transform:translateY(0)} 47.415%{opacity:1;transform:translateY(0)} 48.183%{opacity:0;transform:translateY(4px)} 100%{opacity:0;transform:translateY(4px)}}
+      @keyframes pg-anim-a53{0%{opacity:0;transform:translateY(4px)} 38.804%{opacity:0;transform:translateY(4px)} 39.573%{opacity:1;transform:translateY(0)} 47.415%{opacity:1;transform:translateY(0)} 48.183%{opacity:0;transform:translateY(4px)} 100%{opacity:0;transform:translateY(4px)}}
+      @keyframes pg-anim-a54{0%{opacity:0;transform:translateY(4px)} 48.952%{opacity:0;transform:translateY(4px)} 49.721%{opacity:1;transform:translateY(0)} 70.171%{opacity:1;transform:translateY(0)} 70.94%{opacity:0;transform:translateY(4px)} 100%{opacity:0;transform:translateY(4px)}}
+      @keyframes pg-anim-a55{0%{opacity:0;transform:translateY(4px)} 54.18%{opacity:0;transform:translateY(4px)} 54.949%{opacity:1;transform:translateY(0)} 70.171%{opacity:1;transform:translateY(0)} 70.94%{opacity:0;transform:translateY(4px)} 100%{opacity:0;transform:translateY(4px)}}
+      @keyframes pg-anim-a56{0%{opacity:0;transform:translateY(4px)} 60.33%{opacity:0;transform:translateY(4px)} 61.099%{opacity:1;transform:translateY(0)} 70.171%{opacity:1;transform:translateY(0)} 70.94%{opacity:0;transform:translateY(4px)} 100%{opacity:0;transform:translateY(4px)}}
+      @keyframes pg-anim-a57{0%{opacity:0;transform:translateY(4px)} 71.708%{opacity:0;transform:translateY(4px)} 72.477%{opacity:1;transform:translateY(0)} 98.155%{opacity:1;transform:translateY(0)} 98.924%{opacity:0;transform:translateY(4px)} 100%{opacity:0;transform:translateY(4px)}}
+      @keyframes pg-anim-a58{0%{opacity:0;transform:translateY(4px)} 73.554%{opacity:0;transform:translateY(4px)} 74.322%{opacity:1;transform:translateY(0)} 98.155%{opacity:1;transform:translateY(0)} 98.924%{opacity:0;transform:translateY(4px)} 100%{opacity:0;transform:translateY(4px)}}
+      @keyframes pg-anim-a59{0%{opacity:0;transform:translateY(4px)} 79.704%{opacity:0;transform:translateY(4px)} 80.473%{opacity:1;transform:translateY(0)} 98.155%{opacity:1;transform:translateY(0)} 98.924%{opacity:0;transform:translateY(4px)} 100%{opacity:0;transform:translateY(4px)}}
+      @keyframes pg-anim-a60{0%{opacity:0;transform:translate(-5px,0)} 15.262%{opacity:0;transform:translate(-5px,0px)} 15.945%{opacity:1;transform:translate(0,0px)} 17.995%{opacity:1;transform:translate(0,0px)} 18.907%{opacity:0;transform:translate(3px,0px)} 32.654%{opacity:0;transform:translate(-5px,0px)} 33.576%{opacity:1;transform:translate(0,0px)} 36.344%{opacity:1;transform:translate(0,0px)} 37.574%{opacity:0;transform:translate(3px,0px)} 59.408%{opacity:0;transform:translate(-5px,-85px)} 60.33%{opacity:1;transform:translate(0,-85px)} 63.098%{opacity:1;transform:translate(0,-85px)} 64.328%{opacity:0;transform:translate(3px,-85px)} 80.319%{opacity:0;transform:translate(-5px,0px)} 81.241%{opacity:1;transform:translate(0,0px)} 84.009%{opacity:1;transform:translate(0,0px)} 85.239%{opacity:0;transform:translate(3px,0px)} 100%{opacity:0;transform:translate(3px,0px)}}
+      @keyframes pg-anim-a61{0%{opacity:1} 31.549%{opacity:1} 32.346%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a62{0%{opacity:0;transform:translateY(6px)} 15.945%{opacity:0;transform:translateY(6px)} 16.743%{opacity:1;transform:translateY(0)} 31.549%{opacity:1;transform:translateY(0)} 32.346%{opacity:0;transform:translateY(6px)} 100%{opacity:0;transform:translateY(6px)}}
+      @keyframes pg-anim-a63{0%{opacity:0;transform:translateY(5px)} 17.768%{opacity:0;transform:translateY(5px)} 18.451%{opacity:1;transform:translateY(0)} 31.549%{opacity:1;transform:translateY(0)} 32.232%{opacity:0;transform:translateY(5px)} 100%{opacity:0;transform:translateY(5px)}}
+      @keyframes pg-anim-a64{0%{opacity:0;transform:translateY(5px)} 19.818%{opacity:0;transform:translateY(5px)} 20.501%{opacity:1;transform:translateY(0)} 31.549%{opacity:1;transform:translateY(0)} 32.232%{opacity:0;transform:translateY(5px)} 100%{opacity:0;transform:translateY(5px)}}
+      @keyframes pg-anim-a65{0%{opacity:0;transform:translateY(5px)} 21.868%{opacity:0;transform:translateY(5px)} 22.551%{opacity:1;transform:translateY(0)} 31.549%{opacity:1;transform:translateY(0)} 32.232%{opacity:0;transform:translateY(5px)} 100%{opacity:0;transform:translateY(5px)}}
+      @keyframes pg-anim-a66{0%{opacity:0;transform:translateY(6px)} 16.401%{opacity:0;transform:translateY(6px)} 17.198%{opacity:1;transform:translateY(0)} 31.549%{opacity:1;transform:translateY(0)} 32.346%{opacity:0;transform:translateY(6px)} 100%{opacity:0;transform:translateY(6px)}}
+      @keyframes pg-anim-a67{0%{opacity:0;transform:translateY(6px)} 16.674%{opacity:0;transform:translateY(6px)} 17.472%{opacity:1;transform:translateY(0)} 31.549%{opacity:1;transform:translateY(0)} 32.346%{opacity:0;transform:translateY(6px)} 100%{opacity:0;transform:translateY(6px)}}
+      @keyframes pg-anim-a68{0%{opacity:0;transform:translateY(6px)} 16.948%{opacity:0;transform:translateY(6px)} 17.745%{opacity:1;transform:translateY(0)} 31.549%{opacity:1;transform:translateY(0)} 32.346%{opacity:0;transform:translateY(6px)} 100%{opacity:0;transform:translateY(6px)}}
+      @keyframes pg-anim-a69{0%{opacity:0} 26.424%{opacity:0} 26.765%{opacity:1} 30.979%{opacity:1} 31.321%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a70{0%{opacity:0;transform:translateY(-4px)} 26.765%{opacity:0;transform:translateY(-4px)} 27.221%{opacity:1;transform:translateY(0)} 30.979%{opacity:1;transform:translateY(0)} 31.435%{opacity:0;transform:translateY(-4px)} 100%{opacity:0;transform:translateY(-4px)}}
+      @keyframes pg-anim-a71{0%{opacity:0;transform:translate(1040px,560px)} 24.374%{opacity:0;transform:translate(1040px,560px)} 24.715%{opacity:1;transform:translate(1040px,560px)} 26.424%{opacity:1;transform:translate(896px,310px)} 30.979%{opacity:1;transform:translate(896px,310px)} 31.663%{opacity:0;transform:translate(896px,310px)} 100%{opacity:0;transform:translate(896px,310px)}}
+      @keyframes pg-anim-a72{0%{opacity:0} 32.346%{opacity:0} 33.423%{opacity:1} 47.261%{opacity:1} 48.337%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a73{0%{opacity:0} 33.576%{opacity:0} 33.945%{opacity:1} 48.337%{opacity:1} 48.706%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a74{0%{opacity:0} 35.421%{opacity:0} 35.79%{opacity:1} 48.337%{opacity:1} 48.706%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a75{0%{opacity:0} 36.344%{opacity:0} 36.713%{opacity:1} 48.337%{opacity:1} 48.706%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a76{0%{opacity:0} 36.651%{opacity:0} 37.021%{opacity:1} 48.337%{opacity:1} 48.706%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a77{0%{opacity:0} 36.651%{opacity:0} 37.021%{opacity:1} 48.337%{opacity:1} 48.706%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a78{0%{opacity:0} 36.651%{opacity:0} 37.021%{opacity:1} 48.337%{opacity:1} 48.706%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a79{0%{opacity:0} 36.651%{opacity:0} 37.021%{opacity:1} 48.337%{opacity:1} 48.706%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a80{0%{opacity:0} 42.802%{opacity:0} 43.171%{opacity:1} 48.337%{opacity:1} 48.706%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a81{0%{opacity:0} 44.339%{opacity:0} 44.708%{opacity:1} 48.337%{opacity:1} 48.706%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a82{0%{opacity:0} 44.954%{opacity:0} 45.323%{opacity:1} 48.337%{opacity:1} 48.706%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a83{0%{opacity:0} 45.262%{opacity:0} 45.631%{opacity:1} 48.337%{opacity:1} 48.706%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a84{0%{opacity:0} 48.337%{opacity:0} 49.413%{opacity:1} 70.017%{opacity:1} 71.093%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a85{0%{opacity:0} 60.33%{opacity:0} 60.792%{opacity:1} 71.093%{opacity:1} 71.555%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a86{0%{opacity:0} 48.337%{opacity:0} 48.798%{opacity:1} 60.33%{opacity:1} 60.792%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a87{0%{opacity:0} 60.177%{opacity:0} 60.792%{opacity:1} 62.483%{opacity:1} 63.098%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a88{0%{opacity:0} 49.567%{opacity:0} 49.936%{opacity:1} 71.093%{opacity:1} 71.462%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a89{0%{opacity:0} 50.49%{opacity:0} 50.859%{opacity:1} 71.093%{opacity:1} 71.462%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a90{0%{opacity:0} 52.642%{opacity:0} 53.011%{opacity:1} 71.093%{opacity:1} 71.462%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a91{0%{opacity:0} 53.872%{opacity:0} 54.241%{opacity:1} 71.093%{opacity:1} 71.462%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a92{0%{opacity:0} 58.485%{opacity:0} 58.854%{opacity:1} 71.093%{opacity:1} 71.462%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a93{0%{opacity:0} 59.408%{opacity:0} 59.777%{opacity:1} 71.093%{opacity:1} 71.462%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a94{0%{opacity:0} 53.872%{opacity:0} 54.241%{opacity:1} 71.093%{opacity:1} 71.462%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a95{0%{opacity:0} 71.093%{opacity:0} 72.17%{opacity:1} 98.155%{opacity:1} 99.231%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a96{0%{opacity:0;transform:translateY(6px)} 81.241%{opacity:0;transform:translateY(6px)} 82.164%{opacity:1;transform:translateY(0)} 98.155%{opacity:1;transform:translateY(0)} 99.077%{opacity:0;transform:translateY(6px)} 100%{opacity:0;transform:translateY(6px)}}
+      @keyframes pg-anim-a97{0%{opacity:0;transform:translateY(6px)} 83.394%{opacity:0;transform:translateY(6px)} 84.317%{opacity:1;transform:translateY(0)} 98.155%{opacity:1;transform:translateY(0)} 99.077%{opacity:0;transform:translateY(6px)} 100%{opacity:0;transform:translateY(6px)}}
+      @keyframes pg-anim-a98{0%{opacity:0;transform:translateY(6px)} 85.547%{opacity:0;transform:translateY(6px)} 86.469%{opacity:1;transform:translateY(0)} 98.155%{opacity:1;transform:translateY(0)} 99.077%{opacity:0;transform:translateY(6px)} 100%{opacity:0;transform:translateY(6px)}}
+      @keyframes pg-anim-a99{0%{opacity:0;transform:translateY(6px)} 87.699%{opacity:0;transform:translateY(6px)} 88.622%{opacity:1;transform:translateY(0)} 98.155%{opacity:1;transform:translateY(0)} 99.077%{opacity:0;transform:translateY(6px)} 100%{opacity:0;transform:translateY(6px)}}
+      @keyframes pg-anim-a100{0%{opacity:1} 14.579%{opacity:1} 15.034%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a101{0%{opacity:0} 15.034%{opacity:0} 15.49%{opacity:1} 23.69%{opacity:1} 24.146%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a102{0%{opacity:0} 24.146%{opacity:0} 24.601%{opacity:1} 31.891%{opacity:1} 32.346%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a103{0%{opacity:0} 32.346%{opacity:0} 32.961%{opacity:1} 47.722%{opacity:1} 48.337%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a104{0%{opacity:0} 48.337%{opacity:0} 48.952%{opacity:1} 70.478%{opacity:1} 71.093%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a105{0%{opacity:0} 71.093%{opacity:0} 71.708%{opacity:1} 98.155%{opacity:1} 98.77%{opacity:0} 100%{opacity:0}}
+      @keyframes pg-anim-a106{0%{opacity:0;transform:translateY(4px)} 0.228%{opacity:0;transform:translateY(4px)} 0.911%{opacity:1;transform:translateY(0)} 14.237%{opacity:1;transform:translateY(0)} 14.92%{opacity:0;transform:translateY(4px)} 100%{opacity:0;transform:translateY(4px)}}
+      @keyframes pg-anim-a107{0%{opacity:0;transform:translateY(4px)} 15.262%{opacity:0;transform:translateY(4px)} 15.945%{opacity:1;transform:translateY(0)} 23.349%{opacity:1;transform:translateY(0)} 24.032%{opacity:0;transform:translateY(4px)} 100%{opacity:0;transform:translateY(4px)}}
+      @keyframes pg-anim-a108{0%{opacity:0;transform:translateY(4px)} 24.374%{opacity:0;transform:translateY(4px)} 25.057%{opacity:1;transform:translateY(0)} 31.549%{opacity:1;transform:translateY(0)} 32.232%{opacity:0;transform:translateY(4px)} 100%{opacity:0;transform:translateY(4px)}}
+      @keyframes pg-anim-a109{0%{opacity:0;transform:translateY(4px)} 32.654%{opacity:0;transform:translateY(4px)} 33.576%{opacity:1;transform:translateY(0)} 47.261%{opacity:1;transform:translateY(0)} 48.183%{opacity:0;transform:translateY(4px)} 100%{opacity:0;transform:translateY(4px)}}
+      @keyframes pg-anim-a110{0%{opacity:0;transform:translateY(4px)} 48.645%{opacity:0;transform:translateY(4px)} 49.567%{opacity:1;transform:translateY(0)} 70.017%{opacity:1;transform:translateY(0)} 70.94%{opacity:0;transform:translateY(4px)} 100%{opacity:0;transform:translateY(4px)}}
+      @keyframes pg-anim-a111{0%{opacity:0;transform:translateY(4px)} 71.401%{opacity:0;transform:translateY(4px)} 72.323%{opacity:1;transform:translateY(0)} 98.155%{opacity:1;transform:translateY(0)} 99.077%{opacity:0;transform:translateY(4px)} 100%{opacity:0;transform:translateY(4px)}}
+      @media (prefers-reduced-motion: no-preference) {
+        .pg-anim-a1{animation:pg-anim-a1 70.24s ease-in-out infinite}
+        .pg-anim-a2{animation:pg-anim-a2 70.24s ease-in-out infinite}
+        .pg-anim-a3{animation:pg-anim-a3 70.24s steps(49,end) infinite}
+        .pg-anim-a4{animation:pg-anim-a4 70.24s steps(49,end) infinite}
+        .pg-anim-a5{animation:pg-anim-a5 70.24s ease-in-out infinite}
+        .pg-anim-a6{animation:pg-anim-a6 70.24s steps(26,end) infinite}
+        .pg-anim-a7{animation:pg-anim-a7 70.24s steps(26,end) infinite}
+        .pg-anim-a8{animation:pg-anim-a8 70.24s ease-in-out infinite}
+        .pg-anim-a9{animation:pg-anim-a9 70.24s steps(50,end) infinite}
+        .pg-anim-a10{animation:pg-anim-a10 70.24s steps(50,end) infinite}
+        .pg-anim-a11{animation:pg-anim-a11 70.24s ease-in-out infinite}
+        .pg-anim-a12{animation:pg-anim-a12 70.24s steps(30,end) infinite}
+        .pg-anim-a13{animation:pg-anim-a13 70.24s steps(30,end) infinite}
+        .pg-anim-a14{animation:pg-anim-a14 70.24s ease-in-out infinite}
+        .pg-anim-a15{animation:pg-anim-a15 70.24s steps(52,end) infinite}
+        .pg-anim-a16{animation:pg-anim-a16 70.24s steps(52,end) infinite}
+        .pg-anim-a17{animation:pg-anim-a17 70.24s ease-in-out infinite}
+        .pg-anim-a18{animation:pg-anim-a18 70.24s steps(20,end) infinite}
+        .pg-anim-a19{animation:pg-anim-a19 70.24s steps(20,end) infinite}
+        .pg-anim-a20{animation:pg-anim-a20 70.24s ease-in-out infinite}
+        .pg-anim-a21{animation:pg-anim-a21 70.24s steps(44,end) infinite}
+        .pg-anim-a22{animation:pg-anim-a22 70.24s steps(44,end) infinite}
+        .pg-anim-a23{animation:pg-anim-a23 70.24s ease-in-out infinite}
+        .pg-anim-a24{animation:pg-anim-a24 70.24s steps(7,end) infinite}
+        .pg-anim-a25{animation:pg-anim-a25 70.24s steps(7,end) infinite}
+        .pg-anim-a26{animation:pg-anim-a26 70.24s steps(7,end) infinite}
+        .pg-anim-a27{animation:pg-anim-a27 70.24s ease-in-out infinite}
+        .pg-anim-a28{animation:pg-anim-a28 70.24s steps(13,end) infinite}
+        .pg-anim-a29{animation:pg-anim-a29 70.24s steps(13,end) infinite}
+        .pg-anim-a30{animation:pg-anim-a30 70.24s ease-in-out infinite}
+        .pg-anim-a31{animation:pg-anim-a31 70.24s ease-in-out infinite}
+        .pg-anim-a32{animation:pg-anim-a32 70.24s steps(11,end) infinite}
+        .pg-anim-a33{animation:pg-anim-a33 70.24s steps(11,end) infinite}
+        .pg-anim-a34{animation:pg-anim-a34 70.24s ease-in-out infinite}
+        .pg-anim-a35{animation:pg-anim-a35 70.24s ease-in-out infinite}
+        .pg-anim-a36{animation:pg-anim-a36 70.24s steps(14,end) infinite}
+        .pg-anim-a37{animation:pg-anim-a37 70.24s steps(14,end) infinite}
+        .pg-anim-a38{animation:pg-anim-a38 70.24s ease-in-out infinite}
+        .pg-anim-a39{animation:pg-anim-a39 70.24s ease-in-out infinite}
+        .pg-anim-a40{animation:pg-anim-a40 70.24s ease-in-out infinite}
+        .pg-anim-a41{animation:pg-anim-a41 70.24s ease-in-out infinite}
+        .pg-anim-a42{animation:pg-anim-a42 70.24s ease-in-out infinite}
+        .pg-anim-a43{animation:pg-anim-a43 70.24s ease-in-out infinite}
+        .pg-anim-a44{animation:pg-anim-a44 70.24s ease-in-out infinite}
+        .pg-anim-a45{animation:pg-anim-a45 70.24s ease-in-out infinite}
+        .pg-anim-a46{animation:pg-anim-a46 70.24s ease-in-out infinite}
+        .pg-anim-a47{animation:pg-anim-a47 70.24s ease-in-out infinite}
+        .pg-anim-a48{animation:pg-anim-a48 70.24s ease-in-out infinite}
+        .pg-anim-a49{animation:pg-anim-a49 70.24s ease-in-out infinite}
+        .pg-anim-a50{animation:pg-anim-a50 70.24s ease-in-out infinite}
+        .pg-anim-a51{animation:pg-anim-a51 70.24s ease-in-out infinite}
+        .pg-anim-a52{animation:pg-anim-a52 70.24s ease-in-out infinite}
+        .pg-anim-a53{animation:pg-anim-a53 70.24s ease-in-out infinite}
+        .pg-anim-a54{animation:pg-anim-a54 70.24s ease-in-out infinite}
+        .pg-anim-a55{animation:pg-anim-a55 70.24s ease-in-out infinite}
+        .pg-anim-a56{animation:pg-anim-a56 70.24s ease-in-out infinite}
+        .pg-anim-a57{animation:pg-anim-a57 70.24s ease-in-out infinite}
+        .pg-anim-a58{animation:pg-anim-a58 70.24s ease-in-out infinite}
+        .pg-anim-a59{animation:pg-anim-a59 70.24s ease-in-out infinite}
+        .pg-anim-a60{animation:pg-anim-a60 70.24s ease-in-out infinite}
+        .pg-anim-a61{animation:pg-anim-a61 70.24s ease-in-out infinite}
+        .pg-anim-a62{animation:pg-anim-a62 70.24s ease-in-out infinite}
+        .pg-anim-a63{animation:pg-anim-a63 70.24s ease-in-out infinite}
+        .pg-anim-a64{animation:pg-anim-a64 70.24s ease-in-out infinite}
+        .pg-anim-a65{animation:pg-anim-a65 70.24s ease-in-out infinite}
+        .pg-anim-a66{animation:pg-anim-a66 70.24s ease-in-out infinite}
+        .pg-anim-a67{animation:pg-anim-a67 70.24s ease-in-out infinite}
+        .pg-anim-a68{animation:pg-anim-a68 70.24s ease-in-out infinite}
+        .pg-anim-a69{animation:pg-anim-a69 70.24s ease-in-out infinite}
+        .pg-anim-a70{animation:pg-anim-a70 70.24s ease-in-out infinite}
+        .pg-anim-a71{animation:pg-anim-a71 70.24s ease-in-out infinite}
+        .pg-anim-a72{animation:pg-anim-a72 70.24s ease-in-out infinite}
+        .pg-anim-a73{animation:pg-anim-a73 70.24s ease-in-out infinite}
+        .pg-anim-a74{animation:pg-anim-a74 70.24s ease-in-out infinite}
+        .pg-anim-a75{animation:pg-anim-a75 70.24s ease-in-out infinite}
+        .pg-anim-a76{animation:pg-anim-a76 70.24s ease-in-out infinite}
+        .pg-anim-a77{animation:pg-anim-a77 70.24s ease-in-out infinite}
+        .pg-anim-a78{animation:pg-anim-a78 70.24s ease-in-out infinite}
+        .pg-anim-a79{animation:pg-anim-a79 70.24s ease-in-out infinite}
+        .pg-anim-a80{animation:pg-anim-a80 70.24s ease-in-out infinite}
+        .pg-anim-a81{animation:pg-anim-a81 70.24s ease-in-out infinite}
+        .pg-anim-a82{animation:pg-anim-a82 70.24s ease-in-out infinite}
+        .pg-anim-a83{animation:pg-anim-a83 70.24s ease-in-out infinite}
+        .pg-anim-a84{animation:pg-anim-a84 70.24s ease-in-out infinite}
+        .pg-anim-a85{animation:pg-anim-a85 70.24s ease-in-out infinite}
+        .pg-anim-a86{animation:pg-anim-a86 70.24s ease-in-out infinite}
+        .pg-anim-a87{animation:pg-anim-a87 70.24s ease-in-out infinite}
+        .pg-anim-a88{animation:pg-anim-a88 70.24s ease-in-out infinite}
+        .pg-anim-a89{animation:pg-anim-a89 70.24s ease-in-out infinite}
+        .pg-anim-a90{animation:pg-anim-a90 70.24s ease-in-out infinite}
+        .pg-anim-a91{animation:pg-anim-a91 70.24s ease-in-out infinite}
+        .pg-anim-a92{animation:pg-anim-a92 70.24s ease-in-out infinite}
+        .pg-anim-a93{animation:pg-anim-a93 70.24s ease-in-out infinite}
+        .pg-anim-a94{animation:pg-anim-a94 70.24s ease-in-out infinite}
+        .pg-anim-a95{animation:pg-anim-a95 70.24s ease-in-out infinite}
+        .pg-anim-a96{animation:pg-anim-a96 70.24s ease-in-out infinite}
+        .pg-anim-a97{animation:pg-anim-a97 70.24s ease-in-out infinite}
+        .pg-anim-a98{animation:pg-anim-a98 70.24s ease-in-out infinite}
+        .pg-anim-a99{animation:pg-anim-a99 70.24s ease-in-out infinite}
+        .pg-anim-a100{animation:pg-anim-a100 70.24s ease-in-out infinite}
+        .pg-anim-a101{animation:pg-anim-a101 70.24s ease-in-out infinite}
+        .pg-anim-a102{animation:pg-anim-a102 70.24s ease-in-out infinite}
+        .pg-anim-a103{animation:pg-anim-a103 70.24s ease-in-out infinite}
+        .pg-anim-a104{animation:pg-anim-a104 70.24s ease-in-out infinite}
+        .pg-anim-a105{animation:pg-anim-a105 70.24s ease-in-out infinite}
+        .pg-anim-a106{animation:pg-anim-a106 70.24s ease-in-out infinite}
+        .pg-anim-a107{animation:pg-anim-a107 70.24s ease-in-out infinite}
+        .pg-anim-a108{animation:pg-anim-a108 70.24s ease-in-out infinite}
+        .pg-anim-a109{animation:pg-anim-a109 70.24s ease-in-out infinite}
+        .pg-anim-a110{animation:pg-anim-a110 70.24s ease-in-out infinite}
+        .pg-anim-a111{animation:pg-anim-a111 70.24s ease-in-out infinite}
+      }
+    </style>
+    <defs>
+      <filter id="pg-anim-shadow" x="-10%" y="-10%" width="120%" height="130%" color-interpolation-filters="sRGB">
+        <feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#2a1236" flood-opacity="0.18"/>
+      </filter>
+    </defs>
+    <rect class="pg-anim-stage" x="0" y="0" width="1120" height="620" rx="18"/>
+    <rect class="pg-anim-ed-bg" x="20" y="124" width="590" height="476" rx="10" filter="url(#pg-anim-shadow)"/>
+    <rect class="pg-anim-ed-bg" x="20" y="124" width="590" height="476" rx="10"/>
+    <path class="pg-anim-ed-bar" d="M20,158 V134 a10,10 0 0 1 10,-10 H600 a10,10 0 0 1 10,10 V158 Z"/>
+    <circle class="pg-anim-dot" cx="40" cy="141" r="4.5"/>
+    <circle class="pg-anim-dot" cx="55" cy="141" r="4.5"/>
+    <circle class="pg-anim-dot" cx="70" cy="141" r="4.5"/>
+    <g class="pg-anim-a1">
+    <rect class="pg-anim-rp-bg" x="640" y="124" width="460" height="476" rx="10" filter="url(#pg-anim-shadow)"/>
+    <rect class="pg-anim-rp-bg" x="640" y="124" width="460" height="476" rx="10"/>
+    <path class="pg-anim-rp-bar" d="M640,158 V134 a10,10 0 0 1 10,-10 H1090 a10,10 0 0 1 10,10 V158 Z"/>
+    <circle class="pg-anim-dot" cx="660" cy="141" r="4.5"/>
+    <circle class="pg-anim-dot" cx="675" cy="141" r="4.5"/>
+    <circle class="pg-anim-dot" cx="690" cy="141" r="4.5"/>
+    </g>
+    <text x="92.0" y="146.0" class="pg-anim-bar-title pg-anim-bar-title-ed">agent — hotel-booking</text>
+    <path class="pg-anim-ed-rule" d="M20,190.5 h590"/>
+    <text x="38.0" y="179.0" class="pg-anim-mono pg-anim-tab-title">test_hotel_booking.py</text>
+    <path class="pg-anim-tab-line" d="M34,189 h171.8"/>
+    <text x="52.0" y="222.5" class="pg-anim-mono pg-anim-lineno" text-anchor="end">1</text>
+    <text x="52.0" y="253.5" class="pg-anim-mono pg-anim-lineno" text-anchor="end">2</text>
+    <text x="52.0" y="284.5" class="pg-anim-mono pg-anim-lineno" text-anchor="end">3</text>
+    <text x="52.0" y="315.5" class="pg-anim-mono pg-anim-lineno" text-anchor="end">4</text>
+    <text x="52.0" y="346.5" class="pg-anim-mono pg-anim-lineno" text-anchor="end">5</text>
+    <text x="52.0" y="377.5" class="pg-anim-mono pg-anim-lineno" text-anchor="end">6</text>
+    <text x="52.0" y="408.5" class="pg-anim-mono pg-anim-lineno" text-anchor="end">7</text>
+    <text x="52.0" y="439.5" class="pg-anim-mono pg-anim-lineno" text-anchor="end">8</text>
+    <g class="pg-anim-a2"><text x="70.0" y="224" class="pg-anim-mono pg-anim-code"><tspan class="pg-anim-c-kw">@scenario</tspan>(<tspan class="pg-anim-c-str">'Cancelling a paid booking refunds it'</tspan>)</text><rect class="pg-anim-a3 pg-anim-cover" x="70.0" y="206" width="473.4" height="27"/></g>
+    <rect class="pg-anim-a4 pg-anim-caret" x="70.0" y="209" width="2" height="19"/>
+    <g class="pg-anim-a5"><text x="70.0" y="255" class="pg-anim-mono pg-anim-code"><tspan class="pg-anim-c-kw">def</tspan> <tspan class="pg-anim-c-fn">test_cancel_booking</tspan>():</text><rect class="pg-anim-a6 pg-anim-cover" x="70.0" y="237" width="252.6" height="27"/></g>
+    <rect class="pg-anim-a7 pg-anim-caret" x="70.0" y="240" width="2" height="19"/>
+    <g class="pg-anim-a8"><text x="70.0" y="286" class="pg-anim-mono pg-anim-code">    <tspan class="pg-anim-c-kw">with</tspan> given(<tspan class="pg-anim-c-str">t'a </tspan><tspan class="pg-anim-c-ref">{guest}</tspan><tspan class="pg-anim-c-str"> has a paid </tspan><tspan class="pg-anim-c-ref">{booking}</tspan><tspan class="pg-anim-c-str">'</tspan>):</text><rect class="pg-anim-a9 pg-anim-cover" x="70.0" y="268" width="483.0" height="27"/></g>
+    <rect class="pg-anim-a10 pg-anim-caret" x="70.0" y="271" width="2" height="19"/>
+    <g class="pg-anim-a11"><text x="70.0" y="317" class="pg-anim-mono pg-anim-code">        stay = book(paid=<tspan class="pg-anim-c-kw">True</tspan>)</text><rect class="pg-anim-a12 pg-anim-cover" x="70.0" y="299" width="291.0" height="27"/></g>
+    <rect class="pg-anim-a13 pg-anim-caret" x="70.0" y="302" width="2" height="19"/>
+    <g class="pg-anim-a14"><text x="70.0" y="348" class="pg-anim-mono pg-anim-code">    <tspan class="pg-anim-c-kw">with</tspan> when(<tspan class="pg-anim-c-str">t'the </tspan><tspan class="pg-anim-c-ref">{guest}</tspan><tspan class="pg-anim-c-str"> cancels the </tspan><tspan class="pg-anim-c-ref">{booking}</tspan><tspan class="pg-anim-c-str">'</tspan>):</text><rect class="pg-anim-a15 pg-anim-cover" x="70.0" y="330" width="502.2" height="27"/></g>
+    <rect class="pg-anim-a16 pg-anim-caret" x="70.0" y="333" width="2" height="19"/>
+    <g class="pg-anim-a17"><text x="70.0" y="379" class="pg-anim-mono pg-anim-code">        cancel(stay)</text><rect class="pg-anim-a18 pg-anim-cover" x="70.0" y="361" width="195.0" height="27"/></g>
+    <rect class="pg-anim-a19 pg-anim-caret" x="70.0" y="364" width="2" height="19"/>
+    <g class="pg-anim-a20"><text x="70.0" y="410" class="pg-anim-mono pg-anim-code">    <tspan class="pg-anim-c-kw">with</tspan> then(<tspan class="pg-anim-c-str">t'the </tspan><tspan class="pg-anim-c-ref">{payment}</tspan><tspan class="pg-anim-c-str"> is refunded'</tspan>):</text><rect class="pg-anim-a21 pg-anim-cover" x="70.0" y="392" width="425.4" height="27"/></g>
+    <rect class="pg-anim-a22 pg-anim-caret" x="70.0" y="395" width="2" height="19"/>
+    <g class="pg-anim-a23"><text x="146.8" y="441" class="pg-anim-mono pg-anim-code"><tspan class="pg-anim-c-kw">assert </tspan></text><rect class="pg-anim-a24 pg-anim-cover" x="146.8" y="423" width="70.2" height="27"/></g>
+    <rect class="pg-anim-a25 pg-anim-caret" x="146.8" y="426" width="2" height="19"/>
+    <g class="pg-anim-a26">
+    <g class="pg-anim-a27"><text x="146.8" y="441" class="pg-anim-mono pg-anim-code">stay.refunded</text><rect class="pg-anim-a28 pg-anim-cover" x="146.8" y="423" width="127.8" height="27"/></g>
+    <rect class="pg-anim-a29 pg-anim-caret" x="146.8" y="426" width="2" height="19"/>
+    </g>
+    <rect class="pg-anim-a30 pg-anim-cover" x="463.6" y="392" width="38.4" height="27"/>
+    <g class="pg-anim-a31"><text x="463.6" y="410" class="pg-anim-mono pg-anim-code"><tspan class="pg-anim-c-str"> in full</tspan><tspan class="pg-anim-c-str">'</tspan>):</text><rect class="pg-anim-a32 pg-anim-cover" x="463.6" y="392" width="108.6" height="27"/></g>
+    <rect class="pg-anim-a33 pg-anim-caret" x="463.6" y="395" width="2" height="19"/>
+    <rect class="pg-anim-a34 pg-anim-cover" x="319.6" y="423" width="28.8" height="27"/>
+    <g class="pg-anim-a35"><text x="319.6" y="441" class="pg-anim-mono pg-anim-code"> == stay.price</text><rect class="pg-anim-a36 pg-anim-cover" x="319.6" y="423" width="137.4" height="27"/></g>
+    <rect class="pg-anim-a37 pg-anim-caret" x="319.6" y="426" width="2" height="19"/>
+    <rect class="pg-anim-a38 pg-anim-hl" x="21" y="267" width="588" height="30"/>
+    <rect class="pg-anim-a39 pg-anim-hl" x="21" y="329" width="588" height="30"/>
+    <rect class="pg-anim-a40 pg-anim-hl" x="21" y="391" width="588" height="30"/>
+    <rect class="pg-anim-a41 pg-anim-hl" x="21" y="391" width="588" height="30"/>
+    <rect class="pg-anim-a42 pg-anim-hl" x="21" y="422" width="588" height="30"/>
+    <rect class="pg-anim-a43 pg-anim-hl-ok" x="21" y="422" width="588" height="30"/>
+    <rect class="pg-anim-a44 pg-anim-term-box" x="434.3" y="269.0" width="87.4" height="26" rx="5"/>
+    <rect class="pg-anim-a44 pg-anim-term-box" x="453.5" y="331.0" width="87.4" height="26" rx="5"/>
+    <path class="pg-anim-a45 pg-anim-squiggle" d="M146.8,446 l3,3 l3,-3 l3,3 l3,-3 l3,3 l3,-3 l3,3 l3,-3 l3,3 l3,-3 l3,3 l3,-3 l3,3 l3,-3 l3,3 l3,-3 l3,3 l3,-3 l3,3 l3,-3 l3,3 l3,-3 l3,3 l3,-3 l3,3 l3,-3 l3,3 l3,-3 l3,3 l3,-3 l3,3 l3,-3 l3,3 l3,-3 l3,3 l3,-3 l3,3 l3,-3 l3,3 l3,-3"/>
+    <path class="pg-anim-ed-rule" d="M20,468.5 h590"/>
+    <g class="pg-anim-a46"><path class="pg-anim-prompt" d="M42,492 l6,5 l-6,5"/><text x="60" y="502" class="pg-anim-mono pg-anim-strip"><tspan class="pg-anim-s-prompt">Cancelling a paid booking should refund it</tspan></text></g>
+    <g class="pg-anim-a47"><circle class="pg-anim-bullet" cx="45" cy="525" r="3.6"/><text x="60" y="530" class="pg-anim-mono pg-anim-strip"><tspan class="pg-anim-s-dim">Using skill </tspan><tspan class="pg-anim-s-accent">pytest-given-authoring</tspan></text></g>
+    <g class="pg-anim-a48"><circle class="pg-anim-bullet" cx="45" cy="553" r="3.6"/><text x="60" y="558" class="pg-anim-mono pg-anim-strip"><tspan class="pg-anim-s-dim">Writing test_hotel_booking.py</tspan></text></g>
+    <g class="pg-anim-a49"><circle class="pg-anim-bullet" cx="45" cy="525" r="3.6"/><text x="60" y="530" class="pg-anim-mono pg-anim-strip"><tspan class="pg-anim-s-dim">Running </tspan><tspan class="pg-anim-s-code">pytest --given-html</tspan></text></g>
+    <g class="pg-anim-a50"><circle class="pg-anim-bullet-ok" cx="45" cy="553" r="3.6"/><text x="60" y="558" class="pg-anim-mono pg-anim-strip"><tspan class="pg-anim-s-dim">4 tests · report.html written</tspan></text></g>
+    <g class="pg-anim-a51"><circle class="pg-anim-bullet" cx="45" cy="497" r="3.6"/><text x="60" y="502" class="pg-anim-mono pg-anim-strip"><tspan class="pg-anim-s-dim">Running </tspan><tspan class="pg-anim-s-code">pytest --given-lint</tspan></text></g>
+    <g class="pg-anim-a52"><path class="pg-anim-cross" d="M42,521 l7,8 M49,521 l-7,8"/><text x="60" y="530" class="pg-anim-mono pg-anim-strip"><tspan class="pg-anim-s-err">then-without-check</tspan><tspan class="pg-anim-s-dim">: the refund is never asserted</tspan></text></g>
+    <g class="pg-anim-a53"><circle class="pg-anim-bullet" cx="45" cy="553" r="3.6"/><text x="60" y="558" class="pg-anim-mono pg-anim-strip"><tspan class="pg-anim-s-dim">Making the check an assert</tspan></text></g>
+    <g class="pg-anim-a54"><path class="pg-anim-prompt" d="M42,492 l6,5 l-6,5"/><text x="60" y="502" class="pg-anim-mono pg-anim-strip"><tspan class="pg-anim-s-prompt">Sync the spec citations</tspan></text></g>
+    <g class="pg-anim-a55"><path class="pg-anim-cross" d="M42,521 l7,8 M49,521 l-7,8"/><text x="60" y="530" class="pg-anim-mono pg-anim-strip"><tspan class="pg-anim-s-dim">The spec shows </tspan><tspan class="pg-anim-s-err">failed</tspan><tspan class="pg-anim-s-dim">, but the test </tspan><tspan class="pg-anim-s-ok">passed</tspan></text></g>
+    <g class="pg-anim-a56"><circle class="pg-anim-bullet-ok" cx="45" cy="553" r="3.6"/><text x="60" y="558" class="pg-anim-mono pg-anim-strip"><tspan class="pg-anim-s-dim">Updated the citation · spec shows </tspan><tspan class="pg-anim-s-ok">passed</tspan></text></g>
+    <g class="pg-anim-a57"><path class="pg-anim-prompt" d="M42,492 l6,5 l-6,5"/><text x="60" y="502" class="pg-anim-mono pg-anim-strip"><tspan class="pg-anim-s-prompt">Refunds are always in full, say so</tspan></text></g>
+    <g class="pg-anim-a58"><circle class="pg-anim-bullet" cx="45" cy="525" r="3.6"/><text x="60" y="530" class="pg-anim-mono pg-anim-strip"><tspan class="pg-anim-s-dim">Editing test_cancel_booking</tspan></text></g>
+    <g class="pg-anim-a59"><circle class="pg-anim-bullet" cx="45" cy="553" r="3.6"/><text x="60" y="558" class="pg-anim-mono pg-anim-strip"><tspan class="pg-anim-s-dim">Running </tspan><tspan class="pg-anim-s-code">pytest-given delta v1.json v2.json</tspan></text></g>
+    <g class="pg-anim-a61">
+    <path class="pg-anim-rp-page" d="M640,158 H1100 V590 a10,10 0 0 1 -10,10 H650 a10,10 0 0 1 -10,-10 Z"/>
+    <text x="712.0" y="146.0" class="pg-anim-bar-title pg-anim-bar-title-rp">report.html</text>
+    <text x="658.0" y="194.0" class="pg-anim-sans pg-anim-ink" font-size="18" font-weight="700">Hotel Booking Example</text>
+    <text x="658.0" y="220.0" class="pg-anim-sans pg-anim-accent" font-size="13" font-weight="600">Scenarios</text>
+    <path class="pg-anim-accent-line" d="M658,228 h54.7"/>
+    <text x="736.0" y="220.0" class="pg-anim-sans pg-anim-muted" font-size="13" font-weight="500">Stories</text>
+    <text x="794.0" y="220.0" class="pg-anim-sans pg-anim-muted" font-size="13" font-weight="500">Glossary</text>
+    <path class="pg-anim-rule" d="M658,229 H1082"/>
+    <g class="pg-anim-a62"><rect class="pg-anim-card" x="658" y="246" width="424" height="162" rx="8"/><rect class="pg-anim-fill-passed" x="665" y="254" width="3.5" height="146" rx="1.75"/><path class="pg-anim-stroke-muted" d="M678,271 l4.5,4.5 l4.5,-4.5"/><text x="696.0" y="276.0" class="pg-anim-sans pg-anim-ink" font-size="15.5" font-weight="700">Cancelling a paid booking refunds it</text><path class="pg-anim-stroke-passed" d="M1010.3375000000001,269 l3.5,4 l7,-9"/><text x="1026.3" y="276.0" class="pg-anim-sans pg-anim-passed" font-size="12.5" font-weight="600">passed</text></g>
+    <g class="pg-anim-a63"><text x="696.0" y="314.0" class="pg-anim-sans pg-anim-ink" font-size="15.5" font-weight="600">Given</text><path class="pg-anim-ul-actor" d="M756.9,318.0 h37.4"/><path class="pg-anim-ul-object" d="M866.1,318.0 h53.7"/><text x="746.0" y="314.0" class="pg-anim-sans pg-anim-narr" font-size="15.5">a <tspan class="pg-anim-ink">Guest</tspan> has a paid <tspan class="pg-anim-ink">Booking</tspan></text></g>
+    <g class="pg-anim-a64"><text x="696.0" y="347.0" class="pg-anim-sans pg-anim-ink" font-size="15.5" font-weight="600">When</text><path class="pg-anim-ul-actor" d="M770.5,351.0 h37.4"/><path class="pg-anim-ul-object" d="M887.1,351.0 h53.7"/><text x="746.0" y="347.0" class="pg-anim-sans pg-anim-narr" font-size="15.5">the <tspan class="pg-anim-ink">Guest</tspan> cancels the <tspan class="pg-anim-ink">Booking</tspan></text></g>
+    <g class="pg-anim-a65"><text x="696.0" y="380.0" class="pg-anim-sans pg-anim-ink" font-size="15.5" font-weight="600">Then</text><path class="pg-anim-ul-object" d="M770.5,384.0 h58.1"/><text x="746.0" y="380.0" class="pg-anim-sans pg-anim-narr" font-size="15.5">the <tspan class="pg-anim-ink">Payment</tspan> is refunded</text></g>
+    <g class="pg-anim-a66"><rect class="pg-anim-card" x="658" y="420" width="424" height="38" rx="8"/><rect class="pg-anim-fill-passed" x="665" y="428" width="3.5" height="22" rx="1.75"/><path class="pg-anim-stroke-muted" d="M678,436 l4.5,4.5 l-4.5,4.5"/><text x="696.0" y="444.0" class="pg-anim-sans pg-anim-ink" font-size="14" font-weight="600">A paid booking is confirmed to every guest</text></g>
+    <g class="pg-anim-a67"><rect class="pg-anim-card" x="658" y="466" width="424" height="38" rx="8"/><rect class="pg-anim-fill-failed" x="665" y="474" width="3.5" height="22" rx="1.75"/><path class="pg-anim-stroke-muted" d="M678,482 l4.5,4.5 l-4.5,4.5"/><text x="696.0" y="490.0" class="pg-anim-sans pg-anim-ink" font-size="14" font-weight="600">A declined payment leaves the booking pending</text></g>
+    <g class="pg-anim-a68"><rect class="pg-anim-card" x="658" y="512" width="424" height="38" rx="8"/><rect class="pg-anim-fill-xfailed" x="665" y="520" width="3.5" height="22" rx="1.75"/><path class="pg-anim-stroke-muted" d="M678,528 l4.5,4.5 l-4.5,4.5"/><text x="696.0" y="536.0" class="pg-anim-sans pg-anim-ink" font-size="14" font-weight="600">Rebooking restores a cancelled booking</text></g>
+    <path class="pg-anim-a69 pg-anim-ul-object-hover" d="M866.1,318.0 h53.7"/>
+    <g class="pg-anim-a70"><rect class="pg-anim-tip" x="800.0" y="328.0" width="286" height="70" rx="6" filter="url(#pg-anim-shadow)"/><path class="pg-anim-tip" d="M887.0,328.5 l6,-6 l6,6 z"/><text x="814.0" y="352.0" class="pg-anim-sans pg-anim-tip-ink" font-size="14.5" font-weight="700">Booking</text><text x="814.0" y="378.0" class="pg-anim-sans pg-anim-tip-ink" font-size="13.5">A claim on one or more <tspan font-weight="700">rooms</tspan> for given dates.</text></g>
+    <path class="pg-anim-a71 pg-anim-cursor" d="M0,0 V17 l4.5,-4 l3,7 l3,-1.3 l-3,-6.7 h6 z"/>
+    </g>
+    <g class="pg-anim-a72">
+    <path class="pg-anim-term-bg" d="M640,158 H1100 V590 a10,10 0 0 1 -10,10 H650 a10,10 0 0 1 -10,-10 Z"/>
+    <path class="pg-anim-term-bar" d="M640,158 V134 a10,10 0 0 1 10,-10 H1090 a10,10 0 0 1 10,10 V158 Z"/>
+    <circle class="pg-anim-dot" cx="660" cy="141" r="4.5"/>
+    <circle class="pg-anim-dot" cx="675" cy="141" r="4.5"/>
+    <circle class="pg-anim-dot" cx="690" cy="141" r="4.5"/>
+    <text x="712.0" y="146.0" class="pg-anim-bar-title pg-anim-bar-title-ed">terminal</text>
+    <text x="658" y="192" class="pg-anim-mono pg-anim-term pg-anim-a73" font-size="13.5"><tspan class="pg-anim-t-dim">$ </tspan><tspan class="pg-anim-t-ink">pytest --given-lint</tspan></text>
+    <text x="658" y="214" class="pg-anim-mono pg-anim-term pg-anim-a74" font-size="13.5"><tspan class="pg-anim-t-ink">test_hotel_booking.py </tspan><tspan class="pg-anim-t-ok">.</tspan><tspan class="pg-anim-t-dim">              [100%]</tspan></text>
+    <text x="658" y="236" class="pg-anim-mono pg-anim-term pg-anim-a75" font-size="13.5"><tspan class="pg-anim-t-err">= pytest-given: narration lint (1 finding, 1 error) =</tspan></text>
+    <text x="658" y="258" class="pg-anim-mono pg-anim-term pg-anim-a76" font-size="13.5"><tspan class="pg-anim-t-err-b">ERROR</tspan><tspan class="pg-anim-t-ink"> then-without-check</tspan></text>
+    <text x="658" y="280" class="pg-anim-mono pg-anim-term pg-anim-a77" font-size="13.5"><tspan class="pg-anim-t-ink">  test_hotel_booking.py::test_cancel_booking</tspan></text>
+    <text x="658" y="302" class="pg-anim-mono pg-anim-term pg-anim-a78" font-size="13.5"><tspan class="pg-anim-t-ink">  then 'the Payment is refunded'</tspan></text>
+    <text x="658" y="324" class="pg-anim-mono pg-anim-term pg-anim-a79" font-size="13.5"><tspan class="pg-anim-t-dim">  contains no assertion (test_hotel_booking.py:7)</tspan></text>
+    <text x="658" y="368" class="pg-anim-mono pg-anim-term pg-anim-a80" font-size="13.5"><tspan class="pg-anim-t-dim">$ </tspan><tspan class="pg-anim-t-ink">pytest --given-lint</tspan></text>
+    <text x="658" y="390" class="pg-anim-mono pg-anim-term pg-anim-a81" font-size="13.5"><tspan class="pg-anim-t-ink">test_hotel_booking.py </tspan><tspan class="pg-anim-t-ok">.</tspan><tspan class="pg-anim-t-dim">              [100%]</tspan></text>
+    <text x="658" y="412" class="pg-anim-mono pg-anim-term pg-anim-a82" font-size="13.5"><tspan class="pg-anim-t-ok">= pytest-given: narration lint (no findings) =</tspan></text>
+    <text x="658" y="434" class="pg-anim-mono pg-anim-term pg-anim-a83" font-size="13.5"><tspan class="pg-anim-t-ok">================ 1 passed in 0.03s ================</tspan></text>
+    </g>
+    <g class="pg-anim-a84">
+    <rect class="pg-anim-rp-surface" x="640" y="124" width="460" height="230" rx="10" filter="url(#pg-anim-shadow)"/>
+    <rect class="pg-anim-rp-surface" x="640" y="124" width="460" height="230" rx="10"/>
+    <path class="pg-anim-rp-bar" d="M640,158 V134 a10,10 0 0 1 10,-10 H1090 a10,10 0 0 1 10,10 V158 Z"/>
+    <circle class="pg-anim-dot" cx="660" cy="141" r="4.5"/>
+    <circle class="pg-anim-dot" cx="675" cy="141" r="4.5"/>
+    <circle class="pg-anim-dot" cx="690" cy="141" r="4.5"/>
+    <text x="712.0" y="146.0" class="pg-anim-bar-title pg-anim-bar-title-rp">docs/specs/refunds.md</text>
+    <rect class="pg-anim-rp-frame" x="640.5" y="124.5" width="459" height="229" rx="9.5"/>
+    <rect class="pg-anim-term-bg" x="640" y="370" width="460" height="230" rx="10" filter="url(#pg-anim-shadow)"/>
+    <rect class="pg-anim-term-bg" x="640" y="370" width="460" height="230" rx="10"/>
+    <path class="pg-anim-term-bar" d="M640,404 V380 a10,10 0 0 1 10,-10 H1090 a10,10 0 0 1 10,10 V404 Z"/>
+    <circle class="pg-anim-dot" cx="660" cy="387" r="4.5"/>
+    <circle class="pg-anim-dot" cx="675" cy="387" r="4.5"/>
+    <circle class="pg-anim-dot" cx="690" cy="387" r="4.5"/>
+    <text x="712.0" y="392.0" class="pg-anim-bar-title pg-anim-bar-title-ed">terminal</text>
+    <rect class="pg-anim-ed-frame" x="640.5" y="370.5" width="459" height="229" rx="9.5"/>
+    <text x="658" y="198" class="pg-anim-mono pg-anim-md-h" font-size="15" font-weight="700"># Refunds</text>
+    <text x="658" y="234" class="pg-anim-mono pg-anim-md" font-size="14">A guest who cancels a paid booking</text>
+    <text x="658" y="256" class="pg-anim-mono pg-anim-md" font-size="14">before arrival gets the payment back.</text>
+    <g class="pg-anim-a85"><rect class="pg-anim-fill-glyph-ok" x="658" y="281" width="16" height="16" rx="3.5"/><path class="pg-anim-stroke-white" d="M661.6,289 l3,3.2 l5.6,-6.6"/></g>
+    <g class="pg-anim-a86"><path class="pg-anim-stroke-glyph-fail" d="M660,283 l12,12 M672,283 l-12,12"/></g>
+    <rect class="pg-anim-a87 pg-anim-flash" x="652" y="275" width="436" height="28" rx="4"/>
+    <text x="683.2" y="294" class="pg-anim-mono pg-anim-md" font-size="14"><tspan class="pg-anim-md-dim">[</tspan><tspan class="pg-anim-md-link">Cancelling a paid booking refunds it</tspan><tspan class="pg-anim-md-dim">](…)</tspan></text>
+    <text x="658" y="432" class="pg-anim-mono pg-anim-term pg-anim-a88" font-size="13.5"><tspan class="pg-anim-t-dim">$ </tspan><tspan class="pg-anim-t-ink">pytest --given-json</tspan></text>
+    <text x="658" y="454" class="pg-anim-mono pg-anim-term pg-anim-a89" font-size="13.5"><tspan class="pg-anim-t-ok">1 passed</tspan></text>
+    <text x="658" y="476" class="pg-anim-mono pg-anim-term pg-anim-a90" font-size="13.5"><tspan class="pg-anim-t-dim">$ </tspan><tspan class="pg-anim-t-ink">pytest-given citations check</tspan></text>
+    <text x="658" y="498" class="pg-anim-mono pg-anim-term pg-anim-a91" font-size="13.5"><tspan class="pg-anim-t-ink">docs/specs/refunds.md:6: stale glyph</tspan></text>
+    <text x="658" y="542" class="pg-anim-mono pg-anim-term pg-anim-a92" font-size="13.5"><tspan class="pg-anim-t-dim">$ </tspan><tspan class="pg-anim-t-ink">pytest-given citations update</tspan></text>
+    <text x="658" y="564" class="pg-anim-mono pg-anim-term pg-anim-a93" font-size="13.5"><tspan class="pg-anim-t-ok">citations: updated 1 document</tspan></text>
+    <g class="pg-anim-a94"><path class="pg-anim-stroke-glyph-fail" d="M692.4,509 l12,12 M704.4,509 l-12,12"/><path class="pg-anim-stroke-dim" d="M714.4,515 h16 m-5,-4 l5,4 l-5,4"/><rect class="pg-anim-fill-glyph-ok" x="738.4" y="507" width="16" height="16" rx="3.5"/><path class="pg-anim-stroke-white" d="M742.0,515 l3,3.2 l5.6,-6.6"/></g>
+    </g>
+    <g class="pg-anim-a95">
+    <path class="pg-anim-rp-page" d="M640,158 H1100 V590 a10,10 0 0 1 -10,10 H650 a10,10 0 0 1 -10,-10 Z"/>
+    <text x="712.0" y="146.0" class="pg-anim-bar-title pg-anim-bar-title-rp">delta.html</text>
+    <text x="658.0" y="194.0" class="pg-anim-sans pg-anim-ink" font-size="18" font-weight="700">Hotel Booking Example</text>
+    <text x="1021.3" y="193.0" class="pg-anim-sans pg-anim-ink" font-size="14" font-weight="700">v1</text>
+    <path class="pg-anim-stroke-muted" d="M1043.286,188 h16 m-5,-4 l5,4 l-5,4"/>
+    <text x="1067.3" y="193.0" class="pg-anim-sans pg-anim-ink" font-size="14" font-weight="700">v2</text>
+    <text x="658.0" y="224.0" class="pg-anim-sans pg-anim-ink" font-size="14.5" font-weight="700">3 changes</text>
+    <text x="727.0" y="224.0" class="pg-anim-sans pg-anim-muted" font-size="13.5" font-weight="400">1 added, 1 changed, 1 removed</text>
+    <g class="pg-anim-a96"><rect class="pg-anim-card" x="658" y="242" width="424" height="150" rx="8"/><rect class="pg-anim-fill-changed" x="665" y="250" width="3.5" height="134" rx="1.75"/><path class="pg-anim-stroke-muted" d="M678,267 l4.5,4.5 l4.5,-4.5"/><text x="696.0" y="272.0" class="pg-anim-sans pg-anim-ink" font-size="15.5" font-weight="700">Cancelling a paid booking refunds it</text><text x="1017.0" y="272.0" class="pg-anim-sans pg-anim-changed" font-size="12.5" font-weight="700">changed</text><text x="696.0" y="306.0" class="pg-anim-sans pg-anim-ink" font-size="14.5" font-weight="600">Given</text><path class="pg-anim-ul-actor" d="M756.2,310.0 h35.0"/><path class="pg-anim-ul-object" d="M858.4,310.0 h50.2"/><text x="746.0" y="306.0" class="pg-anim-sans pg-anim-narr" font-size="14.5">a <tspan class="pg-anim-ink">Guest</tspan> has a paid <tspan class="pg-anim-ink">Booking</tspan></text><text x="696.0" y="336.0" class="pg-anim-sans pg-anim-ink" font-size="14.5" font-weight="600">When</text><path class="pg-anim-ul-actor" d="M768.9,340.0 h35.0"/><path class="pg-anim-ul-object" d="M878.0,340.0 h50.2"/><text x="746.0" y="336.0" class="pg-anim-sans pg-anim-narr" font-size="14.5">the <tspan class="pg-anim-ink">Guest</tspan> cancels the <tspan class="pg-anim-ink">Booking</tspan></text><text x="696.0" y="366.0" class="pg-anim-sans pg-anim-ink" font-size="14.5" font-weight="600">Then</text><path class="pg-anim-ul-object" d="M768.9,370.0 h54.3"/><rect class="pg-anim-ins-bg" x="896.1" y="354.1" width="37.3" height="15.7" rx="2"/><text x="746.0" y="366.0" class="pg-anim-sans pg-anim-narr" font-size="14.5">the <tspan class="pg-anim-ink">Payment</tspan> is refunded <tspan class="pg-anim-ins" font-weight="600">in full</tspan></text></g>
+    <g class="pg-anim-a97"><rect class="pg-anim-card" x="658" y="404" width="424" height="38" rx="8"/><rect class="pg-anim-fill-added" x="665" y="412" width="3.5" height="22" rx="1.75"/><path class="pg-anim-stroke-muted" d="M678,420 l4.5,4.5 l-4.5,4.5"/><text x="696.0" y="428.0" class="pg-anim-sans pg-anim-ink" font-size="14" font-weight="600">A late cancellation is refunded in full</text><text x="1029.5" y="428.0" class="pg-anim-sans pg-anim-added" font-size="12.5" font-weight="700">added</text></g>
+    <g class="pg-anim-a98"><rect class="pg-anim-card" x="658" y="450" width="424" height="38" rx="8"/><rect class="pg-anim-fill-removed" x="665" y="458" width="3.5" height="22" rx="1.75"/><path class="pg-anim-stroke-muted" d="M678,466 l4.5,4.5 l-4.5,4.5"/><text x="696.0" y="474.0" class="pg-anim-sans pg-anim-muted" font-size="14" font-weight="600">A late cancellation keeps the payment</text><path class="pg-anim-strike" d="M696,469.5 h228.4"/><text x="1014.7" y="474.0" class="pg-anim-sans pg-anim-removed" font-size="12.5" font-weight="700">removed</text></g>
+    <g class="pg-anim-a99"><rect class="pg-anim-card" x="658" y="496" width="424" height="38" rx="8"/><rect class="pg-anim-fill-added" x="665" y="504" width="3.5" height="22" rx="1.75"/><text x="678.0" y="520.0" class="pg-anim-sans pg-anim-muted" font-size="14" font-weight="600">Glossary</text><rect class="pg-anim-chip-added" x="750" y="505" width="90.2" height="21" rx="10.5"/><text x="760.0" y="520.0" class="pg-anim-sans pg-anim-added" font-size="13" font-weight="600">+ Full refund</text><text x="1029.5" y="520.0" class="pg-anim-sans pg-anim-added" font-size="12.5" font-weight="700">added</text></g>
+    </g>
+    <rect class="pg-anim-ed-frame" x="20.5" y="124.5" width="589" height="475" rx="9.5"/>
+    <g class="pg-anim-a1"><rect class="pg-anim-rp-frame" x="640.5" y="124.5" width="459" height="475" rx="9.5"/></g>
+    <path class="pg-anim-a60 pg-anim-arrow" d="M613,324 H634 M625,315 l9,9 l-9,9"/>
+    <g class="pg-anim-chip-btn" role="button" tabindex="0" aria-label="Show Agent" data-start="0" data-href="ai-agents/"><rect class="pg-anim-chip" x="342.3" y="20" width="59.8" height="28" rx="14"/><text x="372.2" y="39" class="pg-anim-sans pg-anim-chip-ink" font-size="13.5" font-weight="600" text-anchor="middle">Agent</text><g class="pg-anim-a100"><rect class="pg-anim-chip-on" x="342.3" y="20" width="59.8" height="28" rx="14"/><text x="372.2" y="39" class="pg-anim-sans pg-anim-chip-on-ink" font-size="13.5" font-weight="600" text-anchor="middle">Agent</text></g></g>
+    <g class="pg-anim-chip-btn" role="button" tabindex="0" aria-label="Show Report" data-start="10.56" data-href="html-report/"><rect class="pg-anim-chip" x="412.2" y="20" width="65.8" height="28" rx="14"/><text x="445.0" y="39" class="pg-anim-sans pg-anim-chip-ink" font-size="13.5" font-weight="600" text-anchor="middle">Report</text><g class="pg-anim-a101"><rect class="pg-anim-chip-on" x="412.2" y="20" width="65.8" height="28" rx="14"/><text x="445.0" y="39" class="pg-anim-sans pg-anim-chip-on-ink" font-size="13.5" font-weight="600" text-anchor="middle">Report</text></g></g>
+    <g class="pg-anim-chip-btn" role="button" tabindex="0" aria-label="Show Glossary" data-start="16.96" data-href="guide/glossary/"><rect class="pg-anim-chip" x="487.9" y="20" width="75.9" height="28" rx="14"/><text x="525.9" y="39" class="pg-anim-sans pg-anim-chip-ink" font-size="13.5" font-weight="600" text-anchor="middle">Glossary</text><g class="pg-anim-a102"><rect class="pg-anim-chip-on" x="487.9" y="20" width="75.9" height="28" rx="14"/><text x="525.9" y="39" class="pg-anim-sans pg-anim-chip-on-ink" font-size="13.5" font-weight="600" text-anchor="middle">Glossary</text></g></g>
+    <g class="pg-anim-chip-btn" role="button" tabindex="0" aria-label="Show Lint" data-start="22.72" data-href="configuration/narration-lint/"><rect class="pg-anim-chip" x="573.8" y="20" width="48.7" height="28" rx="14"/><text x="598.2" y="39" class="pg-anim-sans pg-anim-chip-ink" font-size="13.5" font-weight="600" text-anchor="middle">Lint</text><g class="pg-anim-a103"><rect class="pg-anim-chip-on" x="573.8" y="20" width="48.7" height="28" rx="14"/><text x="598.2" y="39" class="pg-anim-sans pg-anim-chip-on-ink" font-size="13.5" font-weight="600" text-anchor="middle">Lint</text></g></g>
+    <g class="pg-anim-chip-btn" role="button" tabindex="0" aria-label="Show Citations" data-start="33.952" data-href="guide/citations/"><rect class="pg-anim-chip" x="632.5" y="20" width="78.4" height="28" rx="14"/><text x="671.7" y="39" class="pg-anim-sans pg-anim-chip-ink" font-size="13.5" font-weight="600" text-anchor="middle">Citations</text><g class="pg-anim-a104"><rect class="pg-anim-chip-on" x="632.5" y="20" width="78.4" height="28" rx="14"/><text x="671.7" y="39" class="pg-anim-sans pg-anim-chip-on-ink" font-size="13.5" font-weight="600" text-anchor="middle">Citations</text></g></g>
+    <g class="pg-anim-chip-btn" role="button" tabindex="0" aria-label="Show Delta" data-start="49.936" data-href="delta-report/"><rect class="pg-anim-chip" x="720.9" y="20" width="56.8" height="28" rx="14"/><text x="749.3" y="39" class="pg-anim-sans pg-anim-chip-ink" font-size="13.5" font-weight="600" text-anchor="middle">Delta</text><g class="pg-anim-a105"><rect class="pg-anim-chip-on" x="720.9" y="20" width="56.8" height="28" rx="14"/><text x="749.3" y="39" class="pg-anim-sans pg-anim-chip-on-ink" font-size="13.5" font-weight="600" text-anchor="middle">Delta</text></g></g>
+    <text x="560.0" y="94" class="pg-anim-a106 pg-anim-sans pg-anim-caption" font-size="20" font-weight="600" text-anchor="middle">Agents write narrated tests</text>
+    <text x="560.0" y="94" class="pg-anim-a107 pg-anim-sans pg-anim-caption" font-size="20" font-weight="600" text-anchor="middle">Test runs create an interactive report</text>
+    <text x="560.0" y="94" class="pg-anim-a108 pg-anim-sans pg-anim-caption" font-size="20" font-weight="600" text-anchor="middle">The glossary is linked with narrated tests</text>
+    <text x="560.0" y="94" class="pg-anim-a109 pg-anim-sans pg-anim-caption" font-size="20" font-weight="600" text-anchor="middle">Lint detects simple mistakes</text>
+    <text x="560.0" y="94" class="pg-anim-a110 pg-anim-sans pg-anim-caption" font-size="20" font-weight="600" text-anchor="middle">Citations link documents to relevant tests</text>
+    <text x="560.0" y="94" class="pg-anim-a111 pg-anim-sans pg-anim-caption" font-size="20" font-weight="600" text-anchor="middle">Review what changed between versions</text>
+  </svg>
+
+</figure>
+
+<h2 id="why-pytest-given">Why pytest-given?<a class="headerlink" href="#why-pytest-given" title="Permanent link">&para;</a></h2>
+<p>Classical BDD tools (Cucumber, behave, pytest-bdd) center on Gherkin, a natural-language DSL: stakeholders write the tests, and engineers maintain the glue code behind each step. The <a href="bdd/">BDD page</a> writes the quick start's scenario that way, for comparison.</p>
+<p>pytest-given works the other way round: <strong>engineers or their agents write normal tests, and pytest-given turns them into interactive documentation.</strong> Stakeholders and domain experts can follow the <a href="html-report/">HTML report</a> without ever opening the test suite. Engineers get a view of the system's behavior that is easier to scan than test code, browsable by tag, glossary term, or suite. The approach is the one <a href="https://jgiven.org/">JGiven</a> pioneered for Java, brought to pytest.</p>
+<ul>
+<li>Plain Python: no Gherkin, no <code>.feature</code> files, no parser.</li>
+<li>Tests stay first-class pytest tests, and the report is a by-product.</li>
+<li>Self-contained HTML: open it locally or attach it to a CI run, with no server and no external assets.</li>
+<li>A <a href="markdown-report/">Markdown report</a> of the same run, for pull request diffs and for agents.</li>
+</ul>
+<h3 id="written-by-agents-reviewed-by-people">Written by agents, reviewed by people<a class="headerlink" href="#written-by-agents-reviewed-by-people" title="Permanent link">&para;</a></h3>
+<p>Most tests are no longer written by hand. A person describes the behavior they want, in a prompt or a spec, and an AI agent writes the tests along with the code. People review the narrated report first, and the test code behind it where it matters. For a change or a release, the <a href="delta-report/">delta report</a> lists only the scenarios and glossary terms it added, removed or changed. The diagram shows this loop, and <a href="ai-agents/">Working with AI agents</a> explains how to set it up.</p>
+<figure class="pg-diagram">
+  <svg class="pg-diagram-svg" viewBox="0 0 1000 1000" role="img" aria-labelledby="pg-diagram-title pg-diagram-desc">
+    <title id="pg-diagram-title">A loop between people, agents, and artifacts</title>
+    <desc id="pg-diagram-desc">Developers instruct AI agents, which write annotated tests and code. The tests verify the code and generate a report, which domain experts validate. Developers review all the artifacts, feeding back to the agents.</desc>
+    <style>
+      /* Sizes are in the 1000-unit viewBox; colours are the --pg-diagram-* tokens
+         (defined by the page inline, by the generated README copy standalone). */
+      .pg-diagram-lines {
+        fill: none;
+        stroke: var(--pg-diagram-line);
+        stroke-width: 2.4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .pg-diagram-arrowhead {
+        fill: var(--pg-diagram-line);
+      }
+      .pg-diagram-panel {
+        fill: var(--pg-diagram-panel);
+        stroke: var(--pg-diagram-panel-edge);
+        stroke-width: 1.5;
+        stroke-dasharray: 7 7; /* dashed: a grouping, not a thing */
+      }
+      .pg-diagram-panel-label {
+        fill: var(--pg-diagram-people-ink);
+        font-size: 18px;
+        font-weight: 600;
+      }
+      .pg-diagram-verbs text {
+        fill: var(--pg-diagram-line);
+        font-size: 16px;
+        font-weight: 500;
+        stroke: var(--pg-diagram-bg); /* halo: knocks a gap into the arrow beneath */
+        stroke-width: 12;
+        stroke-linejoin: round;
+        paint-order: stroke fill;
+      }
+      .pg-diagram-verbs .pg-diagram-verb-in-panel {
+        stroke: var(--pg-diagram-panel);
+      }
+      .pg-diagram-people > rect,
+      .pg-diagram-artifact > rect {
+        stroke-width: 2;
+      }
+      .pg-diagram-people > text {
+        font-size: 25px;
+        font-weight: 600;
+      }
+      .pg-diagram-people > rect {
+        fill: var(--pg-diagram-people-fill);
+        stroke: var(--pg-diagram-people-fill);
+      }
+      .pg-diagram-people > text {
+        fill: var(--pg-diagram-people-ink);
+      }
+      .pg-diagram-artifact > rect {
+        fill: var(--pg-diagram-artifact-fill);
+        stroke: var(--pg-diagram-artifact-fill);
+      }
+      .pg-diagram-artifact > text {
+        fill: var(--pg-diagram-artifact-ink);
+        font-size: 20px;
+        font-weight: 600;
+      }
+      .pg-diagram-artifact .pg-diagram-artifact-single {
+        font-size: 23px;
+      }
+      .pg-diagram-icon {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .pg-diagram-people .pg-diagram-icon {
+        color: var(--pg-diagram-people-ink);
+      }
+      .pg-diagram-icon-dot {
+        fill: currentColor;
+        stroke: none;
+      }
+      .pg-diagram-icon-cutout {
+        fill: var(--pg-diagram-people-fill); /* the person sits in front of the screen */
+      }
+    </style>
+    <defs>
+      <marker id="pg-diagram-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path class="pg-diagram-arrowhead" d="M0,0 L10,5 L0,10 z"/>
+      </marker>
+    </defs>
+    <!-- artifacts group panel -->
+    <rect class="pg-diagram-panel" x="305" y="280" width="440" height="400" rx="34"/>
+    <text class="pg-diagram-panel-label" x="337" y="318">Artifacts</text>
+    <!-- connectors -->
+    <g class="pg-diagram-lines" marker-end="url(#pg-diagram-arrow)">
+      <path d="M130,806 L130,137 Q130,121 146,121 L364,121"/>
+      <path d="M510,159 L510,277"/>
+      <path d="M430,439 L430,163"/>
+      <path d="M210,806 L210,336 Q210,320 226,320 L301,320"/>
+      <path d="M485,455 L500,455 Q515,455 515,440 L515,388 Q515,372 531,372 L575,372"/>
+      <path d="M485,509 L500,509 Q515,509 515,524 L515,579 Q515,595 531,595 L575,595"/>
+      <path d="M820,806 L820,611 Q820,595 804,595 L730,595"/>
+      <path d="M705,850 L274,850"/>
+    </g>
+    <!-- verbs: haloed text knocks a gap into the line beneath -->
+    <g class="pg-diagram-verbs" text-anchor="middle">
+      <text x="130" y="476">instruct</text>
+      <text x="548" y="228">write</text>
+      <text x="430" y="228">give context</text>
+      <text x="210" y="696">review</text>
+      <text class="pg-diagram-verb-in-panel" x="515" y="419">verify</text>
+      <text class="pg-diagram-verb-in-panel" x="515" y="558">generate</text>
+      <text x="820" y="696">validate</text>
+      <text x="494" y="856">give feedback</text>
+    </g>
+    <!-- AI Agents -->
+    <g class="pg-diagram-people">
+      <rect x="365" y="71" width="210" height="88" rx="26"/>
+      <g class="pg-diagram-icon" transform="translate(387 97) scale(1.5)">
+        <rect x="4.5" y="8" width="15" height="10.5" rx="3.2"/>
+        <line x1="12" y1="3.4" x2="12" y2="8"/>
+        <circle class="pg-diagram-icon-dot" cx="12" cy="2.6" r="1.3"/>
+        <circle class="pg-diagram-icon-dot" cx="9.3" cy="13" r="1.25"/>
+        <circle class="pg-diagram-icon-dot" cx="14.7" cy="13" r="1.25"/>
+        <line x1="2.6" y1="12" x2="2.6" y2="14.8"/>
+        <line x1="21.4" y1="12" x2="21.4" y2="14.8"/>
+      </g>
+      <text x="435" y="124">AI Agents</text>
+    </g>
+    <!-- Developers -->
+    <g class="pg-diagram-people">
+      <rect x="60" y="806" width="210" height="88" rx="26"/>
+      <g class="pg-diagram-icon" transform="translate(72 832) scale(1.5)">
+        <rect x="4" y="2.5" width="16" height="10" rx="2"/>
+        <path class="pg-diagram-icon-cutout" d="M5 22v-1c0-2.9 3.1-4.6 7-4.6s7 1.7 7 4.6v1z"/>
+        <circle class="pg-diagram-icon-cutout" cx="12" cy="13.4" r="2.9"/>
+      </g>
+      <text x="120" y="859">Developers</text>
+    </g>
+    <!-- Domain Experts -->
+    <g class="pg-diagram-people">
+      <rect x="705" y="806" width="280" height="88" rx="26"/>
+      <g class="pg-diagram-icon" transform="translate(725 832) scale(1.5)">
+        <circle cx="9" cy="8.6" r="3"/>
+        <path d="M3.4 19c0-3.1 2.5-5.4 5.6-5.4s5.6 2.3 5.6 5.4"/>
+        <path d="M16.2 6.1a3 3 0 0 1 0 5.7"/>
+        <path d="M17.4 14c2.4.5 4.2 2.4 4.2 5"/>
+      </g>
+      <text x="773" y="859">Domain Experts</text>
+    </g>
+    <!-- Artifacts -->
+    <g class="pg-diagram-artifact" text-anchor="middle">
+      <rect x="315" y="439" width="170" height="86" rx="22"/>
+      <text x="400" y="475">Annotated</text>
+      <text x="400" y="499">Tests</text>
+      <rect x="575" y="327" width="150" height="86" rx="22"/>
+      <text class="pg-diagram-artifact-single" x="650" y="379">Code</text>
+      <rect x="575" y="552" width="150" height="86" rx="22"/>
+      <text class="pg-diagram-artifact-single" x="650" y="604">Report</text>
+    </g>
+  </svg>
+
+  <figcaption><a href="assets/pytest-given-diagram-full.svg">Open at full size</a></figcaption>
+</figure>
+
+<h3 id="glossary-and-domain-storytelling">Glossary and Domain Storytelling<a class="headerlink" href="#glossary-and-domain-storytelling" title="Permanent link">&para;</a></h3>
+<p>pytest-given goes beyond JGiven by tying tests to the domain itself. A <a href="guide/glossary/">glossary</a> defines the terms your team uses, and the report highlights them wherever a test mentions them. <a href="guide/domain-storytelling/">Domain Storytelling</a> adds the big picture: stories of how the domain works, with the report showing which scenarios cover each sentence of a story.</p>
+<h3 id="documents-that-stay-true">Documents that stay true<a class="headerlink" href="#documents-that-stay-true" title="Permanent link">&para;</a></h3>
+<p>A design spec or a README can <a href="guide/citations/">cite</a> scenarios, tags, stories and glossary terms as links into the report, each led by its current status. <code>pytest-given citations update</code> keeps the citations in line with the latest run. <code>pytest-given citations check</code> in CI fails when a cited scenario stops passing or disappears, so the document can't quietly claim what the code no longer does.</p>
+<h2 id="example-reports">Example reports<a class="headerlink" href="#example-reports" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong><a href="examples/coffeeshop.html" target="_blank">Coffeeshop</a></strong>: a tour of the core features.</li>
+<li><strong><a href="examples/hotel-booking.html" target="_blank">Hotel booking</a></strong>: a glossary and domain stories, with story coverage.</li>
+<li><strong><a href="examples/table-glossary.html" target="_blank">Table glossary</a></strong>: the same, with the glossary kept in a Markdown table.</li>
+<li><strong><a href="examples/paragraph-glossary.html" target="_blank">Paragraph glossary</a></strong>: the glossary kept as <code>**Term**:</code> paragraphs, with sections and avoided words.</li>
+<li><strong><a href="examples/self-report.html" target="_blank">Self-report</a></strong>: pytest-given's own test suite.</li>
+<li><strong><a href="examples/delta.html" target="_blank">Delta</a></strong>: the scenarios and glossary terms added, removed and changed between two versions of a hotel suite.</li>
+</ul>
+<p>The <a href="examples/">Examples</a> page links the test code behind each report.</p>
+<h2 id="development-and-license">Development and license<a class="headerlink" href="#development-and-license" title="Permanent link">&para;</a></h2>
+<p>See <a href="https://github.com/nwilbert/pytest-given/blob/main/AGENTS.md">AGENTS.md</a> for setup, quality gates, and conventions. pytest-given is <a href="https://github.com/nwilbert/pytest-given/blob/main/LICENSE.md">MIT</a> licensed. The bundled Alpine.js runtime is also MIT, with its notice in <a href="https://github.com/nwilbert/pytest-given/blob/main/THIRD-PARTY-LICENSES">THIRD-PARTY-LICENSES</a>.</p>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":".","features":["navigation.tabs","navigation.tabs.sticky","navigation.sections","toc.integrate","navigation.top","search.suggest","search.highlight","content.code.copy","content.action.edit"],"redirect":null,"search":"./assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
+    
+    
+      <script src="./assets/javascripts/bundle.9e76c64c.min.js"></script>
+      
+      
+        <script src="./javascripts/animation.js"></script>
+      
+    
+  </body>
+</html>
