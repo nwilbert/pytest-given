@@ -11,7 +11,7 @@ form `## [x.y.z] - YYYY-MM-DD`.
 
 <!-- --8<-- [start:site] -->
 
-## [0.7.0] - 2026-11-28
+## [0.7.0] - 2026-11-29
 
 The [self-report delta](https://nwilbert.github.io/pytest-given/latest/deltas/0.7.0.html) lists the scenarios and glossary terms this release added, removed or changed.
 
@@ -34,6 +34,7 @@ The [self-report delta](https://nwilbert.github.io/pytest-given/latest/deltas/0.
 - Parameter tables print a Boolean as `true` or `false`.
 - The HTML report's browser tab and the Markdown report's heading show only the report's title, without "pytest-given".
 - The HTML report's header shows the run's project, commit, tools by role and published URL on hover over its run time, as a delta's sides now do too.
+- The HTML report's Glossary tab labels a term without a kind Uncategorized instead of Kindless.
 - `pytest-given report` now removes the previous output when its input can't be read, as it already did when rendering failed.
 - The `pytest-given-authoring` and `pytest-given-reviewing` skills ask for attachment content that is the same on every run and for every step of a parameter table to hold for every row, and the reviewing skill asks for a rename-log entry for each renamed scenario.
 - The HTML report's parameter tables are visually tidied.
