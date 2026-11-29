@@ -164,7 +164,7 @@
    its own artwork rules) whose colours are these tokens, so it follows the brand
    and the colour scheme. One hue in two weights: actors (people and agents)
    tinted, artifacts solid. The README copy resolves the same tokens to literals
-   in noxfile.py's `diagram` session -- keep the two lists in step. */
+   in docs/diagram/build_diagram.py -- keep the two lists in step. */
 :root > * {
   --pg-diagram-bg: var(--md-default-bg-color);
   --pg-diagram-line: var(--md-default-fg-color--light);
