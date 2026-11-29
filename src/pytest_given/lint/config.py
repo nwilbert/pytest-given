@@ -8,9 +8,9 @@ from fnmatch import fnmatchcase
 from ..model import PytestGivenError
 from .catalog import (
     DEFAULTS,
-    LEVELS,
+    SEVERITIES,
     STALE_IGNORE,
-    Level,
+    FindingSeverity,
     LintFinding,
     RawLintFinding,
     RuleId,
@@ -36,17 +36,17 @@ class IgnoreEntry:
 class LintConfig:
     """The two ini options, parsed, and the rule severities they resolve to."""
 
-    levels: dict[RuleId, Level]
+    severities: dict[RuleId, Severity]
     ignores: list[IgnoreEntry]
 
     @property
-    def effective(self) -> dict[RuleId, Level]:
-        """Every known rule's level, configured overrides over the defaults."""
-        return DEFAULTS | self.levels
+    def effective(self) -> dict[RuleId, Severity]:
+        """Every known rule's severity, configured overrides over the defaults."""
+        return DEFAULTS | self.severities
 
     @property
     def enabled(self) -> frozenset[RuleId]:
-        """The rules whose effective level is not ``off``.
+        """The rules whose effective severity is not ``off``.
 
         Handed to the rule runners so a disabled rule does not run at all,
         which is what the spec means by ``off``. Resolving severities
@@ -55,39 +55,39 @@ class LintConfig:
         computes one in a normal run.
         """
         return frozenset(
-            rule for rule, level in self.effective.items() if level != 'off'
+            rule for rule, severity in self.effective.items() if severity != 'off'
         )
 
 
 def parse_lint_config(rule_lines: list[str], ignore_lines: list[str]) -> LintConfig:
     return LintConfig(
-        levels=parse_rule_levels(rule_lines),
+        severities=parse_rule_severities(rule_lines),
         ignores=parse_ignore_entries(ignore_lines),
     )
 
 
-def parse_rule_levels(lines: list[str]) -> dict[RuleId, Level]:
-    levels: dict[RuleId, Level] = {}
+def parse_rule_severities(lines: list[str]) -> dict[RuleId, Severity]:
+    severities: dict[RuleId, Severity] = {}
     for line in lines:
-        rule_part, sep, level_part = line.partition('=')
+        rule_part, sep, severity_part = line.partition('=')
         if not sep:
             raise PytestGivenError(
-                f'invalid given_lint_rules entry {line!r}; expected rule-id=level.'
+                f'invalid given_lint_rules entry {line!r}; expected rule-id=severity.'
             )
         rule = RuleId(rule_part.strip())
-        level = level_part.strip()
+        severity = severity_part.strip()
         if rule not in DEFAULTS:
             raise PytestGivenError(
                 f'unknown rule {rule!r} in given_lint_rules '
                 f'(known: {", ".join(sorted(DEFAULTS))}).'
             )
-        if level not in LEVELS:
+        if severity not in SEVERITIES:
             raise PytestGivenError(
-                f'unknown level {level!r} for rule {rule!r} in given_lint_rules; '
-                f'expected one of {", ".join(LEVELS)}.'
+                f'unknown severity {severity!r} for rule {rule!r} in given_lint_rules; '
+                f'expected one of {", ".join(SEVERITIES)}.'
             )
-        levels[rule] = level
-    return levels
+        severities[rule] = severity
+    return severities
 
 
 def parse_ignore_entries(lines: list[str]) -> list[IgnoreEntry]:
@@ -137,8 +137,8 @@ def apply_config(
     used: set[int] = set()
     kept: list[LintFinding] = []
     for raw in findings:
-        level = effective[raw.rule]
-        if level == 'off':
+        severity = effective[raw.rule]
+        if severity == 'off':
             continue
         suppressed = False
         for i, entry in enumerate(config.ignores):
@@ -148,7 +148,7 @@ def apply_config(
                 used.add(i)
                 suppressed = True
         if not suppressed:
-            kept.append(_resolved(raw, level))
+            kept.append(_resolved(raw, severity))
     kept.sort(key=_report_order)
     kept.extend(
         LintFinding(
@@ -172,8 +172,8 @@ def _matches(subject: str, pattern: str) -> bool:
     return fnmatchcase(subject, literal)
 
 
-def _resolved(raw: RawLintFinding, level: Severity) -> LintFinding:
-    return LintFinding(**vars(raw), severity=level)
+def _resolved(raw: RawLintFinding, severity: FindingSeverity) -> LintFinding:
+    return LintFinding(**vars(raw), severity=severity)
 
 
 def _report_order(finding: LintFinding) -> tuple[int, str, int, str, str]:

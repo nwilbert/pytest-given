@@ -1,13 +1,13 @@
 """Unit tests for the lint findings' terminal presentation (`lint/summary.py`)."""
 
 from pytest_given.lint import LintFinding, error_count, summary_rows, summary_title
-from pytest_given.lint.catalog import RuleId, Severity
+from pytest_given.lint.catalog import FindingSeverity, RuleId
 from pytest_given.model import SourceLocation
 
 
 def _finding(
     rule: str = 'empty-step',
-    severity: Severity = 'error',
+    severity: FindingSeverity = 'error',
     subject: str = 'tests/t.py::test_a',
     message: str = 'has no code',
     location: SourceLocation | None = None,

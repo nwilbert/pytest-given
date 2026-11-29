@@ -166,7 +166,7 @@ def pytest_addoption(parser: pytest.Parser) -> None:
         'given_lint_rules',
         type='linelist',
         default=[],
-        help='Per-rule severity overrides: rule-id=level (off | warn | error).',
+        help='Per-rule severity overrides: rule-id=severity (off | warn | error).',
     )
     parser.addini(
         'given_lint_ignore',

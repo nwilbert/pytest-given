@@ -11,7 +11,7 @@ from pytest_given.lint.catalog import DEFAULTS, RawLintFinding, RuleId
 from pytest_given.lint.config import (
     apply_config,
     parse_ignore_entries,
-    parse_rule_levels,
+    parse_rule_severities,
 )
 from pytest_given.lint.runner import RULE_SURFACE
 from pytest_given.model import PytestGivenError, SourceLocation
@@ -32,39 +32,39 @@ def _finding(
 
 
 def _config(
-    levels: dict[RuleId, str] | None = None, ignores: list[str] | None = None
+    severities: dict[RuleId, str] | None = None, ignores: list[str] | None = None
 ) -> LintConfig:
     return LintConfig(
-        levels=parse_rule_levels(
-            [f'{rule}={level}' for rule, level in (levels or {}).items()]
+        severities=parse_rule_severities(
+            [f'{rule}={severity}' for rule, severity in (severities or {}).items()]
         ),
         ignores=parse_ignore_entries(ignores or []),
     )
 
 
-# --- rule-level overrides (given_lint_rules) ---
+# --- rule-severity overrides (given_lint_rules) ---
 
 
-def test_parse_rule_levels_reads_overrides() -> None:
-    assert parse_rule_levels(['empty-step=warn', 'then-without-check=off']) == {
+def test_parse_rule_severities_reads_overrides() -> None:
+    assert parse_rule_severities(['empty-step=warn', 'then-without-check=off']) == {
         RuleId('empty-step'): 'warn',
         RuleId('then-without-check'): 'off',
     }
 
 
-def test_parse_rule_levels_rejects_unknown_rule() -> None:
+def test_parse_rule_severities_rejects_unknown_rule() -> None:
     with pytest.raises(PytestGivenError, match='bogus-rule'):
-        parse_rule_levels(['bogus-rule=warn'])
+        parse_rule_severities(['bogus-rule=warn'])
 
 
-def test_parse_rule_levels_rejects_unknown_level() -> None:
+def test_parse_rule_severities_rejects_unknown_severity() -> None:
     with pytest.raises(PytestGivenError, match='loud'):
-        parse_rule_levels(['empty-step=loud'])
+        parse_rule_severities(['empty-step=loud'])
 
 
-def test_parse_rule_levels_rejects_entry_without_equals() -> None:
-    with pytest.raises(PytestGivenError, match='rule-id=level'):
-        parse_rule_levels(['empty-step warn'])
+def test_parse_rule_severities_rejects_entry_without_equals() -> None:
+    with pytest.raises(PytestGivenError, match='rule-id=severity'):
+        parse_rule_severities(['empty-step warn'])
 
 
 # --- ignore entries (given_lint_ignore) ---
@@ -234,7 +234,7 @@ def test_the_documented_rule_tables_match_the_catalog() -> None:
             )
         )
         assert rows, f'no rule table found in {doc.name}'
-        assert rows == {str(rule): level for rule, level in DEFAULTS.items()}, (
+        assert rows == {str(rule): severity for rule, severity in DEFAULTS.items()}, (
             f'{doc.name} rule table is out of sync with lint.DEFAULTS'
         )
 

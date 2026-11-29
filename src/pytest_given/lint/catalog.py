@@ -10,8 +10,8 @@ from typing import Literal, NewType
 
 from ..model import SourceLocation
 
-type Level = Literal['off', 'warn', 'error']
-type Severity = Literal['warn', 'error']
+type Severity = Literal['off', 'warn', 'error']
+type FindingSeverity = Literal['warn', 'error']
 
 RuleId = NewType('RuleId', str)
 
@@ -31,9 +31,9 @@ AVOIDED_WORD = RuleId('avoided-word')
 # error, never configurable or ignorable — so it is absent from DEFAULTS.
 STALE_IGNORE = RuleId('stale-ignore')
 
-LEVELS: tuple[Level, ...] = ('off', 'warn', 'error')
+SEVERITIES: tuple[Severity, ...] = ('off', 'warn', 'error')
 
-DEFAULTS: dict[RuleId, Level] = {
+DEFAULTS: dict[RuleId, Severity] = {
     MISSING_PHASE: 'warn',
     EMPTY_STEP: 'error',
     THEN_WITHOUT_CHECK: 'error',
@@ -68,4 +68,4 @@ class LintFinding(RawLintFinding):
     on the way through `_resolved`.
     """
 
-    severity: Severity
+    severity: FindingSeverity

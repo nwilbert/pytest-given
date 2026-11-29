@@ -46,7 +46,7 @@ def fake_config() -> Any:
 def _given_config() -> state.GivenConfig:
     """The resolved options a default run leaves in the stash."""
     return state.GivenConfig(
-        lint=LintConfig(levels={}, ignores=[]),
+        lint=LintConfig(severities={}, ignores=[]),
         lint_enabled=False,
         sinks=SinkConfig(),
         title=None,

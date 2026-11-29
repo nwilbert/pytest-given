@@ -72,10 +72,10 @@ This glossary covers pytest-given's own bounded context. The terminology a *user
 
 | Term | Meaning |
 |---|---|
-| Narration lint | The `--given-lint` pass that checks recorded scenarios against the **Lint rule** catalog. It enforces the structural subset of the narration conventions — it cannot check whether a **Step**'s text is semantically true. |
-| Lint rule | One named check, carrying a surface and a default **Severity**. A `runtime` rule reads the recorded scenarios; an `ast` rule parses the step bodies' source. |
-| Lint finding | One **Lint rule** firing on one subject: the rule id, the **Severity** it fired at, the subject, a **Source link** location and a message naming the offender. |
-| Severity | A **Lint rule**'s level — `off`, `warn` or `error`. Only `error` fails the run, `warn` reports in the terminal summary, and an `off` rule is not evaluated at all. |
+| Narration lint | The `--given-lint` pass that checks the recorded scenarios and the glossary against the **Lint rule** catalog. It enforces the structural subset of the narration conventions — it cannot check whether a **Step**'s text is semantically true. |
+| Lint rule | One named check, carrying a default **Severity**. |
+| Lint finding | One **Lint rule** firing on one subject: the rule id, the **Severity** it fired at, the subject, a file and line, and a message naming the offender. |
+| Severity | A **Lint rule**'s setting — `off`, `warn` or `error`. Only `error` fails the run, `warn` reports in the terminal summary, and an `off` rule is not evaluated at all, so a **Lint finding** fires at `warn` or `error`. |
 
 ## Delta report
 
