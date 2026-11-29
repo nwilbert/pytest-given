@@ -1,8 +1,8 @@
-import base64
 import json
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import tomllib
 import webbrowser
@@ -36,8 +36,10 @@ code_paths = [
     'noxfile.py',
     'conftest.py',
     'docs/animation',
+    'docs/diagram',
+    'tools',
 ]
-mypy_paths = ['src', 'noxfile.py']
+mypy_paths = ['src', 'noxfile.py', 'docs/diagram', 'tools']
 
 nox.options.default_venv_backend = 'uv'
 nox.options.reuse_existing_virtualenvs = True
@@ -705,12 +707,7 @@ def _build_docs(session: nox.Session, docs_version: str) -> None:
         shutil.copyfile(source, target)
         session.log(f'staged {source} -> {target}')
     # The site has a theme switch, so its full-size view follows the colour scheme.
-    _DIAGRAM_FULL_SIZE.write_text(
-        _standalone_diagram(_DIAGRAM_TOKENS_LIGHT, _DIAGRAM_TOKENS_DARK),
-        encoding='utf-8',
-        newline='\n',
-    )
-    session.log(f'wrote {_DIAGRAM_FULL_SIZE}')
+    session.run('python', 'docs/diagram/build_diagram.py', 'full-size')
     for slug in _EXAMPLE_REPORTS:
         session.run(
             'pytest-given',
@@ -747,54 +744,15 @@ def docs_build(session: nox.Session) -> None:
     _build_docs(session, 'dev')
 
 
-_DIAGRAM_SOURCE = _DOCS_SITE / 'assets' / 'pytest-given-diagram.svg'
-_DIAGRAM_FONT = _REPORT_FONTS / 'source-sans-3-latin-wght-normal.woff2'
-# The README shows the light copy (the path the released READMEs on PyPI link)
-# and, through a <picture> <source>, the dark one. PyPI strips <source>, and its
-# page stays light whatever the reader's colour scheme.
-_DIAGRAM_README_LIGHT = Path('docs/pytest-given-diagram.svg')
-_DIAGRAM_README_DARK = Path('docs/pytest-given-diagram-dark.svg')
-_DIAGRAM_FULL_SIZE = _DOCS_SITE / 'assets' / 'pytest-given-diagram-full.svg'
 _ANIMATION_SOURCE = _DOCS_SITE / 'assets' / 'pytest-given-animation.svg'
-
-# The site defines these tokens from the theme's variables (stylesheets/extra.css);
-# the standalone copies have no theme, so they carry the resolved values. Keep in
-# step with extra.css.
-_DIAGRAM_TOKENS_LIGHT = {
-    'bg': '#fff',
-    'line': 'rgba(0, 0, 0, 0.55)',
-    'panel': '#f5f5f5',
-    'panel-edge': 'rgba(0, 0, 0, 0.32)',
-    'people-fill': '#ead9f2',
-    'people-ink': '#3f1d4e',
-    'artifact-fill': '#5b2c6f',
-    'artifact-ink': '#fff',
-}
-_DIAGRAM_TOKENS_DARK = {
-    'bg': '#0b0c0f',
-    'line': 'hsla(225, 15%, 90%, 0.56)',
-    'panel': 'hsla(225, 20%, 10%, 1)',
-    'panel-edge': 'hsla(225, 15%, 90%, 0.32)',
-    'people-fill': '#352e3c',
-    'people-ink': '#e4d3ec',
-    'artifact-fill': '#c9a6dc',
-    'artifact-ink': '#0b0c0f',
-}
 
 
 @nox.session(venv_backend='none')
 def diagram(session: nox.Session) -> None:
     """Derive the README's light and dark diagrams from the site's inline SVG.
-
-    Rerun after editing the source SVG or the token lists above, and commit the
-    result.
-    """
-    for path, tokens in (
-        (_DIAGRAM_README_LIGHT, _DIAGRAM_TOKENS_LIGHT),
-        (_DIAGRAM_README_DARK, _DIAGRAM_TOKENS_DARK),
-    ):
-        path.write_text(_standalone_diagram(tokens), encoding='utf-8', newline='\n')
-        session.log(f'wrote {path}')
+    Rerun after editing the source SVG or the tokens in docs/diagram/, and
+    commit the result."""
+    session.run(sys.executable, 'docs/diagram/build_diagram.py', 'readme')
 
 
 @nox.session
@@ -803,73 +761,6 @@ def animation(session: nox.Session) -> None:
     and commit the SVG."""
     _sync(session, 'animation')
     session.run('python', 'docs/animation/build_animation.py', str(_ANIMATION_SOURCE))
-
-
-def _embedded_font_face(family: str, font: Path) -> str:
-    data = base64.b64encode(font.read_bytes()).decode('ascii')
-    return (
-        '    @font-face {\n'
-        f'      font-family: "{family}";\n'
-        '      font-weight: 200 900;\n'
-        f'      src: url("data:font/woff2;base64,{data}") format("woff2");\n'
-        '    }\n'
-    )
-
-
-def _standalone_diagram(
-    tokens: dict[str, str], dark_tokens: dict[str, str] | None = None
-) -> str:
-    """The site's SVG made standalone, with `dark_tokens` under prefers-color-scheme.
-
-    On the site the SVG is inlined, so page CSS supplies the font and the colour
-    tokens; an SVG shown as an image gets neither, so this embeds the Source Sans 3
-    subset the site already ships and resolves the tokens. A pure text transform:
-    same inputs, same bytes.
-    """
-    source = _DIAGRAM_SOURCE.read_text(encoding='utf-8')
-    dark_query = (
-        ''
-        if dark_tokens is None
-        else '    @media (prefers-color-scheme: dark) {\n'
-        '      svg {\n' + _token_block(dark_tokens, '      ') + '      }\n'
-        '    }\n'
-    )
-    standalone_style = (
-        '  <style>\n'
-        + _embedded_font_face('Source Sans 3', _DIAGRAM_FONT)
-        + '    svg {\n'
-        '      font-family: "Source Sans 3", system-ui, sans-serif;\n'
-        + _token_block(tokens, '    ')
-        + '    }\n'
-        + dark_query
-        + '  </style>\n'
-    )
-    header = (
-        '<!-- Generated by `nox -s diagram` from '
-        'docs/site/assets/pytest-given-diagram.svg; edit that file, not this one. -->\n'
-    )
-    open_tag_end = source.index('>\n') + 2
-    artwork_style_end = '  </style>\n'
-    assert source.count(artwork_style_end) == 1
-    return (
-        header
-        + source[:open_tag_end].replace(
-            '<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1
-        )
-        + standalone_style
-        + source[open_tag_end:].replace(
-            artwork_style_end,
-            # Own background, so the label halos always match what they sit on.
-            artwork_style_end
-            + '  <rect width="1000" height="1000" fill="var(--pg-diagram-bg)"/>\n',
-        )
-    )
-
-
-def _token_block(tokens: dict[str, str], indent: str) -> str:
-    return ''.join(
-        f'{indent}  --pg-diagram-{name}: {value};\n' for name, value in tokens.items()
-    )
 
 
 @nox.session
@@ -968,36 +859,7 @@ def schemas(session: nox.Session) -> None:
     `-- --same-contract` says the new schema accepts the same JSON.
     """
     _sync(session, include_project=True)
-    session.run('python', '-c', _WRITE_SCHEMAS, *session.posargs)
-
-
-_WRITE_SCHEMAS = """
-import json
-import sys
-from pathlib import Path
-
-from pytest_given import model
-from pytest_given.delta.document import DeltaDocument
-from pytest_given.delta.schema import DELTA_SCHEMA_VERSION
-from pytest_given.model.documents import ReportDocument, json_schema
-
-for kind, version, schema in [
-    ('report', model.REPORT_SCHEMA_VERSION, json_schema(ReportDocument)),
-    ('delta', DELTA_SCHEMA_VERSION, json_schema(DeltaDocument)),
-]:
-    path = Path('docs/site/schemas') / model.schema_file_name(kind, version)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    text = json.dumps(schema, indent=2) + '\\n'
-    if path.exists() and path.read_text(encoding='utf-8') == text:
-        continue
-    if path.exists() and '--same-contract' not in sys.argv[1:]:
-        sys.exit(
-            f'{path.as_posix()} would change: bump the {kind} schema version, or '
-            'rerun with `-- --same-contract` if the schema accepts the same JSON.'
-        )
-    path.write_text(text, encoding='utf-8', newline='\\n')
-    print(f'wrote {path.as_posix()}')
-"""
+    session.run('python', 'tools/write_schemas.py', *session.posargs)
 
 
 @nox.session
