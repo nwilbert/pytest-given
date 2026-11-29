@@ -11,6 +11,8 @@ form `## [x.y.z] - YYYY-MM-DD`.
 
 <!-- --8<-- [start:site] -->
 
+## [Unreleased]
+
 ## [0.7.0] - 2026-11-29
 
 The [self-report delta](https://nwilbert.github.io/pytest-given/latest/deltas/0.7.0.html) lists the scenarios and glossary terms this release added, removed or changed.
