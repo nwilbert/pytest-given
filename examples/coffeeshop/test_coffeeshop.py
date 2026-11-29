@@ -277,6 +277,20 @@ def test_failing(machine):
         assert machine['coffees'] == 20
 
 
+@pytest.fixture
+@given('a grinder connected to the machine')
+def grinder():
+    raise ConnectionError('the grinder does not respond')
+
+
+@scenario('Error rendering (fixture setup raises)')
+def test_setup_error(machine, grinder):
+    with when('I grind beans for a coffee'):
+        grinder['grinds'] += 1
+    with then('the grinder has ground once'):
+        assert grinder['grinds'] == 1
+
+
 @scenario('Skipped scenario rendering')
 @pytest.mark.skip(reason='demonstrates skipped status')
 def test_skipped(machine):

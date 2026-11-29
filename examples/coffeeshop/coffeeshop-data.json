@@ -2,7 +2,7 @@
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json",
   "metadata": {
     "project": "pytest-given",
-    "timestamp": "2026-11-28T12:20:04.375132+00:00",
+    "timestamp": "2026-11-29T10:24:12.513447+00:00",
     "tools": [
       {
         "role": "language",
@@ -20,7 +20,7 @@
         "version": "0.7.0"
       }
     ],
-    "commit_sha": "ed9f4ee440d3eb32e90ae58235ebb308bf6d5cbf",
+    "commit_sha": "34ad9ab26a23d78d44423a215774e1c30a627a6a",
     "title": "Coffee Shop Example",
     "report_url": "https://nwilbert.github.io/pytest-given/dev/examples/coffeeshop.html",
     "kind": "report",
@@ -244,7 +244,7 @@
         "pricing"
       ],
       "status": "xfailed",
-      "duration_ms": 102,
+      "duration_ms": 93,
       "steps": [
         {
           "phase": "given",
@@ -1661,7 +1661,7 @@
       "slug": "coffeeshop/failing",
       "tags": [],
       "status": "failed",
-      "duration_ms": 39,
+      "duration_ms": 38,
       "steps": [
         {
           "phase": "given",
@@ -1795,6 +1795,229 @@
       "pins": null
     },
     {
+      "id": "examples/coffeeshop/test_coffeeshop.py::test_setup_error",
+      "narration": {
+        "text": "Error rendering (fixture setup raises)",
+        "parts": []
+      },
+      "suite": [
+        "test_coffeeshop"
+      ],
+      "case_identity": null,
+      "slug": "coffeeshop/setup_error",
+      "tags": [],
+      "status": "error",
+      "duration_ms": 59,
+      "steps": [
+        {
+          "phase": "given",
+          "narration": {
+            "text": "a coffee machine with 10 coffees",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": "machine"
+        },
+        {
+          "phase": "given",
+          "narration": {
+            "text": "a grinder connected to the machine",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": "grinder"
+        }
+      ],
+      "parameters": null,
+      "error": {
+        "message": "the grinder does not respond",
+        "frames": [
+          {
+            "path": "site-packages/_pytest/runner.py",
+            "line": 361,
+            "func": "from_call",
+            "code": "    result: TResult | None = func()\n                             ^^^^^^",
+            "is_internal": true
+          },
+          {
+            "path": "site-packages/_pytest/runner.py",
+            "line": 250,
+            "func": "<lambda>",
+            "code": "    lambda: runtest_hook(item=item, **kwds),\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+            "is_internal": true
+          },
+          {
+            "path": "site-packages/pluggy/_caller.py",
+            "line": 197,
+            "func": "__call__",
+            "code": "    return self._hookexec(",
+            "is_internal": true
+          },
+          {
+            "path": "site-packages/pluggy/_manager.py",
+            "line": 183,
+            "func": "_hookexec",
+            "code": "    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+            "is_internal": true
+          },
+          {
+            "path": "site-packages/pluggy/_execution.py",
+            "line": 64,
+            "func": "run_old_style_hookwrapper",
+            "code": "    return result.get_result()\n           ^^^^^^^^^^^^^^^^^^^",
+            "is_internal": true
+          },
+          {
+            "path": "site-packages/pluggy/_execution.py",
+            "line": 49,
+            "func": "run_old_style_hookwrapper",
+            "code": "    res = yield\n          ^^^^^",
+            "is_internal": true
+          },
+          {
+            "path": "site-packages/_pytest/logging.py",
+            "line": 871,
+            "func": "pytest_runtest_setup",
+            "code": "    yield",
+            "is_internal": true
+          },
+          {
+            "path": "site-packages/_pytest/capture.py",
+            "line": 901,
+            "func": "pytest_runtest_setup",
+            "code": "    return (yield)\n            ^^^^^",
+            "is_internal": true
+          },
+          {
+            "path": "site-packages/_pytest/runner.py",
+            "line": 170,
+            "func": "pytest_runtest_setup",
+            "code": "    item.session._setupstate.setup(item)",
+            "is_internal": true
+          },
+          {
+            "path": "site-packages/_pytest/runner.py",
+            "line": 536,
+            "func": "setup",
+            "code": "    col.setup()",
+            "is_internal": true
+          },
+          {
+            "path": "site-packages/_pytest/python.py",
+            "line": 1801,
+            "func": "setup",
+            "code": "    self._request._fillfixtures()",
+            "is_internal": true
+          },
+          {
+            "path": "site-packages/_pytest/fixtures.py",
+            "line": 877,
+            "func": "_fillfixtures",
+            "code": "    item.funcargs[argname] = self.getfixturevalue(argname)\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+            "is_internal": true
+          },
+          {
+            "path": "site-packages/_pytest/fixtures.py",
+            "line": 701,
+            "func": "getfixturevalue",
+            "code": "    fixturedef = self._get_active_fixturedef(argname)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+            "is_internal": true
+          },
+          {
+            "path": "site-packages/_pytest/fixtures.py",
+            "line": 797,
+            "func": "_get_active_fixturedef",
+            "code": "    fixturedef.execute(request=subrequest)",
+            "is_internal": true
+          },
+          {
+            "path": "site-packages/_pytest/fixtures.py",
+            "line": 1301,
+            "func": "execute",
+            "code": "    result: FixtureValue = ihook.pytest_fixture_setup(",
+            "is_internal": true
+          },
+          {
+            "path": "site-packages/pluggy/_caller.py",
+            "line": 197,
+            "func": "__call__",
+            "code": "    return self._hookexec(",
+            "is_internal": true
+          },
+          {
+            "path": "site-packages/pluggy/_manager.py",
+            "line": 183,
+            "func": "_hookexec",
+            "code": "    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+            "is_internal": true
+          },
+          {
+            "path": "site-packages/pluggy/_execution.py",
+            "line": 64,
+            "func": "run_old_style_hookwrapper",
+            "code": "    return result.get_result()\n           ^^^^^^^^^^^^^^^^^^^",
+            "is_internal": true
+          },
+          {
+            "path": "site-packages/pluggy/_execution.py",
+            "line": 49,
+            "func": "run_old_style_hookwrapper",
+            "code": "    res = yield\n          ^^^^^",
+            "is_internal": true
+          },
+          {
+            "path": "site-packages/_pytest/setuponly.py",
+            "line": 36,
+            "func": "pytest_fixture_setup",
+            "code": "    return (yield)\n            ^^^^^",
+            "is_internal": true
+          },
+          {
+            "path": "site-packages/_pytest/fixtures.py",
+            "line": 1407,
+            "func": "pytest_fixture_setup",
+            "code": "    result = call_fixture_func(fixturefunc, request, kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+            "is_internal": true
+          },
+          {
+            "path": "site-packages/_pytest/fixtures.py",
+            "line": 1074,
+            "func": "call_fixture_func",
+            "code": "    fixture_result = fixturefunc(**kwargs)\n                     ^^^^^^^^^^^^^^^^^^^^^",
+            "is_internal": true
+          },
+          {
+            "path": "src/pytest_given/capture/steps.py",
+            "line": 245,
+            "func": "wrapper",
+            "code": "    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^",
+            "is_internal": true
+          },
+          {
+            "path": "examples/coffeeshop/test_coffeeshop.py",
+            "line": 283,
+            "func": "grinder",
+            "code": "    raise ConnectionError('the grinder does not respond')",
+            "is_internal": false
+          }
+        ],
+        "error_tail": "E   ConnectionError: the grinder does not respond",
+        "causes": [],
+        "further": []
+      },
+      "reason": null,
+      "source": {
+        "relpath": "examples/coffeeshop/test_coffeeshop.py",
+        "line": 286
+      },
+      "story_ids": [],
+      "pins": null
+    },
+    {
       "id": "examples/coffeeshop/test_coffeeshop.py::test_skipped",
       "narration": {
         "text": "Skipped scenario rendering",
@@ -1814,7 +2037,7 @@
       "reason": "demonstrates skipped status",
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 280
+        "line": 294
       },
       "story_ids": [],
       "pins": null
@@ -1834,7 +2057,7 @@
         "loyalty"
       ],
       "status": "xfailed",
-      "duration_ms": 39,
+      "duration_ms": 40,
       "steps": [
         {
           "phase": "given",
@@ -1960,14 +2183,14 @@
           },
           {
             "path": "examples/coffeeshop/test_coffeeshop.py",
-            "line": 297,
+            "line": 311,
             "func": "test_loyalty_card_free_coffee",
             "code": "    price_paid = pay_with_loyalty_card(machine, card)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
             "is_internal": false
           },
           {
             "path": "examples/coffeeshop/test_coffeeshop.py",
-            "line": 288,
+            "line": 302,
             "func": "pay_with_loyalty_card",
             "code": "    raise NotImplementedError('the machine does not read loyalty cards yet')",
             "is_internal": false
@@ -1980,7 +2203,7 @@
       "reason": "loyalty cards not implemented yet",
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 291
+        "line": 305
       },
       "story_ids": [],
       "pins": null
@@ -2037,7 +2260,7 @@
       "reason": null,
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 302
+        "line": 316
       },
       "story_ids": [],
       "pins": null

@@ -211,6 +211,15 @@
 > assert 10 == 20
 > test_coffeeshop.py:277 in test_failing
 
+## ⚠ Error rendering (fixture setup raises) · error
+`examples/coffeeshop/test_coffeeshop.py::test_setup_error`
+
+- **given** a coffee machine with 10 coffees
+- **given** a grinder connected to the machine
+
+> the grinder does not respond
+> test_coffeeshop.py:283 in grinder
+
 ## ○ Skipped scenario rendering · skipped
 `examples/coffeeshop/test_coffeeshop.py::test_skipped` — reason: demonstrates skipped status
 
@@ -223,7 +232,7 @@
 - **when** I buy a coffee with the card
 
 > the machine does not read loyalty cards yet
-> test_coffeeshop.py:288 in pay_with_loyalty_card
+> test_coffeeshop.py:302 in pay_with_loyalty_card
 
 ## ○ All cases skipped · skipped
 `examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped` — reason: awaiting fixture

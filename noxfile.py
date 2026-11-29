@@ -529,7 +529,8 @@ def _regenerate_examples(session: nox.Session) -> None:
     _regenerate_delta_example(session)
     session.log(
         'Note: coffeeshop and hotel-booking have intentional failures for failure '
-        'rendering (coffeeshop: test_failing; hotel-booking: gift-card decline case). '
+        'rendering (coffeeshop: test_failing, plus test_setup_error for the error '
+        'status; hotel-booking: gift-card decline case). '
         'coffeeshop uses --given-all-frames to demonstrate the internal-frames '
         'toggle; hotel-booking uses the default filter. '
         'table-glossary has no intentional failures.'
