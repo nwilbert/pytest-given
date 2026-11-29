@@ -97,7 +97,7 @@
   --term-actor-ink: #8a4310;    --term-actor-line: #cf763c;
   --term-object-ink: #0f6e64;   --term-object-line: #4ca095;
   --term-activity-ink: #5f2d9a; --term-activity-line: #906fc5;
-  --term-kindless-ink: #545962; --term-kindless-line: #8c9099;
+  --term-uncategorized-ink: #545962; --term-uncategorized-line: #8c9099;
 
   
 
@@ -153,7 +153,7 @@
   --term-actor-ink: #f5b47a;    --term-actor-line: #cb773e;
   --term-object-ink: #7fded0;   --term-object-line: #53a397;
   --term-activity-ink: #cbb5f7; --term-activity-line: #917dbd;
-  --term-kindless-ink: #b8b2c2; --term-kindless-line: #7f798a;
+  --term-uncategorized-ink: #b8b2c2; --term-uncategorized-line: #7f798a;
 
   --added-ink: #7ad7a0;   --added-line: #4fae7c;   --added-tint: #1f3329;   --added-tint-strong: #2d5641;
   --removed-ink: #f4968d; --removed-line: #d8675d; --removed-tint: #3b2228; --removed-tint-strong: #66303a;
@@ -1188,7 +1188,7 @@ span.param-highlight {
 .term-ref-actor { --kind-line: var(--term-actor-line); --kind-ink: var(--term-actor-ink); }
 .term-ref-object { --kind-line: var(--term-object-line); --kind-ink: var(--term-object-ink); }
 .term-ref-activity { --kind-line: var(--term-activity-line); --kind-ink: var(--term-activity-ink); }
-.term-ref-unknown { --kind-line: var(--term-kindless-line); --kind-ink: var(--term-kindless-ink); }
+.term-ref-unknown { --kind-line: var(--term-uncategorized-line); --kind-ink: var(--term-uncategorized-ink); }
 .term-ref--link { cursor: pointer; }
 
 
@@ -1634,7 +1634,7 @@ span.param-highlight {
 .kind-actor { --kind-line: var(--term-actor-line); --kind-ink: var(--term-actor-ink); }
 .kind-object { --kind-line: var(--term-object-line); --kind-ink: var(--term-object-ink); }
 .kind-activity { --kind-line: var(--term-activity-line); --kind-ink: var(--term-activity-ink); }
-.kind-kindless { --kind-line: var(--term-kindless-line); --kind-ink: var(--term-kindless-ink); }
+.kind-uncategorized { --kind-line: var(--term-uncategorized-line); --kind-ink: var(--term-uncategorized-ink); }
 
 
 .glossary-empty {
@@ -1959,9 +1959,9 @@ body.delta {
   --color-xfailed-tint: var(--bg-page);
   
   --bg-traceback: var(--bg-page);
-  --term-actor-ink: var(--term-kindless-ink);       --term-actor-line: var(--term-kindless-line);
-  --term-object-ink: var(--term-kindless-ink);      --term-object-line: var(--term-kindless-line);
-  --term-activity-ink: var(--term-kindless-ink);    --term-activity-line: var(--term-kindless-line);
+  --term-actor-ink: var(--term-uncategorized-ink);       --term-actor-line: var(--term-uncategorized-line);
+  --term-object-ink: var(--term-uncategorized-ink);      --term-object-line: var(--term-uncategorized-line);
+  --term-activity-ink: var(--term-uncategorized-ink);    --term-activity-line: var(--term-uncategorized-line);
   
   --delta-hatch: repeating-linear-gradient(135deg, var(--border) 0 1px, var(--bg-page) 1px 6px);
 }
@@ -3973,7 +3973,7 @@ function reportApp() {
 
   const termRows = data.term_rows || glossaryTerms.map(t => ({
     key: t.id,
-    kind: t.kind || 'kindless',
+    kind: t.kind || 'uncategorized',
     section: t.section_key,
     defined: t.definition !== null && t.definition !== undefined,
     search: [t.canonical, ...t.avoid].join('\n').toLowerCase(),
@@ -4001,7 +4001,7 @@ function reportApp() {
     themeChoice: theme.choice,
     selectedStory: storyIds[0] || null,
     glossarySearch: '',
-    glossaryKindFilter: { actor: true, object: true, activity: true, kindless: true },
+    glossaryKindFilter: { actor: true, object: true, activity: true, uncategorized: true },
     glossaryDefinitionFilter: 'all',
 
 
@@ -4147,7 +4147,7 @@ function reportApp() {
       if (this.glossaryGrouping === 'section') {
         return [...counts.section.keys()].some(key => this.sectionShown(key));
       }
-      return ['actor', 'object', 'activity', 'kindless']
+      return ['actor', 'object', 'activity', 'uncategorized']
         .some(k => this.glossaryKindFilter[k] && counts.kind[k] > 0);
     },
     sectionShown(key) {
@@ -4503,7 +4503,7 @@ function reportApp() {
     _resetTermFilters() {
       this.glossarySearch = '';
       this.glossaryDefinitionFilter = 'all';
-      this.glossaryKindFilter = { actor: true, object: true, activity: true, kindless: true };
+      this.glossaryKindFilter = { actor: true, object: true, activity: true, uncategorized: true };
       this.sectionFilters = [];
     },
     filterScenariosByTerm(id) {

@@ -61,6 +61,14 @@
   --md-accent-fg-color--transparent: rgba(201, 166, 220, 0.14);
 }
 
+/* Room below a page's last section, so its last heading can scroll to the top.
+   Without it a short page cannot scroll at all, and the theme's scroll-spy marks
+   the last heading active wherever a sidebar link took the reader. 8rem clears
+   the sticky header and tabs. */
+body:has(.md-nav--secondary a[href^="#"]) .md-content__inner {
+  padding-bottom: calc(100vh - 8rem);
+}
+
 /* Home hero */
 .pg-hero {
   clear: both; /* sit below the floated "Edit this page" button, not under it */

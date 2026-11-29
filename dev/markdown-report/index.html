@@ -1500,28 +1500,37 @@
 <a id="__codelineno-1-211" name="__codelineno-1-211" href="#__codelineno-1-211"></a><span class="k">&gt; </span><span class="ge">assert 10 == 20</span>
 <a id="__codelineno-1-212" name="__codelineno-1-212" href="#__codelineno-1-212"></a><span class="k">&gt; </span><span class="ge">test_coffeeshop.py:277 in test_failing</span>
 <a id="__codelineno-1-213" name="__codelineno-1-213" href="#__codelineno-1-213"></a>
-<a id="__codelineno-1-214" name="__codelineno-1-214" href="#__codelineno-1-214"></a><span class="gu">## ○ Skipped scenario rendering · skipped</span>
-<a id="__codelineno-1-215" name="__codelineno-1-215" href="#__codelineno-1-215"></a><span class="sb">`examples/coffeeshop/test_coffeeshop.py::test_skipped`</span> — reason: demonstrates skipped status
+<a id="__codelineno-1-214" name="__codelineno-1-214" href="#__codelineno-1-214"></a><span class="gu">## ⚠ Error rendering (fixture setup raises) · error</span>
+<a id="__codelineno-1-215" name="__codelineno-1-215" href="#__codelineno-1-215"></a><span class="sb">`examples/coffeeshop/test_coffeeshop.py::test_setup_error`</span>
 <a id="__codelineno-1-216" name="__codelineno-1-216" href="#__codelineno-1-216"></a>
-<a id="__codelineno-1-217" name="__codelineno-1-217" href="#__codelineno-1-217"></a>
-<a id="__codelineno-1-218" name="__codelineno-1-218" href="#__codelineno-1-218"></a><span class="gu">## ⊗ Loyalty card earns a free coffee (planned feature) · expected failure</span>
-<a id="__codelineno-1-219" name="__codelineno-1-219" href="#__codelineno-1-219"></a><span class="sb">`examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee`</span> · loyalty — expected to fail: loyalty cards not implemented yet
-<a id="__codelineno-1-220" name="__codelineno-1-220" href="#__codelineno-1-220"></a>
-<a id="__codelineno-1-221" name="__codelineno-1-221" href="#__codelineno-1-221"></a><span class="k">-</span><span class="w"> </span><span class="gs">**given**</span> a coffee machine with 10 coffees
-<a id="__codelineno-1-222" name="__codelineno-1-222" href="#__codelineno-1-222"></a><span class="k">-</span><span class="w"> </span><span class="gs">**given**</span> a loyalty card with nine stamps
-<a id="__codelineno-1-223" name="__codelineno-1-223" href="#__codelineno-1-223"></a><span class="k">-</span><span class="w"> </span><span class="gs">**when**</span> I buy a coffee with the card
-<a id="__codelineno-1-224" name="__codelineno-1-224" href="#__codelineno-1-224"></a>
-<a id="__codelineno-1-225" name="__codelineno-1-225" href="#__codelineno-1-225"></a><span class="k">&gt; </span><span class="ge">the machine does not read loyalty cards yet</span>
-<a id="__codelineno-1-226" name="__codelineno-1-226" href="#__codelineno-1-226"></a><span class="k">&gt; </span><span class="ge">test_coffeeshop.py:288 in pay_with_loyalty_card</span>
-<a id="__codelineno-1-227" name="__codelineno-1-227" href="#__codelineno-1-227"></a>
-<a id="__codelineno-1-228" name="__codelineno-1-228" href="#__codelineno-1-228"></a><span class="gu">## ○ All cases skipped · skipped</span>
-<a id="__codelineno-1-229" name="__codelineno-1-229" href="#__codelineno-1-229"></a><span class="sb">`examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped`</span> — reason: awaiting fixture
-<a id="__codelineno-1-230" name="__codelineno-1-230" href="#__codelineno-1-230"></a>
-<a id="__codelineno-1-231" name="__codelineno-1-231" href="#__codelineno-1-231"></a>
-<a id="__codelineno-1-232" name="__codelineno-1-232" href="#__codelineno-1-232"></a>| n |
-<a id="__codelineno-1-233" name="__codelineno-1-233" href="#__codelineno-1-233"></a>|---|
-<a id="__codelineno-1-234" name="__codelineno-1-234" href="#__codelineno-1-234"></a>| 1 |
-<a id="__codelineno-1-235" name="__codelineno-1-235" href="#__codelineno-1-235"></a>| 2 |
+<a id="__codelineno-1-217" name="__codelineno-1-217" href="#__codelineno-1-217"></a><span class="k">-</span><span class="w"> </span><span class="gs">**given**</span> a coffee machine with 10 coffees
+<a id="__codelineno-1-218" name="__codelineno-1-218" href="#__codelineno-1-218"></a><span class="k">-</span><span class="w"> </span><span class="gs">**given**</span> a grinder connected to the machine
+<a id="__codelineno-1-219" name="__codelineno-1-219" href="#__codelineno-1-219"></a>
+<a id="__codelineno-1-220" name="__codelineno-1-220" href="#__codelineno-1-220"></a><span class="k">&gt; </span><span class="ge">the grinder does not respond</span>
+<a id="__codelineno-1-221" name="__codelineno-1-221" href="#__codelineno-1-221"></a><span class="k">&gt; </span><span class="ge">test_coffeeshop.py:283 in grinder</span>
+<a id="__codelineno-1-222" name="__codelineno-1-222" href="#__codelineno-1-222"></a>
+<a id="__codelineno-1-223" name="__codelineno-1-223" href="#__codelineno-1-223"></a><span class="gu">## ○ Skipped scenario rendering · skipped</span>
+<a id="__codelineno-1-224" name="__codelineno-1-224" href="#__codelineno-1-224"></a><span class="sb">`examples/coffeeshop/test_coffeeshop.py::test_skipped`</span> — reason: demonstrates skipped status
+<a id="__codelineno-1-225" name="__codelineno-1-225" href="#__codelineno-1-225"></a>
+<a id="__codelineno-1-226" name="__codelineno-1-226" href="#__codelineno-1-226"></a>
+<a id="__codelineno-1-227" name="__codelineno-1-227" href="#__codelineno-1-227"></a><span class="gu">## ⊗ Loyalty card earns a free coffee (planned feature) · expected failure</span>
+<a id="__codelineno-1-228" name="__codelineno-1-228" href="#__codelineno-1-228"></a><span class="sb">`examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee`</span> · loyalty — expected to fail: loyalty cards not implemented yet
+<a id="__codelineno-1-229" name="__codelineno-1-229" href="#__codelineno-1-229"></a>
+<a id="__codelineno-1-230" name="__codelineno-1-230" href="#__codelineno-1-230"></a><span class="k">-</span><span class="w"> </span><span class="gs">**given**</span> a coffee machine with 10 coffees
+<a id="__codelineno-1-231" name="__codelineno-1-231" href="#__codelineno-1-231"></a><span class="k">-</span><span class="w"> </span><span class="gs">**given**</span> a loyalty card with nine stamps
+<a id="__codelineno-1-232" name="__codelineno-1-232" href="#__codelineno-1-232"></a><span class="k">-</span><span class="w"> </span><span class="gs">**when**</span> I buy a coffee with the card
+<a id="__codelineno-1-233" name="__codelineno-1-233" href="#__codelineno-1-233"></a>
+<a id="__codelineno-1-234" name="__codelineno-1-234" href="#__codelineno-1-234"></a><span class="k">&gt; </span><span class="ge">the machine does not read loyalty cards yet</span>
+<a id="__codelineno-1-235" name="__codelineno-1-235" href="#__codelineno-1-235"></a><span class="k">&gt; </span><span class="ge">test_coffeeshop.py:302 in pay_with_loyalty_card</span>
+<a id="__codelineno-1-236" name="__codelineno-1-236" href="#__codelineno-1-236"></a>
+<a id="__codelineno-1-237" name="__codelineno-1-237" href="#__codelineno-1-237"></a><span class="gu">## ○ All cases skipped · skipped</span>
+<a id="__codelineno-1-238" name="__codelineno-1-238" href="#__codelineno-1-238"></a><span class="sb">`examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped`</span> — reason: awaiting fixture
+<a id="__codelineno-1-239" name="__codelineno-1-239" href="#__codelineno-1-239"></a>
+<a id="__codelineno-1-240" name="__codelineno-1-240" href="#__codelineno-1-240"></a>
+<a id="__codelineno-1-241" name="__codelineno-1-241" href="#__codelineno-1-241"></a>| n |
+<a id="__codelineno-1-242" name="__codelineno-1-242" href="#__codelineno-1-242"></a>|---|
+<a id="__codelineno-1-243" name="__codelineno-1-243" href="#__codelineno-1-243"></a>| 1 |
+<a id="__codelineno-1-244" name="__codelineno-1-244" href="#__codelineno-1-244"></a>| 2 |
 </code></pre></div>
 
 
