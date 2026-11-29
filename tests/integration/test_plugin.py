@@ -2806,7 +2806,7 @@ def test_scenario_matched_against_two_stories(pytester, tmp_path):
     with then('the test passes'):
         result.assert_outcomes(passed=1)
     with then(
-        t'the {pg["Scenario"].l} {pg["Scenario↔sentence binding"]("binds")} both '
+        t'the {pg["Scenario"].l} binds both '
         t'{pg["Story"].l.s} and covers the {pg["Sentence"].l} of each'
     ):
         data = json.loads(json_path.read_text(encoding='utf-8'))
@@ -4235,9 +4235,7 @@ def test_a_relative_given_report_url_is_a_usage_error(pytester):
 # --- The theme the HTML report opens in ---
 
 
-@scenario(
-    t'`--given-theme` sets the {pg["Theme"].l} the HTML {pg["Report"].l} opens in'
-)
+@scenario(t'`--given-theme` sets the theme the HTML {pg["Report"].l} opens in')
 def test_given_theme_cli_flag_sets_the_report_default(pytester, tmp_path):
     with given(t'a suite with one {pg["Scenario"].l}'):
         pytester.makepyfile(_SUITE)
@@ -4246,7 +4244,7 @@ def test_given_theme_cli_flag_sets_the_report_default(pytester, tmp_path):
         result = pytester.runpytest(f'--given-html={html_path}', '--given-theme=dark')
     with then('the test passes'):
         result.assert_outcomes(passed=1)
-    with then(t'the page declares dark as its default {pg["Theme"].l}'):
+    with then('the page declares dark as its default theme'):
         assert 'data-theme-default="dark"' in html_path.read_text(encoding='utf-8')
 
 
@@ -4301,7 +4299,7 @@ def test_md_on_stdout_is_utf8_on_a_codepage_console(pytester, monkeypatch):
 
 
 @scenario(
-    t'An unknown {pg["Theme"].l} stops the run before it collects',
+    'An unknown theme stops the run before it collects',
     tags=['validation'],
 )
 def test_an_unknown_theme_fails_before_the_suite_runs(pytester):
@@ -4309,7 +4307,7 @@ def test_an_unknown_theme_fails_before_the_suite_runs(pytester):
     side effects, so a typo in pyproject.toml fails the next run outright."""
     with given('a suite that would otherwise pass'):
         pytester.makepyfile(_SUITE)
-    with when(t'the suite runs with a misspelled {pg["Theme"].l}, and no HTML report'):
+    with when('the suite runs with a misspelled theme, and no HTML report'):
         result = pytester.runpytest('--given-theme=Dark')
     with then('the run ends as a usage error, naming the flag the user typed'):
         assert result.ret == pytest.ExitCode.USAGE_ERROR

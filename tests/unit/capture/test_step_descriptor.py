@@ -442,7 +442,7 @@ def test_only_a_when_may_open_inside_a_when_then_body(
         assert bool(re.search(r"Cannot nest .* inside 'when'", refusal)) == (
             outcome == 'refused'
         )
-    with then(t'the {pg["Step stack"].l} is left balanced'):
+    with then('no step is left open'):
         assert collector._step_stack == []
 
 

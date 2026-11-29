@@ -143,8 +143,8 @@ def _cases(*specs: tuple[Status, str | None]) -> tuple[list[Scenario], ParamInfo
 
 
 @scenario(
-    t'A {pg["Parametrized scenario"].l} takes the status of its worst '
-    t'{pg["Case"].l}: failed, then xfailed, then passed, then skipped',
+    t'A {pg["Parametrized scenario"].l} takes the {pg["Status"].l} of its worst '
+    t'{pg["Case"].l}: failed, then error, then xfailed, then passed, then skipped',
     tags=['parametrization'],
     stories=adopt_pytest_given,
 )
@@ -153,6 +153,8 @@ def _cases(*specs: tuple[Status, str | None]) -> tuple[list[Scenario], ParamInfo
     [
         ('passed, failed, skipped', 'failed', None),
         ('xfailed, failed', 'failed', None),
+        ('error, failed', 'failed', None),
+        ('xfailed, error', 'error', None),
         ('passed, xfailed', 'xfailed', 'planned'),
         ('skipped, xfailed', 'xfailed', 'planned'),
         ('skipped, passed', 'passed', None),

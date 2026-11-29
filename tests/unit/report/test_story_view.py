@@ -245,8 +245,8 @@ def test_a_scenario_is_listed_under_its_stories_and_the_stories_it_covers() -> N
 
 
 @scenario(
-    t'An under-anchored {pg["Sentence"].l} reads as untracked until a '
-    t'{pg["Pin"].l} covers it',
+    t'A {pg["Sentence"].l} with fewer than two {pg["Term"].l.s} reads as untracked '
+    t'until a {pg["Pin"].l} covers it',
 )
 @pytest.mark.parametrize(('pinned', 'untracked'), [(False, True), (True, False)])
 def test_an_under_anchored_sentence_reads_as_untracked_until_pinned(

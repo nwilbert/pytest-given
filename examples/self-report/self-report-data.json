@@ -2,7 +2,7 @@
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json",
   "metadata": {
     "project": "pytest-given",
-    "timestamp": "2026-11-29T10:50:58.668056+00:00",
+    "timestamp": "2026-11-29T10:51:50.134101+00:00",
     "tools": [
       {
         "role": "language",
@@ -20,7 +20,7 @@
         "version": "0.7.0"
       }
     ],
-    "commit_sha": "8ecee0d77d8f037829b13bd7167f1aef85fdfc1f",
+    "commit_sha": "a65dcbdf7533cc2e1c92d9578a7a8f24aa66c018",
     "title": "pytest-given Self-Report",
     "report_url": "https://nwilbert.github.io/pytest-given/dev/examples/self-report.html",
     "kind": "report",
@@ -55,7 +55,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 146,
+      "duration_ms": 148,
       "steps": [
         {
           "phase": "given",
@@ -151,7 +151,7 @@
         "diagnostics"
       ],
       "status": "passed",
-      "duration_ms": 8,
+      "duration_ms": 7,
       "steps": [
         {
           "phase": "given",
@@ -540,7 +540,7 @@
       "slug": "cli/cli_glossary_only_renders_just_the_glossary",
       "tags": [],
       "status": "passed",
-      "duration_ms": 140,
+      "duration_ms": 139,
       "steps": [
         {
           "phase": "given",
@@ -684,7 +684,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 24,
+      "duration_ms": 21,
       "steps": [
         {
           "phase": "given",
@@ -991,7 +991,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 3,
+      "duration_ms": 2,
       "steps": [
         {
           "phase": "given",
@@ -1116,7 +1116,7 @@
       "slug": "cli_citations/citations_without_report_reads_the_default_json_report",
       "tags": [],
       "status": "passed",
-      "duration_ms": 5,
+      "duration_ms": 4,
       "steps": [
         {
           "phase": "given",
@@ -1679,7 +1679,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 203,
+      "duration_ms": 193,
       "steps": [
         {
           "phase": "given",
@@ -1859,7 +1859,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 78,
+      "duration_ms": 80,
       "steps": [
         {
           "phase": "given",
@@ -1953,7 +1953,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 158,
+      "duration_ms": 157,
       "steps": [
         {
           "phase": "given",
@@ -2072,7 +2072,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 77,
+      "duration_ms": 79,
       "steps": [
         {
           "phase": "given",
@@ -2191,7 +2191,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 153,
+      "duration_ms": 151,
       "steps": [
         {
           "phase": "given",
@@ -2321,7 +2321,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 221,
+      "duration_ms": 216,
       "steps": [
         {
           "phase": "given",
@@ -2484,7 +2484,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 187,
+      "duration_ms": 173,
       "steps": [
         {
           "phase": "given",
@@ -2618,7 +2618,7 @@
       "slug": "cli_skills/install_prunes_directories_emptied_by_stale_file_removal",
       "tags": [],
       "status": "passed",
-      "duration_ms": 22,
+      "duration_ms": 17,
       "steps": [
         {
           "phase": "given",
@@ -2730,7 +2730,7 @@
       "slug": "plugin/a_scenario_reaches_the_report_with_its_tags_and_term_refs",
       "tags": [],
       "status": "passed",
-      "duration_ms": 52,
+      "duration_ms": 53,
       "steps": [
         {
           "phase": "given",
@@ -2912,7 +2912,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 56,
+      "duration_ms": 50,
       "steps": [
         {
           "phase": "given",
@@ -2998,7 +2998,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 133,
+      "duration_ms": 116,
       "steps": [
         {
           "phase": "given",
@@ -3094,7 +3094,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 66,
+      "duration_ms": 67,
       "steps": [
         {
           "phase": "given",
@@ -3192,7 +3192,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 65,
+      "duration_ms": 53,
       "steps": [
         {
           "phase": "given",
@@ -3272,7 +3272,7 @@
       "slug": "plugin/unannotated_test_not_in_report",
       "tags": [],
       "status": "passed",
-      "duration_ms": 62,
+      "duration_ms": 48,
       "steps": [
         {
           "phase": "given",
@@ -3381,7 +3381,7 @@
       "slug": "plugin/step_fixture_appears_as_given_step",
       "tags": [],
       "status": "passed",
-      "duration_ms": 52,
+      "duration_ms": 51,
       "steps": [
         {
           "phase": "given",
@@ -3510,7 +3510,7 @@
       "slug": "plugin/a_scenario_is_timed_from_past_its_step_fixture_setup",
       "tags": [],
       "status": "passed",
-      "duration_ms": 557,
+      "duration_ms": 553,
       "steps": [
         {
           "phase": "given",
@@ -3637,7 +3637,7 @@
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 68,
+      "duration_ms": 53,
       "steps": [
         {
           "phase": "given",
@@ -3821,7 +3821,7 @@
         "spec/parameter-table-case-ids"
       ],
       "status": "passed",
-      "duration_ms": 116,
+      "duration_ms": 97,
       "steps": [
         {
           "phase": "given",
@@ -4011,7 +4011,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 39,
+      "duration_ms": 28,
       "steps": [
         {
           "phase": "given",
@@ -4082,7 +4082,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 43,
+      "duration_ms": 31,
       "steps": [
         {
           "phase": "given",
@@ -4195,7 +4195,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 41,
+      "duration_ms": 28,
       "steps": [
         {
           "phase": "given",
@@ -4345,7 +4345,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 16,
+      "duration_ms": 14,
       "steps": [
         {
           "phase": "given",
@@ -4419,7 +4419,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 44,
+      "duration_ms": 28,
       "steps": [
         {
           "phase": "given",
@@ -4542,7 +4542,7 @@
         "spec/language-neutral-schema"
       ],
       "status": "passed",
-      "duration_ms": 157,
+      "duration_ms": 116,
       "steps": [
         {
           "phase": "given",
@@ -4749,7 +4749,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 111,
+      "duration_ms": 82,
       "steps": [
         {
           "phase": "given",
@@ -4885,7 +4885,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 99,
+      "duration_ms": 67,
       "steps": [
         {
           "phase": "given",
@@ -5020,7 +5020,7 @@
       "slug": "plugin/marked_expected_failure_is_xfailed",
       "tags": [],
       "status": "passed",
-      "duration_ms": 72,
+      "duration_ms": 57,
       "steps": [
         {
           "phase": "given",
@@ -5154,7 +5154,7 @@
         "spec/definition-refs"
       ],
       "status": "passed",
-      "duration_ms": 74,
+      "duration_ms": 55,
       "steps": [
         {
           "phase": "given",
@@ -5285,7 +5285,7 @@
       "slug": "plugin/editor_source_link_resolves_against_the_rootdir",
       "tags": [],
       "status": "passed",
-      "duration_ms": 232,
+      "duration_ms": 187,
       "steps": [
         {
           "phase": "given",
@@ -5361,7 +5361,7 @@
       "slug": "plugin/scenario_matched_against_two_stories",
       "tags": [],
       "status": "passed",
-      "duration_ms": 90,
+      "duration_ms": 51,
       "steps": [
         {
           "phase": "given",
@@ -5452,14 +5452,7 @@
                 "display": "scenario"
               },
               {
-                "value": " "
-              },
-              {
-                "term_id": "scenario-sentence-binding",
-                "display": "binds"
-              },
-              {
-                "value": " both "
+                "value": " binds both "
               },
               {
                 "term_id": "story",
@@ -5528,7 +5521,7 @@
       "slug": "plugin/a_declared_story_no_scenario_covers_appears",
       "tags": [],
       "status": "passed",
-      "duration_ms": 75,
+      "duration_ms": 48,
       "steps": [
         {
           "phase": "given",
@@ -5664,7 +5657,7 @@
       "slug": "plugin/a_pinned_scenario_still_counts_its_step_pins",
       "tags": [],
       "status": "passed",
-      "duration_ms": 70,
+      "duration_ms": 50,
       "steps": [
         {
           "phase": "given",
@@ -5806,7 +5799,7 @@
       "slug": "plugin/a_step_pin_into_a_story_outside_stories_covers_it",
       "tags": [],
       "status": "passed",
-      "duration_ms": 56,
+      "duration_ms": 58,
       "steps": [
         {
           "phase": "given",
@@ -5955,7 +5948,7 @@
       "slug": "plugin/a_wide_fixture_pin_counts_in_every_scenario_it_reaches",
       "tags": [],
       "status": "passed",
-      "duration_ms": 61,
+      "duration_ms": 54,
       "steps": [
         {
           "phase": "given",
@@ -6097,7 +6090,7 @@
       "slug": "plugin/a_pin_on_a_given_annotation_pins_its_step",
       "tags": [],
       "status": "passed",
-      "duration_ms": 63,
+      "duration_ms": 54,
       "steps": [
         {
           "phase": "given",
@@ -6240,7 +6233,7 @@
       "slug": "plugin/a_given_annotation_retells_the_step_fixture_pins",
       "tags": [],
       "status": "passed",
-      "duration_ms": 172,
+      "duration_ms": 162,
       "steps": [
         {
           "phase": "given",
@@ -6467,7 +6460,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 555,
+      "duration_ms": 535,
       "steps": [
         {
           "phase": "given",
@@ -6594,7 +6587,7 @@
       "slug": "plugin/glossary_in_a_test_module_is_discovered_without_a_story",
       "tags": [],
       "status": "passed",
-      "duration_ms": 54,
+      "duration_ms": 50,
       "steps": [
         {
           "phase": "given",
@@ -6709,7 +6702,7 @@
       "slug": "plugin/a_glossary_constructed_in_a_test_does_not_count",
       "tags": [],
       "status": "passed",
-      "duration_ms": 59,
+      "duration_ms": 53,
       "steps": [
         {
           "phase": "given",
@@ -6812,7 +6805,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 44,
+      "duration_ms": 33,
       "steps": [
         {
           "phase": "given",
@@ -6935,7 +6928,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 117,
+      "duration_ms": 112,
       "steps": [
         {
           "phase": "given",
@@ -7064,7 +7057,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 139,
+      "duration_ms": 113,
       "steps": [
         {
           "phase": "given",
@@ -7237,7 +7230,7 @@
       "slug": "plugin/no_output_flags_writes_nothing",
       "tags": [],
       "status": "passed",
-      "duration_ms": 35,
+      "duration_ms": 30,
       "steps": [
         {
           "phase": "given",
@@ -7334,7 +7327,7 @@
       "slug": "plugin/given_md_prints_fenced_block",
       "tags": [],
       "status": "passed",
-      "duration_ms": 47,
+      "duration_ms": 43,
       "steps": [
         {
           "phase": "given",
@@ -7416,7 +7409,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 321,
+      "duration_ms": 271,
       "steps": [
         {
           "phase": "given",
@@ -7603,7 +7596,7 @@
       "slug": "plugin/given_md_lines_ini_drops_the_anchor_line",
       "tags": [],
       "status": "passed",
-      "duration_ms": 50,
+      "duration_ms": 47,
       "steps": [
         {
           "phase": "given",
@@ -7693,7 +7686,7 @@
       "slug": "plugin/given_md_source_shows_the_test_function",
       "tags": [],
       "status": "passed",
-      "duration_ms": 50,
+      "duration_ms": 46,
       "steps": [
         {
           "phase": "given",
@@ -7787,7 +7780,7 @@
       "slug": "plugin/given_html_alone_writes_no_json",
       "tags": [],
       "status": "passed",
-      "duration_ms": 126,
+      "duration_ms": 100,
       "steps": [
         {
           "phase": "given",
@@ -7873,7 +7866,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 15,
+      "duration_ms": 14,
       "steps": [
         {
           "phase": "given",
@@ -8057,7 +8050,7 @@
       "slug": "plugin/given_title_cli_flag_names_the_report",
       "tags": [],
       "status": "passed",
-      "duration_ms": 59,
+      "duration_ms": 56,
       "steps": [
         {
           "phase": "given",
@@ -8139,14 +8132,7 @@
         "text": "`--given-theme` sets the theme the HTML report opens in",
         "parts": [
           {
-            "value": "`--given-theme` sets the "
-          },
-          {
-            "term_id": "theme",
-            "display": "theme"
-          },
-          {
-            "value": " the HTML "
+            "value": "`--given-theme` sets the theme the HTML "
           },
           {
             "term_id": "report",
@@ -8166,7 +8152,7 @@
       "slug": "plugin/given_theme_cli_flag_sets_the_report_default",
       "tags": [],
       "status": "passed",
-      "duration_ms": 186,
+      "duration_ms": 183,
       "steps": [
         {
           "phase": "given",
@@ -8213,15 +8199,7 @@
           "phase": "then",
           "narration": {
             "text": "the page declares dark as its default theme",
-            "parts": [
-              {
-                "value": "the page declares dark as its default "
-              },
-              {
-                "term_id": "theme",
-                "display": "theme"
-              }
-            ]
+            "parts": []
           },
           "children": [],
           "attachments": [],
@@ -8265,7 +8243,7 @@
       "slug": "plugin/md_on_stdout_is_utf8_on_a_codepage_console",
       "tags": [],
       "status": "passed",
-      "duration_ms": 596,
+      "duration_ms": 586,
       "steps": [
         {
           "phase": "given",
@@ -8317,7 +8295,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4286
+        "line": 4284
       },
       "story_ids": [],
       "pins": null
@@ -8326,18 +8304,7 @@
       "id": "tests/integration/test_plugin.py::test_an_unknown_theme_fails_before_the_suite_runs",
       "narration": {
         "text": "An unknown theme stops the run before it collects",
-        "parts": [
-          {
-            "value": "An unknown "
-          },
-          {
-            "term_id": "theme",
-            "display": "theme"
-          },
-          {
-            "value": " stops the run before it collects"
-          }
-        ]
+        "parts": []
       },
       "suite": [
         "tests",
@@ -8350,7 +8317,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 14,
+      "duration_ms": 15,
       "steps": [
         {
           "phase": "given",
@@ -8367,18 +8334,7 @@
           "phase": "when",
           "narration": {
             "text": "the suite runs with a misspelled theme, and no HTML report",
-            "parts": [
-              {
-                "value": "the suite runs with a misspelled "
-              },
-              {
-                "term_id": "theme",
-                "display": "theme"
-              },
-              {
-                "value": ", and no HTML report"
-              }
-            ]
+            "parts": []
           },
           "children": [],
           "attachments": [],
@@ -8413,7 +8369,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4303
+        "line": 4301
       },
       "story_ids": [],
       "pins": null
@@ -8464,7 +8420,7 @@
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 50,
+      "duration_ms": 51,
       "steps": [
         {
           "phase": "given",
@@ -8585,7 +8541,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4356
+        "line": 4354
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -8675,7 +8631,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4444
+        "line": 4442
       },
       "story_ids": [],
       "pins": null
@@ -8706,7 +8662,7 @@
       "slug": "plugin/the_marker_selects_the_scenarios_alone",
       "tags": [],
       "status": "passed",
-      "duration_ms": 29,
+      "duration_ms": 28,
       "steps": [
         {
           "phase": "given",
@@ -8800,7 +8756,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4494
+        "line": 4492
       },
       "story_ids": [],
       "pins": null
@@ -8963,7 +8919,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4579
+        "line": 4577
       },
       "story_ids": [],
       "pins": null
@@ -9011,7 +8967,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 62,
+      "duration_ms": 56,
       "steps": [
         {
           "phase": "given",
@@ -9120,7 +9076,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4614
+        "line": 4612
       },
       "story_ids": [],
       "pins": null
@@ -9154,7 +9110,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 27,
+      "duration_ms": 26,
       "steps": [
         {
           "phase": "given",
@@ -9234,7 +9190,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4671
+        "line": 4669
       },
       "story_ids": [],
       "pins": null
@@ -9282,7 +9238,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 25,
+      "duration_ms": 26,
       "steps": [
         {
           "phase": "given",
@@ -9359,7 +9315,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4765
+        "line": 4763
       },
       "story_ids": [],
       "pins": null
@@ -9411,7 +9367,7 @@
       "slug": "plugin_file_glossary/file_glossary_kinds_resolved_in_report",
       "tags": [],
       "status": "passed",
-      "duration_ms": 599,
+      "duration_ms": 591,
       "steps": [
         {
           "phase": "given",
@@ -9589,7 +9545,7 @@
         "spec/glossary-sections"
       ],
       "status": "passed",
-      "duration_ms": 639,
+      "duration_ms": 634,
       "steps": [
         {
           "phase": "given",
@@ -9885,7 +9841,7 @@
       "slug": "plugin_lint/enabled_error_finding_fails_the_run",
       "tags": [],
       "status": "passed",
-      "duration_ms": 28,
+      "duration_ms": 26,
       "steps": [
         {
           "phase": "given",
@@ -9992,7 +9948,7 @@
       "slug": "plugin_lint/enabled_clean_suite_exits_zero_and_captures_sources",
       "tags": [],
       "status": "passed",
-      "duration_ms": 26,
+      "duration_ms": 27,
       "steps": [
         {
           "phase": "given",
@@ -10486,7 +10442,7 @@
       "slug": "plugin_lint/the_flag_overrides_the_ini_in_both_directions",
       "tags": [],
       "status": "passed",
-      "duration_ms": 59,
+      "duration_ms": 60,
       "steps": [
         {
           "phase": "given",
@@ -10601,7 +10557,7 @@
       "slug": "plugin_lint/lint_error_does_not_mask_a_more_specific_exit_code",
       "tags": [],
       "status": "passed",
-      "duration_ms": 23,
+      "duration_ms": 26,
       "steps": [
         {
           "phase": "given",
@@ -10700,7 +10656,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 107,
+      "duration_ms": 109,
       "steps": [
         {
           "phase": "given",
@@ -10792,7 +10748,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 81,
+      "duration_ms": 80,
       "steps": [
         {
           "phase": "given",
@@ -11100,7 +11056,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 790,
+      "duration_ms": 785,
       "steps": [
         {
           "phase": "given",
@@ -13844,7 +13800,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 10,
+      "duration_ms": 9,
       "steps": [
         {
           "phase": "given",
@@ -14388,17 +14344,17 @@
         {
           "phase": "then",
           "narration": {
-            "text": "a deferred term is returned",
+            "text": "a term without a declared kind is returned",
             "parts": [
               {
                 "value": "a "
               },
               {
-                "term_id": "deferred-term",
-                "display": "deferred term"
+                "term_id": "term",
+                "display": "term"
               },
               {
-                "value": " is returned"
+                "value": " without a declared kind is returned"
               }
             ]
           },
@@ -19879,19 +19835,8 @@
         {
           "phase": "then",
           "narration": {
-            "text": "the step stack is left balanced",
-            "parts": [
-              {
-                "value": "the "
-              },
-              {
-                "term_id": "step-stack",
-                "display": "step stack"
-              },
-              {
-                "value": " is left balanced"
-              }
-            ]
+            "text": "no step is left open",
+            "parts": []
           },
           "children": [],
           "attachments": [],
@@ -24630,14 +24575,14 @@
         {
           "phase": "given",
           "narration": {
-            "text": "a deferred term from a markdown glossary",
+            "text": "a term from a markdown glossary",
             "parts": [
               {
                 "value": "a "
               },
               {
-                "term_id": "deferred-term",
-                "display": "deferred term"
+                "term_id": "term",
+                "display": "term"
               },
               {
                 "value": " from a "
@@ -24820,7 +24765,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 2,
+      "duration_ms": 3,
       "steps": [
         {
           "phase": "given",
@@ -24935,7 +24880,7 @@
       "slug": "check/update_refuses_a_document_that_changed_while_it_ran",
       "tags": [],
       "status": "passed",
-      "duration_ms": 3,
+      "duration_ms": 2,
       "steps": [
         {
           "phase": "given",
@@ -25337,7 +25282,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 6,
+      "duration_ms": 2,
       "steps": [
         {
           "phase": "given",
@@ -25504,7 +25449,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 2,
+      "duration_ms": 3,
       "steps": [
         {
           "phase": "given",
@@ -25635,7 +25580,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 7,
+      "duration_ms": 6,
       "steps": [
         {
           "phase": "given",
@@ -25821,7 +25766,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 7,
+      "duration_ms": 5,
       "steps": [
         {
           "phase": "given",
@@ -25959,7 +25904,7 @@
         "spec/citations-list"
       ],
       "status": "passed",
-      "duration_ms": 18,
+      "duration_ms": 15,
       "steps": [
         {
           "phase": "given",
@@ -26369,7 +26314,7 @@
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 4,
+      "duration_ms": 2,
       "steps": [
         {
           "phase": "given",
@@ -26516,7 +26461,7 @@
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 2,
+      "duration_ms": 6,
       "steps": [
         {
           "phase": "given",
@@ -26953,7 +26898,7 @@
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 7,
+      "duration_ms": 8,
       "steps": [
         {
           "phase": "given",
@@ -27244,7 +27189,7 @@
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 21,
+      "duration_ms": 23,
       "steps": [
         {
           "phase": "given",
@@ -27645,7 +27590,7 @@
         "spec/term-citations"
       ],
       "status": "passed",
-      "duration_ms": 6,
+      "duration_ms": 5,
       "steps": [
         {
           "phase": "given",
@@ -27974,7 +27919,7 @@
         "spec/term-citations"
       ],
       "status": "passed",
-      "duration_ms": 2,
+      "duration_ms": 3,
       "steps": [
         {
           "phase": "given",
@@ -32327,7 +32272,7 @@
     {
       "id": "tests/unit/grouping/test_grouping.py::test_a_parametrized_scenario_takes_its_worst_cases_status",
       "narration": {
-        "text": "A parametrized scenario takes the status of its worst case: failed, then xfailed, then passed, then skipped",
+        "text": "A parametrized scenario takes the status of its worst case: failed, then error, then xfailed, then passed, then skipped",
         "parts": [
           {
             "value": "A "
@@ -32337,14 +32282,21 @@
             "display": "parametrized scenario"
           },
           {
-            "value": " takes the status of its worst "
+            "value": " takes the "
+          },
+          {
+            "term_id": "status",
+            "display": "status"
+          },
+          {
+            "value": " of its worst "
           },
           {
             "term_id": "case",
             "display": "case"
           },
           {
-            "value": ": failed, then xfailed, then passed, then skipped"
+            "value": ": failed, then error, then xfailed, then passed, then skipped"
           }
         ]
       },
@@ -32512,6 +32464,32 @@
             "values": [
               "xfailed, failed",
               "failed",
+              "None"
+            ],
+            "status": "passed",
+            "error": null,
+            "custom_id": false,
+            "reason": null
+          },
+          {
+            "id": "error, failed-failed-None",
+            "node_id": "tests/unit/grouping/test_grouping.py::test_a_parametrized_scenario_takes_its_worst_cases_status[error, failed-failed-None]",
+            "values": [
+              "error, failed",
+              "failed",
+              "None"
+            ],
+            "status": "passed",
+            "error": null,
+            "custom_id": false,
+            "reason": null
+          },
+          {
+            "id": "xfailed, error-error-None",
+            "node_id": "tests/unit/grouping/test_grouping.py::test_a_parametrized_scenario_takes_its_worst_cases_status[xfailed, error-error-None]",
+            "values": [
+              "xfailed, error",
+              "error",
               "None"
             ],
             "status": "passed",
@@ -32821,7 +32799,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 197
+        "line": 199
       },
       "story_ids": [],
       "pins": null
@@ -32967,7 +32945,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 230
+        "line": 232
       },
       "story_ids": [],
       "pins": null
@@ -33094,7 +33072,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 330
+        "line": 332
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -33208,7 +33186,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 363
+        "line": 365
       },
       "story_ids": [],
       "pins": null
@@ -33375,7 +33353,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 395
+        "line": 397
       },
       "story_ids": [],
       "pins": null
@@ -33484,7 +33462,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 572
+        "line": 574
       },
       "story_ids": [],
       "pins": null
@@ -33626,7 +33604,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 792
+        "line": 794
       },
       "story_ids": [],
       "pins": null
@@ -33757,7 +33735,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 915
+        "line": 917
       },
       "story_ids": [],
       "pins": null
@@ -33896,7 +33874,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1019
+        "line": 1021
       },
       "story_ids": [],
       "pins": null
@@ -34003,7 +33981,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1038
+        "line": 1040
       },
       "story_ids": [],
       "pins": null
@@ -34110,7 +34088,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1105
+        "line": 1107
       },
       "story_ids": [],
       "pins": null
@@ -34207,7 +34185,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1433
+        "line": 1435
       },
       "story_ids": [],
       "pins": null
@@ -34315,7 +34293,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1449
+        "line": 1451
       },
       "story_ids": [],
       "pins": null
@@ -34423,7 +34401,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1492
+        "line": 1494
       },
       "story_ids": [],
       "pins": null
@@ -34536,7 +34514,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1574
+        "line": 1576
       },
       "story_ids": [],
       "pins": null
@@ -34674,7 +34652,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1926
+        "line": 1928
       },
       "story_ids": [],
       "pins": null
@@ -34805,7 +34783,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1983
+        "line": 1985
       },
       "story_ids": [],
       "pins": null
@@ -34943,7 +34921,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 2148
+        "line": 2150
       },
       "story_ids": [],
       "pins": null
@@ -35081,7 +35059,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 2180
+        "line": 2182
       },
       "story_ids": [],
       "pins": null
@@ -35215,7 +35193,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 2236
+        "line": 2238
       },
       "story_ids": [],
       "pins": null
@@ -35336,7 +35314,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 2785
+        "line": 2787
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -35466,7 +35444,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 2945
+        "line": 2947
       },
       "story_ids": [],
       "pins": null
@@ -35593,7 +35571,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 3062
+        "line": 3064
       },
       "story_ids": [],
       "pins": null
@@ -35783,7 +35761,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 3092
+        "line": 3094
       },
       "story_ids": [],
       "pins": null
@@ -35902,7 +35880,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 3211
+        "line": 3213
       },
       "story_ids": [],
       "pins": null
@@ -36033,7 +36011,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 3459
+        "line": 3461
       },
       "story_ids": [],
       "pins": null
@@ -36164,7 +36142,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 3526
+        "line": 3528
       },
       "story_ids": [],
       "pins": null
@@ -36288,7 +36266,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 3550
+        "line": 3552
       },
       "story_ids": [],
       "pins": null
@@ -36451,7 +36429,7 @@
       "slug": "ast_rules/empty_step_fires_on_pass_only_body",
       "tags": [],
       "status": "passed",
-      "duration_ms": 5,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -38233,7 +38211,7 @@
         "spec/report-schema-validation"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 3,
       "steps": [
         {
           "phase": "given",
@@ -41666,7 +41644,7 @@
       "slug": "html_renderer/a_report_without_scenarios_opens_on_its_glossary",
       "tags": [],
       "status": "passed",
-      "duration_ms": 53,
+      "duration_ms": 54,
       "steps": [
         {
           "phase": "given",
@@ -44151,14 +44129,21 @@
     {
       "id": "tests/unit/report/test_story_view.py::test_an_under_anchored_sentence_reads_as_untracked_until_pinned",
       "narration": {
-        "text": "An under-anchored sentence reads as untracked until a pin covers it",
+        "text": "A sentence with fewer than two terms reads as untracked until a pin covers it",
         "parts": [
           {
-            "value": "An under-anchored "
+            "value": "A "
           },
           {
             "term_id": "sentence",
             "display": "sentence"
+          },
+          {
+            "value": " with fewer than two "
+          },
+          {
+            "term_id": "term",
+            "display": "terms"
           },
           {
             "value": " reads as untracked until a "
@@ -44923,11 +44908,44 @@
         "avoid": []
       },
       {
+        "id": "status",
+        "kind": null,
+        "canonical": "Status",
+        "definition": {
+          "text": "How a **Scenario** or **Case** came out: `passed`, `failed`, `error`, `skipped` or `xfailed`. `error` means the test could not reach a verdict, such as when a fixture fails. A grouped scenario takes its worst case's status: failed, then error, then xfailed, then passed, and skipped only when every case skipped.",
+          "parts": [
+            {
+              "value": "How a "
+            },
+            {
+              "term_id": "scenario",
+              "display": "Scenario"
+            },
+            {
+              "value": " or "
+            },
+            {
+              "term_id": "case",
+              "display": "Case"
+            },
+            {
+              "value": " came out: `passed`, `failed`, `error`, `skipped` or `xfailed`. `error` means the test could not reach a verdict, such as when a fixture fails. A grouped scenario takes its worst case's status: failed, then error, then xfailed, then passed, and skipped only when every case skipped."
+            }
+          ]
+        },
+        "source": {
+          "relpath": "GLOSSARY.md",
+          "line": 15
+        },
+        "section": "Core test model",
+        "avoid": []
+      },
+      {
         "id": "step",
         "kind": "object",
         "canonical": "Step",
         "definition": {
-          "text": "A unit of narration in one **Phase**. Steps nest and may carry **Attachments**, but have no status or error of their own: a failure belongs to the **Scenario**, and to its **Case** in a **Parameter table**.",
+          "text": "A unit of narration in one **Phase**. Steps nest and may carry **Attachments**, but have no **status** or error of their own: a failure belongs to the **Scenario**, and to its **Case** in a **Parameter table**.",
           "parts": [
             {
               "value": "A unit of narration in one "
@@ -44944,7 +44962,14 @@
               "display": "Attachments"
             },
             {
-              "value": ", but have no status or error of their own: a failure belongs to the "
+              "value": ", but have no "
+            },
+            {
+              "term_id": "status",
+              "display": "status"
+            },
+            {
+              "value": " or error of their own: a failure belongs to the "
             },
             {
               "term_id": "scenario",
@@ -44971,7 +44996,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 15
+          "line": 16
         },
         "section": "Core test model",
         "avoid": []
@@ -44981,10 +45006,24 @@
         "kind": null,
         "canonical": "Narration",
         "definition": {
-          "text": "The human-readable text on a step or scenario title, which may mix plain text with values, placeholders and **term refs**.",
+          "text": "The human-readable text on a **Step** or **Scenario title**, which may mix plain text with values, placeholders and **term refs**.",
           "parts": [
             {
-              "value": "The human-readable text on a step or scenario title, which may mix plain text with values, placeholders and "
+              "value": "The human-readable text on a "
+            },
+            {
+              "term_id": "step",
+              "display": "Step"
+            },
+            {
+              "value": " or "
+            },
+            {
+              "term_id": "scenario-title",
+              "display": "Scenario title"
+            },
+            {
+              "value": ", which may mix plain text with values, placeholders and "
             },
             {
               "term_id": "term-ref",
@@ -44997,7 +45036,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 16
+          "line": 17
         },
         "section": "Core test model",
         "avoid": []
@@ -45007,16 +45046,23 @@
         "kind": "object",
         "canonical": "Phase",
         "definition": {
-          "text": "The category of a step: `given`, `when`, or `then`. A step has exactly one phase.",
+          "text": "The category of a **Step**: `given`, `when`, or `then`. A step has exactly one phase.",
           "parts": [
             {
-              "value": "The category of a step: `given`, `when`, or `then`. A step has exactly one phase."
+              "value": "The category of a "
+            },
+            {
+              "term_id": "step",
+              "display": "Step"
+            },
+            {
+              "value": ": `given`, `when`, or `then`. A step has exactly one phase."
             }
           ]
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 17
+          "line": 18
         },
         "section": "Core test model",
         "avoid": []
@@ -45035,7 +45081,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 18
+          "line": 19
         },
         "section": "Core test model",
         "avoid": []
@@ -45054,7 +45100,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 19
+          "line": 20
         },
         "section": "Core test model",
         "avoid": []
@@ -45073,7 +45119,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 20
+          "line": 21
         },
         "section": "Core test model",
         "avoid": []
@@ -45113,7 +45159,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 26
+          "line": 27
         },
         "section": "Parametrization",
         "avoid": []
@@ -45123,10 +45169,17 @@
         "kind": null,
         "canonical": "Case",
         "definition": {
-          "text": "One row of a parametrized scenario: its **Case ID** and **Node ID**, its parameter values, its status, any error, and a skip or xfail reason.",
+          "text": "One row of a **Parametrized scenario**: its **Case ID** and **Node ID**, its parameter values, its **status**, any error, and a skip or xfail reason.",
           "parts": [
             {
-              "value": "One row of a parametrized scenario: its "
+              "value": "One row of a "
+            },
+            {
+              "term_id": "parametrized-scenario",
+              "display": "Parametrized scenario"
+            },
+            {
+              "value": ": its "
             },
             {
               "term_id": "case-id",
@@ -45140,13 +45193,20 @@
               "display": "Node ID"
             },
             {
-              "value": ", its parameter values, its status, any error, and a skip or xfail reason."
+              "value": ", its parameter values, its "
+            },
+            {
+              "term_id": "status",
+              "display": "status"
+            },
+            {
+              "value": ", any error, and a skip or xfail reason."
             }
           ]
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 27
+          "line": 28
         },
         "section": "Parametrization",
         "avoid": []
@@ -45179,7 +45239,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 28
+          "line": 29
         },
         "section": "Parametrization",
         "avoid": []
@@ -45212,7 +45272,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 29
+          "line": 30
         },
         "section": "Parametrization",
         "avoid": []
@@ -45222,23 +45282,23 @@
         "kind": null,
         "canonical": "Boolean phrase",
         "definition": {
-          "text": "Either of the two texts that word a Boolean in a step. Written as a phrase spec, a format spec holding the true phrase, a `|` and the false phrase: `{pinned:pins it|does not pin it}`. The step shows both phrases, and the **Parameter table** keeps the Boolean.",
+          "text": "Either of the two texts that word a Boolean in a step. Written as a phrase spec, a format spec holding the true phrase, a `|` and the false phrase: `{pinned:pins it|does not pin it}`. A grouped step shows both phrases and its **Parameter table** keeps the Boolean. An ungrouped step shows the phrase its value picks.",
           "parts": [
             {
-              "value": "Either of the two texts that word a Boolean in a step. Written as a phrase spec, a format spec holding the true phrase, a `|` and the false phrase: `{pinned:pins it|does not pin it}`. The step shows both phrases, and the "
+              "value": "Either of the two texts that word a Boolean in a step. Written as a phrase spec, a format spec holding the true phrase, a `|` and the false phrase: `{pinned:pins it|does not pin it}`. A grouped step shows both phrases and its "
             },
             {
               "term_id": "parameter-table",
               "display": "Parameter table"
             },
             {
-              "value": " keeps the Boolean."
+              "value": " keeps the Boolean. An ungrouped step shows the phrase its value picks."
             }
           ]
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 30
+          "line": 31
         },
         "section": "Parametrization",
         "avoid": []
@@ -45248,7 +45308,7 @@
         "kind": "activity",
         "canonical": "Group",
         "definition": {
-          "text": "Collapsing the **cases** of a **parametrized scenario** into one logical scenario carrying a **Parameter table**. Cases group when they share both the same name and the same scenario `id` \u2014 one test; two same-named scenarios of different tests stay separate. `@scenario(group_parametrized=False)` declines the merge, so each case lives on as its own scenario.",
+          "text": "Collapsing the **cases** of a **parametrized scenario** into one logical scenario carrying a **Parameter table**. Cases group when they share both the same **Scenario title** and the same scenario `id` \u2014 one test; two same-titled scenarios of different tests stay separate. `@scenario(group_parametrized=False)` declines the merge, so each case lives on as a **Per-case scenario**.",
           "parts": [
             {
               "value": "Collapsing the "
@@ -45272,13 +45332,27 @@
               "display": "Parameter table"
             },
             {
-              "value": ". Cases group when they share both the same name and the same scenario `id` \u2014 one test; two same-named scenarios of different tests stay separate. `@scenario(group_parametrized=False)` declines the merge, so each case lives on as its own scenario."
+              "value": ". Cases group when they share both the same "
+            },
+            {
+              "term_id": "scenario-title",
+              "display": "Scenario title"
+            },
+            {
+              "value": " and the same scenario `id` \u2014 one test; two same-titled scenarios of different tests stay separate. `@scenario(group_parametrized=False)` declines the merge, so each case lives on as a "
+            },
+            {
+              "term_id": "per-case-scenario",
+              "display": "Per-case scenario"
+            },
+            {
+              "value": "."
             }
           ]
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 31
+          "line": 32
         },
         "section": "Parametrization",
         "avoid": []
@@ -45288,30 +45362,30 @@
         "kind": null,
         "canonical": "Templatize",
         "definition": {
-          "text": "Derive the grouped-template step text by comparing every comparable **case**: what all of them share stays inline, and anything that varies points at a **parameter-table** column. The baseline comes from the first passed case, and every other passed case must narrate that same template \u2014 a failed case too, over the steps it shares with the baseline.",
+          "text": "Derive a grouped step's text by comparing the **cases** that passed: what all of them share stays inline, and anything that varies points at a **parameter-table** column. Every passed case must narrate the same template, and a case that did not pass must match it over the steps it shares with it.",
           "parts": [
             {
-              "value": "Derive the grouped-template step text by comparing every comparable "
+              "value": "Derive a grouped step's text by comparing the "
             },
             {
               "term_id": "case",
-              "display": "case"
+              "display": "cases"
             },
             {
-              "value": ": what all of them share stays inline, and anything that varies points at a "
+              "value": " that passed: what all of them share stays inline, and anything that varies points at a "
             },
             {
               "term_id": "parameter-table",
               "display": "parameter-table"
             },
             {
-              "value": " column. The baseline comes from the first passed case, and every other passed case must narrate that same template \u2014 a failed case too, over the steps it shares with the baseline."
+              "value": " column. Every passed case must narrate the same template, and a case that did not pass must match it over the steps it shares with it."
             }
           ]
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 32
+          "line": 33
         },
         "section": "Parametrization",
         "avoid": []
@@ -45337,7 +45411,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 38
+          "line": 39
         },
         "section": "Fixtures and recording",
         "avoid": []
@@ -45363,7 +45437,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 39
+          "line": 40
         },
         "section": "Fixtures and recording",
         "avoid": []
@@ -45396,7 +45470,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 40
+          "line": 41
         },
         "section": "Fixtures and recording",
         "avoid": []
@@ -45422,7 +45496,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 41
+          "line": 42
         },
         "section": "Fixtures and recording",
         "avoid": []
@@ -45455,7 +45529,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 42
+          "line": 43
         },
         "section": "Fixtures and recording",
         "avoid": []
@@ -45481,14 +45555,14 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 48
+          "line": 49
         },
         "section": "Collector state",
         "avoid": []
       },
       {
         "id": "active-scenario",
-        "kind": null,
+        "kind": "object",
         "canonical": "Active scenario",
         "definition": {
           "text": "The scenario currently being recorded into.",
@@ -45500,7 +45574,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 49
+          "line": 50
         },
         "section": "Collector state",
         "avoid": []
@@ -45533,25 +45607,6 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 50
-        },
-        "section": "Collector state",
-        "avoid": []
-      },
-      {
-        "id": "step-stack",
-        "kind": "object",
-        "canonical": "Step stack",
-        "definition": {
-          "text": "The chain of currently-open steps. Opening a step adds it, and leaving its block removes it.",
-          "parts": [
-            {
-              "value": "The chain of currently-open steps. Opening a step adds it, and leaving its block removes it."
-            }
-          ]
-        },
-        "source": {
-          "relpath": "GLOSSARY.md",
           "line": 51
         },
         "section": "Collector state",
@@ -45562,10 +45617,10 @@
         "kind": "object",
         "canonical": "Report",
         "definition": {
-          "text": "The output artifact: a JSON data file and optional self-contained HTML and Markdown renderings derived from it. The JSON is the source of truth.",
+          "text": "The output artifact, built from one JSON document: a JSON file, a self-contained HTML page and a Markdown document, each written only when asked for. The JSON is the source of truth.",
           "parts": [
             {
-              "value": "The output artifact: a JSON data file and optional self-contained HTML and Markdown renderings derived from it. The JSON is the source of truth."
+              "value": "The output artifact, built from one JSON document: a JSON file, a self-contained HTML page and a Markdown document, each written only when asked for. The JSON is the source of truth."
             }
           ]
         },
@@ -45581,10 +45636,17 @@
         "kind": "actor",
         "canonical": "Renderer",
         "definition": {
-          "text": "Converts a JSON report into a rendering \u2014 a self-contained HTML page or a Markdown document.",
+          "text": "Converts a JSON **Report** into a rendering \u2014 a self-contained HTML page or a Markdown document.",
           "parts": [
             {
-              "value": "Converts a JSON report into a rendering \u2014 a self-contained HTML page or a Markdown document."
+              "value": "Converts a JSON "
+            },
+            {
+              "term_id": "report",
+              "display": "Report"
+            },
+            {
+              "value": " into a rendering \u2014 a self-contained HTML page or a Markdown document."
             }
           ]
         },
@@ -45600,10 +45662,17 @@
         "kind": "object",
         "canonical": "Parameter coloring",
         "definition": {
-          "text": "Each parametrize column gets a stable highlight color; placeholders and matching values share that color wherever they appear in step text and the parameter table.",
+          "text": "Each `param` and `derived` column of a **Parameter table** gets a color, the same for every column of that name across the report. Its placeholders and values share that color in the step text and the table.",
           "parts": [
             {
-              "value": "Each parametrize column gets a stable highlight color; placeholders and matching values share that color wherever they appear in step text and the parameter table."
+              "value": "Each `param` and `derived` column of a "
+            },
+            {
+              "term_id": "parameter-table",
+              "display": "Parameter table"
+            },
+            {
+              "value": " gets a color, the same for every column of that name across the report. Its placeholders and values share that color in the step text and the table."
             }
           ]
         },
@@ -45645,7 +45714,7 @@
         "kind": null,
         "canonical": "Slug",
         "definition": {
-          "text": "What `#scenario=` addresses a **Scenario** by in the HTML **Report**: written by the recorder, unique within the report, and holding no `&`, `=`, `+`, `#` or whitespace (`booking/make`).",
+          "text": "What `#scenario=` addresses a **Scenario** by in the HTML **Report**: written by the recorder, unique within the report, and holding no `&`, `=`, `+`, `#`, `%` or whitespace (`booking/make`).",
           "parts": [
             {
               "value": "What `#scenario=` addresses a "
@@ -45662,7 +45731,7 @@
               "display": "Report"
             },
             {
-              "value": ": written by the recorder, unique within the report, and holding no `&`, `=`, `+`, `#` or whitespace (`booking/make`)."
+              "value": ": written by the recorder, unique within the report, and holding no `&`, `=`, `+`, `#`, `%` or whitespace (`booking/make`)."
             }
           ]
         },
@@ -45877,25 +45946,6 @@
         "avoid": []
       },
       {
-        "id": "theme",
-        "kind": null,
-        "canonical": "Theme",
-        "definition": {
-          "text": "The HTML report's colour scheme \u2014 `light`, `dark`, or `auto` (follow the viewer's system).",
-          "parts": [
-            {
-              "value": "The HTML report's colour scheme \u2014 `light`, `dark`, or `auto` (follow the viewer's system)."
-            }
-          ]
-        },
-        "source": {
-          "relpath": "GLOSSARY.md",
-          "line": 69
-        },
-        "section": "Report",
-        "avoid": []
-      },
-      {
         "id": "narration-lint",
         "kind": "actor",
         "canonical": "Narration lint",
@@ -45923,7 +45973,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 75
+          "line": 74
         },
         "section": "Narration lint",
         "avoid": []
@@ -45949,7 +45999,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 76
+          "line": 75
         },
         "section": "Narration lint",
         "avoid": []
@@ -45982,7 +46032,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 77
+          "line": 76
         },
         "section": "Narration lint",
         "avoid": []
@@ -46015,7 +46065,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 78
+          "line": 77
         },
         "section": "Narration lint",
         "avoid": []
@@ -46025,16 +46075,23 @@
         "kind": null,
         "canonical": "Delta report",
         "definition": {
-          "text": "What changed in a suite's scenarios and glossary terms between two *Reports*: a JSON file and an HTML page that hold only the added, removed and changed ones, built by `pytest-given delta`.",
+          "text": "What changed in a test suite's scenarios and glossary terms between two **Reports**: a JSON file and an HTML page that hold only the added, removed and changed ones, built by `pytest-given delta`.",
           "parts": [
             {
-              "value": "What changed in a suite's scenarios and glossary terms between two *Reports*: a JSON file and an HTML page that hold only the added, removed and changed ones, built by `pytest-given delta`."
+              "value": "What changed in a test suite's scenarios and glossary terms between two "
+            },
+            {
+              "term_id": "report",
+              "display": "Reports"
+            },
+            {
+              "value": ": a JSON file and an HTML page that hold only the added, removed and changed ones, built by `pytest-given delta`."
             }
           ]
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 84
+          "line": 83
         },
         "section": "Delta report",
         "avoid": []
@@ -46053,7 +46110,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 85
+          "line": 84
         },
         "section": "Delta report",
         "avoid": []
@@ -46063,10 +46120,85 @@
         "kind": null,
         "canonical": "Scenario identity",
         "definition": {
-          "text": "What pairs a *Scenario* across two reports, unique within one: a *Per-case scenario*'s `case_identity.node_id`, and any other scenario's `id`.",
+          "text": "What pairs a **Scenario** across two reports, unique within one: a **Per-case scenario**'s `case_identity.node_id`, and any other scenario's `id`.",
           "parts": [
             {
-              "value": "What pairs a *Scenario* across two reports, unique within one: a *Per-case scenario*'s `case_identity.node_id`, and any other scenario's `id`."
+              "value": "What pairs a "
+            },
+            {
+              "term_id": "scenario",
+              "display": "Scenario"
+            },
+            {
+              "value": " across two reports, unique within one: a "
+            },
+            {
+              "term_id": "per-case-scenario",
+              "display": "Per-case scenario"
+            },
+            {
+              "value": "'s `case_identity.node_id`, and any other scenario's `id`."
+            }
+          ]
+        },
+        "source": {
+          "relpath": "GLOSSARY.md",
+          "line": 85
+        },
+        "section": "Delta report",
+        "avoid": []
+      },
+      {
+        "id": "per-case-scenario",
+        "kind": null,
+        "canonical": "Per-case scenario",
+        "definition": {
+          "text": "One **Case** of a scenario with `group_parametrized` off: it carries a **Case ID** and **Node ID** and no **Parameter table**, so its **Scenario identity** is its **Node ID** and it never pairs by values.",
+          "parts": [
+            {
+              "value": "One "
+            },
+            {
+              "term_id": "case",
+              "display": "Case"
+            },
+            {
+              "value": " of a scenario with `group_parametrized` off: it carries a "
+            },
+            {
+              "term_id": "case-id",
+              "display": "Case ID"
+            },
+            {
+              "value": " and "
+            },
+            {
+              "term_id": "node-id",
+              "display": "Node ID"
+            },
+            {
+              "value": " and no "
+            },
+            {
+              "term_id": "parameter-table",
+              "display": "Parameter table"
+            },
+            {
+              "value": ", so its "
+            },
+            {
+              "term_id": "scenario-identity",
+              "display": "Scenario identity"
+            },
+            {
+              "value": " is its "
+            },
+            {
+              "term_id": "node-id",
+              "display": "Node ID"
+            },
+            {
+              "value": " and it never pairs by values."
             }
           ]
         },
@@ -46078,14 +46210,70 @@
         "avoid": []
       },
       {
-        "id": "per-case-scenario",
+        "id": "pairing",
         "kind": null,
-        "canonical": "Per-case scenario",
+        "canonical": "Pairing",
         "definition": {
-          "text": "One *Case* of a scenario with `group_parametrized` off: it carries a *Case ID* and *Node ID* and no *Parameter table*, so its *Scenario identity* is its *Node ID* and it never pairs by values.",
+          "text": "Matching an item of the *before* report with one of the *after* report, after the **Rename log** has rewritten the before side's identities. A **Scenario** pairs by its **Scenario identity**, then by its **Scenario title**. A **Case** pairs by its **Case ID**, then by its values. A **Term** pairs by its id, unless the two kinds differ and neither side is **uncategorized**. The unpaired are removed or added.",
           "parts": [
             {
-              "value": "One *Case* of a scenario with `group_parametrized` off: it carries a *Case ID* and *Node ID* and no *Parameter table*, so its *Scenario identity* is its *Node ID* and it never pairs by values."
+              "value": "Matching an item of the *before* report with one of the *after* report, after the "
+            },
+            {
+              "term_id": "rename-log",
+              "display": "Rename log"
+            },
+            {
+              "value": " has rewritten the before side's identities. A "
+            },
+            {
+              "term_id": "scenario",
+              "display": "Scenario"
+            },
+            {
+              "value": " pairs by its "
+            },
+            {
+              "term_id": "scenario-identity",
+              "display": "Scenario identity"
+            },
+            {
+              "value": ", then by its "
+            },
+            {
+              "term_id": "scenario-title",
+              "display": "Scenario title"
+            },
+            {
+              "value": ". A "
+            },
+            {
+              "term_id": "case",
+              "display": "Case"
+            },
+            {
+              "value": " pairs by its "
+            },
+            {
+              "term_id": "case-id",
+              "display": "Case ID"
+            },
+            {
+              "value": ", then by its values. A "
+            },
+            {
+              "term_id": "term",
+              "display": "Term"
+            },
+            {
+              "value": " pairs by its id, unless the two kinds differ and neither side is "
+            },
+            {
+              "term_id": "uncategorized",
+              "display": "uncategorized"
+            },
+            {
+              "value": ". The unpaired are removed or added."
             }
           ]
         },
@@ -46097,14 +46285,28 @@
         "avoid": []
       },
       {
-        "id": "pairing",
+        "id": "changed-part",
         "kind": null,
-        "canonical": "Pairing",
+        "canonical": "Changed part",
         "definition": {
-          "text": "Matching an item of the *before* report with one of the *after* report, by same *Scenario identity* (after the *Rename log* has rewritten the before side's) and then by same *Scenario title*. The unpaired are removed or added.",
+          "text": "One of title, steps, tags, status, parameters and attachments, in which a changed **Scenario** differs between the two sides of a **Delta report**.",
           "parts": [
             {
-              "value": "Matching an item of the *before* report with one of the *after* report, by same *Scenario identity* (after the *Rename log* has rewritten the before side's) and then by same *Scenario title*. The unpaired are removed or added."
+              "value": "One of title, steps, tags, status, parameters and attachments, in which a changed "
+            },
+            {
+              "term_id": "scenario",
+              "display": "Scenario"
+            },
+            {
+              "value": " differs between the two sides of a "
+            },
+            {
+              "term_id": "delta-report",
+              "display": "Delta report"
+            },
+            {
+              "value": "."
             }
           ]
         },
@@ -46116,39 +46318,27 @@
         "avoid": []
       },
       {
-        "id": "changed-part",
+        "id": "suggested-match",
         "kind": null,
-        "canonical": "Changed part",
+        "canonical": "Suggested match",
         "definition": {
-          "text": "One of title, steps, tags, status, parameters and attachments, in which a changed *Scenario* differs between the two sides of a *Delta report*.",
+          "text": "A removed and an added item that look like one renamed item. Never applied: the delta JSON records it as a rename-log entry, which an agent or a person confirms into the **Rename log** as it is.",
           "parts": [
             {
-              "value": "One of title, steps, tags, status, parameters and attachments, in which a changed *Scenario* differs between the two sides of a *Delta report*."
+              "value": "A removed and an added item that look like one renamed item. Never applied: the delta JSON records it as a rename-log entry, which an agent or a person confirms into the "
+            },
+            {
+              "term_id": "rename-log",
+              "display": "Rename log"
+            },
+            {
+              "value": " as it is."
             }
           ]
         },
         "source": {
           "relpath": "GLOSSARY.md",
           "line": 89
-        },
-        "section": "Delta report",
-        "avoid": []
-      },
-      {
-        "id": "suggested-match",
-        "kind": null,
-        "canonical": "Suggested match",
-        "definition": {
-          "text": "A removed and an added item that look like one renamed item. Never applied: the delta JSON records it as a rename-log entry, which an agent or a person confirms into the *Rename log* as it is.",
-          "parts": [
-            {
-              "value": "A removed and an added item that look like one renamed item. Never applied: the delta JSON records it as a rename-log entry, which an agent or a person confirms into the *Rename log* as it is."
-            }
-          ]
-        },
-        "source": {
-          "relpath": "GLOSSARY.md",
-          "line": 90
         },
         "section": "Delta report",
         "avoid": []
@@ -46167,7 +46357,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 100
+          "line": 99
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -46193,7 +46383,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 101
+          "line": 100
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -46203,16 +46393,16 @@
         "kind": null,
         "canonical": "Term paragraph",
         "definition": {
-          "text": "A term in a `ParagraphGlossary`, written as one paragraph: `**Term**:`, its definition, and an optional `_Avoid_:` line, the format of Matt Pocock's skills.",
+          "text": "A term in a `ParagraphGlossary`, written as one paragraph: `**Term**:`, its definition, and an optional `_Avoid_:` line.",
           "parts": [
             {
-              "value": "A term in a `ParagraphGlossary`, written as one paragraph: `**Term**:`, its definition, and an optional `_Avoid_:` line, the format of Matt Pocock's skills."
+              "value": "A term in a `ParagraphGlossary`, written as one paragraph: `**Term**:`, its definition, and an optional `_Avoid_:` line."
             }
           ]
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 102
+          "line": 101
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -46222,7 +46412,7 @@
         "kind": null,
         "canonical": "Glossary section",
         "definition": {
-          "text": "A named group of terms: the heading a **Markdown glossary** term sits under, or the `g.section(...)` a code glossary declares it through. The Glossary tab groups and filters by it.",
+          "text": "A named group of terms: the heading a **Markdown glossary** term sits under, or the `g.section(...)` a code glossary declares it through.",
           "parts": [
             {
               "value": "A named group of terms: the heading a "
@@ -46232,13 +46422,13 @@
               "display": "Markdown glossary"
             },
             {
-              "value": " term sits under, or the `g.section(...)` a code glossary declares it through. The Glossary tab groups and filters by it."
+              "value": " term sits under, or the `g.section(...)` a code glossary declares it through."
             }
           ]
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 103
+          "line": 102
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -46264,40 +46454,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 104
-        },
-        "section": "Domain Storytelling",
-        "avoid": []
-      },
-      {
-        "id": "deferred-term",
-        "kind": null,
-        "canonical": "Deferred term",
-        "definition": {
-          "text": "A term handed over before its kind is settled: what `g('foo')` and `g['foo']` on a code glossary return, and a **Markdown glossary** lookup of a row with no declared kind. **Kind inference** settles it later.",
-          "parts": [
-            {
-              "value": "A term handed over before its kind is settled: what `g('foo')` and `g['foo']` on a code glossary return, and a "
-            },
-            {
-              "term_id": "markdown-glossary",
-              "display": "Markdown glossary"
-            },
-            {
-              "value": " lookup of a row with no declared kind. "
-            },
-            {
-              "term_id": "kind-inference",
-              "display": "Kind inference"
-            },
-            {
-              "value": " settles it later."
-            }
-          ]
-        },
-        "source": {
-          "relpath": "GLOSSARY.md",
-          "line": 105
+          "line": 103
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -46307,7 +46464,7 @@
         "kind": null,
         "canonical": "Term",
         "definition": {
-          "text": "A glossary entry: an **Actor**, **Work Object**, **Activity**, or **uncategorized** term. Each carries an id (slug), a canonical name, a kind unless uncategorized, an optional definition, an optional **glossary section** and any **avoided words**.",
+          "text": "A glossary entry: an **Actor**, **Work Object**, **Activity**, or **uncategorized** term. Each carries an id, a canonical name, a kind unless uncategorized, an optional definition, an optional **glossary section** and any **avoided words**.",
           "parts": [
             {
               "value": "A glossary entry: an "
@@ -46338,7 +46495,7 @@
               "display": "uncategorized"
             },
             {
-              "value": " term. Each carries an id (slug), a canonical name, a kind unless uncategorized, an optional definition, an optional "
+              "value": " term. Each carries an id, a canonical name, a kind unless uncategorized, an optional definition, an optional "
             },
             {
               "term_id": "glossary-section",
@@ -46358,7 +46515,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 106
+          "line": 104
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -46368,7 +46525,7 @@
         "kind": null,
         "canonical": "Handle",
         "definition": {
-          "text": "What a glossary hands back for a **term**, the same from every accessor (`g.actor(...)`, `g('foo')`, `g['Guest']`, a captured `guest = ...`). It is what steps, scenario titles and sentences interpolate, in one of four surface forms: *bare* (`room` \u2014 the canonical display), **`.l`** (`room.l` \u2014 capitalized words lowercased, acronyms kept), **`.s`** (`room.s` \u2014 the **S-form**), or *called* (`room('Deluxe Suite')` \u2014 an **instance** on an Actor or Work Object, an inflection on an **Activity**). `.l` and `.s` also apply to a called form and chain (`room.l.s` reads *rooms*). Each form renders as a **term ref**. A story hands out a *sentence handle* the same way: `book_a_room['cancel']` by name or `book_a_room[3]` by number, which `pins=` takes.",
+          "text": "What a glossary hands back for a **term**, the same from every accessor (`g.actor(...)`, `g('foo')`, `g['Guest']`). Steps, scenario titles and sentences interpolate it in one of four surface forms, each rendered as a **term ref**: *bare* (the canonical name), `.l` (lowercased, acronyms kept), `.s` (the **S-form**), or *called* (`room('Deluxe Suite')`: an **instance** or an **inflection**). A story hands out a *sentence handle* the same way, by name or by number, which `pins=` takes.",
           "parts": [
             {
               "value": "What a glossary hands back for a "
@@ -46378,41 +46535,41 @@
               "display": "term"
             },
             {
-              "value": ", the same from every accessor (`g.actor(...)`, `g('foo')`, `g['Guest']`, a captured `guest = ...`). It is what steps, scenario titles and sentences interpolate, in one of four surface forms: *bare* (`room` \u2014 the canonical display), **`.l`** (`room.l` \u2014 capitalized words lowercased, acronyms kept), **`.s`** (`room.s` \u2014 the "
-            },
-            {
-              "term_id": "s-form",
-              "display": "S-form"
-            },
-            {
-              "value": "), or *called* (`room('Deluxe Suite')` \u2014 an "
-            },
-            {
-              "term_id": "instance",
-              "display": "instance"
-            },
-            {
-              "value": " on an Actor or Work Object, an inflection on an "
-            },
-            {
-              "term_id": "activity",
-              "display": "Activity"
-            },
-            {
-              "value": "). `.l` and `.s` also apply to a called form and chain (`room.l.s` reads *rooms*). Each form renders as a "
+              "value": ", the same from every accessor (`g.actor(...)`, `g('foo')`, `g['Guest']`). Steps, scenario titles and sentences interpolate it in one of four surface forms, each rendered as a "
             },
             {
               "term_id": "term-ref",
               "display": "term ref"
             },
             {
-              "value": ". A story hands out a *sentence handle* the same way: `book_a_room['cancel']` by name or `book_a_room[3]` by number, which `pins=` takes."
+              "value": ": *bare* (the canonical name), `.l` (lowercased, acronyms kept), `.s` (the "
+            },
+            {
+              "term_id": "s-form",
+              "display": "S-form"
+            },
+            {
+              "value": "), or *called* (`room('Deluxe Suite')`: an "
+            },
+            {
+              "term_id": "instance",
+              "display": "instance"
+            },
+            {
+              "value": " or an "
+            },
+            {
+              "term_id": "inflection",
+              "display": "inflection"
+            },
+            {
+              "value": "). A story hands out a *sentence handle* the same way, by name or by number, which `pins=` takes."
             }
           ]
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 107
+          "line": 105
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -46445,7 +46602,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 108
+          "line": 106
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -46464,7 +46621,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 109
+          "line": 107
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -46483,7 +46640,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 110
+          "line": 108
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -46516,7 +46673,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 111
+          "line": 109
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -46526,16 +46683,30 @@
         "kind": null,
         "canonical": "Term ref",
         "definition": {
-          "text": "An occurrence of a term inside narration, a clause or a definition.",
+          "text": "An occurrence of a term inside **narration**, a **clause** or a definition.",
           "parts": [
             {
-              "value": "An occurrence of a term inside narration, a clause or a definition."
+              "value": "An occurrence of a term inside "
+            },
+            {
+              "term_id": "narration",
+              "display": "narration"
+            },
+            {
+              "value": ", a "
+            },
+            {
+              "term_id": "clause",
+              "display": "clause"
+            },
+            {
+              "value": " or a definition."
             }
           ]
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 112
+          "line": 110
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -46568,7 +46739,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 113
+          "line": 111
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -46601,7 +46772,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 114
+          "line": 112
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -46634,7 +46805,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 115
+          "line": 113
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -46667,7 +46838,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 116
+          "line": 114
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -46714,7 +46885,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 117
+          "line": 115
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -46724,7 +46895,7 @@
         "kind": null,
         "canonical": "Clause part",
         "definition": {
-          "text": "A piece of a **clause**'s prose: a **term ref**, or a bare clause word. A bare clause word \u2014 a node label or edge connective \u2014 carries no kind or id, is never classified by inference, and never reaches the glossary. That last is what separates it from an **uncategorized** term, which has an id and is tracked.",
+          "text": "A piece of a **clause**'s prose: a **term ref**, or a bare clause word \u2014 a node label or edge connective that carries no kind or id and never reaches the glossary.",
           "parts": [
             {
               "value": "A piece of a "
@@ -46741,20 +46912,13 @@
               "display": "term ref"
             },
             {
-              "value": ", or a bare clause word. A bare clause word \u2014 a node label or edge connective \u2014 carries no kind or id, is never classified by inference, and never reaches the glossary. That last is what separates it from an "
-            },
-            {
-              "term_id": "uncategorized",
-              "display": "uncategorized"
-            },
-            {
-              "value": " term, which has an id and is tracked."
+              "value": ", or a bare clause word \u2014 a node label or edge connective that carries no kind or id and never reaches the glossary."
             }
           ]
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 118
+          "line": 116
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -46780,7 +46944,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 119
+          "line": 117
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -46806,33 +46970,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 120
-        },
-        "section": "Domain Storytelling",
-        "avoid": []
-      },
-      {
-        "id": "scenario-sentence-binding",
-        "kind": null,
-        "canonical": "Scenario\u2194sentence binding",
-        "definition": {
-          "text": "The link between a scenario (or step) and story sentences. `@scenario(stories=...)` names the stories a scenario is narration-matched against; a **pin** (`pins=` on `@scenario` or on `given`/`when`/`then`) binds sentences explicitly, in any story, whether `stories=` names it or not.",
-          "parts": [
-            {
-              "value": "The link between a scenario (or step) and story sentences. `@scenario(stories=...)` names the stories a scenario is narration-matched against; a "
-            },
-            {
-              "term_id": "pin",
-              "display": "pin"
-            },
-            {
-              "value": " (`pins=` on `@scenario` or on `given`/`when`/`then`) binds sentences explicitly, in any story, whether `stories=` names it or not."
-            }
-          ]
-        },
-        "source": {
-          "relpath": "GLOSSARY.md",
-          "line": 121
+          "line": 118
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -46842,7 +46980,7 @@
         "kind": null,
         "canonical": "Pin",
         "definition": {
-          "text": "What a sentence's **Handle** passed to `pins=` is recorded as, the way a term handle in narration is recorded as a **term ref**: a reference to a story and a sentence number. A pin binds explicitly and replaces narration matching \u2014 a step pin for that step, a scenario pin (`@scenario(pins=...)`) for every step of the scenario, which then covers its own pins plus its steps'. `pins=[]` pins nothing but still opts out of narration matching. A pin reaches under-anchored sentences too.",
+          "text": "What a sentence's **Handle** passed to `pins=` is recorded as, the way a term handle in narration is recorded as a **term ref**: a reference to a **story** and a **sentence** number. A pin binds explicitly and replaces narration matching \u2014 a step pin for that step, a scenario pin (`@scenario(pins=...)`) for every step of the scenario, which then covers its own pins plus its steps'. `pins=[]` pins nothing but still opts out of narration matching. A pin also covers a sentence with fewer than two terms, which narration matching skips.",
           "parts": [
             {
               "value": "What a sentence's "
@@ -46859,13 +46997,27 @@
               "display": "term ref"
             },
             {
-              "value": ": a reference to a story and a sentence number. A pin binds explicitly and replaces narration matching \u2014 a step pin for that step, a scenario pin (`@scenario(pins=...)`) for every step of the scenario, which then covers its own pins plus its steps'. `pins=[]` pins nothing but still opts out of narration matching. A pin reaches under-anchored sentences too."
+              "value": ": a reference to a "
+            },
+            {
+              "term_id": "story",
+              "display": "story"
+            },
+            {
+              "value": " and a "
+            },
+            {
+              "term_id": "sentence",
+              "display": "sentence"
+            },
+            {
+              "value": " number. A pin binds explicitly and replaces narration matching \u2014 a step pin for that step, a scenario pin (`@scenario(pins=...)`) for every step of the scenario, which then covers its own pins plus its steps'. `pins=[]` pins nothing but still opts out of narration matching. A pin also covers a sentence with fewer than two terms, which narration matching skips."
             }
           ]
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 122
+          "line": 119
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -46875,10 +47027,24 @@
         "kind": null,
         "canonical": "Coverage",
         "definition": {
-          "text": "The \"did this scenario touch that sentence\" relation. A sentence is covered when the set of terms it references is a subset of the terms a single step references \u2014 matching is per step, not against the union across steps, and on terms, not surface forms: an **instance** or **inflection** counts as its term. A **pin** covers its sentences directly instead, regardless of narration or term count.",
+          "text": "The \"did this scenario touch that sentence\" relation. Narration matching covers a **sentence** of a **story** the scenario names in `stories=` when the sentence references at least two terms and a single step references all of them \u2014 per step, not across steps, and on terms, not surface forms: an **instance** or **inflection** counts as its term. A **pin** covers its sentences directly instead, in any story, regardless of narration or term count.",
           "parts": [
             {
-              "value": "The \"did this scenario touch that sentence\" relation. A sentence is covered when the set of terms it references is a subset of the terms a single step references \u2014 matching is per step, not against the union across steps, and on terms, not surface forms: an "
+              "value": "The \"did this scenario touch that sentence\" relation. Narration matching covers a "
+            },
+            {
+              "term_id": "sentence",
+              "display": "sentence"
+            },
+            {
+              "value": " of a "
+            },
+            {
+              "term_id": "story",
+              "display": "story"
+            },
+            {
+              "value": " the scenario names in `stories=` when the sentence references at least two terms and a single step references all of them \u2014 per step, not across steps, and on terms, not surface forms: an "
             },
             {
               "term_id": "instance",
@@ -46899,13 +47065,13 @@
               "display": "pin"
             },
             {
-              "value": " covers its sentences directly instead, regardless of narration or term count."
+              "value": " covers its sentences directly instead, in any story, regardless of narration or term count."
             }
           ]
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 123
+          "line": 120
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -46915,7 +47081,7 @@
         "kind": null,
         "canonical": "Kind inference",
         "definition": {
-          "text": "The pass that assigns each undeclared term a kind from the **slot** positions it occupies across all story sentences; declared kinds are verified against observed positions instead. A term used in incompatible slots (or conflicting with its declared kind) raises. A term never referenced by any sentence stays **uncategorized**.",
+          "text": "The pass that assigns each undeclared term a kind from the **slot** positions it occupies across all story **sentences**; declared kinds are verified against observed positions instead. A term used in incompatible slots (or conflicting with its declared kind) raises. A term never referenced by any sentence stays **uncategorized**.",
           "parts": [
             {
               "value": "The pass that assigns each undeclared term a kind from the "
@@ -46925,7 +47091,14 @@
               "display": "slot"
             },
             {
-              "value": " positions it occupies across all story sentences; declared kinds are verified against observed positions instead. A term used in incompatible slots (or conflicting with its declared kind) raises. A term never referenced by any sentence stays "
+              "value": " positions it occupies across all story "
+            },
+            {
+              "term_id": "sentence",
+              "display": "sentences"
+            },
+            {
+              "value": "; declared kinds are verified against observed positions instead. A term used in incompatible slots (or conflicting with its declared kind) raises. A term never referenced by any sentence stays "
             },
             {
               "term_id": "uncategorized",
@@ -46938,7 +47111,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 124
+          "line": 121
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -46971,7 +47144,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 125
+          "line": 122
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -46997,7 +47170,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 126
+          "line": 123
         },
         "section": "Domain Storytelling",
         "avoid": []
@@ -47030,7 +47203,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 134
+          "line": 131
         },
         "section": "Collaboration",
         "avoid": []
@@ -47040,16 +47213,16 @@
         "kind": "actor",
         "canonical": "Domain Expert",
         "definition": {
-          "text": "Person who owns the domain knowledge and the ubiquitous language; source of domain stories and reviewer of scenarios and reports. A stakeholder in the broad sense.",
+          "text": "Person who owns the domain knowledge and the ubiquitous language; source of domain stories and reviewer of scenarios and reports.",
           "parts": [
             {
-              "value": "Person who owns the domain knowledge and the ubiquitous language; source of domain stories and reviewer of scenarios and reports. A stakeholder in the broad sense."
+              "value": "Person who owns the domain knowledge and the ubiquitous language; source of domain stories and reviewer of scenarios and reports."
             }
           ]
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 135
+          "line": 132
         },
         "section": "Collaboration",
         "avoid": []
@@ -47075,7 +47248,7 @@
         },
         "source": {
           "relpath": "GLOSSARY.md",
-          "line": 136
+          "line": 133
         },
         "section": "Collaboration",
         "avoid": []
@@ -47279,11 +47452,11 @@
                   "display": "Step"
                 },
                 {
-                  "value": "on the"
+                  "value": "into the"
                 },
                 {
-                  "term_id": "step-stack",
-                  "display": "Step stack"
+                  "term_id": "active-scenario",
+                  "display": "Active scenario"
                 }
               ]
             }

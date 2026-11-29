@@ -41,7 +41,7 @@ tag_t = pg['Tag']
 step_t = pg['Step']
 phase_t = pg['Phase']
 attachment_t = pg['Attachment']
-step_stack_t = pg['Step stack']
+active_scenario_t = pg['Active scenario']
 fixture_recording_t = pg['Fixture recording']
 step_fixture_t = pg['Step fixture']
 parametrized_scenario_t = pg['Parametrized scenario']
@@ -78,7 +78,9 @@ adopt_pytest_given = story(
         # 6
         sentence(agent, 'attaches', attachment_t, 'to a', step_t, name='attach'),
         # 7
-        sentence(collector_t, 'records', step_t, 'on the', step_stack_t, name='record'),
+        sentence(
+            collector_t, 'records', step_t, 'into the', active_scenario_t, name='record'
+        ),
         # 8
         sentence(
             collector_t,

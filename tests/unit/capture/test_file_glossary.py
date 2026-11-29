@@ -361,7 +361,7 @@ def test_file_glossary_call_known_name_returns_handle(glossary_file):
         glossary = TableGlossary(glossary_file)
     with when(t'a known {pg["Term"].l} is looked up by call'):
         handle = glossary('Guest')
-    with then(t'a {pg["Deferred term"].l} is returned'):
+    with then(t'a {pg["Term"].l} without a declared kind is returned'):
         assert handle.declared_kind is None
         assert handle.term.canonical == 'Guest'
 

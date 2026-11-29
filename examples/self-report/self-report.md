@@ -721,7 +721,7 @@
         ```
 - **when** the suite runs with --given-json
 - **then** the test passes
-- **then** the «scenario» «binds» both «stories» and covers the «sentence» of each
+- **then** the «scenario» binds both «stories» and covers the «sentence» of each
 
 ## ✓ A declared «story» appears in the report even when no «scenario» covers it
 `tests/integration/test_plugin.py::test_a_declared_story_no_scenario_covers_appears`
@@ -1235,13 +1235,13 @@
 - **then** the title reaches the JSON metadata
 - **then** the title also heads the Markdown rendering
 
-## ✓ `--given-theme` sets the «theme» the HTML «report» opens in
+## ✓ `--given-theme` sets the theme the HTML «report» opens in
 `tests/integration/test_plugin.py::test_given_theme_cli_flag_sets_the_report_default`
 
 - **given** a suite with one «scenario»
 - **when** the suite runs with --given-theme=dark
 - **then** the test passes
-- **then** the page declares dark as its default «theme»
+- **then** the page declares dark as its default theme
 
 ## ✓ A Markdown «report» printed to stdout is UTF-8, whatever the console's code page
 `tests/integration/test_plugin.py::test_md_on_stdout_is_utf8_on_a_codepage_console`
@@ -1251,11 +1251,11 @@
 - **when** the suite runs with a bare --given-md, in its own process
 - **then** the scenario heading carries its ✓ glyph, not an escape
 
-## ✓ An unknown «theme» stops the run before it collects
+## ✓ An unknown theme stops the run before it collects
 `tests/integration/test_plugin.py::test_an_unknown_theme_fails_before_the_suite_runs` · validation
 
 - **given** a suite that would otherwise pass
-- **when** the suite runs with a misspelled «theme», and no HTML report
+- **when** the suite runs with a misspelled theme, and no HTML report
 - **then** the run ends as a usage error, naming the flag the user typed
 - **then** no test ran
 
@@ -2067,7 +2067,7 @@
         | search | Look up options. |
         ```
 - **when** a known «term» is looked up by call
-- **then** a «deferred term» is returned
+- **then** a «term» without a declared kind is returned
 
 ## ✓ A «markdown glossary» is a closed vocabulary
 `tests/unit/capture/test_file_glossary.py::test_file_glossary_call_unknown_name_raises` · validation
@@ -2641,7 +2641,7 @@
 - **when** a {phase_name} «step» opens inside the «when_then» body
 - **then** the inner «step» is {outcome}
 - **then** a refusal reports the cross-phase nesting
-- **then** the «step stack» is left balanced
+- **then** no step is left open
 
 | phase_name | outcome |
 |---|---|
@@ -3011,7 +3011,7 @@
 ## ✓ A «markdown glossary» handle works in a t-string «step»
 `tests/unit/capture/test_template.py::test_tstring_with_file_term_handle_emits_term_ref`
 
-- **given** a «deferred term» from a «markdown glossary»
+- **given** a «term» from a «markdown glossary»
 - **when** it is interpolated into a t-string step
 - **then** the step carries a single «term ref»
 
@@ -3869,7 +3869,7 @@
 - **then** it is removed under its old kind and added under its new one
 - **then** narration refs to it still compare as the same term
 
-## ✓ A «parametrized scenario» takes the status of its worst «case»: failed, then xfailed, then passed, then skipped · 6 cases
+## ✓ A «parametrized scenario» takes the «status» of its worst «case»: failed, then error, then xfailed, then passed, then skipped · 8 cases
 `tests/unit/grouping/test_grouping.py::test_a_parametrized_scenario_takes_its_worst_cases_status` · parametrization
 
 - **given** «Cases» of one «parametrized scenario» that ended {statuses}, each xfailed one for the reason "planned"
@@ -3881,6 +3881,8 @@
 |---|---|---|
 | passed, failed, skipped | failed | None |
 | xfailed, failed | failed | None |
+| error, failed | failed | None |
+| xfailed, error | error | None |
 | passed, xfailed | xfailed | planned |
 | skipped, xfailed | xfailed | planned |
 | skipped, passed | passed | None |
@@ -5058,7 +5060,7 @@
 - **then** the preset is refused
 - **then** the error points at the env var and the raw-template escape hatch
 
-## ✓ An under-anchored «sentence» reads as untracked until a «pin» covers it · 2 cases
+## ✓ A «sentence» with fewer than two «terms» reads as untracked until a «pin» covers it · 2 cases
 `tests/unit/report/test_story_view.py::test_an_under_anchored_sentence_reads_as_untracked_until_pinned`
 
 - **given** a «story» whose only «sentence» names a single «term»
