@@ -97,7 +97,7 @@
   --term-actor-ink: #8a4310;    --term-actor-line: #cf763c;
   --term-object-ink: #0f6e64;   --term-object-line: #4ca095;
   --term-activity-ink: #5f2d9a; --term-activity-line: #906fc5;
-  --term-kindless-ink: #545962; --term-kindless-line: #8c9099;
+  --term-uncategorized-ink: #545962; --term-uncategorized-line: #8c9099;
 
   
 
@@ -153,7 +153,7 @@
   --term-actor-ink: #f5b47a;    --term-actor-line: #cb773e;
   --term-object-ink: #7fded0;   --term-object-line: #53a397;
   --term-activity-ink: #cbb5f7; --term-activity-line: #917dbd;
-  --term-kindless-ink: #b8b2c2; --term-kindless-line: #7f798a;
+  --term-uncategorized-ink: #b8b2c2; --term-uncategorized-line: #7f798a;
 
   --added-ink: #7ad7a0;   --added-line: #4fae7c;   --added-tint: #1f3329;   --added-tint-strong: #2d5641;
   --removed-ink: #f4968d; --removed-line: #d8675d; --removed-tint: #3b2228; --removed-tint-strong: #66303a;
@@ -1188,7 +1188,7 @@ span.param-highlight {
 .term-ref-actor { --kind-line: var(--term-actor-line); --kind-ink: var(--term-actor-ink); }
 .term-ref-object { --kind-line: var(--term-object-line); --kind-ink: var(--term-object-ink); }
 .term-ref-activity { --kind-line: var(--term-activity-line); --kind-ink: var(--term-activity-ink); }
-.term-ref-unknown { --kind-line: var(--term-kindless-line); --kind-ink: var(--term-kindless-ink); }
+.term-ref-unknown { --kind-line: var(--term-uncategorized-line); --kind-ink: var(--term-uncategorized-ink); }
 .term-ref--link { cursor: pointer; }
 
 
@@ -1634,7 +1634,7 @@ span.param-highlight {
 .kind-actor { --kind-line: var(--term-actor-line); --kind-ink: var(--term-actor-ink); }
 .kind-object { --kind-line: var(--term-object-line); --kind-ink: var(--term-object-ink); }
 .kind-activity { --kind-line: var(--term-activity-line); --kind-ink: var(--term-activity-ink); }
-.kind-kindless { --kind-line: var(--term-kindless-line); --kind-ink: var(--term-kindless-ink); }
+.kind-uncategorized { --kind-line: var(--term-uncategorized-line); --kind-ink: var(--term-uncategorized-ink); }
 
 
 .glossary-empty {
@@ -1974,10 +1974,10 @@ span.param-highlight {
   <header class="topbar"><div class="topbar-title" title="Coffee Shop Example">Coffee Shop Example</div>
     
     <div class="topbar-meta"><span class="run-trigger" tabindex="0" aria-describedby="run-tip">
-        <time datetime="2026-11-29T10:24:12.513447+00:00" data-local-time>2026-11-29 10:24 UTC</time><span class="run-tip" id="run-tip" role="tooltip">
+        <time datetime="2026-11-29T10:50:41.309045+00:00" data-local-time>2026-11-29 10:50 UTC</time><span class="run-tip" id="run-tip" role="tooltip">
       <span class="run-tip-row"> <span>Project</span> <span>pytest-given</span></span>
-      <span class="run-tip-row"> <span>Commit</span> <span class="run-tip-code">34ad9ab26a23d78d44423a215774e1c30a627a6a</span></span>
-      <span class="run-tip-row"> <span>Ran</span> <span><time datetime="2026-11-29T10:24:12.513447+00:00" data-local-time="zoned">2026-11-29 10:24 UTC</time></span></span><span class="run-tip-rule"></span>
+      <span class="run-tip-row"> <span>Commit</span> <span class="run-tip-code">8ecee0d77d8f037829b13bd7167f1aef85fdfc1f</span></span>
+      <span class="run-tip-row"> <span>Ran</span> <span><time datetime="2026-11-29T10:50:41.309045+00:00" data-local-time="zoned">2026-11-29 10:50 UTC</time></span></span><span class="run-tip-rule"></span>
       <span class="run-tip-row"> <span>Language</span> <span>Python 3.14.10</span></span>
       <span class="run-tip-row"> <span>Runner</span> <span>pytest 9.2.0</span></span>
       <span class="run-tip-row"> <span>Recorder</span> <span>pytest-given 0.7.0</span></span><span class="run-tip-rule"></span>
@@ -2148,7 +2148,7 @@ span.param-highlight {
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/34ad9ab26a23d78d44423a215774e1c30a627a6a/examples/coffeeshop/test_coffeeshop.py#L32">examples/coffeeshop/test_coffeeshop.py:32</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/8ecee0d77d8f037829b13bd7167f1aef85fdfc1f/examples/coffeeshop/test_coffeeshop.py#L32">examples/coffeeshop/test_coffeeshop.py:32</a></div>
       
     </div>
     </div>
@@ -2204,7 +2204,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/34ad9ab26a23d78d44423a215774e1c30a627a6a/examples/coffeeshop/test_coffeeshop.py#L41">examples/coffeeshop/test_coffeeshop.py:41</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/8ecee0d77d8f037829b13bd7167f1aef85fdfc1f/examples/coffeeshop/test_coffeeshop.py#L41">examples/coffeeshop/test_coffeeshop.py:41</a></div>
       
     </div>
     </div>
@@ -2247,7 +2247,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/34ad9ab26a23d78d44423a215774e1c30a627a6a/examples/coffeeshop/test_coffeeshop.py#L52">examples/coffeeshop/test_coffeeshop.py:52</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/8ecee0d77d8f037829b13bd7167f1aef85fdfc1f/examples/coffeeshop/test_coffeeshop.py#L52">examples/coffeeshop/test_coffeeshop.py:52</a></div>
       
     </div>
     </div>
@@ -2268,7 +2268,7 @@ Total:        $2.00</pre></div>
         
         
         <span class="scenario-status xfailed">⊗ expected failure</span>
-        <span class="scenario-duration">93ms</span>
+        <span class="scenario-duration">90ms</span>
       </span>
     </div>
 
@@ -2416,7 +2416,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/34ad9ab26a23d78d44423a215774e1c30a627a6a/examples/coffeeshop/test_coffeeshop.py#L61">examples/coffeeshop/test_coffeeshop.py:61</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/8ecee0d77d8f037829b13bd7167f1aef85fdfc1f/examples/coffeeshop/test_coffeeshop.py#L61">examples/coffeeshop/test_coffeeshop.py:61</a></div>
       
     </div>
     </div>
@@ -2495,7 +2495,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/34ad9ab26a23d78d44423a215774e1c30a627a6a/examples/coffeeshop/test_coffeeshop.py#L90">examples/coffeeshop/test_coffeeshop.py:90</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/8ecee0d77d8f037829b13bd7167f1aef85fdfc1f/examples/coffeeshop/test_coffeeshop.py#L90">examples/coffeeshop/test_coffeeshop.py:90</a></div>
       
     </div>
     </div>
@@ -2540,7 +2540,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/34ad9ab26a23d78d44423a215774e1c30a627a6a/examples/coffeeshop/test_coffeeshop.py#L102">examples/coffeeshop/test_coffeeshop.py:102</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/8ecee0d77d8f037829b13bd7167f1aef85fdfc1f/examples/coffeeshop/test_coffeeshop.py#L102">examples/coffeeshop/test_coffeeshop.py:102</a></div>
       
     </div>
     </div>
@@ -2617,7 +2617,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/34ad9ab26a23d78d44423a215774e1c30a627a6a/examples/coffeeshop/test_coffeeshop.py#L113">examples/coffeeshop/test_coffeeshop.py:113</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/8ecee0d77d8f037829b13bd7167f1aef85fdfc1f/examples/coffeeshop/test_coffeeshop.py#L113">examples/coffeeshop/test_coffeeshop.py:113</a></div>
       
     </div>
     </div>
@@ -2660,7 +2660,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/34ad9ab26a23d78d44423a215774e1c30a627a6a/examples/coffeeshop/test_coffeeshop.py#L123">examples/coffeeshop/test_coffeeshop.py:123</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/8ecee0d77d8f037829b13bd7167f1aef85fdfc1f/examples/coffeeshop/test_coffeeshop.py#L123">examples/coffeeshop/test_coffeeshop.py:123</a></div>
       
     </div>
     </div>
@@ -2705,7 +2705,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/34ad9ab26a23d78d44423a215774e1c30a627a6a/examples/coffeeshop/test_coffeeshop.py#L123">examples/coffeeshop/test_coffeeshop.py:123</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/8ecee0d77d8f037829b13bd7167f1aef85fdfc1f/examples/coffeeshop/test_coffeeshop.py#L123">examples/coffeeshop/test_coffeeshop.py:123</a></div>
       
     </div>
     </div>
@@ -2862,7 +2862,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/34ad9ab26a23d78d44423a215774e1c30a627a6a/examples/coffeeshop/test_coffeeshop.py#L141">examples/coffeeshop/test_coffeeshop.py:141</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/8ecee0d77d8f037829b13bd7167f1aef85fdfc1f/examples/coffeeshop/test_coffeeshop.py#L141">examples/coffeeshop/test_coffeeshop.py:141</a></div>
       
     </div>
     </div>
@@ -2942,7 +2942,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/34ad9ab26a23d78d44423a215774e1c30a627a6a/examples/coffeeshop/test_coffeeshop.py#L188">examples/coffeeshop/test_coffeeshop.py:188</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/8ecee0d77d8f037829b13bd7167f1aef85fdfc1f/examples/coffeeshop/test_coffeeshop.py#L188">examples/coffeeshop/test_coffeeshop.py:188</a></div>
       
     </div>
     </div>
@@ -3053,7 +3053,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/34ad9ab26a23d78d44423a215774e1c30a627a6a/examples/coffeeshop/test_coffeeshop.py#L204">examples/coffeeshop/test_coffeeshop.py:204</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/8ecee0d77d8f037829b13bd7167f1aef85fdfc1f/examples/coffeeshop/test_coffeeshop.py#L204">examples/coffeeshop/test_coffeeshop.py:204</a></div>
       
     </div>
     </div>
@@ -3104,7 +3104,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/34ad9ab26a23d78d44423a215774e1c30a627a6a/examples/coffeeshop/test_coffeeshop.py#L241">examples/coffeeshop/test_coffeeshop.py:241</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/8ecee0d77d8f037829b13bd7167f1aef85fdfc1f/examples/coffeeshop/test_coffeeshop.py#L241">examples/coffeeshop/test_coffeeshop.py:241</a></div>
       
     </div>
     </div>
@@ -3163,7 +3163,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/34ad9ab26a23d78d44423a215774e1c30a627a6a/examples/coffeeshop/test_coffeeshop.py#L258">examples/coffeeshop/test_coffeeshop.py:258</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/8ecee0d77d8f037829b13bd7167f1aef85fdfc1f/examples/coffeeshop/test_coffeeshop.py#L258">examples/coffeeshop/test_coffeeshop.py:258</a></div>
       
     </div>
     </div>
@@ -3182,7 +3182,7 @@ Total:        $2.00</pre></div>
         
         
         <span class="scenario-status failed">✗ failed</span>
-        <span class="scenario-duration">38ms</span>
+        <span class="scenario-duration">40ms</span>
       </span>
     </div>
 
@@ -3256,7 +3256,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/34ad9ab26a23d78d44423a215774e1c30a627a6a/examples/coffeeshop/test_coffeeshop.py#L274">examples/coffeeshop/test_coffeeshop.py:274</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/8ecee0d77d8f037829b13bd7167f1aef85fdfc1f/examples/coffeeshop/test_coffeeshop.py#L274">examples/coffeeshop/test_coffeeshop.py:274</a></div>
       
     </div>
     </div>
@@ -3389,7 +3389,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/34ad9ab26a23d78d44423a215774e1c30a627a6a/examples/coffeeshop/test_coffeeshop.py#L286">examples/coffeeshop/test_coffeeshop.py:286</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/8ecee0d77d8f037829b13bd7167f1aef85fdfc1f/examples/coffeeshop/test_coffeeshop.py#L286">examples/coffeeshop/test_coffeeshop.py:286</a></div>
       
     </div>
     </div>
@@ -3426,7 +3426,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/34ad9ab26a23d78d44423a215774e1c30a627a6a/examples/coffeeshop/test_coffeeshop.py#L294">examples/coffeeshop/test_coffeeshop.py:294</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/8ecee0d77d8f037829b13bd7167f1aef85fdfc1f/examples/coffeeshop/test_coffeeshop.py#L294">examples/coffeeshop/test_coffeeshop.py:294</a></div>
       
     </div>
     </div>
@@ -3447,7 +3447,7 @@ Total:        $2.00</pre></div>
         
         
         <span class="scenario-status xfailed">⊗ expected failure</span>
-        <span class="scenario-duration">40ms</span>
+        <span class="scenario-duration">38ms</span>
       </span>
     </div>
 
@@ -3530,7 +3530,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/34ad9ab26a23d78d44423a215774e1c30a627a6a/examples/coffeeshop/test_coffeeshop.py#L305">examples/coffeeshop/test_coffeeshop.py:305</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/8ecee0d77d8f037829b13bd7167f1aef85fdfc1f/examples/coffeeshop/test_coffeeshop.py#L305">examples/coffeeshop/test_coffeeshop.py:305</a></div>
       
     </div>
     </div>
@@ -3601,7 +3601,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/34ad9ab26a23d78d44423a215774e1c30a627a6a/examples/coffeeshop/test_coffeeshop.py#L316">examples/coffeeshop/test_coffeeshop.py:316</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/8ecee0d77d8f037829b13bd7167f1aef85fdfc1f/examples/coffeeshop/test_coffeeshop.py#L316">examples/coffeeshop/test_coffeeshop.py:316</a></div>
       
     </div>
     </div>
@@ -3922,7 +3922,7 @@ function reportApp() {
 
   const termRows = data.term_rows || glossaryTerms.map(t => ({
     key: t.id,
-    kind: t.kind || 'kindless',
+    kind: t.kind || 'uncategorized',
     section: t.section_key,
     defined: t.definition !== null && t.definition !== undefined,
     search: [t.canonical, ...t.avoid].join('\n').toLowerCase(),
@@ -3950,7 +3950,7 @@ function reportApp() {
     themeChoice: theme.choice,
     selectedStory: storyIds[0] || null,
     glossarySearch: '',
-    glossaryKindFilter: { actor: true, object: true, activity: true, kindless: true },
+    glossaryKindFilter: { actor: true, object: true, activity: true, uncategorized: true },
     glossaryDefinitionFilter: 'all',
 
 
@@ -4096,7 +4096,7 @@ function reportApp() {
       if (this.glossaryGrouping === 'section') {
         return [...counts.section.keys()].some(key => this.sectionShown(key));
       }
-      return ['actor', 'object', 'activity', 'kindless']
+      return ['actor', 'object', 'activity', 'uncategorized']
         .some(k => this.glossaryKindFilter[k] && counts.kind[k] > 0);
     },
     sectionShown(key) {
@@ -4452,7 +4452,7 @@ function reportApp() {
     _resetTermFilters() {
       this.glossarySearch = '';
       this.glossaryDefinitionFilter = 'all';
-      this.glossaryKindFilter = { actor: true, object: true, activity: true, kindless: true };
+      this.glossaryKindFilter = { actor: true, object: true, activity: true, uncategorized: true };
       this.sectionFilters = [];
     },
     filterScenariosByTerm(id) {

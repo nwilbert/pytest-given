@@ -55,15 +55,16 @@ def test_handles_are_memoized(glossary_file):
 
 
 @scenario(
-    t'File-loaded {pg["Term"].l.s} start {pg["Kindless"].l}',
+    t'File-loaded {pg["Term"].l.s} start {pg["Uncategorized"].l}',
 )
-def test_terms_start_kindless(glossary_file):
+def test_terms_start_uncategorized(glossary_file):
     with given('a Markdown glossary file with no kind column'):
         attach('Glossary file', GLOSSARY_MD)
     with when(t'a {pg["Markdown glossary"].l} loads it'):
         glossary = TableGlossary(glossary_file)
     with then(
-        t'each {pg["Term"].l} is {pg["Kindless"].l} until {pg["Kind inference"].l} runs'
+        t'each {pg["Term"].l} is {pg["Uncategorized"].l} until '
+        t'{pg["Kind inference"].l} runs'
     ):
         assert glossary['Guest'].term.kind is None
         assert glossary['Room'].term.kind is None
@@ -586,7 +587,7 @@ def test_paragraph_glossary_row_error_names_its_line(tmp_path):
         ParagraphGlossary(path)
 
 
-def test_paragraph_glossary_terms_are_kindless_and_closed(tmp_path):
+def test_paragraph_glossary_terms_are_uncategorized_and_closed(tmp_path):
     glossary = ParagraphGlossary(_write(tmp_path, ORDERING))
     assert {term.kind for term in glossary.terms} == {None}
     with pytest.raises(PytestGivenError, match='no glossary term'):

@@ -2,7 +2,7 @@
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json",
   "metadata": {
     "project": "pytest-given",
-    "timestamp": "2026-11-29T10:49:56.110960+00:00",
+    "timestamp": "2026-11-29T10:50:58.668056+00:00",
     "tools": [
       {
         "role": "language",
@@ -20,7 +20,7 @@
         "version": "0.7.0"
       }
     ],
-    "commit_sha": "8eb27b01c0b884358a5b1a6619859db1583fe120",
+    "commit_sha": "8ecee0d77d8f037829b13bd7167f1aef85fdfc1f",
     "title": "pytest-given Self-Report",
     "report_url": "https://nwilbert.github.io/pytest-given/dev/examples/self-report.html",
     "kind": "report",
@@ -55,7 +55,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 155,
+      "duration_ms": 146,
       "steps": [
         {
           "phase": "given",
@@ -540,7 +540,7 @@
       "slug": "cli/cli_glossary_only_renders_just_the_glossary",
       "tags": [],
       "status": "passed",
-      "duration_ms": 136,
+      "duration_ms": 140,
       "steps": [
         {
           "phase": "given",
@@ -684,7 +684,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 27,
+      "duration_ms": 24,
       "steps": [
         {
           "phase": "given",
@@ -1679,7 +1679,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 189,
+      "duration_ms": 203,
       "steps": [
         {
           "phase": "given",
@@ -1859,7 +1859,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 75,
+      "duration_ms": 78,
       "steps": [
         {
           "phase": "given",
@@ -1953,7 +1953,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 167,
+      "duration_ms": 158,
       "steps": [
         {
           "phase": "given",
@@ -2072,7 +2072,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 79,
+      "duration_ms": 77,
       "steps": [
         {
           "phase": "given",
@@ -2191,7 +2191,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 147,
+      "duration_ms": 153,
       "steps": [
         {
           "phase": "given",
@@ -2321,7 +2321,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 212,
+      "duration_ms": 221,
       "steps": [
         {
           "phase": "given",
@@ -2484,7 +2484,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 194,
+      "duration_ms": 187,
       "steps": [
         {
           "phase": "given",
@@ -2618,7 +2618,7 @@
       "slug": "cli_skills/install_prunes_directories_emptied_by_stale_file_removal",
       "tags": [],
       "status": "passed",
-      "duration_ms": 20,
+      "duration_ms": 22,
       "steps": [
         {
           "phase": "given",
@@ -2730,7 +2730,7 @@
       "slug": "plugin/a_scenario_reaches_the_report_with_its_tags_and_term_refs",
       "tags": [],
       "status": "passed",
-      "duration_ms": 54,
+      "duration_ms": 52,
       "steps": [
         {
           "phase": "given",
@@ -2912,7 +2912,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 57,
+      "duration_ms": 56,
       "steps": [
         {
           "phase": "given",
@@ -2998,7 +2998,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 136,
+      "duration_ms": 133,
       "steps": [
         {
           "phase": "given",
@@ -3094,7 +3094,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 70,
+      "duration_ms": 66,
       "steps": [
         {
           "phase": "given",
@@ -3192,7 +3192,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 66,
+      "duration_ms": 65,
       "steps": [
         {
           "phase": "given",
@@ -3272,7 +3272,7 @@
       "slug": "plugin/unannotated_test_not_in_report",
       "tags": [],
       "status": "passed",
-      "duration_ms": 70,
+      "duration_ms": 62,
       "steps": [
         {
           "phase": "given",
@@ -3381,7 +3381,7 @@
       "slug": "plugin/step_fixture_appears_as_given_step",
       "tags": [],
       "status": "passed",
-      "duration_ms": 71,
+      "duration_ms": 52,
       "steps": [
         {
           "phase": "given",
@@ -3510,7 +3510,7 @@
       "slug": "plugin/a_scenario_is_timed_from_past_its_step_fixture_setup",
       "tags": [],
       "status": "passed",
-      "duration_ms": 563,
+      "duration_ms": 557,
       "steps": [
         {
           "phase": "given",
@@ -3637,7 +3637,7 @@
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 61,
+      "duration_ms": 68,
       "steps": [
         {
           "phase": "given",
@@ -3821,7 +3821,7 @@
         "spec/parameter-table-case-ids"
       ],
       "status": "passed",
-      "duration_ms": 120,
+      "duration_ms": 116,
       "steps": [
         {
           "phase": "given",
@@ -4011,7 +4011,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 31,
+      "duration_ms": 39,
       "steps": [
         {
           "phase": "given",
@@ -4082,7 +4082,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 32,
+      "duration_ms": 43,
       "steps": [
         {
           "phase": "given",
@@ -4195,7 +4195,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 37,
+      "duration_ms": 41,
       "steps": [
         {
           "phase": "given",
@@ -4345,7 +4345,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 23,
+      "duration_ms": 16,
       "steps": [
         {
           "phase": "given",
@@ -4419,7 +4419,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 45,
+      "duration_ms": 44,
       "steps": [
         {
           "phase": "given",
@@ -4542,7 +4542,7 @@
         "spec/language-neutral-schema"
       ],
       "status": "passed",
-      "duration_ms": 158,
+      "duration_ms": 157,
       "steps": [
         {
           "phase": "given",
@@ -4749,7 +4749,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 103,
+      "duration_ms": 111,
       "steps": [
         {
           "phase": "given",
@@ -4885,7 +4885,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 83,
+      "duration_ms": 99,
       "steps": [
         {
           "phase": "given",
@@ -5020,7 +5020,7 @@
       "slug": "plugin/marked_expected_failure_is_xfailed",
       "tags": [],
       "status": "passed",
-      "duration_ms": 69,
+      "duration_ms": 72,
       "steps": [
         {
           "phase": "given",
@@ -5154,7 +5154,7 @@
         "spec/definition-refs"
       ],
       "status": "passed",
-      "duration_ms": 63,
+      "duration_ms": 74,
       "steps": [
         {
           "phase": "given",
@@ -5285,7 +5285,7 @@
       "slug": "plugin/editor_source_link_resolves_against_the_rootdir",
       "tags": [],
       "status": "passed",
-      "duration_ms": 200,
+      "duration_ms": 232,
       "steps": [
         {
           "phase": "given",
@@ -5361,7 +5361,7 @@
       "slug": "plugin/scenario_matched_against_two_stories",
       "tags": [],
       "status": "passed",
-      "duration_ms": 58,
+      "duration_ms": 90,
       "steps": [
         {
           "phase": "given",
@@ -5528,7 +5528,7 @@
       "slug": "plugin/a_declared_story_no_scenario_covers_appears",
       "tags": [],
       "status": "passed",
-      "duration_ms": 54,
+      "duration_ms": 75,
       "steps": [
         {
           "phase": "given",
@@ -5664,7 +5664,7 @@
       "slug": "plugin/a_pinned_scenario_still_counts_its_step_pins",
       "tags": [],
       "status": "passed",
-      "duration_ms": 61,
+      "duration_ms": 70,
       "steps": [
         {
           "phase": "given",
@@ -5806,7 +5806,7 @@
       "slug": "plugin/a_step_pin_into_a_story_outside_stories_covers_it",
       "tags": [],
       "status": "passed",
-      "duration_ms": 60,
+      "duration_ms": 56,
       "steps": [
         {
           "phase": "given",
@@ -5955,7 +5955,7 @@
       "slug": "plugin/a_wide_fixture_pin_counts_in_every_scenario_it_reaches",
       "tags": [],
       "status": "passed",
-      "duration_ms": 57,
+      "duration_ms": 61,
       "steps": [
         {
           "phase": "given",
@@ -6097,7 +6097,7 @@
       "slug": "plugin/a_pin_on_a_given_annotation_pins_its_step",
       "tags": [],
       "status": "passed",
-      "duration_ms": 66,
+      "duration_ms": 63,
       "steps": [
         {
           "phase": "given",
@@ -6240,7 +6240,7 @@
       "slug": "plugin/a_given_annotation_retells_the_step_fixture_pins",
       "tags": [],
       "status": "passed",
-      "duration_ms": 180,
+      "duration_ms": 172,
       "steps": [
         {
           "phase": "given",
@@ -6467,7 +6467,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 572,
+      "duration_ms": 555,
       "steps": [
         {
           "phase": "given",
@@ -6594,7 +6594,7 @@
       "slug": "plugin/glossary_in_a_test_module_is_discovered_without_a_story",
       "tags": [],
       "status": "passed",
-      "duration_ms": 52,
+      "duration_ms": 54,
       "steps": [
         {
           "phase": "given",
@@ -6709,7 +6709,7 @@
       "slug": "plugin/a_glossary_constructed_in_a_test_does_not_count",
       "tags": [],
       "status": "passed",
-      "duration_ms": 60,
+      "duration_ms": 59,
       "steps": [
         {
           "phase": "given",
@@ -6812,7 +6812,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 40,
+      "duration_ms": 44,
       "steps": [
         {
           "phase": "given",
@@ -6935,7 +6935,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 140,
+      "duration_ms": 117,
       "steps": [
         {
           "phase": "given",
@@ -7064,7 +7064,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 124,
+      "duration_ms": 139,
       "steps": [
         {
           "phase": "given",
@@ -7237,7 +7237,7 @@
       "slug": "plugin/no_output_flags_writes_nothing",
       "tags": [],
       "status": "passed",
-      "duration_ms": 34,
+      "duration_ms": 35,
       "steps": [
         {
           "phase": "given",
@@ -7334,7 +7334,7 @@
       "slug": "plugin/given_md_prints_fenced_block",
       "tags": [],
       "status": "passed",
-      "duration_ms": 55,
+      "duration_ms": 47,
       "steps": [
         {
           "phase": "given",
@@ -7416,7 +7416,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 330,
+      "duration_ms": 321,
       "steps": [
         {
           "phase": "given",
@@ -7693,7 +7693,7 @@
       "slug": "plugin/given_md_source_shows_the_test_function",
       "tags": [],
       "status": "passed",
-      "duration_ms": 63,
+      "duration_ms": 50,
       "steps": [
         {
           "phase": "given",
@@ -7787,7 +7787,7 @@
       "slug": "plugin/given_html_alone_writes_no_json",
       "tags": [],
       "status": "passed",
-      "duration_ms": 116,
+      "duration_ms": 126,
       "steps": [
         {
           "phase": "given",
@@ -7873,7 +7873,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 16,
+      "duration_ms": 15,
       "steps": [
         {
           "phase": "given",
@@ -7968,7 +7968,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 33,
+      "duration_ms": 27,
       "steps": [
         {
           "phase": "given",
@@ -8057,7 +8057,7 @@
       "slug": "plugin/given_title_cli_flag_names_the_report",
       "tags": [],
       "status": "passed",
-      "duration_ms": 70,
+      "duration_ms": 59,
       "steps": [
         {
           "phase": "given",
@@ -8166,7 +8166,7 @@
       "slug": "plugin/given_theme_cli_flag_sets_the_report_default",
       "tags": [],
       "status": "passed",
-      "duration_ms": 216,
+      "duration_ms": 186,
       "steps": [
         {
           "phase": "given",
@@ -8265,7 +8265,7 @@
       "slug": "plugin/md_on_stdout_is_utf8_on_a_codepage_console",
       "tags": [],
       "status": "passed",
-      "duration_ms": 616,
+      "duration_ms": 596,
       "steps": [
         {
           "phase": "given",
@@ -8350,7 +8350,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 20,
+      "duration_ms": 14,
       "steps": [
         {
           "phase": "given",
@@ -8464,7 +8464,7 @@
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 67,
+      "duration_ms": 50,
       "steps": [
         {
           "phase": "given",
@@ -8628,7 +8628,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 29,
+      "duration_ms": 27,
       "steps": [
         {
           "phase": "given",
@@ -8706,7 +8706,7 @@
       "slug": "plugin/the_marker_selects_the_scenarios_alone",
       "tags": [],
       "status": "passed",
-      "duration_ms": 31,
+      "duration_ms": 29,
       "steps": [
         {
           "phase": "given",
@@ -8844,7 +8844,7 @@
         "spec/boolean-phrases"
       ],
       "status": "passed",
-      "duration_ms": 52,
+      "duration_ms": 49,
       "steps": [
         {
           "phase": "given",
@@ -9011,7 +9011,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 71,
+      "duration_ms": 62,
       "steps": [
         {
           "phase": "given",
@@ -9154,7 +9154,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 32,
+      "duration_ms": 27,
       "steps": [
         {
           "phase": "given",
@@ -9282,7 +9282,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 28,
+      "duration_ms": 25,
       "steps": [
         {
           "phase": "given",
@@ -9367,7 +9367,7 @@
     {
       "id": "tests/integration/test_plugin_file_glossary.py::test_file_glossary_kinds_resolved_in_report",
       "narration": {
-        "text": "A markdown glossary's kindless terms reach the report with the kinds the run infers",
+        "text": "A markdown glossary's uncategorized terms reach the report with the kinds the run infers",
         "parts": [
           {
             "value": "A "
@@ -9380,8 +9380,8 @@
             "value": "'s "
           },
           {
-            "term_id": "kindless",
-            "display": "kindless"
+            "term_id": "uncategorized",
+            "display": "uncategorized"
           },
           {
             "value": " "
@@ -9411,12 +9411,12 @@
       "slug": "plugin_file_glossary/file_glossary_kinds_resolved_in_report",
       "tags": [],
       "status": "passed",
-      "duration_ms": 616,
+      "duration_ms": 599,
       "steps": [
         {
           "phase": "given",
           "narration": {
-            "text": "a markdown glossary of kindless terms and a story whose sentence uses them",
+            "text": "a markdown glossary of uncategorized terms and a story whose sentence uses them",
             "parts": [
               {
                 "value": "a "
@@ -9429,8 +9429,8 @@
                 "value": " of "
               },
               {
-                "term_id": "kindless",
-                "display": "kindless"
+                "term_id": "uncategorized",
+                "display": "uncategorized"
               },
               {
                 "value": " "
@@ -9589,7 +9589,7 @@
         "spec/glossary-sections"
       ],
       "status": "passed",
-      "duration_ms": 712,
+      "duration_ms": 639,
       "steps": [
         {
           "phase": "given",
@@ -9781,7 +9781,7 @@
       "slug": "plugin_lint/disabled_by_default_records_no_sources_and_reports_nothing",
       "tags": [],
       "status": "passed",
-      "duration_ms": 28,
+      "duration_ms": 27,
       "steps": [
         {
           "phase": "given",
@@ -9885,7 +9885,7 @@
       "slug": "plugin_lint/enabled_error_finding_fails_the_run",
       "tags": [],
       "status": "passed",
-      "duration_ms": 29,
+      "duration_ms": 28,
       "steps": [
         {
           "phase": "given",
@@ -9992,7 +9992,7 @@
       "slug": "plugin_lint/enabled_clean_suite_exits_zero_and_captures_sources",
       "tags": [],
       "status": "passed",
-      "duration_ms": 32,
+      "duration_ms": 26,
       "steps": [
         {
           "phase": "given",
@@ -10114,7 +10114,7 @@
       "slug": "plugin_lint/warn_override_prints_but_does_not_fail",
       "tags": [],
       "status": "passed",
-      "duration_ms": 36,
+      "duration_ms": 25,
       "steps": [
         {
           "phase": "given",
@@ -10245,7 +10245,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 126,
+      "duration_ms": 113,
       "steps": [
         {
           "phase": "given",
@@ -10486,7 +10486,7 @@
       "slug": "plugin_lint/the_flag_overrides_the_ini_in_both_directions",
       "tags": [],
       "status": "passed",
-      "duration_ms": 72,
+      "duration_ms": 59,
       "steps": [
         {
           "phase": "given",
@@ -10601,7 +10601,7 @@
       "slug": "plugin_lint/lint_error_does_not_mask_a_more_specific_exit_code",
       "tags": [],
       "status": "passed",
-      "duration_ms": 35,
+      "duration_ms": 23,
       "steps": [
         {
           "phase": "given",
@@ -10700,7 +10700,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 118,
+      "duration_ms": 107,
       "steps": [
         {
           "phase": "given",
@@ -10792,7 +10792,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 103,
+      "duration_ms": 81,
       "steps": [
         {
           "phase": "given",
@@ -10945,7 +10945,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 49,
+      "duration_ms": 41,
       "steps": [
         {
           "phase": "given",
@@ -11100,7 +11100,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 865,
+      "duration_ms": 790,
       "steps": [
         {
           "phase": "given",
@@ -12833,9 +12833,9 @@
       "pins": null
     },
     {
-      "id": "tests/unit/capture/test_file_glossary.py::test_terms_start_kindless",
+      "id": "tests/unit/capture/test_file_glossary.py::test_terms_start_uncategorized",
       "narration": {
-        "text": "File-loaded terms start kindless",
+        "text": "File-loaded terms start uncategorized",
         "parts": [
           {
             "value": "File-loaded "
@@ -12848,8 +12848,8 @@
             "value": " start "
           },
           {
-            "term_id": "kindless",
-            "display": "kindless"
+            "term_id": "uncategorized",
+            "display": "uncategorized"
           }
         ]
       },
@@ -12860,7 +12860,7 @@
         "test_file_glossary"
       ],
       "case_identity": null,
-      "slug": "file_glossary/terms_start_kindless",
+      "slug": "file_glossary/terms_start_uncategorized",
       "tags": [],
       "status": "passed",
       "duration_ms": 1,
@@ -12907,7 +12907,7 @@
         {
           "phase": "then",
           "narration": {
-            "text": "each term is kindless until kind inference runs",
+            "text": "each term is uncategorized until kind inference runs",
             "parts": [
               {
                 "value": "each "
@@ -12920,8 +12920,8 @@
                 "value": " is "
               },
               {
-                "term_id": "kindless",
-                "display": "kindless"
+                "term_id": "uncategorized",
+                "display": "uncategorized"
               },
               {
                 "value": " until "
@@ -13050,7 +13050,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 73
+        "line": 74
       },
       "story_ids": [],
       "pins": null
@@ -13153,7 +13153,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 91
+        "line": 92
       },
       "story_ids": [],
       "pins": null
@@ -13251,7 +13251,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 107
+        "line": 108
       },
       "story_ids": [],
       "pins": null
@@ -13353,7 +13353,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 126
+        "line": 127
       },
       "story_ids": [],
       "pins": null
@@ -13432,7 +13432,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 147
+        "line": 148
       },
       "story_ids": [],
       "pins": null
@@ -13537,7 +13537,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 166
+        "line": 167
       },
       "story_ids": [],
       "pins": null
@@ -13619,7 +13619,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 181
+        "line": 182
       },
       "story_ids": [],
       "pins": null
@@ -13705,7 +13705,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 201
+        "line": 202
       },
       "story_ids": [],
       "pins": null
@@ -13809,7 +13809,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 238
+        "line": 239
       },
       "story_ids": [],
       "pins": null
@@ -13844,7 +13844,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 9,
+      "duration_ms": 10,
       "steps": [
         {
           "phase": "given",
@@ -14004,7 +14004,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 265
+        "line": 266
       },
       "story_ids": [],
       "pins": null
@@ -14038,7 +14038,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 3,
+      "duration_ms": 2,
       "steps": [
         {
           "phase": "given",
@@ -14191,7 +14191,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 300
+        "line": 301
       },
       "story_ids": [],
       "pins": null
@@ -14297,7 +14297,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 336
+        "line": 337
       },
       "story_ids": [],
       "pins": null
@@ -14413,7 +14413,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 354
+        "line": 355
       },
       "story_ids": [],
       "pins": null
@@ -14527,7 +14527,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 368
+        "line": 369
       },
       "story_ids": [],
       "pins": null
@@ -14575,7 +14575,7 @@
         "spec/glossary-sections"
       ],
       "status": "passed",
-      "duration_ms": 2,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -14644,7 +14644,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 410
+        "line": 411
       },
       "story_ids": [],
       "pins": null
@@ -14685,7 +14685,7 @@
         "spec/glossary-sections"
       ],
       "status": "passed",
-      "duration_ms": 2,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -14743,7 +14743,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 469
+        "line": 470
       },
       "story_ids": [],
       "pins": null
@@ -14902,7 +14902,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 520
+        "line": 521
       },
       "story_ids": [],
       "pins": null
@@ -15950,9 +15950,9 @@
       "pins": null
     },
     {
-      "id": "tests/unit/capture/test_glossary.py::test_call_declares_kindless_term",
+      "id": "tests/unit/capture/test_glossary.py::test_call_declares_uncategorized_term",
       "narration": {
-        "text": "Calling the glossary declares a kindless term",
+        "text": "Calling the glossary declares an uncategorized term",
         "parts": [
           {
             "value": "Calling the "
@@ -15962,11 +15962,11 @@
             "display": "glossary"
           },
           {
-            "value": " declares a "
+            "value": " declares an "
           },
           {
-            "term_id": "kindless",
-            "display": "kindless"
+            "term_id": "uncategorized",
+            "display": "uncategorized"
           },
           {
             "value": " "
@@ -15984,7 +15984,7 @@
         "test_glossary"
       ],
       "case_identity": null,
-      "slug": "glossary/call_declares_kindless_term",
+      "slug": "glossary/call_declares_uncategorized_term",
       "tags": [],
       "status": "passed",
       "duration_ms": 0,
@@ -16030,7 +16030,7 @@
         {
           "phase": "then",
           "narration": {
-            "text": "the term is registered as kindless",
+            "text": "the term is registered as uncategorized",
             "parts": [
               {
                 "value": "the "
@@ -16043,8 +16043,8 @@
                 "value": " is registered as "
               },
               {
-                "term_id": "kindless",
-                "display": "kindless"
+                "term_id": "uncategorized",
+                "display": "uncategorized"
               }
             ]
           },
@@ -16283,7 +16283,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_glossary.py",
-        "line": 373
+        "line": 374
       },
       "story_ids": [],
       "pins": null
@@ -16545,7 +16545,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_glossary.py",
-        "line": 398
+        "line": 399
       },
       "story_ids": [],
       "pins": null
@@ -16648,7 +16648,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_glossary.py",
-        "line": 425
+        "line": 426
       },
       "story_ids": [],
       "pins": null
@@ -16737,7 +16737,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_glossary.py",
-        "line": 439
+        "line": 440
       },
       "story_ids": [],
       "pins": null
@@ -16810,7 +16810,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_glossary.py",
-        "line": 452
+        "line": 453
       },
       "story_ids": [],
       "pins": null
@@ -16944,22 +16944,22 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_glossary.py",
-        "line": 477
+        "line": 478
       },
       "story_ids": [],
       "pins": null
     },
     {
-      "id": "tests/unit/capture/test_kind_inference.py::test_a_kindless_term_takes_its_kind_from_its_slots",
+      "id": "tests/unit/capture/test_kind_inference.py::test_an_uncategorized_term_takes_its_kind_from_its_slots",
       "narration": {
-        "text": "A kindless term takes its kind from the slots it fills",
+        "text": "An uncategorized term takes its kind from the slots it fills",
         "parts": [
           {
-            "value": "A "
+            "value": "An "
           },
           {
-            "term_id": "kindless",
-            "display": "kindless"
+            "term_id": "uncategorized",
+            "display": "uncategorized"
           },
           {
             "value": " "
@@ -16987,7 +16987,7 @@
         "test_kind_inference"
       ],
       "case_identity": null,
-      "slug": "kind_inference/a_kindless_term_takes_its_kind_from_its_slots",
+      "slug": "kind_inference/an_uncategorized_term_takes_its_kind_from_its_slots",
       "tags": [
         "diagnostics"
       ],
@@ -16997,14 +16997,14 @@
         {
           "phase": "given",
           "narration": {
-            "text": "a kindless term filling the {slots} slots, one story each",
+            "text": "an uncategorized term filling the {slots} slots, one story each",
             "parts": [
               {
-                "value": "a "
+                "value": "an "
               },
               {
-                "term_id": "kindless",
-                "display": "kindless"
+                "term_id": "uncategorized",
+                "display": "uncategorized"
               },
               {
                 "value": " "
@@ -17107,7 +17107,7 @@
         "cases": [
           {
             "id": "actor-actor",
-            "node_id": "tests/unit/capture/test_kind_inference.py::test_a_kindless_term_takes_its_kind_from_its_slots[actor-actor]",
+            "node_id": "tests/unit/capture/test_kind_inference.py::test_an_uncategorized_term_takes_its_kind_from_its_slots[actor-actor]",
             "values": [
               "actor",
               "actor"
@@ -17119,7 +17119,7 @@
           },
           {
             "id": "verb-activity",
-            "node_id": "tests/unit/capture/test_kind_inference.py::test_a_kindless_term_takes_its_kind_from_its_slots[verb-activity]",
+            "node_id": "tests/unit/capture/test_kind_inference.py::test_an_uncategorized_term_takes_its_kind_from_its_slots[verb-activity]",
             "values": [
               "verb",
               "activity"
@@ -17131,7 +17131,7 @@
           },
           {
             "id": "noun-object",
-            "node_id": "tests/unit/capture/test_kind_inference.py::test_a_kindless_term_takes_its_kind_from_its_slots[noun-object]",
+            "node_id": "tests/unit/capture/test_kind_inference.py::test_an_uncategorized_term_takes_its_kind_from_its_slots[noun-object]",
             "values": [
               "noun",
               "object"
@@ -17143,7 +17143,7 @@
           },
           {
             "id": "actor, noun-actor",
-            "node_id": "tests/unit/capture/test_kind_inference.py::test_a_kindless_term_takes_its_kind_from_its_slots[actor, noun-actor]",
+            "node_id": "tests/unit/capture/test_kind_inference.py::test_an_uncategorized_term_takes_its_kind_from_its_slots[actor, noun-actor]",
             "values": [
               "actor, noun",
               "actor"
@@ -17165,16 +17165,16 @@
       "pins": null
     },
     {
-      "id": "tests/unit/capture/test_kind_inference.py::test_a_kindless_term_in_incompatible_slots_is_refused",
+      "id": "tests/unit/capture/test_kind_inference.py::test_an_uncategorized_term_in_incompatible_slots_is_refused",
       "narration": {
-        "text": "A kindless term filling incompatible slots is refused",
+        "text": "An uncategorized term filling incompatible slots is refused",
         "parts": [
           {
-            "value": "A "
+            "value": "An "
           },
           {
-            "term_id": "kindless",
-            "display": "kindless"
+            "term_id": "uncategorized",
+            "display": "uncategorized"
           },
           {
             "value": " "
@@ -17202,7 +17202,7 @@
         "test_kind_inference"
       ],
       "case_identity": null,
-      "slug": "kind_inference/a_kindless_term_in_incompatible_slots_is_refused",
+      "slug": "kind_inference/an_uncategorized_term_in_incompatible_slots_is_refused",
       "tags": [
         "diagnostics",
         "validation"
@@ -17213,14 +17213,14 @@
         {
           "phase": "given",
           "narration": {
-            "text": "a kindless term filling the {slots} slots, one story each",
+            "text": "an uncategorized term filling the {slots} slots, one story each",
             "parts": [
               {
-                "value": "a "
+                "value": "an "
               },
               {
-                "term_id": "kindless",
-                "display": "kindless"
+                "term_id": "uncategorized",
+                "display": "uncategorized"
               },
               {
                 "value": " "
@@ -17319,7 +17319,7 @@
         "cases": [
           {
             "id": "verb, actor",
-            "node_id": "tests/unit/capture/test_kind_inference.py::test_a_kindless_term_in_incompatible_slots_is_refused[verb, actor]",
+            "node_id": "tests/unit/capture/test_kind_inference.py::test_an_uncategorized_term_in_incompatible_slots_is_refused[verb, actor]",
             "values": [
               "verb, actor"
             ],
@@ -17330,7 +17330,7 @@
           },
           {
             "id": "verb, noun",
-            "node_id": "tests/unit/capture/test_kind_inference.py::test_a_kindless_term_in_incompatible_slots_is_refused[verb, noun]",
+            "node_id": "tests/unit/capture/test_kind_inference.py::test_an_uncategorized_term_in_incompatible_slots_is_refused[verb, noun]",
             "values": [
               "verb, noun"
             ],
@@ -17701,14 +17701,14 @@
         {
           "phase": "given",
           "narration": {
-            "text": "a glossary of kindless term entries",
+            "text": "a glossary of uncategorized term entries",
             "parts": [
               {
                 "value": "a glossary of "
               },
               {
-                "term_id": "kindless",
-                "display": "kindless"
+                "term_id": "uncategorized",
+                "display": "uncategorized"
               },
               {
                 "value": " "
@@ -17990,14 +17990,14 @@
         {
           "phase": "given",
           "narration": {
-            "text": "a kindless term used in verb, actor and noun slots",
+            "text": "an uncategorized term used in verb, actor and noun slots",
             "parts": [
               {
-                "value": "a "
+                "value": "an "
               },
               {
-                "term_id": "kindless",
-                "display": "kindless"
+                "term_id": "uncategorized",
+                "display": "uncategorized"
               },
               {
                 "value": " "
@@ -21073,7 +21073,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 0,
       "steps": [
         {
           "phase": "given",
@@ -22188,7 +22188,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 0,
       "steps": [
         {
           "phase": "given",
@@ -22835,7 +22835,7 @@
       "slug": "story/story_lookup_miss_lists_the_sentences",
       "tags": [],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 0,
       "steps": [
         {
           "phase": "given",
@@ -24017,7 +24017,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 3,
+      "duration_ms": 0,
       "steps": [
         {
           "phase": "given",
@@ -24132,7 +24132,7 @@
       "slug": "template/parse_tstring_single_interpolation",
       "tags": [],
       "status": "passed",
-      "duration_ms": 2,
+      "duration_ms": 0,
       "steps": [
         {
           "phase": "given",
@@ -24285,7 +24285,7 @@
       "slug": "template/a_tstring_term_ref_shows_what_its_handle_was_called_with",
       "tags": [],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 0,
       "steps": [
         {
           "phase": "given",
@@ -24820,7 +24820,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 7,
+      "duration_ms": 2,
       "steps": [
         {
           "phase": "given",
@@ -24935,7 +24935,7 @@
       "slug": "check/update_refuses_a_document_that_changed_while_it_ran",
       "tags": [],
       "status": "passed",
-      "duration_ms": 11,
+      "duration_ms": 3,
       "steps": [
         {
           "phase": "given",
@@ -25038,7 +25038,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 9,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -25166,7 +25166,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 7,
+      "duration_ms": 5,
       "steps": [
         {
           "phase": "given",
@@ -25337,7 +25337,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 3,
+      "duration_ms": 6,
       "steps": [
         {
           "phase": "given",
@@ -25504,7 +25504,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 3,
+      "duration_ms": 2,
       "steps": [
         {
           "phase": "given",
@@ -25635,7 +25635,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 8,
+      "duration_ms": 7,
       "steps": [
         {
           "phase": "given",
@@ -25959,7 +25959,7 @@
         "spec/citations-list"
       ],
       "status": "passed",
-      "duration_ms": 19,
+      "duration_ms": 18,
       "steps": [
         {
           "phase": "given",
@@ -26227,7 +26227,7 @@
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 10,
+      "duration_ms": 9,
       "steps": [
         {
           "phase": "given",
@@ -26369,7 +26369,7 @@
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 2,
+      "duration_ms": 4,
       "steps": [
         {
           "phase": "given",
@@ -26516,7 +26516,7 @@
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 3,
+      "duration_ms": 2,
       "steps": [
         {
           "phase": "given",
@@ -27244,7 +27244,7 @@
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 27,
+      "duration_ms": 21,
       "steps": [
         {
           "phase": "given",
@@ -27454,7 +27454,7 @@
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 14,
+      "duration_ms": 7,
       "steps": [
         {
           "phase": "given",
@@ -27974,7 +27974,7 @@
         "spec/term-citations"
       ],
       "status": "passed",
-      "duration_ms": 3,
+      "duration_ms": 2,
       "steps": [
         {
           "phase": "given",
@@ -28126,7 +28126,7 @@
         "spec/term-citations"
       ],
       "status": "passed",
-      "duration_ms": 7,
+      "duration_ms": 6,
       "steps": [
         {
           "phase": "given",
@@ -28432,7 +28432,7 @@
         "spec/term-citations"
       ],
       "status": "passed",
-      "duration_ms": 5,
+      "duration_ms": 4,
       "steps": [
         {
           "phase": "given",
@@ -28585,7 +28585,7 @@
         "spec/term-citations"
       ],
       "status": "passed",
-      "duration_ms": 2,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -28720,7 +28720,7 @@
         "spec/term-citations"
       ],
       "status": "passed",
-      "duration_ms": 3,
+      "duration_ms": 2,
       "steps": [
         {
           "phase": "given",
@@ -29557,7 +29557,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 0,
       "steps": [
         {
           "phase": "given",
@@ -29917,7 +29917,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 0,
       "steps": [
         {
           "phase": "given",
@@ -36451,7 +36451,7 @@
       "slug": "ast_rules/empty_step_fires_on_pass_only_body",
       "tags": [],
       "status": "passed",
-      "duration_ms": 2,
+      "duration_ms": 5,
       "steps": [
         {
           "phase": "given",
@@ -39019,16 +39019,16 @@
       "pins": null
     },
     {
-      "id": "tests/unit/model/test_term_refs.py::test_build_glossary_aggregations_kindless_term_records_only_story_ref",
+      "id": "tests/unit/model/test_term_refs.py::test_build_glossary_aggregations_uncategorized_term_records_only_story_ref",
       "narration": {
-        "text": "A kindless term records only its story ref",
+        "text": "An uncategorized term records only its story ref",
         "parts": [
           {
-            "value": "A "
+            "value": "An "
           },
           {
-            "term_id": "kindless",
-            "display": "kindless"
+            "term_id": "uncategorized",
+            "display": "uncategorized"
           },
           {
             "value": " "
@@ -39056,7 +39056,7 @@
         "test_term_refs"
       ],
       "case_identity": null,
-      "slug": "term_refs/build_glossary_aggregations_kindless_term_records_only_story_ref",
+      "slug": "term_refs/build_glossary_aggregations_uncategorized_term_records_only_story_ref",
       "tags": [],
       "status": "passed",
       "duration_ms": 0,
@@ -39064,14 +39064,14 @@
         {
           "phase": "given",
           "narration": {
-            "text": "a kindless term referenced by a story sentence",
+            "text": "an uncategorized term referenced by a story sentence",
             "parts": [
               {
-                "value": "a "
+                "value": "an "
               },
               {
-                "term_id": "kindless",
-                "display": "kindless"
+                "term_id": "uncategorized",
+                "display": "uncategorized"
               },
               {
                 "value": " "
@@ -39289,7 +39289,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/model/test_term_refs.py",
-        "line": 423
+        "line": 430
       },
       "story_ids": [],
       "pins": null
@@ -39405,7 +39405,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/model/test_term_refs.py",
-        "line": 512
+        "line": 519
       },
       "story_ids": [],
       "pins": null
@@ -41435,7 +41435,7 @@
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 175,
+      "duration_ms": 170,
       "steps": [
         {
           "phase": "given",
@@ -41666,7 +41666,7 @@
       "slug": "html_renderer/a_report_without_scenarios_opens_on_its_glossary",
       "tags": [],
       "status": "passed",
-      "duration_ms": 56,
+      "duration_ms": 53,
       "steps": [
         {
           "phase": "given",
@@ -46307,7 +46307,7 @@
         "kind": null,
         "canonical": "Term",
         "definition": {
-          "text": "A glossary entry: an **Actor**, **Work Object**, **Activity**, or **kindless** term. Each carries an id (slug), a canonical name, a kind unless kindless, an optional definition, an optional **glossary section** and any **avoided words**.",
+          "text": "A glossary entry: an **Actor**, **Work Object**, **Activity**, or **uncategorized** term. Each carries an id (slug), a canonical name, a kind unless uncategorized, an optional definition, an optional **glossary section** and any **avoided words**.",
           "parts": [
             {
               "value": "A glossary entry: an "
@@ -46334,11 +46334,11 @@
               "value": ", or "
             },
             {
-              "term_id": "kindless",
-              "display": "kindless"
+              "term_id": "uncategorized",
+              "display": "uncategorized"
             },
             {
-              "value": " term. Each carries an id (slug), a canonical name, a kind unless kindless, an optional definition, an optional "
+              "value": " term. Each carries an id (slug), a canonical name, a kind unless uncategorized, an optional definition, an optional "
             },
             {
               "term_id": "glossary-section",
@@ -46724,7 +46724,7 @@
         "kind": null,
         "canonical": "Clause part",
         "definition": {
-          "text": "A piece of a **clause**'s prose: a **term ref**, or a bare clause word. A bare clause word \u2014 a node label or edge connective \u2014 carries no kind or id, is never classified by inference, and never reaches the glossary. That last is what separates it from a **kindless** term, which has an id and is tracked.",
+          "text": "A piece of a **clause**'s prose: a **term ref**, or a bare clause word. A bare clause word \u2014 a node label or edge connective \u2014 carries no kind or id, is never classified by inference, and never reaches the glossary. That last is what separates it from an **uncategorized** term, which has an id and is tracked.",
           "parts": [
             {
               "value": "A piece of a "
@@ -46741,11 +46741,11 @@
               "display": "term ref"
             },
             {
-              "value": ", or a bare clause word. A bare clause word \u2014 a node label or edge connective \u2014 carries no kind or id, is never classified by inference, and never reaches the glossary. That last is what separates it from a "
+              "value": ", or a bare clause word. A bare clause word \u2014 a node label or edge connective \u2014 carries no kind or id, is never classified by inference, and never reaches the glossary. That last is what separates it from an "
             },
             {
-              "term_id": "kindless",
-              "display": "kindless"
+              "term_id": "uncategorized",
+              "display": "uncategorized"
             },
             {
               "value": " term, which has an id and is tracked."
@@ -46915,7 +46915,7 @@
         "kind": null,
         "canonical": "Kind inference",
         "definition": {
-          "text": "The pass that assigns each undeclared term a kind from the **slot** positions it occupies across all story sentences; declared kinds are verified against observed positions instead. A term used in incompatible slots (or conflicting with its declared kind) raises. A term never referenced by any sentence stays **kindless**.",
+          "text": "The pass that assigns each undeclared term a kind from the **slot** positions it occupies across all story sentences; declared kinds are verified against observed positions instead. A term used in incompatible slots (or conflicting with its declared kind) raises. A term never referenced by any sentence stays **uncategorized**.",
           "parts": [
             {
               "value": "The pass that assigns each undeclared term a kind from the "
@@ -46928,8 +46928,8 @@
               "value": " positions it occupies across all story sentences; declared kinds are verified against observed positions instead. A term used in incompatible slots (or conflicting with its declared kind) raises. A term never referenced by any sentence stays "
             },
             {
-              "term_id": "kindless",
-              "display": "kindless"
+              "term_id": "uncategorized",
+              "display": "uncategorized"
             },
             {
               "value": "."
@@ -46944,9 +46944,9 @@
         "avoid": []
       },
       {
-        "id": "kindless",
+        "id": "uncategorized",
         "kind": null,
-        "canonical": "Kindless",
+        "canonical": "Uncategorized",
         "definition": {
           "text": "A term with no kind, because **kind inference** finds no story **slot** to infer from (a term used only in t-string steps, never in a sentence).",
           "parts": [
@@ -46981,14 +46981,14 @@
         "kind": null,
         "canonical": "Undefined",
         "definition": {
-          "text": "A term with no definition. Orthogonal to **kindless**.",
+          "text": "A term with no definition. Orthogonal to **uncategorized**.",
           "parts": [
             {
               "value": "A term with no definition. Orthogonal to "
             },
             {
-              "term_id": "kindless",
-              "display": "kindless"
+              "term_id": "uncategorized",
+              "display": "uncategorized"
             },
             {
               "value": "."

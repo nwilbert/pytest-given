@@ -262,7 +262,7 @@
         {% set term = entry.term %}
         {% set agg = entry.aggregation %}
         {% set scn_ids = entry.scenario_ids %}
-        <div class="entry kind-{{ term.kind or 'kindless' }}" id="term-{{ term.id }}" data-term-id="{{ term.id }}"
+        <div class="entry kind-{{ term.kind or 'uncategorized' }}" id="term-{{ term.id }}" data-term-id="{{ term.id }}"
              x-show="termShown($el.dataset.termId)">
           <div class="entry-head{{ '' if entry.has_references else ' entry-head-static' }}" data-term-id="{{ term.id }}"{% if entry.has_references %} @click="toggleTerm($el.dataset.termId)"{% endif %}>
             {% if entry.has_references %}

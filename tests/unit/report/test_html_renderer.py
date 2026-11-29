@@ -1874,7 +1874,7 @@ def test_render_glossary_all_uncategorized_hides_kind_ui(tmp_path: Path) -> None
     # Kind filter section is gone.
     assert 'Show kinds' not in content
     # The 'Uncategorized' kind header is gone.
-    assert 'kind-title kind-kindless' not in content
+    assert 'kind-title kind-uncategorized' not in content
     # But the terms still render.
     assert 'Widget' in content
     assert 'Gadget' in content
@@ -1883,7 +1883,7 @@ def test_render_glossary_all_uncategorized_hides_kind_ui(tmp_path: Path) -> None
 def test_render_glossary_with_categorized_terms_keeps_kind_ui(tmp_path: Path) -> None:
     """When at least one term is categorized, the kind machinery stays: the
     'Show kinds' sidebar section and the 'Uncategorized' header for the
-    remaining kindless terms both render."""
+    remaining uncategorized terms both render."""
     payload = {
         'glossary': {
             'terms': [
@@ -1897,7 +1897,7 @@ def test_render_glossary_with_categorized_terms_keeps_kind_ui(tmp_path: Path) ->
     render_html(_report(payload), html_path)
     content = html_path.read_text(encoding='utf-8')
     assert 'Show kinds' in content
-    assert 'kind-title kind-kindless' in content
+    assert 'kind-title kind-uncategorized' in content
     # The header breakdown still names the kinds.
     assert '1 actor' in content
     assert '1 uncategorized' in content
@@ -1925,7 +1925,7 @@ def test_render_glossary_all_uncategorized_header_omits_kind_breakdown(
     # These phrases only ever appear in the header breakdown.
     assert '0 actor' not in content
     assert 'work object' not in content
-    assert 'uncategorized' not in content
+    assert '2 uncategorized' not in content
 
 
 def test_render_emits_short_scenario_slug_anchor_and_global(tmp_path: Path) -> None:

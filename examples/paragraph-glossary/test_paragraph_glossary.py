@@ -10,7 +10,7 @@ Key behaviours shown:
 - `## Relationships` and `## Flagged ambiguities` are not term text, so the
   reader skips them.
 - Definition refs (`**Member**` inside a definition) link terms to each other.
-- No story places the terms in a sentence, so every term stays kindless.
+- No story places the terms in a sentence, so every term stays uncategorized.
 """
 
 from datetime import date, timedelta

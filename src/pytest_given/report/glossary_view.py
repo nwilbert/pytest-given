@@ -61,7 +61,7 @@ class TermEntry:
 
 # A term's kind as the Glossary view keys on it: the model's three, plus the
 # bucket a term whose kind was never settled falls into.
-type KindKey = TermKind | Literal['kindless']
+type KindKey = TermKind | Literal['uncategorized']
 
 
 @dataclass(frozen=True)
@@ -90,7 +90,7 @@ class KindGrouping[Entry]:
     """Terms under their kind headings, and the kinds the sidebar filters on.
 
     `all_uncategorized` says the kind grouping carries no information — every
-    term is kindless — so the template drops the filter section and the
+    term is uncategorized — so the template drops the filter section and the
     'Uncategorized' heading and shows a flat list.
     """
 
@@ -143,7 +143,7 @@ _KIND_GROUPS: tuple[_KindRow, ...] = (
     _KindRow('Actors', 'actor', 'actor'),
     _KindRow('Work Objects', 'object', 'work object'),
     _KindRow('Activities', 'activity', 'activity'),
-    _KindRow('Uncategorized', 'kindless', 'uncategorized'),
+    _KindRow('Uncategorized', 'uncategorized', 'uncategorized'),
 )
 
 
@@ -177,7 +177,7 @@ def group_by_kind[Entry](
 ) -> KindGrouping[Entry]:
     by_kind: dict[KindKey, list[Entry]] = {row.key: [] for row in _KIND_GROUPS}
     for entry in entries:
-        by_kind[kind_of(entry) or 'kindless'].append(entry)
+        by_kind[kind_of(entry) or 'uncategorized'].append(entry)
     counts = {key: len(group) for key, group in by_kind.items()}
     return KindGrouping(
         groups=[
@@ -187,7 +187,7 @@ def group_by_kind[Entry](
         ],
         kinds=_kind_tallies(counts),
         all_uncategorized=bool(
-            counts['kindless']
+            counts['uncategorized']
             and not (counts['actor'] or counts['object'] or counts['activity'])
         ),
     )
@@ -238,7 +238,7 @@ def _section_groups(
 def _kind_tallies(counts: dict[KindKey, int]) -> list[KindTally]:
     """The kinds the sidebar filters on and the header counts.
 
-    `kindless` appears only when something is in it — an empty bucket is not a
+    `uncategorized` appears only when something is in it — an empty bucket is not a
     filter worth offering — while the three real kinds always do, so their
     checkboxes do not appear and disappear as terms are categorized.
     """
@@ -249,12 +249,12 @@ def _kind_tallies(counts: dict[KindKey, int]) -> list[KindTally]:
             count=counts[row.key],
             summary=(
                 f'{counts[row.key]} {row.noun}'
-                if row.key == 'kindless'
+                if row.key == 'uncategorized'
                 else plural(counts[row.key], row.noun)
             ),
         )
         for row in _KIND_GROUPS
-        if row.key != 'kindless' or counts[row.key]
+        if row.key != 'uncategorized' or counts[row.key]
     ]
 
 

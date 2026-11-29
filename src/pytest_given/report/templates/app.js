@@ -258,7 +258,7 @@ function reportApp() {
   // across two of them. The delta page ships its own, a row per card.
   const termRows = data.term_rows || glossaryTerms.map(t => ({
     key: t.id,
-    kind: t.kind || 'kindless',
+    kind: t.kind || 'uncategorized',
     section: t.section_key,
     defined: t.definition !== null && t.definition !== undefined,
     search: [t.canonical, ...t.avoid].join('\n').toLowerCase(),
@@ -286,7 +286,7 @@ function reportApp() {
     themeChoice: theme.choice,
     selectedStory: storyIds[0] || null,
     glossarySearch: '',
-    glossaryKindFilter: { actor: true, object: true, activity: true, kindless: true },
+    glossaryKindFilter: { actor: true, object: true, activity: true, uncategorized: true },
     glossaryDefinitionFilter: 'all',
     // 'section', 'kind' or 'flat': the grouping the tab opens in, as the
     // template renders it. Not in the hash, as the kind checkboxes are not.
@@ -432,7 +432,7 @@ function reportApp() {
       if (this.glossaryGrouping === 'section') {
         return [...counts.section.keys()].some(key => this.sectionShown(key));
       }
-      return ['actor', 'object', 'activity', 'kindless']
+      return ['actor', 'object', 'activity', 'uncategorized']
         .some(k => this.glossaryKindFilter[k] && counts.kind[k] > 0);
     },
     sectionShown(key) {
@@ -788,7 +788,7 @@ function reportApp() {
     _resetTermFilters() {
       this.glossarySearch = '';
       this.glossaryDefinitionFilter = 'all';
-      this.glossaryKindFilter = { actor: true, object: true, activity: true, kindless: true };
+      this.glossaryKindFilter = { actor: true, object: true, activity: true, uncategorized: true };
       this.sectionFilters = [];
     },
     filterScenariosByTerm(id) {

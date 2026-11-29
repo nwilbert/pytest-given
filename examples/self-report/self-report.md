@@ -1403,10 +1403,10 @@
 - **when** the suite runs
 - **then** the «grouping» is refused, naming both «node IDs» and the fixes
 
-## ✓ A «markdown glossary»'s «kindless» «terms» reach the «report» with the kinds the run infers
+## ✓ A «markdown glossary»'s «uncategorized» «terms» reach the «report» with the kinds the run infers
 `tests/integration/test_plugin_file_glossary.py::test_file_glossary_kinds_resolved_in_report`
 
-- **given** a «markdown glossary» of «kindless» «terms» and a «story» whose «sentence» uses them
+- **given** a «markdown glossary» of «uncategorized» «terms» and a «story» whose «sentence» uses them
     - 📎 GLOSSARY.md:
         ```
         # Glossary
@@ -1833,8 +1833,8 @@
 - **when** the same «term» is looked up twice
 - **then** both lookups return the one memoized handle
 
-## ✓ File-loaded «terms» start «kindless»
-`tests/unit/capture/test_file_glossary.py::test_terms_start_kindless`
+## ✓ File-loaded «terms» start «uncategorized»
+`tests/unit/capture/test_file_glossary.py::test_terms_start_uncategorized`
 
 - **given** a Markdown glossary file with no kind column
     - 📎 Glossary file:
@@ -1848,7 +1848,7 @@
         | search | Look up options. |
         ```
 - **when** a «markdown glossary» loads it
-- **then** each «term» is «kindless» until «kind inference» runs
+- **then** each «term» is «uncategorized» until «kind inference» runs
 
 ## ✓ A misspelt name looked up in a «markdown glossary» gets a spelling hint
 `tests/unit/capture/test_file_glossary.py::test_unknown_name_raises_with_suggestion` · diagnostics, validation
@@ -2236,12 +2236,12 @@
 - **when** an «actor» is registered
 - **then** the «term» records a «source link» to this file
 
-## ✓ Calling the «glossary» declares a «kindless» «term»
-`tests/unit/capture/test_glossary.py::test_call_declares_kindless_term`
+## ✓ Calling the «glossary» declares an «uncategorized» «term»
+`tests/unit/capture/test_glossary.py::test_call_declares_uncategorized_term`
 
 - **given** an empty glossary
 - **when** a «term» is declared by call, without a kind
-- **then** the «term» is registered as «kindless»
+- **then** the «term» is registered as «uncategorized»
 
 ## ✓ The lowercase «handle» form lowercases only capitalized words · 8 cases
 `tests/unit/capture/test_glossary.py::test_lowercase_form_keeps_acronyms_and_mixed_case_words`
@@ -2308,10 +2308,10 @@
 - **then** only the first «term» carries the «glossary section»
 - **then** the declared term records the line of the call in this file
 
-## ✓ A «kindless» «term» takes its kind from the «slots» it fills · 4 cases
-`tests/unit/capture/test_kind_inference.py::test_a_kindless_term_takes_its_kind_from_its_slots` · diagnostics
+## ✓ An «uncategorized» «term» takes its kind from the «slots» it fills · 4 cases
+`tests/unit/capture/test_kind_inference.py::test_an_uncategorized_term_takes_its_kind_from_its_slots` · diagnostics
 
-- **given** a «kindless» «term» filling the {slots} «slots», one «story» each
+- **given** an «uncategorized» «term» filling the {slots} «slots», one «story» each
 - **when** «kind inference» runs over the «stories»
 - **then** the inferred kind is {kind}
 
@@ -2322,10 +2322,10 @@
 | noun | object |
 | actor, noun | actor |
 
-## ✓ A «kindless» «term» filling incompatible «slots» is refused · 2 cases
-`tests/unit/capture/test_kind_inference.py::test_a_kindless_term_in_incompatible_slots_is_refused` · diagnostics, validation
+## ✓ An «uncategorized» «term» filling incompatible «slots» is refused · 2 cases
+`tests/unit/capture/test_kind_inference.py::test_an_uncategorized_term_in_incompatible_slots_is_refused` · diagnostics, validation
 
-- **given** a «kindless» «term» filling the {slots} «slots», one «story» each
+- **given** an «uncategorized» «term» filling the {slots} «slots», one «story» each
 - **when** «kind inference» runs over the «stories»
 - **then** a PytestGivenError names the «term» and the conflict
 
@@ -2358,7 +2358,7 @@
 ## ✓ A «term» named only in the second «clause» of a «sentence» gets its kind inferred
 `tests/unit/capture/test_kind_inference.py::test_infers_kinds_from_a_second_clause`
 
-- **given** a glossary of «kindless» «term» entries
+- **given** a glossary of «uncategorized» «term» entries
 - **given** a «sentence» whose second «clause» starts at another «actor»
 - **when** «kind inference» runs over its «story»
 - **then** the first «term» of the second clause is an «actor»
@@ -2374,7 +2374,7 @@
 ## ✓ An inferred kind's conflict names only the «stories» whose «slots» disagree
 `tests/unit/capture/test_kind_inference.py::test_inferred_conflict_where_excludes_unrelated_slot_stories` · diagnostics, validation
 
-- **given** a «kindless» «term» used in verb, actor and noun slots
+- **given** an «uncategorized» «term» used in verb, actor and noun slots
 - **when** «kind inference» runs over all three «stories»
 - **then** a PytestGivenError reports the verb-vs-actor conflict
 - **then** only the verb and actor stories are named, not the noun one
@@ -4490,10 +4490,10 @@
 - **when** the «glossary» aggregations are built
 - **then** the work object records no «instance» and the activity no «inflection»
 
-## ✓ A «kindless» «term» records only its «story» ref
-`tests/unit/model/test_term_refs.py::test_build_glossary_aggregations_kindless_term_records_only_story_ref`
+## ✓ An «uncategorized» «term» records only its «story» ref
+`tests/unit/model/test_term_refs.py::test_build_glossary_aggregations_uncategorized_term_records_only_story_ref`
 
-- **given** a «kindless» «term» referenced by a «story» sentence
+- **given** an «uncategorized» «term» referenced by a «story» sentence
 - **when** the «glossary» aggregations are built
 - **then** the «term» lists the «story» but no «instance» and no «inflection»
 

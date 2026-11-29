@@ -69,7 +69,7 @@ def _stories_placing(term_id, slots):
 
 
 @scenario(
-    t'A {pg["Kindless"].l} {pg["Term"].l} takes its kind from the '
+    t'An {pg["Uncategorized"].l} {pg["Term"].l} takes its kind from the '
     t'{pg["Slot"].l.s} it fills',
     tags=['diagnostics'],
 )
@@ -82,9 +82,9 @@ def _stories_placing(term_id, slots):
         ('actor, noun', 'actor'),
     ],
 )
-def test_a_kindless_term_takes_its_kind_from_its_slots(slots, kind):
+def test_an_uncategorized_term_takes_its_kind_from_its_slots(slots, kind):
     with given(
-        t'a {pg["Kindless"].l} {pg["Term"].l} filling the {slots} '
+        t'an {pg["Uncategorized"].l} {pg["Term"].l} filling the {slots} '
         t'{pg["Slot"].l.s}, one {pg["Story"].l} each'
     ):
         glossary = Glossary(terms=[_term('term')])
@@ -95,20 +95,20 @@ def test_a_kindless_term_takes_its_kind_from_its_slots(slots, kind):
         assert _kind(inferred, 'term') == kind
 
 
-def test_a_kindless_term_in_no_story_stays_kindless():
+def test_an_uncategorized_term_in_no_story_stays_uncategorized():
     inferred = infer_glossary_kinds(Glossary(terms=[_term('term')]), [])
     assert _kind(inferred, 'term') is None
 
 
 @scenario(
-    t'A {pg["Kindless"].l} {pg["Term"].l} filling incompatible '
+    t'An {pg["Uncategorized"].l} {pg["Term"].l} filling incompatible '
     t'{pg["Slot"].l.s} is refused',
     tags=['diagnostics', 'validation'],
 )
 @pytest.mark.parametrize('slots', ['verb, actor', 'verb, noun'])
-def test_a_kindless_term_in_incompatible_slots_is_refused(slots):
+def test_an_uncategorized_term_in_incompatible_slots_is_refused(slots):
     with given(
-        t'a {pg["Kindless"].l} {pg["Term"].l} filling the {slots} '
+        t'an {pg["Uncategorized"].l} {pg["Term"].l} filling the {slots} '
         t'{pg["Slot"].l.s}, one {pg["Story"].l} each'
     ):
         glossary = Glossary(terms=[_term('term')])
@@ -165,7 +165,7 @@ def test_a_declared_kind_must_fit_its_slot(declared, slot, outcome):
     t'{pg["Sentence"].l} gets its kind inferred',
 )
 def test_infers_kinds_from_a_second_clause():
-    with given(t'a glossary of {pg["Kindless"].l} {pg["Term"].l} entries'):
+    with given(t'a glossary of {pg["Uncategorized"].l} {pg["Term"].l} entries'):
         glossary = Glossary(
             terms=[_term('guest'), _term('clerk'), _term('sign'), _term('register')]
         )
@@ -231,7 +231,7 @@ def test_conflict_where_names_only_offending_stories():
 )
 def test_inferred_conflict_where_excludes_unrelated_slot_stories():
     with given(
-        t'a {pg["Kindless"].l} {pg["Term"].l} used in verb, actor and noun slots'
+        t'an {pg["Uncategorized"].l} {pg["Term"].l} used in verb, actor and noun slots'
     ):
         glossary = Glossary(terms=[_term('run'), _term('x'), _term('y'), _term('z')])
         stories = [

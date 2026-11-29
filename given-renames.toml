@@ -19,3 +19,27 @@ rev = "d098b0b4b8e33312110ef394e8967b875597254f"  # v0.7.0
 old = "tests/unit/grouping/test_percase.py::test_a_plain_string_title_carries_its_case_id_as_a_value"
 new = "tests/unit/grouping/test_percase.py::test_a_per_case_title_is_authored_and_shown_with_its_case_id"
 rev = "d098b0b4b8e33312110ef394e8967b875597254f"  # v0.7.0
+
+[[term]]
+old = "kindless"
+new = "uncategorized"
+
+[[scenario]]
+old = "tests/unit/capture/test_file_glossary.py::test_terms_start_kindless"
+new = "tests/unit/capture/test_file_glossary.py::test_terms_start_uncategorized"
+
+[[scenario]]
+old = "tests/unit/capture/test_glossary.py::test_call_declares_kindless_term"
+new = "tests/unit/capture/test_glossary.py::test_call_declares_uncategorized_term"
+
+[[scenario]]
+old = "tests/unit/capture/test_kind_inference.py::test_a_kindless_term_takes_its_kind_from_its_slots"
+new = "tests/unit/capture/test_kind_inference.py::test_an_uncategorized_term_takes_its_kind_from_its_slots"
+
+[[scenario]]
+old = "tests/unit/capture/test_kind_inference.py::test_a_kindless_term_in_incompatible_slots_is_refused"
+new = "tests/unit/capture/test_kind_inference.py::test_an_uncategorized_term_in_incompatible_slots_is_refused"
+
+[[scenario]]
+old = "tests/unit/model/test_term_refs.py::test_build_glossary_aggregations_kindless_term_records_only_story_ref"
+new = "tests/unit/model/test_term_refs.py::test_build_glossary_aggregations_uncategorized_term_records_only_story_ref"

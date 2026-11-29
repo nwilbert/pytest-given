@@ -116,7 +116,7 @@ g = ParagraphGlossary(Path(__file__).parent / 'GLOSSARY.md')
 - **An avoid line** starts with `_Avoid_:` or `*Avoid*:` and lists the term's [avoided words](#avoided-words), separated by commas.
 - **Everything else is prose**, which pytest-given ignores: the title, the description under it, any text before a paragraph's first term line, lists and blockquotes. A heading reading `Relationships` or `Flagged ambiguities` starts a part that is ignored too, up to the next heading of the same or a higher level.
 
-The format has no place for a kind, so a term in it gets its kind from [kind inference](domain-storytelling.md#kind-inference) or stays kindless.
+The format has no place for a kind, so a term in it gets its kind from [kind inference](domain-storytelling.md#kind-inference) or stays uncategorized.
 
 The paragraph-glossary example reads its [`GLOSSARY.md`](https://github.com/nwilbert/pytest-given/blob/main/examples/paragraph-glossary/GLOSSARY.md) this way and shows it in its [report](../examples/paragraph-glossary.html){ target=_blank }.
 
@@ -132,7 +132,7 @@ book = g.activity('book', definition='Reserve a room for a stay.')
 
 In a `TableGlossary`, the kinds come from the column you pass as `kind_column`. A kind cell reads `actor`, `work object` (or `work_object`, `object`) or `activity`, in any case. An empty cell leaves the term without a kind, and any other text raises an error.
 
-If you don't declare a kind, pytest-given [infers it](domain-storytelling.md#kind-inference) from the story sentences that use the term. A term that gets no kind either way is **kindless**. The report shows it in a neutral color and lists it under **Uncategorized** when the Glossary tab groups terms by kind.
+If you don't declare a kind, pytest-given [infers it](domain-storytelling.md#kind-inference) from the story sentences that use the term. A term that gets no kind either way is **uncategorized**. The report shows it in a neutral color, and under its own heading when the Glossary tab groups terms by kind.
 
 ## Undefined terms
 

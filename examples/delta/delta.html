@@ -97,7 +97,7 @@
   --term-actor-ink: #8a4310;    --term-actor-line: #cf763c;
   --term-object-ink: #0f6e64;   --term-object-line: #4ca095;
   --term-activity-ink: #5f2d9a; --term-activity-line: #906fc5;
-  --term-kindless-ink: #545962; --term-kindless-line: #8c9099;
+  --term-uncategorized-ink: #545962; --term-uncategorized-line: #8c9099;
 
   
 
@@ -153,7 +153,7 @@
   --term-actor-ink: #f5b47a;    --term-actor-line: #cb773e;
   --term-object-ink: #7fded0;   --term-object-line: #53a397;
   --term-activity-ink: #cbb5f7; --term-activity-line: #917dbd;
-  --term-kindless-ink: #b8b2c2; --term-kindless-line: #7f798a;
+  --term-uncategorized-ink: #b8b2c2; --term-uncategorized-line: #7f798a;
 
   --added-ink: #7ad7a0;   --added-line: #4fae7c;   --added-tint: #1f3329;   --added-tint-strong: #2d5641;
   --removed-ink: #f4968d; --removed-line: #d8675d; --removed-tint: #3b2228; --removed-tint-strong: #66303a;
@@ -1188,7 +1188,7 @@ span.param-highlight {
 .term-ref-actor { --kind-line: var(--term-actor-line); --kind-ink: var(--term-actor-ink); }
 .term-ref-object { --kind-line: var(--term-object-line); --kind-ink: var(--term-object-ink); }
 .term-ref-activity { --kind-line: var(--term-activity-line); --kind-ink: var(--term-activity-ink); }
-.term-ref-unknown { --kind-line: var(--term-kindless-line); --kind-ink: var(--term-kindless-ink); }
+.term-ref-unknown { --kind-line: var(--term-uncategorized-line); --kind-ink: var(--term-uncategorized-ink); }
 .term-ref--link { cursor: pointer; }
 
 
@@ -1634,7 +1634,7 @@ span.param-highlight {
 .kind-actor { --kind-line: var(--term-actor-line); --kind-ink: var(--term-actor-ink); }
 .kind-object { --kind-line: var(--term-object-line); --kind-ink: var(--term-object-ink); }
 .kind-activity { --kind-line: var(--term-activity-line); --kind-ink: var(--term-activity-ink); }
-.kind-kindless { --kind-line: var(--term-kindless-line); --kind-ink: var(--term-kindless-ink); }
+.kind-uncategorized { --kind-line: var(--term-uncategorized-line); --kind-ink: var(--term-uncategorized-ink); }
 
 
 .glossary-empty {
@@ -1959,9 +1959,9 @@ body.delta {
   --color-xfailed-tint: var(--bg-page);
   
   --bg-traceback: var(--bg-page);
-  --term-actor-ink: var(--term-kindless-ink);       --term-actor-line: var(--term-kindless-line);
-  --term-object-ink: var(--term-kindless-ink);      --term-object-line: var(--term-kindless-line);
-  --term-activity-ink: var(--term-kindless-ink);    --term-activity-line: var(--term-kindless-line);
+  --term-actor-ink: var(--term-uncategorized-ink);       --term-actor-line: var(--term-uncategorized-line);
+  --term-object-ink: var(--term-uncategorized-ink);      --term-object-line: var(--term-uncategorized-line);
+  --term-activity-ink: var(--term-uncategorized-ink);    --term-activity-line: var(--term-uncategorized-line);
   
   --delta-hatch: repeating-linear-gradient(135deg, var(--border) 0 1px, var(--bg-page) 1px 6px);
 }
@@ -2374,7 +2374,7 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
       <span class="run-tip-row"> <span>Report</span> <span>Delta Example, 6 scenarios</span></span>
       <span class="run-tip-row"> <span>Project</span> <span>delta-example</span></span>
       <span class="run-tip-row"> <span>Commit</span> <span class="run-tip-code">e13e037f15df9e15ad79727d874f8457819b872c</span></span>
-      <span class="run-tip-row"> <span>Ran</span> <span><time datetime="2026-11-28T13:22:13.405807+00:00" data-local-time="zoned">2026-11-28 13:22 UTC</time></span></span>
+      <span class="run-tip-row"> <span>Ran</span> <span><time datetime="2026-11-29T10:50:45.198263+00:00" data-local-time="zoned">2026-11-29 10:50 UTC</time></span></span>
       <span class="run-tip-row"> <span>File</span> <span>before.json</span></span><span class="run-tip-rule"></span>
       <span class="run-tip-row"> <span>Language</span> <span>Python 3.14.10</span></span>
       <span class="run-tip-row"> <span>Runner</span> <span>pytest 9.2.0</span></span>
@@ -2383,14 +2383,14 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
       <span class="run-tip-row"> <span>Report</span> <span>Delta Example, 6 scenarios</span></span>
       <span class="run-tip-row"> <span>Project</span> <span>delta-example</span></span>
       <span class="run-tip-row"> <span>Commit</span> <span class="run-tip-code">f801e68a529717ed6f9f00492be6753acc62e9c0</span></span>
-      <span class="run-tip-row"> <span>Ran</span> <span><time datetime="2026-11-28T13:22:13.980623+00:00" data-local-time="zoned">2026-11-28 13:22 UTC</time></span></span>
+      <span class="run-tip-row"> <span>Ran</span> <span><time datetime="2026-11-29T10:50:45.797756+00:00" data-local-time="zoned">2026-11-29 10:50 UTC</time></span></span>
       <span class="run-tip-row"> <span>File</span> <span>after.json</span></span><span class="run-tip-rule"></span>
       <span class="run-tip-row"> <span>Language</span> <span>Python 3.14.10</span></span>
       <span class="run-tip-row"> <span>Runner</span> <span>pytest 9.2.0</span></span>
       <span class="run-tip-row"> <span>Recorder</span> <span>pytest-given 0.7.0</span></span></span></span>
       </p>
       <span class="run-trigger topbar-version" tabindex="0" aria-describedby="built-tip">pytest-given 0.7.0<span class="run-tip" id="built-tip" role="tooltip">
-      <span class="run-tip-row"> <span>Built</span> <span><time datetime="2026-11-28T13:22:14.356199+00:00" data-local-time="zoned">2026-11-28 13:22 UTC</time></span></span>
+      <span class="run-tip-row"> <span>Built</span> <span><time datetime="2026-11-29T10:50:46.175229+00:00" data-local-time="zoned">2026-11-29 10:50 UTC</time></span></span>
       <span class="run-tip-row"> <span>Builder</span> <span>pytest-given 0.7.0</span></span></span></span>
       <div class="seg-toggle" role="group" aria-label="Theme">
         <button type="button" class="btn-reset seg-btn" :class="{ active: themeChoice === 'light' }" :aria-pressed="themeChoice === 'light'" @click="setTheme('light')">Light</button>
@@ -2842,7 +2842,7 @@ Rate: unchanged</pre></div>
         <span class="delta-change-label" data-change="changed">changed</span>
         <button type="button" class="btn-reset scenario-tag" data-tag="error-handling" :class="{ 'active-tag': tagFilters.includes($el.dataset.tag) }" :aria-pressed="tagFilters.includes($el.dataset.tag)" @click.stop="filterByTag($el.dataset.tag)">error-handling</button>
         <span class="scenario-status delta-status">⊗ expected failure → ✗ failed</span>
-        <span class="scenario-duration">50ms</span>
+        <span class="scenario-duration">52ms</span>
       </span>
     </div>
 
@@ -3973,7 +3973,7 @@ function reportApp() {
 
   const termRows = data.term_rows || glossaryTerms.map(t => ({
     key: t.id,
-    kind: t.kind || 'kindless',
+    kind: t.kind || 'uncategorized',
     section: t.section_key,
     defined: t.definition !== null && t.definition !== undefined,
     search: [t.canonical, ...t.avoid].join('\n').toLowerCase(),
@@ -4001,7 +4001,7 @@ function reportApp() {
     themeChoice: theme.choice,
     selectedStory: storyIds[0] || null,
     glossarySearch: '',
-    glossaryKindFilter: { actor: true, object: true, activity: true, kindless: true },
+    glossaryKindFilter: { actor: true, object: true, activity: true, uncategorized: true },
     glossaryDefinitionFilter: 'all',
 
 
@@ -4147,7 +4147,7 @@ function reportApp() {
       if (this.glossaryGrouping === 'section') {
         return [...counts.section.keys()].some(key => this.sectionShown(key));
       }
-      return ['actor', 'object', 'activity', 'kindless']
+      return ['actor', 'object', 'activity', 'uncategorized']
         .some(k => this.glossaryKindFilter[k] && counts.kind[k] > 0);
     },
     sectionShown(key) {
@@ -4503,7 +4503,7 @@ function reportApp() {
     _resetTermFilters() {
       this.glossarySearch = '';
       this.glossaryDefinitionFilter = 'all';
-      this.glossaryKindFilter = { actor: true, object: true, activity: true, kindless: true };
+      this.glossaryKindFilter = { actor: true, object: true, activity: true, uncategorized: true };
       this.sectionFilters = [];
     },
     filterScenariosByTerm(id) {

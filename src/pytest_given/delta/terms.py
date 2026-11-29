@@ -129,7 +129,7 @@ def align_terms(
 
 
 def kinds_pair(before: TermKind | None, after: TermKind | None) -> bool:
-    """A kindless side pairs with any kind: a file glossary term without a kind
+    """An uncategorized side pairs with any kind: a file glossary term without a kind
     column gains one by inference once a story uses it."""
     return before is None or after is None or before == after
 

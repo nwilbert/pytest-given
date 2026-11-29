@@ -317,10 +317,11 @@ def test_real_definition_is_kept():
 
 
 @scenario(
-    t'Calling the {pg["Glossary"].l} declares a {pg["Kindless"].l} {pg["Term"].l}',
+    t'Calling the {pg["Glossary"].l} declares an {pg["Uncategorized"].l} '
+    t'{pg["Term"].l}',
     stories=adopt_pytest_given,
 )
-def test_call_declares_kindless_term():
+def test_call_declares_uncategorized_term():
     with given('an empty glossary'):
         g = Glossary()
     with when(
@@ -328,7 +329,7 @@ def test_call_declares_kindless_term():
         pins=adopt_pytest_given['build'],
     ):
         handle = g('loyalty points')
-    with then(t'the {pg["Term"].l} is registered as {pg["Kindless"].l}'):
+    with then(t'the {pg["Term"].l} is registered as {pg["Uncategorized"].l}'):
         assert handle.term.kind is None
         assert handle.term.canonical == 'loyalty points'
 

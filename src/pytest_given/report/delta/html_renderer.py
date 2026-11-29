@@ -201,7 +201,7 @@ def _app_data(
         'term_rows': [
             {
                 'key': card.key,
-                'kind': card.shown.kind or 'kindless',
+                'kind': card.shown.kind or 'uncategorized',
                 'change': card.change,
                 'defined': card.shown.definition is not None,
                 'search': card.search_text,

@@ -65,7 +65,7 @@
   --term-actor-ink: #8a4310;    --term-actor-line: #cf763c;
   --term-object-ink: #0f6e64;   --term-object-line: #4ca095;
   --term-activity-ink: #5f2d9a; --term-activity-line: #906fc5;
-  --term-kindless-ink: #545962; --term-kindless-line: #8c9099;
+  --term-uncategorized-ink: #545962; --term-uncategorized-line: #8c9099;
 
   /* The delta page's changes: added green, removed red, changed amber. The
      ink is text, the line a row's bar, the tint a marked row's ground and the
@@ -121,7 +121,7 @@
   --term-actor-ink: #f5b47a;    --term-actor-line: #cb773e;
   --term-object-ink: #7fded0;   --term-object-line: #53a397;
   --term-activity-ink: #cbb5f7; --term-activity-line: #917dbd;
-  --term-kindless-ink: #b8b2c2; --term-kindless-line: #7f798a;
+  --term-uncategorized-ink: #b8b2c2; --term-uncategorized-line: #7f798a;
 
   --added-ink: #7ad7a0;   --added-line: #4fae7c;   --added-tint: #1f3329;   --added-tint-strong: #2d5641;
   --removed-ink: #f4968d; --removed-line: #d8675d; --removed-tint: #3b2228; --removed-tint-strong: #66303a;
@@ -1156,7 +1156,7 @@ span.param-highlight {
 .term-ref-actor { --kind-line: var(--term-actor-line); --kind-ink: var(--term-actor-ink); }
 .term-ref-object { --kind-line: var(--term-object-line); --kind-ink: var(--term-object-ink); }
 .term-ref-activity { --kind-line: var(--term-activity-line); --kind-ink: var(--term-activity-ink); }
-.term-ref-unknown { --kind-line: var(--term-kindless-line); --kind-ink: var(--term-kindless-ink); }
+.term-ref-unknown { --kind-line: var(--term-uncategorized-line); --kind-ink: var(--term-uncategorized-ink); }
 .term-ref--link { cursor: pointer; }
 /* The resting underline already marks the term, so hover deepens it to the
    kind's full ink rather than adding one: on every ref with a tooltip, the
@@ -1602,7 +1602,7 @@ span.param-highlight {
 .kind-actor { --kind-line: var(--term-actor-line); --kind-ink: var(--term-actor-ink); }
 .kind-object { --kind-line: var(--term-object-line); --kind-ink: var(--term-object-ink); }
 .kind-activity { --kind-line: var(--term-activity-line); --kind-ink: var(--term-activity-ink); }
-.kind-kindless { --kind-line: var(--term-kindless-line); --kind-ink: var(--term-kindless-ink); }
+.kind-uncategorized { --kind-line: var(--term-uncategorized-line); --kind-ink: var(--term-uncategorized-ink); }
 
 /* === Kind section headers === */
 .glossary-empty {

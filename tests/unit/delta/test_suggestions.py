@@ -375,7 +375,7 @@ def test_terms_of_different_kinds_are_no_match() -> None:
     assert delta.suggestions == ()
 
 
-def test_a_kindless_term_matches_a_term_of_any_kind() -> None:
+def test_an_uncategorized_term_matches_a_term_of_any_kind() -> None:
     delta = _delta(
         report(glossary=glossary_of(term('room', 'room', None, DEFINITION))),
         report(glossary=glossary_of(term('suite', 'suite', 'actor', DEFINITION))),

@@ -37,13 +37,13 @@ def test_guest_searches():
 
 
 @scenario(
-    t"A {pg['Markdown glossary'].l}'s {pg['Kindless'].l} {pg['Term'].l.s} reach the "
-    t'{pg["Report"].l} with the kinds the run infers',
+    t"A {pg['Markdown glossary'].l}'s {pg['Uncategorized'].l} {pg['Term'].l.s} "
+    t'reach the {pg["Report"].l} with the kinds the run infers',
 )
 def test_file_glossary_kinds_resolved_in_report(pytester):
     with given(
-        t'a {pg["Markdown glossary"].l} of {pg["Kindless"].l} {pg["Term"].l.s} and a '
-        t'{pg["Story"].l} whose {pg["Sentence"].l} uses them'
+        t'a {pg["Markdown glossary"].l} of {pg["Uncategorized"].l} {pg["Term"].l.s} '
+        t'and a {pg["Story"].l} whose {pg["Sentence"].l} uses them'
     ):
         pytester.makefile('.md', GLOSSARY=GLOSSARY_MD)
         pytester.makeconftest(CONFTEST)

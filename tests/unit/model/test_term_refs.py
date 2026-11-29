@@ -388,18 +388,23 @@ def test_build_glossary_aggregations_skips_unknown_term_ref_in_sentence() -> Non
 
 
 @scenario(
-    t'A {pg["Kindless"].l} {pg["Term"].l} records only its {pg["Story"].l} ref',
+    t'An {pg["Uncategorized"].l} {pg["Term"].l} records only its {pg["Story"].l} ref',
 )
-def test_build_glossary_aggregations_kindless_term_records_only_story_ref() -> None:
+def test_build_glossary_aggregations_uncategorized_term_records_only_story_ref() -> (
+    None
+):
     with given(
-        t'a {pg["Kindless"].l} {pg["Term"].l} referenced by a {pg["Story"].l} sentence'
+        t'an {pg["Uncategorized"].l} {pg["Term"].l} referenced by a '
+        t'{pg["Story"].l} sentence'
     ):
         g = _g()
         g.register(GlossaryTerm(id=TermId('widget'), kind=None, canonical='Widget'))
-        kindless_part = NarrationTermRef(term_id=TermId('widget'), display='My Widget')
+        uncategorized_part = NarrationTermRef(
+            term_id=TermId('widget'), display='My Widget'
+        )
         a = Sentence(
             id=SentenceId(1),
-            clauses=(Clause(parts=(kindless_part,)),),
+            clauses=(Clause(parts=(uncategorized_part,)),),
         )
         story = Story(id=StoryId('book'), title='Book', sentences=(a,))
         rd = ReportData(metadata=_meta(), stories=[story], glossary=g)
@@ -410,14 +415,16 @@ def test_build_glossary_aggregations_kindless_term_records_only_story_ref() -> N
         t'and no {pg["Inflection"].l}'
     ):
         assert TermId('widget') in aggs, (
-            'kindless term should still appear in aggregations'
+            'uncategorized term should still appear in aggregations'
         )
         widget_agg = aggs[TermId('widget')]
         assert widget_agg.stories == [StoryId('book')], 'story ref must be recorded'
         assert widget_agg.instances == [], (
-            'kindless term must not produce an entity instance'
+            'uncategorized term must not produce an entity instance'
         )
-        assert widget_agg.forms == [], 'kindless term must not produce an activity form'
+        assert widget_agg.forms == [], (
+            'uncategorized term must not produce an activity form'
+        )
 
 
 @scenario(

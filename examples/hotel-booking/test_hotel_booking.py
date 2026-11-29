@@ -142,7 +142,7 @@ book_a_group_trip = story(
             clause(booking_system, 'sends', confirmation, 'to', guest('Alice')),
             clause(booking_system, 'sends', confirmation, 'to', guest('Bob')),
         ),
-        # 7. Vocabulary the team hasn't classified yet — kindless until kind
+        # 7. Vocabulary the team hasn't classified yet — uncategorized until kind
         #    inference runs, and undefined until someone writes a definition.
         sentence(
             organizer('Carol'),

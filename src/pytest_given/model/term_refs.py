@@ -162,7 +162,7 @@ class _GlossaryIndex:
 
         A reading `is_own_name` accepts is the concept itself, not an
         instance; only specific displays (``Alice`` for ``Guest``) reach the
-        Instances list. Activities and kindless terms have no instances and are
+        Instances list. Activities and uncategorized terms have no instances and are
         ignored here.
         """
         term = self._glossary.get(term_id)

@@ -14,7 +14,7 @@ Key behaviours shown:
   term, so it is excluded from coverage and renders "not coverage-tracked".
 - 'receives' in the third sentence is a bare verb (no glossary identity).
 - g['Cancellation Policy'] is used ONLY in a t-string step, never in any story
-  sentence, so its kind stays None (kindless) and it renders with a neutral pill.
+  sentence, so its kind stays None (uncategorized) and it renders with a neutral pill.
 - 'Overbooking' is in the glossary file but referenced by no story and no step.
   It still appears in the generated glossary — every file term is included
   regardless of usage.
@@ -40,7 +40,7 @@ g = TableGlossary(Path(__file__).parent / 'GLOSSARY.md', avoid_column='Avoid')
 # The first sentence is deliberately under-anchored — only one glossary term
 # (Guest); 'browses' and 'listings' are bare words — so it is NOT coverage-tracked.
 # 'receives' in the third sentence is a bare verb the team hasn't promoted to a
-# glossary term. 'Cancellation Policy' is never used in any sentence (kindless).
+# glossary term. 'Cancellation Policy' is never used in any sentence (uncategorized).
 book_a_room = story(
     'Book a Room',
     [
@@ -69,8 +69,8 @@ def test_book_available_room():
         confirmation = book(catalog)
     with then(t'the {g["Guest"]} receives a {g["Confirmation"]}'):
         assert confirmation['room'] == 'Standard'
-    # Deliberately use the kindless term only here in a t-string step:
-    with then(  # 'Cancellation Policy' is kindless — neutral pill expected
+    # Deliberately use the uncategorized term only here in a t-string step:
+    with then(  # 'Cancellation Policy' is uncategorized — neutral pill expected
         t'the {g["Cancellation Policy"]} applies to the {g["Room"]}'
     ):
         assert confirmation['cancellation_policy']
