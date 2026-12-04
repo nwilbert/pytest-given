@@ -44,7 +44,7 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/nwilbert/pytest-given"
+Homepage = "https://nwilbert.github.io/pytest-given/latest/"
 Repository = "https://github.com/nwilbert/pytest-given"
 Issues = "https://github.com/nwilbert/pytest-given/issues"
 Changelog = "https://github.com/nwilbert/pytest-given/blob/main/CHANGELOG.md"
