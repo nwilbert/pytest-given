@@ -13,6 +13,11 @@ form `## [x.y.z] - YYYY-MM-DD`.
 
 ## [Unreleased]
 
+### Changed
+
+- The published report and delta JSON Schemas state the suite-segment and `report_url` rules the reader enforces, drop the default values beside required fields, and wrap a `$ref` with a description in `allOf`.
+- `pytest-given delta` refuses to re-render a delta whose scenarios have a slug, suite or parameter table that reading a report refuses.
+
 ## [0.7.0] - 2026-11-29
 
 The [self-report delta](https://nwilbert.github.io/pytest-given/latest/deltas/0.7.0.html) lists the scenarios and glossary terms this release added, removed or changed.

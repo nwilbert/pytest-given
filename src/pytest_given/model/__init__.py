@@ -13,6 +13,7 @@ from .documents import (
     dump_document,
     is_schema_version,
     load_document,
+    scenario_problems,
     with_resolved_report_url,
 )
 from .errors import (
@@ -268,6 +269,7 @@ __all__ = [
     'rolled_up_status',
     's_form',
     'scenario_identity',
+    'scenario_problems',
     'schema_file_name',
     'schema_version',
     'shared_case_reason',

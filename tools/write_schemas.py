@@ -3,7 +3,8 @@
 Run through `uv run nox -s schemas`. Never deletes an older version's file: the
 site keeps serving the schema every report of that version names. Refuses to
 change an existing file, which would make it describe JSON its version's
-reports lack, unless `--same-contract` says the new schema accepts the same JSON.
+reports lack, unless `--same-contract` says the change keeps the contract
+docs/site/json-schemas.md#versions promises.
 """
 
 import json
@@ -34,7 +35,8 @@ def main(same_contract: bool) -> None:
         if path.exists() and not same_contract:
             sys.exit(
                 f'{shown} would change: bump the {kind} schema version, or '
-                'rerun with `-- --same-contract` if the schema accepts the same JSON.'
+                'rerun with `-- --same-contract` if it keeps the contract '
+                'docs/site/json-schemas.md#versions promises.'
             )
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding='utf-8', newline='\n')

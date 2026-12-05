@@ -219,10 +219,10 @@ def json_schema(document_type: type[Document]) -> JsonObject:
 
 
 class _SchemaGenerator(GenerateJsonSchema):
-    """The JSON as the writer emits it: every field present, each definition
-    named by its class, and only the descriptions a `SchemaDoc` gives. Neither
-    a class's docstring, which speaks to the code's reader, nor a title
-    Pydantic derives from a name."""
+    """The JSON as the writer emits it: every field present, so none with a
+    default, each definition named by its class, and only the descriptions a
+    `SchemaDoc` gives. Neither a class's docstring, which speaks to the code's
+    reader, nor a title Pydantic derives from a name."""
 
     def field_title_should_be_set(self, schema: object) -> bool:
         return False
@@ -238,6 +238,9 @@ class _SchemaGenerator(GenerateJsonSchema):
         # nested dataclasses, so the generator decides it itself.
         return self.mode == 'serialization' or super().field_is_required(field, total)
 
+    def default_schema(self, schema: core_schema.WithDefaultSchema) -> JsonSchemaValue:
+        return self.generate_inner(schema['schema'])
+
     def generate(
         self, schema: core_schema.CoreSchema, mode: JsonSchemaMode = 'validation'
     ) -> JsonSchemaValue:
@@ -246,7 +249,25 @@ class _SchemaGenerator(GenerateJsonSchema):
             class_schema.pop('title', None)
             if 'properties' in class_schema:
                 class_schema.pop('description', None)
+        _wrap_refs_with_siblings(generated)
         return generated
+
+
+def _wrap_refs_with_siblings(node: object) -> None:
+    """Every `$ref` with a description beside it moved into a one-element
+    `allOf`: most type generators would read the pair as a new type."""
+    if isinstance(node, list):
+        for item in node:
+            _wrap_refs_with_siblings(item)
+    if not isinstance(node, dict):
+        return
+    for value in node.values():
+        _wrap_refs_with_siblings(value)
+    if '$ref' in node and len(node) > 1:
+        siblings = {key: value for key, value in node.items() if key != '$ref'}
+        wrapped = {'allOf': [{'$ref': node['$ref']}], **siblings}
+        node.clear()
+        node.update(wrapped)
 
 
 def _named_by_title(generated: JsonSchemaValue) -> JsonSchemaValue:

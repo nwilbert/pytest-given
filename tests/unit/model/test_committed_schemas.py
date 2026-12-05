@@ -8,12 +8,15 @@ import jsonschema
 import pydantic
 import pytest
 
-from pytest_given.delta import delta_to_dict
+from pytest_given.delta import delta_from_dict, delta_to_dict
 from pytest_given.delta.document import DeltaDocument
 from pytest_given.delta.schema import DELTA_SCHEMA_VERSION
 from pytest_given.model import (
     REPORT_SCHEMA_VERSION,
+    SUITE_SEP,
     JsonObject,
+    PytestGivenError,
+    report_from_dict,
     report_to_dict,
     schema_file_name,
 )
@@ -67,8 +70,9 @@ def test_the_committed_schema_is_the_one_the_types_generate(
     path = SCHEMAS / schema_file_name(kind, version)
     advice = (
         f'The {kind} JSON changed shape: bump the {kind} schema version and commit '
-        f'the new {path.name} (uv run nox -s schemas). A change that accepts the '
-        'same JSON regenerates the current file with `-- --same-contract`.'
+        f'the new {path.name} (uv run nox -s schemas). A change that keeps the '
+        'contract docs/site/json-schemas.md#versions promises regenerates the '
+        'current file with `-- --same-contract`.'
     )
     assert path.exists(), advice
     assert _committed(kind, version) == json_schema(document_type), advice
@@ -110,6 +114,99 @@ def test_a_committed_schema_describes_fields_but_no_class_and_titles_nothing(
         node for node in nodes if 'properties' in node and 'description' in node
     ]
     assert [node for node in nodes if 'description' in node]
+
+
+@pytest.mark.parametrize(('kind', 'version'), [kind[:2] for kind in _KINDS])
+def test_a_committed_schema_gives_no_default_since_every_field_is_required(
+    kind: Literal['report', 'delta'], version: int
+) -> None:
+    assert not [node for node in _nodes(_committed(kind, version)) if 'default' in node]
+
+
+@pytest.mark.parametrize(('kind', 'version'), [kind[:2] for kind in _KINDS])
+def test_a_committed_schema_puts_nothing_beside_a_ref(
+    kind: Literal['report', 'delta'], version: int
+) -> None:
+    """Most type generators invent a duplicate type for a `$ref` with
+    siblings; a one-element `allOf` carries a field's own description."""
+    nodes = list(_nodes(_committed(kind, version)))
+    assert not [node for node in nodes if '$ref' in node and len(node) > 1]
+
+
+# The first delta entry with an after side, whose scenario a case edits.
+_AFTER = next(
+    index for index, entry in enumerate(full_delta().scenarios) if entry.after
+)
+
+
+@pytest.mark.parametrize(
+    ('kind', 'path', 'value'),
+    [
+        ('report', ['scenarios', 0, 'suite', 0], ''),
+        ('report', ['scenarios', 0, 'suite', 0], f'shop{SUITE_SEP}orders'),
+        ('report', ['scenarios', 0, 'slug'], 'shop/orders\n'),
+        ('report', ['metadata', 'report_url'], 'https://example.com/report.html\n'),
+        ('report', ['metadata', 'report_url'], 'ftp://example.com/report.html'),
+        ('report', ['metadata', 'report_url'], 'https://example.com/report.html#top'),
+        ('report', ['metadata', 'report_url'], 'https://example.com/a report.html'),
+        ('report', ['metadata', 'report_url'], 'https://example.com/(report).html'),
+        ('report', ['metadata', 'report_url'], 'https://example.com/\x07report.html'),
+        ('report', ['metadata', 'report_url'], 'https:///report.html'),
+        ('delta', ['scenarios', _AFTER, 'after', 'suite', 0], ''),
+        ('delta', ['scenarios', _AFTER, 'after', 'suite', 0], f'a{SUITE_SEP}b'),
+        ('delta', ['scenarios', _AFTER, 'after', 'slug'], 'a b'),
+    ],
+)
+def test_the_committed_schema_refuses_a_suite_slug_or_report_url_the_reader_refuses(
+    kind: Literal['report', 'delta'], path: list[str | int], value: str
+) -> None:
+    written = _with_value(_written(kind), path, value)
+    with pytest.raises(PytestGivenError):
+        _read(kind, written)
+    assert not _validator(kind).is_valid(written)
+
+
+@pytest.mark.parametrize(
+    ('path', 'value'),
+    [
+        (['scenarios', 0, 'suite', 0], f'shop{SUITE_SEP.strip()}orders'),
+        (['metadata', 'report_url'], 'https://example.com/report.html?page=2'),
+    ],
+)
+def test_the_committed_schema_accepts_a_suite_and_report_url_the_reader_reads(
+    path: list[str | int], value: str
+) -> None:
+    written = _with_value(_written('report'), path, value)
+    report_from_dict(written)
+    _validator('report').validate(written)
+
+
+def _written(kind: Literal['report', 'delta']) -> JsonObject:
+    if kind == 'report':
+        return report_to_dict(every_field_populated())
+    return delta_to_dict(full_delta())
+
+
+def _read(kind: Literal['report', 'delta'], written: JsonObject) -> None:
+    if kind == 'report':
+        report_from_dict(written)
+    else:
+        delta_from_dict(written)
+
+
+def _validator(kind: Literal['report', 'delta']) -> jsonschema.Draft202012Validator:
+    version = REPORT_SCHEMA_VERSION if kind == 'report' else DELTA_SCHEMA_VERSION
+    return jsonschema.Draft202012Validator(_committed(kind, version))
+
+
+def _with_value(document: JsonObject, path: list[str | int], value: str) -> JsonObject:
+    copied = json.loads(json.dumps(document))
+    assert isinstance(copied, dict)
+    target = copied
+    for key in path[:-1]:
+        target = target[key]
+    target[path[-1]] = value
+    return copied
 
 
 def test_a_written_report_validates_against_the_committed_schema(

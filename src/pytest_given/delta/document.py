@@ -20,6 +20,7 @@ from ..model import (
     Scenario,
     ScenarioIdentity,
     StepPath,
+    scenario_problems,
     walk_steps,
     with_resolved_report_url,
 )
@@ -56,6 +57,14 @@ def _with_citable_report_urls(metadata: DeltaMetadata) -> DeltaMetadata:
 
 def _checked_scenario(scenario_delta: ScenarioDelta) -> ScenarioDelta:
     _check_sides(scenario_delta.change, scenario_delta.before, scenario_delta.after)
+    problems = [
+        problem
+        for side in (scenario_delta.before, scenario_delta.after)
+        if side is not None
+        for problem in scenario_problems(side)
+    ]
+    if problems:
+        raise ValueError('; '.join(problems))
     _check_lookups(scenario_delta)
     return scenario_delta
 

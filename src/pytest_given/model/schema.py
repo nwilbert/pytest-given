@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING, Annotated, Final, Literal, NewType, Self
 from annotated_types import Ge, MinLen
 
 from ..markdown import unwrapped_text
-from .report_url import ReportUrl
+from .report_url import REPORT_URL_FORBIDDEN, REPORT_URL_START, ReportUrl
 from .text import name_key, name_keys
 
 if TYPE_CHECKING:
@@ -46,6 +46,12 @@ class SchemaDoc:
     description: str | None = None
     format: str | None = None
     pattern: str | None = None
+    # Schema-only, for a field a session capture still leaves empty.
+    min_length: int | None = None
+    # A pattern no value may match anywhere. It says what a lookahead would,
+    # which not every regex engine supports, and what a `$`-anchored pattern
+    # cannot: Python's `$` also matches before a final newline.
+    not_pattern: str | None = None
 
     def __get_pydantic_json_schema__(
         self, schema: core_schema.CoreSchema, handler: GetJsonSchemaHandler
@@ -57,6 +63,10 @@ class SchemaDoc:
             generated['format'] = self.format
         if self.pattern is not None:
             generated['pattern'] = self.pattern
+        if self.min_length is not None:
+            generated['minLength'] = self.min_length
+        if self.not_pattern is not None:
+            generated['not'] = {'pattern': self.not_pattern}
         return generated
 
 
@@ -175,7 +185,7 @@ def case_node_ids[S: Step](scenario: Scenario[S]) -> tuple[NodeId, ...]:
 
 # What a fragment value (`#scenario=<slug>`) cannot hold: `&` ends it, `=`
 # splits it, `+` decodes to a space, `#` ends the fragment.
-SLUG_PATTERN: Final = r'^[^&=+#%\s]+$'
+SLUG_FORBIDDEN: Final = r'[&=+#%\s]'
 
 
 # What a flat display joins a suite's segments with, and so what no segment
@@ -189,9 +199,9 @@ def suite_text(suite: Sequence[str]) -> str:
 
 def suite_problem(suite: Sequence[str]) -> str | None:
     """Why `suite`'s segments cannot be browsed and linked to, or None when they
-    can. The schema refuses an empty suite before this runs."""
-    if any(not segment or SUITE_SEP in segment for segment in suite):
-        return f'has an empty segment or one holding {SUITE_SEP!r}'
+    can. Validation refuses an empty suite or segment before this runs."""
+    if any(SUITE_SEP in segment for segment in suite):
+        return f'has a segment holding {SUITE_SEP!r}'
     return None
 
 
@@ -199,7 +209,7 @@ def slug_problem(slug: str) -> str | None:
     """Why `slug` cannot address a scenario, or None when it can."""
     if not slug:
         return 'is empty'
-    if re.fullmatch(SLUG_PATTERN, slug) is None:
+    if re.search(SLUG_FORBIDDEN, slug) is not None:
         return 'holds &, =, +, #, % or whitespace'
     return None
 
@@ -434,9 +444,22 @@ type Phase = Literal['given', 'when', 'then']
 # Canonical Given/When/Then order, the order the lint reports missing phases in.
 PHASES: tuple[Phase, ...] = ('given', 'when', 'then')
 
-# How a scenario or one parametrize case came out. A `str` here would let a
-# typo ('pass') through every comparison site.
-type Status = Literal['passed', 'failed', 'error', 'skipped', 'xfailed']
+# A `str` here would let a typo ('pass') through every comparison site.
+type Status = Annotated[
+    Literal['passed', 'failed', 'error', 'skipped', 'xfailed'],
+    SchemaDoc(
+        'How a scenario or a parametrize case came out. `error` means the test '
+        'could not reach a verdict on the behavior it checks, such as a fixture '
+        'failing outside the test body. A runner maps its own outcomes onto '
+        'these: a JUnit XML `<error>`, an NUnit `Error`, a Playwright '
+        '`interrupted` and a failing `beforeAll` or `beforeEach` hook are '
+        '`error`; a timeout is `failed`; a Jest `todo`, a Mocha `pending`, a '
+        'Playwright `fixme`, a JUnit `@Disabled` and an aborted JUnit test are '
+        '`skipped`; a Jest `test.failing`, a Vitest `test.fails`, a Playwright '
+        '`test.fail()` or an RSpec `pending` that fails is `xfailed`. A retried '
+        'test records its last attempt.'
+    ),
+]
 
 STATUSES: tuple[Status, ...] = ('passed', 'failed', 'error', 'skipped', 'xfailed')
 
@@ -722,7 +745,8 @@ class Scenario[S: Step = Step]:
         SchemaDoc("The title as authored, without a per-case scenario's case ID."),
     ]
     suite: Annotated[
-        list[str],
+        # The schema states what `suite_problem` refuses; the reader still checks.
+        list[Annotated[str, MinLen(1), SchemaDoc(not_pattern=SUITE_SEP)]],
         MinLen(1),
         SchemaDoc(
             'Where the scenario sits in its test suite, outermost first, as '
@@ -742,25 +766,12 @@ class Scenario[S: Step = Step]:
         SchemaDoc(
             'What `#scenario=<slug>` addresses the scenario by, unique within the '
             'report.',
-            pattern=SLUG_PATTERN,
+            min_length=1,
+            not_pattern=SLUG_FORBIDDEN,
         ),
     ] = ''
     tags: list[str] = field(default_factory=list)
-    status: Annotated[
-        Status,
-        SchemaDoc(
-            'How the scenario came out. `error` means the test could not reach '
-            'a verdict on the behavior it checks, such as a fixture failing '
-            'outside the test body. A runner maps its own outcomes onto these: '
-            'a JUnit XML `<error>`, an NUnit `Error`, a Playwright `interrupted` '
-            'and a failing `beforeAll` or `beforeEach` hook are `error`; a '
-            'timeout is `failed`; a Jest `todo`, a Mocha `pending`, a Playwright '
-            '`fixme`, a JUnit `@Disabled` and an aborted JUnit test are '
-            '`skipped`; a Jest `test.failing`, a Vitest `test.fails`, a '
-            'Playwright `test.fail()` or an RSpec `pending` that fails is '
-            '`xfailed`. A retried test records its last attempt.'
-        ),
-    ] = 'passed'
+    status: Status = 'passed'
     duration_ms: Annotated[int, Ge(0)] = 0
     steps: list[S] = field(default_factory=list)
     parameters: ParameterTable | None = None
@@ -869,7 +880,15 @@ class Metadata:
         ),
     ] = None
     report_url: Annotated[
-        Annotated[ReportUrl, SchemaDoc(format='uri')] | None,
+        Annotated[
+            ReportUrl,
+            SchemaDoc(
+                format='uri',
+                pattern=REPORT_URL_START,
+                not_pattern=REPORT_URL_FORBIDDEN,
+            ),
+        ]
+        | None,
         SchemaDoc(
             'The public URL the HTML report is served from: where the citations it '
             'copies link, and what `pytest-given citations` reads report links '

@@ -855,9 +855,8 @@ def schemas(session: nox.Session) -> None:
     """Write the current versions' JSON Schemas under `docs/site/schemas/`.
 
     Never deletes an older version's file: the site keeps serving the schema
-    every report of that version names. Refuses to change an existing file,
-    which would make it describe JSON its version's reports lack, unless
-    `-- --same-contract` says the new schema accepts the same JSON.
+    every report of that version names. Refuses to change an existing file
+    unless `-- --same-contract` says the change keeps its contract.
     """
     _sync(session, include_project=True)
     session.run('python', 'tools/write_schemas.py', *session.posargs)
