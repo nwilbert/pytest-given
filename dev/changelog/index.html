@@ -1325,6 +1325,7 @@
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
 <li>The published report and delta JSON Schemas state the suite-segment and <code>report_url</code> rules the reader enforces, drop the default values beside required fields, and wrap a <code>$ref</code> with a description in <code>allOf</code>.</li>
+<li>Reading a JSON report, delta or session capture refuses a value of the wrong JSON type, such as a number written as a string, as the published schema does.</li>
 <li><code>pytest-given delta</code> refuses to re-render a delta whose scenarios have a slug, suite or parameter table that reading a report refuses.</li>
 </ul>
 <h2 id="070-2026-11-29"><a href="https://github.com/nwilbert/pytest-given/compare/v0.6.0...v0.7.0">0.7.0</a> - 2026-11-29<a class="headerlink" href="#070-2026-11-29" title="Permanent link">&para;</a></h2>
