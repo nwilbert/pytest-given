@@ -1132,6 +1132,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Versions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1230,8 +1241,11 @@
 <h1 id="json-schemas">JSON schemas<a class="headerlink" href="#json-schemas" title="Permanent link">&para;</a></h1>
 <h2 id="report">Report<a class="headerlink" href="#report" title="Permanent link">&para;</a></h2>
 <p>The JSON report, which <code>--given-json</code> writes, follows a published <a href="../schemas/report-v1.schema.json">JSON Schema</a>. Every report names it under a top-level <code>$schema</code> key, so an editor can validate and complete the file. <code>metadata.kind</code> is <code>report</code>, where a delta's is <code>delta</code>. <code>metadata.schema_version</code> holds the report's version. pytest-given reads only reports of its own version. <code>pytest-given report</code>, <code>citations</code>, <code>coverage</code> and <code>delta</code> refuse any other with one line saying to regenerate it.</p>
+<p>pytest-given also refuses a few reports the schema accepts, since JSON Schema cannot state the rule: two scenarios sharing a slug or a scenario identity, a parameter table repeating a case ID or column ID, a <code>param</code> column whose ID starts with <code>derived:</code> or <code>attachment:</code>, and a <code>report_url</code> holding a non-printable character or a host that does not parse, such as <code>https://[abc]/</code>. To check a report a recorder in another language wrote, render it with <code>pytest-given report</code>.</p>
 <h2 id="delta">Delta<a class="headerlink" href="#delta" title="Permanent link">&para;</a></h2>
 <p>The delta JSON, which <code>pytest-given delta</code> writes, follows a published <a href="../schemas/delta-v1.schema.json">JSON Schema</a> and names it under a top-level <code>$schema</code> key. <code>metadata.schema_version</code> holds the delta's version. <code>pytest-given delta</code> re-renders only a delta of its own version. It refuses another with one line saying to build it again from its two reports.</p>
+<h2 id="versions">Versions<a class="headerlink" href="#versions" title="Permanent link">&para;</a></h2>
+<p>A published schema file never changes which reports pytest-given reads. It changes only in its descriptions, or to state a rule pytest-given already enforced when reading. Any other change to the JSON's shape, an added optional field included, comes with a new schema version and a new file. Each <code>$schema</code> URL points at the latest documentation, which keeps serving the file of every version.</p>
 
 
 

@@ -12,8 +12,7 @@
           "type": "string"
         },
         "content_type": {
-          "$ref": "#/$defs/ContentType",
-          "default": "text"
+          "$ref": "#/$defs/ContentType"
         }
       },
       "required": [
@@ -48,7 +47,6 @@
               "type": "null"
             }
           ],
-          "default": null,
           "description": "Its index among its step's attachments."
         },
         "after": {
@@ -61,11 +59,9 @@
               "type": "null"
             }
           ],
-          "default": null,
           "description": "Its index among its step's attachments."
         },
         "lines": {
-          "default": [],
           "description": "The line diff of a changed pair of payloads.",
           "items": {
             "$ref": "#/$defs/LineDelta"
@@ -131,8 +127,7 @@
             {
               "type": "null"
             }
-          ],
-          "default": null
+          ]
         },
         "after": {
           "anyOf": [
@@ -142,8 +137,7 @@
             {
               "type": "null"
             }
-          ],
-          "default": null
+          ]
         },
         "paired_by": {
           "anyOf": [
@@ -153,11 +147,9 @@
             {
               "type": "null"
             }
-          ],
-          "default": null
+          ]
         },
         "changed_cells": {
-          "default": [],
           "description": "The after side's IDs of the paired columns whose cells changed.",
           "items": {
             "type": "string"
@@ -165,18 +157,15 @@
           "type": "array"
         },
         "changed_attachments": {
-          "default": [],
           "items": {
             "$ref": "#/$defs/CellDelta"
           },
           "type": "array"
         },
         "id_changed": {
-          "default": false,
           "type": "boolean"
         },
         "status_changed": {
-          "default": false,
           "description": "Whether the case's status or its reason differs.",
           "type": "boolean"
         }
@@ -271,8 +260,7 @@
             {
               "type": "null"
             }
-          ],
-          "default": null
+          ]
         },
         "after": {
           "anyOf": [
@@ -282,8 +270,7 @@
             {
               "type": "null"
             }
-          ],
-          "default": null
+          ]
         },
         "paired_by": {
           "anyOf": [
@@ -293,8 +280,7 @@
             {
               "type": "null"
             }
-          ],
-          "default": null
+          ]
         }
       },
       "required": [
@@ -370,8 +356,7 @@
             {
               "type": "null"
             }
-          ],
-          "default": null
+          ]
         },
         "before": {
           "$ref": "#/$defs/DeltaSide"
@@ -381,12 +366,10 @@
         },
         "kind": {
           "const": "delta",
-          "default": "delta",
           "type": "string"
         },
         "schema_version": {
-          "$ref": "#/$defs/DeltaSchemaVersion",
-          "default": 1
+          "$ref": "#/$defs/DeltaSchemaVersion"
         }
       },
       "required": [
@@ -418,11 +401,9 @@
             {
               "type": "null"
             }
-          ],
-          "default": null
+          ]
         },
         "suites": {
-          "default": [],
           "items": {
             "items": {
               "type": "string"
@@ -440,7 +421,6 @@
               "type": "null"
             }
           ],
-          "default": null,
           "description": "The compared report's file name, without the directories."
         }
       },
@@ -459,14 +439,12 @@
           "$ref": "#/$defs/Mark"
         },
         "before": {
-          "default": [],
           "items": {
             "$ref": "#/$defs/NarrationPart"
           },
           "type": "array"
         },
         "after": {
-          "default": [],
           "items": {
             "$ref": "#/$defs/NarrationPart"
           },
@@ -541,7 +519,6 @@
               "type": "null"
             }
           ],
-          "default": null,
           "description": "What the language or runner prints below the frames: the exception's type and message, then any detail such as an assertion diff."
         },
         "causes": {
@@ -593,8 +570,7 @@
             {
               "type": "null"
             }
-          ],
-          "default": null
+          ]
         },
         "after": {
           "anyOf": [
@@ -604,18 +580,15 @@
             {
               "type": "null"
             }
-          ],
-          "default": null
+          ]
         },
         "terms": {
-          "default": [],
           "items": {
             "$ref": "#/$defs/TermDelta"
           },
           "type": "array"
         },
         "unchanged": {
-          "default": [],
           "items": {
             "$ref": "#/$defs/IdentityPair"
           },
@@ -659,8 +632,7 @@
             {
               "type": "null"
             }
-          ],
-          "default": null
+          ]
         },
         "source": {
           "anyOf": [
@@ -670,8 +642,7 @@
             {
               "type": "null"
             }
-          ],
-          "default": null
+          ]
         },
         "section": {
           "anyOf": [
@@ -681,11 +652,9 @@
             {
               "type": "null"
             }
-          ],
-          "default": null
+          ]
         },
         "avoid": {
-          "default": [],
           "items": {
             "type": "string"
           },
@@ -744,7 +713,6 @@
               "type": "null"
             }
           ],
-          "default": null,
           "description": "The first line's index on its side."
         },
         "after": {
@@ -757,17 +725,14 @@
               "type": "null"
             }
           ],
-          "default": null,
           "description": "The first line's index on its side."
         },
         "count": {
-          "default": 1,
           "description": "An equal run's length. 1 for any other change.",
           "minimum": 1,
           "type": "integer"
         },
         "words": {
-          "default": [],
           "description": "A modified line's word diff.",
           "items": {
             "$ref": "#/$defs/TextSegment"
@@ -819,7 +784,6 @@
               "type": "null"
             }
           ],
-          "default": null,
           "description": "The commit the run tested, which fills `{sha}` in a source-link template. Null where it is unknown."
         },
         "title": {
@@ -831,30 +795,30 @@
               "type": "null"
             }
           ],
-          "default": null,
           "description": "The report's display name. Null shows `project` instead, which stays the name `{project}` fills in a source-link template."
         },
         "report_url": {
           "anyOf": [
             {
               "format": "uri",
+              "not": {
+                "pattern": "[#\\s<>()\\\\\\x00-\\x1f\\x7f-\\x9f]"
+              },
+              "pattern": "^[hH][tT][tT][pP][sS]?://[^/?]",
               "type": "string"
             },
             {
               "type": "null"
             }
           ],
-          "default": null,
           "description": "The public URL the HTML report is served from: where the citations it copies link, and what `pytest-given citations` reads report links against. Null leaves the copied links alone."
         },
         "kind": {
           "const": "report",
-          "default": "report",
           "type": "string"
         },
         "schema_version": {
-          "$ref": "#/$defs/ReportSchemaVersion",
-          "default": 1
+          "$ref": "#/$defs/ReportSchemaVersion"
         }
       },
       "required": [
@@ -876,7 +840,6 @@
           "type": "string"
         },
         "parts": {
-          "default": [],
           "items": {
             "$ref": "#/$defs/NarrationPart"
           },
@@ -928,7 +891,6 @@
           "type": "string"
         },
         "literal": {
-          "default": false,
           "description": "The value shows exactly as it is: in monospace, with its whitespace kept.",
           "type": "boolean"
         },
@@ -941,7 +903,6 @@
               "type": "null"
             }
           ],
-          "default": null,
           "description": "A Boolean worded by phrases: the token reads both, and a case shows the one its Boolean picks."
         }
       },
@@ -1013,8 +974,7 @@
           "type": "array"
         },
         "status": {
-          "$ref": "#/$defs/Status",
-          "default": "passed"
+          "$ref": "#/$defs/Status"
         },
         "error": {
           "anyOf": [
@@ -1024,11 +984,9 @@
             {
               "type": "null"
             }
-          ],
-          "default": null
+          ]
         },
         "custom_id": {
-          "default": false,
           "description": "Whether the case's ID was written by hand, not generated by the runner from the case's values.",
           "type": "boolean"
         },
@@ -1041,7 +999,6 @@
               "type": "null"
             }
           ],
-          "default": null,
           "description": "Why the case was skipped or expected to fail, as its status says. Null for any other status."
         }
       },
@@ -1173,12 +1130,20 @@
           "type": "string"
         },
         "narration": {
-          "$ref": "#/$defs/Narration",
+          "allOf": [
+            {
+              "$ref": "#/$defs/Narration"
+            }
+          ],
           "description": "The title as authored, without a per-case scenario's case ID."
         },
         "suite": {
           "description": "Where the scenario sits in its test suite, outermost first, as the recorder chose the levels: pytest writes the dotted module name's parts, a JavaScript recorder its directory, file and `describe` blocks. No segment is empty or holds \" \u203a \", which a flat display and a `#suite=` link join them with.",
           "items": {
+            "minLength": 1,
+            "not": {
+              "pattern": " \u203a "
+            },
             "type": "string"
           },
           "minItems": 1,
@@ -1193,13 +1158,14 @@
               "type": "null"
             }
           ],
-          "default": null,
           "description": "Only on a per-case scenario: the one case it narrates."
         },
         "slug": {
-          "default": "",
           "description": "What `#scenario=<slug>` addresses the scenario by, unique within the report.",
-          "pattern": "^[^&=+#%\\s]+$",
+          "minLength": 1,
+          "not": {
+            "pattern": "[&=+#%\\s]"
+          },
           "type": "string"
         },
         "tags": {
@@ -1209,12 +1175,9 @@
           "type": "array"
         },
         "status": {
-          "$ref": "#/$defs/Status",
-          "default": "passed",
-          "description": "How the scenario came out. `error` means the test could not reach a verdict on the behavior it checks, such as a fixture failing outside the test body. A runner maps its own outcomes onto these: a JUnit XML `<error>`, an NUnit `Error`, a Playwright `interrupted` and a failing `beforeAll` or `beforeEach` hook are `error`; a timeout is `failed`; a Jest `todo`, a Mocha `pending`, a Playwright `fixme`, a JUnit `@Disabled` and an aborted JUnit test are `skipped`; a Jest `test.failing`, a Vitest `test.fails`, a Playwright `test.fail()` or an RSpec `pending` that fails is `xfailed`. A retried test records its last attempt."
+          "$ref": "#/$defs/Status"
         },
         "duration_ms": {
-          "default": 0,
           "minimum": 0,
           "type": "integer"
         },
@@ -1232,8 +1195,7 @@
             {
               "type": "null"
             }
-          ],
-          "default": null
+          ]
         },
         "error": {
           "anyOf": [
@@ -1244,7 +1206,6 @@
               "type": "null"
             }
           ],
-          "default": null,
           "description": "Null on a grouped parametrized scenario, whose cases each hold their own."
         },
         "reason": {
@@ -1256,7 +1217,6 @@
               "type": "null"
             }
           ],
-          "default": null,
           "description": "Why it was skipped or expected to fail, as its status says. Null for any other status, and on a grouped parametrized scenario, whose cases each hold their own."
         },
         "source": {
@@ -1267,11 +1227,9 @@
             {
               "type": "null"
             }
-          ],
-          "default": null
+          ]
         },
         "story_ids": {
-          "default": [],
           "items": {
             "type": "string"
           },
@@ -1289,7 +1247,6 @@
               "type": "null"
             }
           ],
-          "default": null,
           "description": "Null when nothing pins it. An empty array when pinning turned narration matching off."
         }
       },
@@ -1326,8 +1283,7 @@
             {
               "type": "null"
             }
-          ],
-          "default": null
+          ]
         },
         "after": {
           "anyOf": [
@@ -1337,8 +1293,7 @@
             {
               "type": "null"
             }
-          ],
-          "default": null
+          ]
         },
         "paired_by": {
           "anyOf": [
@@ -1348,18 +1303,15 @@
             {
               "type": "null"
             }
-          ],
-          "default": null
+          ]
         },
         "changed_in": {
-          "default": [],
           "items": {
             "$ref": "#/$defs/ChangedPart"
           },
           "type": "array"
         },
         "steps": {
-          "default": [],
           "items": {
             "$ref": "#/$defs/StepDelta"
           },
@@ -1373,8 +1325,7 @@
             {
               "type": "null"
             }
-          ],
-          "default": null
+          ]
         }
       },
       "required": [
@@ -1415,6 +1366,7 @@
       "type": "object"
     },
     "Status": {
+      "description": "How a scenario or a parametrize case came out. `error` means the test could not reach a verdict on the behavior it checks, such as a fixture failing outside the test body. A runner maps its own outcomes onto these: a JUnit XML `<error>`, an NUnit `Error`, a Playwright `interrupted` and a failing `beforeAll` or `beforeEach` hook are `error`; a timeout is `failed`; a Jest `todo`, a Mocha `pending`, a Playwright `fixme`, a JUnit `@Disabled` and an aborted JUnit test are `skipped`; a Jest `test.failing`, a Vitest `test.fails`, a Playwright `test.fail()` or an RSpec `pending` that fails is `xfailed`. A retried test records its last attempt.",
       "enum": [
         "passed",
         "failed",
@@ -1457,7 +1409,6 @@
               "type": "null"
             }
           ],
-          "default": null,
           "description": "Null when nothing pins it. An empty array when pinning turned narration matching off."
         },
         "fixture_name": {
@@ -1468,8 +1419,7 @@
             {
               "type": "null"
             }
-          ],
-          "default": null
+          ]
         }
       },
       "required": [
@@ -1515,8 +1465,7 @@
             {
               "type": "null"
             }
-          ],
-          "default": null
+          ]
         },
         "after": {
           "anyOf": [
@@ -1526,11 +1475,9 @@
             {
               "type": "null"
             }
-          ],
-          "default": null
+          ]
         },
         "words": {
-          "default": [],
           "description": "A modified step's word diff.",
           "items": {
             "$ref": "#/$defs/DiffSegment"
@@ -1538,7 +1485,6 @@
           "type": "array"
         },
         "children": {
-          "default": [],
           "description": "Only on an equal or modified step.",
           "items": {
             "$ref": "#/$defs/StepDelta"
@@ -1546,7 +1492,6 @@
           "type": "array"
         },
         "attachments": {
-          "default": [],
           "description": "Only on an equal or modified step.",
           "items": {
             "$ref": "#/$defs/AttachmentDelta"
@@ -1577,7 +1522,11 @@
       "additionalProperties": false,
       "properties": {
         "table": {
-          "$ref": "#/$defs/EntryTable",
+          "allOf": [
+            {
+              "$ref": "#/$defs/EntryTable"
+            }
+          ],
           "description": "The rename log's table it goes in."
         },
         "old": {
@@ -1593,7 +1542,6 @@
               "type": "null"
             }
           ],
-          "default": null,
           "description": "The after side's, null where only case IDs changed."
         },
         "cases": {
@@ -1626,8 +1574,7 @@
             {
               "type": "null"
             }
-          ],
-          "default": null
+          ]
         },
         "after": {
           "anyOf": [
@@ -1637,8 +1584,7 @@
             {
               "type": "null"
             }
-          ],
-          "default": null
+          ]
         },
         "paired_by": {
           "anyOf": [
@@ -1648,8 +1594,7 @@
             {
               "type": "null"
             }
-          ],
-          "default": null
+          ]
         },
         "before_facts": {
           "anyOf": [
@@ -1659,8 +1604,7 @@
             {
               "type": "null"
             }
-          ],
-          "default": null
+          ]
         },
         "after_facts": {
           "anyOf": [
@@ -1670,11 +1614,9 @@
             {
               "type": "null"
             }
-          ],
-          "default": null
+          ]
         },
         "definition": {
-          "default": [],
           "description": "A changed definition's word diff.",
           "items": {
             "$ref": "#/$defs/DiffSegment"
@@ -1697,14 +1639,12 @@
       "additionalProperties": false,
       "properties": {
         "other_forms": {
-          "default": [],
           "items": {
             "type": "string"
           },
           "type": "array"
         },
         "scenario_count": {
-          "default": 0,
           "type": "integer"
         }
       },
@@ -1816,41 +1756,31 @@
   "additionalProperties": false,
   "properties": {
     "$schema": {
-      "default": "https://nwilbert.github.io/pytest-given/latest/schemas/delta-v1.schema.json",
       "type": "string"
     },
     "metadata": {
       "$ref": "#/$defs/DeltaMetadata"
     },
     "scenarios": {
-      "default": [],
       "items": {
         "$ref": "#/$defs/ScenarioDelta"
       },
       "type": "array"
     },
     "unchanged": {
-      "default": [],
       "items": {
         "$ref": "#/$defs/IdentityPair"
       },
       "type": "array"
     },
     "suggestions": {
-      "default": [],
       "items": {
         "$ref": "#/$defs/Suggestion"
       },
       "type": "array"
     },
     "glossary": {
-      "$ref": "#/$defs/GlossaryDelta",
-      "default": {
-        "before": null,
-        "after": null,
-        "terms": [],
-        "unchanged": []
-      }
+      "$ref": "#/$defs/GlossaryDelta"
     }
   },
   "required": [
