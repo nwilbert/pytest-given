@@ -2,12 +2,12 @@
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json",
   "metadata": {
     "project": "pytest-given",
-    "timestamp": "2026-11-29T10:24:12.513447+00:00",
+    "timestamp": "2026-12-05T12:22:46.178561+00:00",
     "tools": [
       {
         "role": "language",
         "name": "Python",
-        "version": "3.14.10"
+        "version": "3.15.2"
       },
       {
         "role": "runner",
@@ -17,10 +17,10 @@
       {
         "role": "recorder",
         "name": "pytest-given",
-        "version": "0.7.0"
+        "version": "0.7.1"
       }
     ],
-    "commit_sha": "34ad9ab26a23d78d44423a215774e1c30a627a6a",
+    "commit_sha": "0dfe129296bfe05d01fc6e297ad4910a75469d9f",
     "title": "Coffee Shop Example",
     "report_url": "https://nwilbert.github.io/pytest-given/dev/examples/coffeeshop.html",
     "kind": "report",
@@ -244,7 +244,7 @@
         "pricing"
       ],
       "status": "xfailed",
-      "duration_ms": 93,
+      "duration_ms": 81,
       "steps": [
         {
           "phase": "given",
@@ -1661,7 +1661,7 @@
       "slug": "coffeeshop/failing",
       "tags": [],
       "status": "failed",
-      "duration_ms": 38,
+      "duration_ms": 34,
       "steps": [
         {
           "phase": "given",
@@ -1807,7 +1807,7 @@
       "slug": "coffeeshop/setup_error",
       "tags": [],
       "status": "error",
-      "duration_ms": 59,
+      "duration_ms": 54,
       "steps": [
         {
           "phase": "given",
@@ -2057,7 +2057,7 @@
         "loyalty"
       ],
       "status": "xfailed",
-      "duration_ms": 40,
+      "duration_ms": 32,
       "steps": [
         {
           "phase": "given",
