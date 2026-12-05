@@ -25,5 +25,5 @@ jobs:
       # nox sessions inherit nox's own interpreter, so it must satisfy the
       # project's requires-python (>=3.14). The `compat` session picks its own
       # Pythons, which uv downloads as needed.
-      - run: uv tool install --python 3.14 nox
+      - run: uv tool install --python 3.15 nox
       - run: nox -s compat

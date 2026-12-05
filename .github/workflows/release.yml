@@ -27,7 +27,7 @@ jobs:
       - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
       # nox sessions inherit nox's own interpreter, so it must satisfy the
       # project's requires-python (>=3.14).
-      - run: uv tool install --python 3.14 nox
+      - run: uv tool install --python 3.15 nox
       - run: nox -s lint
       - run: nox -s mypy
       - run: nox -s coverage
@@ -49,7 +49,7 @@ jobs:
           # The already-released guard below reads the full tag list.
           fetch-depth: 0
       - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
-      - run: uv tool install --python 3.14 nox
+      - run: uv tool install --python 3.15 nox
 
       # Dispatch can target any ref, so pin the irreversible path to main.
       - name: Require main for a real release

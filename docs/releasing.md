@@ -61,8 +61,8 @@ mistake shipped to PyPI is permanent.
 - [ ] Actions → **Compat** → Run workflow on `main`, and wait for both jobs to
       go green. It runs `nox -s compat` — the suite on every supported Python,
       against pytest 9.0.x and the newest pytest — on Linux and Windows. CI
-      covers only the locked pytest on Python 3.14 on Linux, so this is the one
-      check of the pytest floor, of Python 3.15, and of Windows.
+      covers only the locked pytest on Python 3.15 on Linux, so this is the one
+      check of the pytest floor, of Python 3.14, and of Windows.
 
 A PR is not required: `main` carries no branch protection and CI gates direct
 pushes too, and the release workflow re-runs the whole gate in `verify` and
