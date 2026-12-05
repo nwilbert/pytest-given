@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.3">
+      <meta name="generator" content="zensical-0.1.4">
     
     
       
@@ -38,7 +38,7 @@
       
         
       
-      <link rel="stylesheet" href="../assets/stylesheets/modern/main.e2cf241e.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
       
         
           
@@ -1132,6 +1132,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Versions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1221,7 +1232,10 @@
   
     <a href="https://github.com/nwilbert/pytest-given/edit/main/docs/site/json-schemas.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-pen" viewBox="0 0 24 24"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"/></svg>
+      <span aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-pen" viewBox="0 0 24 24"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"/></svg>
+      </span>
+      <span class="md-visually-hidden">Edit this page</span>
     </a>
   
   
@@ -1230,8 +1244,11 @@
 <h1 id="json-schemas">JSON schemas<a class="headerlink" href="#json-schemas" title="Permanent link">&para;</a></h1>
 <h2 id="report">Report<a class="headerlink" href="#report" title="Permanent link">&para;</a></h2>
 <p>The JSON report, which <code>--given-json</code> writes, follows a published <a href="../schemas/report-v1.schema.json">JSON Schema</a>. Every report names it under a top-level <code>$schema</code> key, so an editor can validate and complete the file. <code>metadata.kind</code> is <code>report</code>, where a delta's is <code>delta</code>. <code>metadata.schema_version</code> holds the report's version. pytest-given reads only reports of its own version. <code>pytest-given report</code>, <code>citations</code>, <code>coverage</code> and <code>delta</code> refuse any other with one line saying to regenerate it.</p>
+<p>pytest-given also refuses a few reports the schema accepts, since JSON Schema cannot state the rule: two scenarios sharing a slug or a scenario identity, a parameter table repeating a case ID or column ID, a <code>param</code> column whose ID starts with <code>derived:</code> or <code>attachment:</code>, and a <code>report_url</code> holding a non-printable character or a host that does not parse, such as <code>https://[abc]/</code>. To check a report a recorder in another language wrote, render it with <code>pytest-given report</code>.</p>
 <h2 id="delta">Delta<a class="headerlink" href="#delta" title="Permanent link">&para;</a></h2>
 <p>The delta JSON, which <code>pytest-given delta</code> writes, follows a published <a href="../schemas/delta-v1.schema.json">JSON Schema</a> and names it under a top-level <code>$schema</code> key. <code>metadata.schema_version</code> holds the delta's version. <code>pytest-given delta</code> re-renders only a delta of its own version. It refuses another with one line saying to build it again from its two reports.</p>
+<h2 id="versions">Versions<a class="headerlink" href="#versions" title="Permanent link">&para;</a></h2>
+<p>A published schema file never changes which reports pytest-given reads. It changes only in its descriptions, or to state a rule pytest-given already enforced when reading. Any other change to the JSON's shape, an added optional field included, comes with a new schema version and a new file. Each <code>$schema</code> URL points at the latest documentation, which keeps serving the file of every version.</p>
 
 
 
@@ -1296,7 +1313,7 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.tabs","navigation.tabs.sticky","navigation.sections","toc.integrate","navigation.top","search.suggest","search.highlight","content.code.copy","content.action.edit"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.9e76c64c.min.js"></script>
+      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
       
       
         <script src="../javascripts/animation.js"></script>
