@@ -16,6 +16,7 @@ form `## [x.y.z] - YYYY-MM-DD`.
 ### Changed
 
 - The published report and delta JSON Schemas state the suite-segment and `report_url` rules the reader enforces, drop the default values beside required fields, and wrap a `$ref` with a description in `allOf`.
+- Reading a JSON report, delta or session capture refuses a value of the wrong JSON type, such as a number written as a string, as the published schema does.
 - `pytest-given delta` refuses to re-render a delta whose scenarios have a slug, suite or parameter table that reading a report refuses.
 
 ## [0.7.0] - 2026-11-29

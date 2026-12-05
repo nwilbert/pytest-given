@@ -1,6 +1,6 @@
 # Report Schema and Validation — Design Spec
 
-✅ [spec/report-schema-validation](https://nwilbert.github.io/pytest-given/dev/examples/self-report.html#tag=spec/report-schema-validation) (4 ✅)
+✅ [spec/report-schema-validation](https://nwilbert.github.io/pytest-given/dev/examples/self-report.html#tag=spec/report-schema-validation) (5 ✅)
 
 ## Goal
 

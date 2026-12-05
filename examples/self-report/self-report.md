@@ -4294,6 +4294,21 @@
 - **then** the «lint finding» names the word and the step
 - **then** its «severity» is warn by default
 
+## ✓ A «report» value of the wrong JSON type is refused, not coerced
+`tests/unit/model/test_serde.py::test_a_value_of_the_wrong_json_type_is_refused_not_coerced` · spec/report-schema-validation
+
+- **given** a «report» dict whose duration is the string "5" and whose «case» says it has a custom ID with the string "false"
+- **when** it is read
+- **then** a `PytestGivenError` is raised
+- **then** it names the duration's path as needing an integer
+    - 📎 error:
+        ```
+        r.json is not a valid pytest-given report:
+          scenarios.0.duration_ms: Input should be a valid integer
+          scenarios.0.parameters.cases.0.custom_id: Input should be a valid boolean
+        ```
+- **then** it names the custom ID flag's path as needing a Boolean
+
 ## ✓ A malformed «report» is refused with the path and reason of each problem
 `tests/unit/model/test_serde.py::test_a_malformed_report_lists_the_path_and_reason_of_each_problem` · spec/report-schema-validation
 

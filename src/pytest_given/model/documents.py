@@ -170,7 +170,9 @@ def load_document[Root: DataclassInstance](
             source,
         )
     try:
-        document = document_type.model_validate(data)
+        # Strict, so no value of the wrong JSON type is coerced, and on JSON
+        # text: on a dict, strict validation would demand dataclass instances.
+        document = document_type.model_validate_json(json.dumps(data), strict=True)
     except ValidationError as error:
         raise PytestGivenError(_problems(error, kind, source)) from error
     return root_type(

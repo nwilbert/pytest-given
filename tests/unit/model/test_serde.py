@@ -545,30 +545,32 @@ def test_report_from_dict_rejects_an_out_of_range_literal(mutate, expected) -> N
     assert expected in str(raised.value)
 
 
-def test_a_hand_edited_string_bool_reads_by_its_meaning() -> None:
-    table = ParameterTable(
-        columns=[ParameterColumn(id='a', name='a', kind='param')],
-        cases=[
-            ParameterCase(
-                id=CaseId('1'),
-                node_id=NodeId('t.py::t[1]'),
-                values=['1'],
-                custom_id=True,
-            )
-        ],
-    )
-    scenario = Scenario(
-        id=NodeId('t.py::t'),
-        narration=Narration(text='x'),
-        suite=['m'],
-        slug='t.py::t',
-        parameters=table,
-    )
-    payload = report_to_dict(ReportData(metadata=_meta(), scenarios=[scenario]))
-    payload['scenarios'][0]['parameters']['cases'][0]['custom_id'] = 'false'
-    parameters = report_from_dict(payload).scenarios[0].parameters
-    assert parameters is not None
-    assert parameters.cases[0].custom_id is False
+@scenario(
+    t'A {pg["Report"].l} value of the wrong JSON type is refused, not coerced',
+    tags=['spec/report-schema-validation'],
+)
+def test_a_value_of_the_wrong_json_type_is_refused_not_coerced():
+    with given(
+        t'a {pg["Report"].l} dict whose duration is the string "5" and whose '
+        t'{pg["Case"].l} says it has a custom ID with the string "false"'
+    ):
+        payload = report_to_dict(every_field_populated())
+        payload['scenarios'][0]['duration_ms'] = '5'
+        payload['scenarios'][0]['parameters']['cases'][0]['custom_id'] = 'false'
+    with (
+        when_then('it is read', 'a `PytestGivenError` is raised'),
+        pytest.raises(PytestGivenError) as raised,
+    ):
+        report_from_dict(payload, 'r.json')
+    message = str(raised.value)
+    with then("it names the duration's path as needing an integer"):
+        attach('error', message)
+        assert 'scenarios.0.duration_ms: Input should be a valid integer' in message
+    with then("it names the custom ID flag's path as needing a Boolean"):
+        assert (
+            'scenarios.0.parameters.cases.0.custom_id: Input should be a valid '
+            'boolean' in message
+        )
 
 
 def test_clause_part_variants_round_trip():
