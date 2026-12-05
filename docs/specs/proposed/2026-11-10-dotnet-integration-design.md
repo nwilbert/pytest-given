@@ -295,8 +295,17 @@ call becomes one narration part.
 - **A Boolean phrase spec** (`{served:is served|is refused}`) is handled by the handler itself,
   since `bool` has no format strings. It records the part's `phrases`, which the report keeps. A
   non-`bool` value with a phrase spec raises, as in Python.
-- **Alignment** (`{x,10}`) is rejected by the analyzer (`GIVEN012`) and raises at run time: it pads
-  for a monospaced console and has no meaning in a narrated sentence.
+- **Alignment** (`{x,10}`) does not compile: it pads for a monospaced console and has no meaning in
+  a narrated sentence, so `StepText` has no `AppendFormatted` overload that takes one. The
+  compiler's error names only the missing overload, so the analyzer reports the hole as well
+  (`GIVEN012`), with the fix.
+- **Every hole is evaluated.** The handler's constructor takes no `out bool` parameter and its
+  `Append` methods return `void`, so the handler never skips the holes after it. A hole's
+  expression runs whether or not anything is captured, and a test behaves the same with capture on
+  or off.
+- **`StepText` is a plain struct, not a `ref struct`**, so a hole may hold an `await`:
+  `Then($"the order has {await repo.CountAsync()} items")`. A `ref struct` would save nothing,
+  since the handler collects its parts in a list on the heap anyway.
 - **Values render with the invariant culture**, so a report reads the same on every machine.
   `IFormattable` values get their format string, anything else `ToString()`, `null` renders as
   `null`. `[assembly: GivenCulture("de-DE")]` overrides it for a suite narrated in another
@@ -826,7 +835,9 @@ says no.
 3. **The current test in setup.** Is `TestContext.Current.Test` set in an xUnit test class's
    constructor and `InitializeAsync`, and in TUnit's before-test hooks?
 4. **The handler.** `CallerArgumentExpression` on `AppendFormatted` across net8.0 and net10.0. What
-   the compiler passes when every hole of an interpolated string is a constant.
+   the compiler passes when every hole of an interpolated string is a constant. That a hole with an
+   alignment component fails to compile, rather than the string being built the ordinary way and
+   converted. That an `await` inside a hole compiles with a plain-struct handler.
 5. **Arguments.** Which xUnit 4 API exposes the current test's arguments, and does it hand over the
    instances the method received?
 6. **Paths.** `[CallerFilePath]` under `PathMap`, `ContinuousIntegrationBuild` and Source Link, and
