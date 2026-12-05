@@ -7,7 +7,7 @@ import tempfile
 import tomllib
 import webbrowser
 import zipfile
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Literal, NamedTuple
@@ -276,7 +276,7 @@ def _smoke_test_install(
 
 
 @contextmanager
-def _throwaway_workdir(session: nox.Session) -> Iterator[Path]:
+def _throwaway_workdir(session: nox.Session) -> Generator[Path]:
     """Run the block from a fresh temporary directory, then restore the cwd."""
     project_root = Path.cwd()
     with tempfile.TemporaryDirectory() as tmp:

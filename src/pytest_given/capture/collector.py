@@ -5,7 +5,7 @@ import contextlib
 import copy
 import time
 import warnings
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextvars import ContextVar
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Literal, NoReturn
@@ -254,13 +254,13 @@ class Collector:
     @contextlib.contextmanager
     def fixture_setup(
         self, recording: FixtureRecording, descriptor: StepDescriptor
-    ) -> Iterator[None]:
+    ) -> Generator[None]:
         """Route recording into `recording` for the duration of the block."""
         with self._routing('fixture_setup', recording, descriptor):
             yield
 
     @contextlib.contextmanager
-    def fixture_teardown(self) -> Iterator[None]:
+    def fixture_teardown(self) -> Generator[None]:
         """Refuse steps and attachments for the duration of the block.
 
         Unlike setup, teardown pins no recording: nothing may be recorded from
@@ -275,7 +275,7 @@ class Collector:
         state: RecordingState,
         recording: FixtureRecording | None,
         descriptor: StepDescriptor | None,
-    ) -> Iterator[None]:
+    ) -> Generator[None]:
         """Switch to `state`, and put back whatever that displaced on the way
         out. Nested by construction — a fixture setting up inside another
         fixture's setup restores the outer one's routing when it leaves."""

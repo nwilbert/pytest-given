@@ -11,7 +11,7 @@ import functools
 import inspect
 import json
 import types
-from collections.abc import Callable, Iterator, Mapping
+from collections.abc import Callable, Generator, Mapping
 from string import templatelib
 from typing import (
     Self,
@@ -258,7 +258,7 @@ class StepDescriptor:
         sig: inspect.Signature | None,
         args: tuple[object, ...],
         kwargs: Mapping[str, object],
-    ) -> Iterator[None]:
+    ) -> Generator[None]:
         """This step, open for the duration of one helper call — or nothing,
         when the call passes straight through.
 

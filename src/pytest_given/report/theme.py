@@ -6,7 +6,7 @@ from `<html data-theme-default>`, so the value has to be one of the three
 spellings it understands — a typo would silently render light.
 """
 
-from typing import Literal, cast
+from typing import Literal
 
 from ..model import PytestGivenError
 
@@ -27,4 +27,4 @@ def resolve_theme(value: str, setting: str) -> Theme:
         raise PytestGivenError(
             f'Unknown {setting} value {value!r}: expected one of {", ".join(THEMES)}.'
         )
-    return cast('Theme', value)
+    return value
