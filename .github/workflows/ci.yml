@@ -19,9 +19,9 @@ jobs:
       - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
       # nox sessions inherit nox's own interpreter: the development Python,
       # as `.python-version` names it. `compat` covers 3.14 too.
-      - run: uv tool install --python 3.15 nox
-      - run: nox -s lint
-      - run: nox -s mypy
+      - run: uv sync --locked --only-group nox
+      - run: uv run --no-sync nox -s lint
+      - run: uv run --no-sync nox -s mypy
 
   test:
     runs-on: ubuntu-latest
@@ -30,9 +30,9 @@ jobs:
         with:
           persist-credentials: false
       - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
-      - run: uv tool install --python 3.15 nox
-      - run: nox -s coverage
-      - run: nox -s bdd_example
+      - run: uv sync --locked --only-group nox
+      - run: uv run --no-sync nox -s coverage
+      - run: uv run --no-sync nox -s bdd_example
 
   # The suite imports from `src/`, so it cannot see a packaging regression. This
   # builds the artifacts and drives the installed wheel from outside the project,
@@ -44,8 +44,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
-      - run: uv tool install --python 3.15 nox
-      - run: nox -s build
+      - run: uv sync --locked --only-group nox
+      - run: uv run --no-sync nox -s build
 
   audit:
     runs-on: ubuntu-latest
@@ -54,8 +54,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
-      - run: uv tool install --python 3.15 nox
-      - run: nox -s audit
+      - run: uv sync --locked --only-group nox
+      - run: uv run --no-sync nox -s audit
 
   # Regenerates every report, updating the documents' citations with it, and
   # fails if a report's Markdown or a document would change. The `citations`
@@ -74,8 +74,8 @@ jobs:
           # rename log's `rev` checks need the history.
           fetch-depth: 0
       - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
-      - run: uv tool install --python 3.15 nox
-      - run: nox -s reports_current
+      - run: uv sync --locked --only-group nox
+      - run: uv run --no-sync nox -s reports_current
       # What merging the pull request changes about the self-report: the
       # committed report of the merge commit's first parent against the one
       # just regenerated. It never fails the job: a pull request that bumps the
