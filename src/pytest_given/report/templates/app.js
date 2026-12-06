@@ -1270,7 +1270,7 @@ function reportApp() {
         changeEl.hidden = !change;
         const def = term.definition_html || '';
         // innerHTML because a definition carries inline markup. Safe not
-        // because the source is trusted, but because render_inline_markdown
+        // because the source is trusted, but because `definition_html`
         // escapes the text first and only re-admits <br>/<code>/<strong>/<em>,
         // none of which take attributes. Keep that invariant.
         defEl.innerHTML = def;
