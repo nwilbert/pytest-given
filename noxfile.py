@@ -222,7 +222,27 @@ def build(session: nox.Session) -> None:
     dist = Path('dist')
     if dist.exists():
         shutil.rmtree(dist)
-    session.run('uv', 'build', external=True)
+    constraints = Path(session.create_tmp()) / 'build-constraints.txt'
+    session.run(
+        'uv',
+        'export',
+        '--locked',
+        '--only-group',
+        'build-backend',
+        '--no-emit-project',
+        '--quiet',
+        '--output-file',
+        str(constraints),
+        external=True,
+    )
+    session.run(
+        'uv',
+        'build',
+        '--build-constraint',
+        str(constraints),
+        '--require-hashes',
+        external=True,
+    )
 
     wheels = sorted(dist.glob('*.whl'))
     assert len(wheels) == 1, f'expected exactly one wheel, got {wheels}'

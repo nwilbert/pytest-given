@@ -70,6 +70,9 @@ audit = ["pip-audit>=2.10.0"]
 # only for the example:
 bdd = ["pytest-bdd>=9.0.1"]
 build = ["library-skills>=0.0.19", { include-group = "nox" }]
+# `[build-system]`'s requirement, locked so `nox -s build` builds the release
+# with hash-checked pins that `uv lock --upgrade` moves and `audit` checks.
+build-backend = ["hatchling"]
 docs = [
     "zensical>=0.0.61",
     # Zensical's versioning story until it ships its own: the Zensical team's
