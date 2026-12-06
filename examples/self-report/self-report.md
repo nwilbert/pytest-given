@@ -261,6 +261,15 @@
 - **then** the stale file and both directories it emptied are gone
 - **then** a bundled file beside them stays in place
 
+## ✓ `skills install` removes a link among the bundled skills, never deleting or writing through it
+`tests/integration/test_cli_skills.py::test_install_removes_a_link_where_a_skill_directory_goes`
+
+- **given** a skill directory that is a link to a directory of other files
+- **when** skills install runs
+- **then** it succeeds
+- **then** the files the link pointed at are all still there, unchanged
+- **then** the skill directory is a real one, holding the bundled skill
+
 ## ✓ A «scenario» reaches the «report» with its «tags» and «term refs»
 `tests/integration/test_plugin.py::test_a_scenario_reaches_the_report_with_its_tags_and_term_refs`
 

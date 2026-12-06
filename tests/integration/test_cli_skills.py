@@ -1,3 +1,4 @@
+import sys
 from pathlib import Path
 
 import pytest
@@ -5,11 +6,44 @@ import pytest
 from pytest_given import given, scenario, then, when
 from pytest_given.cli import main
 
+if sys.platform == 'win32':
+    import _winapi
+
 AUTHORING = 'pytest-given-authoring'
 
 
 def _install(dest: Path) -> int:
     return main(['skills', 'install', '--dest', str(dest)])
+
+
+def _link_dir(link: Path, target: Path) -> None:
+    """A junction on Windows, which needs no privilege there; a symlink elsewhere."""
+    link.parent.mkdir(parents=True, exist_ok=True)
+    if sys.platform == 'win32':
+        _winapi.CreateJunction(str(target), str(link))
+    else:
+        link.symlink_to(target, target_is_directory=True)
+
+
+def _outside(tmp_path: Path) -> Path:
+    """A directory out of the skills' reach, holding files of its own."""
+    outside = tmp_path / 'outside'
+    (outside / 'nested').mkdir(parents=True)
+    (outside / 'scenarios.md').write_text('mine', encoding='utf-8')
+    (outside / 'nested' / 'keep.md').write_text('mine too', encoding='utf-8')
+    return outside
+
+
+def _untouched(outside: Path) -> bool:
+    return (
+        sorted(p.relative_to(outside).as_posix() for p in outside.rglob('*'))
+        == [
+            'nested',
+            'nested/keep.md',
+            'scenarios.md',
+        ]
+        and (outside / 'scenarios.md').read_text(encoding='utf-8') == 'mine'
+    )
 
 
 def test_install_writes_bundled_skill(tmp_path: Path) -> None:
@@ -88,6 +122,65 @@ def test_install_prunes_a_stale_directory_holding_a_symlink(tmp_path: Path) -> N
     assert tmp_path.is_dir()
 
 
+@scenario(
+    '`skills install` removes a link among the bundled skills, never deleting or '
+    'writing through it'
+)
+def test_install_removes_a_link_where_a_skill_directory_goes(tmp_path: Path) -> None:
+    """A cloned repository can hold such a link, pointing out of the project."""
+    with given('a skill directory that is a link to a directory of other files'):
+        outside = _outside(tmp_path)
+        dest = tmp_path / 'skills'
+        _link_dir(dest / AUTHORING, outside)
+    with when('skills install runs'):
+        exit_code = _install(dest)
+    with then('it succeeds'):
+        assert exit_code == 0
+    with then('the files the link pointed at are all still there, unchanged'):
+        assert _untouched(outside)
+    with then('the skill directory is a real one, holding the bundled skill'):
+        assert not (dest / AUTHORING).is_symlink()
+        assert not (dest / AUTHORING).is_junction()
+        assert (dest / AUTHORING / 'SKILL.md').is_file()
+
+
+def test_install_writes_nothing_through_a_link_inside_a_skill(tmp_path: Path) -> None:
+    dest = tmp_path / 'skills'
+    _install(dest)
+    outside = _outside(tmp_path)
+    references = dest / AUTHORING / 'references'
+    for path in references.iterdir():
+        path.unlink()
+    references.rmdir()
+    _link_dir(references, outside)
+    assert _install(dest) == 0
+    assert _untouched(outside)
+    assert (references / 'scenarios.md').read_text(encoding='utf-8') != 'mine'
+
+
+def test_install_removes_a_link_where_a_bundled_file_goes(tmp_path: Path) -> None:
+    dest = tmp_path / 'skills'
+    outside = _outside(tmp_path)
+    _link_dir(dest / AUTHORING / 'SKILL.md', outside)
+    assert _install(dest) == 0
+    assert _untouched(outside)
+    assert (dest / AUTHORING / 'SKILL.md').read_text(encoding='utf-8').startswith('---')
+
+
+def test_install_writes_nothing_through_a_link_to_a_file(tmp_path: Path) -> None:
+    dest = tmp_path / 'skills'
+    outside = _outside(tmp_path)
+    skill_md = dest / AUTHORING / 'SKILL.md'
+    skill_md.parent.mkdir(parents=True)
+    try:
+        skill_md.symlink_to(outside / 'scenarios.md')
+    except OSError:  # Windows without the right to create symlinks
+        pytest.skip('this OS user cannot create symlinks')
+    assert _install(dest) == 0
+    assert _untouched(outside)
+    assert skill_md.read_text(encoding='utf-8').startswith('---')
+
+
 def test_install_keeps_directories_holding_bundled_files(tmp_path: Path) -> None:
     dest = tmp_path / 'skills'
     _install(dest)
@@ -145,6 +238,22 @@ def test_check_reports_an_empty_directory_as_drift(
     assert 'stale' in out
     assert 'empty-dir' in out
     assert '(directory)' in out
+
+
+def test_check_reports_a_link_where_a_skill_directory_goes_as_stale(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    mirror = tmp_path / 'mirror'
+    _install(mirror)
+    dest = tmp_path / 'skills'
+    _install(dest)
+    for path in sorted((dest / AUTHORING).rglob('*'), reverse=True):
+        path.rmdir() if path.is_dir() else path.unlink()
+    (dest / AUTHORING).rmdir()
+    _link_dir(dest / AUTHORING, mirror / AUTHORING)
+    capsys.readouterr()
+    assert main(['skills', 'install', '--dest', str(dest), '--check']) == 1
+    assert capsys.readouterr().out == f'stale: {dest / AUTHORING}\n'
 
 
 def test_check_writes_nothing(tmp_path: Path) -> None:

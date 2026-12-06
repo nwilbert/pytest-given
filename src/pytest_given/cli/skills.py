@@ -3,6 +3,7 @@ project's ``.claude/skills/``, or report drift against them."""
 
 import argparse
 import sys
+from collections.abc import Iterator
 from importlib.resources import files
 from importlib.resources.abc import Traversable
 from pathlib import Path, PurePosixPath
@@ -51,21 +52,22 @@ def _install_skills(dest: Path) -> int:
     """Mirror the bundled skill directories into ``dest``.
 
     Touches only the bundled ``pytest-given-*`` directories: sibling skills in
-    ``dest`` are never read or written.
+    ``dest`` are never read or written. The stale entries go first, so no link
+    is written through and no stale file stands where a bundled directory goes.
     """
     bundled = _bundled_skill_tree()
     stale, stale_dirs = _stale(dest, bundled)
-    for rel, data in bundled.items():
-        target = dest.joinpath(*rel.parts)
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(data)
-        print(f'wrote {target}')
     for path in stale:
         path.unlink()
         print(f'removed stale {path}')
     for path in stale_dirs:
         path.rmdir()
         print(f'removed stale directory {path}')
+    for rel, data in bundled.items():
+        target = dest.joinpath(*rel.parts)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+        print(f'wrote {target}')
     return 0
 
 
@@ -75,7 +77,7 @@ def _report_drift(dest: Path) -> int:
     findings: list[str] = []
     for rel, data in bundled.items():
         target = dest.joinpath(*rel.parts)
-        if not target.is_file():
+        if not target.is_file(follow_symlinks=False):
             findings.append(f'missing: {target}')
         elif target.read_bytes() != data:
             findings.append(f'differs: {target}')
@@ -106,8 +108,9 @@ def _collect(node: Traversable, prefix: PurePosixPath, tree: SkillTree) -> None:
 
 def _stale(dest: Path, bundled: SkillTree) -> tuple[list[Path], list[Path]]:
     """What no bundled file accounts for under the bundled skills' directories:
-    the entries to unlink, a symlink among them whatever it points at, then
-    the directories left to prune, each before its parent."""
+    the entries to unlink, then the directories left to prune, each before its
+    parent. A link is stale wherever it stands, a skill's directory or a bundled
+    file's path included, so nothing is deleted or written through it."""
     known = {dest.joinpath(*rel.parts) for rel in bundled}
     needed = {
         dest.joinpath(*rel.parts[:depth])
@@ -117,9 +120,31 @@ def _stale(dest: Path, bundled: SkillTree) -> tuple[list[Path], list[Path]]:
     tree = [
         path
         for name in sorted({rel.parts[0] for rel in bundled})
-        if (dest / name).is_dir()
-        for path in sorted((dest / name).rglob('*'))
+        for path in _walk(dest / name)
     ]
-    dirs = [path for path in tree if path.is_dir() and not path.is_symlink()]
-    files = [path for path in tree if path not in known and path not in dirs]
+    dirs = [path for path in tree if _is_real_dir(path)]
+    files = [
+        path
+        for path in tree
+        if not _is_real_dir(path) and (path not in known or _is_link(path))
+    ]
     return files, [path for path in reversed(dirs) if path not in needed]
+
+
+def _walk(path: Path) -> Iterator[Path]:
+    """``path`` if it exists, then every entry under it, never through a link."""
+    if not path.exists(follow_symlinks=False):
+        return
+    yield path
+    if _is_real_dir(path):
+        for child in sorted(path.iterdir()):
+            yield from _walk(child)
+
+
+def _is_real_dir(path: Path) -> bool:
+    return path.is_dir(follow_symlinks=False) and not path.is_junction()
+
+
+def _is_link(path: Path) -> bool:
+    """A symlink, or a Windows junction, which ``is_symlink`` does not count."""
+    return path.is_symlink() or path.is_junction()

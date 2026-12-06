@@ -13,6 +13,10 @@ form `## [x.y.z] - YYYY-MM-DD`.
 
 ## [Unreleased]
 
+### Fixed
+
+- `pytest-given skills install` removes a symlink or junction among the bundled skills' directories as stale, instead of deleting or overwriting the files it points at.
+
 ## [0.7.1] - 2026-12-05
 
 The [self-report delta](https://nwilbert.github.io/pytest-given/latest/deltas/0.7.1.html) lists the scenarios and glossary terms this release added, removed or changed.
