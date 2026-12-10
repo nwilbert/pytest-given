@@ -83,10 +83,9 @@ there.
   But an Allure step is a finished string with no phase, and a `@Step`'s parameters are listed
   beside its name rather than placed in it. The capture would have no phases, no holes for grouping
   to match and no term refs.
-- **Importing JGiven's JSON** (an option, not in the phases). `pytest-given ingest` reads the JSON
-  JGiven writes and builds a report from it. It costs Python code only and asks nothing of a JGiven
-  user, but brings over none of what JGiven lacks. [Option: importing JGiven reports](#option-importing-jgiven-reports)
-  designs it.
+- **Importing JGiven's JSON** (a design of its own). A converter reads the JSON JGiven writes and
+  builds a report from it. It asks nothing of a JGiven user, but brings over none of what JGiven
+  lacks. [JGiven Import](2026-12-10-jgiven-import-design.md) designs it.
 
 ## JGiven
 
@@ -805,50 +804,6 @@ Outputs are opt-in, as with pytest-given: a bare `./gradlew test` writes nothing
 plugin, the JUnit configuration parameter `given.capture.dir` switches capture on, in
 `junit-platform.properties` or as a system property.
 
-## Option: importing JGiven reports
-
-Not part of the phases. This section designs it so it can be picked up independently, since it is
-Python-only and needs none of the JVM code.
-
-`pytest-given ingest --from jgiven DIR` reads every `*.json` in a JGiven report directory
-(`target/jgiven-reports/json`, `build/jgiven-results/test`), one JGiven `ReportModel` per test
-class, and builds the scenarios itself. JGiven has already decided the grouping, and its step
-arguments carry the step method's parameter names, not the test's, so `group_parametrized` cannot
-redo it. Everything after grouping runs as for a capture.
-
-| JGiven | pytest-given |
-|---|---|
-| `ReportModel.className` | `suite`: package segments and class, a `$` splitting nested classes |
-| `ScenarioModel.className` + `testMethodName` | `id`, as `class#method` |
-| `ScenarioModel.description` | the title |
-| tags (`tagMap`, `tagIds`) | tags, each as JGiven shows it: its name, then its value when it has one |
-| a step's words | the step's narration. The first word, when it is an intro word, gives the phase: `given`, `when` or `then` as named, and `and`, `but` and any custom intro word continue the previous phase. A scenario whose first step has none starts in `given`. Words join with spaces, as JGiven joins them. |
-| an argument word (`ArgumentInfo`) | a `NarrationValue`: `formattedValue` rendered, `argumentName` as the expression |
-| `nestedSteps` | child steps of the same phase |
-| `casesAsTable` with `derivedParameters` | one scenario, its narration from the first case with each argument word that has a `parameterName` as a placeholder, a parameter column per derived parameter, and each case's `derivedArguments` as its cells |
-| several cases without `casesAsTable` | a per-case scenario per case, its case ID the case's `description` when set, else its `explicitArguments` joined with `, `, and its node ID `class#method[<case ID>]` |
-| `SUCCESS`, `FAILED`, `ABORTED` | `passed`, `failed`, `skipped` |
-| `SCENARIO_PENDING`, `SOME_STEPS_PENDING` | `skipped`, with the reason `pending` |
-| `errorMessage` + `stackTrace` | `ErrorInfo`: `errorMessage` as `message`, the stack trace's lines before its first `at` line, which name the exception, as `error_tail` (`null` where there are none), frames parsed from the `at pkg.Class.method(File.java:12)` lines. An importer is a recorder, so it may parse what its runner wrote. |
-| `durationInNanos` | `duration_ms` |
-| text and JSON attachments | attachments |
-| PNG, JPEG, GIF, WebP and SVG attachments | image attachments, decoded from base64 into the report's folder |
-| other binary attachments, `@Table` arguments, section titles, step comments | dropped, each kind counted in one warning |
-
-What the import cannot give: source locations and links (JGiven records none), term refs and
-stories (a `--glossary` option loads a Markdown glossary, but no step refers to it), the static
-lint, and `error` statuses. `metadata.tools` names JGiven as the runner with a `null` version,
-since its JSON carries none, and pytest-given as recorder and builder.
-
-The reader validates only the fields it uses, ignoring the rest, and is tested against committed
-JSON from JGiven 2.0 and 3.0. It is a new package, `jgiven/`, depending on `model/` only, like
-`delta/`.
-
-Whether to build it: it makes pytest-given's HTML report, delta and citations available to an
-existing JGiven suite in days, and it gives a JGiven team a reason to try the report before
-rewriting any test. It also adds a second input contract that JGiven controls and may change
-without notice.
-
 ## Option: forwarding steps to Allure
 
 Not part of the phases. A team already on Allure keeps its Allure report and dashboards while
@@ -961,7 +916,6 @@ spellings.
 - **Tags.** Reading JUnit's `@Tag` keeps one source of truth, but every class-level `@Tag` then
   shows in the report. A `tags` element on `@Scenario` would keep the two apart.
 - **A literal hole**, shared with the .NET spec: Java and Kotlin have no `!r` either.
-- **The JGiven import**: whether, and when.
 - **The Allure bridge**: whether, and when.
 
 ## Left to the builder
