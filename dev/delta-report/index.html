@@ -1269,7 +1269,7 @@
 <p>The command compares the two reports you give it. Which commits they come from is up to you. To publish a delta with each release:</p>
 <ul>
 <li>Start the first delta at the previous release tag.</li>
-<li>Start each later delta at the commit the last published one ended at, its <em>after</em> commit, so together they cover every commit once. Its SHA is in <code>.metadata.after.metadata.commit_sha</code> of that delta's JSON.</li>
+<li>Start each later delta at the commit the last published one ended at, its <em>after</em> commit, so together they cover every commit once. Its SHA is in <code>.metadata.after.metadata.commit_sha</code> of that delta's JSON. If that commit has no tag, because the release was tagged on a later one, pass <code>--before-label</code> with the delta's <code>.metadata.after.label</code>.</li>
 <li>Skip a release whose delta lists no change. The next delta then starts at the last published one and covers the skipped release too.</li>
 </ul>
 <h3 id="for-a-pull-request">For a pull request<a class="headerlink" href="#for-a-pull-request" title="Permanent link">&para;</a></h3>

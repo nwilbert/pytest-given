@@ -1280,7 +1280,11 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pytest-given<span class="w"> </span>report<span class="w"> </span>path/to/report-data.json<span class="w"> </span>-o<span class="w"> </span>path/to/report.html<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span>--source-link<span class="o">=</span>vscode
 </code></pre></div>
-<p>The CLI takes its settings from flags only, never from your pytest config, and imports none of your code. So it also runs without installing: <code>uvx pytest-given@&lt;version&gt; report …</code>, pinned to the version that wrote the JSON file.</p>
+<p>The CLI takes its settings from flags only, never from your pytest config, and imports none of your code. So it also runs without installing. Pin a version that reads the JSON file's <a href="../json-schemas/#versions">schema version</a>, such as the one that wrote it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>uvx<span class="w"> </span>--exclude-newer<span class="w"> </span>7days<span class="w"> </span>--exclude-newer-package<span class="w"> </span>pytest-given<span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span>pytest-given@&lt;version&gt;<span class="w"> </span>report<span class="w"> </span>path/to/report-data.json
+</code></pre></div>
+<p><code>--exclude-newer 7days</code> leaves out releases of pytest-given's dependencies from the last week, since a malicious one is often found and pulled within days. <code>--exclude-newer-package pytest-given=false</code> exempts pytest-given itself, whose version you name. The command needs uv 0.9.25 or newer. With an older uv, leave both options out.</p>
 <table>
 <thead>
 <tr>
@@ -1342,8 +1346,8 @@
 </ul>
 <h2 id="citations">Citations<a class="headerlink" href="#citations" title="Permanent link">&para;</a></h2>
 <p><code>pytest-given citations check</code> verifies every link into the report in a set of Markdown files against a JSON report, and <code>citations update</code> rewrites the <a href="../guide/citations/">citations</a> among them to match it:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pytest-given<span class="w"> </span>citations<span class="w"> </span>check<span class="w"> </span>docs/specs/<span class="w"> </span>README.md
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>pytest-given<span class="w"> </span>citations<span class="w"> </span>update<span class="w"> </span>docs/specs/<span class="w"> </span>README.md
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>pytest-given<span class="w"> </span>citations<span class="w"> </span>check<span class="w"> </span>docs/specs/<span class="w"> </span>README.md
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>pytest-given<span class="w"> </span>citations<span class="w"> </span>update<span class="w"> </span>docs/specs/<span class="w"> </span>README.md
 </code></pre></div>
 <p>Neither command runs tests. Both read the JSON report of an earlier run, which must hold every scenario a document may cite (<code>pytest -m pytest_given --given-json</code>).</p>
 <table>
@@ -1396,8 +1400,8 @@
 </ul>
 <h2 id="delta">Delta<a class="headerlink" href="#delta" title="Permanent link">&para;</a></h2>
 <p><code>pytest-given delta</code> builds a <a href="../delta-report/">delta report</a> from two JSON reports, or re-renders the HTML of a delta JSON:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>pytest-given<span class="w"> </span>delta<span class="w"> </span>before.json<span class="w"> </span>after.json
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>pytest-given<span class="w"> </span>delta<span class="w"> </span>given-report/delta-data.json
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>pytest-given<span class="w"> </span>delta<span class="w"> </span>before.json<span class="w"> </span>after.json
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>pytest-given<span class="w"> </span>delta<span class="w"> </span>given-report/delta-data.json
 </code></pre></div>
 <p>Run it from your current checkout, so it reads the current rename log.</p>
 <table>
@@ -1467,7 +1471,7 @@
 </ul>
 <h2 id="coverage">Coverage<a class="headerlink" href="#coverage" title="Permanent link">&para;</a></h2>
 <p><code>pytest-given coverage</code> prints the <a href="../guide/domain-storytelling/#coverage-in-the-report">story coverage</a> of a JSON report, as the Stories tab shows it:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>pytest-given<span class="w"> </span>coverage
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>pytest-given<span class="w"> </span>coverage
 </code></pre></div>
 <table>
 <thead>
@@ -1489,7 +1493,7 @@
 <p>It exits 1 when a tracked sentence has no scenario, and says on stderr how many. It exits 2 when it cannot read the report, under the same rules as <code>report</code>.</p>
 <h2 id="skills">Skills<a class="headerlink" href="#skills" title="Permanent link">&para;</a></h2>
 <p><code>pytest-given skills install</code> copies the bundled <a href="../ai-agents/#agent-skills">agent skills</a> into your repository. Reinstalling after an upgrade overwrites them.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>pytest-given<span class="w"> </span>skills<span class="w"> </span>install
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>pytest-given<span class="w"> </span>skills<span class="w"> </span>install
 </code></pre></div>
 <table>
 <thead>
