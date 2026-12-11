@@ -282,13 +282,9 @@ _INDENT = '    '
 
 
 def _fits_inline(content: str) -> bool:
-    """Whether `content` can sit inside a table cell or an attachment bullet.
-
-    A newline or a backtick would break the surrounding structure outright.
-    Length breaks it just as effectively without being malformed: a
-    300-character cell pushes every other column of the parameter table off the
-    terminal.
-    """
+    """Whether `content` can sit inside a table cell or an attachment bullet. A
+    newline or a backtick would break the surrounding structure, and a
+    300-character cell pushes every other column of the table off the terminal."""
     return (
         not any(nl in content for nl in ('\r\n', '\n', '\r'))
         and '`' not in content

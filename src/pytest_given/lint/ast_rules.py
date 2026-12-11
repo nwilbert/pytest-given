@@ -41,17 +41,12 @@ type _BodyNode = ast.With | ast.FunctionDef | ast.AsyncFunctionDef
 def run_ast_rules(
     scenarios: list[CapturedScenario], rootdir: Path, enabled: Container[RuleId]
 ) -> list[RawLintFinding]:
-    """Run the `enabled` AST-surface rules over every step with a source anchor.
+    """Run the `enabled` AST-surface rules over every step with a source
+    anchor.
 
-    Each file is parsed once (cached across scenarios) and every anchored step
-    resolves to its `with` statement or helper `FunctionDef` by recorded line.
-    Failure-tolerant by design: an unreadable or unparseable file, or a line
-    with no matching node, silently skips that step's rules — lint must never
-    crash the run.
-
-    Nothing is parsed when every rule here is off: the whole point of `off` is
-    that the rule does not run, and reading and parsing every test file to
-    build findings that would then be discarded is the expensive half.
+    An unreadable or unparseable file, or a line with no matching node,
+    silently skips that step's rules: lint must never crash the run. With every
+    rule here off, no test file is read or parsed.
     """
     step_rules = [fn for rule, fn in _STEP_RULES.items() if rule in enabled]
     scenario_rules = [fn for rule, fn in _SCENARIO_RULES.items() if rule in enabled]
@@ -104,12 +99,7 @@ def _scan_scenario(
     indexes: dict[str, dict[int, _BodyNode] | None],
 ) -> _Scan:
     """Every step of `scenario` that carries a source anchor *and* resolves to
-    an AST node, tagged with its `when_then` role.
-
-    Siblings are reached through the path index rather than by walking a level
-    at a time: a step's neighbours are the paths differing only in the last
-    component.
-    """
+    an AST node, tagged with its `when_then` role."""
     all_steps = dict(walk_steps(scenario.steps))
     steps: list[_Resolved] = []
     for path, step in all_steps.items():
@@ -170,9 +160,8 @@ def _index_body_nodes(path: Path) -> dict[int, _BodyNode] | None:
 
     A `with` is reachable from any line of any of its with-items' context
     expressions (so multi-line parenthesized headers anchor correctly); a
-    function from its `def` line and any decorator line (`co_firstlineno` of
-    a decorated function is its first decorator line). Returns None when the
-    file cannot be read or parsed.
+    function from its `def` line and any decorator line (`co_firstlineno` of a
+    decorated function is its first decorator line).
     """
     try:
         tree = ast.parse(path.read_bytes())

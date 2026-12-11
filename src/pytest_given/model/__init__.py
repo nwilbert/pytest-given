@@ -1,9 +1,5 @@
-"""The report schema, its serde, and the text rules packages that cannot
-import each other still have to agree on.
-
-Imports only `markdown`, the leaf — every other library package depends on
-this, so anything landing here is reachable from every one of them.
-"""
+"""The report schema, its serde, and the text rules packages that cannot import
+each other still have to agree on."""
 
 # Only reading or writing a document needs Pydantic.
 __lazy_modules__ = ['pytest_given.model.documents']

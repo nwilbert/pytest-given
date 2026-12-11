@@ -1,9 +1,7 @@
-"""The theme the HTML report opens in, as configured.
+"""The theme the HTML report opens in for a viewer who has never chosen one.
 
-The report ships both themes and a toggle; this only decides the default a
-viewer who has never chosen sees. The head script in `report.html.j2` reads it
-from `<html data-theme-default>`, so the value has to be one of the three
-spellings it understands — a typo would silently render light.
+The head script in `report.html.j2` reads it from `<html data-theme-default>`,
+and would silently render light for a spelling it does not understand.
 """
 
 from typing import Literal

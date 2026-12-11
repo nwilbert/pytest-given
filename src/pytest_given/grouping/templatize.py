@@ -1,11 +1,6 @@
 """The baseline walk: what every comparable case shares stays inline, and
-anything that varies becomes a column plus a pointer at it.
-
-A varying narrated value leaves a placeholder behind, a varying
-attachment payload a content-less badge. The scenario title is templatized
-separately — evaluated once at decoration time, it cannot vary across cases and
-so has nothing to be compared against.
-"""
+anything that varies becomes a column plus a pointer at it, a placeholder for a
+value and a content-less badge for an attachment payload."""
 
 from dataclasses import replace
 
@@ -63,12 +58,8 @@ def templatize_steps(
 def _templatize_step_narration(
     step: CapturedStep, path: StepPath, builder: ColumnBuilder
 ) -> CapturedNarration:
-    """The baseline step's narration with varying values promoted.
-
-    A step with no parts is a `str` narration: rule 1 has already rejected it if
-    it varies, so it passes through. Otherwise each part is compared against the
-    same position in every comparable case.
-    """
+    """The baseline step's narration with varying values promoted. One with no
+    parts is a `str` narration, which rule 1 has already rejected if it varies."""
     return rebuilt(
         step.narration,
         lambda index, part: _templatize_part(
@@ -80,12 +71,9 @@ def _templatize_step_narration(
 def _templatize_part(
     part: CapturedPart, site: PartSite, builder: ColumnBuilder
 ) -> CapturedPart:
-    """One baseline part, against the same position in every comparable case.
-
-    A literal has nothing that could vary. A value bound to a parametrize
-    column is compared against that cell rather than against the cases, since
-    the column already holds every case's.
-    """
+    """One baseline part, against the same position in every comparable case. A
+    value bound to a parametrize column is compared against its cells instead,
+    since the column already holds every case's."""
     match part:
         case NarrationLiteral():
             return part
@@ -121,13 +109,7 @@ def _templatize_param_value(
 ) -> CapturedPart:
     """A slot bound to a `param` column: it keeps pointing there when the cell
     reads the way this slot rendered, and gets a column of its own when it does
-    not.
-
-    `param_cell_formats` already gave the column the one formatting its
-    placeholders agree on, so this is a no-op in the ordinary case. It earns
-    its keep where two steps format one parameter differently, which no shared
-    cell can serve.
-    """
+    not, as where two steps format one parameter differently."""
     cells = _case_cells(site, builder)
     if builder.reads_as(param_id(part.expression), cells):
         return _param_slot(part)
@@ -187,15 +169,13 @@ def _slot(part: CapturedValue, column: ParameterColumn) -> CapturedPlaceholder:
 def templatize_scenario_title(
     narration: CapturedNarration, builder: ColumnBuilder
 ) -> CapturedNarration:
-    """The scenario title as a template, its slots pointed at columns that
-    read the way they do.
+    """The scenario title as a template, its slots pointed at columns that read
+    the way they do.
 
-    A title is evaluated once at decoration time, so it cannot vary and has
-    nothing to be compared against: every part stays verbatim but the one a
-    parametrize column binds. That slot is then reconciled like any step's —
-    a `{price:.2f}` slot over a cell holding `1.5` would read `charge 1.5
-    euros` on hover, a sentence no case narrated — and gets a `derived` column
-    of its own where the shared cell cannot serve it.
+    A title is evaluated once at decoration time, so it cannot vary and every
+    part stays verbatim but the one a parametrize column binds. That slot is
+    reconciled like any step's, since a `{price:.2f}` slot over a cell holding
+    `1.5` would read `charge 1.5 euros` on hover, a sentence no case narrated.
     """
     return rebuilt(
         narration,
@@ -224,9 +204,8 @@ def _title_part(part: CapturedPart, param_names: list[str]) -> CapturedPart:
 def _reconciled_slot(part: CapturedPart, builder: ColumnBuilder) -> CapturedPart:
     """One `Template` slot re-pointed at a column that reads the way it does.
 
-    Shared by the scenario title and by a step's `Template` slots: neither
-    records a per-case rendering to compare against, so both recompute what
-    the slot renders from each case's raw parameter.
+    A `Template` slot records no per-case rendering to compare against, so this
+    recomputes it from each case's raw parameter.
     """
     # Every placeholder that survives `_title_part` names a known column: both
     # callers reject a name absent from `param_names`, and a column exists for
@@ -244,13 +223,12 @@ def _slot_renderings(
     part: CapturedPlaceholder,
     case_params: dict[NodeId, dict[str, RawParamValue]],
 ) -> dict[NodeId, str]:
-    """What this slot renders for each case, built exactly as `param_cell`
-    builds the cell it will be compared with.
+    """What this slot renders for each case.
 
-    Going through `param_cell` rather than `render_interpolation` is what makes
-    the comparison meaningful: it unwraps a glossary term instance to its
-    display, and a value whose own `__format__` refuses this spec falls back to
-    the same plain coercion the cell does, so the two still agree.
+    Through `param_cell`, which built the cell it is compared with, rather than
+    `render_interpolation`: only the former unwraps a glossary term instance to
+    its display, and falls back to plain coercion for a value whose
+    `__format__` refuses the spec.
     """
     out: dict[NodeId, str] = {}
     for case_id, params in case_params.items():
@@ -265,10 +243,8 @@ def _slot_format(part: CapturedPlaceholder) -> Format | None:
     """The formatting this slot needs from its cell, or None when it leaves the
     cell plain.
 
-    None is what puts `param_cell` on its unformatted path, whose plain
-    coercion unwraps a glossary term instance to its display — where
-    `format(value, '')` would render the whole `Glossary` repr and never match
-    the cell it is compared with.
+    None is what makes `param_cell` unwrap a glossary term instance to its
+    display, where `format(value, '')` would render the whole `Glossary` repr.
     """
     fmt: Format = (part.conversion, part.format_spec)
     return None if leaves_cell_plain(fmt) else fmt

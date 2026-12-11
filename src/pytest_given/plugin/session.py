@@ -62,17 +62,15 @@ from .workers import (
 
 
 def pytest_load_initial_conftests(early_config: pytest.Config) -> None:
-    """Publish pytest's rootdir to the capture module so `Story` and
-    `GlossaryTerm` constructed at user-code import time can compute
-    rootdir-relative source paths.
+    """Publish pytest's rootdir to the capture module *before* the root
+    conftest.py is imported: users commonly declare shared glossaries / stories
+    at conftest module level, and those compute rootdir-relative source paths.
 
-    Uses `pytest_load_initial_conftests` (not `pytest_configure`) so that
-    rootdir is set *before* root conftest.py is imported — users commonly
-    declare shared glossaries / stories at conftest module level. The story
-    registry is snapshotted and cleared here for the same reason: a nested
-    in-process run's conftests import before its sessionstart, so clearing
-    there would leave the outer session's registrations visible as spurious
-    `already declared` collisions."""
+    The story registry is snapshotted and cleared here for the same reason: a
+    nested in-process run's conftests import before its sessionstart, so
+    clearing there would leave the outer session's registrations visible as
+    spurious `already declared` collisions.
+    """
     _prepare_capture(early_config, clear_registry=True)
 
 
@@ -106,15 +104,12 @@ def _prepare_capture(config: pytest.Config, *, clear_registry: bool) -> None:
     displaced = capture_snapshot()
 
     def restore_displaced_state() -> None:
-        """Put back the process-global capture state this config displaced, so
-        a nested in-process run (pytester, `pytest.main`) leaves the outer
-        session's as it found it.
+        """Put back the process-global capture state this config displaced.
 
-        A config cleanup rather than `pytest_unconfigure`: the cleanup stack
-        drains whether or not the run ever configured, while
-        `pytest_unconfigure` only fires for one that did. A nested run that
-        dies during argument parsing would otherwise strand the outer
-        session's capture state at the nested run's.
+        A config cleanup rather than `pytest_unconfigure`, which only fires for
+        a run that configured: a nested run that dies during argument parsing
+        would otherwise strand the outer session's capture state at the nested
+        run's.
         """
         restore_capture_state(displaced)
 
@@ -142,21 +137,16 @@ class _SessionReport:
 def pytest_sessionfinish(session: pytest.Session) -> None:
     """Build the report and write the configured sinks.
 
-    Building a report fails with a `PytestGivenError` and writing one with an
-    `OSError`. An exception leaving this hook is neither a test failure nor an
+    An exception leaving this hook is neither a test failure nor an
     INTERNALERROR: pytest lets it out of `console_main` as a bare traceback,
-    with no summary line and no exit code at all. So both run under one handler
-    that reports through the terminal summary, discards the sinks this run
-    would have written, and fails the run.
+    with no summary line and no exit code. So building and writing run under
+    one handler that reports through the terminal summary, discards the sinks
+    this run would have written, and fails the run. `emit_sinks` already
+    discards on its own failure, but a report that failed to *build* never
+    reaches it.
 
-    `emit_sinks` already discards on its own failure; the handler here also
-    covers a report that failed to *build*, where nothing reached the sinks and
-    a previous run's report would otherwise survive. Discarding twice is
-    harmless — the second pass finds the files already gone.
-
-    The lint runs outside that handler: by then the sinks are written, and the
-    lint neither writes them nor owns them, so a failure in it must not delete
-    a report that is on disk and correct.
+    The lint runs outside that handler: by then the sinks are written, and a
+    failure in it must not delete a report that is on disk and correct.
 
     A pytest-xdist worker only sends its capture; the main process, which runs
     no test, merges the workers' captures and goes on as a serial run does.
@@ -216,14 +206,11 @@ def _mode_running_no_test(config: pytest.Config) -> str | None:
 
 
 def _fail_run(session: pytest.Session) -> None:
-    """Fail a run pytest was otherwise about to call successful.
+    """Fail a run pytest was otherwise about to call successful. Only escalates
+    from OK, or an interrupted run would read as a plain test failure.
 
-    Only escalates from OK: overwriting the status unconditionally would
-    report an interrupted or nothing-collected run as a plain test failure.
-    Reads `session.exitstatus` rather than the hook's `exitstatus` argument —
-    pytest passes the same value, but a plugin ordered before us may already
-    have escalated it, which leaves the argument stale and the attribute
-    current.
+    Reads `session.exitstatus` rather than the hook's `exitstatus` argument,
+    which is stale when a plugin ordered before us has escalated it.
     """
     if session.exitstatus == pytest.ExitCode.OK:
         session.exitstatus = pytest.ExitCode.TESTS_FAILED
@@ -421,14 +408,11 @@ def _count_as_error(terminalreporter: pytest.TerminalReporter, summary: str) -> 
     """Register a pytest-given failure with the reporter, so the summary line
     counts it and turns red.
 
-    By the time session finish sets the exit code, the terminal reporter has
-    already bound the `exitstatus` it was called with — the summary line is
-    built from `stats` alone. Without this, a run that writes no report (or
-    fails its lint) prints `N passed` in green and exits non-zero.
-
-    A real `CollectReport` rather than a stand-in: `short_test_summary` renders
-    whatever lands in `stats` under `-ra`, and a `str` longrepr is the shape it
-    reads a message off.
+    By session finish the terminal reporter has already bound its `exitstatus`,
+    and it builds the summary line from `stats` alone: without this, a run that
+    writes no report prints `N passed` in green and exits non-zero. A real
+    `CollectReport`, since `short_test_summary` renders whatever lands in
+    `stats` under `-ra`.
     """
     terminalreporter.stats.setdefault('error', []).append(
         pytest.CollectReport(

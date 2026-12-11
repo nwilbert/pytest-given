@@ -62,10 +62,8 @@ class RawLintFinding:
 class LintFinding(RawLintFinding):
     """A raw finding resolved against the configuration, ready to print.
 
-    Extends `RawLintFinding` rather than restating its four fields: the `**vars()`
-    splat that builds one then supplies exactly the base's fields by
-    construction, so a field added to `RawLintFinding` cannot be silently dropped
-    on the way through `_resolved`.
+    A subclass, so the `**vars()` splat that builds one cannot silently drop a
+    field added to `RawLintFinding`.
     """
 
     severity: FindingSeverity

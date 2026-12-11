@@ -1,19 +1,11 @@
 """The process-global state `capture` keeps, and the one way to swap it.
 
-Four globals back a recording run: the rootdir `source` relativizes paths
-against, the story registry that catches a story declared twice, the glossary
-registry the suite's glossary is picked from, and the ContextVar naming the
-collector currently recording. All four are process-wide, so a nested
-in-process run (pytester, `pytest.main`) has to displace every one of them on
-the way in and put every one back on the way out.
-
-They are saved and restored together rather than a call site at a time because
-missing one is a silent bug the *outer* session pays for: a stranded rootdir
-makes every later step record `source=None`, which quietly takes the lint's
-whole AST surface down with it.
-
-The state itself stays where it is used, because the rootdir carries a resolve
-cache and the path-form folding that keeps it correct (see `source.py`).
+Four globals back a recording run: the rootdir, the story registry, the
+glossary registry, and the ContextVar naming the collector currently recording.
+A nested in-process run (pytester, `pytest.main`) has to displace every one on
+the way in and put every one back on the way out. Missing one is a silent bug
+the *outer* session pays for: a stranded rootdir makes every later step record
+`source=None`, which takes the lint's whole AST surface down with it.
 """
 
 from dataclasses import dataclass
@@ -46,11 +38,7 @@ def capture_snapshot() -> CaptureState:
 
 
 def restore_capture_state(state: CaptureState) -> None:
-    """Reinstate a `capture_snapshot`.
-
-    The rootdir goes back as-is rather than through `set_rootdir`: it was
-    already normalized and resolved when first set.
-    """
+    """Reinstate a `capture_snapshot`."""
     restore_rootdir(state.rootdir)
     restore_story_registry(state.stories)
     restore_glossary_registry(state.glossaries)

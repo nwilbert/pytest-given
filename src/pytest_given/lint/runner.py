@@ -28,11 +28,9 @@ def run_lint(
 ) -> list[LintFinding]:
     """Every enabled rule, resolved against the configuration, in report order.
 
-    The two runners and `apply_config` compose in exactly one way: severities
-    and ignores apply to the *concatenation*, and `apply_config` reports an
-    ignore entry that suppressed nothing — so a caller that resolved one
-    runner's findings alone would call the other's entries stale. Composing it
-    here makes that a property of this package rather than of whoever calls it.
+    The configuration applies to the *concatenated* findings: `apply_config`
+    reports an ignore entry that suppressed nothing, so resolving one runner's
+    findings alone would call the other's entries stale.
     """
     return apply_config(
         run_runtime_rules(scenarios, glossary, stories, config.enabled)

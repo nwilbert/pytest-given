@@ -1,9 +1,5 @@
-"""The session rootdir is a module global that rootdir-dependent tests
-overwrite. `tests/conftest.py` restores it after each test, because a test that
-leaves it cleared unlinks every scenario collected after it — silently, and only
-where pytest cannot relativize `item.location` on its own (see
-docs/wsl-development.md).
-"""
+"""`tests/conftest.py` restores the session rootdir after each test, since
+rootdir-dependent tests overwrite that module global."""
 
 from pytest_given.capture.source import current_rootdir, restore_rootdir
 

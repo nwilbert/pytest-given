@@ -99,10 +99,8 @@ _DEFAULT_METADATA = {
 
 def _report(payload: dict) -> ReportData:
     """A report read from its serialized form: the metadata every test below
-    already agrees on, plus whatever this one says. `report_from_dict` takes
-    the dict directly, so no test writes one to a file just to read it back;
-    `metadata` merges key by key, so a test overrides only what it cares
-    about."""
+    already agrees on, plus whatever this one says. `metadata` merges key by
+    key, so a test overrides only what it cares about."""
     report = {'scenarios': []} | payload
     report['metadata'] = _DEFAULT_METADATA | payload.get('metadata', {})
     return report_from_dict(report)
@@ -113,12 +111,7 @@ def render_html(
     html_path: Path,
     source_link_template: str | None = None,
 ) -> None:
-    """Render a report to a file, for the assertions below that read one back.
-
-    A test fixture rather than production code: `render_sinks` is what actually
-    writes the HTML sink, and a render-and-write convenience in `html_renderer`
-    existed only to spare these tests two lines.
-    """
+    """Render a report to a file, for the assertions below that read one back."""
     html_path.parent.mkdir(parents=True, exist_ok=True)
     html_path.write_text(
         render_html_string(report, source_link_template=source_link_template),
@@ -661,11 +654,9 @@ def test_render_escapes_script_close_in_node_id_blobs(tmp_path: Path) -> None:
 
 
 def test_render_escapes_comment_open_in_report_data(tmp_path: Path) -> None:
-    """`</` is not the only sequence that steers the HTML tokenizer out of the
-    inline `<script>`: `<!--` opens script-data-escaped state, and a `<script`
-    after it reaches double-escaped state, where the template's own `</script>`
-    stops terminating the element — swallowing the Alpine bundle and the rest of
-    the document. A narration of `<!--<script>` is enough to trigger it."""
+    """A narration of `<!--<script>` reaches script-data double-escaped state,
+    where the template's own `</script>` stops terminating the element —
+    swallowing the Alpine bundle and the rest of the document."""
     payload = {
         'scenarios': [
             {
@@ -1048,11 +1039,6 @@ def test_renderer_without_template_renders_plain_relpath(tmp_path: Path) -> None
 
 
 def test_render_includes_resolved_source_urls_when_template_set(tmp_path: Path) -> None:
-    """When source_link_template is set and a Story/GlossaryTerm has a source,
-    the resolved URL is computed by the renderer. We assert at the data-shape
-    level by injecting a single scenario whose URL we can confirm — confirming
-    the maps were populated. Story/term URL maps are exercised in later tasks
-    once the template emits their link blocks."""
     payload = {
         'scenarios': [
             {

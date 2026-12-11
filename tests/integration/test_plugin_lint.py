@@ -102,14 +102,8 @@ def test_disabled_by_default_records_no_sources_and_reports_nothing(pytester):
 
 
 def test_an_error_finding_shows_in_the_summary_line(pytester):
-    """The run must not read green while it exits non-zero.
-
-    `session.exitstatus` is assigned from `pytest_sessionfinish`, which is too
-    late for the terminal reporter's already-bound `exitstatus` argument — so
-    the failure has to reach the summary line through the reporter's stats
-    instead. A CI log that shows `1 passed` in green over exit 1 is worse than
-    no summary at all.
-    """
+    """A CI log that shows `1 passed` in green over exit 1 is worse than no
+    summary at all."""
     result = _run(pytester, EMPTY_GIVEN, '--given-lint')
     assert result.ret == pytest.ExitCode.TESTS_FAILED
     result.stdout.fnmatch_lines(['*1 passed*1 error*'])

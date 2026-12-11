@@ -1,10 +1,5 @@
 """A step's position in a recorded tree, and the one depth-first walk that
-produces it — shared by lint, report, delta and the grouping pass.
-
-The index lives here rather than in `schema.py` because it is never
-serialized: `schema.py` is what reaches the JSON report, and this only ever
-addresses a position within it.
-"""
+produces it. Never serialized, which is why it is not in `schema.py`."""
 
 from collections.abc import Iterator, Sequence
 from typing import Annotated

@@ -1,14 +1,9 @@
-"""The eight authoring forms that would make a grouped tree lie about its cases,
-and how two cases' trees are compared to find them.
+"""The eight authoring forms that would make a grouped tree lie about its
+cases.
 
 Each raises `PytestGivenError` rather than reporting a finding the way lint
 does: a grouped tree built on any of these is false, so the run fails and no
-sink is written. Some are checked up front against the whole group; the rest
-fire from the baseline walk, which is where the offending part is in hand.
-
-The comparison the rules run on lives at the bottom: a step tree reduced to
-what a grouped tree must share, a narration part reduced to its template, and
-the phrasing that names the first difference between two of them.
+sink is written.
 """
 
 from collections.abc import Iterable, Iterator
@@ -63,22 +58,14 @@ def check_distinct_case_ids(group: Group) -> None:
 
 def check_same_template(group: Group) -> None:
     """Rules 6 and 1: every comparable case must narrate the baseline's
-    template, and a part-less narration must render the same text in each.
+    template, and a part-less narration must render the same text in each. A
+    column carries what varies *within* a sentence; a different sentence has
+    nothing a column can hold.
 
-    A column carries what varies *within* a sentence. A case that narrates a
-    different sentence, or a different tree of them, has nothing a column can
-    hold: the grouped view would show one case's words for all of them. Five
-    shapes reach that state (a different step structure, a differently shaped
-    narration under a matching one, different wording, a different interpolated
-    expression, and a plain `str` that renders differently per case). The first
-    four have the same answer and share a message; the fifth has a better one
-    of its own, but the same walk finds it.
-
-    Runs first, against the very tree `templatize_steps` goes on to walk: the
-    other rules index a case by the baseline's path without a `.get` and read
-    the part there as the baseline's kind, both of which hold only because this
-    ran. A non-passed case is held only to the steps it shares with the
-    baseline; see `_check_shared_steps`.
+    Runs first: the other rules index a case by the baseline's path without a
+    `.get` and read the part there as the baseline's kind, both of which hold
+    only because this ran. A non-passed case is held only to the steps it
+    shares with the baseline; see `_check_shared_steps`.
     """
     baseline = group.baseline
     # `build_group` already walked and keyed every case. A `walk_steps` mapping
@@ -196,13 +183,12 @@ def _divergence_error(
 def check_promotable_expression(
     part: CapturedValue, phase: Phase, group: Group
 ) -> None:
-    """Rule 2: a varying interpolation whose expression is not a bare name.
+    """Rule 2: a varying interpolation whose expression is not a bare name. A
+    column headed `cup_size * 0.01` would name no local the test body binds.
 
     Checked where the promotion happens rather than up front: a compound
     expression that renders the same in every case has nothing to promote and
-    stays inline untouched. Only a value about to become a column has to be one
-    the author can point a reader at — a column headed `cup_size * 0.01` names
-    no local the test body binds, and its `{name}` token would read as one.
+    stays inline.
     """
     if part.expression.isidentifier():
         return
@@ -222,17 +208,15 @@ def check_rebound_params(group: Group) -> None:
     """Rule 3: an expression that matches a parametrize name but not its value.
 
     A param match discards `rendered` and renders from the cell instead, so a
-    step narrating anything else silently makes the report wrong for *every*
-    case. Per case, re-apply the interpolation's own conversion and format spec
-    to that case's **raw** parameter object and compare with what was recorded
-    — exactly what the t-string did at capture time, so a faithful
-    interpolation agrees for every type. Being per-case rather than a
-    comparison, this fires where no other rule can: a single-value parametrize
-    still catches it.
+    step narrating anything else makes the report wrong for *every* case.
+    Re-applying the interpolation's own conversion and format spec to a case's
+    **raw** parameter object is exactly what the t-string did at capture time,
+    so a faithful interpolation agrees for every type. Checked per case, so a
+    single-value parametrize is held to it too.
 
-    A mismatch proves that the cell and the step disagree, not *why*: a local
-    rebinding the name is one cause, a body mutating the value in place before
-    narrating it the other. The message offers both remedies.
+    A mismatch proves that the cell and the step disagree, not *why*: the body
+    may have rebound the name, or mutated the value in place before narrating
+    it. The message offers both remedies.
     """
     for scenario in group.comparable:
         _check_case_params(scenario, group)
@@ -338,13 +322,9 @@ def check_attachment_labels(
 ) -> None:
     """Rule 5: a step whose set of attachment labels differs across cases.
 
-    A label names its payload; the payload is what varies, and the row already
-    says which case it belongs to. Content and content type are exempt by
-    design — varying those is what the `attachment` column is for. The
-    comparison is over the *distinct* labels, so a label attached a different
-    number of times does not raise.
-
-    Takes label *sets*, each with its case so the message can name it.
+    Content and content type are exempt by design: varying those is what the
+    `attachment` column is for. The comparison is over the *distinct* labels,
+    so a label attached a different number of times does not raise.
     """
     for case, other in others:
         differing = sorted(baseline ^ other)
@@ -363,13 +343,11 @@ def check_attachment_labels(
 def check_constant_term_ref(
     part: CapturedTermRef, site: PartSite, group: Group
 ) -> None:
-    """Rule 4: a term ref must name the same term and read the same in every case.
+    """Rule 4: a term ref must name the same term and read the same in every
+    case, even one a parametrize column binds.
 
-    No exemption for one a parametrize column binds. Rejected rather than
-    promoted, because promotion would strip the term ref out of the grouped
-    tree, and story coverage matches on term-ref identities. The grouped tree
-    keeps a single `term_id` and a single display either way, so a varying ref
-    would file every case's value under the first case's.
+    Rejected rather than promoted, because promotion would strip the term ref
+    out of the grouped tree, and story coverage matches on term-ref identities.
     """
     identity = (part.term_id, part.display)
     for case_part in _case_term_refs(site, group):
@@ -387,12 +365,9 @@ def check_constant_term_ref(
 
 
 def _case_term_refs(site: PartSite, group: Group) -> Iterator[CapturedTermRef]:
-    """The term ref at the baseline's position in each comparable case.
-
-    Rule 6 pins every comparable case to the baseline's template, so a term ref
-    here is a term ref there; what may still differ is which term it names and
-    how it reads.
-    """
+    """The term ref at the baseline's position in each comparable case. Rule 6
+    pins them all to the baseline's template, so a term ref here is a term ref
+    there."""
     for _node_id, case_part in group.parts_at(site):
         assert isinstance(case_part, CapturedTermRef), (
             'rule 6 admits only cases shaped like the baseline'
@@ -437,14 +412,9 @@ def step_shape(indexed: Iterable[tuple[StepPath, CapturedStep]]) -> list[StepSig
     """A case's tree reduced to what a grouped tree must share: where each step
     sits, its phase, and the sentences it claims.
 
-    Paths carry the nesting, so this needs no recursion — a `walk_steps`
-    mapping is already DFS pre-order.
-
-    `pins` is in here because `pins=` is a per-call argument, so
-    `given(t'…', pins=a if flag else b)` gives two cases genuinely
-    different pins at one path. The grouped tree keeps a single set, and
-    `report.coverage` reads exactly that field to credit story coverage — the
-    same lie rule 4 refuses a varying term ref to prevent.
+    `pins` is in here because `given(t'…', pins=a if flag else b)` gives two
+    cases different pins at one path, while the grouped tree keeps a single
+    set, the one `report.coverage` credits story coverage from.
     """
     return [StepSignature(path, step.phase, step.pins) for path, step in indexed]
 
@@ -456,13 +426,9 @@ def step_structure(signature: list[StepSignature]) -> list[tuple[StepPath, Phase
 
 
 def part_key(part: CapturedPart) -> PartKey:
-    """A part reduced to its template.
-
-    Never `rendered`, which is exactly what grouping promotes into a column,
-    and never a term ref's `display` — rule 4 governs that, and names it as the
-    authoring error it is where a template divergence would only report that
-    two cases disagree.
-    """
+    """A part reduced to its template: never `rendered`, which grouping
+    promotes into a column, and never a term ref's `display`, which rule 4
+    refuses with a better message."""
     match part:
         case NarrationLiteral(value=value):
             return PartKey('literal', value)

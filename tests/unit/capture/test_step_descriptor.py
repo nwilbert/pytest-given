@@ -464,12 +464,8 @@ def test_scenario_with_plain_str_keeps_title() -> None:
 
 @scenario(t'`@scenario` marks the test function without wrapping it')
 def test_scenario_marks_the_function_without_wrapping_it() -> None:
-    """`@scenario` hands back the very function it was given.
-
-    A pass-through wrapper would buy nothing — the marker attribute is the
-    whole job — and would hide the real signature, and so the fixtures the
-    test requests, behind a `*args, **kwargs` shim.
-    """
+    """A pass-through wrapper would hide the real signature, and so the
+    fixtures the test requests, behind a `*args, **kwargs` shim."""
 
     with given('a test function taking one fixture'):
 
@@ -895,16 +891,9 @@ def test_decorator_template_preserves_format_spec_and_conversion() -> None:
 
 @pytest.mark.parametrize('label', ['a plain label', Template('value ${x}')])
 def test_decorator_above_pytest_fixture_raises(label: str | Template) -> None:
-    """Decorating an already-made fixture means the decorators are the wrong way
-    round, whatever the label form.
-
-    The step never reaches the report either way, but the two orders used to
-    fail differently: a `Template` label got a "not yet supported" message that
-    belongs to the *correct* order (where `plugin.fixtures` raises it), and a
-    plain string fell through to the generic wrapper and came back a plain
-    function — so pytest reported the fixture as missing, naming neither
-    pytest-given nor the decorator order.
-    """
+    """Decorating an already-made fixture means the decorators are the wrong
+    way round, whatever the label form. Unrefused, pytest reports the fixture
+    as missing, naming neither pytest-given nor the decorator order."""
 
     @pytest.fixture
     def fixture_body() -> int:
@@ -1165,13 +1154,9 @@ def test_helper_decorator_anchors_at_the_function_definition() -> None:
 
 
 def test_decorator_keeps_an_async_helpers_step_open_for_its_body() -> None:
-    """A decorated `async def` must record around the awaited body.
-
-    Branching on `isgeneratorfunction` alone routes a coroutine function to
-    the sync wrapper: `func(...)` returns an un-awaited coroutine, the
-    `finally` pops, and the step closes before a single line of the body runs
-    — so anything the body records lands on whatever is open by then.
-    """
+    """Branching on `isgeneratorfunction` alone would route a coroutine
+    function to the sync wrapper, which closes the step before a single line of
+    the awaited body runs."""
     desc = StepDescriptor('given', 'brewing')
 
     @desc

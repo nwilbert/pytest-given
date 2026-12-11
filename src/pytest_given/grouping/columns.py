@@ -1,10 +1,8 @@
 """The parameter table a group accumulates: its typed columns and their cells.
 
-`ColumnBuilder` is the single registry — column ids, disambiguated names, and
-the cell store. The rest is cell construction, which answers to one rule: a
-`param` cell has to read the way the placeholder pointing at it rendered, since
-row hover substitutes the one into the other. A phrased placeholder is the
-exception: hover picks its phrase from the cell's Boolean.
+A `param` cell has to read the way the placeholder pointing at it rendered,
+since row hover substitutes the one into the other. A phrased placeholder is
+the exception: hover picks its phrase from the cell's Boolean.
 """
 
 from collections.abc import Iterable, Mapping
@@ -75,10 +73,6 @@ class ColumnBuilder:
         `given`'s inputs precede a `then`'s outcomes. A column nothing narrates
         (a parameter no step names, an attachment occurrence past the
         baseline's) stays right behind the column emitted before it.
-
-        The transposition from the cell store to positional rows belongs to
-        whatever owns the store, so nothing outside has to know that a row's
-        values are ordered by `columns`.
         """
         rank = {column_id: index for index, column_id in enumerate(narrated)}
         keys: dict[ColumnId, tuple[int, int]] = {}
@@ -129,14 +123,11 @@ class ColumnBuilder:
 
     @classmethod
     def for_params(cls, group: Group, formats: dict[str, Format]) -> ColumnBuilder:
-        """A builder holding the parametrize columns, filled.
+        """A builder holding the parametrize columns, filled up front because
+        the walk compares each slot against its cell.
 
         They come first and keep their argname as id: a step's placeholder
-        points at them by name (`column_id=expression`), and the walk emits
-        generated columns after.
-
-        Filled here rather than after the walk starts: a `param` cell is what
-        its slots substitute, so the walk compares against it.
+        points at them by name (`column_id=expression`).
         """
         builder = cls(group=group)
         for name in group.param_names:
@@ -182,12 +173,10 @@ class ColumnBuilder:
         self, column_id: ColumnId, slot_cells: Mapping[NodeId, CellValue]
     ) -> bool:
         """Whether every case's cell in *column_id* already prints what that
-        case's slot needs — the question a slot asks before promoting.
+        case's slot needs.
 
-        Indexed, not `.get`: the callers pass the comparable cases against a
-        `param` column, which is filled for every case in the group, so a
-        missing cell is a broken invariant rather than a case that bound
-        nothing.
+        Indexed, not `.get`: a `param` column is filled for every case in the
+        group, so a missing cell is a broken invariant.
         """
         cells = self._cells[column_id]
         return all(
@@ -196,16 +185,13 @@ class ColumnBuilder:
         )
 
     def _unique_name(self, name: str) -> str:
-        """`name`, or `name #2`, `name #3`, … once it is already taken.
+        """`name`, or `name #2`, `name #3`, … once it is already taken: a
+        rendered table shows only the name, so two columns sharing a label need
+        distinct ones.
 
-        A rendered table shows only the name and a Markdown badge carries no id
-        at all, so two columns sharing a label need distinct names too. The
-        first stays bare, since suffixing it would churn every report that has
-        only one.
-
-        The candidate is checked against the names already taken rather than
-        counted per name, because a label is arbitrary text and can itself read
-        like a suffix — `log`, `log #2`, `log` must still come out distinct.
+        Checked against the names already taken rather than counted per name,
+        because a label can itself read like a suffix — `log`, `log #2`, `log`
+        must still come out distinct.
         """
         candidate = name
         suffix = 1
@@ -241,21 +227,16 @@ def param_cell_formats(
     """The formatting each `param` column's cells are rendered with, for the
     columns whose slots agree on one.
 
-    A cell is not decoration: row hover substitutes it into every slot in the
-    scenario card that points at the column, so it has to *be* what those slots
-    showed. `t"at {when:%H:%M}"` narrates `14:30` while `str(when)` is
-    `2026-08-19 14:30:00`, and splicing the latter in builds a sentence no case
-    ever narrated. Rule 3 has already established that the narration is the raw
-    value rendered through the interpolation's own conversion and spec, so
-    re-applying that spec to the cell reproduces the narrated text exactly.
-    Both slot kinds count — a step's `CapturedValue` and a `Template`'s
-    `CapturedPlaceholder`.
+    Row hover substitutes a cell into every slot that points at its column, so
+    it has to *be* what those slots showed: `t"at {when:%H:%M}"` narrates
+    `14:30` while `str(when)` is `2026-08-19 14:30:00`, which no case ever
+    narrated. Both slot kinds count — a step's `CapturedValue` and a
+    `Template`'s `CapturedPlaceholder`.
 
-    Only a formatting every slot for that column shares is used. Two slots
-    formatting one parameter differently leave no single text a shared cell
-    could hold; the column keeps its plain value and each disagreeing slot gets
-    a column of its own. A slot that leaves the cell plain counts as one of the
-    two.
+    Two slots formatting one parameter differently leave no single text a
+    shared cell could hold; the column keeps its plain value and each
+    disagreeing slot gets a column of its own. A slot that leaves the cell
+    plain counts as one of the two.
     """
     seen: dict[str, set[Format]] = {}
     for narration in narrations:

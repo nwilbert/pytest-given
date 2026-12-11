@@ -710,11 +710,9 @@ def test_parametrized_non_json_values_are_captured_as_str(pytester, tmp_path):
 
 
 def test_indirect_parametrize_narrates_the_fixture_value(pytester, tmp_path):
-    """An `indirect=True` parameter reaches the test as whatever its fixture
-    returned, and that is what the narration renders. Comparing the narration
-    against `callspec.params` instead accuses a faithful interpolation of
-    rebinding the name and suppresses every sink in the session — with no local
-    to rename, since the name is the fixture's argname."""
+    """Comparing the narration against `callspec.params` instead would accuse a
+    faithful interpolation of rebinding the name — with no local to rename,
+    since the name is the fixture's argname."""
     pytester.makepyfile(
         """
         import pytest
@@ -743,10 +741,8 @@ def test_indirect_parametrize_narrates_the_fixture_value(pytester, tmp_path):
 
 
 def test_a_mutated_parametrize_value_is_captured_as_it_was_at_setup(pytester, tmp_path):
-    """Parametrize values are read again at session finish, so a test body that
-    mutates one in place would otherwise put the post-test state in the table —
-    and make rule 3 compare the narration against a value that no longer
-    matches what it rendered."""
+    """Parametrize values are read again at session finish, after a test body
+    may have mutated one in place."""
     pytester.makepyfile(
         """
         import pytest
@@ -996,17 +992,11 @@ def test_a_render_failure_leaves_no_half_replaced_report(
 
 def test_a_write_failure_leaves_no_half_written_report(pytester, tmp_path):
     """A sink that cannot be written fails the run the way one that cannot be
-    rendered does.
+    rendered does, with no JSON left behind that reads as a complete report.
 
-    Written one file at a time, a failure on the second would leave the first
-    behind — this run's JSON with no HTML beside it, which reads as a complete
-    report. And an exception escaping `pytest_sessionfinish` is not an
-    INTERNALERROR: pytest lets it out of `console_main` as a bare traceback with
-    no summary line at all.
-
-    The HTML's parent is a regular file, so `mkdir(parents=True, exist_ok=True)`
-    raises on every platform — unlike a permission bit, which native Windows
-    does not honor this way.
+    The HTML's parent is a regular file, so
+    `mkdir(parents=True, exist_ok=True)` raises on every platform — unlike a
+    permission bit, which native Windows does not honor this way.
     """
     pytester.makepyfile(
         """
@@ -1038,13 +1028,9 @@ def test_a_write_failure_leaves_no_half_written_report(pytester, tmp_path):
 def test_an_unwritable_report_shows_in_the_summary_line(
     pytester, tmp_path, monkeypatch
 ):
-    """A run that writes no report must not print a green summary.
-
-    Same reason as the lint's — see
-    `test_an_error_finding_shows_in_the_summary_line`. `-ra` is passed because
-    the short summary renders whatever the failure was registered as, so this
-    covers that path too.
-    """
+    """A run that writes no report must not print a green summary. `-ra` is
+    passed because the short summary renders whatever the failure was
+    registered as, so this covers that path too."""
     pytester.makepyfile(
         """
         from pytest_given import scenario, when

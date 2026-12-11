@@ -1,21 +1,15 @@
 """Generated text colors for the HTML report's parametrize columns.
 
-A report needs one color per parametrize column, for a count it only learns at
-render time — and every *prefix* of the sequence has to stay well spread, since
-a two-column table only ever sees the first two entries. The dark theme renders
-the same ring at a second lightness, so a column keeps its hue when the theme
+A report learns its column count only at render time, and every *prefix* of the
+sequence has to stay well spread, since a two-column table only ever sees the
+first two entries. So colors come off a ring, one lightness at full chroma,
+where an index picks its place by the golden ratio. The dark theme renders the
+same ring at a second lightness, so a column keeps its hue when the theme
 flips.
 
-Colors come off a ring: one lightness at full chroma, stepped by colorfulness
-rather than by angle. An index picks its place on that ring by the golden
-ratio, which is what makes every prefix spread by itself.
-
-Columns are the report's one *arbitrary* color vocabulary — the index means
-nothing, the colors only have to be told apart — which is why they can take
-the whole ring. The colors that carry meaning are spent elsewhere: the term
-kinds mark the word with an underline only, never its ink, so a column
-sharing a hue with a kind still cannot be mistaken for one, and the statuses
-sit in their own slot beside a glyph.
+Columns can take the whole ring because the colors that carry meaning are told
+apart otherwise: a term kind marks the word with an underline, never its ink,
+and a status sits beside a glyph.
 """
 
 import bisect
@@ -82,12 +76,12 @@ _KAPPA = 24389 / 27
 
 
 def param_column_colors(count: int, surface: Surface = 'light') -> list[str]:
-    """`count` hex colors for the parametrize columns, column 0 first.
+    """`count` hex colors for the parametrize columns, column 0 first. An index
+    resolves to the same color whatever the count.
 
-    An index always resolves to the same color, whatever the count — the count
-    only says how many of them this report needs. Both surfaces walk the ring
-    at the light lightness and differ only in the lightness they render at,
-    which is what keeps column N one hue in both themes."""
+    Both surfaces walk the ring at the light lightness and differ only in the
+    lightness they render at, which keeps column N one hue in both themes.
+    """
     lightness = _LIGHTNESS_BY_SURFACE[surface]
     return [_column_color(index, lightness) for index in range(count)]
 
@@ -101,17 +95,14 @@ def _hue_at(fraction: float) -> float:
     """The hue this far around the ring, measured in colorfulness rather than
     in degrees.
 
-    Splitting the circle into equal *angles* looks right and reads wrong,
-    because sRGB does not hold the same chroma everywhere: the blue-green arc
-    from roughly 140 to 260 degrees is a quarter of the circle but can only
-    reach a third of the chroma the reds and violets can. An even angular split
-    spends a quarter of its columns in there, and they come out as three
-    near-identical dark blue-greens. Walking the circle in equal steps of
-    available chroma instead puts fewer columns where the gamut is thin and
-    more where it is wide, which is where they can actually be told apart.
-    Together with the golden-ratio placement above, this holds neighbouring
-    columns a constant distance apart at every count — in ordinary vision and
-    under simulated deuteranopia, protanopia and tritanopia."""
+    sRGB does not hold the same chroma everywhere: the blue-green arc from
+    roughly 140 to 260 degrees reaches only a third of the chroma the reds and
+    violets can, so equal *angles* put three near-identical dark blue-greens
+    there. Equal steps of available chroma put fewer columns where the gamut is
+    thin. With the golden-ratio placement, this holds neighbouring columns a
+    constant distance apart at every count — in ordinary vision and under
+    simulated deuteranopia, protanopia and tritanopia.
+    """
     arc = _chroma_arc()
     target = (fraction % 1.0) * arc[-1]
     return float(bisect.bisect_left(arc, target) % _HUE_SAMPLES) * (

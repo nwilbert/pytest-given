@@ -1,10 +1,8 @@
 """The grouping pass: the N scenario records of a parametrized test collapsed
 into one logical scenario carrying a parameter table.
 
-Cases group on `(id, narration.text)` — one test, one name.
-Everything else in the run passes through untouched. A group's own assembly —
-baseline, comparable cases, cells, cases — happens here; the promoting is
-`templatize`'s.
+Cases group on `(id, narration.text)` — one test, one name. Everything else in
+the run passes through untouched.
 """
 
 from dataclasses import replace

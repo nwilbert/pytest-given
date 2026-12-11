@@ -25,12 +25,9 @@ OTHER_SECTION = 'Other'
 
 @dataclass(frozen=True)
 class TermEntry:
-    """One row of the Glossary view.
-
-    Each `show_*` flag decides one line of the card's references panel, and
-    the template renders a line only under its flag, so whether the panel has
-    anything to expand is decided here, once.
-    """
+    """One row of the Glossary view. Each `show_*` flag decides one line of the
+    card's references panel, so whether the panel has anything to expand is
+    decided here, once."""
 
     term: GlossaryTerm
     aggregation: GlossaryAggregation
@@ -126,11 +123,7 @@ class _KindRow(NamedTuple):
 
 @dataclass(frozen=True)
 class KindTally:
-    """One kind as the Glossary sidebar and header present it.
-
-    Carries its own count and summary phrase, so the template loops over the
-    catalog instead of restating it.
-    """
+    """One kind as the Glossary sidebar and header present it."""
 
     label: str
     key: KindKey
@@ -236,12 +229,9 @@ def _section_groups(
 
 
 def _kind_tallies(counts: dict[KindKey, int]) -> list[KindTally]:
-    """The kinds the sidebar filters on and the header counts.
-
-    `uncategorized` appears only when something is in it — an empty bucket is not a
-    filter worth offering — while the three real kinds always do, so their
-    checkboxes do not appear and disappear as terms are categorized.
-    """
+    """The kinds the sidebar filters on and the header counts. The three real
+    kinds always appear, so their checkboxes do not come and go as terms are
+    categorized; `uncategorized` only when something is in it."""
     return [
         KindTally(
             label=row.label,

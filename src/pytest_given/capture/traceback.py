@@ -1,14 +1,9 @@
 """Parse pytest `excinfo.getrepr(style='short')` output into structured frames.
 
-The short-style output is a sequence of frame blocks, each opened by a header
-line of the form `<path>:<line>: in <funcname>`, followed by indented code
-(and optionally a caret-highlight row). After the last frame, lines starting
-with `E   ` carry the exception summary.
-
-`is_internal_path` classifies a frame as user or internal — pluggy dispatchers,
-pytest's runner and pytest-given's own machinery are noise the reader almost
-never needs. The plugin applies it to pytest's traceback entries before
-`getrepr` runs, so the pre-filter and this post-parse pass agree.
+Each frame block opens with a header line of the form
+`<path>:<line>: in <funcname>`, followed by indented code (and optionally a
+caret-highlight row). After the last frame, lines starting with `E   ` carry
+the exception summary.
 
 `_INTERNAL_SUFFIXES` names whole modules: every module whose functions a test
 body calls, and that can refuse the call, belongs there — otherwise a failure's
@@ -137,18 +132,9 @@ def parse_short_repr(text: str) -> tuple[list[TracebackFrame], str | None]:
 
 
 def _portable_path(normalized_path: str) -> str:
-    """Rewrite a frame path to a stable, machine-independent form.
-
-    Two cases churn between environments:
-
-    - A `site-packages` dependency frame carries a machine-specific venv prefix;
-      truncate it to the stable `site-packages/...` tail.
-    - A project/user frame can arrive absolute and in the wrong path convention;
-      `to_relpath` folds it back to rootdir-relative.
-
-    `is_internal` is still computed from the full path, so classification is
-    unaffected.
-    """
+    """Rewrite a frame path to a stable, machine-independent form: a
+    `site-packages` frame loses its machine-specific venv prefix, and a project
+    frame that arrives absolute is folded back to rootdir-relative."""
     idx = normalized_path.rfind(_SITE_PACKAGES_MARKER)
     if idx != -1:
         return normalized_path[idx + 1 :]

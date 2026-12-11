@@ -42,9 +42,8 @@ class _MarkdownFileGlossary(LookupGlossary):
     """A glossary loaded from a Markdown file. Access terms by name:
     g['Guest'].
 
-    A `Glossary` rather than a wrapper around one, since every consumer of a
-    glossary wants the storage. A subclass supplies the reader, and the hint
-    added to a reader's error when the file looks like the other format's.
+    A subclass supplies the reader, and the hint added to a reader's error when
+    the file looks like the other format's.
     """
 
     def __init__(

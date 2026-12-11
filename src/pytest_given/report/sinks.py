@@ -1,20 +1,12 @@
 """The sinks a run writes, rendered as a set and written as a set.
 
-A run may be told to write any combination of JSON, HTML and Markdown, and
-they have to agree with each other: a render that raises must not leave this
-run's JSON beside the previous run's HTML, with nothing on either saying so.
-So rendering and writing are separate steps — `render_sinks` does everything
-that can fail and touches no file, `write_all_or_none` touches files and
-cannot fail on content, and `discard_files` removes a previous run's report
-that would otherwise read as current.
-
-`emit_sinks` is the whole transaction and the entry point callers want: the
-sequencing *is* the guarantee, so keeping it in one place (`emit_files`, which
-the delta's sinks share) is what stops callers from each spelling it out and
-drifting apart.
-
-Pytest-free like the rest of `report/`: the caller resolves its options into a
-`SinkConfig`, which is also what lets `pytest-given report` reach the same code.
+JSON, HTML and Markdown have to agree with each other: a render that raises
+must not leave this run's JSON beside the previous run's HTML. So
+`render_sinks` does everything that can fail on content and touches no file,
+`write_all_or_none` touches files and cannot fail on content, and
+`discard_files` removes a previous run's report that would otherwise read as
+current. `emit_sinks` is the whole transaction and the entry point callers
+want: the sequencing *is* the guarantee.
 """
 
 import json
@@ -107,12 +99,10 @@ class SinkConfig:
 def require_suffix(sink: str, path: Path | None, allowed: tuple[str, ...]) -> None:
     """Refuse a sink path that could not be a report file.
 
-    These paths come from CLIs where a bare flag takes the next argument as
-    its value, so a mis-ordered `--given-html tests/test_x.py` would aim the
-    renderer at the author's own source — and `discard_files` would then
-    unlink it on a run that failed to render. The suffix is the cheapest thing
-    that tells the two apart, and checking it turns silent data loss into a
-    message before the suite runs.
+    These paths come from CLIs where a bare flag takes the next argument as its
+    value, so a mis-ordered `--given-html tests/test_x.py` would aim the
+    renderer at the author's own source — and `discard_files` would then unlink
+    it on a run that failed to render.
     """
     if path is None or path.suffix.lower() in allowed:
         return
@@ -167,11 +157,9 @@ def refuse_writing_over_an_input(
 def emit_files[Files: Rendered](
     render: Callable[[], Files], paths: list[Path]
 ) -> Files:
-    """Render, then write every file, or leave none of `paths` behind.
-
-    Rendering can fail on content and writing can fail on the filesystem, and
-    either failure has to take the whole set with it — including the *previous*
-    run's, which would otherwise sit there reading as current.
+    """Render, then write every file, or leave none of `paths` behind — the
+    *previous* run's included, which would otherwise sit there reading as
+    current.
 
     The discard notes are folded into the raised message, so a caller reports
     the failure by printing it.
@@ -194,12 +182,12 @@ def emit_files[Files: Rendered](
 def render_sinks(
     report_dict: JsonObject, config: SinkConfig, source: str | None = None
 ) -> RenderedSinks:
-    """Render the configured sinks to text. Nothing here writes to the filesystem.
+    """Render the configured sinks to text. Nothing here writes to the
+    filesystem.
 
-    Takes only the serialized report and deserializes it here, so the JSON sink
-    writes the dict itself while the other two render from a copy that has been
-    through serde — every sink then shows exactly what the JSON can express,
-    and no caller has to keep two views of one run in agreement.
+    The JSON sink writes the dict itself while the other two render from a copy
+    that has been through serde, so every sink shows exactly what the JSON can
+    express.
     """
     report = report_from_dict(report_dict, source)
     files: list[RenderedFile] = []
@@ -262,12 +250,8 @@ def _glossary_only(report: ReportData) -> ReportData:
 
 def sink_failure(error: Exception, config: SinkConfig) -> str:
     """What to report when a run produces no report: the failure, and what
-    discarding the stale sinks did.
-
-    `emit_sinks` covers a failure inside itself, but a report that fails to
-    *build* never reaches it and leaves the same stale files behind — so the
-    plugin needs this composition too.
-    """
+    discarding the stale sinks did. `emit_sinks` covers a failure inside
+    itself, but a report that fails to *build* never reaches it."""
     return _failure_discarding(error, config.file_paths())
 
 
@@ -276,15 +260,12 @@ def _failure_discarding(error: Exception, paths: Sequence[Path]) -> str:
 
 
 def discard_files(paths: Sequence[Path]) -> list[str]:
-    """Delete each existing file, and say what happened.
-
-    Writing no report leaves the *previous* run's in place, where it reads as
-    current — the one outcome worse than no report at all. Only the paths this
-    run was told to write are passed.
+    """Delete each existing file, and say what happened: the *previous* run's
+    report left in place would read as current.
 
     Cannot raise: the caller is already handling a failure, and the usual
-    reason a write failed (an unwritable directory) is also a reason the
-    unlink will.
+    reason a write failed (an unwritable directory) is also a reason the unlink
+    will.
     """
     notes = []
     for path in paths:

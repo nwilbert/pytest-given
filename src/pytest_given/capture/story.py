@@ -225,9 +225,8 @@ def restore_story_registry(snapshot: dict[StoryId, Story]) -> None:
 def _register_story(built: Story) -> None:
     """Claim `built`'s id, or refuse a second claim on it.
 
-    Reads the site off the source `story()` already captured rather than
-    walking the same frame again: a raw `co_filename` would put an absolute,
-    unfolded path in the message.
+    Reads the site off the source `story()` captured: a raw `co_filename` would
+    put an absolute, unfolded path in the message.
     """
     claimed = _STORY_REGISTRY.get(built.id)
     if claimed is not None:

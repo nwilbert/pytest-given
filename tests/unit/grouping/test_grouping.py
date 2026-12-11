@@ -867,11 +867,9 @@ def test_rule_one_checks_every_comparable_case_not_just_an_end_one() -> None:
 
 
 def test_rule_one_reads_the_walked_step_in_a_nested_position() -> None:
-    """Rule 1 looks each case's step up by path, which must be the path being
-    walked and not a fixed top-level one. The parent here is constant *and*
-    reads exactly like the child's baseline text, so reading `(0,)` for the
-    child compares it against that constant parent, finds them equal, and lets
-    the varying child text ship as the baseline's."""
+    """The parent here is constant *and* reads exactly like the child's
+    baseline text, so a lookup at `(0,)` instead of the child's path would find
+    them equal and ship the baseline's text for every case."""
 
     def steps(child_text: str) -> list[Step]:
         return [
@@ -957,11 +955,8 @@ def test_a_grouped_steps_text_is_rebuilt_from_its_parts() -> None:
 
 
 def test_a_plain_str_steps_text_survives_grouping_when_another_step_promotes() -> None:
-    """`_templatize_step_narration`'s `if not narration.parts: return narration`
-    guard: a step with `parts == []` (plain str narration) must return its
-    narration unchanged, even inside a scenario where a *different* step
-    promotes a value. Without the guard, the rebuild's list comprehension
-    would iterate zero parts and reduce the str step's text to ''."""
+    """A plain str narration has `parts == []`, so rebuilding its text from its
+    parts would reduce it to ''."""
 
     def steps(price: str) -> list[Step]:
         return [
@@ -1172,12 +1167,9 @@ def test_two_same_named_derived_columns_get_distinct_ids() -> None:
 
 
 def test_derived_column_ids_are_assigned_pre_order_across_nesting() -> None:
-    """`_templatize_steps` builds a step's own narration and its children's
-    narrations in one `dataclasses.replace` call; swapping the `narration=`
-    and `children=` keyword arguments would reorder evaluation (Python
-    evaluates keyword arguments left to right) and hand the child's promotion
-    `derived:0` instead of the parent's. A promotion at both the parent and a
-    nested child pins pre-order id assignment."""
+    """Swapping the `narration=` and `children=` keyword arguments of the one
+    `replace` call would reorder their evaluation and hand the child's
+    promotion `derived:0` instead of the parent's."""
 
     def steps(parent_price: str, child_discount: str) -> list[Step]:
         return [
@@ -1224,11 +1216,9 @@ def test_derived_column_ids_are_assigned_pre_order_across_nesting() -> None:
 
 
 def test_a_nested_steps_varying_value_reads_the_walked_step() -> None:
-    """The derived comparison looks each case's step up by path too. The parent
-    here interpolates a *constant* value at the same part index as the child's
-    varying one, so reading `(0,)` instead of `(0, 0)` compares the child
-    against the parent's constant: no column, and the child's differing value
-    ships as the baseline's."""
+    """The parent here interpolates a *constant* at the same part index as the
+    child's varying value, so a lookup at `(0,)` instead of `(0, 0)` would give
+    no column and ship the baseline's value."""
 
     def steps(child_rendered: str) -> list[Step]:
         parent = _value_step('9.0', expression='fee')
@@ -1335,11 +1325,9 @@ def test_a_same_length_case_with_a_different_part_kind_refuses_the_merge() -> No
 
 def test_a_grouped_steps_text_rebuild_covers_every_part_kind() -> None:
     """A step mixing all four part kinds, where only one interpolation
-    promotes: the rebuilt text must still carry the constant NarrationValue's
-    rendered text and both NarrationTermRefs' displays verbatim. One term ref's
-    expression matches `cup_size` (the group's own param name) and the other's
-    matches nothing; both pass through untouched, since rule 4 holds a term ref
-    constant either way."""
+    promotes: the rebuilt text must still carry the others verbatim. One term
+    ref's expression matches `cup_size` (the group's own param name) and the
+    other's matches nothing."""
 
     def step(price: str) -> Step:
         return Step(
@@ -1807,10 +1795,8 @@ class _Exploding:
 
 def test_a_raw_value_whose_format_explodes_is_skipped_not_raised() -> None:
     """A `ValueError`/`TypeError` from re-formatting is evidence of a
-    rebinding; anything else is a broken value, and rule 3 cannot tell. It has
-    to skip: raising would abort every sink in the session over an object the
-    author may not even narrate deliberately, and letting the exception through
-    escapes `pytest_sessionfinish` as a bare traceback."""
+    rebinding; anything else is a broken value, and raising would cost every
+    sink in the session over it."""
     nid = NodeId('t.py::test_brew[200]')
     scenarios = [
         captured(
@@ -1856,11 +1842,8 @@ def test_rule_three_skips_a_failed_case() -> None:
 
 
 def test_rule_three_checks_every_passed_case_not_just_the_first() -> None:
-    """Case 1's t-string is faithful; only case 2 rebinds `cup_size`. Every
-    other raise-test in this file violates on the anchor (case 1), so none of
-    them pins that rule 3 keeps checking past it. This also pins that the
-    message names the case that actually violated, not the anchor: it must
-    read case 2's tail `[350]`, not case 1's `[200]`."""
+    """Only case 2 rebinds `cup_size`, so the message must name its tail
+    `[350]`, not case 1's `[200]`."""
     nid1, nid2 = NodeId('t.py::test_brew[200]'), NodeId('t.py::test_brew[350]')
     scenarios = [
         captured(
@@ -1988,12 +1971,7 @@ def test_an_identical_term_ref_stays_inline() -> None:
     tags=['parametrization', 'validation'],
 )
 def test_a_param_bound_term_ref_that_varies_raises_rule_four() -> None:
-    """Rule 4 admits no exemption for a term ref a parametrize column binds.
-
-    Letting its display vary bought a `param_column` on the pill and a per-case
-    pass over the grouped tree in `compute_coverage`; `group_parametrized=False`
-    gives each case its own term ref and covers the same ground with neither.
-    """
+    """Rule 4 admits no exemption for a term ref a parametrize column binds."""
     with given(
         t'two {pg["Case"].l.s} whose {pg["Term ref"].l} is the parameter itself'
     ):
@@ -2047,11 +2025,8 @@ def test_a_same_length_term_ref_with_a_different_part_kind_refuses_the_merge() -
 
 
 def test_rule_four_checks_every_comparable_case_not_just_an_end_one() -> None:
-    """Every other rule-4 fixture in this file is a two-case group with the
-    varying case last, so nothing distinguishes "checks all cases" from
-    "checks only the first" or "checks only the last". Case 1 and case 3
-    share an identical term ref; only case 2's varies, so a raise can only
-    come from actually checking the middle case."""
+    """Only the middle case's term ref varies, so a raise can only come from
+    checking it, which a two-case group would not show."""
     nid1, nid2, nid3 = (
         NodeId('t.py::test_brew[a]'),
         NodeId('t.py::test_brew[b]'),
@@ -2093,13 +2068,9 @@ def test_rule_four_checks_every_comparable_case_not_just_an_end_one() -> None:
 
 
 def test_a_varying_term_ref_in_a_nested_step_raises_rule_four() -> None:
-    """`_term_at`'s comparison must read the case's step at the path it is
-    actually walking, not always the first top-level step. The parent step's
-    own term ref is identical across cases and, deliberately, shares the nested
-    baseline term ref's identity too: a comparison that always read the parent
-    (rather than the nested child it is meant to check) would find that
-    coincidental match on every case and swallow the nested violation
-    entirely, rather than raising for it."""
+    """The parent's term ref is identical across cases and, deliberately,
+    shares the nested baseline ref's identity: a comparison that read the
+    parent instead of the walked step would swallow the violation."""
 
     def steps(child_display: str) -> list[Step]:
         return [
@@ -2277,11 +2248,8 @@ def test_rule_five_fires_when_the_extra_label_is_on_the_other_case() -> None:
 
 
 def test_rule_five_checks_every_comparable_case_not_just_an_end_one() -> None:
-    """Both other rule-5 fixtures are two-case groups, where "checks all
-    cases" and "checks only the last one" are indistinguishable. Cases 1 and 3
-    share a label set and only case 2 carries the extra label, so a raise can
-    only come from actually checking the middle case. Without it the run
-    silently emits a column with a blank cell for the offending case."""
+    """Only the middle case carries the extra label, so a raise can only come
+    from checking it, which a two-case group would not show."""
     scenarios, info = _three_case_group(
         [_att_step()],
         [_att_step(Attachment(label='log', content='x'))],
@@ -2326,11 +2294,9 @@ def test_the_same_label_attached_fewer_times_blanks_the_short_case() -> None:
 def test_the_same_label_attached_more_times_by_a_non_baseline_case_adds_a_column() -> (
     None
 ):
-    """I4/F1: a non-baseline case attaching a label *more* times than the
-    baseline must not silently drop the extra payloads. Rule 5 only checks
-    the label *set*, so this doesn't raise; occurrence 0 differs (baseline
-    'X' vs the other case's 'Y'), which is what makes a real badge — pinning
-    that the *extra* occurrence adds a column but no second badge."""
+    """Rule 5 only checks the label *set*, so this doesn't raise. Occurrence 0
+    differs (baseline 'X' vs the other case's 'Y'), which makes a real badge,
+    pinning that the *extra* occurrence adds a column but no second badge."""
     scenarios, info = _two_case_group(
         [_att_step(Attachment(label='log', content='X'))],
         [
@@ -2360,13 +2326,9 @@ def test_the_same_label_attached_more_times_by_a_non_baseline_case_adds_a_column
 
 
 def test_an_extra_occurrence_on_a_middle_case_is_carried_into_the_table() -> None:
-    """`_promote_extra_occurrences` sweeps `ctx.comparable` twice — once for
-    `max_count`, once to fill the cells — and the only other fixture for it is
-    a two-case group with the extra occurrence on the *last* case, where
-    "sweeps every case" and "sweeps the last one" are indistinguishable. Here
-    only the middle case attaches `log` twice: reading just the end case would
-    drop the column entirely (no error, payload silently lost) or emit it with
-    every cell blank."""
+    """Only the middle case attaches `log` twice: reading just the end case
+    would drop the column, losing the payload silently, or emit it with every
+    cell blank."""
     scenarios, info = _three_case_group(
         [_att_step(Attachment(label='log', content='c1'))],
         [
@@ -2395,11 +2357,10 @@ def test_an_extra_occurrence_on_a_middle_case_is_carried_into_the_table() -> Non
 
 
 def test_the_extra_occurrence_trigger_fires_once_per_label() -> None:
-    """The baseline attaches `log` twice and the other case three times — the
-    only shape that separates "the extras trigger fires at the label's last
-    baseline occurrence" from "it fires on every occurrence". Firing on every
-    occurrence emits the third payload into two different columns and
-    re-points the second badge at the wrong one."""
+    """The baseline attaches `log` twice and the other case three times. Firing
+    on every occurrence, not just the label's last baseline one, would emit the
+    third payload into two columns and re-point the second badge at the wrong
+    one."""
     scenarios, info = _two_case_group(
         [
             _att_step(
@@ -2442,16 +2403,11 @@ def test_the_extra_occurrence_trigger_fires_once_per_label() -> None:
 
 
 def test_an_extra_occurrence_beside_an_identical_one_makes_an_orphan_column() -> None:
-    """Deliberate shape, pinned so it is not mistaken for a regression: when
-    occurrence 0 is byte-identical across cases it stays inline and gets no
-    badge, yet the extra occurrence still emits a column — a parameter-table column
-    nothing in the grouped tree points at.
-
-    Promoting occurrence 0 just to manufacture a badge was considered and
-    rejected: the tree is not lying (every case does attach `log` with content
-    `SAME`) and a synthesized badge would have to claim an attach order no case
-    ever had. What is missing is only a pointer.
-    """
+    """Deliberate shape, not a regression: occurrence 0 is byte-identical
+    across cases, so it stays inline and gets no badge, yet the extra
+    occurrence still emits a column, which nothing in the grouped tree points
+    at. A synthesized badge would have to claim an attach order no case ever
+    had."""
     scenarios, info = _two_case_group(
         [_att_step(Attachment(label='log', content='SAME'))],
         [
@@ -2477,12 +2433,10 @@ def test_an_extra_occurrence_beside_an_identical_one_makes_an_orphan_column() ->
 
 
 def test_an_extra_column_lands_after_its_own_labels_baseline_occurrences() -> None:
-    """Interleaved labels: baseline `a b a`, the other case `a b a b a`. A
-    label's extra columns go immediately after *that label's* last baseline
-    occurrence, so `b`'s extra column sits between `a`'s two baseline columns
-    rather than after them. That is what keeps badge order in the tree matching
-    column order in the table — the only correlation a Markdown reader has,
-    since a badge carries no column id."""
+    """Interleaved labels: baseline `a b a`, the other case `a b a b a`. `b`'s
+    extra column sits between `a`'s two baseline columns, which keeps badge
+    order in the tree matching column order in the table — the only correlation
+    a Markdown reader has, since a badge carries no column id."""
     scenarios, info = _two_case_group(
         [
             _att_step(
@@ -2532,12 +2486,9 @@ def test_an_extra_column_lands_after_its_own_labels_baseline_occurrences() -> No
 
 
 def test_attachment_column_ids_are_assigned_pre_order_across_nesting() -> None:
-    """`_templatize_steps` builds a step's own attachments and its children's
-    in one `replace` call; swapping the `attachments=` and
-    `children=` keyword arguments would reorder evaluation (Python evaluates
-    keyword arguments left to right) and hand the child's promotion
-    `attachment:0` instead of the parent's. A promotion at both the parent and
-    a nested child pins pre-order id assignment."""
+    """The attachment counterpart of
+    `test_derived_column_ids_are_assigned_pre_order_across_nesting`, for
+    `attachments=` and `children=`."""
 
     def steps(parent_content: str, child_content: str) -> list[Step]:
         return [
@@ -2584,12 +2535,9 @@ def test_attachment_column_ids_are_assigned_pre_order_across_nesting() -> None:
 
 
 def test_a_nested_steps_extra_occurrence_reads_the_walked_step() -> None:
-    """`_promote_extra_occurrences` looks each case's step up by path twice —
-    once to count the label, once to read the occurrence — and both must use
-    the path being walked, not a fixed top-level one. The parent here attaches
-    `plog` and never `clog`, so reading `(0,)` instead of the child's `(0, 0)`
-    counts zero occurrences (the column vanishes, payload silently lost) or
-    finds no attachment to put in the cell (the column comes out blank)."""
+    """The parent here attaches `plog` and never `clog`, so a lookup at `(0,)`
+    instead of the child's `(0, 0)` would count zero occurrences and lose the
+    column, or leave its cell blank."""
 
     def steps(*child_contents: str) -> list[Step]:
         return [

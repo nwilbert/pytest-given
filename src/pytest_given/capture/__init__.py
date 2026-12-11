@@ -1,13 +1,6 @@
-"""Recording a run: the authoring surface, and the machinery behind it.
-
-Two audiences share this namespace. The authoring surface — `given` / `when` /
-`then` / `when_then` / `attach`, `@scenario`, `story` / `sentence` / `clause`,
-`Glossary` / `TableGlossary` / `ParagraphGlossary` / `Template` — is re-exported
-from the package root and is what a test author writes. Everything else is the
-seam `plugin/` drives it through, public only because a sibling subpackage may
-import solely from a subpackage root. `__all__` stays sorted rather than
-grouped, so this note is where the two are told apart.
-"""
+"""Recording a run. What the package root re-exports is the authoring surface;
+the rest is public only because `plugin/` may import solely from a subpackage
+root."""
 
 from .collector import (
     Collector,

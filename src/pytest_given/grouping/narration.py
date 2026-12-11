@@ -18,12 +18,10 @@ def rebuilt(
     part_of: Callable[[PartIndex, CapturedPart], CapturedPart],
 ) -> CapturedNarration:
     """The narration with every part mapped, and its text re-derived from them.
+    A part-less narration passes through: its text is all it has.
 
-    A part-less narration passes through: its text is all it has, and there is
-    nothing to rebuild it from.
-
-    `part_of` takes the part's `PartIndex` as well as the part: a grouping slot
-    is identified by its position, and a mapper that does not care ignores it.
+    `part_of` takes the part's `PartIndex` too, since a grouping slot is
+    identified by its position.
     """
     if not narration.parts:
         return narration

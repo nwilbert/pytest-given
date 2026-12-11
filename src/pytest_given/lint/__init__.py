@@ -1,11 +1,8 @@
-"""Narration lint: rules that catch steps whose narration lies about their body.
+"""Narration lint: rules that catch steps whose narration lies about their body
+(docs/specs/2026-07-05-narration-lint-design.md).
 
 Pure inspection of the built report model plus the AST of the step bodies the
-run itself identified — no pytest imports — so every rule is unit-testable in
-isolation. `run_lint` is the whole pass; the rest of this namespace is what an
-entry point needs to configure it and to print what it found. The rule runners
-and severity resolution underneath stay in their own modules
-(docs/specs/2026-07-05-narration-lint-design.md).
+run itself identified, with no pytest imports.
 """
 
 from .catalog import LintFinding

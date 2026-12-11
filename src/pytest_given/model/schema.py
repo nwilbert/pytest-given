@@ -392,14 +392,11 @@ class Pin:
 class Glossary:
     """Mutable container of glossary terms with an id-keyed index.
 
-    Storage and atomic write-through, nothing else: this is what the report
-    model carries and what the deserializer rebuilds. The user-facing
-    registration API is a subclass in `pytest_given.capture.glossary`, which
-    needs the caller's source location — capture's business, not the leaf's.
+    Storage only, which the report carries and the deserializer rebuilds; the
+    registration API is a subclass in `pytest_given.capture.glossary`.
 
-    `eq=False` keeps identity equality and, with it, hashability. Nothing
-    compares two glossaries by value, while the glossary registry keys on
-    them.
+    `eq=False` keeps identity equality and, with it, hashability: the glossary
+    registry keys on glossaries.
     """
 
     # `register` and the constructor are the only writers, and both keep the
@@ -530,11 +527,7 @@ type StepAttachment = Attachment | AttachmentRef
 
 def location_suffix(location: SourceLocation | None) -> str:
     """The `` (filename:line)`` locator appended to a message about a scenario,
-    or ``''`` when there is no source location.
-
-    Lives beside `SourceLocation` because lint and grouping both end their
-    messages with it, and neither may import the other.
-    """
+    or ``''`` when there is no source location."""
     if location is None:
         return ''
     return f' ({PurePosixPath(location.relpath).name}:{location.line})'
@@ -699,9 +692,8 @@ class ParameterTable:
         """A case's cells paired with the columns they sit under.
 
         `ParameterCase.values` is positionally aligned with `columns`, and
-        `strict=True` is what asserts it. Here rather than in either renderer:
-        both walk a row, and when only one of them paired strictly, a short
-        `values` raised in Markdown and silently truncated the HTML row.
+        `strict=True` asserts it, so a short `values` raises rather than
+        silently truncating the row.
         """
         return list(zip(self.columns, case.values, strict=True))
 

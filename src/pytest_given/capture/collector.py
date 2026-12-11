@@ -79,23 +79,20 @@ def get_active_collector() -> Collector | None:
 
 
 def _no_scenario_error(action: str) -> PytestGivenError:
-    """The single wording for "nothing is being recorded right now".
-
-    An idle collector and no collector at all are the same situation to the
-    author, so they say the same sentence.
-    """
+    """An idle collector and no collector at all are the same situation to the
+    author, so both say this sentence."""
     return PytestGivenError(f'Cannot {action} — no active scenario or fixture.')
 
 
 def recording_collector(
     kind: Phase | Literal['attach'], subject: str
 ) -> Collector | None:
-    """The collector to record into, or None when the caller should do nothing.
+    """The collector to record into, or None for an unannotated test, where
+    `with given(...)` and `attach(...)` are legal no-ops that warn. Raises
+    anywhere else with nothing recording.
 
-    None means an unannotated test, where `with given(...)` and `attach(...)`
-    are legal no-ops that warn; anywhere else with nothing recording, the call
-    raises. Takes the attempt in pieces so no message is built on the common,
-    recording path.
+    Takes the attempt in pieces so the common, recording path builds no
+    message.
     """
     collector = get_active_collector()
     if collector is None:
@@ -212,12 +209,11 @@ class Collector:
         self._state = 'test'
 
     def begin_timing(self) -> None:
-        """Start the active scenario's clock.
+        """Start the active scenario's clock, once fixture setup is done, so
+        the duration is the scenario's own.
 
-        Called once the arrangement pytest owns is done, so the recorded
-        duration is the scenario's own and not its fixtures'. Timing lives here
-        because the hook that closes a scenario is handed neither a config nor
-        an item — this collector is the only thing both ends can see.
+        Kept on the collector because the hook that closes a scenario is handed
+        neither a config nor an item.
         """
         self._started_at = time.monotonic()
 
@@ -226,13 +222,9 @@ class Collector:
         status: Status,
         reason: str | None = None,
     ) -> CapturedScenario:
-        """Close the active scenario and return it.
-
-        The duration is what `begin_timing` measured — including for a
-        scenario that never ran a step, since the setup hookwrapper resumes
-        even for a skip or a fixture error. What it times there is hook
-        overhead past setup, not the scenario's own work.
-        """
+        """Close the active scenario and return it. One that never ran a step,
+        skipped or with a fixture error, still gets a duration: hook overhead
+        past setup."""
         assert self._current_scenario is not None
         self._current_scenario.status = status
         self._current_scenario.reason = reason
@@ -261,11 +253,8 @@ class Collector:
 
     @contextlib.contextmanager
     def fixture_teardown(self) -> Generator[None]:
-        """Refuse steps and attachments for the duration of the block.
-
-        Unlike setup, teardown pins no recording: nothing may be recorded from
-        it, so there is nowhere for a step to go and no descriptor to match.
-        """
+        """Refuse steps and attachments for the duration of the block, so it
+        pins no recording and no descriptor."""
         with self._routing('fixture_teardown', None, None):
             yield
 
@@ -404,13 +393,9 @@ class Collector:
         )
 
     def refuse_recording(self, action: str) -> NoReturn:
-        """Refuse a recording the current state cannot take.
-
-        `action` phrases the attempt ("record 'given: a machine'", "attach
-        'log'"), so both refusals name what the author actually wrote. Only
-        ever called when `recording` is false, so every path out of here
-        raises.
-        """
+        """Refuse a recording the current state cannot take; only for when
+        `recording` is false. `action` phrases the attempt ("record 'given: a
+        machine'"), so both refusals name what the author wrote."""
         if self._state == 'fixture_teardown':
             raise PytestGivenError(
                 f'Cannot {action} from fixture teardown — teardown is '
@@ -424,12 +409,8 @@ class Collector:
         return self._step_stack
 
     def records(self, node_id: NodeId) -> bool:
-        """Whether this collector holds a scenario for `node_id`.
-
-        True whether it is still open or already finished — the caller asking
-        is deciding whether an error is worth the expensive traceback work, and
-        that answer does not depend on which.
-        """
+        """Whether this collector holds a scenario for `node_id`, open or
+        finished."""
         return self.active_scenario_id == node_id or node_id in self._scenarios
 
     def fail(
@@ -440,19 +421,13 @@ class Collector:
         status: Literal['failed', 'error'] = 'failed',
     ) -> None:
         """Mark `node_id`'s scenario failed, or an error for an exception
-        outside the test body, open or finished.
-
-        Both are one operation: a fixture raising past its `yield` errors after
-        the call report already ran `finish_scenario`, so there is no active
-        scenario left to mark and the run would otherwise report green for
-        something pytest counted as an error. Which of the two it is, is this
-        collector's business rather than its caller's.
+        outside the test body. Open or finished, since a fixture raising past
+        its `yield` errors after the call report already ran `finish_scenario`.
 
         The first error wins: a call-phase failure is what the reader opened
-        the scenario for, and a teardown error after it is the lesser story.
-        An expected failure's error was no error, so a teardown error replaces
-        it. A failed scenario was neither skipped nor expected to fail, so it
-        keeps no reason, and neither does an error.
+        the scenario for. An expected failure's error was no error, so a
+        teardown error replaces it. A failed scenario was neither skipped nor
+        expected to fail, so it keeps no reason, and neither does an error.
         """
         scenario = self._scenario_for(node_id)
         assert scenario is not None, node_id

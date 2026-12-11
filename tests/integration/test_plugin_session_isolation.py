@@ -247,15 +247,13 @@ def test_unannotated():
 
 
 def test_teardown_clears_the_active_collector_after_an_annotated_scenario(pytester):
-    """`pytest_runtest_teardown` must clear the process-global active-collector
-    ContextVar for an annotated scenario, not only for an unannotated one.
+    """By teardown the call-phase logreport has run `finish_scenario`, so a
+    guard keyed on `active_scenario_id` would clear the ContextVar only for an
+    unannotated test.
 
-    The call-phase logreport has already run `finish_scenario` by teardown, so
-    `active_scenario_id` is None — a guard keyed on it never matches, and the
-    finished session\'s Collector, with every Scenario and Step it recorded,
-    stays reachable from the ContextVar for the rest of the process (and into
-    any later in-process run). Observed from `pytest_runtest_logfinish`, which
-    runs after teardown and outside any test\'s own setup."""
+    Observed from `pytest_runtest_logfinish`, which runs after teardown and
+    outside any test's own setup.
+    """
     pytester.makeconftest(COLLECTOR_LEAK_CONFTEST)
     pytester.makepyfile(test_outer=COLLECTOR_LEAK_TESTS)
     result = pytester.runpytest()

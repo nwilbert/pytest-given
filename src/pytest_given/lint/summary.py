@@ -1,9 +1,5 @@
-"""The terminal presentation of a run's lint findings — the title, the aligned
-rows, the error tally. The plugin owns the writing and the exit code.
-
-Not the order: `config.apply_config` sorts, because it is the only place that
-can (see its docstring). Everything here renders the sequence it is handed.
-"""
+"""The terminal presentation of a run's lint findings: the title, the aligned
+rows, the error tally. It keeps the order `config.apply_config` gave them."""
 
 from ..model import location_suffix, plural
 from .catalog import LintFinding
@@ -25,12 +21,8 @@ def summary_title(findings: list[LintFinding]) -> str:
 
 
 def summary_rows(findings: list[LintFinding]) -> list[str]:
-    """One aligned row per finding: severity, rule, subject, message, location.
-
-    Rule and subject are padded to the widest in *this* run rather than to a
-    fixed width, so the messages line up without a short run carrying columns
-    of blanks for a rule id it never hit.
-    """
+    """One aligned row per finding. Rule and subject are padded to the widest
+    in *this* run, so a short run carries no blanks for a rule id it never hit."""
     if not findings:
         return []
     rule_width = max(len(finding.rule) for finding in findings)

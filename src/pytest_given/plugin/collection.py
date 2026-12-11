@@ -45,20 +45,17 @@ def pytest_itemcollected(item: pytest.Item) -> None:
 
 @pytest.hookimpl(trylast=True)
 def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
-    """Validate Template-named scenarios eagerly at collection.
+    """Validate Template-named scenarios eagerly at collection: a mistyped
+    `Template` placeholder would otherwise surface opaquely at session-finish
+    grouping, and `group_parametrized=False` on an unparametrized test never,
+    since such a scenario does not reach grouping.
 
     `trylast`, so `items` is what the run will actually execute: entry-point
     plugins register after core and hook impls run LIFO, so without it this
     would also refuse items `-k` is about to deselect.
 
-    Eagerly, because the alternative is late or never: a mistyped `Template`
-    placeholder surfaces opaquely at session-finish grouping, and
-    `group_parametrized=False` on an unparametrized test is never noticed at
-    all — such a scenario does not reach grouping.
-
-    Reported as a `pytest.UsageError` because an exception raised from a
-    collection hook renders as an INTERNALERROR stack dump with the message
-    buried under forty lines of pluggy frames.
+    A `pytest.UsageError`, because any other exception from a collection hook
+    renders as an INTERNALERROR stack dump.
     """
     try:
         for item in items:

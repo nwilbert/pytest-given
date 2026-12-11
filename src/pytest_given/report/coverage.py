@@ -24,11 +24,8 @@ type CoverageMap = dict[ScenarioIdentity, dict[StoryId, set[SentenceId]]]
 
 @dataclass(frozen=True)
 class StoryIndex:
-    """A story's sentences reduced to what matching needs, built once.
-
-    Depends only on the story, so it is built once and shared across every
-    scenario. `refs_by_sentence` is keyed by exactly the eligible sentences.
-    """
+    """A story's sentences reduced to what matching needs, shared across every
+    scenario. `refs_by_sentence` is keyed by exactly the eligible sentences."""
 
     story_id: StoryId
     refs_by_sentence: dict[SentenceId, set[TermId]]
@@ -39,10 +36,7 @@ class StoryIndex:
 def build_coverage_map(report: ReportData) -> CoverageMap:
     """Which sentences each scenario covers, keyed by node ID, then by story:
     every story in its `stories=`, even where nothing matched, and every other
-    story it covers a sentence of, which only a pin reaches.
-
-    Each story is indexed once and reused across scenarios.
-    """
+    story it covers a sentence of, which only a pin reaches."""
     indexes = [build_story_index(story) for story in report.stories]
     result: CoverageMap = {}
     for scenario in report.scenarios:
@@ -93,10 +87,9 @@ def sentence_term_refs(sentence: Sentence) -> set[TermId]:
 
 
 def is_coverage_eligible(sentence: Sentence) -> bool:
-    """A sentence participates in *narration* matching only if it carries at
-    least two distinct glossary term refs. Under-anchored sentences (0 or 1
-    distinct term) are excluded from it, and render 'not coverage-tracked'
-    unless a pin covers them anyway."""
+    """Whether *narration* matching considers the sentence (see
+    `build_story_index`). One it does not renders 'not coverage-tracked' unless
+    a pin covers it anyway."""
     return _is_anchored(sentence_term_refs(sentence))
 
 

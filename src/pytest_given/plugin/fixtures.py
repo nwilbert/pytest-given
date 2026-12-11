@@ -1,11 +1,9 @@
-"""The fixture side: recording a decorated fixture's body, and grafting what
-it recorded onto the test that requested it.
+"""The fixture side: recording a decorated fixture's body, and grafting what it
+recorded onto the test that requested it.
 
-Where the plugin's coupling to pytest internals concentrates, so a pytest
-upgrade's blast radius is greppable: `fixturedef.func` is reassigned to wrap a
-generator body, `fixturedef.cached_result` says whether a test holds an
-instance, and `item.session._fixturemanager.getfixturedefs` resolves what a
-test requested. Each is unavoidable and none is public API.
+The plugin's coupling to pytest internals concentrates here: `fixturedef.func`,
+`fixturedef.cached_result` and `item.session._fixturemanager.getfixturedefs`
+are unavoidable, and none is public API.
 """
 
 import functools

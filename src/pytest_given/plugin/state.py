@@ -1,17 +1,7 @@
 """What a session keeps in `config.stash`, and the accessors that read it.
 
-Five values, one writer each: `Collector` is the recorder itself, created at
-session start; `GivenConfig` is this run's options, parsed once at configure
-time; `SessionState` is the bookkeeping the per-item hooks pass between each
-other; `SessionOutcome` is what session finish leaves for the terminal summary;
-the capture-bootstrap mark says capture was prepared for this run. The stash
-rather than module globals throughout, so a nested in-process run
-(pytester, `pytest.main`) gets its own set instead of rebinding — and thereby
-clobbering — the outer session's.
-
-`scenario_marker` is here for the same reason the accessors are: it reads what
-a test function declared, and none of the hooks that ask owns the answer. It
-adds only the `.function` hop — reading the marker itself is `capture`'s.
+The stash rather than module globals, so a nested in-process run (pytester,
+`pytest.main`) gets its own set instead of clobbering the outer session's.
 """
 
 from dataclasses import dataclass, field
@@ -74,10 +64,6 @@ class WorkerOutput(TypedDict):
 class SessionState:
     """The per-item bookkeeping the hooks pass between each other.
 
-    None of it is the collector's business — nothing in `capture/` reads any of
-    it — so it lives in the session's stash beside the recorder rather than as
-    attributes on it, which keeps `Collector` to what it records.
-
     `published_for` is the item whose setup published the collector to the
     ContextVar, so teardown clears only what it published. `fixture_recordings`
     holds the latest recording per fixturedef — pytest caches one instance per
@@ -121,18 +107,12 @@ def capture_bootstrapped(config: pytest.Config) -> bool:
 
 
 def store_given_config(config: pytest.Config, given: GivenConfig) -> None:
-    """Publish the resolved options. `pytest_configure`'s, and only its —
-    there is one such hook per plugin, and everything else reads the result."""
     config.stash[_given_config_key] = given
 
 
 def init_session_stash(config: pytest.Config) -> None:
-    """Seed the three values a session owns. `pytest_sessionstart`'s.
-
-    The collector is built from `GivenConfig`, so this runs after
-    `store_given_config` — which the real lifecycle guarantees, since
-    `pytest_configure` precedes `pytest_sessionstart`.
-    """
+    """Seed the three values a session owns, after `store_given_config`: the
+    collector is built from `GivenConfig`."""
     config.stash[_collector_key] = Collector(
         capture_step_source=given_config(config).lint_enabled
     )

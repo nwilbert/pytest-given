@@ -1,8 +1,4 @@
-"""Promoting a step's attachments: any whose payload varies becomes a column.
-
-The narration side is `templatize`'s; this is the other half of the same walk,
-kept apart because the two share only the `ColumnBuilder` they are handed.
-"""
+"""Promoting a step's attachments: any whose payload varies becomes a column."""
 
 from ..model import (
     Attachment,
@@ -25,17 +21,17 @@ type LabeledAttachments = dict[AttachmentLabel, list[Attachment]]
 def templatize_attachments(
     step: CapturedStep, path: StepPath, builder: ColumnBuilder
 ) -> list[StepAttachment]:
-    """Baseline attachments, with any whose payload varies promoted to a column.
+    """Baseline attachments, with any whose payload varies promoted to a
+    column.
 
-    Paired **by label** — rule 5 guarantees the label set is shared, and
-    position does not survive a case attaching the same labels in a different
-    order. Same-label attachments pair by occurrence order.
+    Paired **by label**, since position does not survive a case attaching the
+    same labels in a different order. Same-label attachments pair by occurrence
+    order.
 
     Rule 5 checks the label *set* only, so another case may attach a label more
-    times than the baseline. Those extra occurrences get a column-only
-    promotion — no badge, since the baseline tree has no slot for an occurrence
-    it never recorded — appended right after that label's baseline occurrences
-    so column ids keep following the walk.
+    times than the baseline. Those extra occurrences get a column but no badge,
+    since the baseline tree has no slot for them. Their columns follow that
+    label's baseline occurrences, so column ids keep following the walk.
     """
     baseline = _by_label(step)
     others = {
@@ -61,9 +57,7 @@ def templatize_attachments(
 
 
 def _by_label(step: CapturedStep) -> LabeledAttachments:
-    """That step's attachments grouped by label, in the order it recorded them —
-    the one shape everything below reads: a count is a `len`, an occurrence an
-    index, and a label the case never attached a missing key."""
+    """That step's attachments grouped by label, in the order it recorded them."""
     out: LabeledAttachments = {}
     for attachment in step.attachments:
         assert isinstance(attachment, Attachment), 'a recorded tree holds no refs'
@@ -109,13 +103,11 @@ def _promote_extra_occurrences(
     builder: ColumnBuilder,
 ) -> None:
     """Occurrences of `label` past the baseline's own count: one column each,
-    with the baseline's cell left `None` and nothing appended to the grouped
-    step's attachments.
+    with the baseline's cell left `None`.
 
     The count comes from `baseline`, never from `others[first case]`: the
     baseline is the first *passed* case, so a skipped first case would put the
-    range at 0 and re-promote occurrences the baseline already carries a badge
-    for.
+    range at 0 and re-promote occurrences that already carry a badge.
     """
     for occurrence in range(len(baseline[label]), _max_count(label, others)):
         column = builder.new_column('attachment', label)

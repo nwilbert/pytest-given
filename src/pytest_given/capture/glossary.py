@@ -28,11 +28,8 @@ from .source import capture_caller_source
 
 
 class LookupGlossary(BaseGlossary):
-    """A glossary that reads a term back by name, as `g['Guest']`.
-
-    Both user-facing glossaries do this, and a repeated lookup hands back the
-    *same* handle.
-    """
+    """A glossary that reads a term back by name, as `g['Guest']`. A repeated
+    lookup hands back the *same* handle."""
 
     def __post_init__(self) -> None:
         super().__post_init__()
@@ -158,12 +155,8 @@ def normalize_definition(definition: str | None) -> Definition | None:
 
 class TermHandleBase(ABC):
     """Something that names a glossary term and knows how it should read.
-
-    Two shapes implement it — a bare `TermHandle` reading as its canonical
-    name, and a `TermInstance` wearing a surface form — and every consumer
-    outside this module goes through `id` / `display` rather than branching on
-    which it got.
-    """
+    Consumers outside this module go through `id` / `display` rather than
+    branching on which shape they got."""
 
     @property
     @abstractmethod
@@ -204,22 +197,17 @@ class TermHandleBase(ABC):
 
 @dataclass(frozen=True)
 class TermHandle(TermHandleBase):
-    """What a glossary hands back for a `GlossaryTerm`.
-
-    One type for every kind and every accessor: the registration methods differ
-    in what they register, not in what they hand back, and the kind is read off
-    the term at use time.
-    """
+    """What a glossary hands back for a `GlossaryTerm` of any kind: the kind is
+    read off the term at use time."""
 
     _term: GlossaryTerm
 
     def __call__(self, display: str) -> TermInstance:
         """This term as one call site reads it (``guest('Alice')``).
 
-        Whether that reads as a distinct instance or as a mere inflection is the
-        *term's* business, decided from `declared_kind` where it matters — an
-        actor's `Alice` is its own identity, an activity's `books` is the same term
-        in another form.
+        The term's `declared_kind` decides whether that is a distinct instance
+        or an inflection: an actor's `Alice` is its own identity, an activity's
+        `books` is the same term in another form.
         """
         return TermInstance(handle=self, surface=display)
 
@@ -331,12 +319,10 @@ def _register_kind(
     avoid: Sequence[str],
     source: SourceLocation | None = None,
 ) -> GlossaryTerm:
-    """Idempotent registration. Returns the canonical term (existing or new).
+    """Register idempotently, returning the canonical term, existing or new.
 
-    `source` is the call site of the user-facing method, captured there and
-    threaded through. First-registration wins: re-registration with matching
-    `terms_match` fields returns the existing term unchanged, preserving its
-    original `source`.
+    `source` is the call site of the user-facing method. A re-registration with
+    matching `terms_match` fields keeps the first one's `source`.
     """
     if isinstance(avoid, str):
         raise PytestGivenError(
@@ -374,12 +360,11 @@ def register_or_conflict(
     term: GlossaryTerm,
     conflict_message: Callable[[GlossaryTerm], str],
 ) -> GlossaryTerm:
-    """Register `term`, or return the equal one already there.
+    """Register `term`, or return the one already there that `terms_match`
+    calls equal.
 
-    First-registration wins, and `terms_match` decides what "equal" means.
-    Shared by both glossaries so they agree on what counts as a
-    re-registration and on which avoided words are refused; only the conflict
-    message differs.
+    Shared by both glossaries so they agree on what counts as a re-registration
+    and on which avoided words are refused.
     """
     existing = glossary.get(term.id)
     if existing is not None:

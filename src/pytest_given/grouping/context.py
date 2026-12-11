@@ -1,9 +1,7 @@
 """What one group *is*, before anything is promoted out of it.
 
 Immutable and derived once, so the checks and the templatize walk cannot
-disagree about which cases are in play or what each case bound. The columns
-they build up are `columns.ColumnBuilder`'s, kept apart so a module that only
-inspects a group — `checks` — does not also carry the ability to add one.
+disagree about which cases are in play or what each case bound.
 """
 
 from collections.abc import Iterator
@@ -68,10 +66,8 @@ class Group:
     def parts_at(self, site: PartSite) -> Iterator[tuple[NodeId, CapturedPart]]:
         """Each comparable case's narration part at the baseline's position.
 
-        The one way across cases, so no caller spells the double lookup out.
         Indexed, never `.get`: rule 6 has already refused a group whose
-        comparable cases differ in shape, so every baseline path exists in
-        every one of them and carries a part of the baseline's kind there.
+        comparable cases differ in shape.
         """
         for case in self.comparable:
             step = self.indexed[case_key(case)][site.path]

@@ -1,9 +1,4 @@
-"""The per-item hooks — what happens around one test.
-
-Setup publishes the collector and opens the scenario, teardown unpublishes it,
-and the two report hooks put a failure behind the right phase and close the
-scenario out.
-"""
+"""The per-item hooks — what happens around one test."""
 
 from collections.abc import Generator
 from typing import TYPE_CHECKING
@@ -87,16 +82,10 @@ def _capture_param_spec(item: pytest.Item, node_id: NodeId, *, group: bool) -> N
     """Snapshot the parametrize arguments as the test is about to see them.
 
     Read from `item.funcargs` rather than `callspec.params`: under
-    `indirect=True` the argument is bound to whatever the fixture returned, and
-    that — not the parametrize input — is what the test narrates and what the
-    case cell has to show, since row hover substitutes a cell into the slot the
-    step rendered. `params` still supplies the names, and the value when a
-    fixture never got as far as binding one.
-
-    Snapshotted rather than kept live: these values are read again at session
-    finish, so a body that mutates one in place would otherwise put the
-    post-test state in the table and make the rebound-parameter rule compare
-    the narration against a value it never rendered.
+    `indirect=True` the argument is bound to whatever the fixture returned,
+    which is what the test narrates and so what the case cell has to show.
+    `params` still supplies the names, and the value when a fixture never got
+    as far as binding one.
     """
     callspec = getattr(item, 'callspec', None)
     if callspec is None:
@@ -120,10 +109,10 @@ def pytest_runtest_teardown(item: pytest.Item) -> None:
     """Undo what `pytest_runtest_setup` published for this item.
 
     Keyed on `published_for`, not on `active_scenario_id`: the call-phase
-    logreport has already run `finish_scenario`, so an annotated scenario's id
-    is None here and a guard reading it would never match — leaving the whole
-    finished session reachable from the process-global ContextVar. `trylast`
-    puts this after the finalizers, which still need the collector.
+    logreport has already run `finish_scenario`, so that is None here, and a
+    guard reading it would leave the finished session reachable from the
+    process-global ContextVar. `trylast` puts this after the finalizers, which
+    still need the collector.
     """
     state = session_state(item.config)
     if state.published_for != NodeId(item.nodeid):
@@ -144,13 +133,10 @@ def pytest_runtest_makereport(
     that too, and its meaning is read after skipping has rewritten the report —
     only then is an error under an xfail mark an expected failure.
 
-    Setup (a fixture exception) and call (a test-body failure) fail the
-    *active* scenario. Teardown is the odd one out: the call report has already
-    run `finish_scenario`, so there is no active scenario left and the one with
-    that node ID is amended instead — otherwise a fixture raising past its
-    `yield` leaves a green scenario behind a run pytest counted as an error.
-    `pytest_runtest_logreport` cannot do it, as `pytest_runtest_teardown` has
-    unpublished the collector by then.
+    Setup and call fail the *active* scenario. By teardown the call report has
+    already run `finish_scenario`, so the finished scenario with that node ID
+    is amended instead. `pytest_runtest_logreport` cannot do it, as
+    `pytest_runtest_teardown` has unpublished the collector by then.
     """
     collector = session_collector(item.config)
     node_id = NodeId(item.nodeid)
@@ -260,17 +246,12 @@ def _filter_internal_frames(excinfo: pytest.ExceptionInfo[BaseException]) -> Non
     """Drop internal frames from ``excinfo.traceback`` before ``getrepr`` runs.
 
     ``getrepr(style='short')`` runs pytest's per-frame AST statement-range scan
-    once per surviving entry, so pruning the pluggy/``_pytest``/decorator frames
-    here — rather than after parsing — is what removes the O(N²) traceback cost
-    on large failing suites. Only pytest's view of the traceback is rewritten;
-    the exception's native ``__traceback__`` is left intact.
+    once per surviving entry, so pruning here rather than after parsing is what
+    removes the O(N²) traceback cost on large failing suites. The exception's
+    native ``__traceback__`` is left intact.
 
-    Lives here rather than beside the parser because rewriting a pytest object
-    would otherwise make ``capture/`` import pytest and the private ``_pytest``
-    traceback type. It applies ``capture``'s own ``is_internal_path``, so the
-    pre-filter and the post-parse classification stay one rule. If every entry
-    classifies as internal, the original traceback is kept so ``getrepr`` still
-    has a crash frame to format.
+    If every entry classifies as internal, the original traceback is kept so
+    ``getrepr`` still has a crash frame to format.
     """
     filtered = excinfo.traceback.filter(lambda entry: not _is_internal_entry(entry))
     if len(filtered) > 0:

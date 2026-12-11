@@ -87,13 +87,8 @@ def test_detect_commit_sha_git_not_installed_returns_none(
 def test_detect_commit_sha_unrunnable_git_returns_none(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """A `git` that exists but cannot be executed is still "git cannot answer".
-
-    `subprocess.run` raises `PermissionError` (an `OSError`, neither a
-    `SubprocessError` nor a `FileNotFoundError`) for a non-executable `git` on
-    PATH. Escaping here costs the whole report: session finish catches `OSError`
-    and discards every sink over an optional SHA.
-    """
+    """A non-executable `git` on PATH raises `PermissionError`, an `OSError`
+    that is neither a `SubprocessError` nor a `FileNotFoundError`."""
     _clear_ci_vars(monkeypatch)
 
     def fake_run(cmd: list[str], **kwargs: object) -> subprocess.CompletedProcess[str]:

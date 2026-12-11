@@ -10,12 +10,7 @@ import json
 
 
 def embedded_app_data(content: str) -> dict:
-    """The `window.__REPORT_DATA__` payload, decoded.
-
-    Asserting on the parsed value rather than on the emitted text keeps the
-    assertions data-shaped: they say what the page carries, not how the
-    serializer spelled it.
-    """
+    """The payload, parsed."""
     start = content.index('window.__REPORT_DATA__ = JSON.parse(') + len(
         'window.__REPORT_DATA__ = JSON.parse('
     )

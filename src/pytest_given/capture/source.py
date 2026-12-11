@@ -98,12 +98,11 @@ def site_text(source: SourceLocation | None) -> str:
 
 
 def code_source(code: types.CodeType) -> SourceLocation | None:
-    """SourceLocation for a code object's definition site (used to anchor
-    decorated step-helper functions for the narration lint).
+    """SourceLocation for a code object's definition site, which anchors a
+    decorated step helper for the narration lint.
 
     `co_firstlineno` points at the function's first decorator line when it has
-    decorators; the lint's AST index accounts for that. Returns None if rootdir
-    is unset or the file lies outside it.
+    decorators; the lint's AST index accounts for that.
     """
     abs_path = _co_filename_to_path(code.co_filename)
     return file_source(abs_path, code.co_firstlineno)
@@ -119,27 +118,22 @@ def file_source(path: Path, line: int) -> SourceLocation | None:
 
 
 def item_source(relpath_raw: str, line: int) -> SourceLocation:
-    """Build a SourceLocation from a pytest `item.location` path + 1-based line.
+    """Build a SourceLocation from a pytest `item.location` path + 1-based
+    line.
 
-    `item.location[0]` is normally already rootdir-relative, but pytest cannot
-    relativize a foreign-convention `co_filename` and falls back to the absolute
-    path; `to_relpath` folds and re-relativizes it. Unlike
+    pytest cannot relativize a foreign-convention `co_filename` and falls back
+    to the absolute path, which `to_relpath` folds. Unlike
     `capture_caller_source`, this always returns a location: a path outside
-    rootdir (or unset rootdir) degrades to the path as given rather than to "no
-    link", so every scenario carries a source.
+    rootdir is kept as given, so every scenario carries a source.
     """
     return SourceLocation(relpath=to_relpath(relpath_raw), line=line)
 
 
 def to_relpath(raw: str) -> str:
-    """Normalize a path string and make it rootdir-relative when possible.
-
-    Folds the path into the native convention (see `_co_filename_to_path`) and,
-    if it is then an absolute path inside rootdir, returns it relative to rootdir;
-    otherwise returns it unchanged as posix. Used for both scenario
-    `item.location` paths and traceback frame paths, so neither leaks an
-    absolute, machine-specific path.
-    """
+    """Fold a path into the native convention (see `_co_filename_to_path`) and
+    make it rootdir-relative if it lies inside rootdir; otherwise return it
+    unchanged as posix. Scenario `item.location` and traceback frame paths both
+    go through it, so neither leaks an absolute, machine-specific path."""
     path = _co_filename_to_path(raw)
     if path.is_absolute():
         rel = _relativize(path)
@@ -179,10 +173,8 @@ def _co_filename_to_path(filename: str) -> Path:
 
 
 def _relativize(abs_path: Path) -> str | None:
-    """rootdir-relative POSIX string for an absolute path. Returns None if
-    rootdir is unset or the path lies outside it. Callers that start from a
-    `co_filename` must normalize via `_co_filename_to_path` first.
-    """
+    """rootdir-relative POSIX string for an absolute path, or None. Normalize a
+    `co_filename` via `_co_filename_to_path` first."""
     if _rootdir is None:
         return None
     key = str(abs_path)

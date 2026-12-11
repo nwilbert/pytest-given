@@ -1,11 +1,6 @@
-"""Text rules two packages that cannot import each other have to agree on.
-
-`s_form` is shared so that what a handle's `.s` spells, the report recognizes
-as the same term, and `l_form` so that the delta reads a `.l` as that form;
-`plural` so the lint summary and the report count alike; `name_keys` so a
-definition ref and the Glossary tab agree on what spells a term's own name;
-`definition_ref_text` so capture resolves and the lint flags the same bold
-spans.
+"""Text rules that packages unable to import each other have to agree on, such
+as what capture spells and the report, the lint and the delta recognize as the
+same term.
 
 `id_derive` returns a bare `str`, not a `TermId`: story ids, term ids and
 coverage instance ids all derive the same way.
@@ -24,13 +19,11 @@ _LETTERS = re.compile(r'[^\W\d_]+')
 
 
 def derived_id(name: str) -> str | None:
-    """`name` as a slug — lowercased, every non-ASCII-alphanumeric run folded to
-    a single `-` — or None if nothing survives the fold.
+    """`name` as a slug — lowercased, every non-ASCII-alphanumeric run folded
+    to a single `-` — or None if nothing survives the fold.
 
-    The fold runs after `str.lower`, so whether a name has a slug is not the
-    same question as whether its characters are ASCII: `'\u212a'` lowercases
-    into `'k'`. Callers that need the predicate ask this rather than
-    reimplementing it.
+    Ask this, not whether `name` is ASCII, to learn if it has a slug: the fold
+    runs after `str.lower`, which takes `'\u212a'` to `'k'`.
     """
     return _NON_ALNUM.sub('-', name.lower()).strip('-') or None
 

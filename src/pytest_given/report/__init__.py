@@ -1,9 +1,8 @@
 """Rendering a report: the HTML, Markdown and JSON sinks, and the view models
 the templates read.
 
-Renderers only ever return text. Argv, exit codes and stderr belong to the
-entry points in `cli/`, which is where the `pytest-given report` subcommand
-lives — importing this package must not drag argparse in behind it.
+Renderers only ever return text; argv, exit codes and stderr belong to the
+entry points.
 """
 
 # Deferred, since a test session renders no delta.

@@ -1,10 +1,6 @@
 """The step front doors: `given` / `when` / `then` / `when_then` / `attach`.
-
-The dual context-manager/decorator descriptor, the paired `when_then`, and the
-attachment call that binds to whatever step is open. They share
-`collector.recording_collector`, which decides whether a call records, no-ops with a
-warning, or refuses. The scenario marker is `scenario.py`'s.
-"""
+They share `collector.recording_collector`, which decides whether a call
+records, no-ops with a warning, or refuses."""
 
 import contextlib
 import functools
@@ -93,11 +89,7 @@ def attach(label: str, content: object) -> None:
 
 def step_descriptor(func: object) -> StepDescriptor | None:
     """The descriptor a step decorator hung on `func`, or None for anything
-    else.
-
-    Reading the attribute is this module's job, so its name stays spelled in
-    the one file that writes it.
-    """
+    else."""
     descriptor = getattr(func, '_step_descriptor', None)
     return descriptor if isinstance(descriptor, StepDescriptor) else None
 
@@ -141,13 +133,12 @@ class StepDescriptor:
         return self._open()
 
     def _open(self, pinned_source: SourceLocation | None = None) -> Self:
-        """Open this step, optionally against an anchor its caller already has.
+        """Open this step, optionally against an anchor its caller already has:
+        `when_then` enters its `then` half from `__exit__`, where the user's
+        line has moved on, so it passes the pair's `with` line.
 
-        `when_then` drives both halves from its own frames, so the `then` half
-        can no longer be anchored by walking out to user code — it is entered
-        from `__exit__`, where the user's line has moved on. It passes the
-        pair's `with` line instead. Every test-body entry lands here, so the
-        deferred-`Template` refusal sits here rather than in `__enter__`.
+        Every test-body entry lands here, so the deferred-`Template` refusal
+        sits here rather than in `__enter__`.
         """
         if self.is_deferred_template:
             raise PytestGivenError(
@@ -178,15 +169,11 @@ class StepDescriptor:
         collector.pop_step()
 
     def __call__[F: Callable[..., object]](self, func: F) -> F:
-        """Decorate `func`: reject the forms this label cannot take, then wrap
-        it in whatever its own flavor needs.
+        """Decorate `func`, refusing the forms this label cannot take.
 
-        Typed as returning `F`, so a decorated helper keeps its signature for
-        a type checker — a loss the in-repo mypy run, checking `src` only,
+        Typed as returning `F`, so a decorated helper keeps its signature for a
+        type checker — a loss the in-repo mypy run, which checks no tests,
         would not catch.
-
-        The signature crosses between the two halves only for a `Template`
-        label, whose per-call substitution needs what validation inspected.
         """
         return self._wrapped(func, self._validated(func))
 
@@ -214,11 +201,12 @@ class StepDescriptor:
     def _wrapped[F: Callable[..., object]](
         self, func: F, sig: inspect.Signature | None
     ) -> F:
-        """`func` behind the wrapper its flavor needs, carrying this descriptor.
+        """`func` behind the wrapper its flavor needs, carrying this
+        descriptor.
 
-        Four flavors, and the branch order matters: an async generator is
-        neither `isgeneratorfunction` nor `iscoroutinefunction`, so it has to be
-        asked about before the call-time wrappers can claim it.
+        The branch order matters: an async generator is neither
+        `isgeneratorfunction` nor `iscoroutinefunction`, so it has to be asked
+        about before the call-time wrappers can claim it.
         """
         # A generator function is a fixture body: `pytest_fixture_setup` has
         # already made the recording's root from this descriptor, so there is
@@ -259,15 +247,11 @@ class StepDescriptor:
         args: tuple[object, ...],
         kwargs: Mapping[str, object],
     ) -> Generator[None]:
-        """This step, open for the duration of one helper call — or nothing,
-        when the call passes straight through.
-
-        Nothing recording is a pass-through rather than an error here: a
-        decorated helper is an ordinary function its module may call outside
-        any test. The least obvious transparent case is pytest invoking this
+        """This step, open for the duration of one helper call, or nothing when
+        the call passes straight through: a decorated helper is an ordinary
+        function its module may call outside any test, and pytest invokes this
         very descriptor as a fixture body, whose root the fixture hook has
-        already recorded from the same narration.
-        """
+        already recorded."""
         collector = get_active_collector()
         if (
             collector is None

@@ -1,12 +1,9 @@
 """The plugin's options: declaration, and the one place they are resolved.
 
-`pytest_configure` parses every option into a single `GivenConfig` before the
-suite runs — the lint rules even when the lint is off — so a typo in a rule
-name, a theme or, on an HTML run, a source-link preset is a `UsageError` up
-front rather than a surprise after the last test. The preset is resolved only
-for an HTML run because the `github` one shells out to `git remote`. It also
-registers the `pytest_given` mark, since the package exports one
-`pytest_configure`, and settles a pytest-xdist run's distribution mode.
+`pytest_configure` parses every option before the suite runs — the lint rules
+even when the lint is off — so a typo is a `UsageError` up front rather than a
+surprise after the last test. A source-link preset is the exception, resolved
+only for an HTML run, because the `github` one shells out to `git remote`.
 """
 
 import argparse
@@ -259,17 +256,14 @@ def _settle_xdist_dist(config: pytest.Config) -> None:
 
 
 def _cli_over_ini[T](config: pytest.Config, name: str, kind: type[T]) -> T:
-    """The precedence rule for every option carrying both a flag and an ini,
-    stated once: the flag when it was given at all, otherwise the ini.
+    """The precedence rule for every option carrying both a flag and an ini:
+    the flag when it was given at all, otherwise the ini. Each option's
+    argparse `dest` is its ini name, so one lookup name serves both; `kind` is
+    what the ini declares.
 
     Presence is `is not None`, never truthiness: the flags all default to None,
     so an explicitly empty one still wins over the ini — `--given-source-link=`
-    disables links rather than falling through. Each option's argparse `dest`
-    is its ini name, so one lookup name serves both.
-
-    `kind` is what the option's ini declares, so the narrowing is an assert
-    over a value this function actually looked at rather than a cast laundering
-    `Any` past the type checker.
+    disables links rather than falling through.
     """
     cli = config.getoption(name)
     value = config.getini(name) if cli is None else cli
@@ -285,13 +279,11 @@ def _setting_spelling(config: pytest.Config, name: str) -> str:
 
 
 def _resolve_title(config: pytest.Config) -> str | None:
-    """The report title, or None when it is empty from whichever source won.
+    """The report title, or None when it is empty from whichever source won:
+    the renderers then show the rootdir name.
 
-    None leaves the renderers on the rootdir name, which is what an empty title
-    would display anyway — so the two spellings of "no title" resolve alike
-    rather than reaching `metadata.title` as `null` from one and `""` from the
-    other. Coalescing here rather than in `_cli_over_ini` keeps it this
-    option's own rule: `--given-source-link=` means the opposite.
+    Coalesced here rather than in `_cli_over_ini`, since an empty
+    `--given-source-link=` means the opposite.
     """
     return _cli_over_ini(config, 'given_title', str) or None
 
@@ -303,11 +295,7 @@ def _resolve_sinks(
     md_lines: bool,
 ) -> SinkConfig:
     """The three sink flags, resolved into the pytest-free shape `report/`
-    reads. CLI-only, so there is no ini precedence to settle here.
-
-    `SinkConfig` rejects a path that could not be a report file; the flags are
-    where that mistake is made, so the hint about it belongs here.
-    """
+    reads. CLI-only, so there is no ini precedence to settle here."""
     md_opt = config.getoption('given_md')
     json_opt = config.getoption('given_json')
     html_opt = config.getoption('given_html')

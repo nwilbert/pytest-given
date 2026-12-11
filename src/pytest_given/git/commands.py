@@ -39,10 +39,8 @@ _GITHUB_URL_RE = re.compile(
 def detect_commit_sha() -> str | None:
     """Return the current commit SHA, or None if it can't be determined.
 
-    Checks CI env vars in priority order (GitHub → GitLab → Buildkite) then
-    falls back to `git rev-parse HEAD`. Any subprocess failure returns None
-    silently — only relevant if the user's template references `{sha}`, and
-    that case raises a clearer error in `compile_source_link`.
+    A failure stays silent: it matters only if the user's template references
+    `{sha}`, and `compile_source_link` raises a clearer error for that.
     """
     for var in _COMMIT_ENV_VARS:
         if sha := os.environ.get(var):
@@ -154,11 +152,9 @@ def _run(
 ) -> subprocess.CompletedProcess[str] | None:
     """The finished process, or None when git could not run to completion.
 
-    `OSError` covers the whole exec side: a `git` that exists but is not
-    executable raises `PermissionError`, and letting that escape would cost the
-    entire report — session finish catches `OSError` and discards every sink.
-    Timed out rather than left to hang. Git writes ref names as UTF-8 whatever
-    the locale's codec.
+    Catches `OSError` whole: a `git` that exists but is not executable raises
+    `PermissionError`, which session finish would answer by discarding every
+    sink. Git writes ref names as UTF-8 whatever the locale's codec.
     """
     location = [] if repo is None else ['-C', str(repo)]
     try:

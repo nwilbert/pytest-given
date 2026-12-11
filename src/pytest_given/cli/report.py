@@ -92,11 +92,9 @@ def add_report_parser(
 def run_report(args: argparse.Namespace) -> int:
     """Render a saved JSON report to HTML or Markdown.
 
-    Goes through `emit_sinks` rather than calling a renderer directly, so this
-    entry point gets exactly the guarantee the plugin has: a run that fails,
-    reading its input included, leaves no half-written report behind, and
-    takes the stale previous one with it. Input and output problems are
-    reported as CLI errors rather than tracebacks.
+    Goes through `emit_sinks` for the plugin's guarantee: a run that fails,
+    reading its input included, leaves no half-written report behind, and takes
+    the stale previous one with it.
     """
     json_file: Path = args.json_file
     try:
@@ -155,15 +153,13 @@ def _sink_config(
     report_url: ReportUrl | None,
     glossary_only: bool,
 ) -> SinkConfig:
-    """The one sink this invocation writes.
-
-    Markdown with no `-o` goes to stdout; HTML always needs a file, so it falls
-    back to the default path rather than to stdout.
+    """The one sink this invocation writes. Markdown with no `-o` goes to
+    stdout; HTML always needs a file, so it falls back to the default path.
 
     `--source-link` and `--theme` are resolved whichever format was asked for,
-    so a bogus value is refused rather than silently ignored on a Markdown run
-    that has nowhere to put it. Resolved here rather than by argparse
-    `choices`, so the plugin and the CLI reject a typo with the same words.
+    so a Markdown run refuses a bogus value too, and here rather than by
+    argparse `choices`, so the plugin and the CLI reject a typo with the same
+    words.
     """
     source_link_template = resolve_source_link_template(source_link, '--source-link')
     resolved_theme = resolve_theme(theme, '--theme')

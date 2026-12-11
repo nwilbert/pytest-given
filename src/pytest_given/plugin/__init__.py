@@ -2,13 +2,7 @@
 
 `pytest11` points at this package, and pluggy collects hooks by scanning a
 module's attributes for `pytest_*` names, so re-exporting them here is what
-registers them; the `hookimpl` options ride on the function objects and survive
-the re-export untouched.
-
-The implementations live one module per concern, each one's docstring saying
-which; `state` is the leaf every other module here reads. Only what needs
-pytest belongs in this package — the rest is the subpackages', and this layer
-resolves options into the pytest-free shapes they take.
+registers them.
 """
 
 from .collection import (

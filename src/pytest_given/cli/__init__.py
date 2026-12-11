@@ -1,13 +1,7 @@
 """The ``pytest-given`` console script.
 
-An entry point like the ``plugin`` package: allowed to import from any
-subpackage, and holding nothing those subpackages could hold. Owns the argparse
-root; every subcommand registers its own parser and binds its handler with
-``set_defaults``, so dispatch stays one call.
-
-The subcommands live beside this module rather than inside the packages they
-drive — ``report/`` renders, and knows nothing about argv, exit codes or
-stderr.
+Owns the argparse root; every subcommand registers its own parser and binds its
+handler with ``set_defaults``.
 """
 
 import argparse

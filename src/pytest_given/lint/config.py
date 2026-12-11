@@ -46,14 +46,9 @@ class LintConfig:
 
     @property
     def enabled(self) -> frozenset[RuleId]:
-        """The rules whose effective severity is not ``off``.
-
-        Handed to the rule runners so a disabled rule does not run at all,
-        which is what the spec means by ``off``. Resolving severities
-        afterwards still drops an ``off`` finding — `apply_config` stays the
-        authority for a caller that assembled findings itself — but nothing
-        computes one in a normal run.
-        """
+        """The rules whose effective severity is not ``off``, so a disabled
+        rule does not run at all. `apply_config` still drops an ``off``
+        finding, for a caller that assembled findings itself."""
         return frozenset(
             rule for rule, severity in self.effective.items() if severity != 'off'
         )
@@ -124,14 +119,11 @@ def apply_config(
     """Resolve raw rule findings against the configuration, in report order.
 
     Rules configured ``off`` are dropped *before* ignore matching, so an entry
-    scoped to a disabled rule counts as stale — the same outcome as a rule the
-    runners skipped for being off, which produces no finding to suppress.
+    scoped to a disabled rule counts as stale.
 
-    The ordering lives here, not in `summary`, because it cannot be
-    reconstructed downstream: the ``stale-ignore`` findings are appended
-    *after* the sort so they come last, and they carry no location, so a
-    consumer re-sorting the whole list would pull them to the front.
-    `summary_rows` renders the order it is given.
+    The ``stale-ignore`` findings are appended *after* the sort so they come
+    last. They carry no location, so re-sorting the result would pull them to
+    the front.
     """
     effective = config.effective
     used: set[int] = set()

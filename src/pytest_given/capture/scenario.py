@@ -1,9 +1,4 @@
-"""The scenario marker: `@scenario`, and the given annotations it reads.
-
-What marks a test for the report, as opposed to what records inside one —
-that is `steps.py`, which this module imports for the descriptor an
-`Annotated[..., given(...)]` parameter carries.
-"""
+"""The scenario marker: `@scenario`, and the given annotations it reads."""
 
 import inspect
 from collections.abc import Callable, Sequence
@@ -45,22 +40,14 @@ class ScenarioDecorator:
         self.group_parametrized = group_parametrized
 
     def __call__(self, func: Callable[..., object]) -> Callable[..., object]:
-        """Mark `func` and hand back the same object.
-
-        No pass-through wrapper: a `*args, **kwargs` shim would hide the real
-        function — its signature, and so its fixture requests — behind
-        `functools.wraps`.
-        """
+        """Mark `func` and hand back the same object: a `*args, **kwargs`
+        wrapper would hide its signature, and so its fixture requests."""
         func._scenario = self  # type: ignore[attr-defined]
         return func
 
 
 def scenario_marker(func: object) -> ScenarioDecorator | None:
-    """The marker `@scenario` hung on `func`, or None for anything else.
-
-    Reading the attribute is this module's job, so its name stays spelled in
-    the one file that writes it.
-    """
+    """The marker `@scenario` hung on `func`, or None for anything else."""
     marker = getattr(func, '_scenario', None)
     return marker if isinstance(marker, ScenarioDecorator) else None
 

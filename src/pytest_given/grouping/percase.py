@@ -1,9 +1,8 @@
-"""The per-case path: a scenario that declines the merge.
+"""The per-case path: each case of a scenario that declines the merge with
+`@scenario(group_parametrized=False)` becomes a scenario of its own.
 
-`@scenario(group_parametrized=False)` says the cases have nothing honest to
-share, so each one leaves here as a scenario of its own — no parameter table,
-no shared tree. What the grouped path renders as a token pointing at a column,
-this path renders as the case's own value.
+What the grouped path renders as a token pointing at a column, this path
+renders as the case's own value.
 """
 
 from dataclasses import replace

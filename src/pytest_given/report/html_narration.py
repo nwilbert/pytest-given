@@ -239,10 +239,9 @@ def _unknown_term_span(display: str) -> str:
     """A term the glossary does not hold, as a sentence part.
 
     No `data-term-id`, so the deep-link handler cannot navigate to a `#term=`
-    that does not exist, and no tooltip marker. Sentence parts only:
-    `_render_term_ref` answers the same case for a *narration* with bare text,
-    because narration prose wraps nothing, while every part of a sentence
-    timeline is a span and a bare text node would break its layout.
+    that does not exist. A span, where `_render_term_ref` answers the same case
+    with bare text, because a bare text node would break a sentence timeline's
+    layout.
     """
     return f'<span class="term-ref-unknown">{escape(display)}</span>'
 

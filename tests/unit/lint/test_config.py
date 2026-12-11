@@ -211,12 +211,8 @@ def test_apply_config_stale_entries_come_last() -> None:
 
 def test_the_documented_rule_tables_match_the_catalog() -> None:
     """The narration-lint docs page and the bundled authoring skill each
-    hand-maintain a rule table.
-
-    Nothing else notices when a rule is added, renamed, or has its default
-    changed, and a downstream agent reads the skill's copy instead of the
-    site — so both are checked against `DEFAULTS` here.
-    """
+    hand-maintain a rule table, and nothing else notices when a rule is added,
+    renamed, or has its default changed."""
     docs_page = (
         Path(__file__).resolve().parents[3]
         / 'docs'

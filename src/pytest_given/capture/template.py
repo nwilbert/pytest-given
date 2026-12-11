@@ -36,12 +36,9 @@ def reject_baked_values(
     """Refuse a decorator-time t-string that interpolates a non-glossary value.
 
     Such a t-string evaluates once, at *when*, so the value is frozen into
-    every recorded step. Glossary handles render as term refs and are safe to
-    bake in — they identify a concept, not a per-call datum.
-
-    Detection and the two remedies both forms share are stated here; *remedy*
-    is the caller's own third, because what a step's text can fall back to and
-    what a scenario *title* can are not the same thing.
+    every recorded step. Glossary handles are safe to bake in: they identify a
+    concept, not a per-call datum. *remedy* is the caller's, because a step's
+    text and a scenario *title* fall back to different things.
     """
     for part in narration.parts:
         if not isinstance(part, CapturedValue):
@@ -247,14 +244,13 @@ def resolve_template_parts(
 
 
 def resolved_placeholder_part(part: CapturedPlaceholder, value: object) -> CapturedPart:
-    """One `Template` slot resolved against the value bound to its name.
-
-    A glossary term instance becomes a real term ref, the same thing a t-string
-    interpolation of that handle records, not its rendered dataclass repr.
+    """One `Template` slot resolved against the value bound to its name. A
+    glossary term instance becomes a real term ref, as a t-string interpolation
+    of it does.
 
     Only an unformatted slot unwraps: a term ref can hold no spec, and the
     grouped path renders a spec'd slot through `render_interpolation` too, so
-    gating here keeps the two paths agreeing.
+    the two paths agree.
     """
     if not part.conversion and not part.format_spec:
         term_ref = try_term_ref(value, part.name)

@@ -1,10 +1,4 @@
-"""Source-link preset resolution and template substitution.
-
-Resolves a config value into a substitution template, and substitutes the
-template variables against a SourceLocation + metadata. Errors raised here
-are PytestGivenError, so they surface uniformly through both the plugin
-session-finish path and the standalone CLI.
-"""
+"""Source-link preset resolution and template substitution."""
 
 import string
 from collections.abc import Callable
@@ -43,16 +37,13 @@ def _valid_vars() -> str:
 def resolve_source_link_template(
     value: str | None, setting: str = 'given_source_link'
 ) -> str | None:
-    """Resolve a config value into a template string (or None for 'none').
-
-    `setting` names the option in the error, so a CLI flag and an ini that feed
-    the same resolver each report under the spelling the user actually typed.
+    """Resolve a config value into a template string, or None to disable source
+    linking.
 
     Accepts a static preset name, the `github` preset (auto-detects org/repo
     via env or `git remote`), a raw template containing `{...}` placeholders,
-    or the literal `'none'` / empty / None to disable source linking. A
-    bareword that is neither a known preset nor a raw template raises
-    PytestGivenError listing valid presets.
+    or `'none'` / empty / None. `setting` names the option in the error, so a
+    CLI flag and an ini each report under the spelling the user actually typed.
     """
     if not value or value == 'none':
         return None
@@ -81,15 +72,11 @@ def compile_source_link(
     commit_sha: str | None,
     root: Path | None = None,
 ) -> Callable[[SourceLocation], str]:
-    """Validate `template` once and return a per-location substitution function.
+    """Validate `template` once, so its errors surface before any location is
+    rendered, and return a per-location substitution function.
 
-    The returned function substitutes `{path}`, `{relpath}`, `{line}`,
-    `{project}`, `{sha}` for a given `SourceLocation`. Validation depends only
-    on the template, so it runs once here and its errors surface before any
-    location is rendered.
-
-    `{path}` joins `relpath` to `root`, the directory it is relative to. Only
-    a live run knows that — a saved report does not carry its rootdir — so
+    `{path}` joins `relpath` to `root`, the directory it is relative to. Only a
+    live run knows that — a saved report does not carry its rootdir — so
     without one the working directory stands in.
     """
     used = set(_extract_field_names(template))
@@ -163,12 +150,7 @@ def _extract_field_names(template: str) -> list[str]:
 
 
 def _resolve_github_preset() -> str:
-    """Detect org/repo and bake into the GitHub permalink template.
-
-    Raises PytestGivenError when neither GITHUB_REPOSITORY nor a parseable
-    GitHub remote is available; the message points users at the raw-template
-    escape hatch.
-    """
+    """Detect org/repo and bake into the GitHub permalink template."""
     detected = detect_github_repo()
     if detected is None:
         raise PytestGivenError(

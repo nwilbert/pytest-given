@@ -1,13 +1,6 @@
-"""The pure rules over `Narration` parts, shared by capture, grouping and report.
-
-`capture/` records narration parts and `grouping/` rewrites them; both have to
-derive the text the same way and resolve a placeholder the same way, or they
-disagree about what one narration says. So a rule lives once here in the leaf
-rather than twice in the layers above.
-
-Only rules that need nothing but the parts. `try_term_ref` stays in
-`capture/template.py`, where the glossary handle types it matches on live.
-"""
+"""The pure rules over `Narration` parts. `capture/` records the parts and
+`grouping/` rewrites them; both derive the text and resolve a placeholder here,
+or they would disagree about what one narration says."""
 
 from collections.abc import Iterable, Iterator, Sequence
 from string import Formatter
@@ -67,15 +60,11 @@ _LITERAL_CONVERSIONS: Final = frozenset({'r', 'a'})
 
 
 def placeholder_token(part: NarrationPlaceholder) -> str:
-    """A grouped-template slot as its token: `{name}`, or both of its
-    phrases.
+    """A grouped-template slot as its token: `{name}`, or both of its phrases.
 
-    The grouped view is schematic: it marks *which* column varies, not how any
-    one value prints, so a conversion and any other format spec are dropped —
-    they are already applied in the concrete per-case rows. A phrased slot
-    shows both phrases, since one would state a single row's branch as fact.
-    Both renderers print the slot this way, and `narration_text` derives `text`
-    from it.
+    The token marks *which* column varies, not how any one value prints, so a
+    conversion and any other format spec are dropped. A phrased slot shows both
+    phrases, since one would state a single row's branch as fact.
     """
     phrases = part.phrases
     return '{' + (part.name if phrases is None else phrases.both) + '}'
@@ -108,12 +97,8 @@ def boolean_phrases(format_spec: str) -> tuple[str, str] | None:
 
 
 def narration_text(parts: Sequence[NarrationPart]) -> str:
-    """The text those parts render.
-
-    A placeholder stands for a value not yet known, so it renders as its own
-    token — which is what makes this both the grouped template's text
-    (placeholders left standing, pointing at columns) and a substituted case's
-    (no placeholders left to stand).
+    """The text those parts render. A placeholder stands for a value not yet
+    known, so it renders as its own token.
 
     The `case _` guard is load-bearing: the match appends in a loop, so a new
     part kind would otherwise vanish silently.
@@ -277,9 +262,8 @@ def render_interpolation(
     first, then `:spec`. A phrase spec is the exception, which only a bare
     `bool` satisfies.
 
-    The single definition of that rule; grouping re-applies it to a raw
-    parametrize value to decide whether a narration that names a column really
-    narrates it (rule 3).
+    Grouping's rule 3 re-applies this to a raw parametrize value, so the rule
+    must not be spelled a second time.
     """
     phrases = boolean_phrases(format_spec)
     if phrases is None:

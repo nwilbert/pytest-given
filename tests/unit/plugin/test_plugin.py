@@ -328,15 +328,9 @@ def test_makereport_takes_only_pytests_strict_xpass_message_as_an_error(
 
 
 def _fake_session() -> Any:
-    """A session double with just enough config for `pytest_sessionstart`.
-
-    The stash carries a `GivenConfig` because the real lifecycle always runs
-    `pytest_configure` first — that is where every option is resolved, and
-    `pytest_sessionstart` reads the result rather than re-deriving it. The
-    capture-bootstrap mark is set because a run that reaches sessionstart
-    the normal way — the entry point — has run the initial-conftests hook;
-    the conftest-registered latecomer is the integration suite's subject.
-    """
+    """A session double with just enough config for `pytest_sessionstart`: what
+    `pytest_configure` and the initial-conftests hook, which run before it,
+    leave in the stash."""
     config = SimpleNamespace(stash=pytest.Stash())
     state.store_given_config(config, _given_config())
     state.mark_capture_bootstrapped(config)

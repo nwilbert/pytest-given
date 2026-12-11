@@ -146,11 +146,9 @@ def build_scenario_sentence_index(
 def build_sentence_labels(report: ReportData) -> dict[SentenceKey, str]:
     """For each sentence, its label as plain text, keyed by `SentenceKey`.
 
-    Lets the report name a sentence outside the story timeline — in the
-    Scenarios view's sentence filter chip — where the numbered bubble that
-    identifies it in the timeline carries no meaning on its own. So the label
-    carries the prose, with the number as the pointer back; with several
-    stories a number is ambiguous, so it names its story too.
+    Names a sentence outside the story timeline, where its number alone means
+    nothing: the label carries the prose, and with several stories its story
+    too.
     """
     several = len(report.stories) > 1
     return {

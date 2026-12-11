@@ -108,8 +108,6 @@ def render_html_string(
     `source_root` is what `{path}` resolves against (see
     `compile_source_link`). `theme` is the default the page opens in until the
     viewer picks one.
-
-    Returns the document rather than writing it — `sinks` owns the writing.
     """
     # Built once and handed to both: the narration filter colors placeholders
     # with it, and the template emits the matching `.param-color-N` rules.
