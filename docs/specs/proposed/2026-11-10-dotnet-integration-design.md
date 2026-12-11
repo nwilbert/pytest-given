@@ -4,6 +4,14 @@
 > recorder lives in its own repository and builds its report itself. This spec's capture file,
 > `pytest-given ingest` and repository layout no longer hold. See
 > [Other languages](../2026-11-22-language-neutral-schema-design.md#other-languages).
+>
+> For how the recorder runs pytest-given, replace the `uvx` default under [Running it](#running-it)
+> with what Given.js does: see *Running it* in
+> [its spec](https://github.com/nwilbert/given-js/blob/main/docs/specs/2026-11-22-typescript-integration-design.md#running-it)
+> and [the script it ships](https://github.com/nwilbert/given-js/blob/main/packages/core/pytest-given/pytest-given.py).
+> `uv run` runs that script against a uv lock, which pins pytest-given and its dependencies by
+> version and hash. `uvx` would not check the hashes. Check there too how the lock holds back
+> new dependency releases, how it is updated and audited, and how a user names another command.
 
 ## Goal
 
@@ -55,7 +63,7 @@ cells, so nothing below has to imitate pytest's syntax.
 - Gherkin feature files.
 - Java and Kotlin, which the [JVM integration](2026-11-22-jvm-integration-design.md) designs on
   the same capture file and `ingest`, and TypeScript, which
-  [Given.js](https://github.com/nwilbert/given-js/blob/main/docs/specs/proposed/2026-11-22-typescript-integration-design.md)
+  [Given.js](https://github.com/nwilbert/given-js/blob/main/docs/specs/2026-11-22-typescript-integration-design.md)
   designs in a repository of its own.
 
 **Anti-goals**
