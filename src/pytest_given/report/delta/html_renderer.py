@@ -125,11 +125,10 @@ class RangeSide(NamedTuple):
 
 
 def range_side(delta: DeltaData, side: Side) -> RangeSide:
-    """Named by its label, else its short SHA, else its run time."""
+    """Named by its label, else its short SHA, else its run time, else its side."""
     delta_side = on_side(side, delta.metadata.before, delta.metadata.after)
     metadata = delta_side.metadata
     sha = metadata.commit_sha
-    when = datetime.fromisoformat(metadata.timestamp)
     # Every scenario of the side is listed or unchanged.
     count = len(delta.unchanged) + sum(
         item.on(side) is not None for item in delta.scenarios
@@ -137,7 +136,9 @@ def range_side(delta: DeltaData, side: Side) -> RangeSide:
     title = metadata.title or metadata.project
     return RangeSide(
         side=side,
-        name=delta_side.label or (sha[:SHORT_SHA] if sha else f'{when:%Y-%m-%d %H:%M}'),
+        name=delta_side.label
+        or (sha[:SHORT_SHA] if sha else _run_time(metadata.timestamp))
+        or side,
         sheet=run_sheet(
             metadata,
             leading=[
@@ -152,6 +153,13 @@ def range_side(delta: DeltaData, side: Side) -> RangeSide:
             ),
         ),
     )
+
+
+def _run_time(timestamp: str) -> str:
+    try:
+        return f'{datetime.fromisoformat(timestamp):%Y-%m-%d %H:%M}'
+    except ValueError:
+        return timestamp
 
 
 def text_diff(words: tuple[TextSegment, ...], side: Side) -> Markup:

@@ -77,6 +77,19 @@ def test_a_range_side_is_named_by_its_label_else_its_short_sha_else_its_run_time
     assert range_side(delta, 'before').name == name
 
 
+@pytest.mark.parametrize(
+    ('timestamp', 'name'), [('yesterday', 'yesterday'), ('', 'before')]
+)
+def test_a_range_side_names_a_run_time_python_cannot_read_as_written_else_its_side(
+    timestamp: str, name: str
+) -> None:
+    before = report(sha=None)
+    before = dataclasses.replace(
+        before, metadata=dataclasses.replace(before.metadata, timestamp=timestamp)
+    )
+    assert range_side(built_delta(before, report()), 'before').name == name
+
+
 def test_a_range_side_s_tooltip_holds_its_run_in_full() -> None:
     before = report(scn('t.py::test_pay', 'Pay'), scn('t.py::test_gone', 'Gone'))
     after = ReportData(
