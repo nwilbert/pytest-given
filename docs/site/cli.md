@@ -9,7 +9,14 @@ pytest-given report path/to/report-data.json -o path/to/report.html \
     --source-link=vscode
 ```
 
-The CLI takes its settings from flags only, never from your pytest config, and imports none of your code. So it also runs without installing: `uvx pytest-given@<version> report …`, pinned to the version that wrote the JSON file.
+The CLI takes its settings from flags only, never from your pytest config, and imports none of your code. So it also runs without installing. Pin a version that reads the JSON file's [schema version](json-schemas.md#versions), such as the one that wrote it:
+
+```bash
+uvx --exclude-newer 7days --exclude-newer-package pytest-given=false \
+    pytest-given@<version> report path/to/report-data.json
+```
+
+`--exclude-newer 7days` leaves out releases of pytest-given's dependencies from the last week, since a malicious one is often found and pulled within days. `--exclude-newer-package pytest-given=false` exempts pytest-given itself, whose version you name. The command needs uv 0.9.25 or newer. With an older uv, leave both options out.
 
 | Option | Default | Description |
 |--------|---------|-------------|
