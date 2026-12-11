@@ -21,6 +21,13 @@ mistake shipped to PyPI is permanent.
       not, and land the result as its own commit before the bump. Skim the
       changelogs of what moved — a new ruff rule or a pytest deprecation is
       cheaper to adopt now than to discover from a red `audit` mid-release.
+- [ ] Check each action under `.github/workflows/` against its latest release,
+      and land any bumps as their own commit. Apply the same 7-day cooldown as
+      `exclude-newer`: take the newest release at least that old, unless a
+      younger one fixes a vulnerability. Read the release notes for a new major.
+      For an action pinned to a SHA, update the version comment with it, and
+      look through the repository's security advisories: Dependabot raises no
+      alerts for SHA pins.
 - [ ] Bump `version` in `pyproject.toml`.
 - [ ] Add a `## [x.y.z] - YYYY-MM-DD` section to `CHANGELOG.md`. The workflow
       extracts this exact section as the GitHub Release body, and fails the build
