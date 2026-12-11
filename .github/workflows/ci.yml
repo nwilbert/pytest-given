@@ -13,10 +13,10 @@ jobs:
   quality:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: astral-sh/setup-uv@v10.4.2 # immutable
       # nox sessions inherit nox's own interpreter: the development Python,
       # as `.python-version` names it. `compat` covers 3.14 too.
       - run: uv sync --locked --only-group nox
@@ -26,10 +26,10 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: astral-sh/setup-uv@v10.4.2 # immutable
       - run: uv sync --locked --only-group nox
       - run: uv run --no-sync nox -s coverage
       - run: uv run --no-sync nox -s bdd_example
@@ -40,20 +40,20 @@ jobs:
   package:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: astral-sh/setup-uv@v10.4.2 # immutable
       - run: uv sync --locked --only-group nox
       - run: uv run --no-sync nox -s build
 
   audit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: astral-sh/setup-uv@v10.4.2 # immutable
       - run: uv sync --locked --only-group nox
       - run: uv run --no-sync nox -s audit
 
@@ -67,13 +67,13 @@ jobs:
       delta-summary: ${{ steps.delta.outputs.summary }}
       delta-url: ${{ steps.delta-artifact.outputs.artifact-url }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
           # The self-report delta reads the base commit's report, and the
           # rename log's `rev` checks need the history.
           fetch-depth: 0
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: astral-sh/setup-uv@v10.4.2 # immutable
       - run: uv sync --locked --only-group nox
       - run: uv run --no-sync nox -s reports_current
       # What merging the pull request changes about the self-report: the
@@ -101,7 +101,7 @@ jobs:
           echo "summary=$(grep -m1 '^delta: ' "$RUNNER_TEMP/delta.txt")" >> "$GITHUB_OUTPUT"
       - id: delta-artifact
         if: github.event_name == 'pull_request'
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: self-report-delta
           path: given-report/delta.html

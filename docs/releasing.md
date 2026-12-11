@@ -25,9 +25,12 @@ mistake shipped to PyPI is permanent.
       and land any bumps as their own commit. Apply the same 7-day cooldown as
       `exclude-newer`: take the newest release at least that old, unless a
       younger one fixes a vulnerability. Read the release notes for a new major.
-      For an action pinned to a SHA, update the version comment with it, and
-      look through the repository's security advisories: Dependabot raises no
-      alerts for SHA pins.
+      Pin the exact version tag (`@v1.2.3`), not a SHA: Dependabot raises no
+      alerts for SHA pins. A third-party action's release must be immutable, so
+      that its tag cannot be moved, and its pin is marked `# immutable`. Check
+      that `gh api repos/<owner>/<repo>/releases/tags/<tag> --jq .immutable`
+      prints `true`. If it doesn't, pin the SHA, and check the repository's
+      security advisories by hand at each release.
 - [ ] Bump `version` in `pyproject.toml`.
 - [ ] Add a `## [x.y.z] - YYYY-MM-DD` section to `CHANGELOG.md`. The workflow
       extracts this exact section as the GitHub Release body, and fails the build

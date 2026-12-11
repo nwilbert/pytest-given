@@ -27,8 +27,8 @@ jobs:
       cancel-in-progress: false
     steps:
       # Credentials stay: mike pushes gh-pages with them.
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2 # immutable
       - run: uv sync --locked --only-group nox
       # mike only builds on the published branch if origin/gh-pages is present
       # locally; a single-branch checkout would make it start over and the push
