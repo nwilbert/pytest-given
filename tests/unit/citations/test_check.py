@@ -474,7 +474,8 @@ def test_a_cited_failure_stays_a_finding_with_its_glyph_written(tmp_path: Path) 
 def test_a_cited_error_is_a_finding_with_its_glyph_written(tmp_path: Path) -> None:
     """An error reached no verdict on the cited behavior, so the citation
     cannot vouch for it either; `⚠` from the Markdown report reads as its
-    glyph."""
+    glyph, and the `⚠️` written for it, variation selector and all, as
+    current."""
     report = report_(scenario_('t.py::test_pay', 'Pay by card', status='error'))
     result, written = _run(
         tmp_path,
@@ -486,6 +487,22 @@ def test_a_cited_error_is_a_finding_with_its_glyph_written(tmp_path: Path) -> No
     assert [(f.kind, f.message) for f in result.remaining] == [
         ('failed', 'cited scenario errors: Pay by card')
     ]
+    result, _ = _run(tmp_path, written, report)
+    assert [f.kind for f in result.findings] == ['failed']
+
+
+def test_a_stray_variation_selector_in_a_summary_counting_an_error_is_current(
+    tmp_path: Path,
+) -> None:
+    """Stripping every selector from such a summary would strip `⚠️`'s too."""
+    report = report_(
+        scenario_('t.py::test_pay', 'Pay by card', tags=('checkout',)),
+        scenario_('t.py::test_refund', 'Refund', status='error', tags=('checkout',)),
+    )
+    document = f'⚠️ [checkout]({URL}#tag=checkout) (1 ✅️ · 1 ⚠️)\n'
+    result, written = _run(tmp_path, document, report, update=True)
+    assert written == document
+    assert [f.kind for f in result.findings] == ['failed']
 
 
 def test_a_glyph_led_link_with_another_fragment_is_a_mistyped_citation(

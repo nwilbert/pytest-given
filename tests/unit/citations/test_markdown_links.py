@@ -60,7 +60,7 @@ def test_a_summary_count_reads_with_or_without_a_variation_selector(summary) -> 
 def test_a_variation_selector_is_part_of_the_glyph() -> None:
     glyph = _one('✅\ufe0f [t](u)\n').glyph
     assert glyph is not None
-    assert (glyph.text, glyph.bare) == ('✅\ufe0f', '✅')
+    assert glyph.text == '✅\ufe0f'
 
 
 @pytest.mark.parametrize(

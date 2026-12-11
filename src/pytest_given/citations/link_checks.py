@@ -26,10 +26,10 @@ from ..report import (
 from .details import DetailsCitation
 from .markdown_links import (
     SUMMARY_PATTERN,
-    VARIATION_SELECTOR,
     Glyph,
     MarkdownLink,
     WrittenSummary,
+    shows_as,
 )
 from .targets import (
     TargetResolver,
@@ -222,7 +222,7 @@ class _LinkCheck[L: _CitingLink](ABC):
 
     def _check_citation(self, target: Target, glyph: Glyph, written_title: str) -> None:
         citation = self.resolver.index.citation(target)
-        if glyph.bare != citation.glyph:
+        if not shows_as(glyph.text, citation.glyph):
             self._fix(
                 'stale glyph',
                 Edit(*glyph.span, citation.glyph),
@@ -259,8 +259,8 @@ class _LinkCheck[L: _CitingLink](ABC):
                     Edit(self.link.end, self.link.end, f' {summary}'),
                     f'→ {summary}',
                 )
-            case str() as summary, (str() as written, span) if (
-                written.replace(VARIATION_SELECTOR, '') != summary
+            case str() as summary, (str() as written, span) if not shows_as(
+                written, summary
             ):
                 self._fix(
                     'stale summary',
@@ -270,7 +270,7 @@ class _LinkCheck[L: _CitingLink](ABC):
 
     def _mark_missing(self, glyph: Glyph) -> None:
         missing = CITATION_GLYPH['missing']
-        if glyph.bare != missing:
+        if not shows_as(glyph.text, missing):
             self.edits.append(Edit(*glyph.span, missing))
         if written := self._written_summary():
             self.edits.append(Edit(self.link.end, written.span[1], ''))

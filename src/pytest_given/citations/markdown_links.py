@@ -42,15 +42,28 @@ SUMMARY_PATTERN = (
 )
 
 
+# A variation selector after the base of a glyph that holds one, as `⚠️` does,
+# is that glyph's own; any other is stray.
+_STRAY_SELECTOR = re.compile(
+    ''.join(
+        f'(?<!{re.escape(glyph.removesuffix(VARIATION_SELECTOR))})'
+        for glyph in CITATION_GLYPH.values()
+        if glyph.endswith(VARIATION_SELECTOR)
+    )
+    + VARIATION_SELECTOR
+)
+
+
+def shows_as(written: str, expected: str) -> bool:
+    """Whether `written` is `expected`, stray variation selectors aside."""
+    return _STRAY_SELECTOR.sub('', written) == expected
+
+
 class Glyph(NamedTuple):
     """A citation glyph as written, variation selector and all."""
 
     text: str
     span: Span
-
-    @property
-    def bare(self) -> str:
-        return self.text.removesuffix(VARIATION_SELECTOR)
 
 
 class WrittenSummary(NamedTuple):
