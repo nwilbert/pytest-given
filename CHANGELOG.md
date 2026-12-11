@@ -16,6 +16,7 @@ form `## [x.y.z] - YYYY-MM-DD`.
 ### Fixed
 
 - `pytest-given skills install` removes a symlink or junction among the bundled skills' directories as stale, instead of deleting or overwriting the files it points at.
+- The navigating skill says that `pytest-given report` refuses a report of another schema version, not of another pytest-given version.
 
 ## [0.7.1] - 2026-12-05
 

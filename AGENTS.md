@@ -74,9 +74,9 @@ What no filename tells you:
   `CitationIndex`, since the HTML's copy buttons write the same lines, and a
   `<details>` citation's body from `citation_body_md`.
 - `delta/` pairs two reports into a `delta.DeltaData`, and `report/delta/`
-  renders it with the report's own renderer helpers and templates. Only
-  `report/delta/` imports `delta/` at run time, and `report` loads it lazily, so
-  a session that renders no delta loads no delta code.
+  renders it with the report's own renderer helpers and templates. Within
+  `report/`, only `report/delta/` imports `delta/` at run time, and `report`
+  loads it lazily, so a session that renders no delta loads no delta code.
 - Each package exposes the *whole* job, not its parts: `report.emit_sinks`
   (render → write → discard-on-failure, so a failure leaves no half-written
   report), `lint.run_lint`, `citations.check_citations` (every document
@@ -130,7 +130,7 @@ What is specific to this repo's self-report:
 - Use `NewType` for domain-specific IDs (e.g., `NodeId`) and PEP 695 `type` statements for aliases. Avoid raw complex types like `dict[str, tuple[list[str], list[Any]]]` — introduce named types instead.
 - Every package `src/` imports is a declared dependency in `pyproject.toml`, even one another dependency already brings in.
 - Only module-level imports — no inline/function-level imports. A third-party package only some sessions or commands use goes in the importing module's `__lazy_modules__` (Python 3.15 defers it to first use; `tests/integration/test_lazy_imports.py` holds the entry points to it).
-- **pytest config lives in `[tool.pytest]`** — native TOML mode since pytest 8.4/9.0, where lists are real arrays rather than newline-separated strings. `[tool.pytest.ini_options]` is the legacy INI-compat table; **never add it alongside** — pytest raises `UsageError` if both are present. New `addini` options take native types (a `type='linelist'` ini takes a TOML array).
+- **pytest config lives in `[tool.pytest]`** — native TOML mode since pytest 9.0, where lists are real arrays rather than newline-separated strings. `[tool.pytest.ini_options]` is the legacy INI-compat table; **never add it alongside** — pytest raises `UsageError` if both are present. New `addini` options take native types (a `type='linelist'` ini takes a TOML array).
 - Every `pytest-given` subcommand exits 0 when it is done with nothing to report, 1 when it found something to act on, and 2 when it could not do its job.
 - Cross-platform: plugin and tests must pass on native Windows, macOS, Linux, and WSL (Linux interpreter over a `/mnt/<drive>` Windows checkout). Never hardcode a path separator or assume POSIX semantics — go through `pathlib`, `as_posix()` for stored/serialized paths, resolve before comparing. Path-form folding is confined to `capture/source.py` (mechanics in its docstrings; the why, and how to run one checkout from both Windows and WSL without the venvs colliding, in [docs/wsl-development.md](docs/wsl-development.md)). Only tests asserting WSL `/mnt`-absolute behavior may `skipif(sys.platform == 'win32', …)` — native-Windows pathlib reads `/mnt/<drive>` as drive-relative, not absolute — everything else passes on all four targets.
 - Relative imports inside the package throughout — `from .schema import Scenario` for siblings, `from ..model import Scenario` across subpackages (always through the subpackage root, never into its submodules). Tests use absolute imports and may reach into any internal path. The dependency direction those imports must respect is under [Architecture](#architecture).
