@@ -41,7 +41,7 @@ Run `pytest` and `pytest-given` through the project's own runner, such as `uv ru
 
 ## Writing citations
 
-Citations are optional. A document such as a spec uses them to tie its prose to the code and to show the rules it describes at work. Cite only where the user asks. Where a passage cites:
+Cite only where the user asks. Where a passage cites:
 
 - The cited scenario must not contradict the prose that cites it.
 - The citations cover all the logic the passage describes: every case, not just one. A claim no test can show, such as an instruction in an agent prompt, stays uncited. Tell the user, rather than citing a scenario that only looks related.

@@ -13,6 +13,10 @@ form `## [x.y.z] - YYYY-MM-DD`.
 
 ## [Unreleased]
 
+### Changed
+
+- The navigating, citing and delta skills are shorter, leaving out what the JSON Schema, a command's output or another skill says.
+
 ### Fixed
 
 - `pytest-given skills install` removes a symlink or junction among the bundled skills' directories as stale, instead of deleting or overwriting the files it points at.

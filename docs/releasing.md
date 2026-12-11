@@ -48,7 +48,9 @@ mistake shipped to PyPI is permanent.
       that commit's own environment, since the suite imports the plugin's
       internals. The version warning is expected. The two reports are each
       checkout's `examples/self-report/self-report-data.json`. Pass
-      `--after-label v<version>`, since the tag doesn't exist yet.
+      `--after-label v<version>`, since the tag doesn't exist yet, and
+      `--before-label v<previous version>` when the *before* commit has no tag,
+      as when the last delta ended before the tagged release commit.
       Write the result to `docs/deltas/<version>.json` and `.html`. The
       `.json` is written once. The `self_report` session re-renders the `.html`
       from it. A `schema_version` change inside the range leaves the *before*

@@ -29,7 +29,7 @@ The delta's title is the after report's title. Pass `--title` to name what the d
 The command compares the two reports you give it. Which commits they come from is up to you. To publish a delta with each release:
 
 - Start the first delta at the previous release tag.
-- Start each later delta at the commit the last published one ended at, its *after* commit, so together they cover every commit once. Its SHA is in `.metadata.after.metadata.commit_sha` of that delta's JSON.
+- Start each later delta at the commit the last published one ended at, its *after* commit, so together they cover every commit once. Its SHA is in `.metadata.after.metadata.commit_sha` of that delta's JSON. If that commit has no tag, because the release was tagged on a later one, pass `--before-label` with the delta's `.metadata.after.label`.
 - Skip a release whose delta lists no change. The next delta then starts at the last published one and covers the skipped release too.
 
 ### For a pull request

@@ -17,12 +17,7 @@
 - **`story_ids` lists only the stories of `stories=`.** A scenario that pins a sentence of a story it doesn't name is missing from it. `pins` is `null` when nothing pins and `[]` when pinning turned matching off, on a scenario and a step alike.
 - **A parameter cell depends on its column's `kind`.** A case's `values` follow the order of `parameters.columns`. A `param` cell is the parametrize value as `str()` prints it, so a filter compares it to `"1"`, not `1`, and a `None` value is `"None"`; only a Boolean stays a JSON Boolean. A `derived` cell is the string the case rendered, or a JSON Boolean for a local worded with a Boolean phrase. An `attachment` cell is a `{label, content, content_type}` object. Any cell is `null` for a case without a value. An attachment whose content varies between cases has no `content` in its step: its `column_id` names the column that holds it. `group_parametrized=False` gives one scenario per case, each with `parameters: null`.
 
-`narration.parts[]` holds a text in structured form. Match a part by its keys, not by position:
-
-- `{value}`: plain text.
-- `{rendered}`: an interpolated value, the same in every case. How the author wrote the interpolation is not in the report.
-- `{term_id, display}`: a term ref.
-- `{name, column_id, literal, phrases}`: a placeholder for a parameter column. `literal` means the value shows exactly as it is (pytest's `!r` or `!a`). One with `phrases` (`{true, false}`) words a Boolean: it reads `{a / b}`, and its column holds the Booleans.
+`narration.parts[]` holds a text in structured form. Match a part by its keys, not by position: a term ref has `term_id`, a placeholder for a parameter column `column_id`, and an interpolated value that is the same in every case `rendered`. A placeholder with `phrases` (`{true, false}`) words a Boolean: it reads `{a / b}`, and its column holds the Booleans.
 
 Term ids and story ids are slugs: the name in lowercase, with each run of non-alphanumeric characters replaced by `-` (`Late fee` becomes `late-fee`).
 
@@ -92,21 +87,6 @@ jq -r '.stories[] | select(.id == "cancel-a-booking") | .sentences[]
 
 # Every term with its definition
 jq -r '.glossary.terms[] | select(.definition) | .canonical + ": " + .definition.text' report.json
-
-# The terms one term's definition names
-jq -r '.glossary.terms[] | select(.id == "booking") | .definition.parts[]
-       | select(.term_id) | .term_id' report.json
-
-# Every derived/attachment column a parametrized scenario grew
-jq -r '.scenarios[] | select(.parameters)
-       | .narration.text + ": "
-       + ([.parameters.columns[] | select(.kind != "param") | .name] | join(", "))' report.json
-
-# One parametrize case's attachment payloads
-jq -r '.scenarios[] | select(.parameters) | .parameters as $p
-       | $p.cases[0].values | to_entries[]
-       | select(.value | type == "object")
-       | $p.columns[.key].name + ": " + .value.content' report.json
 
 # Each scenario's identity, the key a citation and the delta use
 jq -r '.scenarios[] | .case_identity.node_id // .id' report.json

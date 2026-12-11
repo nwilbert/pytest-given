@@ -11,20 +11,9 @@ A scenario pairs by its **scenario identity**, its `id` (or a per-case scenario'
 
 ## Choosing the two commits
 
-To publish a delta with each release:
+**For each release:** start the first delta at the previous release tag, and each later one at the commit the last published one ended at (`.metadata.after.metadata.commit_sha` in its JSON). Skip a release whose delta lists no change. Pass `--title` in words the release's stakeholders know (`--title "Hotel booking changes for v2.4"`), and label a side whose commit has no tag: `--after-label v<version>` for a release not tagged yet, and `--before-label` with the last published delta's `.metadata.after.label` when that delta ended before its release's tag.
 
-- Start the first delta at the previous release tag.
-- Start each later delta at the commit the last published one ended at, its *after* commit (`.metadata.after.metadata.commit_sha` in its JSON).
-- Skip a release whose delta lists no change. The next delta then starts at the last published one.
-- A side's label is the tag on its commit. For a commit without one, such as a release not tagged yet, pass `--before-label` or `--after-label v<version>`.
-- Pass `--title` naming the product and the release, in words its stakeholders know: `--title "Hotel booking changes for v2.4"`. It defaults to the after report's title.
-
-To show what a pull request changes:
-
-- Compare what merging it changes. *After* is the merge commit that a GitHub `pull_request` run checks out, and *before* is its first parent, `HEAD^1`. Comparing the pull request's head with the base branch's tip would list the base branch's newer changes in reverse.
-- A shallow CI checkout lacks `HEAD^1`. Fetch the history, with `fetch-depth: 0` for `actions/checkout`.
-- Label the sides `--before-label <base branch> --after-label "#<number>"`.
-- Record each rename the delta shows in the pull request's own `given-renames.toml`, without `rev`.
+**For a pull request:** *after* is the merge commit that a GitHub `pull_request` run checks out, and *before* is its first parent, `HEAD^1`, which a shallow checkout lacks: set `fetch-depth: 0` for `actions/checkout`. The base branch's tip instead would list its newer changes in reverse. Pass `--before-label <base branch> --after-label "#<number>"`.
 
 ## Getting the two reports
 
@@ -91,12 +80,10 @@ rev = "8d41e07c2a9f4b6e1d3c5a7f9e0b2d4c6a8f1e35"
 - `[[term]]` holds term IDs (`Late fee` is `late-fee`).
 - Entries apply in file order, so chains work (`A → B`, later `B → C`). A swap goes through a name neither test has: `A → tmp`, `B → A`, `tmp → B`.
 
-**`rev`** is the commit that made the rename. An entry without it applies to every comparison. An entry whose `rev` is the *before* commit or an ancestor of it is skipped, so a later test reusing the old ID isn't paired with it. So is one whose `rev` the *after* commit doesn't contain: that rename comes after the range. A `rev` that doesn't resolve, or a shallow clone, applies the entry with a warning.
-
-Write that commit's full SHA on the default branch (`git log -1 --format=%H <commit>`), since a short one can turn ambiguous. When you can't find the commit, write the *after* commit's, if it is on the default branch. Never write a pull request run's SHA: a squash merge drops a branch commit, and on GitHub it names a temporary merge commit. In the renaming pull request, leave `rev` out. The project's release checklist may fill it in later.
+**`rev`** is the commit that made the rename, as its full SHA on the default branch. An entry whose `rev` lies outside the compared range is skipped, so a later test reusing the old ID isn't paired with it; one without `rev` applies to every comparison. A `rev` that doesn't resolve, or a shallow clone, applies the entry with a warning. When you can't find the commit, write the *after* commit's, if it is on the default branch. Leave `rev` out in the pull request that renames, whose commits a squash merge drops, and fill it in at the release.
 
 ## Values that differ on every run
 
-A step, cell or attachment that shows as changed in every delta holds a per-run value, such as a timestamp, a generated ID or a default `str()` with a memory address. Fix it at its source, with a fixed clock, a seeded ID generator or a stable `__str__`. For an attachment holding a value the test can't control, replace the varying part with a fixed placeholder before attaching. Unchecking *Attachments* in the HTML's *Changed in* filter hides a scenario whose only changed part is attachments, but doesn't fix it.
+A scenario that shows as changed in every delta holds a per-run value, such as a timestamp, a generated ID or a default `str()` with a memory address, in a step, cell or attachment. The fixes are in the authoring skill's [scenarios.md](../pytest-given-authoring/references/scenarios.md), under "Attach content that is the same on every run". Unchecking *Attachments* in the HTML's *Changed in* filter doesn't fix it: it only hides a scenario whose sole changed part is attachments.
 
 *These files are installed by `pytest-given skills install` and overwritten on reinstall — don't edit them in place.*
