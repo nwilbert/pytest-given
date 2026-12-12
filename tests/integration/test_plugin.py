@@ -1436,6 +1436,39 @@ def test_class_scoped_fixture_records_for_each_consumer(pytester, tmp_path):
         assert s['steps'][0]['children'][0]['narration']['text'] == 'navigated to /'
 
 
+def test_module_scoped_fixture_attachment_reaches_every_case(pytester, tmp_path):
+    """Every case of a grouped scenario carries the wide fixture's step and
+    attachment, so the cases group without a divergence error or an
+    attachment column."""
+    pytester.makepyfile(
+        """
+        import pytest
+        from pytest_given import attach, scenario, given, then
+
+        @pytest.fixture(scope='module')
+        @given("a catalog")
+        def catalog():
+            with given("loaded from disk"):
+                attach("catalog", "3 items")
+            return 3
+
+        @scenario("Counts the catalog")
+        @pytest.mark.parametrize('n', [1, 2])
+        def test_count(catalog, n):
+            with then("it holds more items than n"):
+                assert catalog > n
+        """
+    )
+    json_path = tmp_path / 'report.json'
+    result = pytester.runpytest(f'--given-json={json_path}')
+    result.assert_outcomes(passed=2)
+    [grouped] = json.loads(json_path.read_text(encoding='utf-8'))['scenarios']
+    [loaded] = grouped['steps'][0]['children']
+    assert [att['label'] for att in loaded['attachments']] == ['catalog']
+    assert [c['kind'] for c in grouped['parameters']['columns']] == ['param']
+    assert len(grouped['parameters']['cases']) == 2
+
+
 @pytest.mark.parametrize('scope', ['function', 'module'])
 def test_step_fixture_with_unhashable_params_records_each_instance(
     pytester, tmp_path, scope

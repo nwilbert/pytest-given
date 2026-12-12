@@ -3,7 +3,6 @@
 ## Now
 
 - [ ] Fail the run on pytest-given's own errors when pytest swallows them, as Given.js does. Under `@pytest.mark.xfail`, an `attach()` with no open step raises `PytestGivenError`, which is reported as an expected failure, and the run stays green. A `pytest-rerunfailures` rerun that passes hides it the same way, and in a trial the rerun scenario was missing from the report too.
-- [ ] Drop the per-case columns spec's outdated note that only the first consumer records a module- or session-scoped fixture that attaches (`docs/specs/2026-08-14-parametrized-case-columns-design.md`, under the edge cases and the last of its out-of-scope items): since grafting, every case has the step and its attachment. Check that a test pins it.
 
 ## Next
 

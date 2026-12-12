@@ -548,9 +548,6 @@ tree order — so the table still reads inputs-first.
 - **Single-value parametrize.** Nothing to compare, so rules 1, 2, 4 and 5 cannot fire and no
   `derived` or `attachment` column is emitted — but rule 3 still checks that case's
   interpolations against its own parameter values.
-- **Module/session-scoped fixture that attaches.** Only the first consumer records the fixture
-  subtree, so later cases read as structure divergence: blank cells plus the existing lint
-  finding. Surfaced, not fixed — that belongs to the fixture-scope design.
 
 ## Markdown rendering
 
@@ -736,4 +733,3 @@ The project is pre-1.0, so these ride a minor bump rather than a major one.
   narration shape either.
 - Substituting a param-linked term pill on row hover.
 - Distinguishing `derived` from `param` columns visually.
-- Fixing session/module-scoped fixture attachment recording.
