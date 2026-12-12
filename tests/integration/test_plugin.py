@@ -301,8 +301,8 @@ _AUTHORING_MISTAKES = """
 
 
 @scenario(
-    t'A {pg["Scenario"].l} failing on a pytest-given refusal points at the '
-    t'test, not at pytest-given',
+    t"A {pg['Scenario'].l} failing on a pytest-given refusal points pytest's "
+    t'one-line traceback at the test, not at pytest-given',
     tags=['validation'],
 )
 def test_refusal_frame_points_at_the_test(pytester: pytest.Pytester) -> None:
@@ -846,7 +846,9 @@ def test_a_grouping_error_discards_the_previous_report(pytester, tmp_path):
     tags=['validation'],
 )
 def test_a_refusal_under_xfail_fails_the_run_and_writes_no_report(pytester, tmp_path):
-    with given(t'a {pg["Scenario"].l} marked xfail that attaches outside every step'):
+    with given(
+        t'a {pg["Scenario"].l} marked xfail that attaches outside every {pg["Step"].l}'
+    ):
         suite = """
             import pytest
             from pytest_given import attach, scenario
@@ -873,7 +875,7 @@ def test_a_refusal_under_xfail_fails_the_run_and_writes_no_report(pytester, tmp_
             [
                 '*pytest-given: report not written*',
                 'these tests raised a PytestGivenError*',
-                '*::test_early: *attach*',
+                '*::test_early: *no step is open*',
             ]
         )
 
@@ -4803,8 +4805,8 @@ def test_a_boolean_column_reads_as_phrases_in_the_step(pytester, tmp_path):
 
 
 @scenario(
-    t'A {pg["Boolean phrase"].l} over a value that is not a Boolean fails that '
-    t'{pg["Case"].l}, and no {pg["Report"].l} is written',
+    t'A t-string {pg["Boolean phrase"].l} over a value that is not a Boolean fails '
+    t'that {pg["Case"].l}, and no {pg["Report"].l} is written',
     tags=['spec/boolean-phrases', 'validation'],
 )
 def test_a_phrase_spec_on_a_non_boolean_value_fails_the_case(pytester, tmp_path):

@@ -310,7 +310,7 @@
 - **then** the error's frames hold the line that raised it
 - **then** the cause is reported apart, with the sentence leading on to the error
 
-## ✓ A «scenario» failing on a pytest-given refusal points at the test, not at pytest-given
+## ✓ A «scenario» failing on a pytest-given refusal points pytest's one-line traceback at the test, not at pytest-given
 `tests/integration/test_plugin.py::test_refusal_frame_points_at_the_test` · validation
 
 - **given** a suite that nests across phases and mistypes a term
@@ -469,7 +469,7 @@
 ## ✓ A pytest-given refusal fails the run and writes no «report», also where pytest counts the test as an expected failure
 `tests/integration/test_plugin.py::test_a_refusal_under_xfail_fails_the_run_and_writes_no_report` · validation
 
-- **given** a «scenario» marked xfail that attaches outside every step
+- **given** a «scenario» marked xfail that attaches outside every «step»
     - 📎 suite:
         ```
         import pytest
@@ -1406,7 +1406,7 @@
 - **then** the «step» shows both phrases
 - **then** the «parameter table» shows the Booleans
 
-## ✓ A «boolean phrase» over a value that is not a Boolean fails that «case», and no «report» is written
+## ✓ A t-string «boolean phrase» over a value that is not a Boolean fails that «case», and no «report» is written
 `tests/integration/test_plugin.py::test_a_phrase_spec_on_a_non_boolean_value_fails_the_case` · spec/boolean-phrases, validation
 
 - **given** a t-string «step» with phrases, and a «case» of `None`
