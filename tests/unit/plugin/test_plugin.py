@@ -320,10 +320,13 @@ def test_makereport_takes_only_pytests_strict_xpass_message_as_an_error(
     item = cast(pytest.Item, SimpleNamespace(nodeid='t::a', config=fake_config))
     hook = runtest.pytest_runtest_makereport(item, cast(Any, call))
     next(hook)
-    report = SimpleNamespace(skipped=False, failed=True, longrepr='Timeout >1.0s')
+    report = SimpleNamespace(
+        when='call', passed=False, skipped=False, failed=True, longrepr='Timeout >1.0s'
+    )
     with pytest.raises(StopIteration):
         hook.send(cast(pytest.TestReport, report))
-    recorded = fresh_collector.finish_scenario(status='failed')
+    [recorded] = fresh_collector.scenarios
+    assert recorded.status == 'failed'
     assert recorded.error is None
 
 

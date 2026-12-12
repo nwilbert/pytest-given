@@ -667,6 +667,28 @@
 - **then** pytest counts the test xfailed
 - **then** the «report» marks the «scenario» xfailed with its reason, its steps and the error that broke it
 
+## ✓ A rerun «scenario» is reported as its last attempt ran
+`tests/integration/test_plugin.py::test_a_rerun_scenario_is_reported_as_its_last_attempt`
+
+- **given** a «scenario» that fails its first attempt and passes the next
+    - 📎 suite:
+        ```
+        from pytest_given import scenario, given, then
+
+        attempts = []
+
+        @scenario("Flaky")
+        def test_flaky():
+            attempts.append(1)
+            with given(t"attempt {len(attempts)}"):
+                pass
+            with then("it passes on a rerun"):
+                assert len(attempts) > 1
+        ```
+- **when** the suite runs with pytest-rerunfailures and --given-json
+- **then** pytest counts one rerun and one pass
+- **then** the «report» shows the «scenario» passed, with the steps of its second attempt
+
 ## ✓ The «report» stores a definition as written, each «definition ref» a «term ref» part
 `tests/integration/test_plugin.py::test_the_report_stores_a_definition_as_written_with_its_refs_as_parts` · spec/definition-refs
 

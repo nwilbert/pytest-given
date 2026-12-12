@@ -23,6 +23,7 @@ form `## [x.y.z] - YYYY-MM-DD`.
 - `pytest-given delta` renders a report whose timestamp Python cannot read, as `pytest-given report` does, instead of stopping with a traceback.
 - The navigating skill says that `pytest-given report` refuses a report of another schema version, not of another pytest-given version.
 - `pytest-given citations check` no longer reports the `⚠️` of a citation of an errored scenario, or of a summary counting one, as stale right after `citations update` wrote it.
+- A scenario run under pytest-rerunfailures is in the report again, as its last attempt ran.
 
 ## [0.7.1] - 2026-12-05
 

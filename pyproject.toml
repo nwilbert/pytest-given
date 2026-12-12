@@ -60,10 +60,11 @@ lint = ["ruff>=0.15.13"]
 nox = ["nox>=2026.4.10"]
 typecheck = ["mypy>=2.1.0", { include-group = "nox" }]
 coverage = ["coverage>=7.14.0"]
-# The suite's own: nox runs it on xdist workers, and the xdist tests run inner
-# pytester runs with `-n`.
+# The suite's own: nox runs it on xdist workers, the xdist tests run inner
+# pytester runs with `-n`, and the rerun tests run them with `--reruns`.
 test = [
     "jsonschema>=4.26.0",
+    "pytest-rerunfailures>=16.7",
     "pytest-xdist>=3.8.0",
 ]
 audit = ["pip-audit>=2.10.0"]

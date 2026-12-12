@@ -247,7 +247,7 @@ def test_unannotated():
 
 
 def test_teardown_clears_the_active_collector_after_an_annotated_scenario(pytester):
-    """By teardown the call-phase logreport has run `finish_scenario`, so a
+    """By teardown the call report has finished the scenario, so a
     guard keyed on `active_scenario_id` would clear the ContextVar only for an
     unannotated test.
 

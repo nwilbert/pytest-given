@@ -8,7 +8,6 @@ from _pytest._code.code import ExceptionChainRepr
 
 from ..capture import (
     Collector,
-    get_active_collector,
     is_internal_path,
     item_source,
     parse_short_repr,
@@ -108,8 +107,8 @@ def _capture_param_spec(item: pytest.Item, node_id: NodeId, *, group: bool) -> N
 def pytest_runtest_teardown(item: pytest.Item) -> None:
     """Undo what `pytest_runtest_setup` published for this item.
 
-    Keyed on `published_for`, not on `active_scenario_id`: the call-phase
-    logreport has already run `finish_scenario`, so that is None here, and a
+    Keyed on `published_for`, not on `active_scenario_id`: the call report
+    has already finished the scenario, so that is None here, and a
     guard reading it would leave the finished session reachable from the
     process-global ContextVar. `trylast` puts this after the finalizers, which
     still need the collector.
@@ -126,7 +125,8 @@ def pytest_runtest_teardown(item: pytest.Item) -> None:
 def pytest_runtest_makereport(
     item: pytest.Item, call: pytest.CallInfo[None]
 ) -> Generator[None, pytest.TestReport, pytest.TestReport]:
-    """Put the error behind a failing phase on the scenario.
+    """Put the error behind a failing phase on the scenario, and finish the
+    scenario on its terminal report.
 
     A wrapper, `tryfirst` so it wraps `_pytest/skipping.py`'s: the error is
     captured before pytest renders its own longrepr, so the frame filter speeds
@@ -134,9 +134,9 @@ def pytest_runtest_makereport(
     only then is an error under an xfail mark an expected failure.
 
     Setup and call fail the *active* scenario. By teardown the call report has
-    already run `finish_scenario`, so the finished scenario with that node ID
-    is amended instead. `pytest_runtest_logreport` cannot do it, as
-    `pytest_runtest_teardown` has unpublished the collector by then.
+    already finished it, so the finished scenario with that node ID is amended
+    instead. Not `pytest_runtest_logreport`: pytest-rerunfailures logs an
+    item's reports only after its teardown has run.
     """
     collector = session_collector(item.config)
     node_id = NodeId(item.nodeid)
@@ -162,7 +162,38 @@ def pytest_runtest_makereport(
     ):
         # A strict xpass: pytest fails a test that raised nothing, with a message.
         collector.fail(node_id, ErrorInfo(message=report.longrepr))
+    if collector.active_scenario_id == node_id:
+        _finish_on_terminal_report(collector, report, wasxfail)
     return report
+
+
+def _finish_on_terminal_report(
+    collector: Collector, report: pytest.TestReport, wasxfail: str | None
+) -> None:
+    """Three reports are terminal: a setup-time skip (@pytest.mark.skip), a
+    failed setup with no call report to follow (a fixture exception), and the
+    call report. Each must finish the scenario, or it is orphaned — dropped
+    from the report, and still not 'idle', so a later unannotated test's
+    `with given(...)` would push into it."""
+    setup_skip = report.when == 'setup' and report.skipped
+    setup_fail = report.when == 'setup' and report.failed
+    if report.when != 'call' and not setup_skip and not setup_fail:
+        return
+    if report.skipped and wasxfail is not None:
+        collector.finish_scenario(status='xfailed', reason=_xfail_reason(wasxfail))
+        return
+    # pytest reports a setup exception as a failed setup phase: an error.
+    status: Status = (
+        'error'
+        if setup_fail
+        else 'passed'
+        if report.passed
+        else 'failed'
+        if report.failed
+        else 'skipped'
+    )
+    skip_reason = _extract_skip_reason(report.longrepr) if status == 'skipped' else None
+    collector.finish_scenario(status=status, reason=skip_reason)
 
 
 def _capture_error(item: pytest.Item, call: pytest.CallInfo[None]) -> ErrorInfo | None:
@@ -203,43 +234,6 @@ def _cause(traceback: str, connector: str | None, *, all_frames: bool) -> ErrorC
     if not all_frames:
         frames = [frame for frame in frames if not frame.is_internal] or frames
     return ErrorCause(frames=frames, error_tail=error_tail, connector=connector)
-
-
-@pytest.hookimpl(trylast=True)
-def pytest_runtest_logreport(report: pytest.TestReport) -> None:
-    # This hook's spec carries no config or item, so the session's stash is
-    # unreachable here; the active collector stands in. It is set for a tracked
-    # scenario's whole runtest protocol, and every terminal report handled
-    # below arrives before pytest_runtest_teardown clears it.
-    node_id = NodeId(report.nodeid)
-    collector = get_active_collector()
-    if collector is None or collector.active_scenario_id != node_id:
-        return
-    # Three terminal cases: a setup-time skip (@pytest.mark.skip), a failed
-    # setup report with no call report at all (a fixture exception), and the
-    # call report. All three must reach finish_scenario, or _current_scenario is
-    # orphaned — silently dropped from the report, and still not 'idle', so a
-    # later unannotated test's `with given(...)` would push into it.
-    setup_skip = report.when == 'setup' and report.skipped
-    setup_fail = report.when == 'setup' and report.failed
-    if report.when != 'call' and not setup_skip and not setup_fail:
-        return
-    wasxfail = _wasxfail(report)
-    if report.skipped and wasxfail is not None:
-        collector.finish_scenario(status='xfailed', reason=_xfail_reason(wasxfail))
-        return
-    # pytest reports a setup exception as a failed setup phase: an error.
-    status: Status = (
-        'error'
-        if setup_fail
-        else 'passed'
-        if report.passed
-        else 'failed'
-        if report.failed
-        else 'skipped'
-    )
-    skip_reason = _extract_skip_reason(report.longrepr) if status == 'skipped' else None
-    collector.finish_scenario(status=status, reason=skip_reason)
 
 
 def _filter_internal_frames(excinfo: pytest.ExceptionInfo[BaseException]) -> None:

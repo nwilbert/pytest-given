@@ -210,11 +210,7 @@ class Collector:
 
     def begin_timing(self) -> None:
         """Start the active scenario's clock, once fixture setup is done, so
-        the duration is the scenario's own.
-
-        Kept on the collector because the hook that closes a scenario is handed
-        neither a config nor an item.
-        """
+        the duration is the scenario's own."""
         self._started_at = time.monotonic()
 
     def finish_scenario(
@@ -300,7 +296,8 @@ class Collector:
         attachments are preserved.
         """
         # Grafting runs from the setup hook of an annotated item, which opened
-        # the scenario before fixtures ran; nothing closes it until logreport.
+        # the scenario before fixtures ran; nothing closes it before the setup
+        # report.
         assert self._current_scenario is not None
         grafted = copy.deepcopy(root)
         if annotation is not None:

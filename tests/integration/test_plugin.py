@@ -2283,6 +2283,93 @@ def test_parametrized_group_with_one_xfailed_row_is_xfailed(pytester, tmp_path):
     ]
 
 
+# --- Reruns ---
+
+
+@scenario(t'A rerun {pg["Scenario"].l} is reported as its last attempt ran')
+def test_a_rerun_scenario_is_reported_as_its_last_attempt(pytester, tmp_path):
+    with given(
+        t'a {pg["Scenario"].l} that fails its first attempt and passes the next'
+    ):
+        suite = """
+            from pytest_given import scenario, given, then
+
+            attempts = []
+
+            @scenario("Flaky")
+            def test_flaky():
+                attempts.append(1)
+                with given(t"attempt {len(attempts)}"):
+                    pass
+                with then("it passes on a rerun"):
+                    assert len(attempts) > 1
+            """
+        pytester.makepyfile(suite)
+        attach('suite', textwrap.dedent(suite).strip())
+        json_path = tmp_path / 'report.json'
+    with when('the suite runs with pytest-rerunfailures and --given-json'):
+        result = pytester.runpytest('--reruns=1', f'--given-json={json_path}')
+    with then('pytest counts one rerun and one pass'):
+        assert result.parseoutcomes() == {'passed': 1, 'rerun': 1}
+    with then(
+        t'the {pg["Report"].l} shows the {pg["Scenario"].l} passed, with the steps '
+        t'of its second attempt'
+    ):
+        [s] = json.loads(json_path.read_text(encoding='utf-8'))['scenarios']
+        assert s['status'] == 'passed'
+        assert s['error'] is None
+        assert s['steps'][0]['narration']['text'] == 'attempt 2'
+
+
+@pytest.mark.parametrize(
+    ('body', 'outcomes', 'status'),
+    [
+        (
+            """
+            @scenario("X")
+            def test_x():
+                with then("ok"):
+                    pass
+            """,
+            {'passed': 1},
+            'passed',
+        ),
+        (
+            """
+            @scenario("X")
+            def test_x():
+                with then("it fails"):
+                    assert False
+            """,
+            {'failed': 1, 'rerun': 1},
+            'failed',
+        ),
+        (
+            """
+            @pytest.fixture
+            def broken():
+                raise RuntimeError("setup boom")
+
+            @scenario("X")
+            def test_x(broken):
+                pass
+            """,
+            {'errors': 1, 'rerun': 1},
+            'error',
+        ),
+    ],
+    ids=['first-attempt-passes', 'every-attempt-fails', 'setup-errors'],
+)
+def test_a_scenario_under_reruns_is_reported(
+    pytester, tmp_path, body, outcomes, status
+):
+    """pytest-rerunfailures logs every report only after teardown, also for an
+    attempt it does not rerun."""
+    result, s = _run_one_scenario(pytester, tmp_path, body, '--reruns=1')
+    assert result.parseoutcomes() == outcomes
+    assert s['status'] == status
+
+
 # --- Helper-function step decorators ---
 
 
