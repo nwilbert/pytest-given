@@ -1338,6 +1338,7 @@
 <h2 id="unreleased"><a href="https://github.com/nwilbert/pytest-given/compare/v0.7.1...HEAD">Unreleased</a><a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
+<li><strong>Breaking.</strong> A test that raises <code>PytestGivenError</code> fails the run and no report is written, also when pytest counts the test as an expected failure or a rerun passes. The terminal summary lists each such test with its message: fix what the message names.</li>
 <li>The navigating, citing and delta skills are shorter, leaving out what the JSON Schema, a command's output or another skill says.</li>
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
@@ -1346,6 +1347,7 @@
 <li><code>pytest-given delta</code> renders a report whose timestamp Python cannot read, as <code>pytest-given report</code> does, instead of stopping with a traceback.</li>
 <li>The navigating skill says that <code>pytest-given report</code> refuses a report of another schema version, not of another pytest-given version.</li>
 <li><code>pytest-given citations check</code> no longer reports the <code>⚠️</code> of a citation of an errored scenario, or of a summary counting one, as stale right after <code>citations update</code> wrote it.</li>
+<li>A scenario run under pytest-rerunfailures is in the report again, as its last attempt ran.</li>
 </ul>
 <h2 id="071-2026-12-05"><a href="https://github.com/nwilbert/pytest-given/compare/v0.7.0...v0.7.1">0.7.1</a> - 2026-12-05<a class="headerlink" href="#071-2026-12-05" title="Permanent link">&para;</a></h2>
 <p>The <a href="https://nwilbert.github.io/pytest-given/latest/deltas/0.7.1.html">self-report delta</a> lists the scenarios and glossary terms this release added, removed or changed.</p>
