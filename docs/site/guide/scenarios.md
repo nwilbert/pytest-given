@@ -159,6 +159,8 @@ The body runs as the `when` step. The `then` step is recorded after the body fin
 
 A scenario whose fixture raises in setup or teardown gets the status `error` (⚠): the test reached no verdict on the behavior it checks. A failure in the test body stays `failed`, even when a teardown raises after it. A retried test, as with pytest-rerunfailures, reports its last attempt.
 
+A test that raises `PytestGivenError` fails the run, and pytest-given writes no report. The terminal summary lists each such test with the error message instead. This holds even when pytest counts the test as an expected failure, or a rerun of it passes.
+
 ## Expected failures
 
 A scenario that fails as expected gets the status `xfailed`. That covers `@pytest.mark.xfail`, a `pytest.param(..., marks=pytest.mark.xfail)` row of a parametrized test, and `pytest.xfail()` in the body. The report keeps its steps up to where it broke, the error that broke it and the reason, and does not count it as failing.

@@ -1,5 +1,6 @@
 import json
 import platform
+import re
 import textwrap
 from importlib.metadata import version
 from pathlib import Path
@@ -304,21 +305,22 @@ _AUTHORING_MISTAKES = """
     t'test, not at pytest-given',
     tags=['validation'],
 )
-def test_refusal_frame_points_at_the_test(
-    pytester: pytest.Pytester, tmp_path: Path
-) -> None:
+def test_refusal_frame_points_at_the_test(pytester: pytest.Pytester) -> None:
     with given('a suite that nests across phases and mistypes a term'):
         pytester.makepyfile(_AUTHORING_MISTAKES)
         attach('suite', _AUTHORING_MISTAKES)
-    with when('the suite runs with --given-json'):
-        json_path = tmp_path / 'report.json'
-        result = pytester.runpytest(f'--given-json={json_path}')
-        scenarios = json.loads(json_path.read_text(encoding='utf-8'))['scenarios']
+    with when("the suite runs with pytest's one-line tracebacks"):
+        result = pytester.runpytest('--tb=line')
     with then('both scenarios fail'):
-        result.assert_outcomes(failed=2)
-    with then('each failure ends on its own test function'):
-        innermost = [scenario['error']['frames'][-1] for scenario in scenarios]
-        assert [frame['func'] for frame in innermost] == ['test_nest', 'test_lookup']
+        result.assert_outcomes(failed=2, errors=1)
+    with then("each failure's line is in the test module"):
+        crash_lines = [
+            line
+            for line in result.stdout.lines
+            if re.search(r'test_refusal_frame_points_at_the_test\.py:\d+: ', line)
+        ]
+        assert any('Cannot nest' in line for line in crash_lines)
+        assert any('Gust' in line for line in crash_lines)
 
 
 _CLASS_ABOVE_FUNCTION = """
@@ -491,8 +493,9 @@ def test_attach_outside_a_step_fails_the_test(pytester, tmp_path):
     )
     json_path = tmp_path / 'report.json'
     result = pytester.runpytest(f'--given-json={json_path}')
-    result.assert_outcomes(failed=1)
+    result.assert_outcomes(failed=1, errors=1)
     result.stdout.fnmatch_lines(['*no step is open*'])
+    assert not json_path.exists()
 
 
 # --- Step fixtures grafted into the scenario ---
@@ -835,6 +838,90 @@ def test_a_grouping_error_discards_the_previous_report(pytester, tmp_path):
     with then('the stale files are gone rather than left reading as current'):
         assert not json_path.exists()
         assert not html_path.exists()
+
+
+@scenario(
+    t'A pytest-given refusal fails the run and writes no {pg["Report"].l}, also '
+    t'where pytest counts the test as an expected failure',
+    tags=['validation'],
+)
+def test_a_refusal_under_xfail_fails_the_run_and_writes_no_report(pytester, tmp_path):
+    with given(t'a {pg["Scenario"].l} marked xfail that attaches outside every step'):
+        suite = """
+            import pytest
+            from pytest_given import attach, scenario
+
+            @scenario("Attaches too early")
+            @pytest.mark.xfail(reason="planned")
+            def test_early():
+                attach("log", "too early")
+            """
+        pytester.makepyfile(suite)
+        attach('suite', textwrap.dedent(suite).strip())
+        json_path = tmp_path / 'report.json'
+    with when('the suite runs with --given-json'):
+        result = pytester.runpytest(f'--given-json={json_path}')
+    with then('pytest counts the test xfailed, and the run fails all the same'):
+        result.assert_outcomes(xfailed=1, errors=1)
+        assert result.ret == pytest.ExitCode.TESTS_FAILED
+    with then(
+        t'no {pg["Report"].l} is written, and the summary names the test and '
+        t'what pytest-given refused'
+    ):
+        assert not json_path.exists()
+        result.stdout.fnmatch_lines(
+            [
+                '*pytest-given: report not written*',
+                'these tests raised a PytestGivenError*',
+                '*::test_early: *attach*',
+            ]
+        )
+
+
+def test_a_refusal_hidden_by_a_passing_rerun_fails_the_run(pytester, tmp_path):
+    """Every attempt that refuses is kept: the last attempt alone passed, and
+    the report would show a scenario recorded without the attachment."""
+    pytester.makepyfile(
+        """
+        from pytest_given import attach, scenario, then
+
+        attempts = []
+
+        @scenario("Flaky")
+        def test_flaky():
+            attempts.append(1)
+            if len(attempts) < 3:
+                attach("log", "too early")
+            with then("ok"):
+                pass
+        """
+    )
+    json_path = tmp_path / 'report.json'
+    result = pytester.runpytest('--reruns=2', f'--given-json={json_path}')
+    assert result.parseoutcomes() == {'passed': 1, 'rerun': 2, 'errors': 1}
+    assert not json_path.exists()
+    output = result.stdout.str()
+    assert output.count('::test_flaky: ') == 1
+
+
+def test_a_refusal_in_a_plain_test_fails_a_run_with_no_sink(pytester):
+    """pytest-given's own error is a mistake in using it wherever it is raised,
+    so a test without @scenario counts too."""
+    pytester.makepyfile(
+        """
+        import pytest
+        from pytest_given import Template
+
+        @pytest.mark.xfail
+        def test_plain():
+            Template("{cup.size}")
+        """
+    )
+    result = pytester.runpytest()
+    assert result.ret == pytest.ExitCode.TESTS_FAILED
+    result.stdout.fnmatch_lines(
+        ['*pytest-given: scenario refused*', '*::test_plain: *']
+    )
 
 
 def test_two_test_files_sharing_a_basename_render_fine(pytester, tmp_path):
@@ -1301,7 +1388,7 @@ def test_step_fixture_teardown_refuses_steps_and_attachments(pytester, late):
     with when('the suite runs'):
         result = pytester.runpytest()
     with then('the test passes but its teardown errors with a PytestGivenError'):
-        result.assert_outcomes(passed=1, errors=1)
+        result.assert_outcomes(passed=1, errors=2)
         result.stdout.fnmatch_lines(['*PytestGivenError*'])
 
 
@@ -3740,7 +3827,7 @@ def test_annotated_when_on_param_fails_scenario(pytester, tmp_path):
         """
     )
     result = pytester.runpytest()
-    result.assert_outcomes(errors=1)
+    result.assert_outcomes(errors=2)
     result.stdout.fnmatch_lines(['*only given*'])
 
 
@@ -3760,7 +3847,7 @@ def test_annotated_given_tstring_on_param_fails_scenario(pytester, tmp_path):
         """
     )
     result = pytester.runpytest()
-    result.assert_outcomes(errors=1)
+    result.assert_outcomes(errors=2)
     result.stdout.fnmatch_lines(['*t-string*'])
 
 
@@ -3797,12 +3884,12 @@ def test_a_template_given_annotation_without_parametrize_fails_the_scenario(
     with when(t'the suite runs with an HTML {pg["Report"].l}'):
         result = pytester.runpytest('--given-html=report.html')
     with then('the scenario errors, naming the parameter and the fix'):
-        result.assert_outcomes(errors=1)
+        result.assert_outcomes(errors=2)
         result.stdout.fnmatch_lines(
             ["*annotation on parameter 'room'*needs @pytest.mark.parametrize*"]
         )
-    with then(t'the HTML {pg["Report"].l} is still written'):
-        assert (pytester.path / 'report.html').is_file()
+    with then(t'no HTML {pg["Report"].l} is written'):
+        assert not (pytester.path / 'report.html').exists()
 
 
 _ANNOTATED_TEMPLATE_SUITE = """
@@ -3858,7 +3945,7 @@ def test_a_template_given_annotation_needs_a_bare_parametrize_column(
     with when('the suite runs'):
         result = pytester.runpytest()
     with then(t'the scenario errors, saying {error}'):
-        assert result.parseoutcomes().get('errors', 0) == 1
+        result.assert_outcomes(errors=2)
         assert error in result.stdout.str()
 
 
@@ -4717,7 +4804,7 @@ def test_a_boolean_column_reads_as_phrases_in_the_step(pytester, tmp_path):
 
 @scenario(
     t'A {pg["Boolean phrase"].l} over a value that is not a Boolean fails that '
-    t'{pg["Case"].l}, and the {pg["Report"].l} is still written',
+    t'{pg["Case"].l}, and no {pg["Report"].l} is written',
     tags=['spec/boolean-phrases', 'validation'],
 )
 def test_a_phrase_spec_on_a_non_boolean_value_fails_the_case(pytester, tmp_path):
@@ -4740,13 +4827,13 @@ def test_a_phrase_spec_on_a_non_boolean_value_fails_the_case(pytester, tmp_path)
     with when('the suite runs with --given-md'):
         result = pytester.runpytest(f'--given-md={md_path}')
     with then(t'that {pg["Case"].l} fails and the other passes'):
-        result.assert_outcomes(passed=1, failed=1)
+        result.assert_outcomes(passed=1, failed=1, errors=1)
     with then('the failure names the spec and the type of the value'):
         output = result.stdout.str()
         assert "phrase spec 'pins it|does not pin it'" in output
         assert 'NoneType' in output
-    with then(t'the {pg["Report"].l} is written, with the value in that row'):
-        assert '| None |' in md_path.read_text(encoding='utf-8')
+    with then(t'no {pg["Report"].l} is written'):
+        assert not md_path.exists()
 
 
 def test_a_non_boolean_row_that_skips_before_narrating_leaves_the_report_written(

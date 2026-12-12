@@ -15,6 +15,7 @@ form `## [x.y.z] - YYYY-MM-DD`.
 
 ### Changed
 
+- **Breaking.** A test that raises `PytestGivenError` fails the run and no report is written, also when pytest counts the test as an expected failure or a rerun passes. The terminal summary lists each such test with its message: fix what the message names.
 - The navigating, citing and delta skills are shorter, leaving out what the JSON Schema, a command's output or another skill says.
 
 ### Fixed

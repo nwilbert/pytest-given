@@ -113,9 +113,10 @@ passed case, a slot with a phrase spec must carry no conversion and its raw para
 `bool`. The error names the placeholder, the test, the case and the location, as the other rules'
 errors do.
 
-In a grouped scenario, a row that did not pass never fails the run. A `[True, False, None]` column whose `None` case fails
-at its t-string step, or skips before it narrates anything, shows `None` in that row, and the rest
-of the report is written. Under `group_parametrized=False` each case is a scenario of its own,
+In a grouped scenario, a row that did not pass never fails the grouping. A `[True, False, None]`
+column whose `None` case skips before it narrates anything shows `None` in that row, and the rest
+of the report is written. A `None` case that fails at its t-string step raises `PytestGivenError`,
+which fails the run and withholds the report, as every `PytestGivenError` a test raises does. Under `group_parametrized=False` each case is a scenario of its own,
 whose title and labels have to render, so rule 7 holds every case to it.
 
 Rule 3's `_reformat` counts this refusal as evidence of a rebinding, as it does `ValueError` and

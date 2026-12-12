@@ -22,6 +22,7 @@ Setup (installation, report flags, source links, lint configuration) is in the p
   - **As a given annotation**, via `Annotated` on a test parameter, with `given` only: `def test(text: Annotated[str, given(Template('the name {text}'))])` shows a fixture or parametrize value as a `given` step. Only a plain string or a `Template` works here; a t-string is rejected. On a step fixture, the annotation's `pins=` replaces the pins of the fixture's own label, and `pins=[]` clears them.
 - **`when_then(when_text, then_text)`** is one `with` block that records a `when` around the body and a sibling `then`. The `then` is recorded once the body exits cleanly. Combine it with a nested `pytest.raises(...)` for scenarios that expect a raise. If the body raises an uncaught error, the `then` is skipped.
 - **`attach(label, content)`** attaches data to the current step. A step must be open: calling it from the test body outside every `given`, `when` and `then` raises an error. `label` must be a plain `str`; a t-string or `Template` raises. Strings are stored as they are, and other types are serialized to JSON.
+- **`PytestGivenError`** marks a mistake in using pytest-given. A test that raises it fails the run and no report is written, even under `xfail` or when a rerun passes.
 
 ## Step text forms
 

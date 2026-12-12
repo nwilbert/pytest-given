@@ -83,6 +83,10 @@ class SessionState:
     )
     collection_order: dict[NodeId, int] = field(default_factory=dict)
     glossaries: dict[Glossary, SourceLocation | None] = field(default_factory=dict)
+    # Each test phase that raised a PytestGivenError, as `<node ID>: <message>`,
+    # kept whatever pytest made of the phase: an xfail or a rerun that passes
+    # hides it from pytest's count.
+    refusals: list[str] = field(default_factory=list)
     # The main process of a pytest-xdist run: each worker that came up, by id,
     # with its output, or None until it sends one.
     workers: dict[str, WorkerOutput | None] = field(default_factory=dict)

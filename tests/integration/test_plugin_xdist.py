@@ -332,11 +332,39 @@ def test_a_worker_sends_its_refusal(pytester):
     assert output['refusal']
 
 
-def test_a_worker_with_no_report_and_no_lint_sends_nothing(pytester):
-    pytester.makepyfile(_SUITE)
+@pytest.mark.parametrize('suite', [_SUITE, _REFUSED], ids=['passing', 'grouping'])
+def test_a_worker_with_no_report_and_no_lint_sends_nothing(pytester, suite):
+    """Not even a grouping refusal: with `--dist` left alone, the worker may
+    hold only some of a scenario's cases."""
+    pytester.makepyfile(suite)
     worker = _AsWorker()
     pytester.runpytest('--no-given-lint', plugins=[worker])
     assert 'pytest_given' not in worker.workeroutput
+
+
+_TEST_REFUSAL = """
+    import pytest
+    from pytest_given import attach, scenario
+
+    @scenario('Attaches too early')
+    @pytest.mark.xfail
+    def test_early():
+        attach('log', 'too early')
+"""
+
+
+def test_a_test_refusal_under_xdist_fails_a_run_with_no_report(pytester):
+    pytester.makepyfile(_TEST_REFUSAL)
+    worker = _AsWorker()
+    pytester.runpytest('--no-given-lint', plugins=[worker])
+    output = worker.workeroutput['pytest_given']
+    assert output['capture'] is None
+    assert '::test_early: ' in output['refusal']
+    distributed = pytester.runpytest(
+        '--no-given-lint', plugins=[_AsController(_Worker('gw0', output=output))]
+    )
+    assert distributed.ret == pytest.ExitCode.TESTS_FAILED
+    distributed.stdout.fnmatch_lines(['*pytest-given: scenario refused*'])
 
 
 @dataclass(frozen=True)

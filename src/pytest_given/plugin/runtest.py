@@ -14,7 +14,7 @@ from ..capture import (
     set_active_collector,
 )
 from ..grouping import ParamSpec, snapshot_param_value
-from ..model import ErrorCause, ErrorInfo, NodeId, Status
+from ..model import ErrorCause, ErrorInfo, NodeId, PytestGivenError, Status
 from .case_ids import is_custom_id
 from .fixtures import graft_fixture_recordings
 from .node_ids import base_id, case_identity_of
@@ -121,6 +121,16 @@ def pytest_runtest_teardown(item: pytest.Item) -> None:
     set_active_collector(None)
 
 
+def raise_test_refusals(config: pytest.Config) -> None:
+    if refusals := session_state(config).refusals:
+        raise PytestGivenError(
+            'these tests raised a PytestGivenError, which fails the run even '
+            'where pytest counted the test as passed or as an expected failure:\n'
+            # A rerun repeats its attempt's refusal.
+            + '\n'.join(dict.fromkeys(refusals))
+        )
+
+
 @pytest.hookimpl(wrapper=True, tryfirst=True)
 def pytest_runtest_makereport(
     item: pytest.Item, call: pytest.CallInfo[None]
@@ -140,6 +150,8 @@ def pytest_runtest_makereport(
     """
     collector = session_collector(item.config)
     node_id = NodeId(item.nodeid)
+    if call.excinfo is not None and call.excinfo.errisinstance(PytestGivenError):
+        session_state(item.config).refusals.append(f'{node_id}: {call.excinfo.value}')
     # Before any traceback work: `getrepr` is the expensive per-frame scan, and
     # an item this plugin recorded nothing for — an undecorated test in a suite
     # that merely installs pytest-given — would otherwise pay it on every error

@@ -16,6 +16,7 @@ import pytest
 
 from ..model import PytestGivenError
 from .capture_document import session_capture_from_dict, session_capture_to_dict
+from .runtest import raise_test_refusals
 from .session_capture import SessionCapture, merge_captures
 from .state import WorkerOutput, given_config, session_state
 
@@ -40,11 +41,17 @@ def is_xdist_controller(config: pytest.Config) -> bool:
 
 
 def ship_capture(config: pytest.Config, capture: Callable[[], SessionCapture]) -> None:
-    """Leave the capture, or the message grouping refused with, in
-    `workeroutput`, which xdist sends the main process after session finish."""
-    if not given_config(config).writes_or_lints:
-        return
+    """Leave the capture, or the message the capture was refused with, in
+    `workeroutput`, which xdist sends the main process after session finish.
+
+    A run with no sink or lint needs no capture, and leaves `--dist` alone, so
+    a worker may hold only some of a scenario's cases: it sends only its tests'
+    refusals, without grouping.
+    """
     try:
+        if not given_config(config).writes_or_lints:
+            raise_test_refusals(config)
+            return
         output = WorkerOutput(
             capture=json.dumps(session_capture_to_dict(capture())), refusal=None
         )
@@ -67,11 +74,11 @@ def pytest_testnodedown(node: _WorkerNode, error: object | None) -> None:
     """A worker that finished goes down with its output. One that crashed goes
     down with an `error` and keeps the None it came up with: xdist may restart
     it under a new id, but what it had run is gone. A worker hit by Ctrl-C goes
-    down twice, with its output and then with an error, and keeps the output."""
-    config = node.config
+    down twice, with its output and then with an error, and keeps the output.
+    On a run with no sink or lint, a worker sends output only to refuse."""
     output = getattr(node, 'workeroutput', {}).get(_OUTPUT_KEY)
-    if given_config(config).writes_or_lints and error is None and output is not None:
-        session_state(config).workers[_worker_id(node)] = output
+    if error is None and output is not None:
+        session_state(node.config).workers[_worker_id(node)] = output
 
 
 def interrupted_before_capture(session: pytest.Session) -> str | None:

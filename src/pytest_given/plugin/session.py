@@ -42,6 +42,7 @@ from ..model import (
 from ..report import emit_sinks, sink_failure, write_console_as_utf8
 from .node_ids import with_slugs
 from .order import collected_as, in_report_order
+from .runtest import raise_test_refusals
 from .session_capture import SessionCapture
 from .state import (
     capture_bootstrapped,
@@ -221,6 +222,7 @@ def _local_capture(session: pytest.Session) -> SessionCapture:
     before a report is built. Grouping and the glossary passes run on every
     run, since each refuses its own authoring forms."""
     config = session.config
+    raise_test_refusals(config)
     scenarios = group_parametrized(
         session_collector(config).scenarios, session_state(config).param_info
     )

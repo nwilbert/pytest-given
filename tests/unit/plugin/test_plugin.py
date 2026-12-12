@@ -297,7 +297,9 @@ def test_makereport_ignores_a_failure_outside_the_active_scenario(
     the node ID it is reporting on.
     """
     fresh_collector.start_scenario(NodeId('t::a'), 'a', ['mod'], [])
-    call = SimpleNamespace(when='call', excinfo=SimpleNamespace())
+    call = SimpleNamespace(
+        when='call', excinfo=SimpleNamespace(errisinstance=lambda _: False)
+    )
     item = cast(pytest.Item, SimpleNamespace(nodeid='t::b', config=fake_config))
     hook = runtest.pytest_runtest_makereport(item, cast(Any, call))
     next(hook)

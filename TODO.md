@@ -2,7 +2,6 @@
 
 ## Now
 
-- [ ] Fail the run on pytest-given's own errors when pytest swallows them, as Given.js does. Under `@pytest.mark.xfail`, an `attach()` with no open step raises `PytestGivenError`, which is reported as an expected failure, and the run stays green. A `pytest-rerunfailures` rerun that passes hides it the same way, and in a trial the rerun scenario was missing from the report too.
 
 ## Next
 

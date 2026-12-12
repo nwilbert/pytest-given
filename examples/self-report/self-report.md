@@ -333,9 +333,9 @@
                 with given('a guest'):
                     g['Gust']
         ```
-- **when** the suite runs with --given-json
+- **when** the suite runs with pytest's one-line tracebacks
 - **then** both scenarios fail
-- **then** each failure ends on its own test function
+- **then** each failure's line is in the test module
 
 ## ✓ The «report» lists «scenario»s by file, then by line, whatever order pytest ran them in
 `tests/integration/test_plugin.py::test_the_report_lists_scenarios_by_file_and_line` · spec/xdist-reports
@@ -465,6 +465,24 @@
 - **when** the suite runs with those output flags
 - **then** the run says no report was written, naming the file
 - **then** the stale files are gone rather than left reading as current
+
+## ✓ A pytest-given refusal fails the run and writes no «report», also where pytest counts the test as an expected failure
+`tests/integration/test_plugin.py::test_a_refusal_under_xfail_fails_the_run_and_writes_no_report` · validation
+
+- **given** a «scenario» marked xfail that attaches outside every step
+    - 📎 suite:
+        ```
+        import pytest
+        from pytest_given import attach, scenario
+
+        @scenario("Attaches too early")
+        @pytest.mark.xfail(reason="planned")
+        def test_early():
+            attach("log", "too early")
+        ```
+- **when** the suite runs with --given-json
+- **then** pytest counts the test xfailed, and the run fails all the same
+- **then** no «report» is written, and the summary names the test and what pytest-given refused
 
 ## ✓ A «source link» value that cannot work stops the run before it collects · 2 cases
 `tests/integration/test_plugin.py::test_a_source_link_that_cannot_work_fails_before_the_suite_runs` · validation
@@ -1091,7 +1109,7 @@
         ```
 - **when** the suite runs with an HTML «report»
 - **then** the scenario errors, naming the parameter and the fix
-- **then** the HTML «report» is still written
+- **then** no HTML «report» is written
 
 ## ✓ A `Template` «given annotation» may only hold a bare parametrize column · 2 cases
 `tests/integration/test_plugin.py::test_a_template_given_annotation_needs_a_bare_parametrize_column` · parametrization, validation
@@ -1388,7 +1406,7 @@
 - **then** the «step» shows both phrases
 - **then** the «parameter table» shows the Booleans
 
-## ✓ A «boolean phrase» over a value that is not a Boolean fails that «case», and the «report» is still written
+## ✓ A «boolean phrase» over a value that is not a Boolean fails that «case», and no «report» is written
 `tests/integration/test_plugin.py::test_a_phrase_spec_on_a_non_boolean_value_fails_the_case` · spec/boolean-phrases, validation
 
 - **given** a t-string «step» with phrases, and a «case» of `None`
@@ -1406,7 +1424,7 @@
 - **when** the suite runs with --given-md
 - **then** that «case» fails and the other passes
 - **then** the failure names the spec and the type of the value
-- **then** the «report» is written, with the value in that row
+- **then** no «report» is written
 
 ## ✓ A `Template` «boolean phrase» over a value that is not a Boolean fails the run
 `tests/integration/test_plugin.py::test_a_template_phrase_spec_on_a_non_boolean_value_fails_the_run` · spec/boolean-phrases, validation
