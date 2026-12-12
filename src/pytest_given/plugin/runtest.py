@@ -121,8 +121,8 @@ def pytest_runtest_teardown(item: pytest.Item) -> None:
     set_active_collector(None)
 
 
-def raise_test_refusals(config: pytest.Config) -> None:
-    if refusals := session_state(config).refusals:
+def raise_test_refusals(refusals: list[str]) -> None:
+    if refusals:
         raise PytestGivenError(
             'these tests raised a PytestGivenError, which fails the run even '
             'where pytest counted the test as passed or as an expected failure:\n'

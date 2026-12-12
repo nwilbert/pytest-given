@@ -41,22 +41,29 @@ def is_xdist_controller(config: pytest.Config) -> bool:
 
 
 def ship_capture(config: pytest.Config, capture: Callable[[], SessionCapture]) -> None:
-    """Leave the capture, or the message the capture was refused with, in
-    `workeroutput`, which xdist sends the main process after session finish.
+    """Leave the capture, the message the capture was refused with, or the
+    tests' refusals, in `workeroutput`, which xdist sends the main process
+    after session finish.
 
     A run with no sink or lint needs no capture, and leaves `--dist` alone, so
     a worker may hold only some of a scenario's cases: it sends only its tests'
     refusals, without grouping.
     """
-    try:
-        if not given_config(config).writes_or_lints:
-            raise_test_refusals(config)
-            return
+    if test_refusals := session_state(config).refusals:
         output = WorkerOutput(
-            capture=json.dumps(session_capture_to_dict(capture())), refusal=None
+            capture=None, refusal=None, test_refusals=list(test_refusals)
         )
-    except PytestGivenError as error:
-        output = WorkerOutput(capture=None, refusal=str(error))
+    elif not given_config(config).writes_or_lints:
+        return
+    else:
+        try:
+            output = WorkerOutput(
+                capture=json.dumps(session_capture_to_dict(capture())),
+                refusal=None,
+                test_refusals=[],
+            )
+        except PytestGivenError as error:
+            output = WorkerOutput(capture=None, refusal=str(error), test_refusals=[])
     workeroutput = getattr(config, 'workeroutput', None)
     assert isinstance(workeroutput, dict)
     workeroutput[_OUTPUT_KEY] = output
@@ -100,9 +107,12 @@ def interrupted_before_capture(session: pytest.Session) -> str | None:
 
 def merged_capture(config: pytest.Config) -> SessionCapture:
     workers = session_state(config).workers
-    for output in workers.values():
-        if output is not None and output['refusal'] is not None:
-            raise PytestGivenError(output['refusal'])
+    outputs = [output for output in workers.values() if output is not None]
+    raise_test_refusals(
+        [refused for output in outputs for refused in output['test_refusals']]
+    )
+    if refusals := [output['refusal'] for output in outputs if output['refusal']]:
+        raise PytestGivenError('\n'.join(refusals))
     if lost := [worker for worker, output in workers.items() if output is None]:
         noun, its = ('worker', 'its') if len(lost) == 1 else ('workers', 'their')
         raise PytestGivenError(

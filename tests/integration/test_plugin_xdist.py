@@ -359,12 +359,60 @@ def test_a_test_refusal_under_xdist_fails_a_run_with_no_report(pytester):
     pytester.runpytest('--no-given-lint', plugins=[worker])
     output = worker.workeroutput['pytest_given']
     assert output['capture'] is None
-    assert '::test_early: ' in output['refusal']
+    [refused] = output['test_refusals']
+    assert '::test_early: ' in refused
     distributed = pytester.runpytest(
         '--no-given-lint', plugins=[_AsController(_Worker('gw0', output=output))]
     )
     assert distributed.ret == pytest.ExitCode.TESTS_FAILED
     distributed.stdout.fnmatch_lines(['*pytest-given: scenario refused*'])
+
+
+def test_every_workers_test_refusals_are_listed_together(pytester):
+    """A worker holding a test refusal sends no capture, so it is what every
+    worker refused that keeps the summary from showing only one worker's."""
+    pytester.makepyfile(_SUITE)
+    workers = [
+        _Worker(
+            worker_id,
+            output=WorkerOutput(
+                capture=None,
+                refusal=None,
+                test_refusals=[f'test_{worker_id}.py::test_x: boom'],
+            ),
+        )
+        for worker_id in ('gw0', 'gw1')
+    ]
+    result = pytester.runpytest(
+        '--given-json=report.json', plugins=[_AsController(*workers)]
+    )
+    assert result.ret == pytest.ExitCode.TESTS_FAILED
+    assert result.stdout.str().count('these tests raised a PytestGivenError') == 1
+    result.stdout.fnmatch_lines(
+        [
+            'these tests raised*',
+            'test_gw0.py::test_x: boom',
+            'test_gw1.py::test_x: boom',
+        ]
+    )
+
+
+def test_every_workers_grouping_refusal_is_listed(pytester):
+    pytester.makepyfile(_SUITE)
+    workers = [
+        _Worker(
+            worker_id,
+            output=WorkerOutput(
+                capture=None, refusal=f'{worker_id} refused', test_refusals=[]
+            ),
+        )
+        for worker_id in ('gw0', 'gw1')
+    ]
+    result = pytester.runpytest(
+        '--given-json=report.json', plugins=[_AsController(*workers)]
+    )
+    assert result.ret == pytest.ExitCode.TESTS_FAILED
+    result.stdout.fnmatch_lines(['gw0 refused', 'gw1 refused'])
 
 
 @dataclass(frozen=True)
@@ -415,7 +463,9 @@ def _empty_capture() -> WorkerOutput:
         scenarios=[], collection_index={}, stories=[], glossary=None
     )
     return WorkerOutput(
-        capture=json.dumps(session_capture_to_dict(capture)), refusal=None
+        capture=json.dumps(session_capture_to_dict(capture)),
+        refusal=None,
+        test_refusals=[],
     )
 
 

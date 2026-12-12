@@ -52,12 +52,14 @@ class SessionOutcome:
 
 class WorkerOutput(TypedDict):
     """What a pytest-xdist worker leaves in its `workeroutput`: its session
-    capture as JSON text, or the message its grouping refused with. Text, since
-    execnet refuses a `str` or `int` subclass, such as an enum parameter, that
-    a dict would carry through."""
+    capture as JSON text, the message its grouping refused with, or its
+    `SessionState.refusals`, which the main process lists with every other
+    worker's. Text, since execnet refuses a `str` or `int` subclass, such as an
+    enum parameter, that a dict would carry through."""
 
     capture: str | None
     refusal: str | None
+    test_refusals: list[str]
 
 
 @dataclass(kw_only=True)

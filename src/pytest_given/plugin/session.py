@@ -222,7 +222,7 @@ def _local_capture(session: pytest.Session) -> SessionCapture:
     before a report is built. Grouping and the glossary passes run on every
     run, since each refuses its own authoring forms."""
     config = session.config
-    raise_test_refusals(config)
+    raise_test_refusals(session_state(config).refusals)
     scenarios = group_parametrized(
         session_collector(config).scenarios, session_state(config).param_info
     )
