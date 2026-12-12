@@ -2,7 +2,7 @@
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json",
   "metadata": {
     "project": "pytest-given",
-    "timestamp": "2026-12-05T12:22:48.546384+00:00",
+    "timestamp": "2026-12-12T14:27:16.411889+00:00",
     "tools": [
       {
         "role": "language",
@@ -17,10 +17,10 @@
       {
         "role": "recorder",
         "name": "pytest-given",
-        "version": "0.7.1"
+        "version": "0.7.2"
       }
     ],
-    "commit_sha": "0dfe129296bfe05d01fc6e297ad4910a75469d9f",
+    "commit_sha": "946f6d5079af4f845cf3bebd9b64ee8a988e340c",
     "title": "Table Glossary Example",
     "report_url": "https://nwilbert.github.io/pytest-given/dev/examples/table-glossary.html",
     "kind": "report",
