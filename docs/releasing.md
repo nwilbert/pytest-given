@@ -121,8 +121,9 @@ thing. Nothing is tagged.
 ### 3. Release to PyPI
 
 - [ ] Actions → **Release** → Run workflow → target **`pypi`**.
-- [ ] The `publish` job pauses for one minute — that is the wait timer on the
-      `pypi` environment, not a hang.
+- [ ] Approve the `publish` job's deployment to the `pypi` environment from
+      the run page. It then waits one more minute, which is the environment's
+      wait timer, not a hang.
 - [ ] Confirm the run created the `v<version>` tag and a GitHub Release carrying
       the changelog section and both artifacts.
 - [ ] `uv run nox -s check_release` — the same check as step 2, against real
@@ -194,6 +195,10 @@ What the release relies on beyond the workflows, set once for the repository:
   cannot. Tags `v*` refuse updates and deletion. Creating a tag stays open:
   `github-release` creates them. `gh-pages` refuses force pushes and deletion
   from anyone but a repository admin.
+- **The `pypi` environment.** Only `main` can deploy to it. A deployment waits
+  for approval from `nwilbert`, who may approve their own dispatch, and then
+  for a one-minute timer. Admins cannot bypass either. The `testpypi`
+  environment has no protection rules.
 - **Immutable releases.** Once published, a GitHub Release's tag and artifacts
   cannot change.
 - **Actions.** Only GitHub's own actions, `astral-sh/setup-uv` and
