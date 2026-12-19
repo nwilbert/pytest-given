@@ -30,7 +30,9 @@ mistake shipped to PyPI is permanent.
       that its tag cannot be moved, and its pin is marked `# immutable`. Check
       that `gh api repos/<owner>/<repo>/releases/tags/<tag> --jq .immutable`
       prints `true`. If it doesn't, pin the SHA, and check the repository's
-      security advisories by hand at each release.
+      security advisories by hand at each release. A third-party action new to
+      the workflows also needs adding to the repository's allowed actions
+      (see [The repository's settings](#the-repositorys-settings)).
 - [ ] Bump `version` in `pyproject.toml`.
 - [ ] Add a `## [x.y.z] - YYYY-MM-DD` section to `CHANGELOG.md`. The workflow
       extracts this exact section as the GitHub Release body, and fails the build
@@ -76,11 +78,11 @@ mistake shipped to PyPI is permanent.
       covers only the locked pytest on Python 3.15 on Linux, so this is the one
       check of the pytest floor, of Python 3.14, and of Windows.
 
-A PR is not required: `main` carries no branch protection and CI gates direct
-pushes too, and the release workflow re-runs the whole gate in `verify` and
-`build` before publishing anything, so a red `main` cannot produce a bad
-release. A PR only buys running CI *before* the commit lands — worth it for
-substantive changes, thin for a version bump.
+A PR is not required: `main` requires none, CI gates direct pushes too, and the
+release workflow re-runs the whole gate in `verify` and `build` before
+publishing anything, so a red `main` cannot produce a bad release. A PR only
+buys running CI *before* the commit lands — worth it for substantive changes,
+thin for a version bump.
 
 No local `nox` run is listed here, on purpose: CI already runs the default gate
 (minus `format`, which rewrites files where `lint`'s `ruff format --check`
@@ -170,3 +172,28 @@ verified and hands them to the publish action. Two reasons: the artifacts that g
 uploaded are then provably the ones that passed the smoke test, and the one job
 holding a credential that can publish under your name never executes your
 dependency tree beside it.
+
+**No release job restores a cache**, nor does the docs deploy. Any job that runs
+code on `main` can write `main`'s caches, and `build` makes the wheel from what
+it installs.
+
+**The docs deploy is the exception to keeping write tokens away from dependency
+code**: mike pushes `gh-pages` from the job that builds the site, so the
+documentation's dependencies run beside a `contents: write` token. The rulesets
+below keep that token off `main` and the release tags.
+
+## The repository's settings
+
+What the release relies on beyond the workflows, set once for the repository:
+
+- **Rulesets.** `main` refuses updates and deletion from anyone but a repository
+  admin, so you can push to it, force pushes included, and a workflow's token
+  cannot. Tags `v*` refuse updates and deletion. Creating a tag stays open:
+  `github-release` creates them.
+- **Immutable releases.** Once published, a GitHub Release's tag and artifacts
+  cannot change.
+- **Actions.** Only GitHub's own actions, `astral-sh/setup-uv` and
+  `pypa/gh-action-pypi-publish` run. Any other action needs adding under
+  Settings → Actions first.
+- **Forks.** A pull request from any outside contributor waits for approval
+  before its workflows run.

@@ -17,6 +17,15 @@ on:
 permissions:
   contents: read
 
+# A second dispatch waits for the running one, so two never race to publish or
+# tag.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+# No job restores a cache. Any job that runs code on main can write main's
+# caches, and a poisoned uv cache restored before `nox -s build` would ship in
+# the wheel, under PyPI's provenance.
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -25,6 +34,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: astral-sh/setup-uv@v10.4.2 # immutable
+        with:
+          enable-cache: false
       # nox sessions inherit nox's own interpreter, so it must satisfy the
       # project's requires-python (>=3.14).
       - run: uv sync --locked --only-group nox
@@ -49,6 +60,8 @@ jobs:
           # The already-released guard below reads the full tag list.
           fetch-depth: 0
       - uses: astral-sh/setup-uv@v10.4.2 # immutable
+        with:
+          enable-cache: false
       - run: uv sync --locked --only-group nox
 
       # Dispatch can target any ref, so pin the irreversible path to main.
