@@ -786,7 +786,9 @@ def animation(session: nox.Session) -> None:
 
 @nox.session
 def docs_deploy(session: nox.Session) -> None:
-    """Build the site strictly, then publish it to gh-pages with mike.
+    """Build the site strictly, then commit it to the local gh-pages branch with
+    mike. Nothing is pushed: the Deploy docs workflow pushes from a job that
+    runs none of the documentation's dependencies.
 
     `-- <version> [alias]`: `dev` for main, `<major.minor>` for a release,
     `latest` as the alias that the site root should follow.
@@ -796,15 +798,15 @@ def docs_deploy(session: nox.Session) -> None:
     version, *aliases = session.posargs
     # mike runs its own (non-strict) build; this one is the gate.
     _build_docs(session, version)
-    session.run('mike', 'deploy', '--push', '--update-aliases', version, *aliases)
+    session.run('mike', 'deploy', '--update-aliases', version, *aliases)
     # The site root follows `latest` once a release exists; before that, `dev`.
     if 'latest' in aliases:
-        session.run('mike', 'set-default', '--push', 'latest')
+        session.run('mike', 'set-default', 'latest')
     elif version == 'dev':
         listing = session.run('mike', 'list', silent=True)
         assert isinstance(listing, str)
         if not re.search(r'\blatest\b', listing):
-            session.run('mike', 'set-default', '--push', 'dev')
+            session.run('mike', 'set-default', 'dev')
 
 
 @nox.session

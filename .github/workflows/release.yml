@@ -237,6 +237,12 @@ jobs:
     uses: ./.github/workflows/docs-deploy.yml
     permissions:
       contents: write
+    # Held here rather than in docs-deploy.yml, so a deploy's build and push
+    # run as one unit: another deploy pushing between them would get this
+    # push rejected.
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
     with:
       version: ${{ needs.build.outputs.docs_version }}
       alias: latest

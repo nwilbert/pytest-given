@@ -1,8 +1,13 @@
 name: Deploy docs
 
-# The one gh-pages publish job, called by the Docs workflow (`dev` on a push
-# to main, any version on dispatch) and by the Release workflow
-# (`<major.minor>` plus `latest`). Callers grant it `contents: write`.
+# The one gh-pages publish, called by the Docs workflow (`dev` on a push to
+# main, any version on dispatch) and by the Release workflow (`<major.minor>`
+# plus `latest`). Callers grant it `contents: write` and hold the `gh-pages`
+# concurrency group, so a deploy's two jobs run as one unit.
+#
+# `build` runs the documentation's dependency code with a read-only token and
+# hands over a bundle of the new gh-pages commits. `push` holds the write
+# token, runs none of that code, and can only fast-forward gh-pages.
 on:
   workflow_call:
     inputs:
@@ -17,31 +22,71 @@ on:
         default: ""
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
-    # Deploys commit to gh-pages; serialise them rather than race on the push.
-    concurrency:
-      group: gh-pages
-      cancel-in-progress: false
+      contents: read
+    outputs:
+      changed: ${{ steps.bundle.outputs.changed }}
     steps:
-      # Credentials stay: mike pushes gh-pages with them.
       - uses: actions/checkout@v7.0.1
-      # No cache: this job holds a write token, and any job that runs code on
-      # main can write main's caches.
+        with:
+          persist-credentials: false
+      # No cache: what this job builds is published, and any job that runs
+      # code on main can write main's caches.
       - uses: astral-sh/setup-uv@v10.4.2 # immutable
         with:
           enable-cache: false
       - run: uv sync --locked --only-group nox
-      # mike only builds on the published branch if origin/gh-pages is present
-      # locally; a single-branch checkout would make it start over and the push
-      # would be rejected. The branch does not exist before the first deploy.
-      - run: git fetch --depth=1 origin gh-pages || echo "no gh-pages branch yet"
+      # mike builds on origin/gh-pages, and the bundle below is the commits on
+      # top of it. The repository is public, so this needs no credentials.
+      - run: git fetch --depth=1 origin +refs/heads/gh-pages:refs/remotes/origin/gh-pages
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      # Commits to the local gh-pages branch only; `push` publishes it.
       - env:
           VERSION: ${{ inputs.version }}
           ALIAS: ${{ inputs.alias }}
         run: uv run --no-sync nox -s docs_deploy -- "$VERSION" $ALIAS
+      - id: bundle
+        run: |
+          set -euo pipefail
+          if [ "$(git rev-parse gh-pages)" = "$(git rev-parse origin/gh-pages)" ]; then
+            echo "gh-pages unchanged, nothing to push"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git bundle create "$RUNNER_TEMP/gh-pages.bundle" origin/gh-pages..gh-pages
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.bundle.outputs.changed == 'true'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: gh-pages-bundle
+          path: ${{ runner.temp }}/gh-pages.bundle
+          if-no-files-found: error
+          retention-days: 1
+
+  push:
+    needs: build
+    if: needs.build.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      # Credentials stay: the push below uses them.
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: gh-pages-bundle
+          path: ${{ runner.temp }}/bundle
+      # The bundle's prerequisite is the gh-pages tip that `build` started
+      # from. Never a force push: if gh-pages moved meanwhile, the push is
+      # rejected and the deploy needs dispatching again.
+      - run: |
+          set -euo pipefail
+          bundle="$RUNNER_TEMP/bundle/gh-pages.bundle"
+          git fetch --depth=1 origin +refs/heads/gh-pages:refs/remotes/origin/gh-pages
+          git bundle verify "$bundle"
+          git fetch "$bundle" refs/heads/gh-pages
+          git push origin FETCH_HEAD:refs/heads/gh-pages

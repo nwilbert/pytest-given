@@ -39,6 +39,10 @@ jobs:
     uses: ./.github/workflows/docs-deploy.yml
     permissions:
       contents: write
+    # Shared with the Release workflow's docs job; see the note there.
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
     with:
       version: ${{ github.event_name == 'workflow_dispatch' && inputs.version || 'dev' }}
       alias: ${{ github.event_name == 'workflow_dispatch' && inputs.alias || '' }}

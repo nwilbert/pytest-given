@@ -177,10 +177,13 @@ dependency tree beside it.
 code on `main` can write `main`'s caches, and `build` makes the wheel from what
 it installs.
 
-**The docs deploy is the exception to keeping write tokens away from dependency
-code**: mike pushes `gh-pages` from the job that builds the site, so the
-documentation's dependencies run beside a `contents: write` token. The rulesets
-below keep that token off `main` and the release tags.
+**The docs deploy keeps its write token away from dependency code too.** Its
+`build` job runs mike with a read-only token and commits to a local `gh-pages`
+only. It hands the new commits to the `push` job as a git bundle. `push` holds
+`contents: write`, runs no nox and no uv, and fast-forwards `gh-pages` and
+nothing else. A compromised documentation dependency can change the site, but
+not the repository. If `gh-pages` moved while `build` ran, the push is rejected
+and the deploy needs dispatching again.
 
 ## The repository's settings
 
@@ -189,7 +192,8 @@ What the release relies on beyond the workflows, set once for the repository:
 - **Rulesets.** `main` refuses updates and deletion from anyone but a repository
   admin, so you can push to it, force pushes included, and a workflow's token
   cannot. Tags `v*` refuse updates and deletion. Creating a tag stays open:
-  `github-release` creates them.
+  `github-release` creates them. `gh-pages` refuses force pushes and deletion
+  from anyone but a repository admin.
 - **Immutable releases.** Once published, a GitHub Release's tag and artifacts
   cannot change.
 - **Actions.** Only GitHub's own actions, `astral-sh/setup-uv` and
