@@ -158,8 +158,9 @@ def audit(session: nox.Session) -> None:
     session.run('pip-audit', '--local')
 
 
-# Run from a throwaway directory against an installed pytest-given, by `build`
-# (the freshly built wheel) and `check_release` (whatever an index serves).
+# Run from a throwaway directory against an installed pytest-given, by
+# `check_build` (the wheel in `dist/`) and `check_release` (whatever an index
+# serves).
 # Kept inline rather than as a file under the project so the run cannot pick up
 # the repo's rootdir conftest and silently fall back to importing `src/`.
 _SMOKE_TEST = """\
@@ -198,10 +199,10 @@ def _wheel_is_missing(required: str, names: list[str]) -> bool:
 
 @nox.session
 def build(session: nox.Session) -> None:
-    """Build the wheel + sdist, then verify them the way a consumer would.
+    """Build the wheel + sdist and check the wheel carries its package data.
 
-    Run before dispatching the release workflow; the workflow runs this same
-    session, so a green run here means the artifacts are release-shaped.
+    Installs only locked, hash-checked packages, so the release job that uploads
+    `dist/` runs no dependency code from outside the lock; `check_build` does.
     """
     _sync(session, 'build')
     dist = Path('dist')
@@ -223,12 +224,8 @@ def build(session: nox.Session) -> None:
         'uv', 'build', '--build-constraint', str(constraints), '--require-hashes'
     )
 
-    wheels = sorted(dist.glob('*.whl'))
-    assert len(wheels) == 1, f'expected exactly one wheel, got {wheels}'
-    wheel = wheels[0].resolve()
-
-    with zipfile.ZipFile(wheel) as archive:
-        names = archive.namelist()
+    wheel = _built_wheel(session)
+    names = _wheel_members(wheel)
     missing = [
         required
         for required in _REQUIRED_WHEEL_PATHS
@@ -236,10 +233,36 @@ def build(session: nox.Session) -> None:
     ]
     if missing:
         session.error(f'{wheel.name} is missing {", ".join(missing)}')
+    session.log(f'{wheel.name} passed packaging checks')
 
+
+@nox.session
+def check_build(session: nox.Session) -> None:
+    """Install the wheel `build` left in `dist/` the way a consumer would, and run
+    a real scenario through it.
+
+    Resolves the wheel's dependencies fresh from PyPI, unlocked, so the release
+    workflow runs it in `verify`, on a throwaway build, never beside the upload.
+    """
+    _sync(session, 'build')
+    wheel = _built_wheel(session)
     _smoke_test_install(session, '--with', str(wheel), described_as=wheel.name)
-    _check_library_skills_discovery(session, wheel, names)
-    session.log(f'{wheel.name} passed packaging checks and a live smoke run')
+    _check_library_skills_discovery(session, wheel, _wheel_members(wheel))
+    session.log(f'{wheel.name} passed a live smoke run')
+
+
+def _built_wheel(session: nox.Session) -> Path:
+    wheels = sorted(Path('dist').glob('*.whl'))
+    if len(wheels) != 1:
+        session.error(
+            f'expected exactly one wheel in dist/, got {wheels}: run `nox -s build`'
+        )
+    return wheels[0].resolve()
+
+
+def _wheel_members(wheel: Path) -> list[str]:
+    with zipfile.ZipFile(wheel) as archive:
+        return archive.namelist()
 
 
 def _smoke_test_install(

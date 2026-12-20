@@ -45,7 +45,7 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@v10.4.2 # immutable
       - run: uv sync --locked --only-group nox
-      - run: uv run --no-sync nox -s build
+      - run: uv run --no-sync nox -s build check_build
 
   audit:
     runs-on: ubuntu-latest

@@ -86,12 +86,12 @@ thin for a version bump.
 
 No local `nox` run is listed here, on purpose: CI already runs the default gate
 (minus `format`, which rewrites files where `lint`'s `ruff format --check`
-already fails on the same drift) plus `nox -s build`, and the release workflow
+already fails on the same drift) plus `nox -s build check_build`, and the release workflow
 then runs it again. The usual "run `uv run nox` before committing" rule from
 [AGENTS.md](../AGENTS.md) applies to the bump commit like any other — it just
 isn't a release-specific step. The exception is a change to packaging itself
 (build config, the hatch include lists, anything affecting what lands in the
-wheel): there `uv run nox -s build` locally is worth the faster loop, and it is
+wheel): there `uv run nox -s build check_build` locally is worth the faster loop, and it is
 the only place a Windows-side packaging problem can surface at all, since CI and
 the release workflow build on Linux only.
 
@@ -157,8 +157,8 @@ Docs workflow with the version and alias to publish; it runs the same
 
 | job | runs | notes |
 | --- | --- | --- |
-| `verify` | `nox -s lint mypy coverage audit` | Re-run rather than trusted from CI, because dispatch can target any ref. |
-| `build` | guards, then `nox -s build` | Uploads `dist/` as a workflow artifact. |
+| `verify` | `nox -s lint mypy coverage audit`, then `nox -s build check_build` | Re-run rather than trusted from CI, because dispatch can target any ref. Smoke-tests a throwaway build. |
+| `build` | guards, then `nox -s build` | Uploads `dist/` as a workflow artifact. Installs nothing from outside the lock. |
 | `publish` | `pypa/gh-action-pypi-publish` | Environment-scoped, `id-token: write`. |
 | `github-release` | `gh release create` | Creates the `v<version>` tag and the GitHub Release. Skipped for rehearsals. |
 | `docs` | `nox -s docs_deploy -- <major.minor> latest` | Publishes the release's docs as `/<major.minor>/` and moves the `latest` alias there. Skipped for rehearsals. |
@@ -170,9 +170,14 @@ already on the target index, if `CHANGELOG.md` has no section for it, or — for
 **The `publish` job deliberately runs no project code.** It does not check out the
 repository and does not run nox; it downloads the artifacts `build` already
 verified and hands them to the publish action. Two reasons: the artifacts that get
-uploaded are then provably the ones that passed the smoke test, and the one job
-holding a credential that can publish under your name never executes your
+uploaded are then provably the ones that passed the packaging checks, and the one
+job holding a credential that can publish under your name never executes your
 dependency tree beside it.
+
+**The `build` job installs nothing from outside the lock.** The smoke test
+installs the wheel's dependencies fresh from PyPI, as a user would, so a
+compromised release among them could rewrite `dist/` before the upload. `verify`
+runs it instead, on a build of its own, before `build` has made the artifacts.
 
 **No release job restores a cache**, nor does the docs deploy. Any job that runs
 code on `main` can write `main`'s caches, and `build` makes the wheel from what

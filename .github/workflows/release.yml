@@ -43,6 +43,9 @@ jobs:
       - run: uv run --no-sync nox -s mypy
       - run: uv run --no-sync nox -s coverage
       - run: uv run --no-sync nox -s audit
+      # A throwaway build, smoke-tested here because the smoke run installs the
+      # wheel's dependencies fresh from PyPI: never in the job that uploads.
+      - run: uv run --no-sync nox -s build check_build
 
   build:
     needs: verify
@@ -140,9 +143,9 @@ jobs:
             exit 1
           fi
 
-      # Builds both artifacts, asserts the wheel carries py.typed, the report
-      # templates and the bundled skills, then installs it into a throwaway
-      # environment and runs a real scenario through it.
+      # Builds both artifacts and asserts the wheel carries py.typed, the report
+      # templates and the bundled skills. It installs nothing from outside the
+      # lock; `verify` ran the smoke test on a build of its own.
       - run: uv run --no-sync nox -s build
 
       - uses: actions/upload-artifact@v7.0.2
