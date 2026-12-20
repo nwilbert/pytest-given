@@ -33,6 +33,11 @@ mistake shipped to PyPI is permanent.
       security advisories by hand at each release. A third-party action new to
       the workflows also needs adding to the repository's allowed actions
       (see [The repository's settings](#the-repositorys-settings)).
+- [ ] Move the uv pin in `.tool-versions`, which every `setup-uv` step reads,
+      with the same cooldown. `require-checksums` refuses a uv the pinned
+      setup-uv bundles no checksum for, so take the newest uv in that release's
+      `src/download/checksum/known-checksums.json`, and run `uv run nox` with
+      that uv first.
 - [ ] Bump `version` in `pyproject.toml`.
 - [ ] Add a `## [x.y.z] - YYYY-MM-DD` section to `CHANGELOG.md`. The workflow
       extracts this exact section as the GitHub Release body, and fails the build

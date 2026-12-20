@@ -35,6 +35,8 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@v10.4.2 # immutable
         with:
+          version-file: .tool-versions
+          require-checksums: true
           enable-cache: false
       # nox sessions inherit nox's own interpreter, so it must satisfy the
       # project's requires-python (>=3.14).
@@ -64,6 +66,8 @@ jobs:
           fetch-depth: 0
       - uses: astral-sh/setup-uv@v10.4.2 # immutable
         with:
+          version-file: .tool-versions
+          require-checksums: true
           enable-cache: false
       - run: uv sync --locked --only-group nox
 

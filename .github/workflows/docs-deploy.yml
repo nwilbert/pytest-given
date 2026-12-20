@@ -36,6 +36,8 @@ jobs:
       # code on main can write main's caches.
       - uses: astral-sh/setup-uv@v10.4.2 # immutable
         with:
+          version-file: .tool-versions
+          require-checksums: true
           enable-cache: false
       - run: uv sync --locked --only-group nox
       # mike builds on origin/gh-pages, and the bundle below is the commits on
