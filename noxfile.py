@@ -55,6 +55,8 @@ nox.options.sessions = [
 
 def _sync(session: nox.Session, *groups: str, include_project: bool = False) -> None:
     if include_project:
+        # The project builds without isolation, with this group's hatchling.
+        groups = ('build-backend', *groups)
         group_args = [arg for group in groups for arg in ('--group', group)]
         _uv_sync(session, '--no-default-groups', *group_args)
     else:
@@ -220,8 +222,15 @@ def build(session: nox.Session) -> None:
         '--output-file',
         str(constraints),
     )
+    # `--no-config` builds in isolation despite `no-build-isolation-package`, so
+    # the release holds only the hash-checked constraints and none of this venv.
     session.run(
-        'uv', 'build', '--build-constraint', str(constraints), '--require-hashes'
+        'uv',
+        'build',
+        '--no-config',
+        '--build-constraint',
+        str(constraints),
+        '--require-hashes',
     )
 
     wheel = _built_wheel(session)

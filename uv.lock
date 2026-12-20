@@ -507,6 +507,15 @@ wheels = [
 ]
 
 [[package]]
+name = "editables"
+version = "0.6"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/82/f8/02a4e9a0cb961b0feeb431ac96b231c157ecdcbbeacafe9e2fdb4b1dde39/editables-0.6.tar.gz", hash = "sha256:1163834902381c4613787951c5914800fdf155ae08848a373b8ea5006780977c", size = 16763, upload-time = "2026-04-14T10:39:04.677Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/cc/0e/d095533037fc9468f947b19f2da53f869804632b508808de41e86e801797/editables-0.6-py3-none-any.whl", hash = "sha256:d70e4698078a1d033e7786d9c64e5be070d058a67c21417024d38a58ac20aa43", size = 5438, upload-time = "2026-04-14T10:39:03.663Z" },
+]
+
+[[package]]
 name = "execnet"
 version = "2.1.2"
 source = { registry = "https://pypi.org/simple" }
@@ -1357,6 +1366,7 @@ build = [
     { name = "nox" },
 ]
 build-backend = [
+    { name = "editables" },
     { name = "hatchling" },
 ]
 coverage = [
@@ -1364,6 +1374,8 @@ coverage = [
 ]
 dev = [
     { name = "coverage" },
+    { name = "editables" },
+    { name = "hatchling" },
     { name = "jsonschema" },
     { name = "library-skills" },
     { name = "mike" },
@@ -1376,6 +1388,8 @@ dev = [
     { name = "zensical" },
 ]
 docs = [
+    { name = "editables" },
+    { name = "hatchling" },
     { name = "mike" },
     { name = "zensical" },
 ]
@@ -1414,10 +1428,15 @@ build = [
     { name = "library-skills", specifier = ">=0.0.19" },
     { name = "nox", specifier = ">=2026.4.10" },
 ]
-build-backend = [{ name = "hatchling" }]
+build-backend = [
+    { name = "editables" },
+    { name = "hatchling" },
+]
 coverage = [{ name = "coverage", specifier = ">=7.14.0" }]
 dev = [
     { name = "coverage", specifier = ">=7.14.0" },
+    { name = "editables" },
+    { name = "hatchling" },
     { name = "jsonschema", specifier = ">=4.26.0" },
     { name = "library-skills", specifier = ">=0.0.19" },
     { name = "mike", git = "https://github.com/squidfunk/mike.git?rev=2d4ad799442f4592db8ad53b179bfb33db8c69ac" },
@@ -1430,6 +1449,8 @@ dev = [
     { name = "zensical", specifier = ">=0.0.61" },
 ]
 docs = [
+    { name = "editables" },
+    { name = "hatchling" },
     { name = "mike", git = "https://github.com/squidfunk/mike.git?rev=2d4ad799442f4592db8ad53b179bfb33db8c69ac" },
     { name = "zensical", specifier = ">=0.0.61" },
 ]
