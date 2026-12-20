@@ -53,30 +53,21 @@ nox.options.sessions = [
 ]
 
 
-_SYNC_FLAGS = ('--locked', '--active')
-
-
 def _sync(session: nox.Session, *groups: str, include_project: bool = False) -> None:
     if include_project:
         group_args = [arg for group in groups for arg in ('--group', group)]
-        session.run(
-            'uv',
-            'sync',
-            '--no-default-groups',
-            *group_args,
-            *_SYNC_FLAGS,
-            external=True,
-        )
+        _uv_sync(session, '--no-default-groups', *group_args)
     else:
         group_args = [arg for group in groups for arg in ('--only-group', group)]
-        session.run(
-            'uv',
-            'sync',
-            *group_args,
-            *_SYNC_FLAGS,
-            '--no-install-project',
-            external=True,
-        )
+        _uv_sync(session, *group_args, '--no-install-project')
+
+
+def _uv_sync(session: nox.Session, *args: str) -> None:
+    # Only the uv backend points `uv sync` at the session venv: under any other,
+    # it would sync, and strip down, the repo's `.venv`.
+    if session.venv_backend != 'uv':
+        session.error(f'needs the uv venv backend, not {session.venv_backend!r}')
+    session.run('uv', 'sync', '--locked', *args)
 
 
 @nox.session(name='format')
@@ -142,7 +133,7 @@ def compat(session: nox.Session, pytest_version: str) -> None:
             'markdown-it-py~=3.0.0',
             f'pydantic~={oldest_pydantic}',
         ]
-    session.run('uv', 'pip', 'install', *installs, external=True)
+    session.run('uv', 'pip', 'install', *installs)
     session.run('pytest', '-n', 'auto', '--maxprocesses=8')
 
 
@@ -163,13 +154,7 @@ def coverage(session: nox.Session) -> None:
 @nox.session
 def audit(session: nox.Session) -> None:
     # Not _sync: pip-audit needs every declared group plus the project.
-    session.run(
-        'uv',
-        'sync',
-        '--all-groups',
-        *_SYNC_FLAGS,
-        external=True,
-    )
+    _uv_sync(session, '--all-groups')
     session.run('pip-audit', '--local')
 
 
@@ -233,15 +218,9 @@ def build(session: nox.Session) -> None:
         '--quiet',
         '--output-file',
         str(constraints),
-        external=True,
     )
     session.run(
-        'uv',
-        'build',
-        '--build-constraint',
-        str(constraints),
-        '--require-hashes',
-        external=True,
+        'uv', 'build', '--build-constraint', str(constraints), '--require-hashes'
     )
 
     wheels = sorted(dist.glob('*.whl'))
@@ -286,7 +265,6 @@ def _smoke_test_install(
             '--given-md=smoke.md',
             '--given-html=smoke.html',
             '-q',
-            external=True,
         )
         narration = (workdir / 'smoke.md').read_text(encoding='utf-8')
         if 'narration is captured' not in narration:
@@ -336,7 +314,7 @@ def _check_library_skills_discovery(
     assert expected, f'{wheel.name} carries no SKILL.md under {_WHEEL_SKILLS_DIR}'
     with _throwaway_workdir(session) as workdir:
         (workdir / 'pyproject.toml').write_text(_CONSUMER_PYPROJECT, encoding='utf-8')
-        session.run('uv', 'venv', '--quiet', '.venv', external=True)
+        session.run('uv', 'venv', '--quiet', '.venv')
         session.run(
             'uv',
             'pip',
@@ -345,7 +323,6 @@ def _check_library_skills_discovery(
             '--python',
             '.venv',
             str(wheel),
-            external=True,
         )
         # nox exports UV_PROJECT_ENVIRONMENT=<session venv>, which
         # library-skills honors before the nearest `.venv` — so point it
