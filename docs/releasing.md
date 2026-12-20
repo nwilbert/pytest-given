@@ -109,9 +109,9 @@ environment, runs a real scenario through it, and asserts the reports come out.
 It deliberately runs from a temporary directory outside the project, so what it
 imports is the published distribution and not `src/`. The awkward parts of doing
 this by hand — resolving `pytest` and `jinja2` from real PyPI while
-`pytest-given` comes from TestPyPI, allowing the `.dev` prerelease, and bypassing
-uv's index cache so a rehearsal published moments ago is visible — are handled in
-the session.
+`pytest-given` comes from TestPyPI, allowing the `.dev` prerelease, exempting
+`pytest-given` from the `exclude-newer` cooldown, and bypassing uv's index cache
+so a rehearsal published moments ago is visible — are handled in the session.
 
 Rehearsals publish as `<version>.dev<run number>`, never the bare version, so the
 same version can be re-rehearsed as many times as needed. The dev suffix sorts

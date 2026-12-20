@@ -108,10 +108,10 @@ def compat(session: nox.Session, pytest_version: str) -> None:
     with the oldest supported markdown-it-py and Pydantic and the newest alike.
 
     Pydantic's oldest is per Python, as `pyproject.toml` declares it: 2.12 for
-    3.14, 2.14 for 3.15. `latest` installs the newest releases rather than trusting the
-    lock, which only moves on `uv lock --upgrade`. pytest 9.0 predates the
-    `max_warnings` option, so there an unknown-option warning replaces the
-    warnings gate.
+    3.14, 2.14 for 3.15. `latest` installs the newest releases past the
+    `exclude-newer` cooldown rather than trusting the lock, which only moves on
+    `uv lock --upgrade`. pytest 9.0 predates the `max_warnings` option, so there
+    an unknown-option warning replaces the warnings gate.
     """
     _sync(session, 'test', include_project=True)
     if pytest_version == 'latest':
@@ -273,12 +273,30 @@ def _smoke_test_install(
             session.error(f'{described_as} produced a suspiciously small report')
 
 
+# uv finds no project config in a throwaway directory, so `[tool.uv]`'s
+# cooldown travels there as a uv.toml.
+_PYPROJECT = tomllib.loads(Path('pyproject.toml').read_text(encoding='utf-8'))
+_UV_CONFIG = _PYPROJECT['tool']['uv']
+_COOLDOWN_UV_TOML = '\n'.join(
+    [
+        f'exclude-newer = {json.dumps(_UV_CONFIG["exclude-newer"])}',
+        '[exclude-newer-package]',
+        *(
+            f'{json.dumps(package)} = {json.dumps(cutoff)}'
+            for package, cutoff in _UV_CONFIG.get('exclude-newer-package', {}).items()
+        ),
+        '',
+    ]
+)
+
+
 @contextmanager
 def _throwaway_workdir(session: nox.Session) -> Generator[Path]:
     """Run the block from a fresh temporary directory, then restore the cwd."""
     project_root = Path.cwd()
     with tempfile.TemporaryDirectory() as tmp:
         workdir = Path(tmp)
+        (workdir / 'uv.toml').write_text(_COOLDOWN_UV_TOML, encoding='utf-8')
         session.chdir(workdir)
         try:
             yield workdir
@@ -315,15 +333,7 @@ def _check_library_skills_discovery(
     with _throwaway_workdir(session) as workdir:
         (workdir / 'pyproject.toml').write_text(_CONSUMER_PYPROJECT, encoding='utf-8')
         session.run('uv', 'venv', '--quiet', '.venv')
-        session.run(
-            'uv',
-            'pip',
-            'install',
-            '--quiet',
-            '--python',
-            '.venv',
-            str(wheel),
-        )
+        session.run('uv', 'pip', 'install', '--quiet', '--python', '.venv', str(wheel))
         # nox exports UV_PROJECT_ENVIRONMENT=<session venv>, which
         # library-skills honors before the nearest `.venv` — so point it
         # at the consumer's environment explicitly.
@@ -358,6 +368,8 @@ def check_release(session: nox.Session) -> None:
     # uv caches index responses, so a rehearsal published moments ago can be
     # invisible without forcing a re-read.
     install_args = ['--refresh-package', 'pytest-given']
+    # A release checked right after publishing is younger than the cooldown.
+    install_args += ['--exclude-newer-package', 'pytest-given=false']
     if target == 'testpypi':
         install_args += [
             '--index',
