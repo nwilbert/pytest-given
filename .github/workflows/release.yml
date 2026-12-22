@@ -95,12 +95,11 @@ jobs:
             # be re-rehearsed. `.dev<run number>` is a real PEP 440 version —
             # local `+suffix` versions are rejected by both indexes — and sorts
             # before the release, so a rehearsal can never shadow the real thing.
-            # Re-locking keeps uv.lock's project version in step, which the
-            # `--locked` syncs in nox require; `--no-sync` skips building an
-            # environment here. The checkout is throwaway, so nothing is
-            # committed back.
+            # `--frozen`, as re-locking would build mike, whose hatchling this
+            # job does not install; nothing below reads the lock. The checkout
+            # is throwaway, so nothing is committed back.
             effective="${base}.dev${RUN_NUMBER}"
-            uv version --no-sync "$effective"
+            uv version --frozen "$effective"
           else
             effective="$base"
           fi
@@ -148,8 +147,8 @@ jobs:
           fi
 
       # Builds both artifacts and asserts the wheel carries py.typed, the report
-      # templates and the bundled skills. It installs nothing from outside the
-      # lock; `verify` ran the smoke test on a build of its own.
+      # templates and the bundled skills. It installs nothing; `verify` ran the
+      # smoke test on a build of its own.
       - run: uv run --no-sync nox -s build
 
       - uses: actions/upload-artifact@v7.0.2
