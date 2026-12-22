@@ -122,8 +122,11 @@ source-include = [
 
 [tool.uv]
 exclude-newer = "7d"
-# An isolated build would install its backend from the index, unhashed. mike, which
-# ships no wheel, builds with the `docs` group's locked hatchling instead.
+# A dependency without a wheel would build with a backend from the index, unhashed,
+# so locking one fails. mike is the exception: `no-binary-package` exempts it from
+# `no-build`, and it builds with the `docs` group's locked hatchling.
+no-build = true
+no-binary-package = ["mike"]
 no-build-isolation-package = ["mike"]
 
 [tool.ruff]
