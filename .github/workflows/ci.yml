@@ -93,8 +93,9 @@ jobs:
       - run: uv run --no-sync nox -s reports_current
       # What merging the pull request changes about the self-report: the
       # committed report of the merge commit's first parent against the one
-      # just regenerated. It never fails the job: a pull request that bumps the
-      # report schema version can't be compared with its base.
+      # just regenerated. A failed delta never fails the job: a pull request that
+      # bumps the report schema version can't be compared with its base. The
+      # install is a line of its own, so that its failure does.
       - name: Self-report delta
         id: delta
         if: github.event_name == 'pull_request'
@@ -102,7 +103,8 @@ jobs:
           PR_NUMBER: ${{ github.event.number }}
         run: |
           git show HEAD^1:examples/self-report/self-report-data.json > "$RUNNER_TEMP/before.json"
-          uv run --no-dev pytest-given delta "$RUNNER_TEMP/before.json" \
+          uv sync --locked --no-dev
+          uv run --no-sync pytest-given delta "$RUNNER_TEMP/before.json" \
             examples/self-report/self-report-data.json \
             --before-label main --after-label "#$PR_NUMBER" \
             --title "pytest-given self-report changes in #$PR_NUMBER" \
