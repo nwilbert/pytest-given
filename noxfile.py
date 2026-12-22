@@ -55,8 +55,6 @@ nox.options.sessions = [
 
 def _sync(session: nox.Session, *groups: str, include_project: bool = False) -> None:
     if include_project:
-        # The project builds without isolation, with this group's hatchling.
-        groups = ('build-backend', *groups)
         group_args = [arg for group in groups for arg in ('--group', group)]
         _uv_sync(session, '--no-default-groups', *group_args)
     else:
@@ -199,39 +197,17 @@ def _wheel_is_missing(required: str, names: list[str]) -> bool:
     return required not in names
 
 
-@nox.session
+@nox.session(venv_backend='none')
 def build(session: nox.Session) -> None:
     """Build the wheel + sdist and check the wheel carries its package data.
 
-    Installs only locked, hash-checked packages, so the release job that uploads
-    `dist/` runs no dependency code from outside the lock; `check_build` does.
+    Installs nothing and builds with the backend uv carries, so the release job
+    that uploads `dist/` runs no dependency code but nox's; `check_build` does.
     """
-    _sync(session, 'build')
     dist = Path('dist')
     if dist.exists():
         shutil.rmtree(dist)
-    constraints = Path(session.create_tmp()) / 'build-constraints.txt'
-    session.run(
-        'uv',
-        'export',
-        '--locked',
-        '--only-group',
-        'build-backend',
-        '--no-emit-project',
-        '--quiet',
-        '--output-file',
-        str(constraints),
-    )
-    # `--no-config` builds in isolation despite `no-build-isolation-package`, so
-    # the release holds only the hash-checked constraints and none of this venv.
-    session.run(
-        'uv',
-        'build',
-        '--no-config',
-        '--build-constraint',
-        str(constraints),
-        '--require-hashes',
-    )
+    session.run('uv', 'build')
 
     wheel = _built_wheel(session)
     names = _wheel_members(wheel)

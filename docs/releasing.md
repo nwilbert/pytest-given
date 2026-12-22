@@ -95,7 +95,7 @@ already fails on the same drift) plus `nox -s build check_build`, and the releas
 then runs it again. The usual "run `uv run nox` before committing" rule from
 [AGENTS.md](../AGENTS.md) applies to the bump commit like any other — it just
 isn't a release-specific step. The exception is a change to packaging itself
-(build config, the hatch include lists, anything affecting what lands in the
+(build config, the sdist include list, anything affecting what lands in the
 wheel): there `uv run nox -s build check_build` locally is worth the faster loop, and it is
 the only place a Windows-side packaging problem can surface at all, since CI and
 the release workflow build on Linux only.
