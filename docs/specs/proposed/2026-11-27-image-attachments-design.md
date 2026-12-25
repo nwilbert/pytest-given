@@ -45,7 +45,7 @@ A new attachment type, `FileAttachment`, sits beside `Attachment` and `Attachmen
 
 Today `bytes` and a `Path` are both stored as JSON strings, of the `repr` and of the path, so this is a **Breaking.** entry: `attach(label, str(content))` keeps the old text.
 
-During a run, the pytest recorder writes each payload once into a staging directory the controller creates and hands to pytest-xdist workers, so a capture carries only references. The controller removes the directory when the session ends. A run that writes no report file stages nothing, but `attach` still reads and checks each image, so a bad one fails with or without a report. *Builder's call:* where the staging directory lives.
+During a run, the pytest recorder writes each payload once into a staging directory, so a capture carries only references. The main process creates it in the system's temp folder (`tempfile.mkdtemp`), hands its path to pytest-xdist workers and removes it when the session ends. A killed run leaves files only there, not in the project. A run that writes no report file stages nothing, but `attach` still reads and checks each image, so a bad one fails with or without a report. pytest's own temp directory doesn't fit: it keeps the last runs' files, and gives each worker a directory of its own.
 
 `emit_sinks` keeps each document's folder to the images the document names. It copies in the missing ones, writes the documents, and then removes the files no longer named, so an interrupted run leaves extra files rather than a document without its images. It removes only files named `<sha256>.<known extension>`, and the folder once it is empty. A failed run that discards a document discards its images by the same rule.
 
@@ -90,7 +90,3 @@ A recorder in another language writes the files beside its report itself, in any
 ## Commits
 
 One commit: image attachments, with an example test that attaches one, so the example reports show it. It runs the default gate, regenerates `examples` and `self_report`, and commits only reports whose content changed. The scenarios it adds carry the tag `spec/image-attachments`, and this spec cites it once they exist.
-
-## Left to the builder
-
-- Where the staging directory for image attachments lives during a run.
