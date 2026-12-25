@@ -12,6 +12,7 @@ This builds on the [language-neutral schema](../2026-11-22-language-neutral-sche
 - **Thumbnails.** The browser scales an image down, and no smaller copy is generated.
 - **Showing an image already expanded**, as JGiven's `showDirectly()` does. Every image opens from its badge. An optional field can add it later without a version bump.
 - **A zipped report** holding the JSON and its images. Paths are relative, so a zip of the document and its folder works once unpacked, and `--given-embed-attachments` covers sharing the HTML as one file.
+- **A pixel tolerance or a visual diff** in the delta. Images compare byte for byte, which is predictable and needs no image library, so one different pixel or other PNG metadata reads as a change.
 
 ## Approaches
 
@@ -65,7 +66,7 @@ A recorder in another language writes the files beside its report itself, in any
 ## Documentation and skills
 
 - `docs/site/guide/attachments.md` and the authoring skill's `references/api.md` for images through `attach`, and the deployment pages for the `.attachments/` folder a report now brings along. The docs site publishes the example reports' folders with them.
-- `docs/site/delta-report.md` for how an image attachment shows as changed.
+- `docs/site/delta-report.md` and the delta skill for how an image attachment shows as changed, with a warning that the comparison is exact: a clock, an animation or another platform's font rendering marks the scenario as changed in every delta. The advice is to freeze time, turn animations off and compare reports from one platform.
 - `docs/site/schemas/report-v1.schema.json` and `delta-v1.schema.json`, rewritten with `uv run nox -s schemas -- --same-contract`.
 
 ## Commits
