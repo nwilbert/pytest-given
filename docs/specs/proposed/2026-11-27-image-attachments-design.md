@@ -4,12 +4,14 @@
 
 A step can attach a screenshot or another image. The HTML report shows it inline, the Markdown report links it, and the delta tells a changed image from an unchanged one. A screenshot is the attachment a UI test most wants, and other runners' tools record them (JGiven, Playwright, Selenium). A recorder in another language writes `FileAttachment`s into its own report by the same schema ([other languages](../2026-11-22-language-neutral-schema-design.md#other-languages)).
 
-This builds on the [language-neutral schema](../2026-11-22-language-neutral-schema-design.md) and lands after it. The report and delta schemas are both still at version 1 and unreleased, so `FileAttachment` joins v1 without a version bump **only if it lands before the next release**. Landing it after the release means bumping `REPORT_SCHEMA_VERSION` and `DELTA_SCHEMA_VERSION`.
+This builds on the [language-neutral schema](../2026-11-22-language-neutral-schema-design.md), which has landed. `FileAttachment` and the image content types are additions that leave every v1 report and delta valid, so they join v1 [without a version bump](../../site/json-schemas.md#versions). An older pytest-given refuses a report or delta that holds an image, and reads one without images as before.
 
 ## Non-goals
 
 - **Open attachment content types.** Text, JSON and the image types below are all a report holds. Video, PDFs and other MIME types belong to the extension question that the [language-neutral schema](../2026-11-22-language-neutral-schema-design.md#non-goals) leaves open. Playwright's videos and traces are the first runner artifacts this leaves out.
 - **Thumbnails.** The browser scales an image down, and no smaller copy is generated.
+- **Showing an image already expanded**, as JGiven's `showDirectly()` does. Every image opens from its badge. An optional field can add it later without a version bump.
+- **A zipped report** holding the JSON and its images. Paths are relative, so a zip of the document and its folder works once unpacked, and `--given-embed-attachments` covers sharing the HTML as one file.
 
 ## Approaches
 
@@ -37,8 +39,8 @@ A new attachment type, `FileAttachment`, sits beside `Attachment` and `Attachmen
 **`attach(label, content)`** takes images:
 
 - `bytes` are an image whose format the signature tells (PNG, JPEG, GIF, WebP). Bytes of no known format raise, naming the `content_type` keyword.
-- A `pathlib.Path` is read and stored the same way, and a `.svg` path as `image/svg+xml`. Today a `Path` is stored as a JSON string of the path, so this is a **Breaking.** entry: `attach(label, str(path))` keeps the old behavior.
-- `content_type='image/svg+xml'` (or any image type) on a `str` or `bytes` states the format outright.
+- A `pathlib.Path` is read when `attach` is called, so a file later overwritten or deleted does no harm, and stored the same way, a `.svg` path as `image/svg+xml`. For the other formats the signature decides, not the extension: a JPEG named `.png` is stored as `image/jpeg`. A file that is no image raises, suggesting `attach(label, path.read_text())` for a text file. Today a `Path` is stored as a JSON string of the path, so this is a **Breaking.** entry: `attach(label, str(path))` keeps the old behavior.
+- `content_type='image/svg+xml'` (or any image type) on a `str` or `bytes` states the format outright. Without it a `str` is always text, never a path or an SVG.
 
 During a run, the pytest recorder writes each payload once into a staging directory the controller creates and hands to pytest-xdist workers, so a capture carries only references. `emit_sinks` copies the files its documents reference into each document's folder, and discards them with the documents on failure. *Builder's call:* where the staging directory lives.
 
@@ -62,11 +64,11 @@ A recorder in another language writes the files beside its report itself, in any
 
 - `docs/site/guide/attachments.md` and the authoring skill's `references/api.md` for images through `attach`, and the deployment pages for the `.attachments/` folder a report now brings along. The docs site publishes the example reports' folders with them.
 - `docs/site/delta-report.md` for how an image attachment shows as changed.
-- `docs/site/schemas/report-v1.schema.json` and `delta-v1.schema.json`, rewritten with `uv run nox -s schemas -- --same-contract` while v1 is unreleased.
+- `docs/site/schemas/report-v1.schema.json` and `delta-v1.schema.json`, rewritten with `uv run nox -s schemas -- --same-contract`.
 
 ## Commits
 
-One commit, after the language-neutral schema's: image attachments, with an example test that attaches one, so the example reports show it. It runs the default gate, regenerates `examples` and `self_report`, and commits only reports whose content changed. The scenarios it adds carry the tag `spec/image-attachments`, and this spec cites it once they exist.
+One commit: image attachments, with an example test that attaches one, so the example reports show it. It runs the default gate, regenerates `examples` and `self_report`, and commits only reports whose content changed. The scenarios it adds carry the tag `spec/image-attachments`, and this spec cites it once they exist.
 
 ## Left to the builder
 
