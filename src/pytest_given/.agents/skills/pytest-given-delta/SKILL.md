@@ -5,7 +5,7 @@ description: Use when building or reading a pytest-given delta report — which 
 
 # Building a pytest-given delta report
 
-A **delta report** lists the scenarios and glossary terms added, removed or changed between two JSON reports, *before* and *after*. `pytest-given delta BEFORE.json AFTER.json` writes `given-report/delta-data.json` and `given-report/delta.html`, or only what `--json PATH` and `--html PATH` name. Given one delta JSON, it re-renders its HTML. It exits 0 whether or not anything changed, and 2 when it can't build the delta. Run `pytest` and `pytest-given` through the project's own runner, such as `uv run` or tox.
+A **delta report** lists the scenarios and glossary terms added, removed or changed between two JSON reports, *before* and *after*. `pytest-given delta BEFORE.json AFTER.json` writes `given-report/delta.json` and `given-report/delta.html`, or only what `--json PATH` and `--html PATH` name. Given one delta JSON, it re-renders its HTML. It exits 0 whether or not anything changed, and 2 when it can't build the delta. Run `pytest` and `pytest-given` through the project's own runner, such as `uv run` or tox.
 
 A scenario pairs by its **scenario identity**, its `id` (or a per-case scenario's `case_identity.node_id`), and then by an equal scenario title. A rename the delta can't see reads as one scenario removed and one added. The **rename log**, `given-renames.toml` in the working directory (or `--renames PATH`), records those renames.
 
@@ -34,7 +34,7 @@ Both must come from full runs: a scenario that a partial run left out reads as r
 The command prints a one-line summary (`delta: 1 added, 4 changed, 1 removed scenarios; …`). In the JSON, each of `.scenarios[]` and `.glossary.terms[]` has a `change` (`added`, `removed` or `changed`) and its `before` and `after` sides, and a scenario lists what changed in `changed_in`:
 
 ```bash
-jq -r '.scenarios[] | [.change, (.changed_in | join(",")), (.after // .before).narration.text] | @tsv' given-report/delta-data.json
+jq -r '.scenarios[] | [.change, (.changed_in | join(",")), (.after // .before).narration.text] | @tsv' given-report/delta.json
 ```
 
 A scenario changes in its title, steps, tags, status or reason, parameters or attachments, never in its node ID, source location, duration, error or stories.

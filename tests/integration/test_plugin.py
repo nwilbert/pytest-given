@@ -4084,7 +4084,7 @@ def test_a_run_that_runs_no_tests_leaves_the_previous_report_untouched(
     discard the previous one."""
     with given(t'a suite with one {pg["Scenario"].l} and its written {pg["Report"].l}'):
         pytester.makepyfile(_SUITE)
-        json_path = pytester.path / 'report-data.json'
+        json_path = pytester.path / 'report.json'
         pytester.runpytest(f'--given-json={json_path}')
         written = json_path.read_bytes()
     with when(t'the suite runs again with {mode}'):
@@ -4104,7 +4104,7 @@ def test_a_selection_matching_no_test_leaves_the_previous_report_untouched(
     pytester: pytest.Pytester,
 ) -> None:
     pytester.makepyfile(_SUITE)
-    json_path = pytester.path / 'report-data.json'
+    json_path = pytester.path / 'report.json'
     pytester.runpytest(f'--given-json={json_path}')
     written = json_path.read_bytes()
     result = pytester.runpytest(f'--given-json={json_path}', '-k', 'nomatch')
@@ -4117,7 +4117,7 @@ def test_a_run_without_the_setup_plugins_still_writes_its_report(
 ) -> None:
     """`-p no:setupplan` and `-p no:setuponly` take their options with them."""
     pytester.makepyfile(_SUITE)
-    json_path = pytester.path / 'report-data.json'
+    json_path = pytester.path / 'report.json'
     result = pytester.runpytest(
         '-p', 'no:setupplan', '-p', 'no:setuponly', f'--given-json={json_path}'
     )
@@ -4216,7 +4216,7 @@ def test_given_html_alone_writes_no_json(pytester: pytest.Pytester) -> None:
     with then('the HTML rendering is written'):
         assert html_path.exists()
     with then('no JSON lands in the default location'):
-        assert not (pytester.path / 'given-report' / 'report-data.json').exists()
+        assert not (pytester.path / 'given-report' / 'report.json').exists()
 
 
 def test_given_json_alone_writes_json(pytester: pytest.Pytester) -> None:

@@ -8,7 +8,7 @@ The [example delta](examples/delta.html){ target=_blank } compares two versions 
 pytest-given delta before.json after.json
 ```
 
-The command writes `given-report/delta-data.json` and `given-report/delta.html`. The HTML looks and works like the [HTML report](html-report.md), with added, removed and changed shown in green, red and amber. It has a Scenarios tab and, when a term changed, a Glossary tab. Warnings go to stderr, as `Warning: …` lines, and do not stop the command.
+The command writes `given-report/delta.json` and `given-report/delta.html`. The HTML looks and works like the [HTML report](html-report.md), with added, removed and changed shown in green, red and amber. It has a Scenarios tab and, when a term changed, a Glossary tab. Warnings go to stderr, as `Warning: …` lines, and do not stop the command.
 
 The command takes its flags from the command line only. See [Standalone CLI](cli.md#delta) for each flag and its default. The [`pytest-given-delta` agent skill](ai-agents.md#agent-skills) guides an agent through a delta. The agent builds the two reports in git worktrees, finds renames with `git`, and records them in the rename log.
 

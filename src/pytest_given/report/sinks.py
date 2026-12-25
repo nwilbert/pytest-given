@@ -31,9 +31,9 @@ from .theme import DEFAULT_THEME, Theme
 # Where a bare --given-json / --given-html / `pytest-given report` writes.
 # Report-layout facts, so both entry points read them from here rather than
 # each spelling their own.
-DEFAULT_JSON_PATH = Path('given-report/report-data.json')
+DEFAULT_JSON_PATH = Path('given-report/report.json')
 DEFAULT_HTML_PATH = Path('given-report/report.html')
-DEFAULT_DELTA_JSON_PATH = Path('given-report/delta-data.json')
+DEFAULT_DELTA_JSON_PATH = Path('given-report/delta.json')
 DEFAULT_DELTA_HTML_PATH = Path('given-report/delta.html')
 
 # What a Markdown sink path may end in — also how `pytest-given report` tells

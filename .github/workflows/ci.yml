@@ -102,10 +102,10 @@ jobs:
         env:
           PR_NUMBER: ${{ github.event.number }}
         run: |
-          git show HEAD^1:examples/self-report/self-report-data.json > "$RUNNER_TEMP/before.json"
+          git show HEAD^1:examples/self-report/self-report.json > "$RUNNER_TEMP/before.json"
           uv sync --locked --no-dev
           uv run --no-sync pytest-given delta "$RUNNER_TEMP/before.json" \
-            examples/self-report/self-report-data.json \
+            examples/self-report/self-report.json \
             --before-label main --after-label "#$PR_NUMBER" \
             --title "pytest-given self-report changes in #$PR_NUMBER" \
             > "$RUNNER_TEMP/delta.txt" 2>&1 || true

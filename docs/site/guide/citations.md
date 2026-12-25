@@ -89,7 +89,7 @@ Citations link to the HTML report you publish, but the `pytest-given citations` 
     pytest-given citations update docs/ README.md
     ```
 
-    It reads the JSON report at `given-report/report-data.json`, where a bare `--given-json` writes it. Pass `--report PATH` for one written elsewhere.
+    It reads the JSON report at `given-report/report.json`, where a bare `--given-json` writes it. Pass `--report PATH` for one written elsewhere.
 
 6. **Check** in CI that the documents match the report:
 

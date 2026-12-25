@@ -112,7 +112,7 @@
 ## ✓ Without `--report`, `citations` reads the JSON «report» a bare `--given-json` writes
 `tests/integration/test_cli_citations.py::test_citations_without_report_reads_the_default_json_report`
 
-- **given** a JSON «report» at `given-report/report-data.json`
+- **given** a JSON «report» at `given-report/report.json`
 - **given** a document with a stale «citation»
     - 📎 document:
         ```

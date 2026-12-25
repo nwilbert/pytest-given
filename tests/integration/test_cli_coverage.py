@@ -68,7 +68,7 @@ def test_coverage_reads_the_default_report(
 ) -> None:
     monkeypatch.chdir(tmp_path)
     (tmp_path / 'given-report').mkdir()
-    _written(tmp_path / 'given-report', story_report(), 'report-data.json')
+    _written(tmp_path / 'given-report', story_report(), 'report.json')
     assert main(['coverage']) == 1
     assert len(json.loads(capsys.readouterr().out)) == 3
 

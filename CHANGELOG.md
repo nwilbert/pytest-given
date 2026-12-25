@@ -13,6 +13,10 @@ form `## [x.y.z] - YYYY-MM-DD`.
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking.** A bare `--given-json` writes `given-report/report.json` and `pytest-given delta` writes `given-report/delta.json`, instead of `report-data.json` and `delta-data.json`, and the CLI reads `given-report/report.json` by default: update scripts that name the old paths, and delete the old files, which no run updates anymore.
+
 ## [0.7.2] - 2026-12-12
 
 The [self-report delta](https://nwilbert.github.io/pytest-given/latest/deltas/0.7.2.html) lists the scenarios and glossary terms this release added, removed or changed.

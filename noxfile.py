@@ -455,7 +455,7 @@ def _run_citations(
     it relatively, for the self-report the specs, which link the hosted one,
     and for coffeeshop the README, which links the `/latest/` one like its
     other links into the site."""
-    report = f'examples/{slug}/{slug}-data.json'
+    report = f'examples/{slug}/{slug}.json'
     session.run(
         'pytest-given',
         'citations',
@@ -517,7 +517,7 @@ def _regenerate_examples(session: nox.Session) -> None:
         session.run(
             'pytest',
             test_file,
-            f'--given-json=examples/{slug}/{slug}-data.json',
+            f'--given-json=examples/{slug}/{slug}.json',
             f'--given-html=examples/{slug}/{slug}.html',
             f'--given-md=examples/{slug}/{slug}.md',
             f'--given-title={title}',
@@ -555,7 +555,7 @@ def _regenerate_examples(session: nox.Session) -> None:
 
 
 _DELTA_EXAMPLE = Path('examples/delta')
-_DELTA_EXAMPLE_JSON = _DELTA_EXAMPLE / 'delta-data.json'
+_DELTA_EXAMPLE_JSON = _DELTA_EXAMPLE / 'delta.json'
 _DELTA_EXAMPLE_FILE = 'test_delta_booking.py'
 # Unset for the staged runs, whatever CI exports, but the first: it hands each
 # run its side's made-up commit, as a real pair of runs would record one. The
@@ -730,7 +730,7 @@ def _build_docs(session: nox.Session, docs_version: str) -> None:
         session.run(
             'pytest-given',
             'report',
-            f'examples/{slug}/{slug}-data.json',
+            f'examples/{slug}/{slug}.json',
             '-o',
             (_DOCS_SITE / 'examples' / f'{slug}.html').as_posix(),
             '--source-link=github',
@@ -829,7 +829,7 @@ def _regenerate_self_report(session: nox.Session) -> None:
         'tests',
         '-m',
         'pytest_given',
-        '--given-json=examples/self-report/self-report-data.json',
+        '--given-json=examples/self-report/self-report.json',
         '--given-html=examples/self-report/self-report.html',
         '--given-md=examples/self-report/self-report.md',
         '--given-title=pytest-given Self-Report',
@@ -893,7 +893,7 @@ def benchmark(session: nox.Session) -> None:
     session.run(
         'pytest',
         'benchmarks/test_large_scenarios.py',
-        '--given-json=benchmarks/large-scenarios-data.json',
+        '--given-json=benchmarks/large-scenarios.json',
         '--given-html=benchmarks/large-scenarios.html',
         '--given-source-link=github',
         # A report URL turns on the copy buttons and their citation lines.

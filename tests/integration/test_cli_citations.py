@@ -150,7 +150,7 @@ def test_documents_that_never_link_the_report_are_refused(
 def test_citations_without_report_reads_the_default_json_report(
     tmp_path: Path, monkeypatch
 ) -> None:
-    with given(t'a JSON {pg["Report"].l} at `given-report/report-data.json`'):
+    with given(t'a JSON {pg["Report"].l} at `given-report/report.json`'):
         monkeypatch.chdir(tmp_path)
         _write_report(tmp_path, name=DEFAULT_JSON_PATH)
     with given(t'a document with a stale {pg["Citation"].l}'):

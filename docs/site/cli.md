@@ -5,7 +5,7 @@
 `pytest-given report` renders the HTML or Markdown report from a saved JSON file at any time:
 
 ```bash
-pytest-given report path/to/report-data.json -o path/to/report.html \
+pytest-given report path/to/report.json -o path/to/report.html \
     --source-link=vscode
 ```
 
@@ -13,14 +13,14 @@ The CLI takes its settings from flags only, never from your pytest config, and i
 
 ```bash
 uvx --exclude-newer 7days --exclude-newer-package pytest-given=false \
-    pytest-given@<version> report path/to/report-data.json
+    pytest-given@<version> report path/to/report.json
 ```
 
 `--exclude-newer 7days` leaves out releases of pytest-given's dependencies from the last week, since a malicious one is often found and pulled within days. `--exclude-newer-package pytest-given=false` exempts pytest-given itself, whose version you name. The command needs uv 0.9.25 or newer. With an older uv, leave both options out.
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `JSON_FILE` | `given-report/report-data.json` | The JSON report to render. The default is where a bare `--given-json` writes it. |
+| `JSON_FILE` | `given-report/report.json` | The JSON report to render. The default is where a bare `--given-json` writes it. |
 | `-o PATH` | `given-report/report.html`, stdout for Markdown | The output file. A `.md` or `.markdown` name implies `--format md`. |
 | `--format html\|md` | `html` | The output format. Markdown printed to stdout has no `<!-- pytest-given:md:start -->` markers. The plugin adds them only to separate the report from pytest's own output. |
 | `--source-link=PRESET` | `none` | The same presets and URL templates as `--given-source-link` (see [Source links](configuration/source-links.md)). With `none`, file:line is shown as plain text. With `--format md`, the option is checked but has no effect. |
@@ -51,7 +51,7 @@ Neither command runs tests. Both read the JSON report of an earlier run, which m
 | Option | Default | Description |
 |--------|---------|-------------|
 | `DOCUMENT …` | | The Markdown files to read. A directory is searched recursively for `*.md`. |
-| `--report PATH` | `given-report/report-data.json` | The JSON report. The default is where a bare `--given-json` writes it. |
+| `--report PATH` | `given-report/report.json` | The JSON report. The default is where a bare `--given-json` writes it. |
 | `--report-url URL` | the URL in the JSON report | The URL the HTML report is served from, like `--given-report-url`. |
 | `--report-path PATH` | none | Where the HTML report sits in the repository once your docs build has placed it, so relative links to it are read too. |
 | `--list` | off | `check` only. Print every report link on a line of its own, `path:line: glyph kind key` (`link` in place of the glyph for a plain report link), with its citation findings indented under it. The summary and exit code stay as they are. |
@@ -70,7 +70,7 @@ Neither command runs tests. Both read the JSON report of an earlier run, which m
 
 ```bash
 pytest-given delta before.json after.json
-pytest-given delta given-report/delta-data.json
+pytest-given delta given-report/delta.json
 ```
 
 Run it from your current checkout, so it reads the current rename log.
@@ -78,7 +78,7 @@ Run it from your current checkout, so it reads the current rename log.
 | Option | Default | Description |
 |--------|---------|-------------|
 | `BEFORE AFTER` | | The two JSON reports to compare. Given one delta JSON instead, the command re-renders its HTML. |
-| `--json PATH` | `given-report/delta-data.json` | The delta JSON to write. Two inputs only. |
+| `--json PATH` | `given-report/delta.json` | The delta JSON to write. Two inputs only. |
 | `--html PATH` | `given-report/delta.html` | The delta HTML to write. |
 | `--renames PATH` | `given-renames.toml`, when it exists | The [rename log](delta-report.md#the-rename-log). Two inputs only. |
 | `--before-label LABEL` | the git tag on the before commit | The before side's version label. Two inputs only. |
@@ -107,7 +107,7 @@ pytest-given coverage
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `JSON_FILE` | `given-report/report-data.json` | The JSON report. The default is where a bare `--given-json` writes it. |
+| `JSON_FILE` | `given-report/report.json` | The JSON report. The default is where a bare `--given-json` writes it. |
 
 It prints a JSON array to stdout, one record per sentence in story then sentence order: `story_id`, `sentence_id`, `tracked` (false for a sentence with fewer than two glossary terms, which only a [pin](guide/domain-storytelling.md#pins) can cover) and `scenario_ids`.
 

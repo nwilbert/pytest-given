@@ -54,7 +54,8 @@ mistake shipped to PyPI is permanent.
       `uv run nox -s self_report` in a worktree of the *before* commit, with
       that commit's own environment, since the suite imports the plugin's
       internals. The version warning is expected. The two reports are each
-      checkout's `examples/self-report/self-report-data.json`. Pass
+      checkout's `examples/self-report/self-report.json`
+      (`self-report-data.json` in v0.7.2 and earlier). Pass
       `--after-label v<version>`, since the tag doesn't exist yet, and
       `--before-label v<previous version>` when the *before* commit has no tag,
       as when the last delta ended before the tagged release commit.
