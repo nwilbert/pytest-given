@@ -1277,12 +1277,12 @@
 <h1 id="standalone-cli">Standalone CLI<a class="headerlink" href="#standalone-cli" title="Permanent link">&para;</a></h1>
 <h2 id="report">Report<a class="headerlink" href="#report" title="Permanent link">&para;</a></h2>
 <p><code>pytest-given report</code> renders the HTML or Markdown report from a saved JSON file at any time:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pytest-given<span class="w"> </span>report<span class="w"> </span>path/to/report-data.json<span class="w"> </span>-o<span class="w"> </span>path/to/report.html<span class="w"> </span><span class="se">\</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pytest-given<span class="w"> </span>report<span class="w"> </span>path/to/report.json<span class="w"> </span>-o<span class="w"> </span>path/to/report.html<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span>--source-link<span class="o">=</span>vscode
 </code></pre></div>
 <p>The CLI takes its settings from flags only, never from your pytest config, and imports none of your code. So it also runs without installing. Pin a version that reads the JSON file's <a href="../json-schemas/#versions">schema version</a>, such as the one that wrote it:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>uvx<span class="w"> </span>--exclude-newer<span class="w"> </span>7days<span class="w"> </span>--exclude-newer-package<span class="w"> </span>pytest-given<span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span>pytest-given@&lt;version&gt;<span class="w"> </span>report<span class="w"> </span>path/to/report-data.json
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span>pytest-given@&lt;version&gt;<span class="w"> </span>report<span class="w"> </span>path/to/report.json
 </code></pre></div>
 <p><code>--exclude-newer 7days</code> leaves out releases of pytest-given's dependencies from the last week, since a malicious one is often found and pulled within days. <code>--exclude-newer-package pytest-given=false</code> exempts pytest-given itself, whose version you name. The command needs uv 0.9.25 or newer. With an older uv, leave both options out.</p>
 <table>
@@ -1296,7 +1296,7 @@
 <tbody>
 <tr>
 <td><code>JSON_FILE</code></td>
-<td><code>given-report/report-data.json</code></td>
+<td><code>given-report/report.json</code></td>
 <td>The JSON report to render. The default is where a bare <code>--given-json</code> writes it.</td>
 </tr>
 <tr>
@@ -1366,7 +1366,7 @@
 </tr>
 <tr>
 <td><code>--report PATH</code></td>
-<td><code>given-report/report-data.json</code></td>
+<td><code>given-report/report.json</code></td>
 <td>The JSON report. The default is where a bare <code>--given-json</code> writes it.</td>
 </tr>
 <tr>
@@ -1401,7 +1401,7 @@
 <h2 id="delta">Delta<a class="headerlink" href="#delta" title="Permanent link">&para;</a></h2>
 <p><code>pytest-given delta</code> builds a <a href="../delta-report/">delta report</a> from two JSON reports, or re-renders the HTML of a delta JSON:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>pytest-given<span class="w"> </span>delta<span class="w"> </span>before.json<span class="w"> </span>after.json
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>pytest-given<span class="w"> </span>delta<span class="w"> </span>given-report/delta-data.json
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>pytest-given<span class="w"> </span>delta<span class="w"> </span>given-report/delta.json
 </code></pre></div>
 <p>Run it from your current checkout, so it reads the current rename log.</p>
 <table>
@@ -1420,7 +1420,7 @@
 </tr>
 <tr>
 <td><code>--json PATH</code></td>
-<td><code>given-report/delta-data.json</code></td>
+<td><code>given-report/delta.json</code></td>
 <td>The delta JSON to write. Two inputs only.</td>
 </tr>
 <tr>
@@ -1484,7 +1484,7 @@
 <tbody>
 <tr>
 <td><code>JSON_FILE</code></td>
-<td><code>given-report/report-data.json</code></td>
+<td><code>given-report/report.json</code></td>
 <td>The JSON report. The default is where a bare <code>--given-json</code> writes it.</td>
 </tr>
 </tbody>
