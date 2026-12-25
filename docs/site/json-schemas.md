@@ -12,4 +12,4 @@ The delta JSON, which `pytest-given delta` writes, follows a published [JSON Sch
 
 ## Versions
 
-A published schema file never changes which reports pytest-given reads. It changes only in its descriptions, or to state a rule pytest-given already enforced when reading. Any other change to the JSON's shape, an added optional field included, comes with a new schema version and a new file. Each `$schema` URL points at the latest documentation, which keeps serving the file of every version.
+Within a schema version, the JSON changes only by additions, such as a new optional field, type or enum value. Every report or delta an earlier pytest-given wrote in that version stays valid, and its schema file is updated in place. The file may also change in its descriptions, or to state a rule pytest-given already enforced when reading. An older pytest-given refuses a file that uses a later addition, so read a file with the pytest-given that wrote it or a newer one. Removing, renaming or requiring a field comes with a new schema version and a new file. Each `$schema` URL points at the latest documentation, which keeps serving the file of every version.

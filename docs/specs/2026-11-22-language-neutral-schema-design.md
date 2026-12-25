@@ -22,12 +22,12 @@ The rule this design enforces: **no reader of the JSON parses pytest or Python s
 
 The report JSON is the whole interface for a recorder in another language. Such a recorder lives in its own repository and writes the report itself: grouping its cases into parameter tables, resolving its glossary and making its slugs unique are its own work, in its own language. pytest-given offers it no intermediate format and no `ingest` command. The capture model stays what the pytest-xdist hand-off needs, internal and unversioned. The recorder renders, compares and cites its report with `pytest-given report`, `delta` and `citations`, which already read report JSON.
 
-That makes the report JSON a format other programs write, so its versioning changes once the first such recorder ships against a released v1:
+That makes the report JSON a format other programs write, so v1 stays valid for what they wrote:
 
-- v1 changes only by additions an earlier writer's output still satisfies, such as a new optional field or enum value. Such a change rewrites `report-v1.schema.json` instead of bumping the version, and a recorder that writes the addition documents the lowest pytest-given that reads it.
+- v1 changes only by additions an earlier writer's output still satisfies, such as a new optional field or enum value. Such a change rewrites `report-v1.schema.json` instead of bumping the version. This holds while pytest-given is the JSON's only reader, since an older reader refuses the addition. A recorder that writes the addition documents the lowest pytest-given that reads it.
 - Removing, renaming or requiring a field makes a new version, a rare and announced event. How readers treat v1 then is decided with it.
 
-Until then, the AGENTS.md rules stand: a change to a released report's shape bumps the version, and a report of another version is a one-line error.
+A report of another version is a one-line error until the first such recorder ships.
 
 ## Anti-goals
 
