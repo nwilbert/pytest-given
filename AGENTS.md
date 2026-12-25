@@ -10,7 +10,7 @@ See [README.md](README.md) for the pitch and quick start, and the [documentation
 uv sync --group dev
 ```
 
-**All Python invocations go through `uv run`** — `uv run pytest …`, `uv run python -m …`, `uv run nox …`. There is no system `python` on PATH; bare `python` / `pytest` calls will fail. This applies to one-off commands (running a single test file, REPL exploration) too, not just nox sessions.
+**All Python invocations go through `uv run`** — `uv run pytest …`, `uv run python -m …`, `uv run nox …`. A bare `python` or `pytest` may be missing, or may run another interpreter without the project's dependencies. This applies to one-off commands (running a single test file, REPL exploration) too, not just nox sessions.
 
 **Never prepend `cd <path> &&` to commands.** The working directory is already set to the project root; the `cd` is redundant and triggers a permission prompt.
 
