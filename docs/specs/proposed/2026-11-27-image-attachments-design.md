@@ -32,7 +32,7 @@ A new attachment type, `FileAttachment`, sits beside `Attachment` and `Attachmen
 
 `AttachmentRef.content_type` takes the image types too. The shape admits other file types later without a new type. No reader needs a file's size, so the schema holds none. *My call.*
 
-**Files are content-addressed**: pytest-given writes them as `<document stem>.attachments/<sha256>.<extension>`, beside the document. `coffeeshop.json` and `coffeeshop.html` in one directory share `coffeeshop.attachments/`. The same screenshot attached in several cases is stored once, and pytest-xdist workers cannot collide. That layout is how pytest-given writes the files, not part of the schema: a reader follows `path` and never builds one.
+**Files are content-addressed**: pytest-given writes them as `<document file name>.attachments/<sha256>.<extension>`, beside the document: `report.html` has `report.html.attachments/`. The same screenshot attached in several cases is stored once, and pytest-xdist workers cannot collide. Each document owns its folder, so `report.json` and `report.html` each hold a copy: with a shared folder, re-rendering one could delete an image the other still names. That layout is how pytest-given writes the files, not part of the schema: a reader follows `path` and never builds one.
 
 ## Writing
 
@@ -42,16 +42,18 @@ A new attachment type, `FileAttachment`, sits beside `Attachment` and `Attachmen
 - A `pathlib.Path` is read when `attach` is called, so a file later overwritten or deleted does no harm, and stored the same way, a `.svg` path as `image/svg+xml`. For the other formats the signature decides, not the extension: a JPEG named `.png` is stored as `image/jpeg`. A file that is no image raises, suggesting `attach(label, path.read_text())` for a text file. Today a `Path` is stored as a JSON string of the path, so this is a **Breaking.** entry: `attach(label, str(path))` keeps the old behavior.
 - `content_type='image/svg+xml'` (or any image type) on a `str` or `bytes` states the format outright. Without it a `str` is always text, never a path or an SVG.
 
-During a run, the pytest recorder writes each payload once into a staging directory the controller creates and hands to pytest-xdist workers, so a capture carries only references. `emit_sinks` copies the files its documents reference into each document's folder, and discards them with the documents on failure. *Builder's call:* where the staging directory lives.
+During a run, the pytest recorder writes each payload once into a staging directory the controller creates and hands to pytest-xdist workers, so a capture carries only references. *Builder's call:* where the staging directory lives.
+
+`emit_sinks` keeps each document's folder to the images the document names. It copies in the missing ones, writes the documents, and then removes the files no longer named, so an interrupted run leaves extra files rather than a document without its images. It removes only files named `<sha256>.<known extension>`, and the folder once it is empty. A failed run that discards a document discards its images by the same rule.
 
 A recorder in another language writes the files beside its report itself, in any layout, since a reader only follows `path`.
 
 ## Reading
 
-- **HTML.** An image attachment's badge expands to `<img loading="lazy">` with the relative path, scaled down by CSS to the content width. An SVG goes through `<img>` too, never inlined into the page, so no script in it runs. `--given-embed-attachments`, and `--embed-attachments` on `pytest-given report`, inline every image as a data URI and write no folder, for a report that has to travel as one file.
-- **Markdown.** `![label](path)`, relative to the Markdown file.
+- **HTML.** An image attachment's badge expands to `<img loading="lazy">` with the relative path, scaled down by CSS to the content width. An SVG goes through `<img>` too, never inlined into the page, so no script in it runs. `--given-embed-attachments`, and `--embed-attachments` on `pytest-given report` and `pytest-given delta`, inline every image in the HTML as a data URI and write no folder for it, for a page that has to travel as one file. The JSON and Markdown keep theirs.
+- **Markdown.** `![label](path)`, relative to the Markdown file. Markdown printed to stdout has no folder to link into, so it names the image instead: `[image: Screenshot, image/png]`.
 - **`pytest-given report`** resolves each path against the input JSON's directory and copies the files into the new document's folder. A missing file is a warning naming it, and the image then shows as its label.
-- **The delta** pairs image attachments by label, as it pairs text. Two with equal `sha256` are unchanged, and two with different ones are `modified`, without a line diff. So is a label whose attachment changed between text and an image. An attachment cell of a parameter table compares the same way: two image cells with different `sha256`s give a `CellDelta` with no `lines`. The delta page shows the before and after images side by side, and the delta writer copies both sides' referenced files into its own folder, rewriting the paths. Content addressing lets both sides share it.
+- **The delta** pairs image attachments by label, as it pairs text. Two with equal `sha256` are unchanged, and two with different ones are `modified`, without a line diff. So is a label whose attachment changed between text and an image. An attachment cell of a parameter table compares the same way: two image cells with different `sha256`s give a `CellDelta` with no `lines`. The delta page shows the before and after images side by side, and the delta writer copies both sides' referenced files into the folder of each document it writes, rewriting the paths. Content addressing lets both sides share it.
 - **Citations and coverage** read no attachments.
 
 ## Glossary
