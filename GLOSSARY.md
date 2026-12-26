@@ -18,7 +18,7 @@ This glossary covers pytest-given's own bounded context. The terminology a *user
 | Phase | The category of a **Step**: `given`, `when`, or `then`. A step has exactly one phase. |
 | when_then | One block that narrates a `when` action and its `then` outcome as two sibling steps. Used mainly to narrate an expected raise, so the action and its outcome stay distinct steps. |
 | Tag | A free-form label on a scenario. A `/` nests it: `ticket/ABC-123` sits under `ticket`. |
-| Attachment | A labeled piece of text or JSON bound to the step being narrated. |
+| Attachment | A labeled piece of text, JSON or an image bound to the step being narrated. An image lives in a file beside the report, which names it. |
 
 ## Parametrization
 

@@ -38,7 +38,7 @@ A delta on a pull request shows reviewers what merging it changes. A GitHub `pul
 
 Neither commit has a tag, so label the sides, such as `--before-label main --after-label "#123"`. Record a rename in the pull request's own rename log, without `rev` (see [When an entry applies](#when-an-entry-applies)).
 
-pytest-given's own [CI workflow](https://github.com/nwilbert/pytest-given/blob/main/.github/workflows/ci.yml) does this in its `reports` job, and keeps the delta's HTML as a workflow artifact. It reads the before report from the self-report committed at `HEAD^1`. A project that commits no report builds it in a worktree instead. A second job, `delta-comment`, posts the delta's summary on the pull request. It runs none of the pull request's code, because it holds a token that can write, and it skips a pull request from a fork, which gets no such token.
+pytest-given's own [CI workflow](https://github.com/nwilbert/pytest-given/blob/main/.github/workflows/ci.yml) does this in its `reports` job, and keeps the delta's HTML as a workflow artifact. It reads the before report from the self-report committed at `HEAD^1`. It extracts the report's whole directory there, not the JSON alone, since the report's [images](guide/attachments.md#images) are files beside it. It passes `--embed-attachments`, so the uploaded HTML shows them on its own. A project that commits no report builds it in a worktree instead. A second job, `delta-comment`, posts the delta's summary on the pull request. It runs none of the pull request's code, because it holds a token that can write, and it skips a pull request from a fork, which gets no such token.
 
 ## What counts as a change
 
@@ -49,13 +49,15 @@ A scenario found on both sides is *changed* when one of these parts differs. The
 - **Tags**
 - **Status**, including a skip or xfail reason.
 - **Parameters**: the parameter table's columns, cases, cell values, and case statuses and reasons.
-- **Attachments**: an attachment's content or content type, or an `attachment` column or cell.
+- **Attachments**: an attachment's content or content type, or an `attachment` column or cell. A changed text shows its line diff, and a changed [image](guide/attachments.md#images) the before and after images side by side.
 
 Steps compare by their text, with each value as the report shows it. A term ref compares by its term, so renaming a term does not change the scenarios that use it. A case ID that pytest generates from the values does not count, only the values do. A custom case ID counts. Nothing else counts, such as the node ID, the source location, the duration, the error or the stories.
 
 A term is *changed* when its name or definition differs.
 
 A value that differs on every run makes its scenario changed in every delta. Examples are a timestamp, a generated ID, or a default `str()` with a memory address. Fix it at its source, with a fixed clock, a seeded ID generator or a stable `__str__`, or replace it with a fixed placeholder before attaching. Until then, the HTML's *Changed in* filter can hide the scenarios that changed only in their attachments.
+
+**Images compare byte for byte.** One different pixel makes the scenario changed, so a clock on the page, an animation or another platform's font rendering marks it in every delta. Before you attach screenshots, freeze the time, turn animations off, and compare only reports from the same platform.
 
 ## How scenarios pair
 

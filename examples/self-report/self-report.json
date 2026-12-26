@@ -2,7 +2,7 @@
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json",
   "metadata": {
     "project": "pytest-given",
-    "timestamp": "2026-12-26T09:49:35.129039+00:00",
+    "timestamp": "2026-12-26T09:50:09.827532+00:00",
     "tools": [
       {
         "role": "language",
@@ -20,7 +20,7 @@
         "version": "0.7.2"
       }
     ],
-    "commit_sha": "6d30ccf8abb3003856ac9783b7e48a2b04bea312",
+    "commit_sha": "3614ba6c7e4eac833fbbe38867396228a9f319f9",
     "title": "pytest-given Self-Report",
     "report_url": "https://nwilbert.github.io/pytest-given/dev/examples/self-report.html",
     "kind": "report",
@@ -55,7 +55,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 66,
+      "duration_ms": 63,
       "steps": [
         {
           "phase": "given",
@@ -540,7 +540,7 @@
       "slug": "cli/cli_glossary_only_renders_just_the_glossary",
       "tags": [],
       "status": "passed",
-      "duration_ms": 53,
+      "duration_ms": 54,
       "steps": [
         {
           "phase": "given",
@@ -684,7 +684,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 54,
+      "duration_ms": 53,
       "steps": [
         {
           "phase": "given",
@@ -1965,7 +1965,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 150,
+      "duration_ms": 151,
       "steps": [
         {
           "phase": "given",
@@ -2145,7 +2145,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 71,
+      "duration_ms": 69,
       "steps": [
         {
           "phase": "given",
@@ -2239,7 +2239,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 139,
+      "duration_ms": 137,
       "steps": [
         {
           "phase": "given",
@@ -2477,7 +2477,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 97,
+      "duration_ms": 99,
       "steps": [
         {
           "phase": "given",
@@ -2607,7 +2607,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 164,
+      "duration_ms": 163,
       "steps": [
         {
           "phase": "given",
@@ -3141,7 +3141,7 @@
       "slug": "cli_skills/install_prunes_directories_emptied_by_stale_file_removal",
       "tags": [],
       "status": "passed",
-      "duration_ms": 8,
+      "duration_ms": 7,
       "steps": [
         {
           "phase": "given",
@@ -3336,7 +3336,7 @@
       "slug": "plugin/a_scenario_reaches_the_report_with_its_tags_and_term_refs",
       "tags": [],
       "status": "passed",
-      "duration_ms": 29,
+      "duration_ms": 31,
       "steps": [
         {
           "phase": "given",
@@ -3518,7 +3518,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 28,
+      "duration_ms": 31,
       "steps": [
         {
           "phase": "given",
@@ -3604,7 +3604,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 43,
+      "duration_ms": 48,
       "steps": [
         {
           "phase": "given",
@@ -3700,7 +3700,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 19,
+      "duration_ms": 21,
       "steps": [
         {
           "phase": "given",
@@ -3798,7 +3798,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 28,
+      "duration_ms": 32,
       "steps": [
         {
           "phase": "given",
@@ -3878,7 +3878,7 @@
       "slug": "plugin/unannotated_test_not_in_report",
       "tags": [],
       "status": "passed",
-      "duration_ms": 26,
+      "duration_ms": 29,
       "steps": [
         {
           "phase": "given",
@@ -3987,7 +3987,7 @@
       "slug": "plugin/step_fixture_appears_as_given_step",
       "tags": [],
       "status": "passed",
-      "duration_ms": 25,
+      "duration_ms": 28,
       "steps": [
         {
           "phase": "given",
@@ -4116,7 +4116,7 @@
       "slug": "plugin/a_scenario_is_timed_from_past_its_step_fixture_setup",
       "tags": [],
       "status": "passed",
-      "duration_ms": 550,
+      "duration_ms": 552,
       "steps": [
         {
           "phase": "given",
@@ -4243,7 +4243,7 @@
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 39,
+      "duration_ms": 44,
       "steps": [
         {
           "phase": "given",
@@ -4427,7 +4427,7 @@
         "spec/parameter-table-case-ids"
       ],
       "status": "passed",
-      "duration_ms": 64,
+      "duration_ms": 58,
       "steps": [
         {
           "phase": "given",
@@ -4688,7 +4688,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 16,
+      "duration_ms": 17,
       "steps": [
         {
           "phase": "given",
@@ -4801,7 +4801,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 22,
+      "duration_ms": 23,
       "steps": [
         {
           "phase": "given",
@@ -4918,7 +4918,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 20,
+      "duration_ms": 16,
       "steps": [
         {
           "phase": "given",
@@ -5068,7 +5068,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 9,
+      "duration_ms": 7,
       "steps": [
         {
           "phase": "given",
@@ -5142,7 +5142,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 18,
+      "duration_ms": 17,
       "steps": [
         {
           "phase": "given",
@@ -5265,7 +5265,7 @@
         "spec/language-neutral-schema"
       ],
       "status": "passed",
-      "duration_ms": 58,
+      "duration_ms": 59,
       "steps": [
         {
           "phase": "given",
@@ -5472,7 +5472,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 48,
+      "duration_ms": 49,
       "steps": [
         {
           "phase": "given",
@@ -5861,7 +5861,7 @@
       "slug": "plugin/a_rerun_scenario_is_reported_as_its_last_attempt",
       "tags": [],
       "status": "passed",
-      "duration_ms": 28,
+      "duration_ms": 30,
       "steps": [
         {
           "phase": "given",
@@ -6126,7 +6126,7 @@
       "slug": "plugin/editor_source_link_resolves_against_the_rootdir",
       "tags": [],
       "status": "passed",
-      "duration_ms": 81,
+      "duration_ms": 80,
       "steps": [
         {
           "phase": "given",
@@ -6202,7 +6202,7 @@
       "slug": "plugin/scenario_matched_against_two_stories",
       "tags": [],
       "status": "passed",
-      "duration_ms": 29,
+      "duration_ms": 28,
       "steps": [
         {
           "phase": "given",
@@ -6362,7 +6362,7 @@
       "slug": "plugin/a_declared_story_no_scenario_covers_appears",
       "tags": [],
       "status": "passed",
-      "duration_ms": 26,
+      "duration_ms": 27,
       "steps": [
         {
           "phase": "given",
@@ -6498,7 +6498,7 @@
       "slug": "plugin/a_pinned_scenario_still_counts_its_step_pins",
       "tags": [],
       "status": "passed",
-      "duration_ms": 27,
+      "duration_ms": 31,
       "steps": [
         {
           "phase": "given",
@@ -6789,7 +6789,7 @@
       "slug": "plugin/a_wide_fixture_pin_counts_in_every_scenario_it_reaches",
       "tags": [],
       "status": "passed",
-      "duration_ms": 32,
+      "duration_ms": 28,
       "steps": [
         {
           "phase": "given",
@@ -7074,7 +7074,7 @@
       "slug": "plugin/a_given_annotation_retells_the_step_fixture_pins",
       "tags": [],
       "status": "passed",
-      "duration_ms": 78,
+      "duration_ms": 82,
       "steps": [
         {
           "phase": "given",
@@ -7301,7 +7301,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 291,
+      "duration_ms": 298,
       "steps": [
         {
           "phase": "given",
@@ -7543,7 +7543,7 @@
       "slug": "plugin/a_glossary_constructed_in_a_test_does_not_count",
       "tags": [],
       "status": "passed",
-      "duration_ms": 25,
+      "duration_ms": 27,
       "steps": [
         {
           "phase": "given",
@@ -7646,7 +7646,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 17,
+      "duration_ms": 18,
       "steps": [
         {
           "phase": "given",
@@ -7769,7 +7769,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 28,
+      "duration_ms": 61,
       "steps": [
         {
           "phase": "given",
@@ -7898,7 +7898,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 107,
+      "duration_ms": 74,
       "steps": [
         {
           "phase": "given",
@@ -8250,7 +8250,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 125,
+      "duration_ms": 128,
       "steps": [
         {
           "phase": "given",
@@ -8437,7 +8437,7 @@
       "slug": "plugin/given_md_lines_ini_drops_the_anchor_line",
       "tags": [],
       "status": "passed",
-      "duration_ms": 25,
+      "duration_ms": 26,
       "steps": [
         {
           "phase": "given",
@@ -8621,7 +8621,7 @@
       "slug": "plugin/given_html_alone_writes_no_json",
       "tags": [],
       "status": "passed",
-      "duration_ms": 80,
+      "duration_ms": 79,
       "steps": [
         {
           "phase": "given",
@@ -8707,7 +8707,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 8,
+      "duration_ms": 12,
       "steps": [
         {
           "phase": "given",
@@ -8802,7 +8802,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 16,
+      "duration_ms": 17,
       "steps": [
         {
           "phase": "given",
@@ -8891,7 +8891,7 @@
       "slug": "plugin/given_title_cli_flag_names_the_report",
       "tags": [],
       "status": "passed",
-      "duration_ms": 26,
+      "duration_ms": 30,
       "steps": [
         {
           "phase": "given",
@@ -8993,7 +8993,7 @@
       "slug": "plugin/given_theme_cli_flag_sets_the_report_default",
       "tags": [],
       "status": "passed",
-      "duration_ms": 87,
+      "duration_ms": 88,
       "steps": [
         {
           "phase": "given",
@@ -9084,7 +9084,7 @@
       "slug": "plugin/md_on_stdout_is_utf8_on_a_codepage_console",
       "tags": [],
       "status": "passed",
-      "duration_ms": 338,
+      "duration_ms": 329,
       "steps": [
         {
           "phase": "given",
@@ -9158,7 +9158,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 9,
+      "duration_ms": 10,
       "steps": [
         {
           "phase": "given",
@@ -9261,7 +9261,7 @@
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 28,
+      "duration_ms": 29,
       "steps": [
         {
           "phase": "given",
@@ -9425,7 +9425,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 18,
+      "duration_ms": 17,
       "steps": [
         {
           "phase": "given",
@@ -9641,7 +9641,7 @@
         "spec/boolean-phrases"
       ],
       "status": "passed",
-      "duration_ms": 27,
+      "duration_ms": 28,
       "steps": [
         {
           "phase": "given",
@@ -9808,7 +9808,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 25,
+      "duration_ms": 30,
       "steps": [
         {
           "phase": "given",
@@ -9951,7 +9951,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 19,
+      "duration_ms": 17,
       "steps": [
         {
           "phase": "given",
@@ -10208,7 +10208,7 @@
       "slug": "plugin_file_glossary/file_glossary_kinds_resolved_in_report",
       "tags": [],
       "status": "passed",
-      "duration_ms": 331,
+      "duration_ms": 333,
       "steps": [
         {
           "phase": "given",
@@ -10386,7 +10386,7 @@
         "spec/glossary-sections"
       ],
       "status": "passed",
-      "duration_ms": 385,
+      "duration_ms": 405,
       "steps": [
         {
           "phase": "given",
@@ -10556,6 +10556,451 @@
       "pins": null
     },
     {
+      "id": "tests/integration/test_plugin_images.py::test_an_attached_image_is_stored_beside_each_report_file",
+      "narration": {
+        "text": "An image attachment lands in a folder beside each report file, which names it by path and hash",
+        "parts": [
+          {
+            "value": "An image "
+          },
+          {
+            "term_id": "attachment",
+            "display": "attachment"
+          },
+          {
+            "value": " lands in a folder beside each "
+          },
+          {
+            "term_id": "report",
+            "display": "report"
+          },
+          {
+            "value": " file, which names it by path and hash"
+          }
+        ]
+      },
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin_images"
+      ],
+      "case_identity": null,
+      "slug": "plugin_images/an_attached_image_is_stored_beside_each_report_file",
+      "tags": [
+        "spec/image-attachments"
+      ],
+      "status": "passed",
+      "duration_ms": 92,
+      "steps": [
+        {
+          "phase": "given",
+          "narration": {
+            "text": "a step that attaches the bytes of a PNG screenshot",
+            "parts": [
+              {
+                "value": "a "
+              },
+              {
+                "term_id": "step",
+                "display": "step"
+              },
+              {
+                "value": " that attaches the bytes of a PNG screenshot"
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "when",
+          "narration": {
+            "text": "the suite writes its JSON, HTML and Markdown reports",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "the run passes",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "each file has an .attachments folder of its own holding the image",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "the JSON names the image by its relative path, format and sha256",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "the HTML shows the image and the Markdown links it",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        }
+      ],
+      "parameters": null,
+      "error": null,
+      "reason": null,
+      "source": {
+        "relpath": "tests/integration/test_plugin_images.py",
+        "line": 41
+      },
+      "story_ids": [],
+      "pins": null
+    },
+    {
+      "id": "tests/integration/test_plugin_images.py::test_embedded_images_leave_the_html_one_file",
+      "narration": {
+        "text": "With --given-embed-attachments, the HTML holds its images and travels as one file",
+        "parts": []
+      },
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin_images"
+      ],
+      "case_identity": null,
+      "slug": "plugin_images/embedded_images_leave_the_html_one_file",
+      "tags": [
+        "spec/image-attachments"
+      ],
+      "status": "passed",
+      "duration_ms": 96,
+      "steps": [
+        {
+          "phase": "given",
+          "narration": {
+            "text": "a step that attaches the bytes of a PNG screenshot",
+            "parts": [
+              {
+                "value": "a "
+              },
+              {
+                "term_id": "step",
+                "display": "step"
+              },
+              {
+                "value": " that attaches the bytes of a PNG screenshot"
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "when",
+          "narration": {
+            "text": "the suite writes its JSON and HTML with --given-embed-attachments",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "the run passes",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "the HTML has the image as a data URI, and no folder",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "the JSON keeps its folder",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        }
+      ],
+      "parameters": null,
+      "error": null,
+      "reason": null,
+      "source": {
+        "relpath": "tests/integration/test_plugin_images.py",
+        "line": 77
+      },
+      "story_ids": [],
+      "pins": null
+    },
+    {
+      "id": "tests/integration/test_plugin_images.py::test_markdown_on_stdout_names_an_image",
+      "narration": {
+        "text": "Markdown printed to stdout names an image, having no folder to link into",
+        "parts": []
+      },
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin_images"
+      ],
+      "case_identity": null,
+      "slug": "plugin_images/markdown_on_stdout_names_an_image",
+      "tags": [
+        "spec/image-attachments"
+      ],
+      "status": "passed",
+      "duration_ms": 34,
+      "steps": [
+        {
+          "phase": "given",
+          "narration": {
+            "text": "a step that attaches the bytes of a PNG screenshot",
+            "parts": [
+              {
+                "value": "a "
+              },
+              {
+                "term_id": "step",
+                "display": "step"
+              },
+              {
+                "value": " that attaches the bytes of a PNG screenshot"
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "when",
+          "narration": {
+            "text": "the suite runs with a bare --given-md",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "the image shows as `[image: Screenshot, image/png]`",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        }
+      ],
+      "parameters": null,
+      "error": null,
+      "reason": null,
+      "source": {
+        "relpath": "tests/integration/test_plugin_images.py",
+        "line": 100
+      },
+      "story_ids": [],
+      "pins": null
+    },
+    {
+      "id": "tests/integration/test_plugin_images.py::test_what_is_no_image_fails_the_run",
+      "narration": {
+        "text": "A test that attaches `bytes` or a path that is no image, or not of the format it names, fails the run, and the message says what to pass",
+        "parts": [
+          {
+            "value": "A test that attaches `bytes` or a path that is no image, or not of the format it names, fails the run, and the message says what to pass"
+          }
+        ]
+      },
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin_images"
+      ],
+      "case_identity": null,
+      "slug": "plugin_images/what_is_no_image_fails_the_run",
+      "tags": [
+        "validation",
+        "spec/image-attachments"
+      ],
+      "status": "passed",
+      "duration_ms": 89,
+      "steps": [
+        {
+          "phase": "given",
+          "narration": {
+            "text": "a test that calls attach with the label Screenshot and {content}",
+            "parts": [
+              {
+                "value": "a test that calls attach with the label Screenshot and "
+              },
+              {
+                "name": "content",
+                "column_id": "content",
+                "literal": false,
+                "phrases": null
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "when",
+          "narration": {
+            "text": "the suite runs with --given-json",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "the run fails and writes no report",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "the message suggests {remedy}",
+            "parts": [
+              {
+                "value": "the message suggests "
+              },
+              {
+                "name": "remedy",
+                "column_id": "remedy",
+                "literal": false,
+                "phrases": null
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        }
+      ],
+      "parameters": {
+        "columns": [
+          {
+            "id": "content",
+            "name": "content",
+            "kind": "param"
+          },
+          {
+            "id": "remedy",
+            "name": "remedy",
+            "kind": "param"
+          }
+        ],
+        "cases": [
+          {
+            "id": "unknown bytes",
+            "node_id": "tests/integration/test_plugin_images.py::test_what_is_no_image_fails_the_run[unknown bytes]",
+            "values": [
+              "b'%PDF-1.7'",
+              "content_type='image/svg+xml'"
+            ],
+            "status": "passed",
+            "error": null,
+            "custom_id": true,
+            "reason": null
+          },
+          {
+            "id": "a text file",
+            "node_id": "tests/integration/test_plugin_images.py::test_what_is_no_image_fails_the_run[a text file]",
+            "values": [
+              "Path('app.log')",
+              "attach(label, path.read_text())"
+            ],
+            "status": "passed",
+            "error": null,
+            "custom_id": true,
+            "reason": null
+          },
+          {
+            "id": "another format",
+            "node_id": "tests/integration/test_plugin_images.py::test_what_is_no_image_fails_the_run[another format]",
+            "values": [
+              "b'\\x89PNG\\r\\n\\x1a\\n one', content_type='image/jpeg'",
+              "leave content_type= out"
+            ],
+            "status": "passed",
+            "error": null,
+            "custom_id": true,
+            "reason": null
+          }
+        ]
+      },
+      "error": null,
+      "reason": null,
+      "source": {
+        "relpath": "tests/integration/test_plugin_images.py",
+        "line": 113
+      },
+      "story_ids": [],
+      "pins": null
+    },
+    {
       "id": "tests/integration/test_plugin_lint.py::test_disabled_by_default_records_no_sources_and_reports_nothing",
       "narration": {
         "text": "Narration lint is off unless it is asked for",
@@ -10578,7 +11023,7 @@
       "slug": "plugin_lint/disabled_by_default_records_no_sources_and_reports_nothing",
       "tags": [],
       "status": "passed",
-      "duration_ms": 17,
+      "duration_ms": 19,
       "steps": [
         {
           "phase": "given",
@@ -10682,7 +11127,7 @@
       "slug": "plugin_lint/enabled_error_finding_fails_the_run",
       "tags": [],
       "status": "passed",
-      "duration_ms": 16,
+      "duration_ms": 19,
       "steps": [
         {
           "phase": "given",
@@ -10789,7 +11234,7 @@
       "slug": "plugin_lint/enabled_clean_suite_exits_zero_and_captures_sources",
       "tags": [],
       "status": "passed",
-      "duration_ms": 16,
+      "duration_ms": 18,
       "steps": [
         {
           "phase": "given",
@@ -10911,7 +11356,7 @@
       "slug": "plugin_lint/warn_override_prints_but_does_not_fail",
       "tags": [],
       "status": "passed",
-      "duration_ms": 16,
+      "duration_ms": 17,
       "steps": [
         {
           "phase": "given",
@@ -11042,7 +11487,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 68,
+      "duration_ms": 75,
       "steps": [
         {
           "phase": "given",
@@ -11283,7 +11728,7 @@
       "slug": "plugin_lint/the_flag_overrides_the_ini_in_both_directions",
       "tags": [],
       "status": "passed",
-      "duration_ms": 30,
+      "duration_ms": 35,
       "steps": [
         {
           "phase": "given",
@@ -11398,7 +11843,7 @@
       "slug": "plugin_lint/lint_error_does_not_mask_a_more_specific_exit_code",
       "tags": [],
       "status": "passed",
-      "duration_ms": 14,
+      "duration_ms": 16,
       "steps": [
         {
           "phase": "given",
@@ -11497,7 +11942,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 88,
+      "duration_ms": 84,
       "steps": [
         {
           "phase": "given",
@@ -11589,7 +12034,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 60,
+      "duration_ms": 48,
       "steps": [
         {
           "phase": "given",
@@ -11742,7 +12187,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 29,
+      "duration_ms": 28,
       "steps": [
         {
           "phase": "given",
@@ -11897,7 +12342,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 555,
+      "duration_ms": 472,
       "steps": [
         {
           "phase": "given",
@@ -14641,7 +15086,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 0,
       "steps": [
         {
           "phase": "given",
@@ -17742,6 +18187,187 @@
       "source": {
         "relpath": "tests/unit/capture/test_glossary.py",
         "line": 478
+      },
+      "story_ids": [],
+      "pins": null
+    },
+    {
+      "id": "tests/unit/capture/test_images.py::test_a_files_signature_beats_its_extension",
+      "narration": {
+        "text": "An attached file's format comes from its signature, and only an SVG's, which has none, from its extension",
+        "parts": []
+      },
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_images"
+      ],
+      "case_identity": null,
+      "slug": "images/a_files_signature_beats_its_extension",
+      "tags": [
+        "spec/image-attachments"
+      ],
+      "status": "passed",
+      "duration_ms": 0,
+      "steps": [
+        {
+          "phase": "given",
+          "narration": {
+            "text": "a file named {name} that holds a {holds} image",
+            "parts": [
+              {
+                "value": "a file named "
+              },
+              {
+                "name": "name",
+                "column_id": "name",
+                "literal": false,
+                "phrases": null
+              },
+              {
+                "value": " that holds a "
+              },
+              {
+                "name": "holds",
+                "column_id": "holds",
+                "literal": false,
+                "phrases": null
+              },
+              {
+                "value": " image"
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "when",
+          "narration": {
+            "text": "a step attaches its path",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "it is recorded as {content_type}",
+            "parts": [
+              {
+                "value": "it is recorded as "
+              },
+              {
+                "name": "content_type",
+                "column_id": "content_type",
+                "literal": false,
+                "phrases": null
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        }
+      ],
+      "parameters": {
+        "columns": [
+          {
+            "id": "name",
+            "name": "name",
+            "kind": "param"
+          },
+          {
+            "id": "holds",
+            "name": "holds",
+            "kind": "param"
+          },
+          {
+            "id": "content_type",
+            "name": "content_type",
+            "kind": "param"
+          }
+        ],
+        "cases": [
+          {
+            "id": "JPEG-shot.png-image/jpeg",
+            "node_id": "tests/unit/capture/test_images.py::test_a_files_signature_beats_its_extension[JPEG-shot.png-image/jpeg]",
+            "values": [
+              "shot.png",
+              "JPEG",
+              "image/jpeg"
+            ],
+            "status": "passed",
+            "error": null,
+            "custom_id": false,
+            "reason": null
+          },
+          {
+            "id": "PNG-shot.svg-image/png",
+            "node_id": "tests/unit/capture/test_images.py::test_a_files_signature_beats_its_extension[PNG-shot.svg-image/png]",
+            "values": [
+              "shot.svg",
+              "PNG",
+              "image/png"
+            ],
+            "status": "passed",
+            "error": null,
+            "custom_id": false,
+            "reason": null
+          },
+          {
+            "id": "PNG-shot-image/png",
+            "node_id": "tests/unit/capture/test_images.py::test_a_files_signature_beats_its_extension[PNG-shot-image/png]",
+            "values": [
+              "shot",
+              "PNG",
+              "image/png"
+            ],
+            "status": "passed",
+            "error": null,
+            "custom_id": false,
+            "reason": null
+          },
+          {
+            "id": "SVG-shot.svg-image/svg+xml",
+            "node_id": "tests/unit/capture/test_images.py::test_a_files_signature_beats_its_extension[SVG-shot.svg-image/svg+xml]",
+            "values": [
+              "shot.svg",
+              "SVG",
+              "image/svg+xml"
+            ],
+            "status": "passed",
+            "error": null,
+            "custom_id": false,
+            "reason": null
+          },
+          {
+            "id": "SVG-SHOT.SVG-image/svg+xml",
+            "node_id": "tests/unit/capture/test_images.py::test_a_files_signature_beats_its_extension[SVG-SHOT.SVG-image/svg+xml]",
+            "values": [
+              "SHOT.SVG",
+              "SVG",
+              "image/svg+xml"
+            ],
+            "status": "passed",
+            "error": null,
+            "custom_id": false,
+            "reason": null
+          }
+        ]
+      },
+      "error": null,
+      "reason": null,
+      "source": {
+        "relpath": "tests/unit/capture/test_images.py",
+        "line": 101
       },
       "story_ids": [],
       "pins": null
@@ -25606,7 +26232,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 0,
       "steps": [
         {
           "phase": "given",
@@ -26607,7 +27233,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 3,
       "steps": [
         {
           "phase": "given",
@@ -27013,7 +27639,7 @@
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 0,
       "steps": [
         {
           "phase": "given",
@@ -28141,7 +28767,7 @@
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 5,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -28542,7 +29168,7 @@
         "spec/term-citations"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 0,
       "steps": [
         {
           "phase": "given",
@@ -32292,7 +32918,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 3,
+      "duration_ms": 0,
       "steps": [
         {
           "phase": "given",
@@ -33507,7 +34133,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 145
+        "line": 147
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -33751,7 +34377,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 199
+        "line": 201
       },
       "story_ids": [],
       "pins": null
@@ -33897,7 +34523,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 232
+        "line": 234
       },
       "story_ids": [],
       "pins": null
@@ -34024,7 +34650,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 332
+        "line": 334
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -34138,7 +34764,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 365
+        "line": 367
       },
       "story_ids": [],
       "pins": null
@@ -34305,7 +34931,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 397
+        "line": 399
       },
       "story_ids": [],
       "pins": null
@@ -34414,7 +35040,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 574
+        "line": 576
       },
       "story_ids": [],
       "pins": null
@@ -34556,7 +35182,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 794
+        "line": 796
       },
       "story_ids": [],
       "pins": null
@@ -34687,7 +35313,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 915
+        "line": 917
       },
       "story_ids": [],
       "pins": null
@@ -34826,7 +35452,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1016
+        "line": 1018
       },
       "story_ids": [],
       "pins": null
@@ -34933,7 +35559,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1035
+        "line": 1037
       },
       "story_ids": [],
       "pins": null
@@ -35040,7 +35666,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1102
+        "line": 1104
       },
       "story_ids": [],
       "pins": null
@@ -35137,7 +35763,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1423
+        "line": 1425
       },
       "story_ids": [],
       "pins": null
@@ -35245,7 +35871,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1439
+        "line": 1441
       },
       "story_ids": [],
       "pins": null
@@ -35353,7 +35979,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1482
+        "line": 1484
       },
       "story_ids": [],
       "pins": null
@@ -35466,7 +36092,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1564
+        "line": 1566
       },
       "story_ids": [],
       "pins": null
@@ -35604,7 +36230,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1911
+        "line": 1913
       },
       "story_ids": [],
       "pins": null
@@ -35735,7 +36361,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1968
+        "line": 1970
       },
       "story_ids": [],
       "pins": null
@@ -35873,7 +36499,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 2121
+        "line": 2123
       },
       "story_ids": [],
       "pins": null
@@ -36011,7 +36637,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 2153
+        "line": 2155
       },
       "story_ids": [],
       "pins": null
@@ -36145,7 +36771,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 2209
+        "line": 2211
       },
       "story_ids": [],
       "pins": null
@@ -36266,7 +36892,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 2735
+        "line": 2762
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -36396,7 +37022,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 2895
+        "line": 2922
       },
       "story_ids": [],
       "pins": null
@@ -36523,7 +37149,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 3012
+        "line": 3039
       },
       "story_ids": [],
       "pins": null
@@ -36713,7 +37339,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 3042
+        "line": 3069
       },
       "story_ids": [],
       "pins": null
@@ -36832,7 +37458,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 3161
+        "line": 3188
       },
       "story_ids": [],
       "pins": null
@@ -36963,7 +37589,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 3409
+        "line": 3436
       },
       "story_ids": [],
       "pins": null
@@ -37094,7 +37720,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 3476
+        "line": 3503
       },
       "story_ids": [],
       "pins": null
@@ -37218,7 +37844,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 3500
+        "line": 3527
       },
       "story_ids": [],
       "pins": null
@@ -42486,7 +43112,7 @@
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 81,
+      "duration_ms": 77,
       "steps": [
         {
           "phase": "given",
@@ -42717,7 +43343,7 @@
       "slug": "html_renderer/a_report_without_scenarios_opens_on_its_glossary",
       "tags": [],
       "status": "passed",
-      "duration_ms": 51,
+      "duration_ms": 50,
       "steps": [
         {
           "phase": "given",
@@ -43004,7 +43630,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 111,
+      "duration_ms": 105,
       "steps": [
         {
           "phase": "given",
@@ -46291,10 +46917,10 @@
         "kind": "object",
         "canonical": "Attachment",
         "definition": {
-          "text": "A labeled piece of text or JSON bound to the step being narrated.",
+          "text": "A labeled piece of text, JSON or an image bound to the step being narrated. An image lives in a file beside the report, which names it.",
           "parts": [
             {
-              "value": "A labeled piece of text or JSON bound to the step being narrated."
+              "value": "A labeled piece of text, JSON or an image bound to the step being narrated. An image lives in a file beside the report, which names it."
             }
           ]
         },

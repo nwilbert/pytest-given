@@ -13,7 +13,7 @@ The rule this design enforces: **no reader of the JSON parses pytest or Python s
 ## Non-goals
 
 - **An extension point** for fields or enum values a recorder adds on its own (`x-` keys, an `extensions` object, open enums). Every object stays `additionalProperties: false` and every enum closed. A later design may add one.
-- **Open attachment content types.** Text and JSON are all a report holds here. Images come with their own spec, [Image attachments](proposed/2026-11-27-image-attachments-design.md), which lands after this one. Video, PDFs and other MIME types belong to the extension question.
+- **Open attachment content types.** Text and JSON are all a report holds here. Images come with their own spec, [Image attachments](2026-11-27-image-attachments-design.md), which landed after this one. Video, PDFs and other MIME types belong to the extension question.
 - **An `xpassed` status.** A non-strict XPASS stays `passed`, a strict one `failed`, as today.
 - **A recorder for any other language.** This design makes one possible. Writing it is separate work.
 - **Reading reports of other schema versions.** As AGENTS.md says, a report of another version is a one-line error.

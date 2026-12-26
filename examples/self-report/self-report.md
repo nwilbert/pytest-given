@@ -1546,6 +1546,46 @@
 - **then** the «avoided words» survive, note included
 - **then** the page data carries each «avoided word» as a plain word
 
+## ✓ An image «attachment» lands in a folder beside each «report» file, which names it by path and hash
+`tests/integration/test_plugin_images.py::test_an_attached_image_is_stored_beside_each_report_file` · spec/image-attachments
+
+- **given** a «step» that attaches the bytes of a PNG screenshot
+- **when** the suite writes its JSON, HTML and Markdown reports
+- **then** the run passes
+- **then** each file has an .attachments folder of its own holding the image
+- **then** the JSON names the image by its relative path, format and sha256
+- **then** the HTML shows the image and the Markdown links it
+
+## ✓ With --given-embed-attachments, the HTML holds its images and travels as one file
+`tests/integration/test_plugin_images.py::test_embedded_images_leave_the_html_one_file` · spec/image-attachments
+
+- **given** a «step» that attaches the bytes of a PNG screenshot
+- **when** the suite writes its JSON and HTML with --given-embed-attachments
+- **then** the run passes
+- **then** the HTML has the image as a data URI, and no folder
+- **then** the JSON keeps its folder
+
+## ✓ Markdown printed to stdout names an image, having no folder to link into
+`tests/integration/test_plugin_images.py::test_markdown_on_stdout_names_an_image` · spec/image-attachments
+
+- **given** a «step» that attaches the bytes of a PNG screenshot
+- **when** the suite runs with a bare --given-md
+- **then** the image shows as `[image: Screenshot, image/png]`
+
+## ✓ A test that attaches `bytes` or a path that is no image, or not of the format it names, fails the run, and the message says what to pass · 3 cases
+`tests/integration/test_plugin_images.py::test_what_is_no_image_fails_the_run` · validation, spec/image-attachments
+
+- **given** a test that calls attach with the label Screenshot and {content}
+- **when** the suite runs with --given-json
+- **then** the run fails and writes no report
+- **then** the message suggests {remedy}
+
+| case ID | content | remedy |
+|---|---|---|
+| unknown bytes | b'%PDF-1.7' | content_type='image/svg+xml' |
+| a text file | Path('app.log') | attach(label, path.read_text()) |
+| another format | b'\\x89PNG\\r\\n\\x1a\\n one', content_type='image/jpeg' | leave content_type= out |
+
 ## ✓ «Narration lint» is off unless it is asked for
 `tests/integration/test_plugin_lint.py::test_disabled_by_default_records_no_sources_and_reports_nothing`
 
@@ -2399,6 +2439,21 @@
 - **when** a «term» is declared through the section and another outside it
 - **then** only the first «term» carries the «glossary section»
 - **then** the declared term records the line of the call in this file
+
+## ✓ An attached file's format comes from its signature, and only an SVG's, which has none, from its extension · 5 cases
+`tests/unit/capture/test_images.py::test_a_files_signature_beats_its_extension` · spec/image-attachments
+
+- **given** a file named {name} that holds a {holds} image
+- **when** a step attaches its path
+- **then** it is recorded as {content_type}
+
+| name | holds | content_type |
+|---|---|---|
+| shot.png | JPEG | image/jpeg |
+| shot.svg | PNG | image/png |
+| shot | PNG | image/png |
+| shot.svg | SVG | image/svg+xml |
+| SHOT.SVG | SVG | image/svg+xml |
 
 ## ✓ An «uncategorized» «term» takes its kind from the «slots» it fills · 4 cases
 `tests/unit/capture/test_kind_inference.py::test_an_uncategorized_term_takes_its_kind_from_its_slots` · diagnostics

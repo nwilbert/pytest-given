@@ -11,6 +11,7 @@ from .collector import (
 from .file_glossary import ParagraphGlossary, TableGlossary
 from .glossary import Glossary, GlossarySection, registered_glossaries
 from .glossary_resolution import session_glossary
+from .images import ImageStaging
 from .process_state import (
     begin_capture_session,
     capture_snapshot,
@@ -50,6 +51,7 @@ __all__ = [
     'FixtureRecording',
     'Glossary',
     'GlossarySection',
+    'ImageStaging',
     'ParagraphGlossary',
     'ScenarioDecorator',
     'StepDescriptor',

@@ -23,13 +23,18 @@ from .session import (
     pytest_sessionstart,
     pytest_terminal_summary,
 )
-from .workers import pytest_testnodedown, pytest_testnodeready
+from .workers import (
+    pytest_configure_node,
+    pytest_testnodedown,
+    pytest_testnodeready,
+)
 
 __all__ = [
     'pytest_addoption',
     'pytest_collection_finish',
     'pytest_collection_modifyitems',
     'pytest_configure',
+    'pytest_configure_node',
     'pytest_fixture_setup',
     'pytest_itemcollected',
     'pytest_load_initial_conftests',

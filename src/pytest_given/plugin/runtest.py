@@ -105,7 +105,8 @@ def _capture_param_spec(item: pytest.Item, node_id: NodeId, *, group: bool) -> N
 
 @pytest.hookimpl(trylast=True)
 def pytest_runtest_teardown(item: pytest.Item) -> None:
-    """Undo what `pytest_runtest_setup` published for this item.
+    """Stage the item's images, and undo what `pytest_runtest_setup` published
+    for it.
 
     Keyed on `published_for`, not on `active_scenario_id`: the call report
     has already finished the scenario, so that is None here, and a
@@ -113,10 +114,12 @@ def pytest_runtest_teardown(item: pytest.Item) -> None:
     process-global ContextVar. `trylast` puts this after the finalizers, which
     still need the collector.
     """
+    collector = session_collector(item.config)
+    collector.staging.flush()
     state = session_state(item.config)
     if state.published_for != NodeId(item.nodeid):
         return
-    session_collector(item.config).exit_unannotated_test()
+    collector.exit_unannotated_test()
     state.published_for = None
     set_active_collector(None)
 

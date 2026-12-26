@@ -1,8 +1,8 @@
 """Promoting a step's attachments: any whose payload varies becomes a column."""
 
 from ..model import (
-    Attachment,
     AttachmentLabel,
+    AttachmentPayload,
     AttachmentRef,
     CapturedStep,
     NodeId,
@@ -15,7 +15,7 @@ from .raw_params import case_key
 
 # One step's attachments grouped by label, in the order that case recorded
 # them — what `_by_label` builds and the promotion walk pairs by.
-type LabeledAttachments = dict[AttachmentLabel, list[Attachment]]
+type LabeledAttachments = dict[AttachmentLabel, list[AttachmentPayload]]
 
 
 def templatize_attachments(
@@ -47,7 +47,9 @@ def templatize_attachments(
     out: list[StepAttachment] = []
     seen: dict[AttachmentLabel, int] = {}
     for attachment in step.attachments:
-        assert isinstance(attachment, Attachment), 'a recorded tree holds no refs'
+        assert not isinstance(attachment, AttachmentRef), (
+            'a recorded tree holds no refs'
+        )
         occurrence = seen.get(attachment.label, 0)
         seen[attachment.label] = occurrence + 1
         out.append(_promote_occurrence(attachment, occurrence, others, builder))
@@ -60,31 +62,28 @@ def _by_label(step: CapturedStep) -> LabeledAttachments:
     """That step's attachments grouped by label, in the order it recorded them."""
     out: LabeledAttachments = {}
     for attachment in step.attachments:
-        assert isinstance(attachment, Attachment), 'a recorded tree holds no refs'
+        assert not isinstance(attachment, AttachmentRef), (
+            'a recorded tree holds no refs'
+        )
         out.setdefault(attachment.label, []).append(attachment)
     return out
 
 
 def _promote_occurrence(
-    attachment: Attachment,
+    attachment: AttachmentPayload,
     occurrence: int,
     others: dict[NodeId, LabeledAttachments],
     builder: ColumnBuilder,
 ) -> StepAttachment:
     """The baseline's `occurrence`-th attachment of `attachment.label`: stays
-    inline when every comparable case's occurrence matches it byte for byte,
+    inline when every comparable case's occurrence is the same payload,
     otherwise promoted to a column with a content-less badge left in its place.
     """
     theirs = {
         node_id: _occurrence(by_label, attachment.label, occurrence)
         for node_id, by_label in others.items()
     }
-    if all(
-        other is not None
-        and (other.content, other.content_type)
-        == (attachment.content, attachment.content_type)
-        for other in theirs.values()
-    ):
+    if all(other == attachment for other in theirs.values()):
         return attachment
     column = builder.new_column('attachment', attachment.label)
     for node_id, other in theirs.items():
@@ -126,7 +125,7 @@ def _max_count(label: AttachmentLabel, others: dict[NodeId, LabeledAttachments])
 
 def _occurrence(
     by_label: LabeledAttachments, label: AttachmentLabel, index: int
-) -> Attachment | None:
+) -> AttachmentPayload | None:
     """That case's `index`-th attachment carrying `label`, or None when the case
     attached that label fewer times than `index` requires."""
     matching = by_label.get(label, [])

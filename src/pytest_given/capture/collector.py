@@ -20,6 +20,7 @@ from ..model import (
     CaseIdentity,
     ContentType,
     ErrorInfo,
+    FileAttachment,
     NodeId,
     Phase,
     Pin,
@@ -30,6 +31,7 @@ from ..model import (
     StoryId,
     scenario_identity,
 )
+from .images import Image, ImageStaging
 from .source import PACKAGE_ROOT
 from .template import Template, narration_from
 
@@ -130,7 +132,13 @@ class Collector:
     """Accumulates a session's scenarios, and the open step stack each one is
     recorded into."""
 
-    def __init__(self, *, capture_step_source: bool = False) -> None:
+    def __init__(
+        self,
+        *,
+        capture_step_source: bool = False,
+        staging: ImageStaging | None = None,
+    ) -> None:
+        self.staging = staging or ImageStaging()
         # Whether steps record their body's source anchor (narration lint
         # only); off is the zero-cost default — no frame walking happens.
         self.capture_step_source = capture_step_source
@@ -368,6 +376,28 @@ class Collector:
         *,
         content_type: ContentType = 'text',
     ) -> None:
+        self._open_step(label).attachments.append(
+            Attachment(
+                label=AttachmentLabel(label),
+                content=content,
+                content_type=content_type,
+            )
+        )
+
+    def attach_image(self, label: str, image: Image) -> None:
+        """Record the image by its path in the staging folder."""
+        step = self._open_step(label)
+        step.attachments.append(
+            FileAttachment(
+                label=AttachmentLabel(label),
+                content_type=image.content_type,
+                path=self.staging.add(image),
+                sha256=image.sha256,
+            )
+        )
+
+    def _open_step(self, label: str) -> CapturedStep:
+        """The step an attachment binds to."""
         if not self.recording:
             self.refuse_recording(f"attach '{label}'")
         stack = self._target_stack()
@@ -381,13 +411,7 @@ class Collector:
                 'binds to the step being recorded; move the call inside a '
                 'given/when/then block.'
             )
-        stack[-1].attachments.append(
-            Attachment(
-                label=AttachmentLabel(label),
-                content=content,
-                content_type=content_type,
-            )
-        )
+        return stack[-1]
 
     def refuse_recording(self, action: str) -> NoReturn:
         """Refuse a recording the current state cannot take; only for when

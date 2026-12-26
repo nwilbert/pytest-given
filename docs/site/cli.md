@@ -26,12 +26,17 @@ uvx --exclude-newer 7days --exclude-newer-package pytest-given=false \
 | `--source-link=PRESET` | `none` | The same presets and URL templates as `--given-source-link` (see [Source links](configuration/source-links.md)). With `none`, file:line is shown as plain text. With `--format md`, the option is checked but has no effect. |
 | `--theme=light\|dark\|auto` | `auto` | The theme the report opens in, like `--given-theme`. |
 | `--report-url=URL` | the URL in the JSON file | The URL the citations copied from the report link to, like `--given-report-url`. Render a report this way for each place it is served from. |
+| `--embed-attachments` | off | Put attached [images](guide/attachments.md#images) into the HTML instead of a folder beside it, like `--given-embed-attachments`. |
 | `--no-lines` | off | Leave the line out of each Markdown scenario anchor, like `--no-given-md-lines`. Render both sides of a diff this way. |
 | `--glossary-only` | off | Render an HTML report with only the Glossary tab, for readers who need the vocabulary and not the tests. Scenarios, stories, each term's *Other forms* list and the citation copy menus are left out. The JSON file is not changed. |
+
+The command copies the report's images from beside the JSON file into a folder beside the document it writes. If the JSON file is a symlink, it also looks beside the real file. A missing image is a `Warning: …` line on stderr, and the report shows its label instead.
 
 `pytest-given report` exits 2 when:
 
 - it cannot read the JSON file, or cannot render or write the report.
+- an image doesn't match the hash the report records for it, so the report would show the wrong one.
+- the output's file name holds a backslash or starts like a Windows drive (`a:b.html`), which no image path can hold.
 - an option value is invalid, such as an unknown `--theme` or `--source-link` preset, or a `--report-url` that is not an absolute http(s) URL.
 - `--glossary-only` comes with Markdown output or a `--report-url`, or the report has no glossary terms.
 - the report is malformed. The message names the path and reason of each problem.
@@ -84,6 +89,7 @@ Run it from your current checkout, so it reads the current rename log.
 | `--before-label LABEL` | the git tag on the before commit | The before side's version label. Two inputs only. |
 | `--after-label LABEL` | the git tag on the after commit | The after side's version label. Two inputs only. |
 | `--title TITLE` | the after report's title | The delta's title, kept in its JSON. Two inputs only. |
+| `--embed-attachments` | off | As for `report`. |
 | `--source-link=PRESET` | `none` | As for `report`. |
 | `--theme=light\|dark\|auto` | `auto` | As for `report`. |
 
@@ -96,6 +102,7 @@ It prints a summary of the counts and exits 0 whether or not anything changed. I
 - a report is given where a delta JSON is expected, or the reverse.
 - a report or delta JSON is malformed. The message names the path and reason of each problem.
 - the rename log is malformed.
+- an image doesn't match the hash its report records for it. A missing image only warns, and the two sides still compare.
 
 ## Coverage
 

@@ -17,6 +17,7 @@ from ..report import (
     DEFAULT_HTML_PATH,
     DEFAULT_JSON_PATH,
     DEFAULT_THEME,
+    EMBED_ATTACHMENTS_HELP,
     SOURCE_LINK_HELP,
     THEME_HELP,
     SinkConfig,
@@ -79,6 +80,12 @@ def pytest_addoption(parser: pytest.Parser) -> None:
             "End each Markdown scenario with its test function's source, under "
             'its line numbers, for reviewing step text against step body.'
         ),
+    )
+    group.addoption(
+        '--given-embed-attachments',
+        action='store_true',
+        default=False,
+        help=EMBED_ATTACHMENTS_HELP,
     )
     group.addoption(
         '--given-all-frames',
@@ -310,6 +317,7 @@ def _resolve_sinks(
             source_link_template=source_link_template,
             source_root=config.rootpath,
             theme=theme,
+            embed_attachments=bool(config.getoption('given_embed_attachments')),
         )
     except PytestGivenError as error:
         raise PytestGivenError(

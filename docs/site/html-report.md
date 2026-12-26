@@ -1,6 +1,6 @@
 # HTML report
 
-The HTML report is one self-contained file: no server, no external assets. Open it locally, keep it as a CI artifact, or publish it on your docs site. The [Coffeeshop report](examples/coffeeshop.html){ target=_blank } shows the core features, and the [Hotel booking report](examples/hotel-booking.html){ target=_blank } adds a glossary and stories.
+The HTML report is one self-contained file: no server, no external assets. Open it locally, keep it as a CI artifact, or publish it on your docs site. Only a report whose scenarios attach [images](guide/attachments.md#images) has more to it: a `report.html.attachments/` folder that has to go where the file goes, unless `--given-embed-attachments` puts the images into the page. The [Coffeeshop report](examples/coffeeshop.html){ target=_blank } shows the core features, and the [Hotel booking report](examples/hotel-booking.html){ target=_blank } adds a glossary and stories.
 
 ```bash
 pytest --given-html              # writes given-report/report.html

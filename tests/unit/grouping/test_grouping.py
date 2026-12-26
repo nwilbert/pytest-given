@@ -34,6 +34,7 @@ from pytest_given.model import (
     AttachmentRef,
     CapturedTermRef,
     CapturedValue,
+    FileAttachment,
     Narration,
     NarrationLiteral,
     NarrationPart,
@@ -63,6 +64,7 @@ from pytest_given.report.md_renderer import render_md
 from tests.ubiquitous_language import adopt_pytest_given, pg
 from tests.unit.delta.builders import meta
 from tests.unit.grouping.cases import captured
+from tests.unit.model.builders import image
 
 
 def _promotion(param_names: list[str]) -> columns.ColumnBuilder:
@@ -2110,7 +2112,7 @@ def test_a_varying_term_ref_in_a_nested_step_raises_rule_four() -> None:
         group_parametrized(scenarios, info)
 
 
-def _att_step(*attachments: Attachment) -> Step:
+def _att_step(*attachments: Attachment | FileAttachment) -> Step:
     return Step(
         phase='given',
         narration=Narration(text='the machine is stocked'),
@@ -2257,6 +2259,31 @@ def test_rule_five_checks_every_comparable_case_not_just_an_end_one() -> None:
     )
     with pytest.raises(PytestGivenError, match='attachment label'):
         group_parametrized(scenarios, info)
+
+
+def test_an_image_equal_in_every_case_stays_on_the_step() -> None:
+    scenarios, info = _two_case_group([_att_step(image())], [_att_step(image())])
+    grouped = group_parametrized(scenarios, info)[0]
+    assert grouped.parameters is not None
+    assert grouped.steps[0].attachments == [image()]
+    assert [column.kind for column in grouped.parameters.columns] == ['param']
+
+
+@pytest.mark.parametrize(
+    'other',
+    [image(path='b.png', sha256='b' * 64), Attachment('Screenshot', 'no display')],
+    ids=['another-image', 'text'],
+)
+def test_an_image_that_varies_becomes_a_column(
+    other: Attachment | FileAttachment,
+) -> None:
+    scenarios, info = _two_case_group([_att_step(image())], [_att_step(other)])
+    grouped = group_parametrized(scenarios, info)[0]
+    assert grouped.parameters is not None
+    assert grouped.steps[0].attachments == [
+        AttachmentRef('Screenshot', 'image/png', 'attachment:0')
+    ]
+    assert [case.values[-1] for case in grouped.parameters.cases] == [image(), other]
 
 
 def test_reordered_attach_calls_pair_by_label_rather_than_raising() -> None:

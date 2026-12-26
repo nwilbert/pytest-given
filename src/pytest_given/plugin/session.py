@@ -44,6 +44,7 @@ from .node_ids import with_slugs
 from .order import collected_as, in_report_order
 from .runtest import raise_test_refusals
 from .session_capture import SessionCapture
+from .staging import finish_staging
 from .state import (
     capture_bootstrapped,
     given_config,
@@ -177,7 +178,13 @@ def pytest_sessionfinish(session: pytest.Session) -> None:
         built = _build_report(session, capture, write=withheld is None)
         report_dict = built.report_dict
         if report_dict is not None:
-            rendered = emit_sinks(lambda: report_dict, given_config(config).sinks)
+            rendered = emit_sinks(
+                lambda: report_dict,
+                given_config(config).sinks,
+                images_from=(session_collector(config).staging.directory or Path(),),
+            )
+            for message in rendered.warnings:
+                warnings.warn(PytestGivenWarning(message), stacklevel=1)
             if rendered.md_stdout is not None:
                 session_outcome(config).md_stdout = rendered.md_stdout
     except (PytestGivenError, OSError) as error:
@@ -223,6 +230,8 @@ def _local_capture(session: pytest.Session) -> SessionCapture:
     run, since each refuses its own authoring forms."""
     config = session.config
     raise_test_refusals(session_state(config).refusals)
+    # A failing fixture finalizer cuts short the teardown that stages images.
+    finish_staging(session_collector(config).staging)
     scenarios = group_parametrized(
         session_collector(config).scenarios, session_state(config).param_info
     )

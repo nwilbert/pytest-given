@@ -18,7 +18,8 @@ from ..model import PytestGivenError
 from .capture_document import session_capture_from_dict, session_capture_to_dict
 from .runtest import raise_test_refusals
 from .session_capture import SessionCapture, merge_captures
-from .state import WorkerOutput, given_config, session_state
+from .staging import STAGING_DIR_KEY
+from .state import WorkerOutput, given_config, session_collector, session_state
 
 _OUTPUT_KEY = 'pytest_given'
 
@@ -67,6 +68,15 @@ def ship_capture(config: pytest.Config, capture: Callable[[], SessionCapture]) -
     workeroutput = getattr(config, 'workeroutput', None)
     assert isinstance(workeroutput, dict)
     workeroutput[_OUTPUT_KEY] = output
+
+
+@pytest.hookimpl(optionalhook=True)
+def pytest_configure_node(node: _WorkerNode) -> None:
+    """xdist sets its workers up in a `trylast` sessionstart, after ours has
+    made the staging folder."""
+    staging_dir = session_collector(node.config).staging.directory
+    if staging_dir is not None:
+        node.workerinput[STAGING_DIR_KEY] = str(staging_dir)
 
 
 @pytest.hookimpl(optionalhook=True)

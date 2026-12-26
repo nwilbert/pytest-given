@@ -13,7 +13,7 @@ A scenario pairs by its **scenario identity**, its `id` (or a per-case scenario'
 
 **For each release:** start the first delta at the previous release tag, and each later one at the commit the last published one ended at (`.metadata.after.metadata.commit_sha` in its JSON). Skip a release whose delta lists no change. Pass `--title` in words the release's stakeholders know (`--title "Hotel booking changes for v2.4"`), and label a side whose commit has no tag: `--after-label v<version>` for a release not tagged yet, and `--before-label` with the last published delta's `.metadata.after.label` when that delta ended before its release's tag.
 
-**For a pull request:** *after* is the merge commit that a GitHub `pull_request` run checks out, and *before* is its first parent, `HEAD^1`, which a shallow checkout lacks: set `fetch-depth: 0` for `actions/checkout`. The base branch's tip instead would list its newer changes in reverse. Pass `--before-label <base branch> --after-label "#<number>"`.
+**For a pull request:** *after* is the merge commit that a GitHub `pull_request` run checks out, and *before* is its first parent, `HEAD^1`, which a shallow checkout lacks: set `fetch-depth: 0` for `actions/checkout`. The base branch's tip instead would list its newer changes in reverse. Pass `--before-label <base branch> --after-label "#<number>"`. A report's images are files beside it: take the before report with its `<name>.json.attachments/` folder, not the JSON alone, and pass `--embed-attachments` where only the delta's HTML is uploaded.
 
 ## Getting the two reports
 
@@ -84,6 +84,6 @@ rev = "8d41e07c2a9f4b6e1d3c5a7f9e0b2d4c6a8f1e35"
 
 ## Values that differ on every run
 
-A scenario that shows as changed in every delta holds a per-run value, such as a timestamp, a generated ID or a default `str()` with a memory address, in a step, cell or attachment. The fixes are in the authoring skill's [scenarios.md](../pytest-given-authoring/references/scenarios.md), under "Attach content that is the same on every run". Unchecking *Attachments* in the HTML's *Changed in* filter doesn't fix it: it only hides a scenario whose sole changed part is attachments.
+A scenario that shows as changed in every delta holds a per-run value, such as a timestamp, a generated ID or a default `str()` with a memory address, in a step, cell or attachment. The fixes are in the authoring skill's [scenarios.md](../pytest-given-authoring/references/scenarios.md), under "Attach content that is the same on every run". An image compares byte for byte, so a clock, an animation or another platform's font rendering is such a value: freeze the time, turn animations off and compare reports from one platform. Unchecking *Attachments* in the HTML's *Changed in* filter doesn't fix it: it only hides a scenario whose sole changed part is attachments.
 
 *These files are installed by `pytest-given skills install` and overwritten on reinstall — don't edit them in place.*

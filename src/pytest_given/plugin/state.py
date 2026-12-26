@@ -12,6 +12,7 @@ import pytest
 from ..capture import (
     Collector,
     FixtureRecording,
+    ImageStaging,
     ScenarioDecorator,
 )
 from ..capture import (
@@ -21,6 +22,7 @@ from ..grouping import ParamInfo
 from ..lint import LintConfig, LintFinding
 from ..model import Glossary, NodeId, ReportUrl, SourceLocation
 from ..report import SinkConfig
+from .staging import make_staging_dir
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -119,8 +121,10 @@ def store_given_config(config: pytest.Config, given: GivenConfig) -> None:
 def init_session_stash(config: pytest.Config) -> None:
     """Seed the three values a session owns, after `store_given_config`: the
     collector is built from `GivenConfig`."""
+    given = given_config(config)
+    staging_dir = make_staging_dir(config, writes_files=bool(given.sinks.file_paths()))
     config.stash[_collector_key] = Collector(
-        capture_step_source=given_config(config).lint_enabled
+        capture_step_source=given.lint_enabled, staging=ImageStaging(staging_dir)
     )
     config.stash[_session_state_key] = SessionState()
     config.stash[_session_outcome_key] = SessionOutcome()

@@ -16,6 +16,7 @@ from typing import (
 
 from ..model import (
     CapturedNarration,
+    ImageType,
     Phase,
     Pin,
     PytestGivenError,
@@ -23,6 +24,7 @@ from ..model import (
     narration_of,
 )
 from .collector import get_active_collector, recording_collector
+from .images import IMAGE_SOURCES, read_image
 from .source import capture_caller_source, code_source
 from .story import Pins, pins_of
 from .template import (
@@ -57,11 +59,18 @@ def when_then(
     return WhenThen(when_text, then_text)
 
 
-def attach(label: str, content: object) -> None:
+def attach(
+    label: str, content: object, *, content_type: ImageType | None = None
+) -> None:
     """Attach data to the current step.
 
-    *label* is plain text — an f-string is the way to vary it. If *content* is a
-    ``str`` it is stored verbatim; any other type is serialized as indented JSON.
+    *label* is plain text — an f-string is the way to vary it. A ``str`` is
+    stored verbatim. ``bytes``, an ``io.BytesIO`` and a ``pathlib.Path`` are an
+    image: PNG, JPEG, GIF or WebP, told by its signature, or a ``.svg`` path.
+    Any other type is serialized as indented JSON.
+
+    ``content_type='image/svg+xml'`` says that a ``str``, ``bytes`` or a path of
+    another name is an SVG.
     """
     if not isinstance(label, str):
         raise PytestGivenError(
@@ -72,7 +81,9 @@ def attach(label: str, content: object) -> None:
     collector = recording_collector('attach', label)
     if collector is None:
         return
-    if isinstance(content, str):
+    if content_type is not None or isinstance(content, IMAGE_SOURCES):
+        collector.attach_image(label, read_image(label, content, content_type))
+    elif isinstance(content, str):
         collector.attach(label, content, content_type='text')
     else:
         try:

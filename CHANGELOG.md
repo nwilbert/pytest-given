@@ -13,9 +13,15 @@ form `## [x.y.z] - YYYY-MM-DD`.
 
 ## [Unreleased]
 
+### Added
+
+- `attach` takes an image, as `bytes`, an `io.BytesIO`, a `pathlib.Path` or an SVG with `content_type='image/svg+xml'`: the HTML report shows it and enlarges it on a click, the Markdown report links it, and a delta marks it changed when its bytes differ.
+- `--given-embed-attachments`, and `--embed-attachments` on `pytest-given report` and `pytest-given delta`, put every image into the HTML, for a page that travels as one file.
+
 ### Changed
 
 - A report path whose file name holds a backslash or starts like a Windows drive (`a:b.json`) is refused.
+- **Breaking.** `attach` reads `bytes`, `bytearray`, `memoryview`, an `io.BytesIO` and a `pathlib.Path` as an image instead of storing their text: pass `attach(label, str(content))` to keep the old text.
 - **Breaking.** A bare `--given-json` writes `given-report/report.json` and `pytest-given delta` writes `given-report/delta.json`, instead of `report-data.json` and `delta-data.json`, and the CLI reads `given-report/report.json` by default: update scripts that name the old paths, and delete the old files, which no run updates anymore.
 
 ## [0.7.2] - 2026-12-12
