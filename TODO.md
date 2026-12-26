@@ -14,7 +14,6 @@
     - decide on export to egon (see egon-export branch)
     - possible excalidraw export: export (`.excalidraw` per story, like the egon-export branch's `.egn`), with node ids stamped in `customData` so a hand-edited file can be read back as layout pins — kept as-is while the story graph is unchanged, otherwise pinning the known nodes and placing only new ones. Excalidraw as the in-report viewer was ruled out: React bundle, CDN fonts, replay and hover rebuilt.
 - [ ] decide what to do with the jGiven adaptor (see jgiven-import branch)
-- [ ] Support `attach` with images
 
 ## Later
 
