@@ -29,6 +29,14 @@
 - **when** the total line is read back
 - **then** it shows the \$2.00 total
 
+## ✓ Image attachment
+`examples/coffeeshop/test_coffeeshop.py::test_image_attachment`
+
+- **given** a coffee machine with 10 coffees
+- **when** the machine shows its idle screen
+    - 📎 ![Display](coffeeshop.md.attachments/326b1ea7890f31e9a9c04ede2d8470271cbe0144400084921c174a99717698b3.png)
+- **then** it offers a coffee for \$2
+
 ## ✓ Generator fixture with `yield` and *teardown*
 `examples/coffeeshop/test_coffeeshop.py::test_generator_fixture`
 
@@ -52,7 +60,7 @@
 
 - **happy-hour** — expected failure:
     > assert False == True
-    > test_coffeeshop.py:87 in test_pricing
+    > test_coffeeshop.py:100 in test_pricing
 
 ## ✓ Parametrize value surfaced as a given (Annotated) · 2 cases
 `examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label`
@@ -209,7 +217,7 @@
 - **then** the machine has 20 coffees
 
 > assert 10 == 20
-> test_coffeeshop.py:277 in test_failing
+> test_coffeeshop.py:290 in test_failing
 
 ## ⚠ Error rendering (fixture setup raises) · error
 `examples/coffeeshop/test_coffeeshop.py::test_setup_error`
@@ -218,7 +226,7 @@
 - **given** a grinder connected to the machine
 
 > the grinder does not respond
-> test_coffeeshop.py:283 in grinder
+> test_coffeeshop.py:296 in grinder
 
 ## ○ Skipped scenario rendering · skipped
 `examples/coffeeshop/test_coffeeshop.py::test_skipped` — reason: demonstrates skipped status
@@ -232,7 +240,7 @@
 - **when** I buy a coffee with the card
 
 > the machine does not read loyalty cards yet
-> test_coffeeshop.py:302 in pay_with_loyalty_card
+> test_coffeeshop.py:315 in pay_with_loyalty_card
 
 ## ○ All cases skipped · skipped
 `examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped` — reason: awaiting fixture

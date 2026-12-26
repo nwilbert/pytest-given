@@ -102,10 +102,14 @@ jobs:
         env:
           PR_NUMBER: ${{ github.event.number }}
         run: |
-          git show HEAD^1:examples/self-report/self-report.json > "$RUNNER_TEMP/before.json"
+          # The whole directory, since the report names its images beside it.
+          mkdir "$RUNNER_TEMP/before"
+          git archive HEAD^1 examples/self-report | tar -x -C "$RUNNER_TEMP/before"
           uv sync --locked --no-dev
-          uv run --no-sync pytest-given delta "$RUNNER_TEMP/before.json" \
+          uv run --no-sync pytest-given delta \
+            "$RUNNER_TEMP/before/examples/self-report/self-report.json" \
             examples/self-report/self-report.json \
+            --embed-attachments \
             --before-label main --after-label "#$PR_NUMBER" \
             --title "pytest-given self-report changes in #$PR_NUMBER" \
             > "$RUNNER_TEMP/delta.txt" 2>&1 || true

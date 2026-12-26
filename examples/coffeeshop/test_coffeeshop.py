@@ -1,3 +1,4 @@
+from pathlib import Path
 from typing import Annotated
 
 import pytest
@@ -47,6 +48,18 @@ def test_text_attachment(machine):
         total_line = receipt.splitlines()[-1]
     with then('it shows the $2.00 total'):
         assert total_line == 'Total:        $2.00'
+
+
+@scenario('Image attachment')
+def test_image_attachment(machine):
+    """A committed file, where a UI test would attach its own screenshot, so
+    that the report stays the same on every run."""
+    with when('the machine shows its idle screen'):
+        screen = Path(__file__).with_name('display.png')
+        attach('Display', screen)
+    with then('it offers a coffee for $2'):
+        assert screen.exists()
+        assert machine['price'] == 2
 
 
 @scenario('Generator fixture with `yield` and *teardown*')

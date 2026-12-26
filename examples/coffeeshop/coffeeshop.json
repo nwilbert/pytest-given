@@ -2,12 +2,12 @@
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json",
   "metadata": {
     "project": "pytest-given",
-    "timestamp": "2026-12-12T14:27:13.184919+00:00",
+    "timestamp": "2026-12-26T09:50:28.638050+00:00",
     "tools": [
       {
         "role": "language",
         "name": "Python",
-        "version": "3.15.2"
+        "version": "3.14.11"
       },
       {
         "role": "runner",
@@ -20,7 +20,7 @@
         "version": "0.7.2"
       }
     ],
-    "commit_sha": "946f6d5079af4f845cf3bebd9b64ee8a988e340c",
+    "commit_sha": "03134fbe6036026d3b3e0f4654ec18eba8d2036b",
     "title": "Coffee Shop Example",
     "report_url": "https://nwilbert.github.io/pytest-given/dev/examples/coffeeshop.html",
     "kind": "report",
@@ -89,7 +89,7 @@
       "reason": null,
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 32
+        "line": 33
       },
       "story_ids": [],
       "pins": null
@@ -165,7 +165,73 @@
       "reason": null,
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 41
+        "line": 42
+      },
+      "story_ids": [],
+      "pins": null
+    },
+    {
+      "id": "examples/coffeeshop/test_coffeeshop.py::test_image_attachment",
+      "narration": {
+        "text": "Image attachment",
+        "parts": []
+      },
+      "suite": [
+        "test_coffeeshop"
+      ],
+      "case_identity": null,
+      "slug": "coffeeshop/image_attachment",
+      "tags": [],
+      "status": "passed",
+      "duration_ms": 0,
+      "steps": [
+        {
+          "phase": "given",
+          "narration": {
+            "text": "a coffee machine with 10 coffees",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": "machine"
+        },
+        {
+          "phase": "when",
+          "narration": {
+            "text": "the machine shows its idle screen",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [
+            {
+              "label": "Display",
+              "content_type": "image/png",
+              "path": "coffeeshop.json.attachments/326b1ea7890f31e9a9c04ede2d8470271cbe0144400084921c174a99717698b3.png",
+              "sha256": "326b1ea7890f31e9a9c04ede2d8470271cbe0144400084921c174a99717698b3"
+            }
+          ],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "it offers a coffee for $2",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        }
+      ],
+      "parameters": null,
+      "error": null,
+      "reason": null,
+      "source": {
+        "relpath": "examples/coffeeshop/test_coffeeshop.py",
+        "line": 53
       },
       "story_ids": [],
       "pins": null
@@ -224,7 +290,7 @@
       "reason": null,
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 52
+        "line": 65
       },
       "story_ids": [],
       "pins": null
@@ -244,7 +310,7 @@
         "pricing"
       ],
       "status": "xfailed",
-      "duration_ms": 107,
+      "duration_ms": 52,
       "steps": [
         {
           "phase": "given",
@@ -450,7 +516,7 @@
                 },
                 {
                   "path": "examples/coffeeshop/test_coffeeshop.py",
-                  "line": 87,
+                  "line": 100,
                   "func": "test_pricing",
                   "code": "    assert purchase_allowed == expect",
                   "is_internal": false
@@ -469,7 +535,7 @@
       "reason": null,
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 61
+        "line": 74
       },
       "story_ids": [],
       "pins": null
@@ -584,7 +650,7 @@
       "reason": null,
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 90
+        "line": 103
       },
       "story_ids": [],
       "pins": null
@@ -671,7 +737,7 @@
       "reason": null,
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 102
+        "line": 115
       },
       "story_ids": [],
       "pins": null
@@ -801,7 +867,7 @@
       "reason": null,
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 113
+        "line": 126
       },
       "story_ids": [],
       "pins": null
@@ -893,7 +959,7 @@
       "reason": null,
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 123
+        "line": 136
       },
       "story_ids": [],
       "pins": null
@@ -996,7 +1062,7 @@
       "reason": null,
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 123
+        "line": 136
       },
       "story_ids": [],
       "pins": null
@@ -1177,7 +1243,7 @@
       "reason": null,
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 141
+        "line": 154
       },
       "story_ids": [],
       "pins": null
@@ -1303,7 +1369,7 @@
       "reason": null,
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 188
+        "line": 201
       },
       "story_ids": [],
       "pins": null
@@ -1482,7 +1548,7 @@
       "reason": null,
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 204
+        "line": 217
       },
       "story_ids": [],
       "pins": null
@@ -1556,7 +1622,7 @@
       "reason": null,
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 241
+        "line": 254
       },
       "story_ids": [],
       "pins": null
@@ -1643,7 +1709,7 @@
       "reason": null,
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 258
+        "line": 271
       },
       "story_ids": [],
       "pins": null
@@ -1661,7 +1727,7 @@
       "slug": "coffeeshop/failing",
       "tags": [],
       "status": "failed",
-      "duration_ms": 49,
+      "duration_ms": 38,
       "steps": [
         {
           "phase": "given",
@@ -1776,7 +1842,7 @@
           },
           {
             "path": "examples/coffeeshop/test_coffeeshop.py",
-            "line": 277,
+            "line": 290,
             "func": "test_failing",
             "code": "    assert machine['coffees'] == 20",
             "is_internal": false
@@ -1789,7 +1855,7 @@
       "reason": null,
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 274
+        "line": 287
       },
       "story_ids": [],
       "pins": null
@@ -1807,7 +1873,7 @@
       "slug": "coffeeshop/setup_error",
       "tags": [],
       "status": "error",
-      "duration_ms": 84,
+      "duration_ms": 53,
       "steps": [
         {
           "phase": "given",
@@ -1992,14 +2058,14 @@
           },
           {
             "path": "src/pytest_given/capture/steps.py",
-            "line": 233,
+            "line": 244,
             "func": "wrapper",
             "code": "    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^",
             "is_internal": true
           },
           {
             "path": "examples/coffeeshop/test_coffeeshop.py",
-            "line": 283,
+            "line": 296,
             "func": "grinder",
             "code": "    raise ConnectionError('the grinder does not respond')",
             "is_internal": false
@@ -2012,7 +2078,7 @@
       "reason": null,
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 286
+        "line": 299
       },
       "story_ids": [],
       "pins": null
@@ -2037,7 +2103,7 @@
       "reason": "demonstrates skipped status",
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 294
+        "line": 307
       },
       "story_ids": [],
       "pins": null
@@ -2057,7 +2123,7 @@
         "loyalty"
       ],
       "status": "xfailed",
-      "duration_ms": 52,
+      "duration_ms": 36,
       "steps": [
         {
           "phase": "given",
@@ -2183,14 +2249,14 @@
           },
           {
             "path": "examples/coffeeshop/test_coffeeshop.py",
-            "line": 311,
+            "line": 324,
             "func": "test_loyalty_card_free_coffee",
             "code": "    price_paid = pay_with_loyalty_card(machine, card)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
             "is_internal": false
           },
           {
             "path": "examples/coffeeshop/test_coffeeshop.py",
-            "line": 302,
+            "line": 315,
             "func": "pay_with_loyalty_card",
             "code": "    raise NotImplementedError('the machine does not read loyalty cards yet')",
             "is_internal": false
@@ -2203,7 +2269,7 @@
       "reason": "loyalty cards not implemented yet",
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 305
+        "line": 318
       },
       "story_ids": [],
       "pins": null
@@ -2260,7 +2326,7 @@
       "reason": null,
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 316
+        "line": 329
       },
       "story_ids": [],
       "pins": null

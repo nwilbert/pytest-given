@@ -3,3 +3,6 @@
 # churn every file between CRLF and LF. `text=auto` lets git auto-detect binary
 # files and leave them untouched.
 * text=auto eol=lf
+# A report names each of its images by hash, which a rewritten line ending in an
+# SVG would no longer match.
+**/*.attachments/** -text

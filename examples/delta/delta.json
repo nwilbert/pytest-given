@@ -1,7 +1,7 @@
 {
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/delta-v1.schema.json",
   "metadata": {
-    "timestamp": "2026-12-12T14:27:19.497763+00:00",
+    "timestamp": "2026-12-26T09:51:17.001216+00:00",
     "tools": [
       {
         "role": "builder",
@@ -13,12 +13,12 @@
     "before": {
       "metadata": {
         "project": "delta-example",
-        "timestamp": "2026-12-12T14:27:18.181259+00:00",
+        "timestamp": "2026-12-26T09:51:16.280266+00:00",
         "tools": [
           {
             "role": "language",
             "name": "Python",
-            "version": "3.15.2"
+            "version": "3.14.11"
           },
           {
             "role": "runner",
@@ -48,12 +48,12 @@
     "after": {
       "metadata": {
         "project": "delta-example",
-        "timestamp": "2026-12-12T14:27:18.909862+00:00",
+        "timestamp": "2026-12-26T09:51:16.708192+00:00",
         "tools": [
           {
             "role": "language",
             "name": "Python",
-            "version": "3.15.2"
+            "version": "3.14.11"
           },
           {
             "role": "runner",
@@ -1249,7 +1249,7 @@
           "error-handling"
         ],
         "status": "xfailed",
-        "duration_ms": 54,
+        "duration_ms": 14,
         "steps": [
           {
             "phase": "given",
@@ -1520,7 +1520,7 @@
           "error-handling"
         ],
         "status": "failed",
-        "duration_ms": 52,
+        "duration_ms": 14,
         "steps": [
           {
             "phase": "given",

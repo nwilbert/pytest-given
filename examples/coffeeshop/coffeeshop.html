@@ -2043,10 +2043,10 @@ span.param-highlight {
   <header class="topbar"><div class="topbar-title" title="Coffee Shop Example">Coffee Shop Example</div>
     
     <div class="topbar-meta"><span class="run-trigger" tabindex="0" aria-describedby="run-tip">
-        <time datetime="2026-12-26T09:50:14.015045+00:00" data-local-time>2026-12-26 09:50 UTC</time><span class="run-tip" id="run-tip" role="tooltip">
+        <time datetime="2026-12-26T09:50:28.638050+00:00" data-local-time>2026-12-26 09:50 UTC</time><span class="run-tip" id="run-tip" role="tooltip">
       <span class="run-tip-row"> <span>Project</span> <span>pytest-given</span></span>
-      <span class="run-tip-row"> <span>Commit</span> <span class="run-tip-code">99f927899bfcc5cd906112a3ac6c5679c3df4052</span></span>
-      <span class="run-tip-row"> <span>Ran</span> <span><time datetime="2026-12-26T09:50:14.015045+00:00" data-local-time="zoned">2026-12-26 09:50 UTC</time></span></span><span class="run-tip-rule"></span>
+      <span class="run-tip-row"> <span>Commit</span> <span class="run-tip-code">03134fbe6036026d3b3e0f4654ec18eba8d2036b</span></span>
+      <span class="run-tip-row"> <span>Ran</span> <span><time datetime="2026-12-26T09:50:28.638050+00:00" data-local-time="zoned">2026-12-26 09:50 UTC</time></span></span><span class="run-tip-rule"></span>
       <span class="run-tip-row"> <span>Language</span> <span>Python 3.14.11</span></span>
       <span class="run-tip-row"> <span>Runner</span> <span>pytest 9.2.0</span></span>
       <span class="run-tip-row"> <span>Recorder</span> <span>pytest-given 0.7.2</span></span><span class="run-tip-rule"></span>
@@ -2217,7 +2217,7 @@ span.param-highlight {
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/99f927899bfcc5cd906112a3ac6c5679c3df4052/examples/coffeeshop/test_coffeeshop.py#L32">examples/coffeeshop/test_coffeeshop.py:32</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/03134fbe6036026d3b3e0f4654ec18eba8d2036b/examples/coffeeshop/test_coffeeshop.py#L33">examples/coffeeshop/test_coffeeshop.py:33</a></div>
       
     </div>
     </div>
@@ -2273,7 +2273,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/99f927899bfcc5cd906112a3ac6c5679c3df4052/examples/coffeeshop/test_coffeeshop.py#L41">examples/coffeeshop/test_coffeeshop.py:41</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/03134fbe6036026d3b3e0f4654ec18eba8d2036b/examples/coffeeshop/test_coffeeshop.py#L42">examples/coffeeshop/test_coffeeshop.py:42</a></div>
       
     </div>
     </div>
@@ -2281,12 +2281,12 @@ Total:        $2.00</pre></div>
   <div class="scenario passed"
        x-show="isVisible(2)"
        id="scenario-2"
-       data-scenario-id="examples/coffeeshop/test_coffeeshop.py::test_generator_fixture">
+       data-scenario-id="examples/coffeeshop/test_coffeeshop.py::test_image_attachment">
     <div class="scenario-header" @click="toggleScenario(2)">
       <div style="display:flex; align-items:center;">
         <button type="button" class="disclosure-btn" aria-controls="scenario-body-2" :aria-expanded="!!expandedScenarios[2]" :aria-label="(expandedScenarios[2] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(2)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[2] }"></span></button>
-        <span class="scenario-title">Generator fixture with <code>yield</code> and <em>teardown</em></span>
-        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/generator_fixture" data-citation-kind="scenario" data-citation-key="2" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
+        <span class="scenario-title">Image attachment</span>
+        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/image_attachment" data-citation-kind="scenario" data-citation-key="2" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
       </div>
       <span class="scenario-meta">
         
@@ -2297,6 +2297,58 @@ Total:        $2.00</pre></div>
     </div>
 
     <div class="scenario-body" id="scenario-body-2" :class="{ expanded: expandedScenarios[2] }">
+    <div class="scenario-body-inner">
+      
+      
+      <div class="steps"><div class="phase-block" data-block="0">
+            <div class="phase-label">Given</div><div class="phase-steps">
+              <div class="step-text">a coffee machine with 10 coffees</div>
+            </div></div><div class="phase-block" data-block="1">
+            <div class="phase-label">When</div><div class="phase-steps">
+              <div class="step-text">the machine shows its idle screen</div><div class="step-attachments"><div>
+      <button type="button" class="btn-reset attachment-badge"
+            :aria-expanded="!!expandedAttachments['s2_1_att_0']"
+            @click="toggleAttachment('s2_1_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s2_1_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-image"/></svg>Display</button>
+    <div class="attachment-expand" :class="{ expanded: expandedAttachments['s2_1_att_0'] }">
+      <div class="attachment-expand-inner">
+        <div class="attachment-content"><button type="button" class="btn-reset attachment-image" title="Enlarge" @click="openImage($event.currentTarget)"><img loading="lazy" src="coffeeshop.html.attachments/326b1ea7890f31e9a9c04ede2d8470271cbe0144400084921c174a99717698b3.png" alt="Display"></button></div>
+      </div>
+    </div>
+    </div></div>
+            </div></div><div class="phase-block" data-block="2">
+            <div class="phase-label">Then</div><div class="phase-steps">
+              <div class="step-text">it offers a coffee for $2</div>
+            </div></div></div>
+
+      
+
+      
+
+      
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/03134fbe6036026d3b3e0f4654ec18eba8d2036b/examples/coffeeshop/test_coffeeshop.py#L53">examples/coffeeshop/test_coffeeshop.py:53</a></div>
+      
+    </div>
+    </div>
+  </div>
+  <div class="scenario passed"
+       x-show="isVisible(3)"
+       id="scenario-3"
+       data-scenario-id="examples/coffeeshop/test_coffeeshop.py::test_generator_fixture">
+    <div class="scenario-header" @click="toggleScenario(3)">
+      <div style="display:flex; align-items:center;">
+        <button type="button" class="disclosure-btn" aria-controls="scenario-body-3" :aria-expanded="!!expandedScenarios[3]" :aria-label="(expandedScenarios[3] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(3)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[3] }"></span></button>
+        <span class="scenario-title">Generator fixture with <code>yield</code> and <em>teardown</em></span>
+        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/generator_fixture" data-citation-kind="scenario" data-citation-key="3" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
+      </div>
+      <span class="scenario-meta">
+        
+        
+        <span class="scenario-status passed">✓ passed</span>
+        <span class="scenario-duration">0ms</span>
+      </span>
+    </div>
+
+    <div class="scenario-body" id="scenario-body-3" :class="{ expanded: expandedScenarios[3] }">
     <div class="scenario-body-inner">
       
       
@@ -2316,20 +2368,20 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/99f927899bfcc5cd906112a3ac6c5679c3df4052/examples/coffeeshop/test_coffeeshop.py#L52">examples/coffeeshop/test_coffeeshop.py:52</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/03134fbe6036026d3b3e0f4654ec18eba8d2036b/examples/coffeeshop/test_coffeeshop.py#L65">examples/coffeeshop/test_coffeeshop.py:65</a></div>
       
     </div>
     </div>
   </div>
   <div class="scenario xfailed multi-case"
-       x-show="isVisible(3)"
-       id="scenario-3"
+       x-show="isVisible(4)"
+       id="scenario-4"
        data-scenario-id="examples/coffeeshop/test_coffeeshop.py::test_pricing">
-    <div class="scenario-header" @click="toggleScenario(3)">
+    <div class="scenario-header" @click="toggleScenario(4)">
       <div style="display:flex; align-items:center;">
-        <button type="button" class="disclosure-btn" aria-controls="scenario-body-3" :aria-expanded="!!expandedScenarios[3]" :aria-label="(expandedScenarios[3] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(3)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[3] }"></span></button>
+        <button type="button" class="disclosure-btn" aria-controls="scenario-body-4" :aria-expanded="!!expandedScenarios[4]" :aria-label="(expandedScenarios[4] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(4)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[4] }"></span></button>
         <span class="scenario-title">Parametrized test (renders as a parameter table)</span>
-        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/pricing" data-citation-kind="scenario" data-citation-key="3" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
+        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/pricing" data-citation-kind="scenario" data-citation-key="4" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
       </div>
       <span class="scenario-meta">
         <button type="button" class="btn-reset scenario-tag" data-tag="pricing" :class="{ 'active-tag': tagFilters.includes($el.dataset.tag) }" :aria-pressed="tagFilters.includes($el.dataset.tag)" @click.stop="filterByTag($el.dataset.tag)">pricing</button>
@@ -2337,11 +2389,11 @@ Total:        $2.00</pre></div>
         
         
         <span class="scenario-status xfailed">⊗ expected failure</span>
-        <span class="scenario-duration">58ms</span>
+        <span class="scenario-duration">52ms</span>
       </span>
     </div>
 
-    <div class="scenario-body" id="scenario-body-3" :class="{ expanded: expandedScenarios[3] }">
+    <div class="scenario-body" id="scenario-body-4" :class="{ expanded: expandedScenarios[4] }">
     <div class="scenario-body-inner">
       
       <div class="reason-box xfailed">
@@ -2465,7 +2517,7 @@ Total:        $2.00</pre></div>
             <pre class="error-frame-code">    result = testfunction(**testargs)
              ^^^^^^^^^^^^^^^^^^^^^^^^</pre>
           </div><div class="error-frame">
-            <div class="error-frame-loc">examples/coffeeshop/test_coffeeshop.py:87: in test_pricing</div>
+            <div class="error-frame-loc">examples/coffeeshop/test_coffeeshop.py:100: in test_pricing</div>
             <pre class="error-frame-code">    assert purchase_allowed == expect</pre>
           </div></div><pre class="error-tail">E   assert False == True</pre>
     </div>
@@ -2485,20 +2537,20 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/99f927899bfcc5cd906112a3ac6c5679c3df4052/examples/coffeeshop/test_coffeeshop.py#L61">examples/coffeeshop/test_coffeeshop.py:61</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/03134fbe6036026d3b3e0f4654ec18eba8d2036b/examples/coffeeshop/test_coffeeshop.py#L74">examples/coffeeshop/test_coffeeshop.py:74</a></div>
       
     </div>
     </div>
   </div>
   <div class="scenario passed multi-case"
-       x-show="isVisible(4)"
-       id="scenario-4"
+       x-show="isVisible(5)"
+       id="scenario-5"
        data-scenario-id="examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label">
-    <div class="scenario-header" @click="toggleScenario(4)">
+    <div class="scenario-header" @click="toggleScenario(5)">
       <div style="display:flex; align-items:center;">
-        <button type="button" class="disclosure-btn" aria-controls="scenario-body-4" :aria-expanded="!!expandedScenarios[4]" :aria-label="(expandedScenarios[4] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(4)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[4] }"></span></button>
+        <button type="button" class="disclosure-btn" aria-controls="scenario-body-5" :aria-expanded="!!expandedScenarios[5]" :aria-label="(expandedScenarios[5] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(5)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[5] }"></span></button>
         <span class="scenario-title">Parametrize value surfaced as a given (Annotated)</span>
-        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/annotated_given_label" data-citation-kind="scenario" data-citation-key="4" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
+        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/annotated_given_label" data-citation-kind="scenario" data-citation-key="5" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
       </div>
       <span class="scenario-meta">
         
@@ -2508,7 +2560,7 @@ Total:        $2.00</pre></div>
       </span>
     </div>
 
-    <div class="scenario-body" id="scenario-body-4" :class="{ expanded: expandedScenarios[4] }">
+    <div class="scenario-body" id="scenario-body-5" :class="{ expanded: expandedScenarios[5] }">
     <div class="scenario-body-inner">
       
       
@@ -2564,20 +2616,20 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/99f927899bfcc5cd906112a3ac6c5679c3df4052/examples/coffeeshop/test_coffeeshop.py#L90">examples/coffeeshop/test_coffeeshop.py:90</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/03134fbe6036026d3b3e0f4654ec18eba8d2036b/examples/coffeeshop/test_coffeeshop.py#L103">examples/coffeeshop/test_coffeeshop.py:103</a></div>
       
     </div>
     </div>
   </div>
   <div class="scenario passed"
-       x-show="isVisible(5)"
-       id="scenario-5"
+       x-show="isVisible(6)"
+       id="scenario-6"
        data-scenario-id="examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight">
-    <div class="scenario-header" @click="toggleScenario(5)">
+    <div class="scenario-header" @click="toggleScenario(6)">
       <div style="display:flex; align-items:center;">
-        <button type="button" class="disclosure-btn" aria-controls="scenario-body-5" :aria-expanded="!!expandedScenarios[5]" :aria-label="(expandedScenarios[5] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(5)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[5] }"></span></button>
+        <button type="button" class="disclosure-btn" aria-controls="scenario-body-6" :aria-expanded="!!expandedScenarios[6]" :aria-label="(expandedScenarios[6] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(6)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[6] }"></span></button>
         <span class="scenario-title">T-string with a non-parametrize value (neutral highlight)</span>
-        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/neutral_highlight" data-citation-kind="scenario" data-citation-key="5" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
+        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/neutral_highlight" data-citation-kind="scenario" data-citation-key="6" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
       </div>
       <span class="scenario-meta">
         
@@ -2587,7 +2639,7 @@ Total:        $2.00</pre></div>
       </span>
     </div>
 
-    <div class="scenario-body" id="scenario-body-5" :class="{ expanded: expandedScenarios[5] }">
+    <div class="scenario-body" id="scenario-body-6" :class="{ expanded: expandedScenarios[6] }">
     <div class="scenario-body-inner">
       
       
@@ -2609,20 +2661,20 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/99f927899bfcc5cd906112a3ac6c5679c3df4052/examples/coffeeshop/test_coffeeshop.py#L102">examples/coffeeshop/test_coffeeshop.py:102</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/03134fbe6036026d3b3e0f4654ec18eba8d2036b/examples/coffeeshop/test_coffeeshop.py#L115">examples/coffeeshop/test_coffeeshop.py:115</a></div>
       
     </div>
     </div>
   </div>
   <div class="scenario passed multi-case"
-       x-show="isVisible(6)"
-       id="scenario-6"
+       x-show="isVisible(7)"
+       id="scenario-7"
        data-scenario-id="examples/coffeeshop/test_coffeeshop.py::test_brew">
-    <div class="scenario-header" @click="toggleScenario(6)">
+    <div class="scenario-header" @click="toggleScenario(7)">
       <div style="display:flex; align-items:center;">
-        <button type="button" class="disclosure-btn" aria-controls="scenario-body-6" :aria-expanded="!!expandedScenarios[6]" :aria-label="(expandedScenarios[6] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(6)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[6] }"></span></button>
+        <button type="button" class="disclosure-btn" aria-controls="scenario-body-7" :aria-expanded="!!expandedScenarios[7]" :aria-label="(expandedScenarios[7] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(7)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[7] }"></span></button>
         <span class="scenario-title">Brew <span class="param-color-2" data-param="cup_size" data-subst="cup_size">{cup_size}</span> ml (templated scenario title)</span>
-        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/brew" data-citation-kind="scenario" data-citation-key="6" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
+        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/brew" data-citation-kind="scenario" data-citation-key="7" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
       </div>
       <span class="scenario-meta">
         
@@ -2632,7 +2684,7 @@ Total:        $2.00</pre></div>
       </span>
     </div>
 
-    <div class="scenario-body" id="scenario-body-6" :class="{ expanded: expandedScenarios[6] }">
+    <div class="scenario-body" id="scenario-body-7" :class="{ expanded: expandedScenarios[7] }">
     <div class="scenario-body-inner">
       
       
@@ -2686,20 +2738,20 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/99f927899bfcc5cd906112a3ac6c5679c3df4052/examples/coffeeshop/test_coffeeshop.py#L113">examples/coffeeshop/test_coffeeshop.py:113</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/03134fbe6036026d3b3e0f4654ec18eba8d2036b/examples/coffeeshop/test_coffeeshop.py#L126">examples/coffeeshop/test_coffeeshop.py:126</a></div>
       
     </div>
     </div>
   </div>
   <div class="scenario passed"
-       x-show="isVisible(7)"
-       id="scenario-7"
+       x-show="isVisible(8)"
+       id="scenario-8"
        data-scenario-id="examples/coffeeshop/test_coffeeshop.py::test_serve[200]">
-    <div class="scenario-header" @click="toggleScenario(7)">
+    <div class="scenario-header" @click="toggleScenario(8)">
       <div style="display:flex; align-items:center;">
-        <button type="button" class="disclosure-btn" aria-controls="scenario-body-7" :aria-expanded="!!expandedScenarios[7]" :aria-label="(expandedScenarios[7] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(7)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[7] }"></span></button>
+        <button type="button" class="disclosure-btn" aria-controls="scenario-body-8" :aria-expanded="!!expandedScenarios[8]" :aria-label="(expandedScenarios[8] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(8)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[8] }"></span></button>
         <span class="scenario-title">Serve a <span class="value-highlight">200</span> ml cup (one scenario per case) [<span class="value-highlight">200</span>]</span>
-        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/serve[200]" data-citation-kind="scenario" data-citation-key="7" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
+        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/serve[200]" data-citation-kind="scenario" data-citation-key="8" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
       </div>
       <span class="scenario-meta">
         
@@ -2709,7 +2761,7 @@ Total:        $2.00</pre></div>
       </span>
     </div>
 
-    <div class="scenario-body" id="scenario-body-7" :class="{ expanded: expandedScenarios[7] }">
+    <div class="scenario-body" id="scenario-body-8" :class="{ expanded: expandedScenarios[8] }">
     <div class="scenario-body-inner">
       
       
@@ -2729,20 +2781,20 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/99f927899bfcc5cd906112a3ac6c5679c3df4052/examples/coffeeshop/test_coffeeshop.py#L123">examples/coffeeshop/test_coffeeshop.py:123</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/03134fbe6036026d3b3e0f4654ec18eba8d2036b/examples/coffeeshop/test_coffeeshop.py#L136">examples/coffeeshop/test_coffeeshop.py:136</a></div>
       
     </div>
     </div>
   </div>
   <div class="scenario passed"
-       x-show="isVisible(8)"
-       id="scenario-8"
+       x-show="isVisible(9)"
+       id="scenario-9"
        data-scenario-id="examples/coffeeshop/test_coffeeshop.py::test_serve[400]">
-    <div class="scenario-header" @click="toggleScenario(8)">
+    <div class="scenario-header" @click="toggleScenario(9)">
       <div style="display:flex; align-items:center;">
-        <button type="button" class="disclosure-btn" aria-controls="scenario-body-8" :aria-expanded="!!expandedScenarios[8]" :aria-label="(expandedScenarios[8] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(8)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[8] }"></span></button>
+        <button type="button" class="disclosure-btn" aria-controls="scenario-body-9" :aria-expanded="!!expandedScenarios[9]" :aria-label="(expandedScenarios[9] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(9)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[9] }"></span></button>
         <span class="scenario-title">Serve a <span class="value-highlight">400</span> ml cup (one scenario per case) [<span class="value-highlight">400</span>]</span>
-        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/serve[400]" data-citation-kind="scenario" data-citation-key="8" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
+        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/serve[400]" data-citation-kind="scenario" data-citation-key="9" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
       </div>
       <span class="scenario-meta">
         
@@ -2752,7 +2804,7 @@ Total:        $2.00</pre></div>
       </span>
     </div>
 
-    <div class="scenario-body" id="scenario-body-8" :class="{ expanded: expandedScenarios[8] }">
+    <div class="scenario-body" id="scenario-body-9" :class="{ expanded: expandedScenarios[9] }">
     <div class="scenario-body-inner">
       
       
@@ -2774,20 +2826,20 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/99f927899bfcc5cd906112a3ac6c5679c3df4052/examples/coffeeshop/test_coffeeshop.py#L123">examples/coffeeshop/test_coffeeshop.py:123</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/03134fbe6036026d3b3e0f4654ec18eba8d2036b/examples/coffeeshop/test_coffeeshop.py#L136">examples/coffeeshop/test_coffeeshop.py:136</a></div>
       
     </div>
     </div>
   </div>
   <div class="scenario passed multi-case"
-       x-show="isVisible(9)"
-       id="scenario-9"
+       x-show="isVisible(10)"
+       id="scenario-10"
        data-scenario-id="examples/coffeeshop/test_coffeeshop.py::test_flavor_columns">
-    <div class="scenario-header" @click="toggleScenario(9)">
+    <div class="scenario-header" @click="toggleScenario(10)">
       <div style="display:flex; align-items:center;">
-        <button type="button" class="disclosure-btn" aria-controls="scenario-body-9" :aria-expanded="!!expandedScenarios[9]" :aria-label="(expandedScenarios[9] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(9)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[9] }"></span></button>
+        <button type="button" class="disclosure-btn" aria-controls="scenario-body-10" :aria-expanded="!!expandedScenarios[10]" :aria-label="(expandedScenarios[10] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(10)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[10] }"></span></button>
         <span class="scenario-title">Brew a <span class="param-color-3" data-param="flavor" data-subst="flavor">{flavor}</span> coffee (per-case columns)</span>
-        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/flavor_columns" data-citation-kind="scenario" data-citation-key="9" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
+        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/flavor_columns" data-citation-kind="scenario" data-citation-key="10" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
       </div>
       <span class="scenario-meta">
         <button type="button" class="btn-reset scenario-tag" data-tag="pricing" :class="{ 'active-tag': tagFilters.includes($el.dataset.tag) }" :aria-pressed="tagFilters.includes($el.dataset.tag)" @click.stop="filterByTag($el.dataset.tag)">pricing</button>
@@ -2799,7 +2851,7 @@ Total:        $2.00</pre></div>
       </span>
     </div>
 
-    <div class="scenario-body" id="scenario-body-9" :class="{ expanded: expandedScenarios[9] }">
+    <div class="scenario-body" id="scenario-body-10" :class="{ expanded: expandedScenarios[10] }">
     <div class="scenario-body-inner">
       
       
@@ -2845,8 +2897,8 @@ Total:        $2.00</pre></div>
               
               
               <button type="button" class="btn-reset attachment-badge"
-            :aria-expanded="!!expandedAttachments['s9_case0_col1']"
-            @click="toggleAttachment('s9_case0_col1')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s9_case0_col1'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>brew log</button>
+            :aria-expanded="!!expandedAttachments['s10_case0_col1']"
+            @click="toggleAttachment('s10_case0_col1')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s10_case0_col1'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>brew log</button>
               
             </td>
             
@@ -2861,7 +2913,7 @@ Total:        $2.00</pre></div>
           
           <tr class="attachment-panel-row">
             <td class="attachment-panel" colspan="3">
-              <div class="attachment-expand" :class="{ expanded: expandedAttachments['s9_case0_col1'] }">
+              <div class="attachment-expand" :class="{ expanded: expandedAttachments['s10_case0_col1'] }">
                 <div class="attachment-expand-inner">
                   <div class="attachment-panel-body"><div class="attachment-panel-label">brew log</div>
                     <div class="attachment-content"><pre>00:00  purge vanilla line, 40 ml at 92.8C
@@ -2888,8 +2940,8 @@ Total:        $2.00</pre></div>
               
               
               <button type="button" class="btn-reset attachment-badge"
-            :aria-expanded="!!expandedAttachments['s9_case1_col1']"
-            @click="toggleAttachment('s9_case1_col1')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s9_case1_col1'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>brew log</button>
+            :aria-expanded="!!expandedAttachments['s10_case1_col1']"
+            @click="toggleAttachment('s10_case1_col1')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s10_case1_col1'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>brew log</button>
               
             </td>
             
@@ -2904,7 +2956,7 @@ Total:        $2.00</pre></div>
           
           <tr class="attachment-panel-row">
             <td class="attachment-panel" colspan="3">
-              <div class="attachment-expand" :class="{ expanded: expandedAttachments['s9_case1_col1'] }">
+              <div class="attachment-expand" :class="{ expanded: expandedAttachments['s10_case1_col1'] }">
                 <div class="attachment-expand-inner">
                   <div class="attachment-panel-body"><div class="attachment-panel-label">brew log</div>
                     <div class="attachment-content"><pre>00:00  purge mocha line, 40 ml at 92.8C
@@ -2931,20 +2983,20 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/99f927899bfcc5cd906112a3ac6c5679c3df4052/examples/coffeeshop/test_coffeeshop.py#L141">examples/coffeeshop/test_coffeeshop.py:141</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/03134fbe6036026d3b3e0f4654ec18eba8d2036b/examples/coffeeshop/test_coffeeshop.py#L154">examples/coffeeshop/test_coffeeshop.py:154</a></div>
       
     </div>
     </div>
   </div>
   <div class="scenario passed"
-       x-show="isVisible(10)"
-       id="scenario-10"
+       x-show="isVisible(11)"
+       id="scenario-11"
        data-scenario-id="examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation">
-    <div class="scenario-header" @click="toggleScenario(10)">
+    <div class="scenario-header" @click="toggleScenario(11)">
       <div style="display:flex; align-items:center;">
-        <button type="button" class="disclosure-btn" aria-controls="scenario-body-10" :aria-expanded="!!expandedScenarios[10]" :aria-label="(expandedScenarios[10] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(10)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[10] }"></span></button>
+        <button type="button" class="disclosure-btn" aria-controls="scenario-body-11" :aria-expanded="!!expandedScenarios[11]" :aria-label="(expandedScenarios[11] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(11)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[11] }"></span></button>
         <span class="scenario-title">Helper functions can record their own steps</span>
-        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/buy_with_validation" data-citation-kind="scenario" data-citation-key="10" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
+        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/buy_with_validation" data-citation-kind="scenario" data-citation-key="11" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
       </div>
       <span class="scenario-meta">
         <button type="button" class="btn-reset scenario-tag" data-tag="checkout" :class="{ 'active-tag': tagFilters.includes($el.dataset.tag) }" :aria-pressed="tagFilters.includes($el.dataset.tag)" @click.stop="filterByTag($el.dataset.tag)">checkout</button>
@@ -2960,7 +3012,7 @@ Total:        $2.00</pre></div>
       </span>
     </div>
 
-    <div class="scenario-body" id="scenario-body-10" :class="{ expanded: expandedScenarios[10] }">
+    <div class="scenario-body" id="scenario-body-11" :class="{ expanded: expandedScenarios[11] }">
     <div class="scenario-body-inner">
       
       
@@ -2969,31 +3021,31 @@ Total:        $2.00</pre></div>
               <div class="step-text">a coffee machine with 10 coffees</div>
             </div></div><div class="phase-block" data-block="1">
             <div class="phase-label">When</div><div class="phase-steps">
-              <div class="step-text"><span class="step-toggle" @click="toggleStep('s10_1')">
+              <div class="step-text"><span class="step-toggle" @click="toggleStep('s11_1')">
         <button type="button" class="disclosure-btn"
-                :aria-expanded="!!expandedSteps['s10_1']"
-                :aria-label="(expandedSteps['s10_1'] ? 'Collapse' : 'Expand') + ' sub-steps'"
-                @click.stop="toggleStep('s10_1')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedSteps['s10_1'] }"></span></button>
+                :aria-expanded="!!expandedSteps['s11_1']"
+                :aria-label="(expandedSteps['s11_1'] ? 'Collapse' : 'Expand') + ' sub-steps'"
+                @click.stop="toggleStep('s11_1')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedSteps['s11_1'] }"></span></button>
         I insert $2
-      </span></div><div class="step-expand" :class="{ expanded: expandedSteps['s10_1'] }">
+      </span></div><div class="step-expand" :class="{ expanded: expandedSteps['s11_1'] }">
       <div class="step-children"><div class="step-text">the coin is validated for $<span class="value-highlight">2</span></div><div class="step-text">the balance is updated</div></div>
     </div>
             </div></div><div class="phase-block" data-block="2">
             <div class="phase-label">Then</div><div class="phase-steps">
               <div class="step-text">the coin is accepted</div>
             </div><div class="phase-steps">
-              <div class="step-text"><span class="step-toggle" @click="toggleStep('s10_3')">
+              <div class="step-text"><span class="step-toggle" @click="toggleStep('s11_3')">
         <button type="button" class="disclosure-btn"
-                :aria-expanded="!!expandedSteps['s10_3']"
-                :aria-label="(expandedSteps['s10_3'] ? 'Collapse' : 'Expand') + ' sub-steps'"
-                @click.stop="toggleStep('s10_3')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedSteps['s10_3'] }"></span></button>
+                :aria-expanded="!!expandedSteps['s11_3']"
+                :aria-label="(expandedSteps['s11_3'] ? 'Collapse' : 'Expand') + ' sub-steps'"
+                @click.stop="toggleStep('s11_3')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedSteps['s11_3'] }"></span></button>
         a coffee is dispensed
-      </span></div><div class="step-expand" :class="{ expanded: expandedSteps['s10_3'] }">
+      </span></div><div class="step-expand" :class="{ expanded: expandedSteps['s11_3'] }">
       <div class="step-children"><div class="step-text">the machine state is consistent</div><div class="step-attachments"><div>
       <button type="button" class="btn-reset attachment-badge"
-            :aria-expanded="!!expandedAttachments['s10_3_0_att_0']"
-            @click="toggleAttachment('s10_3_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s10_3_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-json"/></svg>Final state</button>
-    <div class="attachment-expand" :class="{ expanded: expandedAttachments['s10_3_0_att_0'] }">
+            :aria-expanded="!!expandedAttachments['s11_3_0_att_0']"
+            @click="toggleAttachment('s11_3_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s11_3_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-json"/></svg>Final state</button>
+    <div class="attachment-expand" :class="{ expanded: expandedAttachments['s11_3_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>{
   &#34;coffees&#34;: 9,
@@ -3011,20 +3063,20 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/99f927899bfcc5cd906112a3ac6c5679c3df4052/examples/coffeeshop/test_coffeeshop.py#L188">examples/coffeeshop/test_coffeeshop.py:188</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/03134fbe6036026d3b3e0f4654ec18eba8d2036b/examples/coffeeshop/test_coffeeshop.py#L201">examples/coffeeshop/test_coffeeshop.py:201</a></div>
       
     </div>
     </div>
   </div>
   <div class="scenario passed"
-       x-show="isVisible(11)"
-       id="scenario-11"
+       x-show="isVisible(12)"
+       id="scenario-12"
        data-scenario-id="examples/coffeeshop/test_coffeeshop.py::test_complex_order">
-    <div class="scenario-header" @click="toggleScenario(11)">
+    <div class="scenario-header" @click="toggleScenario(12)">
       <div style="display:flex; align-items:center;">
-        <button type="button" class="disclosure-btn" aria-controls="scenario-body-11" :aria-expanded="!!expandedScenarios[11]" :aria-label="(expandedScenarios[11] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(11)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[11] }"></span></button>
+        <button type="button" class="disclosure-btn" aria-controls="scenario-body-12" :aria-expanded="!!expandedScenarios[12]" :aria-label="(expandedScenarios[12] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(12)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[12] }"></span></button>
         <span class="scenario-title">Top-level <code>given</code> block and deeply nested steps</span>
-        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/complex_order" data-citation-kind="scenario" data-citation-key="11" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
+        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/complex_order" data-citation-kind="scenario" data-citation-key="12" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
       </div>
       <span class="scenario-meta">
         <button type="button" class="btn-reset scenario-tag" data-tag="checkout" :class="{ 'active-tag': tagFilters.includes($el.dataset.tag) }" :aria-pressed="tagFilters.includes($el.dataset.tag)" @click.stop="filterByTag($el.dataset.tag)">checkout</button>
@@ -3042,7 +3094,7 @@ Total:        $2.00</pre></div>
       </span>
     </div>
 
-    <div class="scenario-body" id="scenario-body-11" :class="{ expanded: expandedScenarios[11] }">
+    <div class="scenario-body" id="scenario-body-12" :class="{ expanded: expandedScenarios[12] }">
     <div class="scenario-body-inner">
       
       
@@ -3053,44 +3105,44 @@ Total:        $2.00</pre></div>
               <div class="step-text">a loyalty card with 5 points</div>
             </div></div><div class="phase-block" data-block="1">
             <div class="phase-label">When</div><div class="phase-steps">
-              <div class="step-text"><span class="step-toggle" @click="toggleStep('s11_2')">
+              <div class="step-text"><span class="step-toggle" @click="toggleStep('s12_2')">
         <button type="button" class="disclosure-btn"
-                :aria-expanded="!!expandedSteps['s11_2']"
-                :aria-label="(expandedSteps['s11_2'] ? 'Collapse' : 'Expand') + ' sub-steps'"
-                @click.stop="toggleStep('s11_2')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedSteps['s11_2'] }"></span></button>
+                :aria-expanded="!!expandedSteps['s12_2']"
+                :aria-label="(expandedSteps['s12_2'] ? 'Collapse' : 'Expand') + ' sub-steps'"
+                @click.stop="toggleStep('s12_2')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedSteps['s12_2'] }"></span></button>
         I place a large order
-      </span></div><div class="step-expand" :class="{ expanded: expandedSteps['s11_2'] }">
-      <div class="step-children"><div class="step-text">I select 3 coffees</div><div class="step-text"><span class="step-toggle" @click="toggleStep('s11_2_1')">
+      </span></div><div class="step-expand" :class="{ expanded: expandedSteps['s12_2'] }">
+      <div class="step-children"><div class="step-text">I select 3 coffees</div><div class="step-text"><span class="step-toggle" @click="toggleStep('s12_2_1')">
         <button type="button" class="disclosure-btn"
-                :aria-expanded="!!expandedSteps['s11_2_1']"
-                :aria-label="(expandedSteps['s11_2_1'] ? 'Collapse' : 'Expand') + ' sub-steps'"
-                @click.stop="toggleStep('s11_2_1')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedSteps['s11_2_1'] }"></span></button>
+                :aria-expanded="!!expandedSteps['s12_2_1']"
+                :aria-label="(expandedSteps['s12_2_1'] ? 'Collapse' : 'Expand') + ' sub-steps'"
+                @click.stop="toggleStep('s12_2_1')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedSteps['s12_2_1'] }"></span></button>
         I apply loyalty discount
-      </span></div><div class="step-expand" :class="{ expanded: expandedSteps['s11_2_1'] }">
+      </span></div><div class="step-expand" :class="{ expanded: expandedSteps['s12_2_1'] }">
       <div class="step-children"><div class="step-text">the loyalty card is validated</div><div class="step-text">the discount is calculated</div></div>
     </div></div>
     </div>
             </div></div><div class="phase-block" data-block="2">
             <div class="phase-label">Then</div><div class="phase-steps">
-              <div class="step-text"><span class="step-toggle" @click="toggleStep('s11_3')">
+              <div class="step-text"><span class="step-toggle" @click="toggleStep('s12_3')">
         <button type="button" class="disclosure-btn"
-                :aria-expanded="!!expandedSteps['s11_3']"
-                :aria-label="(expandedSteps['s11_3'] ? 'Collapse' : 'Expand') + ' sub-steps'"
-                @click.stop="toggleStep('s11_3')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedSteps['s11_3'] }"></span></button>
+                :aria-expanded="!!expandedSteps['s12_3']"
+                :aria-label="(expandedSteps['s12_3'] ? 'Collapse' : 'Expand') + ' sub-steps'"
+                @click.stop="toggleStep('s12_3')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedSteps['s12_3'] }"></span></button>
         the order is processed correctly
-      </span></div><div class="step-expand" :class="{ expanded: expandedSteps['s11_3'] }">
-      <div class="step-children"><div class="step-text">the coffee count is updated</div><div class="step-text"><span class="step-toggle" @click="toggleStep('s11_3_1')">
+      </span></div><div class="step-expand" :class="{ expanded: expandedSteps['s12_3'] }">
+      <div class="step-children"><div class="step-text">the coffee count is updated</div><div class="step-text"><span class="step-toggle" @click="toggleStep('s12_3_1')">
         <button type="button" class="disclosure-btn"
-                :aria-expanded="!!expandedSteps['s11_3_1']"
-                :aria-label="(expandedSteps['s11_3_1'] ? 'Collapse' : 'Expand') + ' sub-steps'"
-                @click.stop="toggleStep('s11_3_1')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedSteps['s11_3_1'] }"></span></button>
+                :aria-expanded="!!expandedSteps['s12_3_1']"
+                :aria-label="(expandedSteps['s12_3_1'] ? 'Collapse' : 'Expand') + ' sub-steps'"
+                @click.stop="toggleStep('s12_3_1')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedSteps['s12_3_1'] }"></span></button>
         the loyalty points are deducted
-      </span></div><div class="step-expand" :class="{ expanded: expandedSteps['s11_3_1'] }">
+      </span></div><div class="step-expand" :class="{ expanded: expandedSteps['s12_3_1'] }">
       <div class="step-children"><div class="step-text">the remaining points are valid</div><div class="step-attachments"><div>
       <button type="button" class="btn-reset attachment-badge"
-            :aria-expanded="!!expandedAttachments['s11_3_1_0_att_0']"
-            @click="toggleAttachment('s11_3_1_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s11_3_1_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-json"/></svg>Loyalty state</button>
-    <div class="attachment-expand" :class="{ expanded: expandedAttachments['s11_3_1_0_att_0'] }">
+            :aria-expanded="!!expandedAttachments['s12_3_1_0_att_0']"
+            @click="toggleAttachment('s12_3_1_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s12_3_1_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-json"/></svg>Loyalty state</button>
+    <div class="attachment-expand" :class="{ expanded: expandedAttachments['s12_3_1_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>{
   &#34;points&#34;: 2
@@ -3103,9 +3155,9 @@ Total:        $2.00</pre></div>
             </div><div class="phase-steps">
               <div class="step-text">the machine state is consistent</div><div class="step-attachments"><div>
       <button type="button" class="btn-reset attachment-badge"
-            :aria-expanded="!!expandedAttachments['s11_4_att_0']"
-            @click="toggleAttachment('s11_4_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s11_4_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-json"/></svg>Final machine state</button>
-    <div class="attachment-expand" :class="{ expanded: expandedAttachments['s11_4_att_0'] }">
+            :aria-expanded="!!expandedAttachments['s12_4_att_0']"
+            @click="toggleAttachment('s12_4_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s12_4_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-json"/></svg>Final machine state</button>
+    <div class="attachment-expand" :class="{ expanded: expandedAttachments['s12_4_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>{
   &#34;coffees&#34;: 7,
@@ -3122,20 +3174,20 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/99f927899bfcc5cd906112a3ac6c5679c3df4052/examples/coffeeshop/test_coffeeshop.py#L204">examples/coffeeshop/test_coffeeshop.py:204</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/03134fbe6036026d3b3e0f4654ec18eba8d2036b/examples/coffeeshop/test_coffeeshop.py#L217">examples/coffeeshop/test_coffeeshop.py:217</a></div>
       
     </div>
     </div>
   </div>
   <div class="scenario passed"
-       x-show="isVisible(12)"
-       id="scenario-12"
+       x-show="isVisible(13)"
+       id="scenario-13"
        data-scenario-id="examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected">
-    <div class="scenario-header" @click="toggleScenario(12)">
+    <div class="scenario-header" @click="toggleScenario(13)">
       <div style="display:flex; align-items:center;">
-        <button type="button" class="disclosure-btn" aria-controls="scenario-body-12" :aria-expanded="!!expandedScenarios[12]" :aria-label="(expandedScenarios[12] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(12)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[12] }"></span></button>
+        <button type="button" class="disclosure-btn" aria-controls="scenario-body-13" :aria-expanded="!!expandedScenarios[13]" :aria-label="(expandedScenarios[13] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(13)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[13] }"></span></button>
         <span class="scenario-title">An expected error, narrated as when + then (when_then)</span>
-        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/sold_out_is_rejected" data-citation-kind="scenario" data-citation-key="12" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
+        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/sold_out_is_rejected" data-citation-kind="scenario" data-citation-key="13" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
       </div>
       <span class="scenario-meta">
         <button type="button" class="btn-reset scenario-tag" data-tag="checkout" :class="{ 'active-tag': tagFilters.includes($el.dataset.tag) }" :aria-pressed="tagFilters.includes($el.dataset.tag)" @click.stop="filterByTag($el.dataset.tag)">checkout</button>
@@ -3151,7 +3203,7 @@ Total:        $2.00</pre></div>
       </span>
     </div>
 
-    <div class="scenario-body" id="scenario-body-12" :class="{ expanded: expandedScenarios[12] }">
+    <div class="scenario-body" id="scenario-body-13" :class="{ expanded: expandedScenarios[13] }">
     <div class="scenario-body-inner">
       
       
@@ -3173,20 +3225,20 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/99f927899bfcc5cd906112a3ac6c5679c3df4052/examples/coffeeshop/test_coffeeshop.py#L241">examples/coffeeshop/test_coffeeshop.py:241</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/03134fbe6036026d3b3e0f4654ec18eba8d2036b/examples/coffeeshop/test_coffeeshop.py#L254">examples/coffeeshop/test_coffeeshop.py:254</a></div>
       
     </div>
     </div>
   </div>
   <div class="scenario passed"
-       x-show="isVisible(13)"
-       id="scenario-13"
+       x-show="isVisible(14)"
+       id="scenario-14"
        data-scenario-id="examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase">
-    <div class="scenario-header" @click="toggleScenario(13)">
+    <div class="scenario-header" @click="toggleScenario(14)">
       <div style="display:flex; align-items:center;">
-        <button type="button" class="disclosure-btn" aria-controls="scenario-body-13" :aria-expanded="!!expandedScenarios[13]" :aria-label="(expandedScenarios[13] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(13)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[13] }"></span></button>
+        <button type="button" class="disclosure-btn" aria-controls="scenario-body-14" :aria-expanded="!!expandedScenarios[14]" :aria-label="(expandedScenarios[14] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(14)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[14] }"></span></button>
         <span class="scenario-title">Many tags (the report collapses them behind a +N pill)</span>
-        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/discounted_purchase" data-citation-kind="scenario" data-citation-key="13" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
+        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/discounted_purchase" data-citation-kind="scenario" data-citation-key="14" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
       </div>
       <span class="scenario-meta">
         <button type="button" class="btn-reset scenario-tag" data-tag="checkout" :class="{ 'active-tag': tagFilters.includes($el.dataset.tag) }" :aria-pressed="tagFilters.includes($el.dataset.tag)" @click.stop="filterByTag($el.dataset.tag)">checkout</button>
@@ -3196,19 +3248,19 @@ Total:        $2.00</pre></div>
         <button type="button" class="btn-reset scenario-tag" data-tag="discounts" :class="{ 'active-tag': tagFilters.includes($el.dataset.tag) }" :aria-pressed="tagFilters.includes($el.dataset.tag)" @click.stop="filterByTag($el.dataset.tag)">discounts</button>
         
         
-        <button type="button" class="btn-reset scenario-tag" x-cloak data-tag="pricing" x-show="expandedTags[13] || tagFilters.includes($el.dataset.tag)" :class="{ 'active-tag': tagFilters.includes($el.dataset.tag) }" :aria-pressed="tagFilters.includes($el.dataset.tag)" @click.stop="filterByTag($el.dataset.tag)">pricing</button>
+        <button type="button" class="btn-reset scenario-tag" x-cloak data-tag="pricing" x-show="expandedTags[14] || tagFilters.includes($el.dataset.tag)" :class="{ 'active-tag': tagFilters.includes($el.dataset.tag) }" :aria-pressed="tagFilters.includes($el.dataset.tag)" @click.stop="filterByTag($el.dataset.tag)">pricing</button>
         
-        <button type="button" class="btn-reset scenario-tag" x-cloak data-tag="inventory" x-show="expandedTags[13] || tagFilters.includes($el.dataset.tag)" :class="{ 'active-tag': tagFilters.includes($el.dataset.tag) }" :aria-pressed="tagFilters.includes($el.dataset.tag)" @click.stop="filterByTag($el.dataset.tag)">inventory</button>
+        <button type="button" class="btn-reset scenario-tag" x-cloak data-tag="inventory" x-show="expandedTags[14] || tagFilters.includes($el.dataset.tag)" :class="{ 'active-tag': tagFilters.includes($el.dataset.tag) }" :aria-pressed="tagFilters.includes($el.dataset.tag)" @click.stop="filterByTag($el.dataset.tag)">inventory</button>
         
         
-        <button type="button" class="btn-reset scenario-tag scenario-tag-more" x-show="!expandedTags[13]" aria-label="Show 2 more tags" @click.stop="expandedTags[13] = true">+2</button>
+        <button type="button" class="btn-reset scenario-tag scenario-tag-more" x-show="!expandedTags[14]" aria-label="Show 2 more tags" @click.stop="expandedTags[14] = true">+2</button>
         
         <span class="scenario-status passed">✓ passed</span>
         <span class="scenario-duration">0ms</span>
       </span>
     </div>
 
-    <div class="scenario-body" id="scenario-body-13" :class="{ expanded: expandedScenarios[13] }">
+    <div class="scenario-body" id="scenario-body-14" :class="{ expanded: expandedScenarios[14] }">
     <div class="scenario-body-inner">
       
       
@@ -3232,30 +3284,30 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/99f927899bfcc5cd906112a3ac6c5679c3df4052/examples/coffeeshop/test_coffeeshop.py#L258">examples/coffeeshop/test_coffeeshop.py:258</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/03134fbe6036026d3b3e0f4654ec18eba8d2036b/examples/coffeeshop/test_coffeeshop.py#L271">examples/coffeeshop/test_coffeeshop.py:271</a></div>
       
     </div>
     </div>
   </div>
   <div class="scenario failed"
-       x-show="isVisible(14)"
-       id="scenario-14"
+       x-show="isVisible(15)"
+       id="scenario-15"
        data-scenario-id="examples/coffeeshop/test_coffeeshop.py::test_failing">
-    <div class="scenario-header" @click="toggleScenario(14)">
+    <div class="scenario-header" @click="toggleScenario(15)">
       <div style="display:flex; align-items:center;">
-        <button type="button" class="disclosure-btn" aria-controls="scenario-body-14" :aria-expanded="!!expandedScenarios[14]" :aria-label="(expandedScenarios[14] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(14)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[14] }"></span></button>
+        <button type="button" class="disclosure-btn" aria-controls="scenario-body-15" :aria-expanded="!!expandedScenarios[15]" :aria-label="(expandedScenarios[15] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(15)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[15] }"></span></button>
         <span class="scenario-title">Failure rendering (intentionally failing)</span>
-        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/failing" data-citation-kind="scenario" data-citation-key="14" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
+        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/failing" data-citation-kind="scenario" data-citation-key="15" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
       </div>
       <span class="scenario-meta">
         
         
         <span class="scenario-status failed">✗ failed</span>
-        <span class="scenario-duration">40ms</span>
+        <span class="scenario-duration">38ms</span>
       </span>
     </div>
 
-    <div class="scenario-body" id="scenario-body-14" :class="{ expanded: expandedScenarios[14] }">
+    <div class="scenario-body" id="scenario-body-15" :class="{ expanded: expandedScenarios[15] }">
     <div class="scenario-body-inner">
       
       
@@ -3318,37 +3370,37 @@ Total:        $2.00</pre></div>
             <pre class="error-frame-code">    result = testfunction(**testargs)
              ^^^^^^^^^^^^^^^^^^^^^^^^</pre>
           </div><div class="error-frame">
-            <div class="error-frame-loc">examples/coffeeshop/test_coffeeshop.py:277: in test_failing</div>
+            <div class="error-frame-loc">examples/coffeeshop/test_coffeeshop.py:290: in test_failing</div>
             <pre class="error-frame-code">    assert machine[&#39;coffees&#39;] == 20</pre>
           </div></div><pre class="error-tail">E   assert 10 == 20</pre>
     </div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/99f927899bfcc5cd906112a3ac6c5679c3df4052/examples/coffeeshop/test_coffeeshop.py#L274">examples/coffeeshop/test_coffeeshop.py:274</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/03134fbe6036026d3b3e0f4654ec18eba8d2036b/examples/coffeeshop/test_coffeeshop.py#L287">examples/coffeeshop/test_coffeeshop.py:287</a></div>
       
     </div>
     </div>
   </div>
   <div class="scenario error"
-       x-show="isVisible(15)"
-       id="scenario-15"
+       x-show="isVisible(16)"
+       id="scenario-16"
        data-scenario-id="examples/coffeeshop/test_coffeeshop.py::test_setup_error">
-    <div class="scenario-header" @click="toggleScenario(15)">
+    <div class="scenario-header" @click="toggleScenario(16)">
       <div style="display:flex; align-items:center;">
-        <button type="button" class="disclosure-btn" aria-controls="scenario-body-15" :aria-expanded="!!expandedScenarios[15]" :aria-label="(expandedScenarios[15] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(15)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[15] }"></span></button>
+        <button type="button" class="disclosure-btn" aria-controls="scenario-body-16" :aria-expanded="!!expandedScenarios[16]" :aria-label="(expandedScenarios[16] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(16)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[16] }"></span></button>
         <span class="scenario-title">Error rendering (fixture setup raises)</span>
-        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/setup_error" data-citation-kind="scenario" data-citation-key="15" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
+        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/setup_error" data-citation-kind="scenario" data-citation-key="16" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
       </div>
       <span class="scenario-meta">
         
         
         <span class="scenario-status error">⚠ error</span>
-        <span class="scenario-duration">60ms</span>
+        <span class="scenario-duration">53ms</span>
       </span>
     </div>
 
-    <div class="scenario-body" id="scenario-body-15" :class="{ expanded: expandedScenarios[15] }">
+    <div class="scenario-body" id="scenario-body-16" :class="{ expanded: expandedScenarios[16] }">
     <div class="scenario-body-inner">
       
       
@@ -3451,27 +3503,27 @@ Total:        $2.00</pre></div>
             <pre class="error-frame-code">    return func(*args, **kwargs)
            ^^^^^^^^^^^^^^^^^^^^^</pre>
           </div><div class="error-frame">
-            <div class="error-frame-loc">examples/coffeeshop/test_coffeeshop.py:283: in grinder</div>
+            <div class="error-frame-loc">examples/coffeeshop/test_coffeeshop.py:296: in grinder</div>
             <pre class="error-frame-code">    raise ConnectionError(&#39;the grinder does not respond&#39;)</pre>
           </div></div><pre class="error-tail">E   ConnectionError: the grinder does not respond</pre>
     </div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/99f927899bfcc5cd906112a3ac6c5679c3df4052/examples/coffeeshop/test_coffeeshop.py#L286">examples/coffeeshop/test_coffeeshop.py:286</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/03134fbe6036026d3b3e0f4654ec18eba8d2036b/examples/coffeeshop/test_coffeeshop.py#L299">examples/coffeeshop/test_coffeeshop.py:299</a></div>
       
     </div>
     </div>
   </div>
   <div class="scenario skipped"
-       x-show="isVisible(16)"
-       id="scenario-16"
+       x-show="isVisible(17)"
+       id="scenario-17"
        data-scenario-id="examples/coffeeshop/test_coffeeshop.py::test_skipped">
-    <div class="scenario-header" @click="toggleScenario(16)">
+    <div class="scenario-header" @click="toggleScenario(17)">
       <div style="display:flex; align-items:center;">
-        <button type="button" class="disclosure-btn" aria-controls="scenario-body-16" :aria-expanded="!!expandedScenarios[16]" :aria-label="(expandedScenarios[16] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(16)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[16] }"></span></button>
+        <button type="button" class="disclosure-btn" aria-controls="scenario-body-17" :aria-expanded="!!expandedScenarios[17]" :aria-label="(expandedScenarios[17] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(17)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[17] }"></span></button>
         <span class="scenario-title">Skipped scenario rendering</span>
-        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/skipped" data-citation-kind="scenario" data-citation-key="16" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
+        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/skipped" data-citation-kind="scenario" data-citation-key="17" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
       </div>
       <span class="scenario-meta">
         
@@ -3481,7 +3533,7 @@ Total:        $2.00</pre></div>
       </span>
     </div>
 
-    <div class="scenario-body" id="scenario-body-16" :class="{ expanded: expandedScenarios[16] }">
+    <div class="scenario-body" id="scenario-body-17" :class="{ expanded: expandedScenarios[17] }">
     <div class="scenario-body-inner">
       <div class="reason-box skipped">
       <span class="reason-box-label">Skipped:</span>
@@ -3495,20 +3547,20 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/99f927899bfcc5cd906112a3ac6c5679c3df4052/examples/coffeeshop/test_coffeeshop.py#L294">examples/coffeeshop/test_coffeeshop.py:294</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/03134fbe6036026d3b3e0f4654ec18eba8d2036b/examples/coffeeshop/test_coffeeshop.py#L307">examples/coffeeshop/test_coffeeshop.py:307</a></div>
       
     </div>
     </div>
   </div>
   <div class="scenario xfailed"
-       x-show="isVisible(17)"
-       id="scenario-17"
+       x-show="isVisible(18)"
+       id="scenario-18"
        data-scenario-id="examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee">
-    <div class="scenario-header" @click="toggleScenario(17)">
+    <div class="scenario-header" @click="toggleScenario(18)">
       <div style="display:flex; align-items:center;">
-        <button type="button" class="disclosure-btn" aria-controls="scenario-body-17" :aria-expanded="!!expandedScenarios[17]" :aria-label="(expandedScenarios[17] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(17)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[17] }"></span></button>
+        <button type="button" class="disclosure-btn" aria-controls="scenario-body-18" :aria-expanded="!!expandedScenarios[18]" :aria-label="(expandedScenarios[18] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(18)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[18] }"></span></button>
         <span class="scenario-title">Loyalty card earns a free coffee (planned feature)</span>
-        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/loyalty_card_free_coffee" data-citation-kind="scenario" data-citation-key="17" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
+        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/loyalty_card_free_coffee" data-citation-kind="scenario" data-citation-key="18" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
       </div>
       <span class="scenario-meta">
         <button type="button" class="btn-reset scenario-tag" data-tag="loyalty" :class="{ 'active-tag': tagFilters.includes($el.dataset.tag) }" :aria-pressed="tagFilters.includes($el.dataset.tag)" @click.stop="filterByTag($el.dataset.tag)">loyalty</button>
@@ -3516,11 +3568,11 @@ Total:        $2.00</pre></div>
         
         
         <span class="scenario-status xfailed">⊗ expected failure</span>
-        <span class="scenario-duration">42ms</span>
+        <span class="scenario-duration">36ms</span>
       </span>
     </div>
 
-    <div class="scenario-body" id="scenario-body-17" :class="{ expanded: expandedScenarios[17] }">
+    <div class="scenario-body" id="scenario-body-18" :class="{ expanded: expandedScenarios[18] }">
     <div class="scenario-body-inner">
       
       <div class="reason-box xfailed">
@@ -3588,31 +3640,31 @@ Total:        $2.00</pre></div>
             <pre class="error-frame-code">    result = testfunction(**testargs)
              ^^^^^^^^^^^^^^^^^^^^^^^^</pre>
           </div><div class="error-frame">
-            <div class="error-frame-loc">examples/coffeeshop/test_coffeeshop.py:311: in test_loyalty_card_free_coffee</div>
+            <div class="error-frame-loc">examples/coffeeshop/test_coffeeshop.py:324: in test_loyalty_card_free_coffee</div>
             <pre class="error-frame-code">    price_paid = pay_with_loyalty_card(machine, card)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</pre>
           </div><div class="error-frame">
-            <div class="error-frame-loc">examples/coffeeshop/test_coffeeshop.py:302: in pay_with_loyalty_card</div>
+            <div class="error-frame-loc">examples/coffeeshop/test_coffeeshop.py:315: in pay_with_loyalty_card</div>
             <pre class="error-frame-code">    raise NotImplementedError(&#39;the machine does not read loyalty cards yet&#39;)</pre>
           </div></div><pre class="error-tail">E   NotImplementedError: the machine does not read loyalty cards yet</pre>
     </div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/99f927899bfcc5cd906112a3ac6c5679c3df4052/examples/coffeeshop/test_coffeeshop.py#L305">examples/coffeeshop/test_coffeeshop.py:305</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/03134fbe6036026d3b3e0f4654ec18eba8d2036b/examples/coffeeshop/test_coffeeshop.py#L318">examples/coffeeshop/test_coffeeshop.py:318</a></div>
       
     </div>
     </div>
   </div>
   <div class="scenario skipped multi-case"
-       x-show="isVisible(18)"
-       id="scenario-18"
+       x-show="isVisible(19)"
+       id="scenario-19"
        data-scenario-id="examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped">
-    <div class="scenario-header" @click="toggleScenario(18)">
+    <div class="scenario-header" @click="toggleScenario(19)">
       <div style="display:flex; align-items:center;">
-        <button type="button" class="disclosure-btn" aria-controls="scenario-body-18" :aria-expanded="!!expandedScenarios[18]" :aria-label="(expandedScenarios[18] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(18)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[18] }"></span></button>
+        <button type="button" class="disclosure-btn" aria-controls="scenario-body-19" :aria-expanded="!!expandedScenarios[19]" :aria-label="(expandedScenarios[19] ? 'Collapse' : 'Expand') + ' scenario'" @click.stop="toggleScenario(19)"><span class="scenario-chevron" :class="{ 'scenario-chevron-open': expandedScenarios[19] }"></span></button>
         <span class="scenario-title">All cases skipped</span>
-        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/parametrized_all_skipped" data-citation-kind="scenario" data-citation-key="18" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
+        <button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="scenario=coffeeshop/parametrized_all_skipped" data-citation-kind="scenario" data-citation-key="19" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button>
       </div>
       <span class="scenario-meta">
         
@@ -3622,7 +3674,7 @@ Total:        $2.00</pre></div>
       </span>
     </div>
 
-    <div class="scenario-body" id="scenario-body-18" :class="{ expanded: expandedScenarios[18] }">
+    <div class="scenario-body" id="scenario-body-19" :class="{ expanded: expandedScenarios[19] }">
     <div class="scenario-body-inner">
       <div class="reason-box skipped">
       <span class="reason-box-label">Skipped:</span>
@@ -3670,7 +3722,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/99f927899bfcc5cd906112a3ac6c5679c3df4052/examples/coffeeshop/test_coffeeshop.py#L316">examples/coffeeshop/test_coffeeshop.py:316</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/03134fbe6036026d3b3e0f4654ec18eba8d2036b/examples/coffeeshop/test_coffeeshop.py#L329">examples/coffeeshop/test_coffeeshop.py:329</a></div>
       
     </div>
     </div>
@@ -3748,7 +3800,7 @@ Total:        $2.00</pre></div>
 </div>
 
 <script>
-window.__REPORT_DATA__ = JSON.parse("{\"status_labels\":{\"passed\":\"passed\",\"failed\":\"failed\",\"error\":\"error\",\"skipped\":\"skipped\",\"xfailed\":\"expected failure\"},\"suite_sep\":\" \\u203a \",\"glossary\":null,\"scenarios\":[{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"checkout\"],\"status\":\"passed\",\"search_text\":\"Buying a coffee takes one from the machine\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_text_attachment\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Plain text attachment\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Generator fixture with yield and teardown\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"pricing\"],\"status\":\"xfailed\",\"search_text\":\"Parametrized test (renders as a parameter table)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Parametrize value surfaced as a given (Annotated)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"T-string with a non-parametrize value (neutral highlight)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_brew\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Brew {cup_size} ml (templated scenario title)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[200]\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Serve a 200 ml cup (one scenario per case) [200]\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[400]\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Serve a 400 ml cup (one scenario per case) [400]\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"pricing\"],\"status\":\"passed\",\"search_text\":\"Brew a {flavor} coffee (per-case columns)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"checkout\",\"validation\",\"ticket/CS-42\"],\"status\":\"passed\",\"search_text\":\"Helper functions can record their own steps\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_complex_order\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"checkout\",\"loyalty\",\"discounts\",\"ticket/CS-7\"],\"status\":\"passed\",\"search_text\":\"Top-level given block and deeply nested steps\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"checkout\",\"validation\",\"ticket/CS-42\"],\"status\":\"passed\",\"search_text\":\"An expected error, narrated as when + then (when_then)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"checkout\",\"loyalty\",\"discounts\",\"pricing\",\"inventory\"],\"status\":\"passed\",\"search_text\":\"Many tags (the report collapses them behind a +N pill)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_failing\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"failed\",\"search_text\":\"Failure rendering (intentionally failing)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_setup_error\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"error\",\"search_text\":\"Error rendering (fixture setup raises)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_skipped\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"skipped\",\"search_text\":\"Skipped scenario rendering\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"loyalty\"],\"status\":\"xfailed\",\"search_text\":\"Loyalty card earns a free coffee (planned feature)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"skipped\",\"search_text\":\"All cases skipped\"}],\"views\":[\"scenarios\"],\"story_ids\":[],\"expandable_term_ids\":[],\"term_scenarios\":{},\"scenario_sentences\":{\"examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\":{},\"examples/coffeeshop/test_coffeeshop.py::test_text_attachment\":{},\"examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\":{},\"examples/coffeeshop/test_coffeeshop.py::test_pricing\":{},\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\":{},\"examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\":{},\"examples/coffeeshop/test_coffeeshop.py::test_brew\":{},\"examples/coffeeshop/test_coffeeshop.py::test_serve[200]\":{},\"examples/coffeeshop/test_coffeeshop.py::test_serve[400]\":{},\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\":{},\"examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\":{},\"examples/coffeeshop/test_coffeeshop.py::test_complex_order\":{},\"examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\":{},\"examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\":{},\"examples/coffeeshop/test_coffeeshop.py::test_failing\":{},\"examples/coffeeshop/test_coffeeshop.py::test_setup_error\":{},\"examples/coffeeshop/test_coffeeshop.py::test_skipped\":{},\"examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\":{},\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\":{}},\"sentence_labels\":{},\"scenario_names\":{\"examples/coffeeshop/test_coffeeshop.py::test_pricing[a-euro-short]\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"examples/coffeeshop/test_coffeeshop.py::test_pricing[2-True]\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"examples/coffeeshop/test_coffeeshop.py::test_pricing[3-True]\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"examples/coffeeshop/test_coffeeshop.py::test_pricing[happy-hour]\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label[200]\":\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label[350]\":\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"examples/coffeeshop/test_coffeeshop.py::test_brew[200]\":\"examples/coffeeshop/test_coffeeshop.py::test_brew\",\"examples/coffeeshop/test_coffeeshop.py::test_brew[300]\":\"examples/coffeeshop/test_coffeeshop.py::test_brew\",\"examples/coffeeshop/test_coffeeshop.py::test_serve[200]\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[200]\",\"examples/coffeeshop/test_coffeeshop.py::test_serve[400]\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[400]\",\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns[vanilla]\":\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns[mocha]\":\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped[1]\":\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\",\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped[2]\":\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\",\"coffeeshop/buy_coffee\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\",\"coffeeshop/text_attachment\":\"examples/coffeeshop/test_coffeeshop.py::test_text_attachment\",\"coffeeshop/generator_fixture\":\"examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\",\"coffeeshop/pricing\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"coffeeshop/annotated_given_label\":\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"coffeeshop/neutral_highlight\":\"examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\",\"coffeeshop/brew\":\"examples/coffeeshop/test_coffeeshop.py::test_brew\",\"coffeeshop/serve[200]\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[200]\",\"coffeeshop/serve[400]\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[400]\",\"coffeeshop/flavor_columns\":\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"coffeeshop/buy_with_validation\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\",\"coffeeshop/complex_order\":\"examples/coffeeshop/test_coffeeshop.py::test_complex_order\",\"coffeeshop/sold_out_is_rejected\":\"examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\",\"coffeeshop/discounted_purchase\":\"examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\",\"coffeeshop/failing\":\"examples/coffeeshop/test_coffeeshop.py::test_failing\",\"coffeeshop/setup_error\":\"examples/coffeeshop/test_coffeeshop.py::test_setup_error\",\"coffeeshop/skipped\":\"examples/coffeeshop/test_coffeeshop.py::test_skipped\",\"coffeeshop/loyalty_card_free_coffee\":\"examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\",\"coffeeshop/parametrized_all_skipped\":\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\",\"examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\",\"examples/coffeeshop/test_coffeeshop.py::test_text_attachment\":\"examples/coffeeshop/test_coffeeshop.py::test_text_attachment\",\"examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\":\"examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\",\"examples/coffeeshop/test_coffeeshop.py::test_pricing\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\":\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\":\"examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\",\"examples/coffeeshop/test_coffeeshop.py::test_brew\":\"examples/coffeeshop/test_coffeeshop.py::test_brew\",\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\":\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\",\"examples/coffeeshop/test_coffeeshop.py::test_complex_order\":\"examples/coffeeshop/test_coffeeshop.py::test_complex_order\",\"examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\":\"examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\",\"examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\":\"examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\",\"examples/coffeeshop/test_coffeeshop.py::test_failing\":\"examples/coffeeshop/test_coffeeshop.py::test_failing\",\"examples/coffeeshop/test_coffeeshop.py::test_setup_error\":\"examples/coffeeshop/test_coffeeshop.py::test_setup_error\",\"examples/coffeeshop/test_coffeeshop.py::test_skipped\":\"examples/coffeeshop/test_coffeeshop.py::test_skipped\",\"examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\":\"examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\",\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\":\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\"},\"citations\":{\"templates\":{\"citation\":[\"\",\"glyph\",\" [\",\"title\",\"](https://nwilbert.github.io/pytest-given/dev/examples/coffeeshop.html#\",\"fragment\",\")\",\"summary\",\"\"],\"narrated\":[\"<details markdown=\\\"1\\\">\\n<summary>\",\"glyph\",\" <a href=\\\"https://nwilbert.github.io/pytest-given/dev/examples/coffeeshop.html#\",\"fragment\",\"\\\">\",\"html_title\",\"<\/a><\/summary>\\n\\n<\/details>\"],\"defining\":[\"<details markdown=\\\"1\\\">\\n<summary>\",\"glyph\",\" <a href=\\\"https://nwilbert.github.io/pytest-given/dev/examples/coffeeshop.html#\",\"fragment\",\"\\\">\",\"html_title\",\"<\/a>\",\"summary\",\"<\/summary>\\n\\n<\/details>\"]},\"scenario\":[[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\",\"Buying a coffee takes one from the machine\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_text_attachment\",\"Plain text attachment\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\",\"Generator fixture with `yield` and *teardown*\",\"\",\"Generator fixture with <code>yield<\/code> and <em>teardown<\/em>\"],[\"\\ud83d\\udd35\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"Parametrized test (renders as a parameter table)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"Parametrize value surfaced as a given (Annotated)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\",\"T-string with a non-parametrize value (neutral highlight)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_brew\",\"Brew {cup_size} ml (templated scenario title)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_serve%5B200%5D\",\"Serve a 200 ml cup (one scenario per case) \\\\[200\\\\]\",\"\",\"Serve a 200 ml cup (one scenario per case) [200]\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_serve%5B400%5D\",\"Serve a 400 ml cup (one scenario per case) \\\\[400\\\\]\",\"\",\"Serve a 400 ml cup (one scenario per case) [400]\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"Brew a {flavor} coffee (per-case columns)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\",\"Helper functions can record their own steps\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_complex_order\",\"Top-level `given` block and deeply nested steps\",\"\",\"Top-level <code>given<\/code> block and deeply nested steps\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\",\"An expected error, narrated as when + then (when_then)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\",\"Many tags (the report collapses them behind a +N pill)\"],[\"\\u274c\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_failing\",\"Failure rendering (intentionally failing)\"],[\"\\u26a0\\ufe0f\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_setup_error\",\"Error rendering (fixture setup raises)\"],[\"\\ud83d\\udfe0\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_skipped\",\"Skipped scenario rendering\"],[\"\\ud83d\\udd35\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\",\"Loyalty card earns a free coffee (planned feature)\"],[\"\\ud83d\\udfe0\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\",\"All cases skipped\"]],\"tag\":{\"checkout\":[\"\\u2705\",\"tag=checkout\",\"checkout\",\" (5 \\u2705)\"],\"discounts\":[\"\\u2705\",\"tag=discounts\",\"discounts\",\" (2 \\u2705)\"],\"inventory\":[\"\\u2705\",\"tag=inventory\",\"inventory\",\" (1 \\u2705)\"],\"loyalty\":[\"\\ud83d\\udd35\",\"tag=loyalty\",\"loyalty\",\" (2 \\u2705 \\u00b7 1 \\ud83d\\udd35)\"],\"pricing\":[\"\\ud83d\\udd35\",\"tag=pricing\",\"pricing\",\" (2 \\u2705 \\u00b7 1 \\ud83d\\udd35)\"],\"ticket\":[\"\\u2705\",\"tag=ticket\",\"ticket\",\" (3 \\u2705)\"],\"ticket/CS-42\":[\"\\u2705\",\"tag=ticket/CS-42\",\"ticket/CS-42\",\" (2 \\u2705)\"],\"ticket/CS-7\":[\"\\u2705\",\"tag=ticket/CS-7\",\"ticket/CS-7\",\" (1 \\u2705)\"],\"validation\":[\"\\u2705\",\"tag=validation\",\"validation\",\" (2 \\u2705)\"]},\"story\":{},\"term\":{}}}");
+window.__REPORT_DATA__ = JSON.parse("{\"status_labels\":{\"passed\":\"passed\",\"failed\":\"failed\",\"error\":\"error\",\"skipped\":\"skipped\",\"xfailed\":\"expected failure\"},\"suite_sep\":\" \\u203a \",\"glossary\":null,\"scenarios\":[{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"checkout\"],\"status\":\"passed\",\"search_text\":\"Buying a coffee takes one from the machine\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_text_attachment\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Plain text attachment\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_image_attachment\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Image attachment\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Generator fixture with yield and teardown\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"pricing\"],\"status\":\"xfailed\",\"search_text\":\"Parametrized test (renders as a parameter table)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Parametrize value surfaced as a given (Annotated)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"T-string with a non-parametrize value (neutral highlight)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_brew\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Brew {cup_size} ml (templated scenario title)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[200]\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Serve a 200 ml cup (one scenario per case) [200]\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[400]\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Serve a 400 ml cup (one scenario per case) [400]\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"pricing\"],\"status\":\"passed\",\"search_text\":\"Brew a {flavor} coffee (per-case columns)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"checkout\",\"validation\",\"ticket/CS-42\"],\"status\":\"passed\",\"search_text\":\"Helper functions can record their own steps\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_complex_order\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"checkout\",\"loyalty\",\"discounts\",\"ticket/CS-7\"],\"status\":\"passed\",\"search_text\":\"Top-level given block and deeply nested steps\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"checkout\",\"validation\",\"ticket/CS-42\"],\"status\":\"passed\",\"search_text\":\"An expected error, narrated as when + then (when_then)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"checkout\",\"loyalty\",\"discounts\",\"pricing\",\"inventory\"],\"status\":\"passed\",\"search_text\":\"Many tags (the report collapses them behind a +N pill)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_failing\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"failed\",\"search_text\":\"Failure rendering (intentionally failing)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_setup_error\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"error\",\"search_text\":\"Error rendering (fixture setup raises)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_skipped\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"skipped\",\"search_text\":\"Skipped scenario rendering\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"loyalty\"],\"status\":\"xfailed\",\"search_text\":\"Loyalty card earns a free coffee (planned feature)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"skipped\",\"search_text\":\"All cases skipped\"}],\"views\":[\"scenarios\"],\"story_ids\":[],\"expandable_term_ids\":[],\"term_scenarios\":{},\"scenario_sentences\":{\"examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\":{},\"examples/coffeeshop/test_coffeeshop.py::test_text_attachment\":{},\"examples/coffeeshop/test_coffeeshop.py::test_image_attachment\":{},\"examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\":{},\"examples/coffeeshop/test_coffeeshop.py::test_pricing\":{},\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\":{},\"examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\":{},\"examples/coffeeshop/test_coffeeshop.py::test_brew\":{},\"examples/coffeeshop/test_coffeeshop.py::test_serve[200]\":{},\"examples/coffeeshop/test_coffeeshop.py::test_serve[400]\":{},\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\":{},\"examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\":{},\"examples/coffeeshop/test_coffeeshop.py::test_complex_order\":{},\"examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\":{},\"examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\":{},\"examples/coffeeshop/test_coffeeshop.py::test_failing\":{},\"examples/coffeeshop/test_coffeeshop.py::test_setup_error\":{},\"examples/coffeeshop/test_coffeeshop.py::test_skipped\":{},\"examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\":{},\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\":{}},\"sentence_labels\":{},\"scenario_names\":{\"examples/coffeeshop/test_coffeeshop.py::test_pricing[a-euro-short]\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"examples/coffeeshop/test_coffeeshop.py::test_pricing[2-True]\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"examples/coffeeshop/test_coffeeshop.py::test_pricing[3-True]\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"examples/coffeeshop/test_coffeeshop.py::test_pricing[happy-hour]\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label[200]\":\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label[350]\":\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"examples/coffeeshop/test_coffeeshop.py::test_brew[200]\":\"examples/coffeeshop/test_coffeeshop.py::test_brew\",\"examples/coffeeshop/test_coffeeshop.py::test_brew[300]\":\"examples/coffeeshop/test_coffeeshop.py::test_brew\",\"examples/coffeeshop/test_coffeeshop.py::test_serve[200]\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[200]\",\"examples/coffeeshop/test_coffeeshop.py::test_serve[400]\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[400]\",\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns[vanilla]\":\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns[mocha]\":\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped[1]\":\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\",\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped[2]\":\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\",\"coffeeshop/buy_coffee\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\",\"coffeeshop/text_attachment\":\"examples/coffeeshop/test_coffeeshop.py::test_text_attachment\",\"coffeeshop/image_attachment\":\"examples/coffeeshop/test_coffeeshop.py::test_image_attachment\",\"coffeeshop/generator_fixture\":\"examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\",\"coffeeshop/pricing\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"coffeeshop/annotated_given_label\":\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"coffeeshop/neutral_highlight\":\"examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\",\"coffeeshop/brew\":\"examples/coffeeshop/test_coffeeshop.py::test_brew\",\"coffeeshop/serve[200]\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[200]\",\"coffeeshop/serve[400]\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[400]\",\"coffeeshop/flavor_columns\":\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"coffeeshop/buy_with_validation\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\",\"coffeeshop/complex_order\":\"examples/coffeeshop/test_coffeeshop.py::test_complex_order\",\"coffeeshop/sold_out_is_rejected\":\"examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\",\"coffeeshop/discounted_purchase\":\"examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\",\"coffeeshop/failing\":\"examples/coffeeshop/test_coffeeshop.py::test_failing\",\"coffeeshop/setup_error\":\"examples/coffeeshop/test_coffeeshop.py::test_setup_error\",\"coffeeshop/skipped\":\"examples/coffeeshop/test_coffeeshop.py::test_skipped\",\"coffeeshop/loyalty_card_free_coffee\":\"examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\",\"coffeeshop/parametrized_all_skipped\":\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\",\"examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\",\"examples/coffeeshop/test_coffeeshop.py::test_text_attachment\":\"examples/coffeeshop/test_coffeeshop.py::test_text_attachment\",\"examples/coffeeshop/test_coffeeshop.py::test_image_attachment\":\"examples/coffeeshop/test_coffeeshop.py::test_image_attachment\",\"examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\":\"examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\",\"examples/coffeeshop/test_coffeeshop.py::test_pricing\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\":\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\":\"examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\",\"examples/coffeeshop/test_coffeeshop.py::test_brew\":\"examples/coffeeshop/test_coffeeshop.py::test_brew\",\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\":\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\",\"examples/coffeeshop/test_coffeeshop.py::test_complex_order\":\"examples/coffeeshop/test_coffeeshop.py::test_complex_order\",\"examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\":\"examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\",\"examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\":\"examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\",\"examples/coffeeshop/test_coffeeshop.py::test_failing\":\"examples/coffeeshop/test_coffeeshop.py::test_failing\",\"examples/coffeeshop/test_coffeeshop.py::test_setup_error\":\"examples/coffeeshop/test_coffeeshop.py::test_setup_error\",\"examples/coffeeshop/test_coffeeshop.py::test_skipped\":\"examples/coffeeshop/test_coffeeshop.py::test_skipped\",\"examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\":\"examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\",\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\":\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\"},\"citations\":{\"templates\":{\"citation\":[\"\",\"glyph\",\" [\",\"title\",\"](https://nwilbert.github.io/pytest-given/dev/examples/coffeeshop.html#\",\"fragment\",\")\",\"summary\",\"\"],\"narrated\":[\"<details markdown=\\\"1\\\">\\n<summary>\",\"glyph\",\" <a href=\\\"https://nwilbert.github.io/pytest-given/dev/examples/coffeeshop.html#\",\"fragment\",\"\\\">\",\"html_title\",\"<\/a><\/summary>\\n\\n<\/details>\"],\"defining\":[\"<details markdown=\\\"1\\\">\\n<summary>\",\"glyph\",\" <a href=\\\"https://nwilbert.github.io/pytest-given/dev/examples/coffeeshop.html#\",\"fragment\",\"\\\">\",\"html_title\",\"<\/a>\",\"summary\",\"<\/summary>\\n\\n<\/details>\"]},\"scenario\":[[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\",\"Buying a coffee takes one from the machine\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_text_attachment\",\"Plain text attachment\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_image_attachment\",\"Image attachment\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\",\"Generator fixture with `yield` and *teardown*\",\"\",\"Generator fixture with <code>yield<\/code> and <em>teardown<\/em>\"],[\"\\ud83d\\udd35\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"Parametrized test (renders as a parameter table)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"Parametrize value surfaced as a given (Annotated)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\",\"T-string with a non-parametrize value (neutral highlight)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_brew\",\"Brew {cup_size} ml (templated scenario title)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_serve%5B200%5D\",\"Serve a 200 ml cup (one scenario per case) \\\\[200\\\\]\",\"\",\"Serve a 200 ml cup (one scenario per case) [200]\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_serve%5B400%5D\",\"Serve a 400 ml cup (one scenario per case) \\\\[400\\\\]\",\"\",\"Serve a 400 ml cup (one scenario per case) [400]\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"Brew a {flavor} coffee (per-case columns)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\",\"Helper functions can record their own steps\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_complex_order\",\"Top-level `given` block and deeply nested steps\",\"\",\"Top-level <code>given<\/code> block and deeply nested steps\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\",\"An expected error, narrated as when + then (when_then)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\",\"Many tags (the report collapses them behind a +N pill)\"],[\"\\u274c\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_failing\",\"Failure rendering (intentionally failing)\"],[\"\\u26a0\\ufe0f\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_setup_error\",\"Error rendering (fixture setup raises)\"],[\"\\ud83d\\udfe0\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_skipped\",\"Skipped scenario rendering\"],[\"\\ud83d\\udd35\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\",\"Loyalty card earns a free coffee (planned feature)\"],[\"\\ud83d\\udfe0\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\",\"All cases skipped\"]],\"tag\":{\"checkout\":[\"\\u2705\",\"tag=checkout\",\"checkout\",\" (5 \\u2705)\"],\"discounts\":[\"\\u2705\",\"tag=discounts\",\"discounts\",\" (2 \\u2705)\"],\"inventory\":[\"\\u2705\",\"tag=inventory\",\"inventory\",\" (1 \\u2705)\"],\"loyalty\":[\"\\ud83d\\udd35\",\"tag=loyalty\",\"loyalty\",\" (2 \\u2705 \\u00b7 1 \\ud83d\\udd35)\"],\"pricing\":[\"\\ud83d\\udd35\",\"tag=pricing\",\"pricing\",\" (2 \\u2705 \\u00b7 1 \\ud83d\\udd35)\"],\"ticket\":[\"\\u2705\",\"tag=ticket\",\"ticket\",\" (3 \\u2705)\"],\"ticket/CS-42\":[\"\\u2705\",\"tag=ticket/CS-42\",\"ticket/CS-42\",\" (2 \\u2705)\"],\"ticket/CS-7\":[\"\\u2705\",\"tag=ticket/CS-7\",\"ticket/CS-7\",\" (1 \\u2705)\"],\"validation\":[\"\\u2705\",\"tag=validation\",\"validation\",\" (2 \\u2705)\"]},\"story\":{},\"term\":{}}}");
 
 function parseHash() {
   return new URLSearchParams(window.location.hash.slice(1));

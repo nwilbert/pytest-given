@@ -2,12 +2,12 @@
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json",
   "metadata": {
     "project": "pytest-given",
-    "timestamp": "2026-12-12T14:27:17.310053+00:00",
+    "timestamp": "2026-12-26T09:50:30.665648+00:00",
     "tools": [
       {
         "role": "language",
         "name": "Python",
-        "version": "3.15.2"
+        "version": "3.14.11"
       },
       {
         "role": "runner",
@@ -20,7 +20,7 @@
         "version": "0.7.2"
       }
     ],
-    "commit_sha": "946f6d5079af4f845cf3bebd9b64ee8a988e340c",
+    "commit_sha": "03134fbe6036026d3b3e0f4654ec18eba8d2036b",
     "title": "Paragraph Glossary Example",
     "report_url": "https://nwilbert.github.io/pytest-given/dev/examples/paragraph-glossary.html",
     "kind": "report",

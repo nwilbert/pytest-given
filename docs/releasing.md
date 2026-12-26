@@ -59,7 +59,9 @@ mistake shipped to PyPI is permanent.
       `--after-label v<version>`, since the tag doesn't exist yet, and
       `--before-label v<previous version>` when the *before* commit has no tag,
       as when the last delta ended before the tagged release commit.
-      Write the result to `docs/deltas/<version>.json` and `.html`. The
+      Write the result to `docs/deltas/<version>.json` and `.html` with
+      `--embed-attachments`, since the site publishes the `.html` alone. Commit
+      `docs/deltas/<version>.json.attachments/` too when there is one. The
       `.json` is written once. The `self_report` session re-renders the `.html`
       from it. A `schema_version` change inside the range leaves the *before*
       report unreadable, and 0.6.0's has none. Convert that report by hand with

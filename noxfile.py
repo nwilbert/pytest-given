@@ -857,7 +857,15 @@ def _rerender_kept_deltas(session: nox.Session) -> None:
         for delta_json in sorted(_KEPT_DELTAS.glob('*.json')):
             # subprocess, since session.run does not report which success code it saw.
             completed = subprocess.run(
-                [executable, 'delta', delta_json.as_posix(), '--html', rendered],
+                [
+                    executable,
+                    'delta',
+                    delta_json.as_posix(),
+                    '--html',
+                    rendered,
+                    # The docs build copies the HTML file alone.
+                    '--embed-attachments',
+                ],
                 check=False,
             )
             assert completed.returncode in (0, 2), completed.returncode
