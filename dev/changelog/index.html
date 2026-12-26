@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../assets/logo.svg">
-      <meta name="generator" content="zensical-0.1.5">
+      <meta name="generator" content="zensical-0.1.7">
     
     
       
@@ -36,7 +36,7 @@
       
         
       
-      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.eb881c21.min.css">
       
         
           
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -1166,10 +1166,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#unreleased" class="md-nav__link">
+  <a href="#080-2026-12-26" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Unreleased
+        0.8.0 - 2026-12-26
       </span>
     </span>
   </a>
@@ -1346,7 +1346,8 @@
 
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
 <p>All notable changes to this project are documented here. The format is based on <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>, and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
-<h2 id="unreleased"><a href="https://github.com/nwilbert/pytest-given/compare/v0.7.2...HEAD">Unreleased</a><a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<h2 id="080-2026-12-26"><a href="https://github.com/nwilbert/pytest-given/compare/v0.7.2...v0.8.0">0.8.0</a> - 2026-12-26<a class="headerlink" href="#080-2026-12-26" title="Permanent link">&para;</a></h2>
+<p>The <a href="https://nwilbert.github.io/pytest-given/latest/deltas/0.8.0.html">self-report delta</a> lists the scenarios and glossary terms this release added, removed or changed.</p>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>attach</code> takes an image, as <code>bytes</code>, an <code>io.BytesIO</code>, a <code>pathlib.Path</code> or an SVG with <code>content_type='image/svg+xml'</code>: the HTML report shows it and enlarges it on a click, the Markdown report links it, and a delta marks it changed when its bytes differ.</li>
@@ -1355,6 +1356,7 @@
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
 <li>The HTML and delta reports show a chevron on an attachment's badge, pointing down while the attachment is open.</li>
+<li>The <code>pytest-given-authoring</code> and <code>pytest-given-reviewing</code> skills say when to attach an image, and ask for one that is the same on every run.</li>
 <li>A report path whose file name holds a backslash or starts like a Windows drive (<code>a:b.json</code>) is refused.</li>
 <li><strong>Breaking.</strong> <code>attach</code> reads <code>bytes</code>, <code>bytearray</code>, <code>memoryview</code>, an <code>io.BytesIO</code> and a <code>pathlib.Path</code> as an image instead of storing their text: pass <code>attach(label, str(content))</code> to keep the old text.</li>
 <li><strong>Breaking.</strong> A bare <code>--given-json</code> writes <code>given-report/report.json</code> and <code>pytest-given delta</code> writes <code>given-report/delta.json</code>, instead of <code>report-data.json</code> and <code>delta-data.json</code>, and the CLI reads <code>given-report/report.json</code> by default: update scripts that name the old paths, and delete the old files, which no run updates anymore.</li>
@@ -1980,7 +1982,7 @@
       <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.tabs","navigation.tabs.sticky","navigation.sections","toc.integrate","navigation.top","search.suggest","search.highlight","content.code.copy","content.action.edit"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      <script src="../assets/javascripts/bundle.40ef154a.min.js"></script>
       
       
         <script src="../javascripts/animation.js"></script>
