@@ -13,6 +13,7 @@ from pytest_given.model import (
     ContentType,
 )
 from tests.ubiquitous_language import pg
+from tests.unit.model.builders import image
 
 
 def _payload(
@@ -330,4 +331,25 @@ def test_similarity_checks_stop_once_their_budget_is_spent() -> None:
     assert lines == (
         LineDelta(change='removed', before=0),
         *(LineDelta(change='added', after=index) for index in range(11)),
+    )
+
+
+@pytest.mark.parametrize(
+    ('before', 'after', 'change'),
+    [
+        (image(), image(path='elsewhere/b.png'), 'equal'),
+        (image(), image(sha256='b' * 64), 'modified'),
+        (image(), image(content_type='image/gif'), 'modified'),
+        (image(), _payload('Screenshot', 'no display'), 'modified'),
+        (_payload('Screenshot', 'no display'), image(), 'modified'),
+        (image(), AttachmentRef('Screenshot', 'image/png', 'attachment:0'), 'modified'),
+    ],
+    ids=['path', 'hash', 'format', 'to-text', 'from-text', 'to-column'],
+)
+def test_images_compare_by_format_and_hash_without_a_line_diff(
+    before, after, change
+) -> None:
+    """The path only says where a document keeps the file."""
+    assert align_attachments([before], [after], {}) == (
+        AttachmentDelta(change=change, before=0, after=0),
     )

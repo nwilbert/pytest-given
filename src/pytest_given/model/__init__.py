@@ -18,6 +18,7 @@ from .errors import (
     PytestGivenWarning,
     placeholder_mismatch,
 )
+from .images import is_stored_name, iter_images, stored_name, with_image_paths
 from .narration import (
     InterpolatedPart,
     NarrationPiece,
@@ -40,6 +41,7 @@ from .narration import (
 from .report_url import ReportUrl, resolve_report_url
 from .schema import (
     FAILING_STATUSES,
+    FILE_PATH_FORBIDDEN,
     PHASES,
     REPORT_SCHEMA_VERSION,
     SCHEMAS_URL,
@@ -47,6 +49,7 @@ from .schema import (
     SUITE_SEP,
     Attachment,
     AttachmentLabel,
+    AttachmentPayload,
     AttachmentRef,
     CapturedNarration,
     CapturedPart,
@@ -67,8 +70,10 @@ from .schema import (
     DefinitionPart,
     ErrorCause,
     ErrorInfo,
+    FileAttachment,
     Glossary,
     GlossaryTerm,
+    ImageType,
     Metadata,
     Narration,
     NarrationLiteral,
@@ -129,6 +134,7 @@ from .step_tree import (
     StepPath,
     iter_narrations,
     iter_steps,
+    map_steps,
     walk_steps,
 )
 from .term_refs import (
@@ -150,6 +156,7 @@ from .text import (
 
 __all__ = [
     'FAILING_STATUSES',
+    'FILE_PATH_FORBIDDEN',
     'INSTANCE_KINDS',
     'PHASES',
     'REPORT_SCHEMA_VERSION',
@@ -158,6 +165,7 @@ __all__ = [
     'SUITE_SEP',
     'Attachment',
     'AttachmentLabel',
+    'AttachmentPayload',
     'AttachmentRef',
     'CapturedNarration',
     'CapturedPart',
@@ -179,9 +187,11 @@ __all__ = [
     'Document',
     'ErrorCause',
     'ErrorInfo',
+    'FileAttachment',
     'Glossary',
     'GlossaryAggregation',
     'GlossaryTerm',
+    'ImageType',
     'InterpolatedPart',
     'JsonObject',
     'Metadata',
@@ -237,11 +247,14 @@ __all__ = [
     'is_delta_dict',
     'is_report_dict',
     'is_schema_version',
+    'is_stored_name',
+    'iter_images',
     'iter_narrations',
     'iter_steps',
     'l_form',
     'load_document',
     'location_suffix',
+    'map_steps',
     'merged_literals',
     'name_key',
     'name_keys',
@@ -272,9 +285,11 @@ __all__ = [
     'shown_title',
     'slug_problem',
     'spanned_part',
+    'stored_name',
     'suite_problem',
     'suite_text',
     'texts_in_context',
     'walk_steps',
+    'with_image_paths',
     'with_resolved_report_url',
 ]

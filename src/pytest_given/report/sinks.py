@@ -10,20 +10,37 @@ want: the sequencing *is* the guarantee.
 """
 
 import json
-from collections.abc import Callable, Mapping, Sequence
+import re
+from collections.abc import Callable, Collection, Iterator, Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import NamedTuple, Protocol
 
 from ..model import (
+    FILE_PATH_FORBIDDEN,
+    FileAttachment,
     JsonObject,
     PytestGivenError,
     ReportData,
     ReportUrl,
+    iter_images,
     report_from_dict,
+    report_to_dict,
 )
 from .function_source import read_function_sources
 from .html_renderer import render_html_string, tab_visibility
+from .images import (
+    LocatedImages,
+    StoredImages,
+    beside,
+    find_images,
+    inside,
+    locate_image,
+    protected_images,
+    prune_images,
+    store_images,
+    with_images_beside,
+)
 from .md_renderer import render_md
 from .staged_write import write_all_or_none
 from .theme import DEFAULT_THEME, Theme
@@ -53,7 +70,8 @@ class SinkConfig:
     `html_glossary_only` renders the HTML without scenarios, stories or report
     URL: a term citation counts its scenarios, so a copied one would be stale.
     `md_source` reads the test functions from under `source_root`, so only a
-    live run sets it.
+    live run sets it. `embed_attachments` puts the images into the HTML, which
+    then has no folder of them.
     """
 
     json_path: Path | None = None
@@ -67,11 +85,12 @@ class SinkConfig:
     theme: Theme = DEFAULT_THEME
     report_url: ReportUrl | None = None
     html_glossary_only: bool = False
+    embed_attachments: bool = False
 
     def __post_init__(self) -> None:
-        require_suffix('JSON', self.json_path, ('.json',))
-        require_suffix('HTML', self.html_path, ('.html', '.htm'))
-        require_suffix('Markdown', self.md_path, MD_SUFFIXES)
+        require_sink_path('JSON', self.json_path, ('.json',))
+        require_sink_path('HTML', self.html_path, ('.html', '.htm'))
+        require_sink_path('Markdown', self.md_path, MD_SUFFIXES)
         if self.html_glossary_only and self.html_path is None:
             raise PytestGivenError(
                 'A glossary-only report is HTML, but no HTML path is set.'
@@ -96,25 +115,44 @@ class SinkConfig:
         return bool(self.file_paths()) or self.md_to_stdout
 
 
-def require_suffix(sink: str, path: Path | None, allowed: tuple[str, ...]) -> None:
+def require_sink_path(sink: str, path: Path | None, allowed: tuple[str, ...]) -> None:
     """Refuse a sink path that could not be a report file.
 
     These paths come from CLIs where a bare flag takes the next argument as its
     value, so a mis-ordered `--given-html tests/test_x.py` would aim the
     renderer at the author's own source — and `discard_files` would then unlink
     it on a run that failed to render.
+
+    The file name, and the real file's behind a symlink, also name the folder of
+    the report's images, whose paths no reader accepts with a backslash or a
+    drive in them.
     """
-    if path is None or path.suffix.lower() in allowed:
+    if path is None:
         return
-    raise PytestGivenError(
-        f'The {sink} report path must end in {" or ".join(allowed)}, '
-        f'but got {str(path)!r}.'
-    )
+    if path.suffix.lower() not in allowed:
+        raise PytestGivenError(
+            f'The {sink} report path must end in {" or ".join(allowed)}, '
+            f'but got {str(path)!r}.'
+        )
+    if re.search(FILE_PATH_FORBIDDEN, path.name) or re.search(
+        FILE_PATH_FORBIDDEN, path.resolve().name
+    ):
+        raise PytestGivenError(
+            f"The {sink} report's file name must hold no backslash and not start "
+            f'like a Windows drive, but got {str(path)!r}.'
+        )
 
 
 class RenderedFile(NamedTuple):
     path: Path
     text: str
+    # What the document's folder holds: nothing for one that embeds its images.
+    images: StoredImages
+
+
+class Loaded(Protocol):
+    @property
+    def images(self) -> LocatedImages: ...
 
 
 class Rendered(Protocol):
@@ -123,19 +161,39 @@ class Rendered(Protocol):
 
 
 @dataclass(frozen=True)
+class LoadedReport:
+    """A report as its JSON has it and as read back from that, with its images."""
+
+    report_dict: JsonObject
+    report: ReportData
+    images: LocatedImages
+
+
+@dataclass(frozen=True)
 class RenderedSinks:
     """Every configured sink rendered to text, before any of them is written."""
 
     files: list[RenderedFile] = field(default_factory=list)
     md_stdout: str | None = None
+    warnings: tuple[str, ...] = ()
 
 
 def emit_sinks(
-    load: Callable[[], JsonObject], config: SinkConfig, source: str | None = None
+    load: Callable[[], JsonObject],
+    config: SinkConfig,
+    source: str | None = None,
+    *,
+    images_from: Sequence[Path] = (Path(),),
 ) -> RenderedSinks:
     """Load the report dict, render and write every configured sink, or leave
-    none of them behind: an input that can't be loaded fails the same way."""
-    return emit_files(lambda: render_sinks(load(), config, source), config.file_paths())
+    none of them behind: an input that can't be loaded fails the same way.
+    `images_from` are the directories the report's image paths may be relative
+    to, the first that has an image's file winning."""
+    return emit_files(
+        lambda: load_report(load(), source, images_from),
+        lambda loaded: render_sinks(loaded, config),
+        config.file_paths(),
+    )
 
 
 def refuse_writing_over_an_input(
@@ -154,76 +212,135 @@ def refuse_writing_over_an_input(
                 )
 
 
-def emit_files[Files: Rendered](
-    render: Callable[[], Files], paths: list[Path]
+def emit_files[Input: Loaded, Files: Rendered](
+    load: Callable[[], Input], render: Callable[[Input], Files], paths: list[Path]
 ) -> Files:
-    """Render, then write every file, or leave none of `paths` behind — the
+    """Load, render, then write every file, or leave none of `paths` behind — the
     *previous* run's included, which would otherwise sit there reading as
     current.
 
     The discard notes are folded into the raised message, so a caller reports
-    the failure by printing it.
+    the failure by printing it. An input that could not be loaded may keep its
+    images in any folder here, so a failure to load removes none.
     """
+    protected: frozenset[Path] | None = None
     try:
-        rendered = render()
+        loaded = load()
+        protected = protected_images(loaded.images, paths)
+        rendered = render(loaded)
+        # Before the documents, so that none ever names an image not yet there.
+        for file in rendered.files:
+            store_images(file.path, file.images)
         # A truncated file would read as current, so none is written in place.
-        write_all_or_none(rendered.files)
+        write_all_or_none((file.path, file.text) for file in rendered.files)
     except (PytestGivenError, OSError) as error:
-        raise PytestGivenError(_failure_discarding(error, paths)) from error
+        raise PytestGivenError(_failure_discarding(error, paths, protected)) from error
     except BaseException:
         # A renderer bug (an undefined template name, a missing color key) or
         # a Ctrl-C is not a user error and keeps its own traceback — but it
         # fails the same way for the stale files on disk, which must still go.
-        discard_files(paths)
+        discard_files(paths, protected)
         raise
+    for file in rendered.files:
+        prune_images(file.path, file.images, protected)
     return rendered
 
 
-def render_sinks(
-    report_dict: JsonObject, config: SinkConfig, source: str | None = None
-) -> RenderedSinks:
-    """Render the configured sinks to text. Nothing here writes to the
-    filesystem.
-
-    The JSON sink writes the dict itself while the other two render from a copy
-    that has been through serde, so every sink shows exactly what the JSON can
-    express.
-    """
+def load_report(
+    report_dict: JsonObject,
+    source: str | None = None,
+    images_from: Sequence[Path] = (Path(),),
+) -> LoadedReport:
     report = report_from_dict(report_dict, source)
+    images = dict.fromkeys(_images(report))
+    return LoadedReport(
+        report_dict,
+        report,
+        tuple(locate_image(image, images_from) for image in images),
+    )
+
+
+def render_sinks(loaded: LoadedReport, config: SinkConfig) -> RenderedSinks:
+    """Render the configured sinks to text, and check every image a document
+    will name. Nothing here writes to the filesystem.
+
+    The JSON sink writes the dict itself, unless its images move, while the
+    other two render from a copy that has been through serde, so every sink
+    shows exactly what the JSON can express.
+    """
+    report, images = loaded.report, loaded.images
+    # Neither Markdown for stdout nor a glossary-only HTML names an image's file.
+    html_path = None if config.html_glossary_only else config.html_path
+    needs_files = any((config.json_path, html_path, config.md_path))
+    image_files = find_images(images if needs_files else (), config.file_paths())
     files: list[RenderedFile] = []
     if config.json_path is not None:
-        files.append(RenderedFile(config.json_path, json.dumps(report_dict, indent=2)))
-    if config.html_path is not None:
-        html_report = report
-        if config.report_url is not None:
-            html_report = replace(
-                report, metadata=replace(report.metadata, report_url=config.report_url)
-            )
-        if config.html_glossary_only:
-            html_report = _glossary_only(html_report)
+        written = (
+            report_to_dict(_with_images_beside(report, config.json_path))
+            if images
+            else loaded.report_dict
+        )
         files.append(
             RenderedFile(
-                config.html_path,
-                render_html_string(
-                    html_report,
-                    source_link_template=config.source_link_template,
-                    theme=config.theme,
-                    source_root=config.source_root,
-                ),
+                config.json_path, json.dumps(written, indent=2), image_files.found
             )
         )
-    md_stdout: str | None = None
-    if config.md_path is not None or config.md_to_stdout:
-        sources = None
-        if config.md_source:
-            assert config.source_root is not None, 'md_source needs a live run'
-            sources = read_function_sources(report.scenarios, config.source_root)
-        md = render_md(report, with_lines=config.md_lines, sources=sources)
-        if config.md_to_stdout:
-            md_stdout = md
-        if config.md_path is not None:
-            files.append(RenderedFile(config.md_path, md))
-    return RenderedSinks(files=files, md_stdout=md_stdout)
+    if config.html_path is not None:
+        no_folder = config.embed_attachments or config.html_glossary_only
+        html_images = (
+            inside(image_files) if no_folder else beside(config.html_path, image_files)
+        )
+        html = render_html_string(
+            _html_report(report, config),
+            source_link_template=config.source_link_template,
+            theme=config.theme,
+            source_root=config.source_root,
+            image_target=html_images.target,
+        )
+        files.append(RenderedFile(config.html_path, html, html_images.stored))
+    sources = None
+    if config.md_source and (config.md_path is not None or config.md_to_stdout):
+        assert config.source_root is not None, 'md_source needs a live run'
+        sources = read_function_sources(report.scenarios, config.source_root)
+    if config.md_path is not None:
+        md_images = beside(config.md_path, image_files)
+        md = render_md(
+            report,
+            with_lines=config.md_lines,
+            sources=sources,
+            image_target=md_images.target,
+        )
+        files.append(RenderedFile(config.md_path, md, md_images.stored))
+    md_stdout = None
+    if config.md_to_stdout:
+        md_stdout = render_md(report, with_lines=config.md_lines, sources=sources)
+    return RenderedSinks(
+        files=files, md_stdout=md_stdout, warnings=image_files.warnings
+    )
+
+
+def _html_report(report: ReportData, config: SinkConfig) -> ReportData:
+    if config.html_glossary_only:
+        return _glossary_only(report)
+    if config.report_url is not None:
+        return replace(
+            report, metadata=replace(report.metadata, report_url=config.report_url)
+        )
+    return report
+
+
+def _images(report: ReportData) -> Iterator[FileAttachment]:
+    return (image for scenario in report.scenarios for image in iter_images(scenario))
+
+
+def _with_images_beside(report: ReportData, document: Path) -> ReportData:
+    """The report with each image named from `document`."""
+    return replace(
+        report,
+        scenarios=[
+            with_images_beside(scenario, document) for scenario in report.scenarios
+        ],
+    )
 
 
 def require_glossary_terms(report: ReportData) -> None:
@@ -255,13 +372,18 @@ def sink_failure(error: Exception, config: SinkConfig) -> str:
     return _failure_discarding(error, config.file_paths())
 
 
-def _failure_discarding(error: Exception, paths: Sequence[Path]) -> str:
-    return '\n'.join([str(error), *discard_files(paths)])
+def _failure_discarding(
+    error: Exception, paths: Sequence[Path], protected: Collection[Path] | None = ()
+) -> str:
+    return '\n'.join([str(error), *discard_files(paths, protected)])
 
 
-def discard_files(paths: Sequence[Path]) -> list[str]:
-    """Delete each existing file, and say what happened: the *previous* run's
-    report left in place would read as current.
+def discard_files(
+    paths: Sequence[Path], protected: Collection[Path] | None = ()
+) -> list[str]:
+    """Delete each existing file with its images, and say what happened: the
+    *previous* run's report left in place would read as current. With
+    `protected` None, the images stay: which are safe to delete is not known.
 
     Cannot raise: the caller is already handling a failure, and the usual
     reason a write failed (an unwritable directory) is also a reason the unlink
@@ -269,12 +391,13 @@ def discard_files(paths: Sequence[Path]) -> list[str]:
     """
     notes = []
     for path in paths:
-        if not path.is_file():
-            continue
-        try:
-            path.unlink()
-        except OSError as error:
-            notes.append(f'Could not remove the previous {path}: {error}')
-        else:
+        if path.is_file():
+            try:
+                path.unlink()
+            except OSError as error:
+                notes.append(f'Could not remove the previous {path}: {error}')
+                continue
             notes.append(f'Removed the previous {path} — it would read as current.')
+        if protected is not None:
+            prune_images(path, (), protected)
     return notes

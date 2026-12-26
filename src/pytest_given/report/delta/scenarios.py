@@ -31,6 +31,7 @@ from ...model import (
     ParameterTable,
     Scenario,
     Step,
+    map_steps,
     shown_title,
 )
 from ..html_narration import shown_text
@@ -389,7 +390,7 @@ class _BeforeKeys:
             before=dataclasses.replace(
                 before,
                 narration=self._narration(before.narration),
-                steps=[self._step(step) for step in before.steps],
+                steps=map_steps(before.steps, self._step),
                 parameters=self._table(before.parameters),
             ),
             steps=tuple(self._step_delta(step) for step in scenario_delta.steps),
@@ -414,7 +415,6 @@ class _BeforeKeys:
         return dataclasses.replace(
             step,
             narration=self._narration(step.narration),
-            children=[self._step(child) for child in step.children],
             attachments=[
                 dataclasses.replace(
                     attachment, column_id=self._key(attachment.column_id)

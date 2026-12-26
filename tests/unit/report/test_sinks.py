@@ -2,7 +2,7 @@
 
 import json
 from dataclasses import replace
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 import pytest
 
@@ -85,8 +85,18 @@ def test_every_sink_states_the_suffixes_it_accepts(field: str, expected: str) ->
     assert f'must end in {expected}' in str(excinfo.value)
 
 
+@pytest.mark.parametrize('name', ['a\\b.json', 'a:b.json'])
+def test_a_report_name_no_image_path_can_hold_is_refused(name: str) -> None:
+    """Only POSIX takes such a name, often from a Windows path typed there. A
+    `PurePosixPath`, so that Windows runs the check too."""
+    with pytest.raises(PytestGivenError, match='file name') as refused:
+        SinkConfig(json_path=PurePosixPath('out', name))
+    assert repr(f'out/{name}') in str(refused.value)
+
+
 @pytest.mark.parametrize(
-    'path', [Path('r.json'), Path('R.JSON'), Path('nested/dir/r.json')]
+    'path',
+    [Path('r.json'), Path('R.JSON'), Path('nested/dir/r.json'), Path('r #1%.json')],
 )
 def test_a_well_formed_sink_path_is_accepted(path: Path) -> None:
     assert SinkConfig(json_path=path).json_path == path
@@ -104,7 +114,7 @@ def test_an_unexpected_render_failure_still_discards_the_stale_report(
         sinks, 'render_sinks', lambda *_: (_ for _ in ()).throw(RuntimeError('boom'))
     )
     with pytest.raises(RuntimeError, match='boom'):
-        sinks.emit_sinks(dict, SinkConfig(json_path=stale))
+        sinks.emit_sinks(_report_dict, SinkConfig(json_path=stale))
     assert not stale.exists()
 
 
@@ -162,7 +172,7 @@ def _interrupt_temporary(monkeypatch: pytest.MonkeyPatch, *, number: int) -> Non
 def test_the_json_sink_writes_the_dict_it_is_handed(tmp_path: Path) -> None:
     report_dict = report_to_dict(story_report())
     rendered = sinks.render_sinks(
-        report_dict, SinkConfig(json_path=tmp_path / 'report.json')
+        sinks.load_report(report_dict), SinkConfig(json_path=tmp_path / 'report.json')
     )
     assert json.loads(rendered.files[0].text) == report_dict
 
@@ -176,7 +186,8 @@ def test_a_written_report_names_its_schema(tmp_path: Path) -> None:
         report_dict = report_to_dict(story_report())
     with when(t'the JSON sink writes the {pg["Report"].l}'):
         rendered = sinks.render_sinks(
-            report_dict, SinkConfig(json_path=tmp_path / 'report.json')
+            sinks.load_report(report_dict),
+            SinkConfig(json_path=tmp_path / 'report.json'),
         )
         written = json.loads(rendered.files[0].text)
     with then('`$schema` is its first key'):
@@ -217,7 +228,7 @@ def test_md_source_reads_the_test_files_under_the_source_root(tmp_path: Path) ->
     )
     config = SinkConfig(md_to_stdout=True, md_source=True, source_root=tmp_path)
 
-    rendered = sinks.render_sinks(report_to_dict(report), config)
+    rendered = sinks.render_sinks(sinks.load_report(report_to_dict(report)), config)
 
     assert rendered.md_stdout is not None
     assert '1  def test_a():\n2      assert True\n```' in rendered.md_stdout
@@ -261,7 +272,7 @@ def test_glossary_only_html_drops_scenarios_stories_and_report_url(
 ) -> None:
     report = _glossary_report()
     rendered = sinks.render_sinks(
-        report_to_dict(report),
+        sinks.load_report(report_to_dict(report)),
         SinkConfig(
             json_path=tmp_path / 'report.json',
             html_path=tmp_path / 'report.html',
@@ -287,7 +298,7 @@ def test_glossary_only_refuses_a_report_without_glossary_terms(
     report = replace(story_report(), glossary=glossary)
     with pytest.raises(PytestGivenError, match='glossary'):
         sinks.render_sinks(
-            report_to_dict(report),
+            sinks.load_report(report_to_dict(report)),
             SinkConfig(html_path=tmp_path / 'report.html', html_glossary_only=True),
         )
 
@@ -295,7 +306,7 @@ def test_glossary_only_refuses_a_report_without_glossary_terms(
 def test_glossary_only_renders_a_glossary_without_definitions(tmp_path: Path) -> None:
     report = _glossary_report(definitions=False)
     [html_file] = sinks.render_sinks(
-        report_to_dict(report),
+        sinks.load_report(report_to_dict(report)),
         SinkConfig(html_path=tmp_path / 'report.html', html_glossary_only=True),
     ).files
     assert embedded_app_data(html_file.text)['views'] == ['glossary']

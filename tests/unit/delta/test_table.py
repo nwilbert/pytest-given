@@ -1,5 +1,7 @@
 """Pairing a paired scenario's parameter-table columns and cases."""
 
+import pytest
+
 from pytest_given import given, scenario, then, when
 from pytest_given.delta import CasePair, LineDelta, ParameterDelta
 from pytest_given.delta.order import interleaved
@@ -15,6 +17,7 @@ from pytest_given.model import (
 )
 from tests.ubiquitous_language import pg
 from tests.unit.delta.builders import table
+from tests.unit.model.builders import image
 
 _SCENARIO = 't.py::test_order'
 
@@ -407,3 +410,39 @@ def test_cases_are_not_paired_by_values_when_no_param_column_is_shared() -> None
         (_node('slow'), None, None),
         (None, _node('sluggish'), None),
     ]
+
+
+_LOG = Attachment(AttachmentLabel('Screenshot'), 'no display')
+
+
+@pytest.mark.parametrize(
+    ('before', 'after'),
+    [
+        (image(), image(sha256='b' * 64)),
+        (image(), image(content_type='image/gif')),
+        (image(), _LOG),
+        (_LOG, image()),
+        (None, image()),
+        (image(), None),
+    ],
+    ids=['hash', 'format', 'to-text', 'from-text', 'gained', 'lost'],
+)
+def test_a_changed_cell_with_an_image_has_no_line_diff(before, after) -> None:
+    columns = [('n', 'param'), ('shot', 'attachment')]
+    alignment = align_table(
+        table(columns, _case('1', 1, before)), table(columns, _case('1', 1, after)), {}
+    )
+    [pair] = alignment.cases
+    assert pair.changed_attachments == (
+        CellDelta(column=ColumnId('attachment:0'), lines=()),
+    )
+
+
+def test_an_image_cell_that_only_moved_is_unchanged() -> None:
+    columns = [('n', 'param'), ('shot', 'attachment')]
+    alignment = align_table(
+        table(columns, _case('1', 1, image())),
+        table(columns, _case('1', 1, image(path='elsewhere/b.png'))),
+        {},
+    )
+    assert not alignment.changed

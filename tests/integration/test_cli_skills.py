@@ -5,6 +5,7 @@ import pytest
 
 from pytest_given import given, scenario, then, when
 from pytest_given.cli import main
+from tests.symlinks import symlink_or_skip
 
 if sys.platform == 'win32':
     import _winapi
@@ -113,10 +114,7 @@ def test_install_prunes_a_stale_directory_holding_a_symlink(tmp_path: Path) -> N
     _install(dest)
     stale = dest / AUTHORING / 'old'
     stale.mkdir()
-    try:
-        (stale / 'link').symlink_to(tmp_path, target_is_directory=True)
-    except OSError:  # Windows without the right to create symlinks
-        pytest.skip('this OS user cannot create symlinks')
+    symlink_or_skip(stale / 'link', tmp_path)
     assert _install(dest) == 0
     assert not stale.exists()
     assert tmp_path.is_dir()
@@ -172,10 +170,7 @@ def test_install_writes_nothing_through_a_link_to_a_file(tmp_path: Path) -> None
     outside = _outside(tmp_path)
     skill_md = dest / AUTHORING / 'SKILL.md'
     skill_md.parent.mkdir(parents=True)
-    try:
-        skill_md.symlink_to(outside / 'scenarios.md')
-    except OSError:  # Windows without the right to create symlinks
-        pytest.skip('this OS user cannot create symlinks')
+    symlink_or_skip(skill_md, outside / 'scenarios.md')
     assert _install(dest) == 0
     assert _untouched(outside)
     assert skill_md.read_text(encoding='utf-8').startswith('---')

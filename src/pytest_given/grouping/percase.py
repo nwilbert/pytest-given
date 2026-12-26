@@ -13,7 +13,7 @@ from ..model import (
     CapturedPart,
     CapturedPlaceholder,
     CapturedScenario,
-    CapturedStep,
+    map_steps,
     placeholder_mismatch,
 )
 from .checks import check_case_phrase_values
@@ -38,21 +38,13 @@ def _substituted(scenario: CapturedScenario, spec: ParamSpec) -> CapturedScenari
     return replace(
         scenario,
         narration=_substituted_narration(scenario.narration, params),
-        steps=_substituted_steps(scenario.steps, params),
+        steps=map_steps(
+            scenario.steps,
+            lambda step: replace(
+                step, narration=_substituted_narration(step.narration, params)
+            ),
+        ),
     )
-
-
-def _substituted_steps(
-    steps: list[CapturedStep], params: dict[str, RawParamValue]
-) -> list[CapturedStep]:
-    return [
-        replace(
-            step,
-            narration=_substituted_narration(step.narration, params),
-            children=_substituted_steps(step.children, params),
-        )
-        for step in steps
-    ]
 
 
 def _substituted_narration(

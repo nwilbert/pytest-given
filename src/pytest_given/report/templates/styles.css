@@ -1062,7 +1062,7 @@ span.param-highlight {
   margin-top: 0;
 }
 @media (prefers-reduced-motion: reduce) {
-  .attachment-expand { transition: none; }
+  .attachment-expand, .attachment-image { transition: none; }
 }
 .attachment-content {
   background: var(--bg-page);
@@ -1075,6 +1075,73 @@ span.param-highlight {
   color: var(--text-secondary);
   margin-top: var(--space-xs);
 }
+/* Hidden while collapsed, or Tab would stop at an image nobody sees; the
+   transition keeps it shown until the collapse has run. */
+.attachment-image { display: block; max-width: 100%; cursor: zoom-in; transition: visibility 200ms; }
+.attachment-expand:not(.expanded) .attachment-image { visibility: hidden; }
+.attachment-image img { display: block; max-width: 100%; height: auto; }
+/* An SVG may have an aspect ratio but no size. It then takes its width from
+   the button, which must not take its own from the image, and the cap keeps a
+   tall one from filling several screens. */
+.attachment-image--svg { width: 100%; }
+.attachment-image--svg img { max-height: 80vh; }
+/* A parameter table takes no width from such an image, so a narrow one would
+   show it as a thumbnail. */
+.attachment-panel .attachment-image--svg { min-width: 18rem; }
+
+/* The enlarged image: the whole window, whatever the image's size, so that its
+   bar and buttons stay put from one image to the next. */
+.image-viewer {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: none;
+  background: var(--bg-page);
+  color: var(--text-primary);
+}
+.image-viewer[open] { display: flex; flex-direction: column; }
+.image-viewer-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-surface);
+}
+.image-viewer-label {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.image-viewer-size { color: var(--text-muted); font-size: var(--font-size-sm); white-space: nowrap; margin-right: auto; }
+.image-viewer-btn {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 4px 12px;
+  white-space: nowrap;
+}
+.image-viewer-btn:hover { background: var(--bg-hover); }
+/* The image is centred by its auto margins, not by the flex alignment, which
+   would put a full-size image's left and top edges out of the scroll's reach. */
+.image-viewer-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  padding: var(--space-md);
+  overflow: hidden;
+  outline: none;
+}
+.image-viewer-stage--full { overflow: auto; }
+.image-viewer-stage img { margin: auto; max-width: 100%; max-height: 100%; flex-shrink: 0; cursor: zoom-out; }
+.image-viewer-stage img.can-zoom { cursor: zoom-in; }
+.image-viewer-stage--full img { max-width: none; max-height: none; }
 
 /* Counts & dots */
 .dot-passed { color: var(--color-passed); }

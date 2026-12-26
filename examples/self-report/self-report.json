@@ -2,7 +2,7 @@
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json",
   "metadata": {
     "project": "pytest-given",
-    "timestamp": "2026-12-25T18:13:57.720663+00:00",
+    "timestamp": "2026-12-26T09:49:35.129039+00:00",
     "tools": [
       {
         "role": "language",
@@ -20,7 +20,7 @@
         "version": "0.7.2"
       }
     ],
-    "commit_sha": "0b8da8632247ca068a01acf2c8fcee3d1b1ee66e",
+    "commit_sha": "6d30ccf8abb3003856ac9783b7e48a2b04bea312",
     "title": "pytest-given Self-Report",
     "report_url": "https://nwilbert.github.io/pytest-given/dev/examples/self-report.html",
     "kind": "report",
@@ -129,7 +129,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_cli.py",
-        "line": 39
+        "line": 49
       },
       "story_ids": [],
       "pins": null
@@ -267,7 +267,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_cli.py",
-        "line": 82
+        "line": 92
       },
       "story_ids": [],
       "pins": null
@@ -363,7 +363,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_cli.py",
-        "line": 322
+        "line": 332
       },
       "story_ids": [],
       "pins": null
@@ -512,7 +512,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_cli.py",
-        "line": 491
+        "line": 501
       },
       "story_ids": [],
       "pins": null
@@ -540,7 +540,7 @@
       "slug": "cli/cli_glossary_only_renders_just_the_glossary",
       "tags": [],
       "status": "passed",
-      "duration_ms": 51,
+      "duration_ms": 53,
       "steps": [
         {
           "phase": "given",
@@ -651,7 +651,293 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_cli.py",
-        "line": 602
+        "line": 612
+      },
+      "story_ids": [],
+      "pins": null
+    },
+    {
+      "id": "tests/integration/test_cli.py::test_cli_report_copies_the_images",
+      "narration": {
+        "text": "`pytest-given report` copies the images of a saved report beside the document it writes",
+        "parts": [
+          {
+            "value": "`pytest-given report` copies the images of a saved "
+          },
+          {
+            "term_id": "report",
+            "display": "report"
+          },
+          {
+            "value": " beside the document it writes"
+          }
+        ]
+      },
+      "suite": [
+        "tests",
+        "integration",
+        "test_cli"
+      ],
+      "case_identity": null,
+      "slug": "cli/cli_report_copies_the_images",
+      "tags": [
+        "spec/image-attachments"
+      ],
+      "status": "passed",
+      "duration_ms": 54,
+      "steps": [
+        {
+          "phase": "given",
+          "narration": {
+            "text": "a saved report that names its image `shots/page.png`",
+            "parts": [
+              {
+                "value": "a saved "
+              },
+              {
+                "term_id": "report",
+                "display": "report"
+              },
+              {
+                "value": " that names its image `shots/page.png`"
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "when",
+          "narration": {
+            "text": "it is rendered as HTML into another directory",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "the command succeeds",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "the image is in `page.html.attachments/`, named by its hash",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "the HTML shows it from there",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        }
+      ],
+      "parameters": null,
+      "error": null,
+      "reason": null,
+      "source": {
+        "relpath": "tests/integration/test_cli.py",
+        "line": 705
+      },
+      "story_ids": [],
+      "pins": null
+    },
+    {
+      "id": "tests/integration/test_cli.py::test_cli_report_warns_about_a_missing_image",
+      "narration": {
+        "text": "`pytest-given report` warns about an image whose file is missing, and shows its label instead",
+        "parts": [
+          {
+            "value": "`pytest-given report` warns about an image whose file is missing, and shows its label instead"
+          }
+        ]
+      },
+      "suite": [
+        "tests",
+        "integration",
+        "test_cli"
+      ],
+      "case_identity": null,
+      "slug": "cli/cli_report_warns_about_a_missing_image",
+      "tags": [
+        "spec/image-attachments"
+      ],
+      "status": "passed",
+      "duration_ms": 53,
+      "steps": [
+        {
+          "phase": "given",
+          "narration": {
+            "text": "a saved report moved without its image",
+            "parts": [
+              {
+                "value": "a saved "
+              },
+              {
+                "term_id": "report",
+                "display": "report"
+              },
+              {
+                "value": " moved without its image"
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "when",
+          "narration": {
+            "text": "it is rendered as HTML",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "the command succeeds, with a warning that names the file",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "the HTML has no image, but its label where the image would be",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        }
+      ],
+      "parameters": null,
+      "error": null,
+      "reason": null,
+      "source": {
+        "relpath": "tests/integration/test_cli.py",
+        "line": 740
+      },
+      "story_ids": [],
+      "pins": null
+    },
+    {
+      "id": "tests/integration/test_cli.py::test_cli_report_refuses_a_changed_image",
+      "narration": {
+        "text": "`pytest-given report` refuses an image that does not match its recorded hash",
+        "parts": [
+          {
+            "value": "`pytest-given report` refuses an image that does not match its recorded hash"
+          }
+        ]
+      },
+      "suite": [
+        "tests",
+        "integration",
+        "test_cli"
+      ],
+      "case_identity": null,
+      "slug": "cli/cli_report_refuses_a_changed_image",
+      "tags": [
+        "validation",
+        "spec/image-attachments"
+      ],
+      "status": "passed",
+      "duration_ms": 1,
+      "steps": [
+        {
+          "phase": "given",
+          "narration": {
+            "text": "a saved report whose image was replaced afterwards",
+            "parts": [
+              {
+                "value": "a saved "
+              },
+              {
+                "term_id": "report",
+                "display": "report"
+              },
+              {
+                "value": " whose image was replaced afterwards"
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "when",
+          "narration": {
+            "text": "it is rendered as HTML",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "the command exits 2 and writes nothing",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "the error names the file, the recorded hash and the one found",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        }
+      ],
+      "parameters": null,
+      "error": null,
+      "reason": null,
+      "source": {
+        "relpath": "tests/integration/test_cli.py",
+        "line": 764
       },
       "story_ids": [],
       "pins": null
@@ -684,7 +970,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 8,
+      "duration_ms": 7,
       "steps": [
         {
           "phase": "given",
@@ -1679,7 +1965,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 149,
+      "duration_ms": 150,
       "steps": [
         {
           "phase": "given",
@@ -1836,7 +2122,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_cli_delta.py",
-        "line": 37
+        "line": 54
       },
       "story_ids": [],
       "pins": null
@@ -1859,7 +2145,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 66,
+      "duration_ms": 71,
       "steps": [
         {
           "phase": "given",
@@ -1930,7 +2216,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_cli_delta.py",
-        "line": 99
+        "line": 116
       },
       "story_ids": [],
       "pins": null
@@ -1953,7 +2239,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 131,
+      "duration_ms": 139,
       "steps": [
         {
           "phase": "given",
@@ -2038,7 +2324,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_cli_delta.py",
-        "line": 131
+        "line": 148
       },
       "story_ids": [],
       "pins": null
@@ -2072,7 +2358,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 66,
+      "duration_ms": 69,
       "steps": [
         {
           "phase": "given",
@@ -2157,7 +2443,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_cli_delta.py",
-        "line": 162
+        "line": 179
       },
       "story_ids": [],
       "pins": null
@@ -2191,7 +2477,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 91,
+      "duration_ms": 97,
       "steps": [
         {
           "phase": "given",
@@ -2287,7 +2573,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_cli_delta.py",
-        "line": 495
+        "line": 512
       },
       "story_ids": [],
       "pins": null
@@ -2321,7 +2607,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 154,
+      "duration_ms": 164,
       "steps": [
         {
           "phase": "given",
@@ -2446,7 +2732,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_cli_delta.py",
-        "line": 526
+        "line": 543
       },
       "story_ids": [],
       "pins": null
@@ -2484,7 +2770,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 143,
+      "duration_ms": 141,
       "steps": [
         {
           "phase": "given",
@@ -2598,7 +2884,244 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_cli_delta.py",
-        "line": 573
+        "line": 590
+      },
+      "story_ids": [],
+      "pins": null
+    },
+    {
+      "id": "tests/integration/test_cli_delta.py::test_a_changed_image_is_shown_on_both_sides",
+      "narration": {
+        "text": "A replaced image marks its scenario changed, and the delta report shows both images",
+        "parts": [
+          {
+            "value": "A replaced image marks its "
+          },
+          {
+            "term_id": "scenario",
+            "display": "scenario"
+          },
+          {
+            "value": " changed, and the "
+          },
+          {
+            "term_id": "delta-report",
+            "display": "delta report"
+          },
+          {
+            "value": " shows both images"
+          }
+        ]
+      },
+      "suite": [
+        "tests",
+        "integration",
+        "test_cli_delta"
+      ],
+      "case_identity": null,
+      "slug": "cli_delta/a_changed_image_is_shown_on_both_sides",
+      "tags": [
+        "delta",
+        "spec/image-attachments"
+      ],
+      "status": "passed",
+      "duration_ms": 72,
+      "steps": [
+        {
+          "phase": "given",
+          "narration": {
+            "text": "two reports whose scenario attaches `page.png`, each beside its own version of that file",
+            "parts": [
+              {
+                "value": "two "
+              },
+              {
+                "term_id": "report",
+                "display": "reports"
+              },
+              {
+                "value": " whose "
+              },
+              {
+                "term_id": "scenario",
+                "display": "scenario"
+              },
+              {
+                "value": " attaches `page.png`, each beside its own version of that file"
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "when",
+          "narration": {
+            "text": "`pytest-given delta` compares the two",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "it exits 0",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "the scenario changed in its attachments, with no line diff",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "the delta JSON and HTML each keep both images in their own folder",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "the HTML shows the before image, then the after image",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        }
+      ],
+      "parameters": null,
+      "error": null,
+      "reason": null,
+      "source": {
+        "relpath": "tests/integration/test_cli_delta.py",
+        "line": 644
+      },
+      "story_ids": [],
+      "pins": null
+    },
+    {
+      "id": "tests/integration/test_cli_delta.py::test_the_same_image_leaves_its_scenario_unchanged",
+      "narration": {
+        "text": "An image that is the same in both reports leaves its scenario unchanged",
+        "parts": [
+          {
+            "value": "An image that is the same in both "
+          },
+          {
+            "term_id": "report",
+            "display": "reports"
+          },
+          {
+            "value": " leaves its "
+          },
+          {
+            "term_id": "scenario",
+            "display": "scenario"
+          },
+          {
+            "value": " unchanged"
+          }
+        ]
+      },
+      "suite": [
+        "tests",
+        "integration",
+        "test_cli_delta"
+      ],
+      "case_identity": null,
+      "slug": "cli_delta/the_same_image_leaves_its_scenario_unchanged",
+      "tags": [
+        "delta",
+        "spec/image-attachments"
+      ],
+      "status": "passed",
+      "duration_ms": 70,
+      "steps": [
+        {
+          "phase": "given",
+          "narration": {
+            "text": "two reports whose screenshots are the same, byte for byte",
+            "parts": [
+              {
+                "value": "two "
+              },
+              {
+                "term_id": "report",
+                "display": "reports"
+              },
+              {
+                "value": " whose screenshots are the same, byte for byte"
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "when",
+          "narration": {
+            "text": "`pytest-given delta` compares the two",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "it exits 0",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "it lists no scenario, and stores no image",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        }
+      ],
+      "parameters": null,
+      "error": null,
+      "reason": null,
+      "source": {
+        "relpath": "tests/integration/test_cli_delta.py",
+        "line": 678
       },
       "story_ids": [],
       "pins": null
@@ -2618,7 +3141,7 @@
       "slug": "cli_skills/install_prunes_directories_emptied_by_stale_file_removal",
       "tags": [],
       "status": "passed",
-      "duration_ms": 7,
+      "duration_ms": 8,
       "steps": [
         {
           "phase": "given",
@@ -2681,7 +3204,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_cli_skills.py",
-        "line": 76
+        "line": 77
       },
       "story_ids": [],
       "pins": null
@@ -2764,7 +3287,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_cli_skills.py",
-        "line": 125
+        "line": 123
       },
       "story_ids": [],
       "pins": null
@@ -2813,7 +3336,7 @@
       "slug": "plugin/a_scenario_reaches_the_report_with_its_tags_and_term_refs",
       "tags": [],
       "status": "passed",
-      "duration_ms": 30,
+      "duration_ms": 29,
       "steps": [
         {
           "phase": "given",
@@ -2995,7 +3518,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 25,
+      "duration_ms": 28,
       "steps": [
         {
           "phase": "given",
@@ -3081,7 +3604,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 42,
+      "duration_ms": 43,
       "steps": [
         {
           "phase": "given",
@@ -3177,7 +3700,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 18,
+      "duration_ms": 19,
       "steps": [
         {
           "phase": "given",
@@ -3275,7 +3798,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 26,
+      "duration_ms": 28,
       "steps": [
         {
           "phase": "given",
@@ -3355,7 +3878,7 @@
       "slug": "plugin/unannotated_test_not_in_report",
       "tags": [],
       "status": "passed",
-      "duration_ms": 24,
+      "duration_ms": 26,
       "steps": [
         {
           "phase": "given",
@@ -3464,7 +3987,7 @@
       "slug": "plugin/step_fixture_appears_as_given_step",
       "tags": [],
       "status": "passed",
-      "duration_ms": 24,
+      "duration_ms": 25,
       "steps": [
         {
           "phase": "given",
@@ -3593,7 +4116,7 @@
       "slug": "plugin/a_scenario_is_timed_from_past_its_step_fixture_setup",
       "tags": [],
       "status": "passed",
-      "duration_ms": 552,
+      "duration_ms": 550,
       "steps": [
         {
           "phase": "given",
@@ -3720,7 +4243,7 @@
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 44,
+      "duration_ms": 39,
       "steps": [
         {
           "phase": "given",
@@ -3904,7 +4427,7 @@
         "spec/parameter-table-case-ids"
       ],
       "status": "passed",
-      "duration_ms": 55,
+      "duration_ms": 64,
       "steps": [
         {
           "phase": "given",
@@ -4165,7 +4688,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 17,
+      "duration_ms": 16,
       "steps": [
         {
           "phase": "given",
@@ -4395,7 +4918,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 16,
+      "duration_ms": 20,
       "steps": [
         {
           "phase": "given",
@@ -4545,7 +5068,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 7,
+      "duration_ms": 9,
       "steps": [
         {
           "phase": "given",
@@ -4619,7 +5142,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 16,
+      "duration_ms": 18,
       "steps": [
         {
           "phase": "given",
@@ -4742,7 +5265,7 @@
         "spec/language-neutral-schema"
       ],
       "status": "passed",
-      "duration_ms": 85,
+      "duration_ms": 58,
       "steps": [
         {
           "phase": "given",
@@ -5220,7 +5743,7 @@
       "slug": "plugin/marked_expected_failure_is_xfailed",
       "tags": [],
       "status": "passed",
-      "duration_ms": 26,
+      "duration_ms": 28,
       "steps": [
         {
           "phase": "given",
@@ -5338,7 +5861,7 @@
       "slug": "plugin/a_rerun_scenario_is_reported_as_its_last_attempt",
       "tags": [],
       "status": "passed",
-      "duration_ms": 29,
+      "duration_ms": 28,
       "steps": [
         {
           "phase": "given",
@@ -5472,7 +5995,7 @@
         "spec/definition-refs"
       ],
       "status": "passed",
-      "duration_ms": 26,
+      "duration_ms": 27,
       "steps": [
         {
           "phase": "given",
@@ -5603,7 +6126,7 @@
       "slug": "plugin/editor_source_link_resolves_against_the_rootdir",
       "tags": [],
       "status": "passed",
-      "duration_ms": 76,
+      "duration_ms": 81,
       "steps": [
         {
           "phase": "given",
@@ -5679,7 +6202,7 @@
       "slug": "plugin/scenario_matched_against_two_stories",
       "tags": [],
       "status": "passed",
-      "duration_ms": 26,
+      "duration_ms": 29,
       "steps": [
         {
           "phase": "given",
@@ -5839,7 +6362,7 @@
       "slug": "plugin/a_declared_story_no_scenario_covers_appears",
       "tags": [],
       "status": "passed",
-      "duration_ms": 25,
+      "duration_ms": 26,
       "steps": [
         {
           "phase": "given",
@@ -5975,7 +6498,7 @@
       "slug": "plugin/a_pinned_scenario_still_counts_its_step_pins",
       "tags": [],
       "status": "passed",
-      "duration_ms": 29,
+      "duration_ms": 27,
       "steps": [
         {
           "phase": "given",
@@ -6117,7 +6640,7 @@
       "slug": "plugin/a_step_pin_into_a_story_outside_stories_covers_it",
       "tags": [],
       "status": "passed",
-      "duration_ms": 25,
+      "duration_ms": 26,
       "steps": [
         {
           "phase": "given",
@@ -6266,7 +6789,7 @@
       "slug": "plugin/a_wide_fixture_pin_counts_in_every_scenario_it_reaches",
       "tags": [],
       "status": "passed",
-      "duration_ms": 26,
+      "duration_ms": 32,
       "steps": [
         {
           "phase": "given",
@@ -6408,7 +6931,7 @@
       "slug": "plugin/a_pin_on_a_given_annotation_pins_its_step",
       "tags": [],
       "status": "passed",
-      "duration_ms": 25,
+      "duration_ms": 27,
       "steps": [
         {
           "phase": "given",
@@ -6778,7 +7301,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 286,
+      "duration_ms": 291,
       "steps": [
         {
           "phase": "given",
@@ -6905,7 +7428,7 @@
       "slug": "plugin/glossary_in_a_test_module_is_discovered_without_a_story",
       "tags": [],
       "status": "passed",
-      "duration_ms": 27,
+      "duration_ms": 29,
       "steps": [
         {
           "phase": "given",
@@ -7020,7 +7543,7 @@
       "slug": "plugin/a_glossary_constructed_in_a_test_does_not_count",
       "tags": [],
       "status": "passed",
-      "duration_ms": 24,
+      "duration_ms": 25,
       "steps": [
         {
           "phase": "given",
@@ -7246,7 +7769,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 29,
+      "duration_ms": 28,
       "steps": [
         {
           "phase": "given",
@@ -7375,7 +7898,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 72,
+      "duration_ms": 107,
       "steps": [
         {
           "phase": "given",
@@ -7548,7 +8071,7 @@
       "slug": "plugin/no_output_flags_writes_nothing",
       "tags": [],
       "status": "passed",
-      "duration_ms": 15,
+      "duration_ms": 16,
       "steps": [
         {
           "phase": "given",
@@ -7645,7 +8168,7 @@
       "slug": "plugin/given_md_prints_fenced_block",
       "tags": [],
       "status": "passed",
-      "duration_ms": 24,
+      "duration_ms": 26,
       "steps": [
         {
           "phase": "given",
@@ -7727,7 +8250,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 120,
+      "duration_ms": 125,
       "steps": [
         {
           "phase": "given",
@@ -7914,7 +8437,7 @@
       "slug": "plugin/given_md_lines_ini_drops_the_anchor_line",
       "tags": [],
       "status": "passed",
-      "duration_ms": 24,
+      "duration_ms": 25,
       "steps": [
         {
           "phase": "given",
@@ -8004,7 +8527,7 @@
       "slug": "plugin/given_md_source_shows_the_test_function",
       "tags": [],
       "status": "passed",
-      "duration_ms": 25,
+      "duration_ms": 26,
       "steps": [
         {
           "phase": "given",
@@ -8098,7 +8621,7 @@
       "slug": "plugin/given_html_alone_writes_no_json",
       "tags": [],
       "status": "passed",
-      "duration_ms": 74,
+      "duration_ms": 80,
       "steps": [
         {
           "phase": "given",
@@ -8279,7 +8802,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 20,
+      "duration_ms": 16,
       "steps": [
         {
           "phase": "given",
@@ -8368,7 +8891,7 @@
       "slug": "plugin/given_title_cli_flag_names_the_report",
       "tags": [],
       "status": "passed",
-      "duration_ms": 24,
+      "duration_ms": 26,
       "steps": [
         {
           "phase": "given",
@@ -8470,7 +8993,7 @@
       "slug": "plugin/given_theme_cli_flag_sets_the_report_default",
       "tags": [],
       "status": "passed",
-      "duration_ms": 75,
+      "duration_ms": 87,
       "steps": [
         {
           "phase": "given",
@@ -8561,7 +9084,7 @@
       "slug": "plugin/md_on_stdout_is_utf8_on_a_codepage_console",
       "tags": [],
       "status": "passed",
-      "duration_ms": 316,
+      "duration_ms": 338,
       "steps": [
         {
           "phase": "given",
@@ -8738,7 +9261,7 @@
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 27,
+      "duration_ms": 28,
       "steps": [
         {
           "phase": "given",
@@ -8902,7 +9425,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 17,
+      "duration_ms": 18,
       "steps": [
         {
           "phase": "given",
@@ -9118,7 +9641,7 @@
         "spec/boolean-phrases"
       ],
       "status": "passed",
-      "duration_ms": 26,
+      "duration_ms": 27,
       "steps": [
         {
           "phase": "given",
@@ -9285,7 +9808,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 28,
+      "duration_ms": 25,
       "steps": [
         {
           "phase": "given",
@@ -9428,7 +9951,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 16,
+      "duration_ms": 19,
       "steps": [
         {
           "phase": "given",
@@ -9685,7 +10208,7 @@
       "slug": "plugin_file_glossary/file_glossary_kinds_resolved_in_report",
       "tags": [],
       "status": "passed",
-      "duration_ms": 317,
+      "duration_ms": 331,
       "steps": [
         {
           "phase": "given",
@@ -9863,7 +10386,7 @@
         "spec/glossary-sections"
       ],
       "status": "passed",
-      "duration_ms": 371,
+      "duration_ms": 385,
       "steps": [
         {
           "phase": "given",
@@ -10974,7 +11497,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 76,
+      "duration_ms": 88,
       "steps": [
         {
           "phase": "given",
@@ -11066,7 +11589,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 46,
+      "duration_ms": 60,
       "steps": [
         {
           "phase": "given",
@@ -11219,7 +11742,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 27,
+      "duration_ms": 29,
       "steps": [
         {
           "phase": "given",
@@ -11374,7 +11897,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 456,
+      "duration_ms": 555,
       "steps": [
         {
           "phase": "given",
@@ -14118,7 +14641,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -25083,7 +25606,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -25173,7 +25696,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/citations/test_check.py",
-        "line": 79
+        "line": 81
       },
       "story_ids": [],
       "pins": null
@@ -25267,7 +25790,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/citations/test_check.py",
-        "line": 105
+        "line": 107
       },
       "story_ids": [],
       "pins": null
@@ -25388,7 +25911,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/citations/test_check.py",
-        "line": 163
+        "line": 165
       },
       "story_ids": [],
       "pins": null
@@ -25552,7 +26075,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/citations/test_check.py",
-        "line": 186
+        "line": 188
       },
       "story_ids": [],
       "pins": null
@@ -25726,7 +26249,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/citations/test_check.py",
-        "line": 210
+        "line": 212
       },
       "story_ids": [],
       "pins": null
@@ -25860,7 +26383,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/citations/test_check.py",
-        "line": 243
+        "line": 245
       },
       "story_ids": [],
       "pins": null
@@ -26046,7 +26569,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/citations/test_check.py",
-        "line": 266
+        "line": 268
       },
       "story_ids": [],
       "pins": null
@@ -26181,7 +26704,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/citations/test_check.py",
-        "line": 656
+        "line": 658
       },
       "story_ids": [],
       "pins": null
@@ -26452,7 +26975,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/citations/test_check.py",
-        "line": 932
+        "line": 934
       },
       "story_ids": [],
       "pins": null
@@ -26490,7 +27013,7 @@
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -26594,7 +27117,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/citations/test_check.py",
-        "line": 1153
+        "line": 1155
       },
       "story_ids": [],
       "pins": null
@@ -26738,7 +27261,118 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/citations/test_check.py",
-        "line": 1176
+        "line": 1178
+      },
+      "story_ids": [],
+      "pins": null
+    },
+    {
+      "id": "tests/unit/citations/test_check.py::test_a_new_image_leaves_a_narrated_citation_current",
+      "narration": {
+        "text": "A narrated citation leaves images out, so a new screenshot makes none stale",
+        "parts": [
+          {
+            "value": "A "
+          },
+          {
+            "term_id": "narrated-citation",
+            "display": "narrated citation"
+          },
+          {
+            "value": " leaves images out, so a new screenshot makes none stale"
+          }
+        ]
+      },
+      "suite": [
+        "tests",
+        "unit",
+        "citations",
+        "test_check"
+      ],
+      "case_identity": null,
+      "slug": "check/a_new_image_leaves_a_narrated_citation_current",
+      "tags": [
+        "spec/narrated-citations",
+        "spec/image-attachments"
+      ],
+      "status": "passed",
+      "duration_ms": 1,
+      "steps": [
+        {
+          "phase": "given",
+          "narration": {
+            "text": "a narrated citation of a scenario with a screenshot",
+            "parts": [
+              {
+                "value": "a "
+              },
+              {
+                "term_id": "narrated-citation",
+                "display": "narrated citation"
+              },
+              {
+                "value": " of a "
+              },
+              {
+                "term_id": "scenario",
+                "display": "scenario"
+              },
+              {
+                "value": " with a screenshot"
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [
+            {
+              "label": "document",
+              "content": "<details markdown=\"1\">\n<summary>\u2705 <a href=\"https://example.org/report.html#scenario=t.py::test_pay\">Pay by card</a></summary>\n\n- **given** a card\n- **then** it is paid\n\n</details>\n",
+              "content_type": "text"
+            }
+          ],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "when",
+          "narration": {
+            "text": "the document is checked after the screenshot changed",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "it has no finding",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "its body holds the steps alone",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        }
+      ],
+      "parameters": null,
+      "error": null,
+      "reason": null,
+      "source": {
+        "relpath": "tests/unit/citations/test_check.py",
+        "line": 1205
       },
       "story_ids": [],
       "pins": null
@@ -26951,7 +27585,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/citations/test_check.py",
-        "line": 1203
+        "line": 1229
       },
       "story_ids": [],
       "pins": null
@@ -27175,7 +27809,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/citations/test_check.py",
-        "line": 1261
+        "line": 1287
       },
       "story_ids": [],
       "pins": null
@@ -27331,7 +27965,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/citations/test_check.py",
-        "line": 1298
+        "line": 1324
       },
       "story_ids": [],
       "pins": null
@@ -27473,7 +28107,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/citations/test_check.py",
-        "line": 1360
+        "line": 1386
       },
       "story_ids": [],
       "pins": null
@@ -27507,7 +28141,7 @@
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 2,
+      "duration_ms": 5,
       "steps": [
         {
           "phase": "given",
@@ -27683,7 +28317,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/citations/test_check.py",
-        "line": 1401
+        "line": 1427
       },
       "story_ids": [],
       "pins": null
@@ -27860,7 +28494,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/citations/test_check.py",
-        "line": 1494
+        "line": 1520
       },
       "story_ids": [],
       "pins": null
@@ -27908,7 +28542,7 @@
         "spec/term-citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -28026,7 +28660,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/citations/test_check.py",
-        "line": 1714
+        "line": 1740
       },
       "story_ids": [],
       "pins": null
@@ -28175,7 +28809,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/citations/test_check.py",
-        "line": 1745
+        "line": 1771
       },
       "story_ids": [],
       "pins": null
@@ -28348,7 +28982,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/citations/test_check.py",
-        "line": 1767
+        "line": 1793
       },
       "story_ids": [],
       "pins": null
@@ -28490,7 +29124,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/citations/test_check.py",
-        "line": 1794
+        "line": 1820
       },
       "story_ids": [],
       "pins": null
@@ -28654,7 +29288,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/citations/test_check.py",
-        "line": 1817
+        "line": 1843
       },
       "story_ids": [],
       "pins": null
@@ -28695,7 +29329,7 @@
         "spec/term-citations"
       ],
       "status": "passed",
-      "duration_ms": 3,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -28803,7 +29437,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/citations/test_check.py",
-        "line": 1847
+        "line": 1873
       },
       "story_ids": [],
       "pins": null
@@ -28931,7 +29565,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/citations/test_check.py",
-        "line": 1883
+        "line": 1909
       },
       "story_ids": [],
       "pins": null
@@ -29098,7 +29732,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/citations/test_check.py",
-        "line": 1909
+        "line": 1935
       },
       "story_ids": [],
       "pins": null
@@ -29218,7 +29852,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/delta/test_attachments.py",
-        "line": 47
+        "line": 48
       },
       "story_ids": [],
       "pins": null
@@ -29335,7 +29969,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/delta/test_attachments.py",
-        "line": 137
+        "line": 138
       },
       "story_ids": [],
       "pins": null
@@ -31658,7 +32292,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 3,
       "steps": [
         {
           "phase": "given",
@@ -32078,7 +32712,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/delta/test_table.py",
-        "line": 48
+        "line": 51
       },
       "story_ids": [],
       "pins": null
@@ -32166,7 +32800,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/delta/test_table.py",
-        "line": 95
+        "line": 98
       },
       "story_ids": [],
       "pins": null
@@ -32258,7 +32892,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/delta/test_table.py",
-        "line": 126
+        "line": 129
       },
       "story_ids": [],
       "pins": null
@@ -32357,7 +32991,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/delta/test_table.py",
-        "line": 158
+        "line": 161
       },
       "story_ids": [],
       "pins": null
@@ -41852,7 +42486,7 @@
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 74,
+      "duration_ms": 81,
       "steps": [
         {
           "phase": "given",
@@ -42083,7 +42717,7 @@
       "slug": "html_renderer/a_report_without_scenarios_opens_on_its_glossary",
       "tags": [],
       "status": "passed",
-      "duration_ms": 48,
+      "duration_ms": 51,
       "steps": [
         {
           "phase": "given",
@@ -42337,6 +42971,114 @@
       "source": {
         "relpath": "tests/unit/report/test_html_renderer.py",
         "line": 1362
+      },
+      "story_ids": [],
+      "pins": null
+    },
+    {
+      "id": "tests/unit/report/test_images.py::test_an_image_the_document_no_longer_names_is_removed",
+      "narration": {
+        "text": "Writing a report again removes the images it no longer names, and no other file",
+        "parts": [
+          {
+            "value": "Writing a "
+          },
+          {
+            "term_id": "report",
+            "display": "report"
+          },
+          {
+            "value": " again removes the images it no longer names, and no other file"
+          }
+        ]
+      },
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "test_images"
+      ],
+      "case_identity": null,
+      "slug": "images/an_image_the_document_no_longer_names_is_removed",
+      "tags": [
+        "spec/image-attachments"
+      ],
+      "status": "passed",
+      "duration_ms": 111,
+      "steps": [
+        {
+          "phase": "given",
+          "narration": {
+            "text": "an HTML report with an image in its folder",
+            "parts": [
+              {
+                "value": "an HTML "
+              },
+              {
+                "term_id": "report",
+                "display": "report"
+              },
+              {
+                "value": " with an image in its folder"
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "given",
+          "narration": {
+            "text": "a `notes.txt` someone put beside the image",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "when",
+          "narration": {
+            "text": "the report is written again with another image",
+            "parts": [
+              {
+                "value": "the "
+              },
+              {
+                "term_id": "report",
+                "display": "report"
+              },
+              {
+                "value": " is written again with another image"
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "the folder holds the new image and `notes.txt`",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        }
+      ],
+      "parameters": null,
+      "error": null,
+      "reason": null,
+      "source": {
+        "relpath": "tests/unit/report/test_images.py",
+        "line": 98
       },
       "story_ids": [],
       "pins": null
@@ -44087,7 +44829,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/report/test_sinks.py",
-        "line": 170
+        "line": 180
       },
       "story_ids": [],
       "pins": null

@@ -481,6 +481,15 @@ type ParamValue = str | bool | None
 
 type ContentType = Literal['text', 'json']
 
+type ImageType = Literal[
+    'image/png', 'image/jpeg', 'image/gif', 'image/webp', 'image/svg+xml'
+]
+
+# What no attachment path may match, so that it stays below its document's
+# directory on every platform.
+FILE_PATH_FORBIDDEN: Final = r'^/|^[A-Za-z]:|\\|(?:^|/)\.\.(?:/|$)'
+SHA256_PATTERN: Final = '^[0-9a-f]{64}$'
+
 
 # What an attachment's payload is called: the plain text an author passes as
 # `attach(label, content)`. Display *and* identity — the badge shows it, and it
@@ -500,6 +509,31 @@ class Attachment:
 
 
 @dataclass(frozen=True)
+class FileAttachment:
+    """An image bound to the step that was active when it was attached, its
+    bytes in a file beside the document."""
+
+    label: AttachmentLabel
+    content_type: ImageType
+    path: Annotated[
+        str,
+        SchemaDoc(
+            "The file, relative to the document's directory, with `/` between "
+            'segments and not percent-encoded.',
+            min_length=1,
+            not_pattern=FILE_PATH_FORBIDDEN,
+        ),
+    ]
+    sha256: Annotated[
+        str,
+        SchemaDoc(
+            "The file's SHA-256: what tells a changed image from an unchanged one.",
+            pattern=SHA256_PATTERN,
+        ),
+    ]
+
+
+@dataclass(frozen=True)
 class AttachmentRef:
     """A badge pointing at the parameter-table column that holds the payload.
 
@@ -512,7 +546,7 @@ class AttachmentRef:
     # attached twice gives two columns, and a badge repeating the bare label
     # would point the reader at the wrong one.
     label: str
-    content_type: ContentType
+    content_type: ContentType | ImageType
     column_id: Annotated[
         ColumnId,
         SchemaDoc(
@@ -521,8 +555,12 @@ class AttachmentRef:
     ]
 
 
+type AttachmentPayload = Attachment | FileAttachment
+
 # What may sit on a grouped step: a real payload, or a pointer to a column.
-type StepAttachment = Attachment | AttachmentRef
+# Both unions name every type: validation would list an alias as a branch of its
+# own in an error's path.
+type StepAttachment = Attachment | FileAttachment | AttachmentRef
 
 
 def location_suffix(location: SourceLocation | None) -> str:
@@ -645,7 +683,7 @@ class ParameterColumn:
 # One table cell. A `param` cell holds the parametrize value as printed, a
 # `derived` cell the already-rendered string or the Boolean behind a phrase, an
 # `attachment` cell the payload object. `None` in any column is "no value here".
-type CellValue = ParamValue | Attachment
+type CellValue = ParamValue | Attachment | FileAttachment
 
 
 @dataclass(frozen=True)

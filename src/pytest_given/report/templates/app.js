@@ -298,6 +298,9 @@ function reportApp() {
     expandedGroups: {},
     expandedSteps: {},
     expandedAttachments: {},
+    // The image the viewer shows, its own size, whether the window shrinks it
+    // and whether it is shown at full size instead.
+    imageView: { label: '', width: 0, height: 0, shrunk: false, full: false },
     expandedScenarios: {},
     expandedTags: {},
     tagFilters: [],
@@ -872,6 +875,53 @@ function reportApp() {
     toggleAttachment(key) {
       if (this.expandedAttachments[key]) delete this.expandedAttachments[key];
       else this.expandedAttachments[key] = true;
+    },
+    openImage(button) {
+      const { src, alt } = button.querySelector('img');
+      this.imageView = { label: alt, width: 0, height: 0, shrunk: false, full: false };
+      this.$refs.enlargedImage.src = src;
+      this.$refs.imageViewer.showModal();
+      this.$refs.imageStage.focus();
+      this.measureImage();
+    },
+    closedImage() {
+      this.imageView.full = false;
+      this.$refs.enlargedImage.removeAttribute('src');
+    },
+    // Fitted, the image is as wide as it is shown; at full size there is
+    // nothing to measure until it is fitted again.
+    measureImage() {
+      const image = this.$refs.enlargedImage;
+      if (!this.$refs.imageViewer.open || this.imageView.full || !image.naturalWidth) return;
+      this.imageView.width = image.naturalWidth;
+      this.imageView.height = image.naturalHeight;
+      this.imageView.shrunk = image.clientWidth < image.naturalWidth;
+    },
+    // A click zooms in as far as the image goes, and the next one closes it.
+    // Back to the fit is the button's.
+    clickedImage(event) {
+      if (this.imageView.shrunk && !this.imageView.full) this.toggleImageSize(event);
+      else this.$refs.imageViewer.close();
+    },
+    // A click on the image keeps the clicked point in the middle of the stage;
+    // the button, which passes no event, keeps the image's own middle.
+    toggleImageSize(event) {
+      const view = this.imageView;
+      const image = this.$refs.enlargedImage;
+      const stage = this.$refs.imageStage;
+      const x = event ? event.offsetX / image.clientWidth : 0.5;
+      const y = event ? event.offsetY / image.clientHeight : 0.5;
+      view.full = !view.full;
+      this.$nextTick(() => {
+        if (view.full) {
+          stage.scrollTo(
+            image.offsetLeft + x * image.clientWidth - stage.clientWidth / 2,
+            image.offsetTop + y * image.clientHeight - stage.clientHeight / 2,
+          );
+        } else {
+          this.measureImage();
+        }
+      });
     },
     // Copies the link without visiting it: writing it into the address bar
     // would overwrite the history entry holding the current filters.

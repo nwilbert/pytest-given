@@ -16,6 +16,7 @@ import jinja2
 
 from ..model import (
     AttachmentRef,
+    FileAttachment,
     Glossary,
     ReportData,
     ScenarioIdentity,
@@ -38,6 +39,7 @@ from .html_narration import (
     make_narration_filter,
     make_source_url_filter,
 )
+from .images import ImageTarget, link_target
 from .palette import param_column_colors
 from .run_facts import run_sheet
 from .step_layout import (
@@ -100,8 +102,10 @@ def render_html_string(
     source_link_template: str | None,
     theme: Theme = DEFAULT_THEME,
     source_root: Path | None = None,
+    image_target: ImageTarget = link_target,
 ) -> str:
-    """Render a report model to a self-contained HTML document.
+    """Render a report model to an HTML document, self-contained but for the
+    images `image_target` links.
 
     `source_link_template` is the already-resolved template string (preset
     expansion happens before this point). None disables source linking.
@@ -113,6 +117,7 @@ def render_html_string(
     # with it, and the template emits the matching `.param-color-N` rules.
     param_color_map = build_param_color_map(report.scenarios)
     env = _build_env(report, source_link_template, source_root, param_color_map)
+    env.filters['image_src'] = image_target
     return env.get_template('report.html.j2').render(
         **_render_context(report, param_color_map, theme)
     )
@@ -159,6 +164,7 @@ def base_env() -> jinja2.Environment:
     # The step-tree macro branches on this: an AttachmentRef has no content to
     # expand, only a column to point at.
     env.tests['attachment_ref'] = lambda value: isinstance(value, AttachmentRef)
+    env.tests['file_attachment'] = lambda value: isinstance(value, FileAttachment)
     env.filters['inline_md'] = inline_md
     env.filters['plural'] = plural
     env.filters['avoid_html'] = avoid_html

@@ -15,17 +15,20 @@ from ..model import (
 from ..report import (
     DEFAULT_HTML_PATH,
     DEFAULT_THEME,
+    EMBED_ATTACHMENTS_HELP,
     MD_SUFFIXES,
     SOURCE_LINK_HELP,
     THEME_HELP,
     SinkConfig,
     emit_sinks,
+    image_directories,
     refuse_writing_over_an_input,
     require_glossary_terms,
     resolve_source_link_template,
     resolve_theme,
 )
 from .arguments import add_json_report_argument
+from .output import print_warnings
 
 
 def add_report_parser(
@@ -82,6 +85,11 @@ def add_report_parser(
         ),
     )
     report_parser.add_argument(
+        '--embed-attachments',
+        action='store_true',
+        help=EMBED_ATTACHMENTS_HELP,
+    )
+    report_parser.add_argument(
         '--format',
         choices=['html', 'md'],
         default=None,
@@ -106,6 +114,7 @@ def run_report(args: argparse.Namespace) -> int:
             args.lines,
             resolve_report_url(args.report_url, '--report-url'),
             args.glossary_only,
+            args.embed_attachments,
         )
         refuse_writing_over_an_input(
             {'report HTML': config.html_path, 'report Markdown': config.md_path},
@@ -120,10 +129,12 @@ def run_report(args: argparse.Namespace) -> int:
             lambda: read_report_json(json_file) if report_dict is None else report_dict,
             config,
             json_file.as_posix(),
+            images_from=image_directories(json_file),
         )
     except (PytestGivenError, OSError) as error:
         print(f'Error: {error}', file=sys.stderr)
         return 2
+    print_warnings(rendered.warnings)
     if rendered.md_stdout is not None:
         print(rendered.md_stdout)
     for rendered_file in rendered.files:
@@ -152,6 +163,7 @@ def _sink_config(
     lines: bool,
     report_url: ReportUrl | None,
     glossary_only: bool,
+    embed_attachments: bool,
 ) -> SinkConfig:
     """The one sink this invocation writes. Markdown with no `-o` goes to
     stdout; HTML always needs a file, so it falls back to the default path.
@@ -178,6 +190,7 @@ def _sink_config(
         theme=resolved_theme,
         report_url=report_url,
         html_glossary_only=glossary_only,
+        embed_attachments=embed_attachments,
     )
 
 

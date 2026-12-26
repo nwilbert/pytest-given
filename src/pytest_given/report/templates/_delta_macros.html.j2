@@ -4,7 +4,7 @@
   step lines, each step's change marked on its side, styled as
   `.delta-step`, and the parameter tables), and a listed term's card.
 #}
-  {%- from '_macros.html.j2' import source_link, anchor_link, term_disclosure, render_step, step_text, step_children, scenario_steps, param_table, attachment_cell, attachment_icon, expandable_attachment, case_extras, case_error_row, attachment_panel_row, case_status with context -%}
+  {%- from '_macros.html.j2' import source_link, anchor_link, term_disclosure, render_step, step_text, step_children, scenario_steps, param_table, attachment_cell, attachment_icon, payload, expandable_attachment, case_extras, case_error_row, attachment_panel_row, case_status with context -%}
 
   {#- The Change filter's pills, each disabled at zero, and how many items
       matched with no change. `model` is the Alpine property the pills
@@ -229,11 +229,11 @@
     </div>
     {%- elif attachment_row.rows -%}
     <div data-row="{{ key }}">
-      {% call expandable_attachment(key, badge_label(att, change), att.content, att.content_type, change, badge_lead(change)) %}{{ diff_panel(attachment_row.rows, side, key) }}{% endcall %}
+      {% call expandable_attachment(key, badge_label(att, change), att, change, badge_lead(change)) %}{{ diff_panel(attachment_row.rows, side, key) }}{% endcall %}
     </div>
     {%- else -%}
     <div data-row="{{ key }}">
-      {{ expandable_attachment(key, badge_label(att, change), att.content, att.content_type, change, badge_lead(change)) }}
+      {{ expandable_attachment(key, badge_label(att, change), att, change, badge_lead(change)) }}
     </div>
     {%- endif -%}
     {%- endfor -%}
@@ -356,8 +356,9 @@
       changed cells' diffs, which both sides have, keyed as their badges are,
       then the rows only one side may have, its error and its other
       payloads. A diff shows on a side whose cell is empty too, all hatched.
-      A cell changed in content type alone has no lines to diff, so it shows
-      its payload. -#}
+      A cell changed in content type alone, or with an image on either side,
+      has no lines to diff, so it shows its payload, a hatch where it has
+      none. -#}
   {%- macro delta_case_extras(table, case, row, diff_columns, cell_prefix, diff_prefix, table_width) -%}
           {%- for column_id in diff_columns %}
           {%- set col = table.parameters.columns | selectattr('id', 'equalto', column_id) | first %}
@@ -365,13 +366,13 @@
           {%- set diff = row.attachment_diffs[column_id] %}
           {% call attachment_panel_row(key, col.name, table_width) %}
           {%- if diff %}{{ diff_panel(diff, table.side, key) }}
-          {%- else %}{% for cell_col, val in table.parameters.cells(case) if cell_col.id == column_id %}<div class="attachment-content"><pre>{{ val.content }}</pre></div>{% endfor %}{% endif -%}
+          {%- else %}{% for cell_col, val in table.parameters.cells(case) if cell_col.id == column_id %}{% if val %}{{ payload(val) }}{% else %}<div class="attachment-content"><div class="delta-line-gap" aria-hidden="true"></div></div>{% endif %}{% endfor %}{% endif -%}
           {% endcall %}
           {%- endfor %}
           {% if case.error %}{{ case_error_row(case, table_width) }}{% endif %}
           {%- for col, val in table.parameters.cells(case) %}
           {%- if col.kind == 'attachment' and val and col.id not in diff_columns %}
-          {% call attachment_panel_row(cell_prefix ~ loop.index0, col.name, table_width) %}<div class="attachment-content"><pre>{{ val.content }}</pre></div>{% endcall %}
+          {% call attachment_panel_row(cell_prefix ~ loop.index0, col.name, table_width) %}{{ payload(val) }}{% endcall %}
           {%- endif %}
           {%- endfor %}
   {%- endmacro -%}

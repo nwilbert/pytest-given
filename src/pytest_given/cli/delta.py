@@ -15,14 +15,17 @@ from ..report import (
     DEFAULT_DELTA_HTML_PATH,
     DEFAULT_DELTA_JSON_PATH,
     DEFAULT_THEME,
+    EMBED_ATTACHMENTS_HELP,
     SOURCE_LINK_HELP,
     THEME_HELP,
     DeltaSinkConfig,
     emit_delta_sinks,
+    image_directories,
     refuse_writing_over_an_input,
     resolve_source_link_template,
     resolve_theme,
 )
+from .output import print_warnings
 
 
 def add_delta_parser(
@@ -77,6 +80,9 @@ def add_delta_parser(
     delta_parser.add_argument('--source-link', default='none', help=SOURCE_LINK_HELP)
     delta_parser.add_argument('--theme', default=DEFAULT_THEME, help=THEME_HELP)
     delta_parser.add_argument(
+        '--embed-attachments', action='store_true', help=EMBED_ATTACHMENTS_HELP
+    )
+    delta_parser.add_argument(
         '--before-label',
         default=None,
         help='Version label of the before side (default: the tag on its commit)',
@@ -121,10 +127,13 @@ def run_delta(args: argparse.Namespace) -> int:
                 )
             ),
             config,
+            before_images=image_directories(paths[0]),
+            after_images=image_directories(paths[-1]),
         )
     except (PytestGivenError, OSError) as error:
         print(f'Error: {error}', file=sys.stderr)
         return 2
+    print_warnings(rendered.warnings)
     for rendered_file in rendered.files:
         print(f'Delta generated: {rendered_file.path}')
     print(_summary(rendered.delta))
@@ -152,6 +161,7 @@ def _sink_config(args: argparse.Namespace, inputs: list[Path]) -> DeltaSinkConfi
             args.source_link, '--source-link'
         ),
         theme=resolve_theme(args.theme, '--theme'),
+        embed_attachments=args.embed_attachments,
     )
     refuse_writing_over_an_input(
         {'delta JSON': config.json_path, 'delta HTML': config.html_path}, inputs
@@ -173,8 +183,7 @@ def _compare(
         rename_log=args.renames,
         repo=Path.cwd(),
     )
-    for warning in result.warnings:
-        print(f'Warning: {warning}', file=sys.stderr)
+    print_warnings(result.warnings)
     return delta_to_dict(result.delta), None
 
 

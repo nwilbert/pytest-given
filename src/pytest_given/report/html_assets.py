@@ -63,8 +63,12 @@ def data_url(filename: str) -> Markup:
     The files stay the only copies to update — the docs site stages its logo
     and favicon from the same SVG, see noxfile.py."""
     path = TEMPLATES_DIR / filename
+    return Markup(file_data_url(path, _DATA_URL_MIME[path.suffix]))
+
+
+def file_data_url(path: Path, media_type: str) -> str:
     encoded = base64.b64encode(path.read_bytes()).decode('ascii')
-    return Markup(f'data:{_DATA_URL_MIME[path.suffix]};base64,{encoded}')
+    return f'data:{media_type};base64,{encoded}'
 
 
 def script_json_parse(value: object) -> Markup:

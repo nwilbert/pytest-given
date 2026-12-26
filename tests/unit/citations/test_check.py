@@ -4,6 +4,7 @@ held to a JSON report."""
 import functools
 import re
 from collections.abc import Sequence
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -41,6 +42,7 @@ from tests.unit.citation_reports import (
     term_,
     using_,
 )
+from tests.unit.model.builders import image
 
 
 def _run(
@@ -1198,6 +1200,30 @@ def test_check_reports_a_stale_narrated_body(tmp_path: Path) -> None:
             'written: - **then** it is charged',
             'expected: - **then** it is paid',
         )
+
+
+@scenario(
+    t'A {pg["Narrated citation"].l} leaves images out, so a new screenshot makes '
+    t'none stale',
+    tags=['spec/narrated-citations', 'spec/image-attachments'],
+)
+def test_a_new_image_leaves_a_narrated_citation_current(tmp_path: Path) -> None:
+    def paid_with(screenshot: str) -> ReportData:
+        steps = [replace(step) for step in PAID.steps]
+        steps[-1].attachments = [image(sha256=screenshot * 64)]
+        return report_(replace(PAID, steps=steps))
+
+    with given(
+        t'a {pg["Narrated citation"].l} of a {pg["Scenario"].l} with a screenshot'
+    ):
+        _, document = _run(tmp_path, _block(), paid_with('a'), update=True)
+        attach('document', document)
+    with when('the document is checked after the screenshot changed'):
+        result, _ = _run(tmp_path, document, paid_with('b'))
+    with then('it has no finding'):
+        assert result.findings == []
+    with then('its body holds the steps alone'):
+        assert document == _block(FILLED)
 
 
 @scenario(

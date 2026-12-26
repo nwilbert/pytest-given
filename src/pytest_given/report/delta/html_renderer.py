@@ -42,6 +42,7 @@ from ..glyphs import STATUS_LABEL
 from ..html_assets import bundled_assets, bundled_script, script_json_parse
 from ..html_narration import make_narration_filter, make_source_url_filter, shown_text
 from ..html_renderer import base_env
+from ..images import ImageTarget, link_target
 from ..run_facts import SHORT_SHA, RunFact, RunSheet, run_sheet, time_fact, tool_facts
 from ..theme import DEFAULT_THEME, Theme
 from .attachments import FoldRow
@@ -69,9 +70,11 @@ def render_delta_html(
     delta: DeltaData,
     source_link_template: str | None,
     theme: Theme = DEFAULT_THEME,
+    image_target: ImageTarget = link_target,
 ) -> str:
     context = delta_render_context(delta, theme)
     env = _build_env(delta, source_link_template)
+    env.filters['image_src'] = image_target
     return env.get_template('delta.html.j2').render(**context)
 
 

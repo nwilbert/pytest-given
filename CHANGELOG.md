@@ -15,6 +15,7 @@ form `## [x.y.z] - YYYY-MM-DD`.
 
 ### Changed
 
+- A report path whose file name holds a backslash or starts like a Windows drive (`a:b.json`) is refused.
 - **Breaking.** A bare `--given-json` writes `given-report/report.json` and `pytest-given delta` writes `given-report/delta.json`, instead of `report-data.json` and `delta-data.json`, and the CLI reads `given-report/report.json` by default: update scripts that name the old paths, and delete the old files, which no run updates anymore.
 
 ## [0.7.2] - 2026-12-12

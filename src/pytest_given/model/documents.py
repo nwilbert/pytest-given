@@ -12,6 +12,7 @@ Its field validators check what is not shape, on read alone.
 
 import dataclasses
 import json
+import re
 from collections import Counter
 from collections.abc import Iterable, Mapping
 from typing import TYPE_CHECKING, Annotated, ClassVar, Final
@@ -25,10 +26,14 @@ from pydantic.json_schema import (
 )
 
 from .errors import PytestGivenError
+from .images import iter_images
 from .report_url import resolve_report_url
 from .schema import (
+    FILE_PATH_FORBIDDEN,
     REPORT_SCHEMA_URL,
     REPORT_SCHEMA_VERSION,
+    SHA256_PATTERN,
+    FileAttachment,
     Glossary,
     Metadata,
     ParameterTable,
@@ -72,8 +77,9 @@ def _with_citable_report_url(metadata: Metadata) -> Metadata:
 
 def scenario_problems(scenario: Scenario) -> list[str]:
     """What reading refuses in one scenario: a slug no fragment can hold, a
-    suite no `#suite=` link can name, or a table whose case or column IDs
-    repeat or whose `param` column takes a generated column's prefix."""
+    suite no `#suite=` link can name, a table whose case or column IDs repeat
+    or whose `param` column takes a generated column's prefix, or an image
+    outside the document's directory or without a real hash."""
     problems: list[str] = []
     suite = suite_problem(scenario.suite)
     if suite is not None:
@@ -83,6 +89,24 @@ def scenario_problems(scenario: Scenario) -> list[str]:
         problems.append(f'{scenario.id}: slug {scenario.slug!r} {problem}')
     if scenario.parameters is not None:
         problems += _table_problems(scenario.id, scenario.parameters)
+    for image in iter_images(scenario):
+        problems += _image_problems(scenario.id, image)
+    return problems
+
+
+def _image_problems(scenario_id: str, image: FileAttachment) -> list[str]:
+    problems: list[str] = []
+    if not image.path or re.search(FILE_PATH_FORBIDDEN, image.path) is not None:
+        problems.append(
+            f'{scenario_id}: attachment path {image.path!r} must be relative to '
+            'the document, with forward slashes and no ".."'
+        )
+    # `fullmatch`, since `$` also matches before a final newline.
+    if re.fullmatch(SHA256_PATTERN, image.sha256) is None:
+        problems.append(
+            f'{scenario_id}: attachment sha256 {image.sha256!r} is not 64 '
+            'lowercase hex digits'
+        )
     return problems
 
 

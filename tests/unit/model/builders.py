@@ -32,6 +32,7 @@ from pytest_given.model import (
     Definition,
     ErrorCause,
     ErrorInfo,
+    FileAttachment,
     Glossary,
     GlossaryTerm,
     Metadata,
@@ -68,6 +69,26 @@ from tests.unit.delta.builders import (
     table,
     term,
 )
+
+
+def image(**fields: object) -> FileAttachment:
+    """An image attachment, its file unwritten."""
+    values: dict[str, object] = {
+        'label': AttachmentLabel('Screenshot'),
+        'content_type': 'image/png',
+        'path': 'shots/a.png',
+        'sha256': 'a' * 64,
+    }
+    return FileAttachment(**(values | fields))
+
+
+def report_attaching(*attachments: object) -> ReportData:
+    """One passed scenario whose one step holds `attachments`."""
+    given = step('given', 'a page')
+    given.attachments = list(attachments)
+    return ReportData(
+        metadata=meta('aaa'), scenarios=[scn('t.py::test_a', 'A page', given)]
+    )
 
 
 def every_field_populated() -> ReportData:
@@ -114,6 +135,7 @@ def every_field_populated() -> ReportData:
             AttachmentRef(
                 label='varies', content_type='text', column_id='attachment:0'
             ),
+            image(),
         ],
         fixture_name='shop',
         pins=(Pin(story_id=StoryId('booking'), sentence_id=SentenceId(1)),),
@@ -229,7 +251,7 @@ def full_delta() -> DeltaData:
         parameters=table(
             [('size', 'param'), ('log', 'attachment')],
             ('1', [1, None]),
-            ('gone', [2, None]),
+            ('gone', [2, image()]),
             custom=True,
         ),
     )

@@ -10,12 +10,14 @@ from ..markdown import (
     code_span_markdown,
     definition_markdown,
     literal_markdown,
+    one_line,
 )
 from ..model import (
     Attachment,
     AttachmentRef,
     CellValue,
     ErrorInfo,
+    FileAttachment,
     GlossaryTerm,
     Narration,
     NodeId,
@@ -32,6 +34,7 @@ from ..model import (
 )
 from .function_source import FunctionSource, SourceExcerpt
 from .glyphs import STATUS_GLYPH, STATUS_LABEL
+from .images import ImageTarget, without_images
 from .md_narration import narration_markdown
 
 
@@ -40,16 +43,19 @@ def render_md(
     *,
     with_lines: bool = True,
     sources: Mapping[NodeId, SourceExcerpt] | None = None,
+    image_target: ImageTarget | None = None,
 ) -> str:
     """Render the report model to an agent-facing Markdown string.
 
     `sources`, when given, holds every scenario's test function, which then
-    ends its section.
+    ends its section. With no `image_target`, as for stdout, an image is named
+    instead of linked.
     """
     name = report.metadata.title or report.metadata.project
     blocks = [_heading(1, _text(name))]
     blocks.extend(
-        _scenario_md(scenario, with_lines, sources) for scenario in report.scenarios
+        _scenario_md(scenario, with_lines, sources, image_target)
+        for scenario in report.scenarios
     )
     return '\n\n'.join(blocks) + '\n'
 
@@ -68,8 +74,8 @@ def citation_body_md(cited: Scenario | GlossaryTerm) -> str:
 
 def narration_body_md(scenario: Scenario) -> str:
     """The steps and, for a grouped scenario, the parameter table: the
-    narration without heading, subtitle or any error block."""
-    return '\n'.join(_body_lines(scenario, with_errors=False))
+    narration without heading, subtitle, images or any error block."""
+    return '\n'.join(_body_lines(without_images(scenario), None, with_errors=False))
 
 
 def definition_body_md(term: GlossaryTerm) -> str:
@@ -84,6 +90,7 @@ def _scenario_md(
     scenario: Scenario,
     with_lines: bool,
     sources: Mapping[NodeId, SourceExcerpt] | None,
+    image_target: ImageTarget | None,
 ) -> str:
     glyph = STATUS_GLYPH[scenario.status]
     suffix = ''
@@ -105,7 +112,7 @@ def _scenario_md(
         subtitle += f' — expected to fail: {_text(scenario.xfail_reason)}'
     lines.append(subtitle)
     lines.append('')
-    lines.extend(_body_lines(scenario, with_errors=True))
+    lines.extend(_body_lines(scenario, image_target, with_errors=True))
     # After the steps and the table, where the HTML renderer puts it. A
     # grouped scenario never carries one — its cases do, and `_param_table_md`
     # renders those below the table instead.
@@ -135,11 +142,15 @@ def _source_lines(excerpt: SourceExcerpt) -> list[str]:
     return [f'{fence}python', *numbered, fence]
 
 
-def _body_lines(scenario: Scenario, *, with_errors: bool) -> list[str]:
-    lines = [_step_md(step, depth=0) for step in scenario.steps]
+def _body_lines(
+    scenario: Scenario, image_target: ImageTarget | None, *, with_errors: bool
+) -> list[str]:
+    lines = [_step_md(step, 0, image_target) for step in scenario.steps]
     if scenario.parameters is not None:
         lines.append('')
-        lines.append(_param_table_md(scenario.parameters, with_errors=with_errors))
+        lines.append(
+            _param_table_md(scenario.parameters, image_target, with_errors=with_errors)
+        )
     return lines
 
 
@@ -157,7 +168,9 @@ def _source_md(scenario: Scenario, with_lines: bool) -> str:
     return f'{located} {scenario.id}'
 
 
-def _param_table_md(table: ParameterTable, *, with_errors: bool) -> str:
+def _param_table_md(
+    table: ParameterTable, image_target: ImageTarget | None, *, with_errors: bool
+) -> str:
     """The parameter table, plus a fenced block per attachment cell too big to inline.
 
     Long cells follow the split `_attachment_lines` uses: short single-line
@@ -184,7 +197,10 @@ def _param_table_md(table: ParameterTable, *, with_errors: bool) -> str:
         else:
             pytest_id = ''
         cells = [pytest_id] if table.has_custom_ids else []
-        cells.extend(_case_cell(column, value) for column, value in table.cells(case))
+        cells.extend(
+            _case_cell(column, value, image_target)
+            for column, value in table.cells(case)
+        )
         if show_status:
             cells.append(_case_status_cell(case))
         rows.append('| ' + ' | '.join(cells) + ' |')
@@ -226,12 +242,16 @@ def _case_error_block(key: str, case: ParameterCase) -> list[str]:
     ]
 
 
-def _case_cell(column: ParameterColumn, value: CellValue) -> str:
+def _case_cell(
+    column: ParameterColumn, value: CellValue, image_target: ImageTarget | None
+) -> str:
     """One table cell, blank for a case that recorded no value.
 
-    A short single-line attachment sits inline in backticks; a longer one names
+    An image and a short single-line attachment sit inline; a longer one names
     its column here and is fenced below the table.
     """
+    if isinstance(value, FileAttachment):
+        return _image_md(value, image_target)
     if not isinstance(value, Attachment):
         return _text(print_cell(value))
     if _fits_inline(value.content):
@@ -269,7 +289,7 @@ def _case_key(table: ParameterTable, case: ParameterCase, row: int) -> str:
     printed = [
         print_cell(value)
         for column, value in table.cells(case)
-        if column.kind == 'param' and not isinstance(value, Attachment)
+        if column.kind == 'param' and not isinstance(value, Attachment | FileAttachment)
     ]
     key = ', '.join(_text(text) for text in printed if text and _fits_inline(text))
     return key or f'row {row}'
@@ -324,18 +344,31 @@ def _cell(value: object) -> str:
     return _text(str(value))
 
 
-def _step_md(step: Step, depth: int) -> str:
+def _step_md(step: Step, depth: int, image_target: ImageTarget | None) -> str:
     indent = _INDENT * depth
     lines = [f'{indent}- **{step.phase}** {_narration_md(step.narration)}']
     for attachment in step.attachments:
-        lines.extend(_attachment_lines(attachment, indent))
-    lines.extend(_step_md(child, depth + 1) for child in step.children)
+        lines.extend(_attachment_lines(attachment, indent, image_target))
+    lines.extend(_step_md(child, depth + 1, image_target) for child in step.children)
     return '\n'.join(lines)
 
 
-def _attachment_lines(attachment: StepAttachment, indent: str) -> list[str]:
+def _image_md(image: FileAttachment, image_target: ImageTarget | None) -> str:
+    # A space, not `<br>`: an image's description is plain text.
+    label = literal_markdown(one_line(image.label))
+    if image_target is None:
+        return f'[image: {label}, {image.content_type}]'
+    target = image_target(image)
+    return label if target is None else f'![{label}]({target})'
+
+
+def _attachment_lines(
+    attachment: StepAttachment, indent: str, image_target: ImageTarget | None
+) -> list[str]:
     label = _text(attachment.label)
     item_indent = indent + _INDENT
+    if isinstance(attachment, FileAttachment):
+        return [f'{item_indent}- 📎 {_image_md(attachment, image_target)}']
     if isinstance(attachment, AttachmentRef):
         # A promoted attachment carries no content — the payload is in the
         # column its badge points at.

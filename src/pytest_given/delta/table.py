@@ -4,15 +4,17 @@ from collections.abc import Callable, Hashable, Mapping, Sequence
 
 from ..model import (
     Attachment,
+    AttachmentPayload,
     CaseId,
     ColumnId,
     ColumnKind,
+    FileAttachment,
     ParameterCase,
     ParameterColumn,
     ParameterTable,
     ParamValue,
 )
-from .attachments import line_diff
+from .attachments import line_diff, payload_identity
 from .order import interleaved
 from .schema import (
     CasePair,
@@ -48,7 +50,7 @@ def cells_of(table: ParameterTable, case: ParameterCase) -> CaseCells:
     cells: CaseCells = {}
     for column, value in table.cells(case):
         if column.kind != 'attachment':
-            assert not isinstance(value, Attachment)
+            assert not isinstance(value, Attachment | FileAttachment)
             cells[column.id] = value
     return cells
 
@@ -211,8 +213,8 @@ class _Alignment:
             if column.kind != 'attachment' or column.id not in before_of:
                 continue
             before_cell = before_cells[before_of[column.id]]
-            assert before_cell is None or isinstance(before_cell, Attachment)
-            assert after_cell is None or isinstance(after_cell, Attachment)
+            assert not isinstance(before_cell, str | bool)
+            assert not isinstance(after_cell, str | bool)
             if _payload(before_cell) != _payload(after_cell):
                 changed.append(
                     CellDelta(
@@ -241,15 +243,18 @@ def _comparable(columns: Sequence[ParameterColumn]) -> list[ParameterColumn]:
     return [column for column in columns if column.kind != 'attachment']
 
 
-def _payload(cell: Attachment | None) -> tuple[str, str] | None:
-    return None if cell is None else (cell.content_type, cell.content)
+def _payload(cell: AttachmentPayload | None) -> tuple[str, str] | None:
+    return None if cell is None else payload_identity(cell)
 
 
 def _cell_lines(
-    before: Attachment | None, after: Attachment | None
+    before: AttachmentPayload | None, after: AttachmentPayload | None
 ) -> tuple[LineDelta, ...]:
     """A cell without an attachment has no lines, where `line_diff` would read
-    one empty line, and nor has a cell changed in content type alone."""
+    one empty line, and nor has a cell changed in content type alone, or one
+    with an image on either side."""
+    if isinstance(before, FileAttachment) or isinstance(after, FileAttachment):
+        return ()
     if before is None:
         assert after is not None
         return tuple(

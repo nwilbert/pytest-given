@@ -7,9 +7,19 @@ import pytest
 
 from pytest_given import PytestGivenError, given, scenario, then, when
 from pytest_given.cli import main
-from pytest_given.model import REPORT_SCHEMA_VERSION
+from pytest_given.model import REPORT_SCHEMA_VERSION, report_to_dict
 from pytest_given.report import sinks
+from tests.image_files import (
+    PNG,
+    image_hash,
+    image_name,
+    image_sources,
+    stored_files,
+    written_image,
+)
+from tests.symlinks import symlink_or_skip
 from tests.ubiquitous_language import pg
+from tests.unit.model.builders import report_attaching
 from tests.unit.report.app_data import embedded_app_data
 from tests.unit.report.term_refs import term_refs
 
@@ -682,3 +692,101 @@ def test_cli_glossary_only_input_that_cannot_be_read_discards_the_previous_repor
         main(['report', str(json_path), '-o', str(html_path), '--glossary-only']) == 2
     )
     assert not html_path.exists()
+
+
+def _saved_report_with_image(directory: Path) -> Path:
+    """A saved report whose recorder laid its image out as `shots/page.png`."""
+    report = report_attaching(written_image(directory, PNG, 'shots/page.png'))
+    json_path = directory / 'report.json'
+    json_path.write_text(json.dumps(report_to_dict(report)), encoding='utf-8')
+    return json_path
+
+
+@scenario(
+    t'`pytest-given report` copies the images of a saved {pg["Report"].l} beside '
+    t'the document it writes',
+    tags=['spec/image-attachments'],
+)
+def test_cli_report_copies_the_images(tmp_path: Path) -> None:
+    with given(t'a saved {pg["Report"].l} that names its image `shots/page.png`'):
+        json_path = _saved_report_with_image(tmp_path / 'saved')
+    with when('it is rendered as HTML into another directory'):
+        html_path = tmp_path / 'site' / 'page.html'
+        rc = main(['report', str(json_path), '-o', str(html_path)])
+    with then('the command succeeds'):
+        assert rc == 0
+    with then('the image is in `page.html.attachments/`, named by its hash'):
+        assert stored_files(html_path) == [image_name(PNG)]
+        folder = tmp_path / 'site' / 'page.html.attachments'
+        assert (folder / image_name(PNG)).read_bytes() == PNG
+    with then('the HTML shows it from there'):
+        html = html_path.read_text(encoding='utf-8')
+        assert f'src="page.html.attachments/{image_name(PNG)}"' in html
+
+
+def test_cli_report_finds_the_images_of_a_symlinked_json(
+    tmp_path: Path, capsys
+) -> None:
+    (tmp_path / 'runs').mkdir()
+    json_path = _saved_report_with_image(tmp_path / 'runs')
+    link = tmp_path / 'latest.json'
+    symlink_or_skip(link, json_path)
+    html_path = tmp_path / 'out.html'
+    assert main(['report', str(link), '-o', str(html_path)]) == 0
+    assert capsys.readouterr().err == ''
+    assert stored_files(html_path) == [image_name(PNG)]
+
+
+@scenario(
+    t'`pytest-given report` warns about an image whose file is missing, and shows '
+    t'its label instead',
+    tags=['spec/image-attachments'],
+)
+def test_cli_report_warns_about_a_missing_image(tmp_path: Path, capsys) -> None:
+    with given(t'a saved {pg["Report"].l} moved without its image'):
+        json_path = _saved_report_with_image(tmp_path)
+        (tmp_path / 'shots' / 'page.png').unlink()
+    with when('it is rendered as HTML'):
+        html_path = tmp_path / 'out.html'
+        rc = main(['report', str(json_path), '-o', str(html_path)])
+    with then('the command succeeds, with a warning that names the file'):
+        assert rc == 0
+        error = capsys.readouterr().err
+        assert error.startswith('Warning: ')
+        assert (tmp_path / 'shots' / 'page.png').as_posix() in error
+    with then('the HTML has no image, but its label where the image would be'):
+        html = html_path.read_text(encoding='utf-8')
+        assert image_sources(html) == []
+        # The badge that opens the attachment holds the label too.
+        assert html.count('Screenshot') == 2
+
+
+@scenario(
+    t'`pytest-given report` refuses an image that does not match its recorded hash',
+    tags=['validation', 'spec/image-attachments'],
+)
+def test_cli_report_refuses_a_changed_image(tmp_path: Path, capsys) -> None:
+    with given(t'a saved {pg["Report"].l} whose image was replaced afterwards'):
+        json_path = _saved_report_with_image(tmp_path)
+        replaced = tmp_path / 'shots' / 'page.png'
+        replaced.write_bytes(PNG + b' and more')
+    with when('it is rendered as HTML'):
+        html_path = tmp_path / 'out.html'
+        rc = main(['report', str(json_path), '-o', str(html_path)])
+    with then('the command exits 2 and writes nothing'):
+        assert rc == 2
+        assert not html_path.exists()
+    with then('the error names the file, the recorded hash and the one found'):
+        error = capsys.readouterr().err
+        assert replaced.as_posix() in error
+        assert image_hash(PNG) in error
+        assert image_hash(PNG + b' and more') in error
+
+
+def test_cli_report_embeds_the_images(tmp_path: Path) -> None:
+    json_path = _saved_report_with_image(tmp_path)
+    html_path = tmp_path / 'out.html'
+    args = ['report', str(json_path), '-o', str(html_path), '--embed-attachments']
+    assert main(args) == 0
+    assert 'src="data:image/png;base64,' in html_path.read_text(encoding='utf-8')
+    assert not (tmp_path / 'out.html.attachments').exists()

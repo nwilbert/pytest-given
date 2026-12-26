@@ -7,7 +7,14 @@ from collections.abc import Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, replace
 from itertools import groupby, islice, takewhile
 
-from ..model import Attachment, AttachmentRef, ColumnId, StepAttachment
+from ..model import (
+    Attachment,
+    AttachmentPayload,
+    AttachmentRef,
+    ColumnId,
+    FileAttachment,
+    StepAttachment,
+)
 from .lcs import (
     Anchor,
     anchor_gaps,
@@ -126,7 +133,7 @@ def _paired(
     column_of: Mapping[ColumnId, ColumnId],
 ) -> AttachmentDelta:
     """A pointer's content is its column's cells, which the parameter table
-    compares, so a pointer carries no line diff."""
+    compares, so a pointer carries no line diff, and nor does an image."""
     if _unchanged(before, after, column_of):
         return AttachmentDelta(change='equal', before=before_index, after=after_index)
     if (
@@ -149,17 +156,24 @@ def _unchanged(
     column_of: Mapping[ColumnId, ColumnId],
 ) -> bool:
     match before, after:
-        case Attachment(), Attachment():
-            return (before.content_type, before.content) == (
-                after.content_type,
-                after.content,
-            )
         case AttachmentRef(), AttachmentRef():
             return (
                 before.content_type == after.content_type
                 and column_of.get(before.column_id) == after.column_id
             )
+        case ((Attachment() | FileAttachment()), (Attachment() | FileAttachment())):
+            return payload_identity(before) == payload_identity(after)
     return False
+
+
+def payload_identity(payload: AttachmentPayload) -> tuple[str, str]:
+    """What two payloads are the same by, on a step or in a cell. No type is
+    both text's and an image's, so a hash never compares with a text."""
+    match payload:
+        case Attachment():
+            return (payload.content_type, payload.content)
+        case FileAttachment():
+            return (payload.content_type, payload.sha256)
 
 
 def _common_length(before: Iterable[str], after: Iterable[str]) -> int:

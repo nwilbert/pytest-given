@@ -53,6 +53,31 @@
 - **then** the page shows only the «glossary», and no «scenario»
 - **then** the JSON «report» is unchanged
 
+## ✓ `pytest-given report` copies the images of a saved «report» beside the document it writes
+`tests/integration/test_cli.py::test_cli_report_copies_the_images` · spec/image-attachments
+
+- **given** a saved «report» that names its image `shots/page.png`
+- **when** it is rendered as HTML into another directory
+- **then** the command succeeds
+- **then** the image is in `page.html.attachments/`, named by its hash
+- **then** the HTML shows it from there
+
+## ✓ `pytest-given report` warns about an image whose file is missing, and shows its label instead
+`tests/integration/test_cli.py::test_cli_report_warns_about_a_missing_image` · spec/image-attachments
+
+- **given** a saved «report» moved without its image
+- **when** it is rendered as HTML
+- **then** the command succeeds, with a warning that names the file
+- **then** the HTML has no image, but its label where the image would be
+
+## ✓ `pytest-given report` refuses an image that does not match its recorded hash
+`tests/integration/test_cli.py::test_cli_report_refuses_a_changed_image` · validation, spec/image-attachments
+
+- **given** a saved «report» whose image was replaced afterwards
+- **when** it is rendered as HTML
+- **then** the command exits 2 and writes nothing
+- **then** the error names the file, the recorded hash and the one found
+
 ## ✓ The `citations` exit code says whether a «citation finding» remains, so CI can gate on it · 5 cases
 `tests/integration/test_cli_citations.py::test_the_citations_exit_code_says_whether_a_finding_remains` · spec/citations
 
@@ -251,6 +276,24 @@
 |---|---|
 | \[\] | Shop |
 | \['--title', 'Shop changes for v2'\] | Shop changes for v2 |
+
+## ✓ A replaced image marks its «scenario» changed, and the «delta report» shows both images
+`tests/integration/test_cli_delta.py::test_a_changed_image_is_shown_on_both_sides` · delta, spec/image-attachments
+
+- **given** two «reports» whose «scenario» attaches `page.png`, each beside its own version of that file
+- **when** `pytest-given delta` compares the two
+- **then** it exits 0
+- **then** the scenario changed in its attachments, with no line diff
+- **then** the delta JSON and HTML each keep both images in their own folder
+- **then** the HTML shows the before image, then the after image
+
+## ✓ An image that is the same in both «reports» leaves its «scenario» unchanged
+`tests/integration/test_cli_delta.py::test_the_same_image_leaves_its_scenario_unchanged` · delta, spec/image-attachments
+
+- **given** two «reports» whose screenshots are the same, byte for byte
+- **when** `pytest-given delta` compares the two
+- **then** it exits 0
+- **then** it lists no scenario, and stores no image
 
 ## ✓ `skills install` removes what no bundled file accounts for, the directories it empties included
 `tests/integration/test_cli_skills.py::test_install_prunes_directories_emptied_by_stale_file_removal`
@@ -3269,6 +3312,24 @@
 - **then** one stale narration is the only «citation finding»
 - **then** it names the first line that differs, written and expected
 
+## ✓ A «narrated citation» leaves images out, so a new screenshot makes none stale
+`tests/unit/citations/test_check.py::test_a_new_image_leaves_a_narrated_citation_current` · spec/narrated-citations, spec/image-attachments
+
+- **given** a «narrated citation» of a «scenario» with a screenshot
+    - 📎 document:
+        ```
+        <details markdown="1">
+        <summary>✅ <a href="https://example.org/report.html#scenario=t.py::test_pay">Pay by card</a></summary>
+
+        - **given** a card
+        - **then** it is paid
+
+        </details>
+        ```
+- **when** the document is checked after the screenshot changed
+- **then** it has no finding
+- **then** its body holds the steps alone
+
 ## ✓ A «narrated citation» of a tag or story is a «citation finding» `update` leaves · 2 cases
 `tests/unit/citations/test_check.py::test_a_narrated_tag_citation_is_a_finding_update_leaves` · spec/narrated-citations
 
@@ -4733,6 +4794,14 @@
 | 'a' | true |
 | 's' | false |
 | None | false |
+
+## ✓ Writing a «report» again removes the images it no longer names, and no other file
+`tests/unit/report/test_images.py::test_an_image_the_document_no_longer_names_is_removed` · spec/image-attachments
+
+- **given** an HTML «report» with an image in its folder
+- **given** a `notes.txt` someone put beside the image
+- **when** the «report» is written again with another image
+- **then** the folder holds the new image and `notes.txt`
 
 ## ✓ A passed «scenario» renders as a checked heading with «step» bullets
 `tests/unit/report/test_md_renderer.py::test_passed_scenario_heading_and_steps`

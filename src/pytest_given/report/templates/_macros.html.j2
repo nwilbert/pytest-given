@@ -65,6 +65,7 @@
     <svg class="svg-sprite" aria-hidden="true">
       <symbol id="icon-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></g></symbol>
       <symbol id="icon-json" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></g></symbol>
+      <symbol id="icon-image" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></g></symbol>
       <symbol id="icon-text" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></g></symbol>
       {%- if citations %}
       <symbol id="icon-citation" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18V6l5 5.5L12 6v12"/><path d="M18.5 6v12"/><path d="m14.5 14 4 4 4-4"/></g></symbol>
@@ -222,7 +223,7 @@
       a content type this template has not met reads as text, which is what
       an unrecognized payload is displayed as anyway. -#}
   {%- macro attachment_icon(content_type) -%}
-    {{- icon('json' if content_type == 'json' else 'text', 'attachment-badge-icon') -}}
+    {{- icon('json' if content_type == 'json' else 'image' if content_type.startswith('image/') else 'text', 'attachment-badge-icon') -}}
   {%- endmacro -%}
 
   {#- Badge plus the payload it expands, keyed on `cell_id`; a promoted
@@ -236,11 +237,46 @@
             @click="toggleAttachment('{{ cell_id }}')">{{ lead }}{{ attachment_icon(content_type) }}{{ label }}</button>
   {%- endmacro -%}
 
-  {%- macro expandable_attachment(cell_id, label, content, content_type, change=none, lead='') -%}
-    {{ attachment_badge(cell_id, label, content_type, change, lead) }}
+  {#- An attachment's payload. An SVG is an `<img>` too, never inlined, so no
+      script in it runs. An image whose file is missing shows as its label. -#}
+  {%- macro payload(att) -%}
+    {%- if att is file_attachment -%}
+    {%- set src = att | image_src -%}
+    <div class="attachment-content">{% if src is none %}{{ att.label }}{% else %}<button type="button" class="btn-reset attachment-image{% if att.content_type == 'image/svg+xml' %} attachment-image--svg{% endif %}" title="Enlarge" @click="openImage($event.currentTarget)"><img loading="lazy" src="{{ src }}" alt="{{ att.label }}"></button>{% endif %}</div>
+    {%- else -%}
+    <div class="attachment-content"><pre>{{ att.content }}</pre></div>
+    {%- endif -%}
+  {%- endmacro -%}
+
+  {#- The enlarged view of an attached image, one per page. It opens fitted to
+      the window; a click shows an image the fit shrinks at its full size,
+      where the stage scrolls, and the next click closes the view. The dialog element brings the focus
+      trap, Escape and the focus's way back. -#}
+  {%- macro image_viewer() -%}
+  <dialog class="image-viewer" x-ref="imageViewer" :aria-label="imageView.label"
+          @close="closedImage()" @resize.window="measureImage()">
+    <div class="image-viewer-bar">
+      <span class="image-viewer-label" x-text="imageView.label"></span>
+      <span class="image-viewer-size" x-show="imageView.width" x-text="imageView.width + ' × ' + imageView.height + ' px'"></span>
+      <button type="button" class="btn-reset image-viewer-btn" x-show="imageView.shrunk"
+              @click="toggleImageSize()" x-text="imageView.full ? 'Fit to window' : 'Full size'"></button>
+      <button type="button" class="btn-reset image-viewer-btn" @click="$refs.imageViewer.close()">Close</button>
+    </div>
+    <div class="image-viewer-stage" x-ref="imageStage" tabindex="0"
+         :class="{ 'image-viewer-stage--full': imageView.full }"
+         @click.self="$refs.imageViewer.close()">
+      <img x-ref="enlargedImage" alt="" @load="measureImage()"
+           :class="{ 'can-zoom': imageView.shrunk && !imageView.full }"
+           @click="clickedImage($event)">
+    </div>
+  </dialog>
+  {%- endmacro -%}
+
+  {%- macro expandable_attachment(cell_id, label, att, change=none, lead='') -%}
+    {{ attachment_badge(cell_id, label, att.content_type, change, lead) }}
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['{{ cell_id }}'] }">
       <div class="attachment-expand-inner">
-        {% if caller is defined %}{{ caller() }}{% else %}<div class="attachment-content"><pre>{{ content }}</pre></div>{% endif %}
+        {% if caller is defined %}{{ caller() }}{% else %}{{ payload(att) }}{% endif %}
       </div>
     </div>
   {%- endmacro -%}
@@ -301,7 +337,7 @@
     </div>
     {%- else -%}
     <div>
-      {{ expandable_attachment(step_id ~ '_att_' ~ loop.index0, att.label, att.content, att.content_type) }}
+      {{ expandable_attachment(step_id ~ '_att_' ~ loop.index0, att.label, att) }}
     </div>
     {%- endif -%}
     {%- endfor -%}
@@ -577,7 +613,7 @@
           {%- for col, val in parameters.cells(case) %}
           {% if col.kind == 'attachment' and val %}
           {% set cell_id = cell_prefix ~ loop.index0 %}
-          {% call attachment_panel_row(cell_id, col.name, table_width) %}<div class="attachment-content"><pre>{{ val.content }}</pre></div>{% endcall %}
+          {% call attachment_panel_row(cell_id, col.name, table_width) %}{{ payload(val) }}{% endcall %}
           {% endif %}
           {% endfor %}
   {%- endmacro -%}

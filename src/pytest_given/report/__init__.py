@@ -19,6 +19,7 @@ from .citation_index import (
 from .console import write_console_as_utf8
 from .delta import DeltaSinkConfig, emit_delta_sinks
 from .glyphs import CITATION_GLYPH, STATUS_GLYPH
+from .images import EMBED_ATTACHMENTS_HELP, image_directories
 from .link_text import html_link_text, link_text
 from .md_renderer import citation_body_md
 from .sinks import (
@@ -46,6 +47,7 @@ __all__ = [
     'DEFAULT_HTML_PATH',
     'DEFAULT_JSON_PATH',
     'DEFAULT_THEME',
+    'EMBED_ATTACHMENTS_HELP',
     'MD_SUFFIXES',
     'NO_SCENARIOS_SUMMARY',
     'SOURCE_LINK_HELP',
@@ -64,6 +66,7 @@ __all__ = [
     'emit_delta_sinks',
     'emit_sinks',
     'html_link_text',
+    'image_directories',
     'link_text',
     'refuse_writing_over_an_input',
     'report_fragment',

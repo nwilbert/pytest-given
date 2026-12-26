@@ -12,8 +12,25 @@ from pytest_given.model import Glossary, ReportData, report_to_dict
 from pytest_given.report import DEFAULT_DELTA_HTML_PATH, DEFAULT_DELTA_JSON_PATH
 from pytest_given.report.delta.html_renderer import delta_render_context
 from tests.git_repo import GitRepo
+from tests.image_files import (
+    OTHER,
+    PNG,
+    image_name,
+    image_sources,
+    stored_files,
+    written_image,
+)
+from tests.symlinks import symlink_or_skip
 from tests.ubiquitous_language import pg
-from tests.unit.delta.builders import meta, python_tools, report, scn, step, term
+from tests.unit.delta.builders import (
+    meta,
+    python_tools,
+    report,
+    scn,
+    step,
+    table,
+    term,
+)
 
 
 def _write_report(path: Path, data: ReportData) -> Path:
@@ -606,3 +623,209 @@ def test_an_empty_title_counts_as_none(
     after = ReportData(metadata=meta(title='Shop'), scenarios=[])
     assert main(['delta', *_write_pair(report(), after), '--title', '']) == 0
     assert delta_from_dict(_read_delta()).metadata.title is None
+
+
+def _write_with_image(folder: Path, data: bytes) -> str:
+    """A report in a folder of its own, whose image is `page.png` there."""
+    opened = step('given', 'a page')
+    opened.attachments = [written_image(folder, data)]
+    written = report(scn('t.py::test_page', 'A page', opened))
+    return _write_report(folder / 'report.json', written).as_posix()
+
+
+def _write_image_pair() -> list[str]:
+    """A before and an after report whose images differ."""
+    return [
+        _write_with_image(Path('before'), PNG),
+        _write_with_image(Path('after'), OTHER),
+    ]
+
+
+@scenario(
+    t'A replaced image marks its {pg["Scenario"].l} changed, and the '
+    t'{pg["Delta report"].l} shows both images',
+    tags=['delta', 'spec/image-attachments'],
+)
+def test_a_changed_image_is_shown_on_both_sides(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    with given(
+        t'two {pg["Report"].l.s} whose {pg["Scenario"].l} attaches `page.png`, each '
+        t'beside its own version of that file'
+    ):
+        before, after = _write_image_pair()
+    with when('`pytest-given delta` compares the two'):
+        rc = main(['delta', before, after])
+    with then('it exits 0'):
+        assert rc == 0
+    with then('the scenario changed in its attachments, with no line diff'):
+        [changed] = _read_delta()['scenarios']
+        assert changed['changed_in'] == ['attachments']
+        [attachment] = changed['steps'][0]['attachments']
+        assert (attachment['change'], attachment['lines']) == ('modified', [])
+    with then('the delta JSON and HTML each keep both images in their own folder'):
+        both = sorted([image_name(PNG), image_name(OTHER)])
+        assert stored_files(DEFAULT_DELTA_JSON_PATH) == both
+        assert stored_files(DEFAULT_DELTA_HTML_PATH) == both
+    with then('the HTML shows the before image, then the after image'):
+        assert image_sources(DEFAULT_DELTA_HTML_PATH) == [
+            f'delta.html.attachments/{image_name(PNG)}',
+            f'delta.html.attachments/{image_name(OTHER)}',
+        ]
+
+
+@scenario(
+    t'An image that is the same in both {pg["Report"].l.s} leaves its '
+    t'{pg["Scenario"].l} unchanged',
+    tags=['delta', 'spec/image-attachments'],
+)
+def test_the_same_image_leaves_its_scenario_unchanged(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    with given(t'two {pg["Report"].l.s} whose screenshots are the same, byte for byte'):
+        before = _write_with_image(Path('before'), PNG)
+        after = _write_with_image(Path('after'), PNG)
+    with when('`pytest-given delta` compares the two'):
+        rc = main(['delta', before, after])
+    with then('it exits 0'):
+        assert rc == 0
+    with then('it lists no scenario, and stores no image'):
+        assert _read_delta()['scenarios'] == []
+        assert not Path('given-report/delta.html.attachments').exists()
+        assert not Path('given-report/delta.json.attachments').exists()
+
+
+def test_a_rerendered_delta_takes_its_images_along(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    inputs = _write_image_pair()
+    assert main(['delta', *inputs, '--json', 'kept/d.json']) == 0
+    assert main(['delta', 'kept/d.json', '--html', 'site/d.html']) == 0
+    assert stored_files(Path('site/d.html')) == sorted(
+        [image_name(PNG), image_name(OTHER)]
+    )
+
+
+def test_an_embedding_delta_is_one_file(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    inputs = _write_image_pair()
+    assert main(['delta', *inputs, '--embed-attachments']) == 0
+    sources = image_sources(DEFAULT_DELTA_HTML_PATH)
+    assert len(sources) == 2
+    assert all(source.startswith('data:image/png;base64,') for source in sources)
+    assert not Path('given-report/delta.html.attachments').exists()
+    assert len(stored_files(DEFAULT_DELTA_JSON_PATH)) == 2
+
+
+def test_symlinked_reports_find_their_images(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    links = [Path('old.json'), Path('new.json')]
+    for link, written in zip(links, _write_image_pair(), strict=True):
+        symlink_or_skip(link, Path(written).absolute())
+    assert main(['delta', *map(str, links)]) == 0
+    assert capsys.readouterr().err == ''
+    assert stored_files(DEFAULT_DELTA_HTML_PATH) == sorted(
+        [image_name(PNG), image_name(OTHER)]
+    )
+
+
+def test_a_missing_image_warns_and_still_compares(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    before, after = _write_image_pair()
+    Path('before/page.png').unlink()
+    assert main(['delta', before, after]) == 0
+    assert 'Warning: before/page.png is missing' in capsys.readouterr().err
+    [changed] = _read_delta()['scenarios']
+    assert changed['changed_in'] == ['attachments']
+    assert image_sources(DEFAULT_DELTA_HTML_PATH) == [
+        f'delta.html.attachments/{image_name(OTHER)}'
+    ]
+
+
+def test_a_rebuilt_delta_keeps_its_copy_of_an_image_an_input_lost(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    before, after = _write_image_pair()
+    assert main(['delta', before, after]) == 0
+    Path('before/page.png').unlink()
+    assert main(['delta', before, after]) == 0
+    assert capsys.readouterr().err == ''
+    both = sorted([image_name(PNG), image_name(OTHER)])
+    assert stored_files(DEFAULT_DELTA_JSON_PATH) == both
+    assert stored_files(DEFAULT_DELTA_HTML_PATH) == both
+
+
+@pytest.mark.parametrize('damaged', [False, True], ids=['embedded', 'refused'])
+def test_a_delta_never_removes_an_inputs_own_images(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, damaged: bool
+) -> None:
+    """The before report's recorder keeps its images where the delta's go."""
+    monkeypatch.chdir(tmp_path)
+    shot = written_image(Path(), PNG, f'delta.html.attachments/{image_name(PNG)}')
+    if damaged:
+        Path(shot.path).write_bytes(OTHER)
+    opened = step('given', 'a page')
+    opened.attachments = [shot]
+    pair = _write_pair(report(scn('t.py::test_page', 'A page', opened)), report())
+    args = ['delta', *pair, '--html', 'delta.html', '--embed-attachments']
+    assert main(args) == (2 if damaged else 0)
+    assert stored_files(Path('delta.html')) == [image_name(PNG)]
+
+
+def test_an_image_one_side_still_has_stands_in_for_the_other(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture
+) -> None:
+    """A changed scenario whose unchanged image the before side lost."""
+    monkeypatch.chdir(tmp_path)
+    before = _write_with_image(Path('before'), PNG)
+    after = _write_with_image(Path('after'), PNG)
+    renamed = Path(after).read_text(encoding='utf-8').replace('A page', 'The page')
+    Path(after).write_text(renamed, encoding='utf-8')
+    Path('before/page.png').unlink()
+    assert main(['delta', before, after]) == 0
+    assert capsys.readouterr().err == ''
+    assert len(image_sources(DEFAULT_DELTA_HTML_PATH)) == 2
+
+
+@pytest.mark.parametrize('side', ['before', 'after'])
+def test_a_changed_file_on_either_side_exits_2(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture,
+    side: str,
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    inputs = _write_image_pair()
+    Path(side, 'page.png').write_bytes(b'overwritten')
+    assert main(['delta', *inputs]) == 2
+    assert f'{side}/page.png is not the image' in capsys.readouterr().err
+    assert not DEFAULT_DELTA_JSON_PATH.exists()
+    assert not Path('given-report/delta.json.attachments').exists()
+
+
+@pytest.mark.parametrize('gained', [True, False], ids=['gained', 'lost'])
+def test_an_image_cell_facing_an_empty_one_shows_the_image_once(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, gained: bool
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    shot = written_image(Path(), PNG)
+
+    def side(cell: object) -> ReportData:
+        cells = table([('n', 'param'), ('shot', 'attachment')], ('1', ['1', cell]))
+        return report(scn('t.py::test_page', 'A page', parameters=cells))
+
+    before, after = (None, shot) if gained else (shot, None)
+    assert main(['delta', *_write_pair(side(before), side(after))]) == 0
+    assert image_sources(DEFAULT_DELTA_HTML_PATH) == [
+        f'delta.html.attachments/{image_name(PNG)}'
+    ]

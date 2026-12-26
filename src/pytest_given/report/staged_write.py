@@ -25,7 +25,7 @@ def write_all_or_none(
         for path, text in files:
             target = path.resolve()
             target.parent.mkdir(parents=True, exist_ok=True)
-            temporary = target.with_name(f'.{target.name}.{os.getpid()}.tmp')
+            temporary = temporary_beside(target)
             temporary.write_text(text, encoding='utf-8', newline=newline)
             if target.exists():
                 shutil.copymode(target, temporary)
@@ -39,3 +39,9 @@ def write_all_or_none(
         for temporary, _target in staged[replaced:]:
             temporary.unlink(missing_ok=True)
         raise
+
+
+def temporary_beside(target: Path) -> Path:
+    """Where to write what is then renamed to `target`: in the same directory,
+    since a rename cannot cross file systems."""
+    return target.with_name(f'.{target.name}.{os.getpid()}.tmp')

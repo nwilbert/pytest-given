@@ -84,7 +84,14 @@
           "type": "string"
         },
         "content_type": {
-          "$ref": "#/$defs/ContentType"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ContentType"
+            },
+            {
+              "$ref": "#/$defs/ImageType"
+            }
+          ]
         },
         "column_id": {
           "description": "The parameter column whose cells hold the content, which varies by case.",
@@ -216,6 +223,9 @@
         },
         {
           "$ref": "#/$defs/Attachment"
+        },
+        {
+          "$ref": "#/$defs/FileAttachment"
         }
       ]
     },
@@ -544,6 +554,37 @@
       ],
       "type": "object"
     },
+    "FileAttachment": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "content_type": {
+          "$ref": "#/$defs/ImageType"
+        },
+        "path": {
+          "description": "The file, relative to the document's directory, with `/` between segments and not percent-encoded.",
+          "minLength": 1,
+          "not": {
+            "pattern": "^/|^[A-Za-z]:|\\\\|(?:^|/)\\.\\.(?:/|$)"
+          },
+          "type": "string"
+        },
+        "sha256": {
+          "description": "The file's SHA-256: what tells a changed image from an unchanged one.",
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "content_type",
+        "path",
+        "sha256"
+      ],
+      "type": "object"
+    },
     "Glossary": {
       "additionalProperties": false,
       "properties": {
@@ -687,6 +728,16 @@
         "after"
       ],
       "type": "object"
+    },
+    "ImageType": {
+      "enum": [
+        "image/png",
+        "image/jpeg",
+        "image/gif",
+        "image/webp",
+        "image/svg+xml"
+      ],
+      "type": "string"
     },
     "LineChange": {
       "enum": [
@@ -1436,6 +1487,9 @@
       "anyOf": [
         {
           "$ref": "#/$defs/Attachment"
+        },
+        {
+          "$ref": "#/$defs/FileAttachment"
         },
         {
           "$ref": "#/$defs/AttachmentRef"

@@ -1,7 +1,9 @@
-"""A step's position in a recorded tree, and the one depth-first walk that
-produces it. Never serialized, which is why it is not in `schema.py`."""
+"""A step's position in a recorded tree, the one depth-first walk that produces
+it, and that walk's rewriting counterpart. Never serialized, which is why it is
+not in `schema.py`."""
 
-from collections.abc import Iterator, Sequence
+from collections.abc import Callable, Iterator, Sequence
+from dataclasses import replace
 from typing import Annotated
 
 from annotated_types import Ge, MinLen
@@ -30,6 +32,18 @@ def walk_steps[T: Step](steps: Sequence[T]) -> Iterator[tuple[StepPath, T]]:
 
 def iter_steps[T: Step](steps: Sequence[T]) -> Iterator[T]:
     return (step for _path, step in walk_steps(steps))
+
+
+def map_steps[T: Step](steps: Sequence[T], change: Callable[[T], T]) -> list[T]:
+    """The tree with `change` applied to every step, which leaves the children
+    to this walk."""
+
+    def mapped(step: T) -> T:
+        return replace(
+            change(step), children=[mapped(child) for child in step.children]
+        )
+
+    return [mapped(step) for step in steps]
 
 
 def iter_narrations[S: Step](scenario: Scenario[S]) -> Iterator[Narration]:

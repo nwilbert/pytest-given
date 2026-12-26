@@ -15,6 +15,7 @@ from ..model import (
     AttachmentRef,
     CellValue,
     ColumnId,
+    FileAttachment,
     NarrationPlaceholder,
     ParameterColumn,
     Scenario,
@@ -128,7 +129,9 @@ def value_cell(
     `data-subst` only where the cell has something to substitute: a case that
     recorded no value is blank, and substituting that blank would erase the
     step's {token} instead of replacing it."""
-    assert not isinstance(value, Attachment), 'an attachment cell has its own'
+    assert not isinstance(value, Attachment | FileAttachment), (
+        'an attachment cell has its own'
+    )
     column_id = escape(column.id)
     substitutes = value is not None
     repr_class = 'class="param-repr" ' if shows_repr else ''

@@ -1094,7 +1094,7 @@ span.param-highlight {
   margin-top: 0;
 }
 @media (prefers-reduced-motion: reduce) {
-  .attachment-expand { transition: none; }
+  .attachment-expand, .attachment-image { transition: none; }
 }
 .attachment-content {
   background: var(--bg-page);
@@ -1107,6 +1107,73 @@ span.param-highlight {
   color: var(--text-secondary);
   margin-top: var(--space-xs);
 }
+
+
+.attachment-image { display: block; max-width: 100%; cursor: zoom-in; transition: visibility 200ms; }
+.attachment-expand:not(.expanded) .attachment-image { visibility: hidden; }
+.attachment-image img { display: block; max-width: 100%; height: auto; }
+
+
+
+.attachment-image--svg { width: 100%; }
+.attachment-image--svg img { max-height: 80vh; }
+
+
+.attachment-panel .attachment-image--svg { min-width: 18rem; }
+
+
+
+.image-viewer {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: none;
+  background: var(--bg-page);
+  color: var(--text-primary);
+}
+.image-viewer[open] { display: flex; flex-direction: column; }
+.image-viewer-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-surface);
+}
+.image-viewer-label {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.image-viewer-size { color: var(--text-muted); font-size: var(--font-size-sm); white-space: nowrap; margin-right: auto; }
+.image-viewer-btn {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 4px 12px;
+  white-space: nowrap;
+}
+.image-viewer-btn:hover { background: var(--bg-hover); }
+
+
+.image-viewer-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  padding: var(--space-md);
+  overflow: hidden;
+  outline: none;
+}
+.image-viewer-stage--full { overflow: auto; }
+.image-viewer-stage img { margin: auto; max-width: 100%; max-height: 100%; flex-shrink: 0; cursor: zoom-out; }
+.image-viewer-stage img.can-zoom { cursor: zoom-in; }
+.image-viewer-stage--full img { max-width: none; max-height: none; }
 
 
 .dot-passed { color: var(--color-passed); }
@@ -1948,6 +2015,7 @@ span.param-highlight {
 <div class="main"><svg class="svg-sprite" aria-hidden="true">
       <symbol id="icon-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></g></symbol>
       <symbol id="icon-json" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></g></symbol>
+      <symbol id="icon-image" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></g></symbol>
       <symbol id="icon-text" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></g></symbol>
       <symbol id="icon-citation" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18V6l5 5.5L12 6v12"/><path d="M18.5 6v12"/><path d="m14.5 14 4 4 4-4"/></g></symbol>
       <symbol id="icon-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="13" height="13" x="9" y="9" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></g></symbol>
@@ -1970,11 +2038,11 @@ span.param-highlight {
     </nav>
     
     <div class="topbar-meta"><span class="run-trigger" tabindex="0" aria-describedby="run-tip">
-        <time datetime="2026-12-12T14:27:16.411889+00:00" data-local-time>2026-12-12 14:27 UTC</time><span class="run-tip" id="run-tip" role="tooltip">
+        <time datetime="2026-12-26T09:49:26.038233+00:00" data-local-time>2026-12-26 09:49 UTC</time><span class="run-tip" id="run-tip" role="tooltip">
       <span class="run-tip-row"> <span>Project</span> <span>pytest-given</span></span>
-      <span class="run-tip-row"> <span>Commit</span> <span class="run-tip-code">946f6d5079af4f845cf3bebd9b64ee8a988e340c</span></span>
-      <span class="run-tip-row"> <span>Ran</span> <span><time datetime="2026-12-12T14:27:16.411889+00:00" data-local-time="zoned">2026-12-12 14:27 UTC</time></span></span><span class="run-tip-rule"></span>
-      <span class="run-tip-row"> <span>Language</span> <span>Python 3.15.2</span></span>
+      <span class="run-tip-row"> <span>Commit</span> <span class="run-tip-code">6d30ccf8abb3003856ac9783b7e48a2b04bea312</span></span>
+      <span class="run-tip-row"> <span>Ran</span> <span><time datetime="2026-12-26T09:49:26.038233+00:00" data-local-time="zoned">2026-12-26 09:49 UTC</time></span></span><span class="run-tip-rule"></span>
+      <span class="run-tip-row"> <span>Language</span> <span>Python 3.14.11</span></span>
       <span class="run-tip-row"> <span>Runner</span> <span>pytest 9.2.0</span></span>
       <span class="run-tip-row"> <span>Recorder</span> <span>pytest-given 0.7.2</span></span><span class="run-tip-rule"></span>
       <span class="run-tip-row"> <span>Published</span> <span>https://nwilbert.github.io/pytest-given/dev/examples/table-glossary.html</span></span></span></span>
@@ -2133,7 +2201,7 @@ span.param-highlight {
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/946f6d5079af4f845cf3bebd9b64ee8a988e340c/examples/table-glossary/test_table_glossary.py#L62">examples/table-glossary/test_table_glossary.py:62</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/6d30ccf8abb3003856ac9783b7e48a2b04bea312/examples/table-glossary/test_table_glossary.py#L62">examples/table-glossary/test_table_glossary.py:62</a></div>
       
     </div>
     </div>
@@ -2176,7 +2244,7 @@ span.param-highlight {
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/946f6d5079af4f845cf3bebd9b64ee8a988e340c/examples/table-glossary/test_table_glossary.py#L79">examples/table-glossary/test_table_glossary.py:79</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/6d30ccf8abb3003856ac9783b7e48a2b04bea312/examples/table-glossary/test_table_glossary.py#L79">examples/table-glossary/test_table_glossary.py:79</a></div>
       
     </div>
     </div>
@@ -2353,7 +2421,7 @@ span.param-highlight {
           </div>
         </div>
         
-        <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/946f6d5079af4f845cf3bebd9b64ee8a988e340c/examples/table-glossary/test_table_glossary.py#L44">examples/table-glossary/test_table_glossary.py:44</a></div>
+        <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/6d30ccf8abb3003856ac9783b7e48a2b04bea312/examples/table-glossary/test_table_glossary.py#L44">examples/table-glossary/test_table_glossary.py:44</a></div>
         
       </div>
       
@@ -2511,7 +2579,7 @@ span.param-highlight {
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/946f6d5079af4f845cf3bebd9b64ee8a988e340c/examples/table-glossary/GLOSSARY.md#L7">examples/table-glossary/GLOSSARY.md:7</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/6d30ccf8abb3003856ac9783b7e48a2b04bea312/examples/table-glossary/GLOSSARY.md#L7">examples/table-glossary/GLOSSARY.md:7</a></div>
                 
               </div>
             </div>
@@ -2580,7 +2648,7 @@ span.param-highlight {
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/946f6d5079af4f845cf3bebd9b64ee8a988e340c/examples/table-glossary/GLOSSARY.md#L8">examples/table-glossary/GLOSSARY.md:8</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/6d30ccf8abb3003856ac9783b7e48a2b04bea312/examples/table-glossary/GLOSSARY.md#L8">examples/table-glossary/GLOSSARY.md:8</a></div>
                 
               </div>
             </div>
@@ -2640,7 +2708,7 @@ span.param-highlight {
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/946f6d5079af4f845cf3bebd9b64ee8a988e340c/examples/table-glossary/GLOSSARY.md#L10">examples/table-glossary/GLOSSARY.md:10</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/6d30ccf8abb3003856ac9783b7e48a2b04bea312/examples/table-glossary/GLOSSARY.md#L10">examples/table-glossary/GLOSSARY.md:10</a></div>
                 
               </div>
             </div>
@@ -2709,7 +2777,7 @@ span.param-highlight {
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/946f6d5079af4f845cf3bebd9b64ee8a988e340c/examples/table-glossary/GLOSSARY.md#L9">examples/table-glossary/GLOSSARY.md:9</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/6d30ccf8abb3003856ac9783b7e48a2b04bea312/examples/table-glossary/GLOSSARY.md#L9">examples/table-glossary/GLOSSARY.md:9</a></div>
                 
               </div>
             </div>
@@ -2776,7 +2844,7 @@ span.param-highlight {
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/946f6d5079af4f845cf3bebd9b64ee8a988e340c/examples/table-glossary/GLOSSARY.md#L11">examples/table-glossary/GLOSSARY.md:11</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/6d30ccf8abb3003856ac9783b7e48a2b04bea312/examples/table-glossary/GLOSSARY.md#L11">examples/table-glossary/GLOSSARY.md:11</a></div>
                 
               </div>
             </div>
@@ -2819,7 +2887,7 @@ span.param-highlight {
                 <div class="refs-line refs-scenarios refs-none">No scenario uses this term.</div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/946f6d5079af4f845cf3bebd9b64ee8a988e340c/examples/table-glossary/GLOSSARY.md#L12">examples/table-glossary/GLOSSARY.md:12</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/6d30ccf8abb3003856ac9783b7e48a2b04bea312/examples/table-glossary/GLOSSARY.md#L12">examples/table-glossary/GLOSSARY.md:12</a></div>
                 
               </div>
             </div>
@@ -2841,6 +2909,24 @@ span.param-highlight {
   </div>
 
 </div>
+
+<dialog class="image-viewer" x-ref="imageViewer" :aria-label="imageView.label"
+          @close="closedImage()" @resize.window="measureImage()">
+    <div class="image-viewer-bar">
+      <span class="image-viewer-label" x-text="imageView.label"></span>
+      <span class="image-viewer-size" x-show="imageView.width" x-text="imageView.width + ' × ' + imageView.height + ' px'"></span>
+      <button type="button" class="btn-reset image-viewer-btn" x-show="imageView.shrunk"
+              @click="toggleImageSize()" x-text="imageView.full ? 'Fit to window' : 'Full size'"></button>
+      <button type="button" class="btn-reset image-viewer-btn" @click="$refs.imageViewer.close()">Close</button>
+    </div>
+    <div class="image-viewer-stage" x-ref="imageStage" tabindex="0"
+         :class="{ 'image-viewer-stage--full': imageView.full }"
+         @click.self="$refs.imageViewer.close()">
+      <img x-ref="enlargedImage" alt="" @load="measureImage()"
+           :class="{ 'can-zoom': imageView.shrunk && !imageView.full }"
+           @click="clickedImage($event)">
+    </div>
+  </dialog>
 
 <div id="term-tip" role="tooltip" hidden>
   <span class="term-tip-head"><span class="term-tip-name"></span><span class="term-tip-change" hidden></span></span>
@@ -3182,6 +3268,9 @@ function reportApp() {
     expandedGroups: {},
     expandedSteps: {},
     expandedAttachments: {},
+
+
+    imageView: { label: '', width: 0, height: 0, shrunk: false, full: false },
     expandedScenarios: {},
     expandedTags: {},
     tagFilters: [],
@@ -3756,6 +3845,53 @@ function reportApp() {
     toggleAttachment(key) {
       if (this.expandedAttachments[key]) delete this.expandedAttachments[key];
       else this.expandedAttachments[key] = true;
+    },
+    openImage(button) {
+      const { src, alt } = button.querySelector('img');
+      this.imageView = { label: alt, width: 0, height: 0, shrunk: false, full: false };
+      this.$refs.enlargedImage.src = src;
+      this.$refs.imageViewer.showModal();
+      this.$refs.imageStage.focus();
+      this.measureImage();
+    },
+    closedImage() {
+      this.imageView.full = false;
+      this.$refs.enlargedImage.removeAttribute('src');
+    },
+
+
+    measureImage() {
+      const image = this.$refs.enlargedImage;
+      if (!this.$refs.imageViewer.open || this.imageView.full || !image.naturalWidth) return;
+      this.imageView.width = image.naturalWidth;
+      this.imageView.height = image.naturalHeight;
+      this.imageView.shrunk = image.clientWidth < image.naturalWidth;
+    },
+
+
+    clickedImage(event) {
+      if (this.imageView.shrunk && !this.imageView.full) this.toggleImageSize(event);
+      else this.$refs.imageViewer.close();
+    },
+
+
+    toggleImageSize(event) {
+      const view = this.imageView;
+      const image = this.$refs.enlargedImage;
+      const stage = this.$refs.imageStage;
+      const x = event ? event.offsetX / image.clientWidth : 0.5;
+      const y = event ? event.offsetY / image.clientHeight : 0.5;
+      view.full = !view.full;
+      this.$nextTick(() => {
+        if (view.full) {
+          stage.scrollTo(
+            image.offsetLeft + x * image.clientWidth - stage.clientWidth / 2,
+            image.offsetTop + y * image.clientHeight - stage.clientHeight / 2,
+          );
+        } else {
+          this.measureImage();
+        }
+      });
     },
 
 
