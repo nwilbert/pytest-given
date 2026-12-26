@@ -1,7 +1,7 @@
 name: Release
 
 # Manual dispatch. The version comes from `pyproject.toml`, so the release flow
-# is: bump the version + add a CHANGELOG section in a PR, merge, dispatch with
+# is: land the version bump and its CHANGELOG section on main, dispatch with
 # `testpypi`, install and eyeball the result, then dispatch with `pypi`.
 on:
   workflow_dispatch:
