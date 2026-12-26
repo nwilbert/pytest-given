@@ -1347,8 +1347,16 @@
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
 <p>All notable changes to this project are documented here. The format is based on <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>, and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
 <h2 id="unreleased"><a href="https://github.com/nwilbert/pytest-given/compare/v0.7.2...HEAD">Unreleased</a><a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>attach</code> takes an image, as <code>bytes</code>, an <code>io.BytesIO</code>, a <code>pathlib.Path</code> or an SVG with <code>content_type='image/svg+xml'</code>: the HTML report shows it and enlarges it on a click, the Markdown report links it, and a delta marks it changed when its bytes differ.</li>
+<li><code>--given-embed-attachments</code>, and <code>--embed-attachments</code> on <code>pytest-given report</code> and <code>pytest-given delta</code>, put every image into the HTML, for a page that travels as one file.</li>
+</ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
+<li>The HTML and delta reports show a chevron on an attachment's badge, pointing down while the attachment is open.</li>
+<li>A report path whose file name holds a backslash or starts like a Windows drive (<code>a:b.json</code>) is refused.</li>
+<li><strong>Breaking.</strong> <code>attach</code> reads <code>bytes</code>, <code>bytearray</code>, <code>memoryview</code>, an <code>io.BytesIO</code> and a <code>pathlib.Path</code> as an image instead of storing their text: pass <code>attach(label, str(content))</code> to keep the old text.</li>
 <li><strong>Breaking.</strong> A bare <code>--given-json</code> writes <code>given-report/report.json</code> and <code>pytest-given delta</code> writes <code>given-report/delta.json</code>, instead of <code>report-data.json</code> and <code>delta-data.json</code>, and the CLI reads <code>given-report/report.json</code> by default: update scripts that name the old paths, and delete the old files, which no run updates anymore.</li>
 </ul>
 <h2 id="072-2026-12-12"><a href="https://github.com/nwilbert/pytest-given/compare/v0.7.1...v0.7.2">0.7.2</a> - 2026-12-12<a class="headerlink" href="#072-2026-12-12" title="Permanent link">&para;</a></h2>
@@ -1376,7 +1384,7 @@
 </ul>
 <h2 id="070-2026-11-29"><a href="https://github.com/nwilbert/pytest-given/compare/v0.6.0...v0.7.0">0.7.0</a> - 2026-11-29<a class="headerlink" href="#070-2026-11-29" title="Permanent link">&para;</a></h2>
 <p>The <a href="https://nwilbert.github.io/pytest-given/latest/deltas/0.7.0.html">self-report delta</a> lists the scenarios and glossary terms this release added, removed or changed.</p>
-<h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
+<h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>pytest-given delta BEFORE.json AFTER.json</code> writes a delta report — the added, removed and changed scenarios and glossary terms between two JSON reports — with a <code>given-renames.toml</code> rename log for renamed tests and terms.</li>
 <li>The <code>pytest-given-delta</code> agent skill: building a delta between two commits or for a pull request, reading it, and recording renames in <code>given-renames.toml</code>.</li>
@@ -1411,7 +1419,7 @@
 </ul>
 <h2 id="060-2026-11-21"><a href="https://github.com/nwilbert/pytest-given/compare/v0.5.2...v0.6.0">0.6.0</a> - 2026-11-21<a class="headerlink" href="#060-2026-11-21" title="Permanent link">&para;</a></h2>
 <p>The <a href="https://nwilbert.github.io/pytest-given/latest/deltas/0.6.0.html">self-report delta</a> lists the scenarios and glossary terms this release added, removed or changed.</p>
-<h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
+<h3 id="added_2">Added<a class="headerlink" href="#added_2" title="Permanent link">&para;</a></h3>
 <ul>
 <li>A format spec <code>{flag:true phrase|false phrase}</code> words a Boolean in a step while the parameter table keeps the Boolean.</li>
 <li>Glossary sections: <code>Glossary.section(name)</code> and a Markdown glossary's headings group terms, and the Glossary tab groups and filters by them.</li>
@@ -1454,7 +1462,7 @@
 <li>An HTML report Glossary entry now says when no scenario uses its term, so one without stories or forms no longer opens to an empty panel.</li>
 </ul>
 <h2 id="051-2026-10-24"><a href="https://github.com/nwilbert/pytest-given/compare/v0.5.0...v0.5.1">0.5.1</a> - 2026-10-24<a class="headerlink" href="#051-2026-10-24" title="Permanent link">&para;</a></h2>
-<h3 id="added_2">Added<a class="headerlink" href="#added_2" title="Permanent link">&para;</a></h3>
+<h3 id="added_3">Added<a class="headerlink" href="#added_3" title="Permanent link">&para;</a></h3>
 <ul>
 <li>The documentation site has new <a href="https://nwilbert.github.io/pytest-given/0.5/bdd/">BDD</a>, <a href="https://nwilbert.github.io/pytest-given/0.5/html-report/">HTML report</a> and <a href="https://nwilbert.github.io/pytest-given/0.5/markdown-report/">Markdown report</a> pages.</li>
 <li><code>pytest-given citations check</code> / <code>update</code> and <code>pytest-given report</code> read <code>given-report/report-data.json</code>, where a bare <code>--given-json</code> writes it, when no JSON report is passed.</li>
@@ -1485,7 +1493,7 @@
 <li><code>pytest-given skills install</code> now removes directories no bundled file lives in, and <code>--check</code> reports them as drift.</li>
 </ul>
 <h2 id="050-2026-10-18"><a href="https://github.com/nwilbert/pytest-given/compare/v0.4.1...v0.5.0">0.5.0</a> - 2026-10-18<a class="headerlink" href="#050-2026-10-18" title="Permanent link">&para;</a></h2>
-<h3 id="added_3">Added<a class="headerlink" href="#added_3" title="Permanent link">&para;</a></h3>
+<h3 id="added_4">Added<a class="headerlink" href="#added_4" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Markdown documents, such as design specs, can <a href="https://nwilbert.github.io/pytest-given/0.5/guide/citations/">cite</a> scenarios, tags and stories as links into the published HTML report: <code>--given-report-url</code> or the <code>given_report_url</code> setting sets the report's URL and gives it buttons that copy a citation, <code>pytest-given citations check</code> and <code>pytest-given citations update</code> keep a document's citations in line with a JSON report, a scenario's narration in a <code>&lt;details markdown="1"&gt;</code> block included, <code>citations check --list</code> prints every report link with its findings, narrowed by <code>--covering</code> to the links that <a href="https://nwilbert.github.io/pytest-given/0.5/guide/citations/#finding-the-citations-of-a-scenario">cite a scenario</a>, and the bundled <code>pytest-given-citing</code> skill writes citations and repairs the ones <code>citations update</code> cannot.</li>
 <li>When a link into the HTML report points at a scenario, tag or other filter the report no longer has, the report warns that the link is out of date, names what is missing, and ignores it.</li>
@@ -1528,7 +1536,7 @@
 <li>The HTML report's phase hover outline in a parameter table now follows an attachment payload opened or closed under the pointer.</li>
 </ul>
 <h2 id="040-2026-10-04"><a href="https://github.com/nwilbert/pytest-given/compare/v0.3.0...v0.4.0">0.4.0</a> - 2026-10-04<a class="headerlink" href="#040-2026-10-04" title="Permanent link">&para;</a></h2>
-<h3 id="added_4">Added<a class="headerlink" href="#added_4" title="Permanent link">&para;</a></h3>
+<h3 id="added_5">Added<a class="headerlink" href="#added_5" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Python 3.15 is supported.</li>
 <li>Hovering a phase in the HTML report's narration, or a column of its parameter table, highlights that phase in both.</li>
@@ -1563,7 +1571,7 @@
 <li>A parametrized scenario shows a skip reason only when every case was skipped, no longer its first case's reason beside cases that ran.</li>
 </ul>
 <h2 id="030-2026-09-27"><a href="https://github.com/nwilbert/pytest-given/compare/v0.2.0...v0.3.0">0.3.0</a> - 2026-09-27<a class="headerlink" href="#030-2026-09-27" title="Permanent link">&para;</a></h2>
-<h3 id="added_5">Added<a class="headerlink" href="#added_5" title="Permanent link">&para;</a></h3>
+<h3 id="added_6">Added<a class="headerlink" href="#added_6" title="Permanent link">&para;</a></h3>
 <ul>
 <li>A documentation site at <a href="https://nwilbert.github.io/pytest-given/">https://nwilbert.github.io/pytest-given/</a> has a user guide, configuration and CLI reference, and the example reports. The bundled skills link to it, and the CLI help names the page on source-link templates.</li>
 <li>The HTML report has a dark theme, with a Light / Dark / System control in its header that each browser remembers.</li>
@@ -1607,7 +1615,7 @@
 <li>A pin on a <code>@given</code> fixture scoped wider than <code>function</code> now counts in every scenario the fixture reaches, even when a test without <code>@scenario</code> set it up first. The run used to fail with a bare <code>AssertionError</code>.</li>
 </ul>
 <h2 id="020-2026-09-04"><a href="https://github.com/nwilbert/pytest-given/compare/v0.1.0...v0.2.0">0.2.0</a> - 2026-09-04<a class="headerlink" href="#020-2026-09-04" title="Permanent link">&para;</a></h2>
-<h3 id="added_6">Added<a class="headerlink" href="#added_6" title="Permanent link">&para;</a></h3>
+<h3 id="added_7">Added<a class="headerlink" href="#added_7" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>pytest_given.PytestGivenWarning</code> is a top-level export, and a step or
   <code>attach()</code> recorded in a test without <code>@scenario</code> now warns with it instead of
@@ -1885,7 +1893,7 @@
 </ul>
 <h2 id="010-2026-08-08"><a href="https://github.com/nwilbert/pytest-given/releases/tag/v0.1.0">0.1.0</a> - 2026-08-08<a class="headerlink" href="#010-2026-08-08" title="Permanent link">&para;</a></h2>
 <p>First public release.</p>
-<h3 id="added_7">Added<a class="headerlink" href="#added_7" title="Permanent link">&para;</a></h3>
+<h3 id="added_8">Added<a class="headerlink" href="#added_8" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>@scenario</code> decorator plus <code>given</code> / <code>when</code> / <code>then</code> step blocks, usable as
   both context managers and decorators, including on fixtures.</li>

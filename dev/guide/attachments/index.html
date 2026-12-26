@@ -619,6 +619,23 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Attachments
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="././" class="md-nav__link md-nav__link--active">
         
   
@@ -634,6 +651,37 @@
   
 
       </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#images" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Images
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -1172,14 +1220,34 @@
 
 
 <h1 id="attachments">Attachments<a class="headerlink" href="#attachments" title="Permanent link">&para;</a></h1>
-<p><code>attach(label, content)</code></p>
-<p>Attach data to the current step. Strings are stored as they are, and other values as JSON. A value JSON can't hold, such as a <code>datetime</code>, shows as its <code>str()</code>.</p>
+<p><code>attach(label, content, *, content_type=None)</code></p>
+<p>Attach data to the current step: text, an image, or any value that can be shown as JSON.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">attach</span><span class="p">(</span><span class="s1">'Receipt'</span><span class="p">,</span> <span class="s1">'Coffee x1     $2.00'</span><span class="p">)</span>             <span class="c1"># text</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">attach</span><span class="p">(</span><span class="s1">'Machine state'</span><span class="p">,</span> <span class="p">{</span><span class="s1">'coffees'</span><span class="p">:</span> <span class="mi">9</span><span class="p">,</span> <span class="s1">'price'</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>  <span class="c1"># JSON</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">attach</span><span class="p">(</span><span class="s1">'Floor plan'</span><span class="p">,</span> <span class="n">Path</span><span class="p">(</span><span class="s1">'plan.png'</span><span class="p">))</span>               <span class="c1"># image</span>
 </code></pre></div>
+<p>A string appears in the report exactly as you pass it. <code>bytes</code>, an <code>io.BytesIO</code> or a <code>pathlib.Path</code> is read as an <a href="#images">image</a>. Everything else becomes JSON, and a value JSON can't hold, such as a <code>datetime</code>, shows as its <code>str()</code>.</p>
 <p>An attachment belongs to the current step, so call <code>attach</code> inside a <code>given</code>, <code>when</code> or <code>then</code> block. Calling it outside a step raises an error.</p>
 <p>The label must be a plain string; a <code>Template</code> or t-string raises an error. Use an f-string if the label needs a value.</p>
 <p>In a parametrized scenario, the label must be the same in every case. If the content differs between cases, it becomes a column in the parameter table, named after the label. The step shows a badge that points to that column (see <a href="../parametrized/">Parametrized scenarios</a>).</p>
+<h2 id="images">Images<a class="headerlink" href="#images" title="Permanent link">&para;</a></h2>
+<p>You can attach PNG, JPEG, GIF, WebP and SVG images. Pass the image's bytes, the path of its file, or an <code>io.BytesIO</code> you saved it into. For example, the <code>page.screenshot()</code> of <a href="https://playwright.dev/python/">Playwright for Python</a> returns bytes you can attach directly:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">attach</span><span class="p">(</span><span class="s1">'Screenshot'</span><span class="p">,</span> <span class="n">page</span><span class="o">.</span><span class="n">screenshot</span><span class="p">())</span>                      <span class="c1"># bytes</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">attach</span><span class="p">(</span><span class="s1">'Floor plan'</span><span class="p">,</span> <span class="n">Path</span><span class="p">(</span><span class="s1">'plan.png'</span><span class="p">))</span>                       <span class="c1"># a file</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">attach</span><span class="p">(</span><span class="s1">'Chart'</span><span class="p">,</span> <span class="n">svg_text</span><span class="p">,</span> <span class="n">content_type</span><span class="o">=</span><span class="s1">'image/svg+xml'</span><span class="p">)</span>      <span class="c1"># an SVG as text or bytes</span>
+</code></pre></div>
+<p>You don't have to name the format, because pytest-given recognizes it from the image itself. SVG is the exception: attach a file ending in <code>.svg</code>, or add <code>content_type='image/svg+xml'</code>.</p>
+<p>A file is read as soon as you call <code>attach</code>, so your test can overwrite or delete it afterwards. If the file doesn't exist, the test fails with the usual <code>FileNotFoundError</code>.</p>
+<p>A string is always attached as text, even if it looks like a path. To attach the contents of a text file, pass <code>path.read_text()</code>. Bytes or a file that pytest-given doesn't recognize as an image raise an error. If you want to see the bytes or the path itself as text, pass <code>str(content)</code>.</p>
+<p>In the <a href="../../html-report/">HTML report</a> and the <a href="../../delta-report/">delta report</a>, click an attachment's badge to see the image, and click the image to enlarge it. If it is too big for the window, click again to see it at full size and scroll around. One more click closes it, and so does Escape. The <a href="../../markdown-report/">Markdown report</a> links to the image file.</p>
+<h3 id="where-images-are-stored">Where images are stored<a class="headerlink" href="#where-images-are-stored" title="Permanent link">&para;</a></h3>
+<p>Images are saved in a folder next to the report: <code>report.html</code> gets <code>report.html.attachments/</code>, and <code>report.json</code> gets <code>report.json.attachments/</code>. <strong>When you copy, publish or upload a report, take its folder along.</strong> If you'd rather have a single HTML file, use <code>--given-embed-attachments</code> to put the images into the page.</p>
+<p>Each time a report is written, images it no longer uses are deleted from its folder. Any other files you keep there are left alone.</p>
+<p>With pytest-xdist, only workers on the same machine as the main process can attach images. If a worker on another machine attaches one, the run fails and no report is written.</p>
+<p>If you commit your reports, add this line to <code>.gitattributes</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>**/*.attachments/** -text
+</code></pre></div>
+<p>Without it, Git on Windows may change the line endings of an SVG. The image then no longer matches the hash stored in the report, and <code>pytest-given report</code> refuses it.</p>
 
 
 

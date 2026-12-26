@@ -1325,6 +1325,11 @@
 <td>The URL the citations copied from the report link to, like <code>--given-report-url</code>. Render a report this way for each place it is served from.</td>
 </tr>
 <tr>
+<td><code>--embed-attachments</code></td>
+<td>off</td>
+<td>Put attached <a href="../guide/attachments/#images">images</a> into the HTML instead of a folder beside it, like <code>--given-embed-attachments</code>.</td>
+</tr>
+<tr>
 <td><code>--no-lines</code></td>
 <td>off</td>
 <td>Leave the line out of each Markdown scenario anchor, like <code>--no-given-md-lines</code>. Render both sides of a diff this way.</td>
@@ -1336,9 +1341,12 @@
 </tr>
 </tbody>
 </table>
+<p>The command copies the report's images from beside the JSON file into a folder beside the document it writes. If the JSON file is a symlink, it also looks beside the real file. A missing image is a <code>Warning: …</code> line on stderr, and the report shows its label instead.</p>
 <p><code>pytest-given report</code> exits 2 when:</p>
 <ul>
 <li>it cannot read the JSON file, or cannot render or write the report.</li>
+<li>an image doesn't match the hash the report records for it, so the report would show the wrong one.</li>
+<li>the output's file name holds a backslash or starts like a Windows drive (<code>a:b.html</code>), which no image path can hold.</li>
 <li>an option value is invalid, such as an unknown <code>--theme</code> or <code>--source-link</code> preset, or a <code>--report-url</code> that is not an absolute http(s) URL.</li>
 <li><code>--glossary-only</code> comes with Markdown output or a <code>--report-url</code>, or the report has no glossary terms.</li>
 <li>the report is malformed. The message names the path and reason of each problem.</li>
@@ -1449,6 +1457,11 @@
 <td>The delta's title, kept in its JSON. Two inputs only.</td>
 </tr>
 <tr>
+<td><code>--embed-attachments</code></td>
+<td>off</td>
+<td>As for <code>report</code>.</td>
+</tr>
+<tr>
 <td><code>--source-link=PRESET</code></td>
 <td><code>none</code></td>
 <td>As for <code>report</code>.</td>
@@ -1468,6 +1481,7 @@
 <li>a report is given where a delta JSON is expected, or the reverse.</li>
 <li>a report or delta JSON is malformed. The message names the path and reason of each problem.</li>
 <li>the rename log is malformed.</li>
+<li>an image doesn't match the hash its report records for it. A missing image only warns, and the two sides still compare.</li>
 </ul>
 <h2 id="coverage">Coverage<a class="headerlink" href="#coverage" title="Permanent link">&para;</a></h2>
 <p><code>pytest-given coverage</code> prints the <a href="../guide/domain-storytelling/#coverage-in-the-report">story coverage</a> of a JSON report, as the Stories tab shows it:</p>

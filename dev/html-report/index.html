@@ -1253,7 +1253,7 @@
 
 
 <h1 id="html-report">HTML report<a class="headerlink" href="#html-report" title="Permanent link">&para;</a></h1>
-<p>The HTML report is one self-contained file: no server, no external assets. Open it locally, keep it as a CI artifact, or publish it on your docs site. The <a href="../examples/coffeeshop.html" target="_blank">Coffeeshop report</a> shows the core features, and the <a href="../examples/hotel-booking.html" target="_blank">Hotel booking report</a> adds a glossary and stories.</p>
+<p>The HTML report is one self-contained file: no server, no external assets. Open it locally, keep it as a CI artifact, or publish it on your docs site. Only a report whose scenarios attach <a href="../guide/attachments/#images">images</a> has more to it: a <code>report.html.attachments/</code> folder that has to go where the file goes, unless <code>--given-embed-attachments</code> puts the images into the page. The <a href="../examples/coffeeshop.html" target="_blank">Coffeeshop report</a> shows the core features, and the <a href="../examples/hotel-booking.html" target="_blank">Hotel booking report</a> adds a glossary and stories.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pytest<span class="w"> </span>--given-html<span class="w">              </span><span class="c1"># writes given-report/report.html</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>pytest<span class="w"> </span>--given-html<span class="o">=</span>report.html<span class="w">  </span><span class="c1"># or a path of your own</span>
 </code></pre></div>

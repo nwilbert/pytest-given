@@ -1365,6 +1365,7 @@
 <p><strong>Publish</strong> <code>given-report/report.html</code> at that URL. How depends on your hosting; with a docs site served from <code>https://docs.example.org/</code>, copy it in before the site build:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>cp<span class="w"> </span>given-report/report.html<span class="w"> </span>docs/report.html
 </code></pre></div>
+<p>If your scenarios attach <a href="../attachments/#images">images</a>, copy <code>given-report/report.html.attachments/</code> beside it too, or write the report with <code>--given-embed-attachments</code>.</p>
 </li>
 <li>
 <p><strong>Cite</strong> scenarios, tags, stories and terms by <a href="#copying-from-the-report">copying a citation from the report</a>, or by <a href="#writing-it-by-hand">writing one by hand</a>.</p>
@@ -1514,7 +1515,7 @@
 <a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>&lt;/details&gt;
 </code></pre></div>
 <p>The citation is in the <code>&lt;summary&gt;</code>: the glyph, then an <code>&lt;a href="…"&gt;</code> with the <a href="#writing-it-by-hand">report link</a> as its only attribute and the title as its link text, written as HTML. Everything below it, down to <code>&lt;/details&gt;</code> on a line of its own, is the body. The <code>&lt;summary&gt;</code> follows <code>&lt;details&gt;</code> with no blank line between, and the block needs a blank line above it: <code>check</code> reports a block that breaks either as mistyped, such as one that continues another narrated citation's <code>&lt;/details&gt;</code>. Only a scenario can be narrated, not a tag or a story.</p>
-<p>The body reads as the scenario's section of the <a href="../../markdown-report/">Markdown report</a>, minus its heading, its subtitle line (source anchor, tags, skip or xfail reason) and any error block. Nested steps indent by four spaces.</p>
+<p>The body reads as the scenario's section of the <a href="../../markdown-report/">Markdown report</a>, minus its heading, its subtitle line (source anchor, tags, skip or xfail reason), any error block and any <a href="../attachments/#images">image</a>. An image would need its file beside your document, and the citation's link opens the report that shows it. So a new screenshot never makes a citation stale. Nested steps indent by four spaces.</p>
 <p>To add one, choose <strong>Copy narrated citation</strong> in the report's copy menu on a scenario card, paste it into your document, and run <code>pytest-given citations update</code>, which fills the empty body. From then on <code>update</code> rewrites the body to match the report, and <code>pytest-given citations check</code> fails when it differs, or when the opening tag lacks <code>markdown="1"</code>, which <code>update</code> adds, keeping any other attributes such as <code>open</code>.</p>
 <p>On a Python-Markdown site (MkDocs, Zensical), enable <code>md_in_html</code> and keep the block at the top level of the page, not inside a list item. GitHub renders it anywhere.</p>
 <h2 id="defining-citations">Defining citations<a class="headerlink" href="#defining-citations" title="Permanent link">&para;</a></h2>
@@ -1551,7 +1552,7 @@
 <p><code>pytest-given citations check</code> writes nothing and exits 1 on any citation finding, including what <code>pytest-given citations update</code> would rewrite. A CI job runs:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>pytest<span class="w"> </span>--given-json<span class="w"> </span>--given-html
 <a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>pytest-given<span class="w"> </span>citations<span class="w"> </span>check<span class="w"> </span>docs/<span class="w"> </span>README.md
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="c1"># then publish given-report/report.html at given_report_url</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="c1"># then publish given-report/report.html, with its images, at given_report_url</span>
 </code></pre></div>
 <p>Make it a required CI check. A citation records the report as of its commit, and only a required check keeps the citations on your main branch current. When no document links the report, as with a mistyped <code>given_report_url</code>, the check exits 2 instead of passing. Publish the HTML report from the run the check read, so a reader who follows a citation finds what it says.</p>
 <p>If you commit the reports instead, write the JSON and HTML report together whenever you regenerate them, and let CI run only the check against the committed JSON. <a href="../../cli/#citations">Standalone CLI</a> lists the flags and exit codes.</p>
