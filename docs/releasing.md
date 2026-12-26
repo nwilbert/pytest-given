@@ -106,7 +106,8 @@ the release workflow build on Linux only.
 ### 2. Rehearse on TestPyPI
 
 - [ ] Actions → **Release** → Run workflow → target **`testpypi`**.
-- [ ] `uv run nox -s check_release -- testpypi`
+- [ ] `uv run nox -s check_release -- testpypi <run number>`, with the number
+      the Actions tab shows for that run (`#31` is `31`).
 - [ ] Open <https://test.pypi.org/project/pytest-given/> and check the README
       renders, the diagram image loads, the links resolve, and the sidebar shows
       the four project URLs, the MIT license, and the right classifiers. This is
@@ -135,8 +136,8 @@ thing. Nothing is tagged.
 - [ ] Confirm the run created the `v<version>` tag and a GitHub Release carrying
       the changelog section and both artifacts.
 - [ ] `uv run nox -s check_release` — the same check as step 2, against real
-      PyPI. Give the index a moment; a just-uploaded version can take a little
-      while to appear.
+      PyPI. It installs exactly the version in `pyproject.toml`, so it fails
+      until the index serves it, which can take a little while: run it again.
 - [ ] Confirm <https://nwilbert.github.io/pytest-given/latest/> resolves. If
       the `docs` job was cancelled by a concurrent push to `main` (the two
       share the `gh-pages` concurrency group), dispatch the Docs workflow with

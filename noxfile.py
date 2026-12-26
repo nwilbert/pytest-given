@@ -366,12 +366,21 @@ def _check_library_skills_discovery(
 def check_release(session: nox.Session) -> None:
     """Install pytest-given from an index and smoke-test what it serves.
 
-    `uv run nox -s check_release` checks PyPI; `-- testpypi` checks TestPyPI.
+    `uv run nox -s check_release` checks PyPI; `-- testpypi <run number>` checks
+    the rehearsal that Release run published to TestPyPI.
     Verifies a release after the fact, so it is not in the default session list.
     """
-    target = session.posargs[0] if session.posargs else 'pypi'
-    if target not in ('pypi', 'testpypi'):
-        session.error(f"unknown index {target!r}; expected 'pypi' or 'testpypi'")
+    # Pinned, or an index that doesn't serve the new version yet would pass on
+    # the previous one.
+    requirement = f'pytest-given=={_PYPROJECT["project"]["version"]}'
+    match session.posargs:
+        case [] | ['pypi']:
+            target = 'pypi'
+        case ['testpypi', run_number] if run_number.isdecimal():
+            target = 'testpypi'
+            requirement += f'.dev{run_number}'
+        case _:
+            session.error('usage: nox -s check_release [-- testpypi <run number>]')
 
     # uv caches index responses, so a rehearsal published moments ago can be
     # invisible without forcing a re-read.
@@ -390,12 +399,12 @@ def check_release(session: nox.Session) -> None:
             '--prerelease',
             'allow',
         ]
-    install_args += ['--with', 'pytest-given']
+    install_args += ['--with', requirement]
 
     _smoke_test_install(
-        session, *install_args, described_as=f'pytest-given from {target}'
+        session, *install_args, described_as=f'{requirement} from {target}'
     )
-    session.log(f'the {target} release of pytest-given passed a live smoke run')
+    session.log(f'{requirement} from {target} passed a live smoke run')
 
 
 _ZENSICAL_CONFIG = tomllib.loads(Path('zensical.toml').read_text(encoding='utf-8'))
