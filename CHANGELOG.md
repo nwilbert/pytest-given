@@ -11,7 +11,9 @@ form `## [x.y.z] - YYYY-MM-DD`.
 
 <!-- --8<-- [start:site] -->
 
-## [Unreleased]
+## [0.8.0] - 2026-12-26
+
+The [self-report delta](https://nwilbert.github.io/pytest-given/latest/deltas/0.8.0.html) lists the scenarios and glossary terms this release added, removed or changed.
 
 ### Added
 
@@ -21,6 +23,7 @@ form `## [x.y.z] - YYYY-MM-DD`.
 ### Changed
 
 - The HTML and delta reports show a chevron on an attachment's badge, pointing down while the attachment is open.
+- The `pytest-given-authoring` and `pytest-given-reviewing` skills say when to attach an image, and ask for one that is the same on every run.
 - A report path whose file name holds a backslash or starts like a Windows drive (`a:b.json`) is refused.
 - **Breaking.** `attach` reads `bytes`, `bytearray`, `memoryview`, an `io.BytesIO` and a `pathlib.Path` as an image instead of storing their text: pass `attach(label, str(content))` to keep the old text.
 - **Breaking.** A bare `--given-json` writes `given-report/report.json` and `pytest-given delta` writes `given-report/delta.json`, instead of `report-data.json` and `delta-data.json`, and the CLI reads `given-report/report.json` by default: update scripts that name the old paths, and delete the old files, which no run updates anymore.
@@ -590,7 +593,8 @@ First public release.
 - Bundled authoring, navigating, and reviewing skills for AI agents, shipped in
   the wheel and version-matched to the plugin.
 
-[Unreleased]: https://github.com/nwilbert/pytest-given/compare/v0.7.2...HEAD
+[Unreleased]: https://github.com/nwilbert/pytest-given/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/nwilbert/pytest-given/compare/v0.7.2...v0.8.0
 [0.7.2]: https://github.com/nwilbert/pytest-given/compare/v0.7.1...v0.7.2
 [0.7.1]: https://github.com/nwilbert/pytest-given/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/nwilbert/pytest-given/compare/v0.6.0...v0.7.0
