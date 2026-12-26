@@ -1025,6 +1025,7 @@ span.param-highlight {
 /* In a parameter table cell, its label level with the row's other values:
    no gap above, and its own top padding pulled into the cell's. */
 .param-table td .attachment-badge { margin-top: -2px; }
+.attachment-badge .step-chevron { margin-right: 7px; }
 .attachment-badge:hover { background: var(--border); }
 /* A promoted attachment names its column and expands nothing. */
 .attachment-badge--static { cursor: default; }

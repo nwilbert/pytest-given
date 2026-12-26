@@ -1057,6 +1057,7 @@ span.param-highlight {
 
 
 .param-table td .attachment-badge { margin-top: -2px; }
+.attachment-badge .step-chevron { margin-right: 7px; }
 .attachment-badge:hover { background: var(--border); }
 
 .attachment-badge--static { cursor: default; }
@@ -2974,7 +2975,7 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s4_case0_col1']"
-            @click="toggleAttachment('s4_case0_col1')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s4_case0_col1')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s4_case0_col1'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
               
             </td>
             
@@ -3025,7 +3026,7 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s4_case1_col1']"
-            @click="toggleAttachment('s4_case1_col1')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s4_case1_col1')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s4_case1_col1'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
               
             </td>
             
@@ -3076,7 +3077,7 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s4_case2_col1']"
-            @click="toggleAttachment('s4_case2_col1')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s4_case2_col1')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s4_case2_col1'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
               
             </td>
             
@@ -3127,7 +3128,7 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s4_case3_col1']"
-            @click="toggleAttachment('s4_case3_col1')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s4_case3_col1')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s4_case3_col1'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
               
             </td>
             
@@ -3178,7 +3179,7 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s4_case4_col1']"
-            @click="toggleAttachment('s4_case4_col1')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s4_case4_col1')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s4_case4_col1'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
               
             </td>
             
@@ -3261,7 +3262,7 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
               <div class="delta-step" data-change="equal" data-row="s5_0"><div class="step-text">a document whose <span class="term-ref-unknown has-term-tip" data-term-id="citation">citation</span> links another URL</div><div class="step-attachments"><div data-row="s5_0_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s5_0_att_0']"
-            @click="toggleAttachment('s5_0_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s5_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s5_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s5_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>✅ [Pay by card](https://example.org/dev/report.html#scenario=t.py::test_pay)
@@ -3282,7 +3283,7 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
               <div class="delta-step" data-change="equal" data-row="s5_0"><div class="step-text">a document whose <span class="term-ref-unknown has-term-tip" data-term-id="citation">citation</span> links another URL</div><div class="step-attachments"><div data-row="s5_0_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s5_0_att_0']"
-            @click="toggleAttachment('s5_0_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s5_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s5_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s5_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>✅ [Pay by card](https://example.org/dev/report.html#scenario=t.py::test_pay)
@@ -3336,7 +3337,7 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
               <div class="delta-step" data-change="equal" data-row="s6_0"><div class="step-text">a document with two <span class="term-ref-unknown has-term-tip" data-term-id="citation">citations</span>, one of them stale, and a plain <span class="term-ref-unknown has-term-tip" data-term-id="report-link">report link</span></div><div class="step-attachments"><div data-row="s6_0_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s6_0_att_0']"
-            @click="toggleAttachment('s6_0_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s6_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s6_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s6_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre># Paying
@@ -3352,7 +3353,7 @@ See [refunds](https://example.org/report.html#scenario=t.py::test_refund) and [e
               <div class="delta-step" data-change="equal" data-row="s6_2"><div class="step-text"><code>pytest-given citations check --list</code> runs on the document</div><div class="step-attachments"><div data-row="s6_2_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s6_2_att_0']"
-            @click="toggleAttachment('s6_2_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>output</button>
+            @click="toggleAttachment('s6_2_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s6_2_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>output</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s6_2_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>docs/spec.md:2: ✅ scenario t.py::test_pay
@@ -3374,7 +3375,7 @@ citations: 1 finding; `citations update` fixes 1
               <div class="delta-step" data-change="equal" data-row="s6_0"><div class="step-text">a document with two <span class="term-ref-unknown has-term-tip" data-term-id="citation">citations</span>, one of them stale, and a plain <span class="term-ref-unknown has-term-tip" data-term-id="report-link">report link</span></div><div class="step-attachments"><div data-row="s6_0_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s6_0_att_0']"
-            @click="toggleAttachment('s6_0_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s6_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s6_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s6_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre># Paying
@@ -3390,7 +3391,7 @@ See [refunds](https://example.org/report.html#scenario=t.py::test_refund) and [e
               <div class="delta-step" data-change="equal" data-row="s6_2"><div class="step-text"><code>pytest-given citations check --list</code> runs on the document</div><div class="step-attachments"><div data-row="s6_2_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s6_2_att_0']"
-            @click="toggleAttachment('s6_2_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>output</button>
+            @click="toggleAttachment('s6_2_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s6_2_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>output</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s6_2_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>docs/spec.md:2: ✅ scenario t.py::test_pay
@@ -3445,7 +3446,7 @@ citations: 1 finding; `citations update` fixes 1
               <div class="delta-step" data-change="equal" data-row="s7_0"><div class="step-text">a document whose stale <span class="term-ref-unknown has-term-tip" data-term-id="citation">citation</span> cites <code>test_refund</code>, not <code>test_pay</code></div><div class="step-attachments"><div data-row="s7_0_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s7_0_att_0']"
-            @click="toggleAttachment('s7_0_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s7_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s7_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s7_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre># Paying
@@ -3461,7 +3462,7 @@ See [refunds](https://example.org/report.html#scenario=t.py::test_refund) and [e
               <div class="delta-step" data-change="equal" data-row="s7_2"><div class="step-text"><code>pytest-given citations check --covering</code> names <code>test_pay</code></div><div class="step-attachments"><div data-row="s7_2_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s7_2_att_0']"
-            @click="toggleAttachment('s7_2_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>output</button>
+            @click="toggleAttachment('s7_2_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s7_2_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>output</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s7_2_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>docs/spec.md:2: ✅ scenario t.py::test_pay
@@ -3481,7 +3482,7 @@ citations: 1 finding, 1 of them left out by --covering; `citations update` fixes
               <div class="delta-step" data-change="equal" data-row="s7_0"><div class="step-text">a document whose stale <span class="term-ref-unknown has-term-tip" data-term-id="citation">citation</span> cites <code>test_refund</code>, not <code>test_pay</code></div><div class="step-attachments"><div data-row="s7_0_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s7_0_att_0']"
-            @click="toggleAttachment('s7_0_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s7_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s7_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s7_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre># Paying
@@ -3497,7 +3498,7 @@ See [refunds](https://example.org/report.html#scenario=t.py::test_refund) and [e
               <div class="delta-step" data-change="equal" data-row="s7_2"><div class="step-text"><code>pytest-given citations check --covering</code> names <code>test_pay</code></div><div class="step-attachments"><div data-row="s7_2_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s7_2_att_0']"
-            @click="toggleAttachment('s7_2_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>output</button>
+            @click="toggleAttachment('s7_2_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s7_2_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>output</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s7_2_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>docs/spec.md:2: ✅ scenario t.py::test_pay
@@ -4185,7 +4186,7 @@ citations: 1 finding, 1 of them left out by --covering; `citations update` fixes
               <div class="delta-step" data-change="modified" data-row="s18_0"><div class="step-text">a <span class="term-ref-object has-term-tip" data-term-id="scenario">scenario</span> whose fixture raises <del class="delta-words">after its yield</del></div><div class="step-attachments"><div data-row="s18_0_att_0">
       <button type="button" class="btn-reset attachment-badge" data-change="changed"
             :aria-expanded="!!expandedAttachments['s18_0_att_0']"
-            @click="toggleAttachment('s18_0_att_0')"><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
+            @click="toggleAttachment('s18_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s18_0_att_0'] }"></span><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s18_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>import pytest
@@ -4246,7 +4247,7 @@ def test_a(resource):
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s18_after_case0_col1']"
-            @click="toggleAttachment('s18_after_case0_col1')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
+            @click="toggleAttachment('s18_after_case0_col1')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s18_after_case0_col1'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
               
             </td>
                 <td data-param="passed" data-block="2" data-subst="passed">0</td>
@@ -4296,7 +4297,7 @@ def test_a(resource):
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s18_after_case1_col1']"
-            @click="toggleAttachment('s18_after_case1_col1')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
+            @click="toggleAttachment('s18_after_case1_col1')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s18_after_case1_col1'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
               
             </td>
                 <td data-param="passed" data-block="2" data-subst="passed">1</td>
@@ -4375,7 +4376,7 @@ def test_a(resource):
               <div class="delta-step" data-change="equal" data-row="s19_0"><div class="step-text">a <span class="term-ref-object has-term-tip" data-term-id="glossary">glossary</span> declared in code whose Guest definition bolds Room, a <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="before:term" data-term-entry="term" data-change="changed">term</span> declared after it</div><div class="step-attachments"><div data-row="s19_0_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s19_0_att_0']"
-            @click="toggleAttachment('s19_0_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>conftest</button>
+            @click="toggleAttachment('s19_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s19_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>conftest</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s19_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>from pytest_given import Glossary
@@ -4390,7 +4391,7 @@ room = g.work_object(&#39;Room&#39;)</pre></div>
               <div class="delta-step" data-change="equal" data-row="s19_1"><div class="step-text">the suite runs with --given-json</div><div class="step-attachments"><div data-row="s19_1_att_0">
       <button type="button" class="btn-reset attachment-badge" data-change="changed"
             :aria-expanded="!!expandedAttachments['s19_1_att_0']"
-            @click="toggleAttachment('s19_1_att_0')"><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-json"/></svg>definition</button>
+            @click="toggleAttachment('s19_1_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s19_1_att_0'] }"></span><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-json"/></svg>definition</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s19_1_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content delta-diff" data-scroll-pair="s19_1_att_0">
@@ -4414,7 +4415,7 @@ room = g.work_object(&#39;Room&#39;)</pre></div>
               <div class="delta-step" data-change="equal" data-row="s19_0"><div class="step-text">a <span class="term-ref-object has-term-tip" data-term-id="glossary">glossary</span> declared in code whose Guest definition bolds Room, a <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="term" data-change="changed">term</span> declared after it</div><div class="step-attachments"><div data-row="s19_0_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s19_0_att_0']"
-            @click="toggleAttachment('s19_0_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>conftest</button>
+            @click="toggleAttachment('s19_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s19_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>conftest</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s19_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>from pytest_given import Glossary
@@ -4429,7 +4430,7 @@ room = g.work_object(&#39;Room&#39;)</pre></div>
               <div class="delta-step" data-change="equal" data-row="s19_1"><div class="step-text">the suite runs with --given-json</div><div class="step-attachments"><div data-row="s19_1_att_0">
       <button type="button" class="btn-reset attachment-badge" data-change="changed"
             :aria-expanded="!!expandedAttachments['s19_1_att_0']"
-            @click="toggleAttachment('s19_1_att_0')"><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-json"/></svg>definition</button>
+            @click="toggleAttachment('s19_1_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s19_1_att_0'] }"></span><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-json"/></svg>definition</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s19_1_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content delta-diff" data-scroll-pair="s19_1_att_0">
@@ -4484,7 +4485,7 @@ room = g.work_object(&#39;Room&#39;)</pre></div>
               <div class="delta-step" data-change="equal" data-row="s20_0"><div class="step-text">a <span class="term-ref-object has-term-tip" data-term-id="scenario">scenario</span> binding two <span class="term-ref-object has-term-tip" data-term-id="story">stories</span> whose <span class="term-ref-object has-term-tip" data-term-id="sentence">sentence</span> its <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="before:narration" data-term-entry="narration" data-change="changed">narration</span> fits</div><div class="step-attachments"><div data-row="s20_0_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s20_0_att_0']"
-            @click="toggleAttachment('s20_0_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
+            @click="toggleAttachment('s20_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s20_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s20_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>from pytest_given import Glossary, scenario, sentence, story, when
@@ -4514,7 +4515,7 @@ def test_both():
               <div class="delta-step" data-change="equal" data-row="s20_0"><div class="step-text">a <span class="term-ref-object has-term-tip" data-term-id="scenario">scenario</span> binding two <span class="term-ref-object has-term-tip" data-term-id="story">stories</span> whose <span class="term-ref-object has-term-tip" data-term-id="sentence">sentence</span> its <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="narration" data-change="changed">narration</span> fits</div><div class="step-attachments"><div data-row="s20_0_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s20_0_att_0']"
-            @click="toggleAttachment('s20_0_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
+            @click="toggleAttachment('s20_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s20_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s20_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>from pytest_given import Glossary, scenario, sentence, story, when
@@ -4626,7 +4627,7 @@ def test_both():
               <div class="delta-step" data-change="equal" data-row="s22_2"><div class="step-text">the <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="before:narration" data-term-entry="narration" data-change="changed">narration</span> is followed by the test function, decorator included, each line numbered as in the file</div><div class="step-attachments"><div data-row="s22_2_att_0">
       <button type="button" class="btn-reset attachment-badge" data-change="changed"
             :aria-expanded="!!expandedAttachments['s22_2_att_0']"
-            @click="toggleAttachment('s22_2_att_0')"><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
+            @click="toggleAttachment('s22_2_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s22_2_att_0'] }"></span><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s22_2_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content delta-diff" data-scroll-pair="s22_2_att_0">
@@ -4650,7 +4651,7 @@ def test_both():
               <div class="delta-step" data-change="equal" data-row="s22_2"><div class="step-text">the <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="narration" data-change="changed">narration</span> is followed by the test function, decorator included, each line numbered as in the file</div><div class="step-attachments"><div data-row="s22_2_att_0">
       <button type="button" class="btn-reset attachment-badge" data-change="changed"
             :aria-expanded="!!expandedAttachments['s22_2_att_0']"
-            @click="toggleAttachment('s22_2_att_0')"><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
+            @click="toggleAttachment('s22_2_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s22_2_att_0'] }"></span><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s22_2_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content delta-diff" data-scroll-pair="s22_2_att_0">
@@ -4803,7 +4804,7 @@ def test_both():
               <div class="delta-step" data-change="equal" data-row="s25_0"><div class="step-text">a <span class="term-ref-object has-term-tip" data-term-id="parametrized-scenario">parametrized scenario</span> over two <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="before:case" data-term-entry="case" data-change="changed">cases</span> that declines the <span class="term-ref-activity term-ref--link has-term-tip" data-term-id="before:group" data-term-entry="group" data-change="changed">grouping</span></div><div class="step-attachments"><div data-row="s25_0_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s25_0_att_0']"
-            @click="toggleAttachment('s25_0_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
+            @click="toggleAttachment('s25_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s25_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s25_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>import pytest
@@ -4828,7 +4829,7 @@ def test_brew(cup_size):
               <div class="delta-step" data-change="equal" data-row="s25_0"><div class="step-text">a <span class="term-ref-object has-term-tip" data-term-id="parametrized-scenario">parametrized scenario</span> over two <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="case" data-change="changed">cases</span> that declines the <span class="term-ref-activity term-ref--link has-term-tip" data-term-id="group" data-change="changed">grouping</span></div><div class="step-attachments"><div data-row="s25_0_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s25_0_att_0']"
-            @click="toggleAttachment('s25_0_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
+            @click="toggleAttachment('s25_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s25_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s25_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>import pytest
@@ -4885,7 +4886,7 @@ def test_brew(cup_size):
               <div class="delta-step" data-change="equal" data-row="s26_0"><div class="step-text">a suite with a <span class="term-ref-object has-term-tip" data-term-id="scenario">scenario</span>, a <span class="term-ref-object has-term-tip" data-term-id="parametrized-scenario">parametrized scenario</span> and a plain test</div><div class="step-attachments"><div data-row="s26_0_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s26_0_att_0']"
-            @click="toggleAttachment('s26_0_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
+            @click="toggleAttachment('s26_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s26_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s26_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>import pytest
@@ -4918,7 +4919,7 @@ def test_plain():
               <div class="delta-step" data-change="equal" data-row="s26_0"><div class="step-text">a suite with a <span class="term-ref-object has-term-tip" data-term-id="scenario">scenario</span>, a <span class="term-ref-object has-term-tip" data-term-id="parametrized-scenario">parametrized scenario</span> and a plain test</div><div class="step-attachments"><div data-row="s26_0_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s26_0_att_0']"
-            @click="toggleAttachment('s26_0_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
+            @click="toggleAttachment('s26_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s26_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s26_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>import pytest
@@ -4983,7 +4984,7 @@ def test_plain():
               <div class="delta-step" data-change="equal" data-row="s27_0"><div class="step-text">a <span class="term-ref-object has-term-tip" data-term-id="parametrized-scenario">parametrized scenario</span> narrating a Boolean with phrases</div><div class="step-attachments"><div data-row="s27_0_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s27_0_att_0']"
-            @click="toggleAttachment('s27_0_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
+            @click="toggleAttachment('s27_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s27_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s27_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>import pytest
@@ -5001,7 +5002,7 @@ def test_pin(pinned):
               <div class="delta-step" data-change="equal" data-row="s27_1"><div class="step-text">the suite runs with --given-md</div><div class="step-attachments"><div data-row="s27_1_att_0">
       <button type="button" class="btn-reset attachment-badge" data-change="changed"
             :aria-expanded="!!expandedAttachments['s27_1_att_0']"
-            @click="toggleAttachment('s27_1_att_0')"><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>report</button>
+            @click="toggleAttachment('s27_1_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s27_1_att_0'] }"></span><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>report</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s27_1_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content delta-diff" data-scroll-pair="s27_1_att_0">
@@ -5021,7 +5022,7 @@ def test_pin(pinned):
               <div class="delta-step" data-change="equal" data-row="s27_0"><div class="step-text">a <span class="term-ref-object has-term-tip" data-term-id="parametrized-scenario">parametrized scenario</span> narrating a Boolean with phrases</div><div class="step-attachments"><div data-row="s27_0_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s27_0_att_0']"
-            @click="toggleAttachment('s27_0_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
+            @click="toggleAttachment('s27_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s27_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s27_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>import pytest
@@ -5039,7 +5040,7 @@ def test_pin(pinned):
               <div class="delta-step" data-change="equal" data-row="s27_1"><div class="step-text">the suite runs with --given-md</div><div class="step-attachments"><div data-row="s27_1_att_0">
       <button type="button" class="btn-reset attachment-badge" data-change="changed"
             :aria-expanded="!!expandedAttachments['s27_1_att_0']"
-            @click="toggleAttachment('s27_1_att_0')"><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>report</button>
+            @click="toggleAttachment('s27_1_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s27_1_att_0'] }"></span><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>report</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s27_1_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content delta-diff" data-scroll-pair="s27_1_att_0">
@@ -5134,7 +5135,7 @@ def test_pin(pinned):
               <div class="delta-step" data-change="equal" data-row="s29_0"><div class="step-text">a suite whose <span class="term-ref-object term-ref--link has-term-tip" data-term-id="before:step" data-term-entry="step" data-change="changed">steps</span> are all sound</div><div class="step-attachments"><div data-row="s29_0_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s29_0_att_0']"
-            @click="toggleAttachment('s29_0_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
+            @click="toggleAttachment('s29_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s29_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s29_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>
@@ -5165,7 +5166,7 @@ def test_clean():
               <div class="delta-step" data-change="equal" data-row="s29_0"><div class="step-text">a suite whose <span class="term-ref-object term-ref--link has-term-tip" data-term-id="step" data-change="changed">steps</span> are all sound</div><div class="step-attachments"><div data-row="s29_0_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s29_0_att_0']"
-            @click="toggleAttachment('s29_0_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
+            @click="toggleAttachment('s29_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s29_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s29_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>
@@ -5227,7 +5228,7 @@ def test_clean():
               <div class="delta-step" data-change="equal" data-row="s30_0"><div class="step-text">a <span class="term-ref-unknown has-term-tip" data-term-id="markdown-glossary">markdown glossary</span> loaded from a Markdown file</div><div class="step-attachments"><div data-row="s30_0_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s30_0_att_0']"
-            @click="toggleAttachment('s30_0_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Glossary file</button>
+            @click="toggleAttachment('s30_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s30_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Glossary file</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s30_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre># Glossary
@@ -5250,7 +5251,7 @@ def test_clean():
               <div class="delta-step" data-change="equal" data-row="s30_0"><div class="step-text">a <span class="term-ref-unknown has-term-tip" data-term-id="markdown-glossary">markdown glossary</span> loaded from a Markdown file</div><div class="step-attachments"><div data-row="s30_0_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s30_0_att_0']"
-            @click="toggleAttachment('s30_0_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Glossary file</button>
+            @click="toggleAttachment('s30_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s30_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Glossary file</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s30_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre># Glossary
@@ -5996,7 +5997,7 @@ def test_clean():
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s38_case0_col1']"
-            @click="toggleAttachment('s38_case0_col1')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Markdown document</button>
+            @click="toggleAttachment('s38_case0_col1')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s38_case0_col1'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Markdown document</button>
               
             </td>
             
@@ -6037,7 +6038,7 @@ def test_clean():
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s38_case1_col1']"
-            @click="toggleAttachment('s38_case1_col1')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Markdown document</button>
+            @click="toggleAttachment('s38_case1_col1')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s38_case1_col1'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Markdown document</button>
               
             </td>
             
@@ -6082,7 +6083,7 @@ def test_clean():
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s38_case2_col1']"
-            @click="toggleAttachment('s38_case2_col1')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Markdown document</button>
+            @click="toggleAttachment('s38_case2_col1')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s38_case2_col1'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Markdown document</button>
               
             </td>
             
@@ -6127,7 +6128,7 @@ def test_clean():
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s38_case3_col1']"
-            @click="toggleAttachment('s38_case3_col1')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Markdown document</button>
+            @click="toggleAttachment('s38_case3_col1')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s38_case3_col1'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Markdown document</button>
               
             </td>
             
@@ -6168,7 +6169,7 @@ def test_clean():
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s38_case4_col1']"
-            @click="toggleAttachment('s38_case4_col1')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Markdown document</button>
+            @click="toggleAttachment('s38_case4_col1')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s38_case4_col1'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Markdown document</button>
               
             </td>
             
@@ -6215,7 +6216,7 @@ def test_clean():
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s38_case5_col1']"
-            @click="toggleAttachment('s38_case5_col1')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Markdown document</button>
+            @click="toggleAttachment('s38_case5_col1')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s38_case5_col1'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Markdown document</button>
               
             </td>
             
@@ -6494,7 +6495,7 @@ Next line is not a separator.
               <div class="delta-step" data-change="equal" data-row="s42_1"><div class="step-text">a document citing the tag under another name, as all passed</div><div class="step-attachments"><div data-row="s42_1_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s42_1_att_0']"
-            @click="toggleAttachment('s42_1_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s42_1_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s42_1_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s42_1_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>✅ [Checkout](https://example.org/report.html#tag=checkout) (1 ✅)
@@ -6508,7 +6509,7 @@ Next line is not a separator.
               <div class="delta-step" data-change="equal" data-row="s42_3"><div class="step-text">its glyph, text and summary read what the report says</div><div class="step-attachments"><div data-row="s42_3_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s42_3_att_0']"
-            @click="toggleAttachment('s42_3_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
+            @click="toggleAttachment('s42_3_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s42_3_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s42_3_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>🔵 [checkout](https://example.org/report.html#tag=checkout) (1 ✅ · 1 🔵)
@@ -6525,7 +6526,7 @@ Next line is not a separator.
               <div class="delta-step" data-change="equal" data-row="s42_1"><div class="step-text">a document citing the tag under another name, as all passed</div><div class="step-attachments"><div data-row="s42_1_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s42_1_att_0']"
-            @click="toggleAttachment('s42_1_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s42_1_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s42_1_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s42_1_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>✅ [Checkout](https://example.org/report.html#tag=checkout) (1 ✅)
@@ -6539,7 +6540,7 @@ Next line is not a separator.
               <div class="delta-step" data-change="equal" data-row="s42_3"><div class="step-text">its glyph, text and summary read what the report says</div><div class="step-attachments"><div data-row="s42_3_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s42_3_att_0']"
-            @click="toggleAttachment('s42_3_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
+            @click="toggleAttachment('s42_3_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s42_3_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s42_3_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>🔵 [checkout](https://example.org/report.html#tag=checkout) (1 ✅ · 1 🔵)
@@ -6589,7 +6590,7 @@ Next line is not a separator.
               <div class="delta-step" data-change="equal" data-row="s43_1"><div class="step-text">a document linking it, and a deleted test, in its own words</div><div class="step-attachments"><div data-row="s43_1_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s43_1_att_0']"
-            @click="toggleAttachment('s43_1_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s43_1_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s43_1_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s43_1_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>See [how paying works](https://example.org/report.html#scenario=t.py::test_pay) and [refunds](https://example.org/report.html#scenario=t.py::test_refund).
@@ -6610,7 +6611,7 @@ Next line is not a separator.
               <div class="delta-step" data-change="equal" data-row="s43_1"><div class="step-text">a document linking it, and a deleted test, in its own words</div><div class="step-attachments"><div data-row="s43_1_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s43_1_att_0']"
-            @click="toggleAttachment('s43_1_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s43_1_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s43_1_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s43_1_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>See [how paying works](https://example.org/report.html#scenario=t.py::test_pay) and [refunds](https://example.org/report.html#scenario=t.py::test_refund).
@@ -6662,7 +6663,7 @@ Next line is not a separator.
               <div class="delta-step" data-change="equal" data-row="s44_0"><div class="step-text">a <span class="term-ref-unknown has-term-tip" data-term-id="citation">citation</span> of a passing <span class="term-ref-object has-term-tip" data-term-id="scenario">scenario</span></div><div class="step-attachments"><div data-row="s44_0_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s44_0_att_0']"
-            @click="toggleAttachment('s44_0_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s44_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s44_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s44_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>✅ [Pay by card](https://example.org/report.html#scenario=t.py::test_pay)
@@ -6676,7 +6677,7 @@ Next line is not a separator.
               <div class="delta-step" data-change="equal" data-row="s44_2"><div class="step-text">it is marked ❓, keeping its target and text</div><div class="step-attachments"><div data-row="s44_2_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s44_2_att_0']"
-            @click="toggleAttachment('s44_2_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>marked document</button>
+            @click="toggleAttachment('s44_2_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s44_2_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>marked document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s44_2_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>❓ [Pay by card](https://example.org/report.html#scenario=t.py::test_pay)
@@ -6695,7 +6696,7 @@ Next line is not a separator.
               <div class="delta-step" data-change="equal" data-row="s44_0"><div class="step-text">a <span class="term-ref-unknown has-term-tip" data-term-id="citation">citation</span> of a passing <span class="term-ref-object has-term-tip" data-term-id="scenario">scenario</span></div><div class="step-attachments"><div data-row="s44_0_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s44_0_att_0']"
-            @click="toggleAttachment('s44_0_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s44_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s44_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s44_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>✅ [Pay by card](https://example.org/report.html#scenario=t.py::test_pay)
@@ -6709,7 +6710,7 @@ Next line is not a separator.
               <div class="delta-step" data-change="equal" data-row="s44_2"><div class="step-text">it is marked ❓, keeping its target and text</div><div class="step-attachments"><div data-row="s44_2_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s44_2_att_0']"
-            @click="toggleAttachment('s44_2_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>marked document</button>
+            @click="toggleAttachment('s44_2_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s44_2_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>marked document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s44_2_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>❓ [Pay by card](https://example.org/report.html#scenario=t.py::test_pay)
@@ -6763,7 +6764,7 @@ Next line is not a separator.
               <div class="delta-step" data-change="equal" data-row="s45_1"><div class="step-text">a document citing the <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="before:case" data-term-entry="case" data-change="changed">case</span> <code>[c]</code></div><div class="step-attachments"><div data-row="s45_1_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s45_1_att_0']"
-            @click="toggleAttachment('s45_1_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s45_1_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s45_1_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s45_1_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>✅ [Pour](https://example.org/report.html#scenario=t.py::test_pour%5Bc%5D)
@@ -6777,7 +6778,7 @@ Next line is not a separator.
               <div class="delta-step" data-change="equal" data-row="s45_3"><div class="step-text">the <span class="term-ref-unknown has-term-tip" data-term-id="citation">citation</span> names its <span class="term-ref-object has-term-tip" data-term-id="scenario">scenario</span> by the node ID of <code>test_pour</code></div><div class="step-attachments"><div data-row="s45_3_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s45_3_att_0']"
-            @click="toggleAttachment('s45_3_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
+            @click="toggleAttachment('s45_3_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s45_3_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s45_3_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>✅ [Pour](https://example.org/report.html#scenario=t.py::test_pour)
@@ -6794,7 +6795,7 @@ Next line is not a separator.
               <div class="delta-step" data-change="equal" data-row="s45_1"><div class="step-text">a document citing the <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="case" data-change="changed">case</span> <code>[c]</code></div><div class="step-attachments"><div data-row="s45_1_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s45_1_att_0']"
-            @click="toggleAttachment('s45_1_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s45_1_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s45_1_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s45_1_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>✅ [Pour](https://example.org/report.html#scenario=t.py::test_pour%5Bc%5D)
@@ -6808,7 +6809,7 @@ Next line is not a separator.
               <div class="delta-step" data-change="equal" data-row="s45_3"><div class="step-text">the <span class="term-ref-unknown has-term-tip" data-term-id="citation">citation</span> names its <span class="term-ref-object has-term-tip" data-term-id="scenario">scenario</span> by the node ID of <code>test_pour</code></div><div class="step-attachments"><div data-row="s45_3_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s45_3_att_0']"
-            @click="toggleAttachment('s45_3_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
+            @click="toggleAttachment('s45_3_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s45_3_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s45_3_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>✅ [Pour](https://example.org/report.html#scenario=t.py::test_pour)
@@ -6858,7 +6859,7 @@ Next line is not a separator.
               <div class="delta-step" data-change="equal" data-row="s46_1"><div class="step-text">a document with a placeholder <span class="term-ref-unknown has-term-tip" data-term-id="citation">citation</span> of it</div><div class="step-attachments"><div data-row="s46_1_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s46_1_att_0']"
-            @click="toggleAttachment('s46_1_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s46_1_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s46_1_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s46_1_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>? [](https://example.org/report.html#scenario=t.py::test_book)
@@ -6872,7 +6873,7 @@ Next line is not a separator.
               <div class="delta-step" data-change="equal" data-row="s46_3"><div class="step-text">its link text sets the word in bold too</div><div class="step-attachments"><div data-row="s46_3_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s46_3_att_0']"
-            @click="toggleAttachment('s46_3_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
+            @click="toggleAttachment('s46_3_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s46_3_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s46_3_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>✅ [Books a **suite**](https://example.org/report.html#scenario=t.py::test_book)
@@ -6887,7 +6888,7 @@ Next line is not a separator.
               <div class="delta-step" data-change="equal" data-row="s46_1"><div class="step-text">a document with a placeholder <span class="term-ref-unknown has-term-tip" data-term-id="citation">citation</span> of it</div><div class="step-attachments"><div data-row="s46_1_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s46_1_att_0']"
-            @click="toggleAttachment('s46_1_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s46_1_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s46_1_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s46_1_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>? [](https://example.org/report.html#scenario=t.py::test_book)
@@ -6901,7 +6902,7 @@ Next line is not a separator.
               <div class="delta-step" data-change="equal" data-row="s46_3"><div class="step-text">its link text sets the word in bold too</div><div class="step-attachments"><div data-row="s46_3_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s46_3_att_0']"
-            @click="toggleAttachment('s46_3_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
+            @click="toggleAttachment('s46_3_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s46_3_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s46_3_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>✅ [Books a **suite**](https://example.org/report.html#scenario=t.py::test_book)
@@ -6949,7 +6950,7 @@ Next line is not a separator.
               <div class="delta-step" data-change="equal" data-row="s47_1"><div class="step-text">a document whose <span class="term-ref-unknown has-term-tip" data-term-id="citation">citation</span> still names <code>test_pay</code></div><div class="step-attachments"><div data-row="s47_1_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s47_1_att_0']"
-            @click="toggleAttachment('s47_1_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s47_1_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s47_1_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s47_1_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>✅ [Pay by card](https://example.org/report.html#scenario=t.py::test_pay)
@@ -6967,7 +6968,7 @@ Next line is not a separator.
               <div class="delta-step" data-change="equal" data-row="s47_5"><div class="step-text">the <span class="term-ref-unknown has-term-tip" data-term-id="citation">citation</span> names <code>test_pay_by_card</code></div><div class="step-attachments"><div data-row="s47_5_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s47_5_att_0']"
-            @click="toggleAttachment('s47_5_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
+            @click="toggleAttachment('s47_5_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s47_5_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s47_5_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>✅ [Pay by card](https://example.org/report.html#scenario=t.py::test_pay_by_card)
@@ -6984,7 +6985,7 @@ Next line is not a separator.
               <div class="delta-step" data-change="equal" data-row="s47_1"><div class="step-text">a document whose <span class="term-ref-unknown has-term-tip" data-term-id="citation">citation</span> still names <code>test_pay</code></div><div class="step-attachments"><div data-row="s47_1_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s47_1_att_0']"
-            @click="toggleAttachment('s47_1_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s47_1_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s47_1_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s47_1_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>✅ [Pay by card](https://example.org/report.html#scenario=t.py::test_pay)
@@ -7002,7 +7003,7 @@ Next line is not a separator.
               <div class="delta-step" data-change="equal" data-row="s47_5"><div class="step-text">the <span class="term-ref-unknown has-term-tip" data-term-id="citation">citation</span> names <code>test_pay_by_card</code></div><div class="step-attachments"><div data-row="s47_5_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s47_5_att_0']"
-            @click="toggleAttachment('s47_5_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
+            @click="toggleAttachment('s47_5_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s47_5_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s47_5_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>✅ [Pay by card](https://example.org/report.html#scenario=t.py::test_pay_by_card)
@@ -7052,7 +7053,7 @@ Next line is not a separator.
               <div class="delta-step" data-change="equal" data-row="s48_1"><div class="step-text">a stale <span class="term-ref-unknown has-term-tip" data-term-id="citation">citation</span> in <code>guide/doc.md</code> linking <code>../examples/r.html</code></div><div class="step-attachments"><div data-row="s48_1_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s48_1_att_0']"
-            @click="toggleAttachment('s48_1_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s48_1_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s48_1_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s48_1_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>✓ [Pay by card](../examples/r.html#scenario=t.py::test_pay)
@@ -7066,7 +7067,7 @@ Next line is not a separator.
               <div class="delta-step" data-change="equal" data-row="s48_3"><div class="step-text">the <span class="term-ref-unknown has-term-tip" data-term-id="citation">citation</span> is read as one and its glyph rewritten</div><div class="step-attachments"><div data-row="s48_3_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s48_3_att_0']"
-            @click="toggleAttachment('s48_3_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
+            @click="toggleAttachment('s48_3_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s48_3_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s48_3_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>✅ [Pay by card](../examples/r.html#scenario=t.py::test_pay)
@@ -7081,7 +7082,7 @@ Next line is not a separator.
               <div class="delta-step" data-change="equal" data-row="s48_1"><div class="step-text">a stale <span class="term-ref-unknown has-term-tip" data-term-id="citation">citation</span> in <code>guide/doc.md</code> linking <code>../examples/r.html</code></div><div class="step-attachments"><div data-row="s48_1_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s48_1_att_0']"
-            @click="toggleAttachment('s48_1_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s48_1_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s48_1_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s48_1_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>✓ [Pay by card](../examples/r.html#scenario=t.py::test_pay)
@@ -7095,7 +7096,7 @@ Next line is not a separator.
               <div class="delta-step" data-change="equal" data-row="s48_3"><div class="step-text">the <span class="term-ref-unknown has-term-tip" data-term-id="citation">citation</span> is read as one and its glyph rewritten</div><div class="step-attachments"><div data-row="s48_3_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s48_3_att_0']"
-            @click="toggleAttachment('s48_3_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
+            @click="toggleAttachment('s48_3_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s48_3_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s48_3_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>✅ [Pay by card](../examples/r.html#scenario=t.py::test_pay)
@@ -7305,7 +7306,7 @@ Next line is not a separator.
               <div class="delta-step" data-change="equal" data-row="s50_1"><div class="step-text">a document holding a <span class="term-ref-unknown has-term-tip" data-term-id="narrated-citation">narrated citation</span> of it, copied with an empty body</div><div class="step-attachments"><div data-row="s50_1_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s50_1_att_0']"
-            @click="toggleAttachment('s50_1_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s50_1_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s50_1_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s50_1_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>Paying:
@@ -7324,7 +7325,7 @@ Next line is not a separator.
               <div class="delta-step" data-change="equal" data-row="s50_3"><div class="step-text">its body holds the scenario&#39;s narration between blank lines</div><div class="step-attachments"><div data-row="s50_3_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s50_3_att_0']"
-            @click="toggleAttachment('s50_3_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
+            @click="toggleAttachment('s50_3_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s50_3_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s50_3_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>Paying:
@@ -7349,7 +7350,7 @@ Next line is not a separator.
               <div class="delta-step" data-change="equal" data-row="s50_1"><div class="step-text">a document holding a <span class="term-ref-unknown has-term-tip" data-term-id="narrated-citation">narrated citation</span> of it, copied with an empty body</div><div class="step-attachments"><div data-row="s50_1_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s50_1_att_0']"
-            @click="toggleAttachment('s50_1_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s50_1_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s50_1_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s50_1_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>Paying:
@@ -7368,7 +7369,7 @@ Next line is not a separator.
               <div class="delta-step" data-change="equal" data-row="s50_3"><div class="step-text">its body holds the scenario&#39;s narration between blank lines</div><div class="step-attachments"><div data-row="s50_3_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s50_3_att_0']"
-            @click="toggleAttachment('s50_3_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
+            @click="toggleAttachment('s50_3_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s50_3_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s50_3_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>Paying:
@@ -7426,7 +7427,7 @@ Next line is not a separator.
               <div class="delta-step" data-change="equal" data-row="s51_1"><div class="step-text">a document whose <span class="term-ref-unknown has-term-tip" data-term-id="narrated-citation">narrated citation</span> of it still ends in &#34;it is charged&#34;</div><div class="step-attachments"><div data-row="s51_1_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s51_1_att_0']"
-            @click="toggleAttachment('s51_1_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s51_1_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s51_1_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s51_1_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>&lt;details markdown=&#34;1&#34;&gt;
@@ -7453,7 +7454,7 @@ Next line is not a separator.
               <div class="delta-step" data-change="equal" data-row="s51_1"><div class="step-text">a document whose <span class="term-ref-unknown has-term-tip" data-term-id="narrated-citation">narrated citation</span> of it still ends in &#34;it is charged&#34;</div><div class="step-attachments"><div data-row="s51_1_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s51_1_att_0']"
-            @click="toggleAttachment('s51_1_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s51_1_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s51_1_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s51_1_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>&lt;details markdown=&#34;1&#34;&gt;
@@ -7559,7 +7560,7 @@ Next line is not a separator.
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s52_case0_col1']"
-            @click="toggleAttachment('s52_case0_col1')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s52_case0_col1')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s52_case0_col1'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
               
             </td>
             
@@ -7599,7 +7600,7 @@ The checkout.
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s52_case1_col1']"
-            @click="toggleAttachment('s52_case1_col1')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s52_case1_col1')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s52_case1_col1'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
               
             </td>
             
@@ -7717,7 +7718,7 @@ The checkout.
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s53_case0_col1']"
-            @click="toggleAttachment('s53_case0_col1')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s53_case0_col1')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s53_case0_col1'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
               
             </td>
             
@@ -7759,7 +7760,7 @@ The checkout.
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s53_case1_col1']"
-            @click="toggleAttachment('s53_case1_col1')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s53_case1_col1')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s53_case1_col1'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
               
             </td>
             
@@ -7801,7 +7802,7 @@ The checkout.
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s53_case2_col1']"
-            @click="toggleAttachment('s53_case2_col1')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s53_case2_col1')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s53_case2_col1'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
               
             </td>
             
@@ -7843,7 +7844,7 @@ After.
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s53_case3_col1']"
-            @click="toggleAttachment('s53_case3_col1')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s53_case3_col1')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s53_case3_col1'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
               
             </td>
             
@@ -7929,7 +7930,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s54_1"><div class="step-text">the <span class="term-ref-unknown has-term-tip" data-term-id="narrated-citation">narrated citation</span> the copy menu copies, pasted into a document</div><div class="step-attachments"><div data-row="s54_1_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s54_1_att_0']"
-            @click="toggleAttachment('s54_1_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s54_1_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s54_1_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s54_1_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>&lt;details markdown=&#34;1&#34;&gt;
@@ -7946,7 +7947,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s54_3"><div class="step-text">its body holds the scenario&#39;s narration</div><div class="step-attachments"><div data-row="s54_3_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s54_3_att_0']"
-            @click="toggleAttachment('s54_3_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
+            @click="toggleAttachment('s54_3_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s54_3_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s54_3_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>&lt;details markdown=&#34;1&#34;&gt;
@@ -7971,7 +7972,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s54_1"><div class="step-text">the <span class="term-ref-unknown has-term-tip" data-term-id="narrated-citation">narrated citation</span> the copy menu copies, pasted into a document</div><div class="step-attachments"><div data-row="s54_1_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s54_1_att_0']"
-            @click="toggleAttachment('s54_1_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s54_1_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s54_1_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s54_1_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>&lt;details markdown=&#34;1&#34;&gt;
@@ -7988,7 +7989,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s54_3"><div class="step-text">its body holds the scenario&#39;s narration</div><div class="step-attachments"><div data-row="s54_3_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s54_3_att_0']"
-            @click="toggleAttachment('s54_3_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
+            @click="toggleAttachment('s54_3_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s54_3_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s54_3_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>&lt;details markdown=&#34;1&#34;&gt;
@@ -8046,7 +8047,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s55_1"><div class="step-text">a document holding a <span class="term-ref-unknown has-term-tip" data-term-id="narrated-citation">narrated citation</span> of it, copied with an empty body</div><div class="step-attachments"><div data-row="s55_1_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s55_1_att_0']"
-            @click="toggleAttachment('s55_1_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s55_1_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s55_1_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s55_1_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>&lt;details markdown=&#34;1&#34;&gt;
@@ -8063,7 +8064,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s55_3"><div class="step-text">its glyph reads ❌ and its body holds the narration</div><div class="step-attachments"><div data-row="s55_3_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s55_3_att_0']"
-            @click="toggleAttachment('s55_3_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
+            @click="toggleAttachment('s55_3_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s55_3_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s55_3_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>&lt;details markdown=&#34;1&#34;&gt;
@@ -8086,7 +8087,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s55_1"><div class="step-text">a document holding a <span class="term-ref-unknown has-term-tip" data-term-id="narrated-citation">narrated citation</span> of it, copied with an empty body</div><div class="step-attachments"><div data-row="s55_1_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s55_1_att_0']"
-            @click="toggleAttachment('s55_1_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s55_1_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s55_1_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s55_1_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>&lt;details markdown=&#34;1&#34;&gt;
@@ -8103,7 +8104,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s55_3"><div class="step-text">its glyph reads ❌ and its body holds the narration</div><div class="step-attachments"><div data-row="s55_3_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s55_3_att_0']"
-            @click="toggleAttachment('s55_3_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
+            @click="toggleAttachment('s55_3_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s55_3_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s55_3_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>&lt;details markdown=&#34;1&#34;&gt;
@@ -8333,7 +8334,7 @@ After.
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s57_case0_col1']"
-            @click="toggleAttachment('s57_case0_col1')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s57_case0_col1')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s57_case0_col1'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
               
             </td>
             
@@ -8342,7 +8343,7 @@ After.
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s57_case0_col2']"
-            @click="toggleAttachment('s57_case0_col2')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
+            @click="toggleAttachment('s57_case0_col2')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s57_case0_col2'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
               
             </td>
             
@@ -8406,7 +8407,7 @@ After.
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s57_case1_col1']"
-            @click="toggleAttachment('s57_case1_col1')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
+            @click="toggleAttachment('s57_case1_col1')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s57_case1_col1'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>document</button>
               
             </td>
             
@@ -8415,7 +8416,7 @@ After.
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s57_case1_col2']"
-            @click="toggleAttachment('s57_case1_col2')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
+            @click="toggleAttachment('s57_case1_col2')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s57_case1_col2'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>updated document</button>
               
             </td>
             
@@ -10565,7 +10566,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s95_0"><div class="step-text">a then <span class="term-ref-object term-ref--link has-term-tip" data-term-id="before:step" data-term-entry="step" data-change="changed">step</span> whose only assert sits under an <code>if</code></div><div class="step-attachments"><div data-row="s95_0_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s95_0_att_0']"
-            @click="toggleAttachment('s95_0_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>step body</button>
+            @click="toggleAttachment('s95_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s95_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>step body</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s95_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>def test_a():
@@ -10587,7 +10588,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s95_0"><div class="step-text">a then <span class="term-ref-object term-ref--link has-term-tip" data-term-id="step" data-change="changed">step</span> whose only assert sits under an <code>if</code></div><div class="step-attachments"><div data-row="s95_0_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s95_0_att_0']"
-            @click="toggleAttachment('s95_0_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>step body</button>
+            @click="toggleAttachment('s95_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s95_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>step body</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s95_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>def test_a():
@@ -10650,7 +10651,7 @@ After.
               <div class="step-text">the error names the file it read</div><div class="step-attachments"><div>
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s96_3_att_0']"
-            @click="toggleAttachment('s96_3_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>error</button>
+            @click="toggleAttachment('s96_3_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s96_3_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>error</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s96_3_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>r.json is not a valid pytest-given report:
@@ -10701,7 +10702,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s97_0"><div class="step-text">a <span class="term-ref-object term-ref--link has-term-tip" data-term-id="before:report" data-term-entry="report" data-change="changed">report</span> whose <span class="term-ref-object has-term-tip" data-term-id="story">story</span> and <span class="term-ref-object has-term-tip" data-term-id="scenario">scenario</span> reference <span class="term-ref-unknown has-term-tip" data-term-id="instance">instances</span> of an actor and a work object, and an <span class="term-ref-unknown has-term-tip" data-term-id="inflection">inflection</span></div><div class="step-attachments"><div data-row="s97_0_att_0">
       <button type="button" class="btn-reset attachment-badge" data-change="changed"
             :aria-expanded="!!expandedAttachments['s97_0_att_0']"
-            @click="toggleAttachment('s97_0_att_0')"><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-json"/></svg>Report data</button>
+            @click="toggleAttachment('s97_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s97_0_att_0'] }"></span><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-json"/></svg>Report data</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s97_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content delta-diff" data-scroll-pair="s97_0_att_0">
@@ -10739,7 +10740,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s97_0"><div class="step-text">a <span class="term-ref-object term-ref--link has-term-tip" data-term-id="report" data-change="changed">report</span> whose <span class="term-ref-object has-term-tip" data-term-id="story">story</span> and <span class="term-ref-object has-term-tip" data-term-id="scenario">scenario</span> reference <span class="term-ref-unknown has-term-tip" data-term-id="instance">instances</span> of an actor and a work object, and an <span class="term-ref-unknown has-term-tip" data-term-id="inflection">inflection</span></div><div class="step-attachments"><div data-row="s97_0_att_0">
       <button type="button" class="btn-reset attachment-badge" data-change="changed"
             :aria-expanded="!!expandedAttachments['s97_0_att_0']"
-            @click="toggleAttachment('s97_0_att_0')"><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-json"/></svg>Report data</button>
+            @click="toggleAttachment('s97_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s97_0_att_0'] }"></span><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-json"/></svg>Report data</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s97_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content delta-diff" data-scroll-pair="s97_0_att_0">
@@ -10993,7 +10994,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s102_2"><div class="step-text">the heading is checked and each <span class="term-ref-object term-ref--link has-term-tip" data-term-id="before:step" data-term-entry="step" data-change="changed">step</span> is a phase bullet</div><div class="step-attachments"><div data-row="s102_2_att_0">
       <button type="button" class="btn-reset attachment-badge" data-change="changed"
             :aria-expanded="!!expandedAttachments['s102_2_att_0']"
-            @click="toggleAttachment('s102_2_att_0')"><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
+            @click="toggleAttachment('s102_2_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s102_2_att_0'] }"></span><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s102_2_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content delta-diff" data-scroll-pair="s102_2_att_0">
@@ -11017,7 +11018,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s102_2"><div class="step-text">the heading is checked and each <span class="term-ref-object term-ref--link has-term-tip" data-term-id="step" data-change="changed">step</span> is a phase bullet</div><div class="step-attachments"><div data-row="s102_2_att_0">
       <button type="button" class="btn-reset attachment-badge" data-change="changed"
             :aria-expanded="!!expandedAttachments['s102_2_att_0']"
-            @click="toggleAttachment('s102_2_att_0')"><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
+            @click="toggleAttachment('s102_2_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s102_2_att_0'] }"></span><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s102_2_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content delta-diff" data-scroll-pair="s102_2_att_0">
@@ -11071,7 +11072,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s103_1"><div class="step-text">the Markdown <span class="term-ref-object term-ref--link has-term-tip" data-term-id="before:report" data-term-entry="report" data-change="changed">report</span> is rendered</div><div class="step-attachments"><div data-row="s103_1_att_0">
       <button type="button" class="btn-reset attachment-badge" data-change="changed"
             :aria-expanded="!!expandedAttachments['s103_1_att_0']"
-            @click="toggleAttachment('s103_1_att_0')"><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
+            @click="toggleAttachment('s103_1_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s103_1_att_0'] }"></span><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s103_1_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content delta-diff" data-scroll-pair="s103_1_att_0">
@@ -11091,7 +11092,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s103_1"><div class="step-text">the Markdown <span class="term-ref-object term-ref--link has-term-tip" data-term-id="report" data-change="changed">report</span> is rendered</div><div class="step-attachments"><div data-row="s103_1_att_0">
       <button type="button" class="btn-reset attachment-badge" data-change="changed"
             :aria-expanded="!!expandedAttachments['s103_1_att_0']"
-            @click="toggleAttachment('s103_1_att_0')"><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
+            @click="toggleAttachment('s103_1_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s103_1_att_0'] }"></span><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s103_1_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content delta-diff" data-scroll-pair="s103_1_att_0">
@@ -11144,7 +11145,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s104_2"><div class="step-text">the <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="before:term-ref" data-term-entry="term-ref" data-change="changed">term ref</span> renders in guillemets, the value verbatim and the placeholder in braces</div><div class="step-attachments"><div data-row="s104_2_att_0">
       <button type="button" class="btn-reset attachment-badge" data-change="changed"
             :aria-expanded="!!expandedAttachments['s104_2_att_0']"
-            @click="toggleAttachment('s104_2_att_0')"><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
+            @click="toggleAttachment('s104_2_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s104_2_att_0'] }"></span><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s104_2_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content delta-diff" data-scroll-pair="s104_2_att_0">
@@ -11162,7 +11163,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s104_2"><div class="step-text">the <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="term-ref" data-change="changed">term ref</span> renders in guillemets, the value verbatim and the placeholder in braces</div><div class="step-attachments"><div data-row="s104_2_att_0">
       <button type="button" class="btn-reset attachment-badge" data-change="changed"
             :aria-expanded="!!expandedAttachments['s104_2_att_0']"
-            @click="toggleAttachment('s104_2_att_0')"><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
+            @click="toggleAttachment('s104_2_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s104_2_att_0'] }"></span><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s104_2_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content delta-diff" data-scroll-pair="s104_2_att_0">
@@ -11212,7 +11213,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s105_2"><div class="step-text">the heading counts the cases and the <span class="term-ref-object has-term-tip" data-term-id="parameter-table">parameter table</span> lists each row</div><div class="step-attachments"><div data-row="s105_2_att_0">
       <button type="button" class="btn-reset attachment-badge" data-change="changed"
             :aria-expanded="!!expandedAttachments['s105_2_att_0']"
-            @click="toggleAttachment('s105_2_att_0')"><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
+            @click="toggleAttachment('s105_2_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s105_2_att_0'] }"></span><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s105_2_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content delta-diff" data-scroll-pair="s105_2_att_0">
@@ -11230,7 +11231,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s105_2"><div class="step-text">the heading counts the cases and the <span class="term-ref-object has-term-tip" data-term-id="parameter-table">parameter table</span> lists each row</div><div class="step-attachments"><div data-row="s105_2_att_0">
       <button type="button" class="btn-reset attachment-badge" data-change="changed"
             :aria-expanded="!!expandedAttachments['s105_2_att_0']"
-            @click="toggleAttachment('s105_2_att_0')"><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
+            @click="toggleAttachment('s105_2_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s105_2_att_0'] }"></span><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s105_2_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content delta-diff" data-scroll-pair="s105_2_att_0">
@@ -11284,7 +11285,7 @@ After.
               <div class="step-text">the table prints true and false, and the step shows both phrases</div><div class="step-attachments"><div>
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s106_2_att_0']"
-            @click="toggleAttachment('s106_2_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
+            @click="toggleAttachment('s106_2_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s106_2_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s106_2_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre># proj
@@ -11379,7 +11380,7 @@ After.
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s107_case0_diff0']"
-            @click="toggleAttachment('s107_case0_diff0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
+            @click="toggleAttachment('s107_case0_diff0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s107_case0_diff0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
               
             </td>
                 <td class="param-status" data-block="frame"><span class="dot-passed">✓</span></td>
@@ -11421,7 +11422,7 @@ After.
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s107_case1_diff0']"
-            @click="toggleAttachment('s107_case1_diff0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
+            @click="toggleAttachment('s107_case1_diff0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s107_case1_diff0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
               
             </td>
                 <td class="param-status" data-block="frame"><span class="dot-passed">✓</span></td>
@@ -11463,7 +11464,7 @@ After.
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s107_case2_diff0']"
-            @click="toggleAttachment('s107_case2_diff0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
+            @click="toggleAttachment('s107_case2_diff0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s107_case2_diff0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
               
             </td>
                 <td class="param-status" data-block="frame"><span class="dot-passed">✓</span></td>
@@ -11505,7 +11506,7 @@ After.
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s107_case3_diff0']"
-            @click="toggleAttachment('s107_case3_diff0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
+            @click="toggleAttachment('s107_case3_diff0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s107_case3_diff0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
               
             </td>
                 <td class="param-status" data-block="frame"><span class="dot-passed">✓</span></td>
@@ -11547,7 +11548,7 @@ After.
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s107_case4_diff0']"
-            @click="toggleAttachment('s107_case4_diff0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
+            @click="toggleAttachment('s107_case4_diff0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s107_case4_diff0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
               
             </td>
                 <td class="param-status" data-block="frame"><span class="dot-passed">✓</span></td>
@@ -11605,7 +11606,7 @@ After.
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s107_case0_diff0']"
-            @click="toggleAttachment('s107_case0_diff0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
+            @click="toggleAttachment('s107_case0_diff0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s107_case0_diff0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
               
             </td>
                 <td class="param-status" data-block="frame"><span class="dot-passed">✓</span></td>
@@ -11647,7 +11648,7 @@ After.
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s107_case1_diff0']"
-            @click="toggleAttachment('s107_case1_diff0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
+            @click="toggleAttachment('s107_case1_diff0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s107_case1_diff0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
               
             </td>
                 <td class="param-status" data-block="frame"><span class="dot-passed">✓</span></td>
@@ -11689,7 +11690,7 @@ After.
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s107_case2_diff0']"
-            @click="toggleAttachment('s107_case2_diff0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
+            @click="toggleAttachment('s107_case2_diff0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s107_case2_diff0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
               
             </td>
                 <td class="param-status" data-block="frame"><span class="dot-passed">✓</span></td>
@@ -11731,7 +11732,7 @@ After.
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s107_case3_diff0']"
-            @click="toggleAttachment('s107_case3_diff0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
+            @click="toggleAttachment('s107_case3_diff0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s107_case3_diff0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
               
             </td>
                 <td class="param-status" data-block="frame"><span class="dot-passed">✓</span></td>
@@ -11773,7 +11774,7 @@ After.
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s107_case4_diff0']"
-            @click="toggleAttachment('s107_case4_diff0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
+            @click="toggleAttachment('s107_case4_diff0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s107_case4_diff0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
               
             </td>
                 <td class="param-status" data-block="frame"><span class="dot-passed">✓</span></td>
@@ -11841,7 +11842,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s108_0"><div class="step-text">a failed <span class="term-ref-object has-term-tip" data-term-id="scenario">scenario</span> carrying a two-line error and an internal frame</div><div class="step-attachments"><div data-row="s108_0_att_0">
       <button type="button" class="btn-reset attachment-badge" data-change="changed"
             :aria-expanded="!!expandedAttachments['s108_0_att_0']"
-            @click="toggleAttachment('s108_0_att_0')"><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-json"/></svg>Error record</button>
+            @click="toggleAttachment('s108_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s108_0_att_0'] }"></span><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-json"/></svg>Error record</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s108_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content delta-diff" data-scroll-pair="s108_0_att_0">
@@ -11856,7 +11857,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s108_2"><div class="step-text">the heading is crossed and the error follows the steps</div><div class="step-attachments"><div data-row="s108_2_att_0">
       <button type="button" class="btn-reset attachment-badge" data-change="changed"
             :aria-expanded="!!expandedAttachments['s108_2_att_0']"
-            @click="toggleAttachment('s108_2_att_0')"><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
+            @click="toggleAttachment('s108_2_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s108_2_att_0'] }"></span><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s108_2_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content delta-diff" data-scroll-pair="s108_2_att_0">
@@ -11878,7 +11879,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s108_0"><div class="step-text">a failed <span class="term-ref-object has-term-tip" data-term-id="scenario">scenario</span> carrying a two-line error and an internal frame</div><div class="step-attachments"><div data-row="s108_0_att_0">
       <button type="button" class="btn-reset attachment-badge" data-change="changed"
             :aria-expanded="!!expandedAttachments['s108_0_att_0']"
-            @click="toggleAttachment('s108_0_att_0')"><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-json"/></svg>Error record</button>
+            @click="toggleAttachment('s108_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s108_0_att_0'] }"></span><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-json"/></svg>Error record</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s108_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content delta-diff" data-scroll-pair="s108_0_att_0">
@@ -11893,7 +11894,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s108_2"><div class="step-text">the heading is crossed and the error follows the steps</div><div class="step-attachments"><div data-row="s108_2_att_0">
       <button type="button" class="btn-reset attachment-badge" data-change="changed"
             :aria-expanded="!!expandedAttachments['s108_2_att_0']"
-            @click="toggleAttachment('s108_2_att_0')"><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
+            @click="toggleAttachment('s108_2_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s108_2_att_0'] }"></span><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s108_2_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content delta-diff" data-scroll-pair="s108_2_att_0">
@@ -11950,7 +11951,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s109_2"><div class="step-text">the <span class="term-ref-object has-term-tip" data-term-id="attachment">attachment</span> content sits in an indented fence, not inline</div><div class="step-attachments"><div data-row="s109_2_att_0">
       <button type="button" class="btn-reset attachment-badge" data-change="changed"
             :aria-expanded="!!expandedAttachments['s109_2_att_0']"
-            @click="toggleAttachment('s109_2_att_0')"><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
+            @click="toggleAttachment('s109_2_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s109_2_att_0'] }"></span><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s109_2_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content delta-diff" data-scroll-pair="s109_2_att_0">
@@ -11974,7 +11975,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s109_2"><div class="step-text">the <span class="term-ref-object has-term-tip" data-term-id="attachment">attachment</span> content sits in an indented fence, not inline</div><div class="step-attachments"><div data-row="s109_2_att_0">
       <button type="button" class="btn-reset attachment-badge" data-change="changed"
             :aria-expanded="!!expandedAttachments['s109_2_att_0']"
-            @click="toggleAttachment('s109_2_att_0')"><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
+            @click="toggleAttachment('s109_2_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s109_2_att_0'] }"></span><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s109_2_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content delta-diff" data-scroll-pair="s109_2_att_0">
@@ -12029,7 +12030,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s110_2"><div class="step-text">the heading is marked skipped and the reason follows the node ID</div><div class="step-attachments"><div data-row="s110_2_att_0">
       <button type="button" class="btn-reset attachment-badge" data-change="changed"
             :aria-expanded="!!expandedAttachments['s110_2_att_0']"
-            @click="toggleAttachment('s110_2_att_0')"><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
+            @click="toggleAttachment('s110_2_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s110_2_att_0'] }"></span><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s110_2_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content delta-diff" data-scroll-pair="s110_2_att_0">
@@ -12047,7 +12048,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s110_2"><div class="step-text">the heading is marked skipped and the reason follows the node ID</div><div class="step-attachments"><div data-row="s110_2_att_0">
       <button type="button" class="btn-reset attachment-badge" data-change="changed"
             :aria-expanded="!!expandedAttachments['s110_2_att_0']"
-            @click="toggleAttachment('s110_2_att_0')"><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
+            @click="toggleAttachment('s110_2_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s110_2_att_0'] }"></span><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s110_2_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content delta-diff" data-scroll-pair="s110_2_att_0">
@@ -12100,7 +12101,7 @@ After.
               <div class="step-text">the three errors follow one another, first to third</div><div class="step-attachments"><div>
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s111_2_att_0']"
-            @click="toggleAttachment('s111_2_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
+            @click="toggleAttachment('s111_2_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s111_2_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s111_2_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre># proj
@@ -12158,7 +12159,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s112_1"><div class="step-text">the Markdown <span class="term-ref-object term-ref--link has-term-tip" data-term-id="before:report" data-term-entry="report" data-change="changed">report</span> is rendered</div><div class="step-attachments"><div data-row="s112_1_att_0">
       <button type="button" class="btn-reset attachment-badge" data-change="changed"
             :aria-expanded="!!expandedAttachments['s112_1_att_0']"
-            @click="toggleAttachment('s112_1_att_0')"><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
+            @click="toggleAttachment('s112_1_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s112_1_att_0'] }"></span><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s112_1_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content delta-diff" data-scroll-pair="s112_1_att_0">
@@ -12184,7 +12185,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s112_1"><div class="step-text">the Markdown <span class="term-ref-object term-ref--link has-term-tip" data-term-id="report" data-change="changed">report</span> is rendered</div><div class="step-attachments"><div data-row="s112_1_att_0">
       <button type="button" class="btn-reset attachment-badge" data-change="changed"
             :aria-expanded="!!expandedAttachments['s112_1_att_0']"
-            @click="toggleAttachment('s112_1_att_0')"><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
+            @click="toggleAttachment('s112_1_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s112_1_att_0'] }"></span><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>Rendered Markdown</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s112_1_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content delta-diff" data-scroll-pair="s112_1_att_0">
@@ -12519,7 +12520,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s118_1"><div class="step-text">the HTML, the Markdown <span class="term-ref-object term-ref--link has-term-tip" data-term-id="before:report" data-term-entry="report" data-change="changed">report</span> and a <span class="term-ref-unknown has-term-tip" data-term-id="citation">citation</span> show it</div><div class="step-attachments"><div data-row="s118_1_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s118_1_att_0']"
-            @click="toggleAttachment('s118_1_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>outputs</button>
+            @click="toggleAttachment('s118_1_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s118_1_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>outputs</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s118_1_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>Books a &lt;strong&gt;suite&lt;/strong&gt; with &lt;code&gt;late_checkout&lt;/code&gt;
@@ -12539,7 +12540,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s118_1"><div class="step-text">the HTML, the Markdown <span class="term-ref-object term-ref--link has-term-tip" data-term-id="report" data-change="changed">report</span> and a <span class="term-ref-unknown has-term-tip" data-term-id="citation">citation</span> show it</div><div class="step-attachments"><div data-row="s118_1_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s118_1_att_0']"
-            @click="toggleAttachment('s118_1_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>outputs</button>
+            @click="toggleAttachment('s118_1_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s118_1_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>outputs</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s118_1_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>Books a &lt;strong&gt;suite&lt;/strong&gt; with &lt;code&gt;late_checkout&lt;/code&gt;
@@ -12592,7 +12593,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s119_1"><div class="step-text">the HTML, the Markdown <span class="term-ref-object term-ref--link has-term-tip" data-term-id="before:report" data-term-entry="report" data-change="changed">report</span> and a <span class="term-ref-unknown has-term-tip" data-term-id="citation">citation</span> show it</div><div class="step-attachments"><div data-row="s119_1_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s119_1_att_0']"
-            @click="toggleAttachment('s119_1_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>outputs</button>
+            @click="toggleAttachment('s119_1_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s119_1_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>outputs</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s119_1_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>**Guest books**
@@ -12612,7 +12613,7 @@ After.
               <div class="delta-step" data-change="equal" data-row="s119_1"><div class="step-text">the HTML, the Markdown <span class="term-ref-object term-ref--link has-term-tip" data-term-id="report" data-change="changed">report</span> and a <span class="term-ref-unknown has-term-tip" data-term-id="citation">citation</span> show it</div><div class="step-attachments"><div data-row="s119_1_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s119_1_att_0']"
-            @click="toggleAttachment('s119_1_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>outputs</button>
+            @click="toggleAttachment('s119_1_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s119_1_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>outputs</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s119_1_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>**Guest books**

@@ -234,7 +234,7 @@
   {%- macro attachment_badge(cell_id, label, content_type, change=none, lead='') -%}
     <button type="button" class="btn-reset attachment-badge"{% if change %} data-change="{{ change }}"{% endif %}
             :aria-expanded="!!expandedAttachments['{{ cell_id }}']"
-            @click="toggleAttachment('{{ cell_id }}')">{{ lead }}{{ attachment_icon(content_type) }}{{ label }}</button>
+            @click="toggleAttachment('{{ cell_id }}')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['{{ cell_id }}'] }"></span>{{ lead }}{{ attachment_icon(content_type) }}{{ label }}</button>
   {%- endmacro -%}
 
   {#- An attachment's payload. An SVG is an `<img>` too, never inlined, so no

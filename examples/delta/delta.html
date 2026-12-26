@@ -1057,6 +1057,7 @@ span.param-highlight {
 
 
 .param-table td .attachment-badge { margin-top: -2px; }
+.attachment-badge .step-chevron { margin-right: 7px; }
 .attachment-badge:hover { background: var(--border); }
 
 .attachment-badge--static { cursor: default; }
@@ -2442,7 +2443,7 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
       <span class="run-tip-row"> <span>Report</span> <span>Delta Example, 6 scenarios</span></span>
       <span class="run-tip-row"> <span>Project</span> <span>delta-example</span></span>
       <span class="run-tip-row"> <span>Commit</span> <span class="run-tip-code">e13e037f15df9e15ad79727d874f8457819b872c</span></span>
-      <span class="run-tip-row"> <span>Ran</span> <span><time datetime="2026-12-26T09:50:01.201739+00:00" data-local-time="zoned">2026-12-26 09:50 UTC</time></span></span>
+      <span class="run-tip-row"> <span>Ran</span> <span><time datetime="2026-12-26T09:50:16.552392+00:00" data-local-time="zoned">2026-12-26 09:50 UTC</time></span></span>
       <span class="run-tip-row"> <span>File</span> <span>before.json</span></span><span class="run-tip-rule"></span>
       <span class="run-tip-row"> <span>Language</span> <span>Python 3.14.11</span></span>
       <span class="run-tip-row"> <span>Runner</span> <span>pytest 9.2.0</span></span>
@@ -2451,14 +2452,14 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
       <span class="run-tip-row"> <span>Report</span> <span>Delta Example, 6 scenarios</span></span>
       <span class="run-tip-row"> <span>Project</span> <span>delta-example</span></span>
       <span class="run-tip-row"> <span>Commit</span> <span class="run-tip-code">f801e68a529717ed6f9f00492be6753acc62e9c0</span></span>
-      <span class="run-tip-row"> <span>Ran</span> <span><time datetime="2026-12-26T09:50:01.582665+00:00" data-local-time="zoned">2026-12-26 09:50 UTC</time></span></span>
+      <span class="run-tip-row"> <span>Ran</span> <span><time datetime="2026-12-26T09:50:16.884320+00:00" data-local-time="zoned">2026-12-26 09:50 UTC</time></span></span>
       <span class="run-tip-row"> <span>File</span> <span>after.json</span></span><span class="run-tip-rule"></span>
       <span class="run-tip-row"> <span>Language</span> <span>Python 3.14.11</span></span>
       <span class="run-tip-row"> <span>Runner</span> <span>pytest 9.2.0</span></span>
       <span class="run-tip-row"> <span>Recorder</span> <span>pytest-given 0.7.2</span></span></span></span>
       </p>
       <span class="run-trigger topbar-version" tabindex="0" aria-describedby="built-tip">pytest-given 0.7.2<span class="run-tip" id="built-tip" role="tooltip">
-      <span class="run-tip-row"> <span>Built</span> <span><time datetime="2026-12-26T09:50:01.873166+00:00" data-local-time="zoned">2026-12-26 09:50 UTC</time></span></span>
+      <span class="run-tip-row"> <span>Built</span> <span><time datetime="2026-12-26T09:50:17.121856+00:00" data-local-time="zoned">2026-12-26 09:50 UTC</time></span></span>
       <span class="run-tip-row"> <span>Builder</span> <span>pytest-given 0.7.2</span></span></span></span>
       <div class="seg-toggle" role="group" aria-label="Theme">
         <button type="button" class="btn-reset seg-btn" :class="{ active: themeChoice === 'light' }" :aria-pressed="themeChoice === 'light'" @click="setTheme('light')">Light</button>
@@ -2650,7 +2651,7 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
               <div class="delta-step" data-change="equal" data-row="s0_2"><div class="step-text">the hotel hands her a key card</div><div class="step-attachments"><div data-row="s0_2_att_0">
       <button type="button" class="btn-reset attachment-badge" data-change="changed"
             :aria-expanded="!!expandedAttachments['s0_2_att_0']"
-            @click="toggleAttachment('s0_2_att_0')"><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>receipt</button>
+            @click="toggleAttachment('s0_2_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s0_2_att_0'] }"></span><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>receipt</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s0_2_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content delta-diff" data-scroll-pair="s0_2_att_0">
@@ -2674,7 +2675,7 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
               <div class="delta-step" data-change="equal" data-row="s0_2"><div class="step-text">the hotel hands her a key card</div><div class="step-attachments"><div data-row="s0_2_att_0">
       <button type="button" class="btn-reset attachment-badge" data-change="changed"
             :aria-expanded="!!expandedAttachments['s0_2_att_0']"
-            @click="toggleAttachment('s0_2_att_0')"><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>receipt</button>
+            @click="toggleAttachment('s0_2_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s0_2_att_0'] }"></span><span class="delta-badge-lead">~</span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>receipt</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s0_2_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content delta-diff" data-scroll-pair="s0_2_att_0">
@@ -2792,7 +2793,7 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
               <div class="delta-step" data-change="added" data-row="s2_2"><div class="step-text">he accepts the offer</div><div class="step-attachments"><div>
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s2_2_att_0']"
-            @click="toggleAttachment('s2_2_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>offer</button>
+            @click="toggleAttachment('s2_2_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s2_2_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>offer</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s2_2_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>Suite: 101
@@ -2910,7 +2911,7 @@ Rate: unchanged</pre></div>
         <span class="delta-change-label" data-change="changed">changed</span>
         <button type="button" class="btn-reset scenario-tag" data-tag="error-handling" :class="{ 'active-tag': tagFilters.includes($el.dataset.tag) }" :aria-pressed="tagFilters.includes($el.dataset.tag)" @click.stop="filterByTag($el.dataset.tag)">error-handling</button>
         <span class="scenario-status delta-status">⊗ expected failure → ✗ failed</span>
-        <span class="scenario-duration">13ms</span>
+        <span class="scenario-duration">12ms</span>
       </span>
     </div>
 
@@ -2966,7 +2967,7 @@ Rate: unchanged</pre></div>
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s5_before_case0_col0']"
-            @click="toggleAttachment('s5_before_case0_col0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>booking</button>
+            @click="toggleAttachment('s5_before_case0_col0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s5_before_case0_col0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>booking</button>
               
             </td>
                 <td data-param="payment_method" data-block="1" data-subst="payment_method">credit card</td>
@@ -3011,7 +3012,7 @@ Status: pending</pre></div>
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s5_case1_diff0']"
-            @click="toggleAttachment('s5_case1_diff0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>booking</button>
+            @click="toggleAttachment('s5_case1_diff0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s5_case1_diff0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>booking</button>
               
             </td>
                 <td data-param="payment_method" data-block="1" data-subst="payment_method">debit card</td>
@@ -3048,7 +3049,7 @@ Status: pending</pre></div>
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s5_before_case2_col0']"
-            @click="toggleAttachment('s5_before_case2_col0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>booking</button>
+            @click="toggleAttachment('s5_before_case2_col0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s5_before_case2_col0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>booking</button>
               
             </td>
                 <td data-param="payment_method" data-block="1" data-subst="payment_method">bank transfer</td>
@@ -3153,7 +3154,7 @@ Status: pending</pre></div>
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s5_after_case0_col0']"
-            @click="toggleAttachment('s5_after_case0_col0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>booking</button>
+            @click="toggleAttachment('s5_after_case0_col0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s5_after_case0_col0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>booking</button>
               
             </td>
                 <td data-param="payment_method" data-block="1" data-subst="payment_method">credit card</td>
@@ -3198,7 +3199,7 @@ Status: pending</pre></div>
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s5_case1_diff0']"
-            @click="toggleAttachment('s5_case1_diff0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>booking</button>
+            @click="toggleAttachment('s5_case1_diff0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s5_case1_diff0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>booking</button>
               
             </td>
                 <td data-param="payment_method" data-block="1" data-subst="payment_method">debit card</td>
@@ -3278,7 +3279,7 @@ Status: pending</pre></div>
               
               <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s5_after_case4_col0']"
-            @click="toggleAttachment('s5_after_case4_col0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>booking</button>
+            @click="toggleAttachment('s5_after_case4_col0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s5_after_case4_col0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>booking</button>
               
             </td>
                 <td data-param="payment_method" data-block="1" data-subst="payment_method">voucher</td>

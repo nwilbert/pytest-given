@@ -20,6 +20,7 @@ form `## [x.y.z] - YYYY-MM-DD`.
 
 ### Changed
 
+- The HTML and delta reports show a chevron on an attachment's badge, pointing down while the attachment is open.
 - A report path whose file name holds a backslash or starts like a Windows drive (`a:b.json`) is refused.
 - **Breaking.** `attach` reads `bytes`, `bytearray`, `memoryview`, an `io.BytesIO` and a `pathlib.Path` as an image instead of storing their text: pass `attach(label, str(content))` to keep the old text.
 - **Breaking.** A bare `--given-json` writes `given-report/report.json` and `pytest-given delta` writes `given-report/delta.json`, instead of `report-data.json` and `delta-data.json`, and the CLI reads `given-report/report.json` by default: update scripts that name the old paths, and delete the old files, which no run updates anymore.

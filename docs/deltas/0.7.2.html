@@ -1057,6 +1057,7 @@ span.param-highlight {
 
 
 .param-table td .attachment-badge { margin-top: -2px; }
+.attachment-badge .step-chevron { margin-right: 7px; }
 .attachment-badge:hover { background: var(--border); }
 
 .attachment-badge--static { cursor: default; }
@@ -2683,7 +2684,7 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
               <div class="delta-step" data-change="equal" data-row="s1_0"><div class="step-text">a suite that nests across phases and mistypes a term</div><div class="step-attachments"><div data-row="s1_0_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s1_0_att_0']"
-            @click="toggleAttachment('s1_0_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
+            @click="toggleAttachment('s1_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s1_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s1_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>
@@ -2717,7 +2718,7 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
               <div class="delta-step" data-change="equal" data-row="s1_0"><div class="step-text">a suite that nests across phases and mistypes a term</div><div class="step-attachments"><div data-row="s1_0_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s1_0_att_0']"
-            @click="toggleAttachment('s1_0_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
+            @click="toggleAttachment('s1_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s1_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s1_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>
@@ -2784,7 +2785,7 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
               <div class="step-text">a <span class="term-ref-object has-term-tip" data-term-id="scenario">scenario</span> marked xfail that attaches outside every <span class="term-ref-object has-term-tip" data-term-id="step">step</span></div><div class="step-attachments"><div>
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s2_0_att_0']"
-            @click="toggleAttachment('s2_0_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
+            @click="toggleAttachment('s2_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s2_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s2_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>import pytest
@@ -2842,7 +2843,7 @@ def test_early():
               <div class="step-text">a <span class="term-ref-object has-term-tip" data-term-id="scenario">scenario</span> that fails its first attempt and passes the next</div><div class="step-attachments"><div>
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s3_0_att_0']"
-            @click="toggleAttachment('s3_0_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
+            @click="toggleAttachment('s3_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s3_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s3_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>from pytest_given import scenario, given, then
@@ -2905,7 +2906,7 @@ def test_flaky():
               <div class="delta-step" data-change="equal" data-row="s4_0"><div class="step-text">a <code>Template</code> <span class="term-ref-unknown has-term-tip" data-term-id="given-annotation">given annotation</span> on a <span class="term-ref-unknown has-term-tip" data-term-id="plain-fixture">plain fixture</span> parameter</div><div class="step-attachments"><div data-row="s4_0_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s4_0_att_0']"
-            @click="toggleAttachment('s4_0_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
+            @click="toggleAttachment('s4_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s4_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s4_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>from typing import Annotated
@@ -2934,7 +2935,7 @@ def test_it(room: Annotated[int, given(Template(&#39;room {room} is free&#39;))]
               <div class="delta-step" data-change="equal" data-row="s4_0"><div class="step-text">a <code>Template</code> <span class="term-ref-unknown has-term-tip" data-term-id="given-annotation">given annotation</span> on a <span class="term-ref-unknown has-term-tip" data-term-id="plain-fixture">plain fixture</span> parameter</div><div class="step-attachments"><div data-row="s4_0_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s4_0_att_0']"
-            @click="toggleAttachment('s4_0_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
+            @click="toggleAttachment('s4_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s4_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s4_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>from typing import Annotated
@@ -2997,7 +2998,7 @@ def test_it(room: Annotated[int, given(Template(&#39;room {room} is free&#39;))]
               <div class="delta-step" data-change="equal" data-row="s5_0"><div class="step-text">a t-string <span class="term-ref-object has-term-tip" data-term-id="step">step</span> with phrases, and a <span class="term-ref-unknown has-term-tip" data-term-id="case">case</span> of <code>None</code></div><div class="step-attachments"><div data-row="s5_0_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s5_0_att_0']"
-            @click="toggleAttachment('s5_0_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
+            @click="toggleAttachment('s5_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s5_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s5_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>import pytest
@@ -3024,7 +3025,7 @@ def test_pin(pinned):
               <div class="delta-step" data-change="equal" data-row="s5_0"><div class="step-text">a t-string <span class="term-ref-object has-term-tip" data-term-id="step">step</span> with phrases, and a <span class="term-ref-unknown has-term-tip" data-term-id="case">case</span> of <code>None</code></div><div class="step-attachments"><div data-row="s5_0_att_0">
       <button type="button" class="btn-reset attachment-badge"
             :aria-expanded="!!expandedAttachments['s5_0_att_0']"
-            @click="toggleAttachment('s5_0_att_0')"><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
+            @click="toggleAttachment('s5_0_att_0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s5_0_att_0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>suite</button>
     <div class="attachment-expand" :class="{ expanded: expandedAttachments['s5_0_att_0'] }">
       <div class="attachment-expand-inner">
         <div class="attachment-content"><pre>import pytest
