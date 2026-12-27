@@ -47,12 +47,12 @@ def test_cli_rerender_keeps_the_report_url(tmp_path: Path) -> None:
 
 
 @scenario(
-    t'`pytest-given report --report-url` re-renders a saved {pg["Report"].l} '
+    t'`pytest-given report --report-url` re-renders a saved {pg["report"]} '
     t'for another URL',
     tags=['spec/citations'],
 )
 def test_cli_report_url_replaces_the_saved_one(tmp_path: Path) -> None:
-    with given(t'a saved {pg["Report"].l} served from `/dev/`'):
+    with given(t'a saved {pg["report"]} served from `/dev/`'):
         report = _minimal_report()
         report['metadata']['report_url'] = 'https://example.org/dev/report.html'
         json_path = tmp_path / 'data.json'
@@ -63,7 +63,7 @@ def test_cli_report_url_replaces_the_saved_one(tmp_path: Path) -> None:
         rc = main(['report', str(json_path), '-o', str(html_path), '--report-url', url])
     with then('the command succeeds'):
         assert rc == 0
-    with then(t"the copy buttons' {pg['Citation'].l.s} link the `/1.0/` URL"):
+    with then(t"the copy buttons' {pg['citation'].s} link the `/1.0/` URL"):
         citations = embedded_app_data(html_path.read_text(encoding='utf-8'))[
             'citations'
         ]
@@ -330,11 +330,11 @@ def _metadata(project: str) -> dict:
 
 
 @scenario(
-    t'`pytest-given report` refuses a {pg["Report"].l} of another schema version',
+    t'`pytest-given report` refuses a {pg["report"]} of another schema version',
     tags=['spec/report-schema-validation'],
 )
 def test_cli_refuses_a_report_of_another_schema_version(tmp_path: Path, capsys) -> None:
-    with given(t'a saved {pg["Report"].l} whose metadata names no schema version'):
+    with given(t'a saved {pg["report"]} whose metadata names no schema version'):
         report = _minimal_report()
         del report['metadata']['schema_version']
         json_path = tmp_path / 'old.json'
@@ -500,14 +500,14 @@ def test_cli_render_failure_also_discards_the_stale_report(
 
 @scenario(
     t'A `pytest-given report` that cannot read its input removes the earlier '
-    t'{pg["Report"].l}',
+    t'{pg["report"]}',
     tags=['diagnostics'],
 )
 @pytest.mark.parametrize('flaw', ['missing', 'not JSON'])
 def test_cli_input_that_cannot_be_read_also_discards_the_stale_report(
     tmp_path: Path, capsys, flaw: str
 ) -> None:
-    with given(t'a {pg["Report"].l} left by an earlier render'):
+    with given(t'a {pg["report"]} left by an earlier render'):
         html_path = tmp_path / 'out.html'
         html_path.write_text('previous run', encoding='utf-8')
     with when(t'a JSON file that is {flaw} is rendered to it'):
@@ -517,7 +517,7 @@ def test_cli_input_that_cannot_be_read_also_discards_the_stale_report(
         rc = main(['report', str(json_path), '-o', str(html_path)])
     with then('the command exits 2'):
         assert rc == 2
-    with then(t'the earlier {pg["Report"].l} is removed, as it would read as current'):
+    with then(t'the earlier {pg["report"]} is removed, as it would read as current'):
         assert not html_path.exists()
         assert 'would read as current' in capsys.readouterr().err
 
@@ -610,11 +610,11 @@ def _report_with_a_glossary() -> dict:
 
 
 @scenario(
-    t'`pytest-given report --glossary-only` renders only the {pg["Glossary"].l}',
+    t'`pytest-given report --glossary-only` renders only the {pg["glossary"]}',
 )
 def test_cli_glossary_only_renders_just_the_glossary(tmp_path: Path) -> None:
     with given(
-        t'a saved {pg["Report"].l} with a {pg["Scenario"].l} and a {pg["Glossary"].l}'
+        t'a saved {pg["report"]} with a {pg["scenario"]} and a {pg["glossary"]}'
     ):
         json_path = tmp_path / 'data.json'
         json_path.write_text(json.dumps(_report_with_a_glossary()))
@@ -624,13 +624,13 @@ def test_cli_glossary_only_renders_just_the_glossary(tmp_path: Path) -> None:
         rc = main(['report', str(json_path), '-o', str(html_path), '--glossary-only'])
     with then('the command succeeds'):
         assert rc == 0
-    with then(t'the page shows only the {pg["Glossary"].l}, and no {pg["Scenario"].l}'):
+    with then(t'the page shows only the {pg["glossary"]}, and no {pg["scenario"]}'):
         content = html_path.read_text(encoding='utf-8')
         app_data = embedded_app_data(content)
         assert app_data['views'] == ['glossary']
         assert app_data['scenarios'] == []
         assert 'test_hidden' not in content
-    with then(t'the JSON {pg["Report"].l} is unchanged'):
+    with then(t'the JSON {pg["report"]} is unchanged'):
         assert json_path.read_bytes() == saved
 
 
@@ -703,12 +703,12 @@ def _saved_report_with_image(directory: Path) -> Path:
 
 
 @scenario(
-    t'`pytest-given report` copies the images of a saved {pg["Report"].l} beside '
+    t'`pytest-given report` copies the images of a saved {pg["report"]} beside '
     t'the document it writes',
     tags=['spec/image-attachments'],
 )
 def test_cli_report_copies_the_images(tmp_path: Path) -> None:
-    with given(t'a saved {pg["Report"].l} that names its image `shots/page.png`'):
+    with given(t'a saved {pg["report"]} that names its image `shots/page.png`'):
         json_path = _saved_report_with_image(tmp_path / 'saved')
     with when('it is rendered as HTML into another directory'):
         html_path = tmp_path / 'site' / 'page.html'
@@ -743,7 +743,7 @@ def test_cli_report_finds_the_images_of_a_symlinked_json(
     tags=['spec/image-attachments'],
 )
 def test_cli_report_warns_about_a_missing_image(tmp_path: Path, capsys) -> None:
-    with given(t'a saved {pg["Report"].l} moved without its image'):
+    with given(t'a saved {pg["report"]} moved without its image'):
         json_path = _saved_report_with_image(tmp_path)
         (tmp_path / 'shots' / 'page.png').unlink()
     with when('it is rendered as HTML'):
@@ -766,7 +766,7 @@ def test_cli_report_warns_about_a_missing_image(tmp_path: Path, capsys) -> None:
     tags=['validation', 'spec/image-attachments'],
 )
 def test_cli_report_refuses_a_changed_image(tmp_path: Path, capsys) -> None:
-    with given(t'a saved {pg["Report"].l} whose image was replaced afterwards'):
+    with given(t'a saved {pg["report"]} whose image was replaced afterwards'):
         json_path = _saved_report_with_image(tmp_path)
         replaced = tmp_path / 'shots' / 'page.png'
         replaced.write_bytes(PNG + b' and more')

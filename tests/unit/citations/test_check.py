@@ -79,14 +79,14 @@ CURRENT = f'✅ [Pay by card]({URL}#scenario=t.py::test_pay)\n'
 
 
 @scenario(
-    t"`citations update` rewrites a stale {pg['Citation'].l} to its target's "
+    t"`citations update` rewrites a stale {pg['citation']} to its target's "
     t'glyph, text and summary',
     tags=['spec/citations'],
 )
 def test_update_rewrites_a_stale_citation(tmp_path: Path) -> None:
     with given(
-        t'a {pg["Report"].l} where the tag `checkout` has a passed and an '
-        t'xfailed {pg["Scenario"].l}'
+        t'a {pg["report"]} where the tag `checkout` has a passed and an '
+        t'xfailed {pg["scenario"]}'
     ):
         report = report_(
             scenario_('t.py::test_a', 'Pay', tags=('checkout',)),
@@ -110,7 +110,7 @@ def test_update_refuses_a_document_that_changed_while_it_ran(
 ) -> None:
     """An update writes the text it analyzed, so it would lose a save another
     writer made in the meantime."""
-    with given(t'a stale {pg["Citation"].l} to rewrite'):
+    with given(t'a stale {pg["citation"]} to rewrite'):
         report = report_(PAY)
         document = f'❓ [Pay by card]({URL}#scenario=t.py::test_pay)\n'
         attach('document', document)
@@ -163,11 +163,11 @@ def _save_while_analyzing(monkeypatch: pytest.MonkeyPatch, document: Path) -> No
 
 
 @scenario(
-    t'A plain {pg["Report link"].l} claims only that its target exists',
+    t'A plain {pg["report link"]} claims only that its target exists',
     tags=['spec/citations'],
 )
 def test_a_plain_report_link_claims_only_that_its_target_exists(tmp_path: Path) -> None:
-    with given(t'a {pg["Report"].l} whose one {pg["Scenario"].l} fails'):
+    with given(t'a {pg["report"]} whose one {pg["scenario"]} fails'):
         report = report_(scenario_('t.py::test_pay', 'Pay by card', status='failed'))
     with given('a document linking it, and a deleted test, in its own words'):
         document = (
@@ -186,15 +186,15 @@ def test_a_plain_report_link_claims_only_that_its_target_exists(tmp_path: Path) 
 
 
 @scenario(
-    t'A {pg["Citation"].l} whose target left the {pg["Report"].l} is marked ❓ '
+    t'A {pg["citation"]} whose target left the {pg["report"]} is marked ❓ '
     t'and recovers once it is back',
     tags=['spec/citations'],
 )
 def test_a_citation_to_a_gone_target_is_marked_and_recovers(tmp_path: Path) -> None:
-    with given(t'a {pg["Citation"].l} of a passing {pg["Scenario"].l}'):
+    with given(t'a {pg["citation"]} of a passing {pg["scenario"]}'):
         document = f'✅ [Pay by card]({URL}#scenario=t.py::test_pay)\n'
         attach('document', document)
-    with when(t'it is updated against a {pg["Report"].l} that lacks the scenario'):
+    with when(t'it is updated against a {pg["report"]} that lacks the scenario'):
         result, marked = _run(
             tmp_path, document, report_(scenario_('t.py::test_x', 'Other')), update=True
         )
@@ -203,21 +203,21 @@ def test_a_citation_to_a_gone_target_is_marked_and_recovers(tmp_path: Path) -> N
         assert marked == f'❓ [Pay by card]({URL}#scenario=t.py::test_pay)\n'
     with then('it stays a finding'):
         assert [finding.kind for finding in result.remaining] == ['missing']
-    with when(t'it is updated once the {pg["Report"].l} holds the scenario again'):
+    with when(t'it is updated once the {pg["report"]} holds the scenario again'):
         _, recovered = _run(tmp_path, marked, report_(PAY), update=True)
     with then('it reads as current again'):
         assert recovered == document
 
 
 @scenario(
-    t'A {pg["Citation"].l} of any {pg["Case"].l} cites the grouped '
-    t'{pg["Scenario"].l} holding it',
+    t'A {pg["citation"]} of any {pg["case"]} cites the grouped '
+    t'{pg["scenario"]} holding it',
     tags=['spec/citations'],
 )
 def test_a_citation_of_any_case_cites_its_grouped_scenario(tmp_path: Path) -> None:
     with given(
-        t'a {pg["Report"].l} where the {pg["Case"].l.s} `[a]` and `[c]` of '
-        t'`test_pour` group into one {pg["Scenario"].l}'
+        t'a {pg["report"]} where the {pg["case"].s} `[a]` and `[c]` of '
+        t'`test_pour` group into one {pg["scenario"]}'
     ):
         report = report_(
             scenario_(
@@ -227,14 +227,13 @@ def test_a_citation_of_any_case_cites_its_grouped_scenario(tmp_path: Path) -> No
                 other_cases=('t.py::test_pour[c]',),
             )
         )
-    with given(t'a document citing the {pg["Case"].l} `[c]`'):
+    with given(t'a document citing the {pg["case"]} `[c]`'):
         document = f'✅ [Pour]({URL}#scenario=t.py::test_pour%5Bc%5D)\n'
         attach('document', document)
     with when('the document is updated'):
         result, written = _run(tmp_path, document, report, update=True)
     with then(
-        t'the {pg["Citation"].l} names its {pg["Scenario"].l} by the node ID of '
-        t'`test_pour`'
+        t'the {pg["citation"]} names its {pg["scenario"]} by the node ID of `test_pour`'
     ):
         attach('updated document', written)
         assert written == f'✅ [Pour]({URL}#scenario=t.py::test_pour)\n'
@@ -243,16 +242,13 @@ def test_a_citation_of_any_case_cites_its_grouped_scenario(tmp_path: Path) -> No
 
 
 @scenario(
-    t'A {pg["Citation"].l} keeps the emphasis its {pg["Scenario title"].l} '
-    t'renders with',
+    t'A {pg["citation"]} keeps the emphasis its {pg["scenario title"]} renders with',
     tags=['spec/citations'],
 )
 def test_a_citation_keeps_the_emphasis_of_its_title(tmp_path: Path) -> None:
-    with given(
-        t'a {pg["Report"].l} whose {pg["Scenario title"].l} sets a word in bold'
-    ):
+    with given(t'a {pg["report"]} whose {pg["scenario title"]} sets a word in bold'):
         report = report_(scenario_('t.py::test_book', 'Books a **suite**'))
-    with given(t'a document with a placeholder {pg["Citation"].l} of it'):
+    with given(t'a document with a placeholder {pg["citation"]} of it'):
         document = f'? []({URL}#scenario=t.py::test_book)\n'
         attach('document', document)
     with when('the document is updated'):
@@ -266,23 +262,23 @@ def test_a_citation_keeps_the_emphasis_of_its_title(tmp_path: Path) -> None:
 
 
 @scenario(
-    t'`citations update` repoints the {pg["Citation"].l} of a renamed test by its '
-    t'unchanged {pg["Scenario title"].l}',
+    t'`citations update` repoints the {pg["citation"]} of a renamed test by its '
+    t'unchanged {pg["scenario title"]}',
     tags=['spec/citations'],
 )
 def test_a_renamed_test_is_repointed_by_its_unchanged_title(tmp_path: Path) -> None:
     with given(
-        t'a {pg["Report"].l} where `test_pay` was renamed `test_pay_by_card`, '
+        t'a {pg["report"]} where `test_pay` was renamed `test_pay_by_card`, '
         t'still titled "Pay by card"'
     ):
         report = report_(scenario_('t.py::test_pay_by_card', 'Pay by card'))
-    with given(t'a document whose {pg["Citation"].l} still names `test_pay`'):
+    with given(t'a document whose {pg["citation"]} still names `test_pay`'):
         document = f'✅ [Pay by card]({URL}#scenario=t.py::test_pay)\n'
         attach('document', document)
     with when('the document is checked'):
         checked, _ = _run(tmp_path, document, report)
     with then(
-        t'the {pg["Citation"].l} is a {pg["Citation finding"].l} `update` fixes, '
+        t'the {pg["citation"]} is a {pg["citation finding"]} `update` fixes, '
         t'naming `test_pay_by_card`'
     ):
         assert [(f.kind, f.fixed_by_update) for f in checked.findings] == [
@@ -291,7 +287,7 @@ def test_a_renamed_test_is_repointed_by_its_unchanged_title(tmp_path: Path) -> N
         assert 'the title of t.py::test_pay_by_card' in checked.findings[0].message
     with when('the document is updated'):
         result, written = _run(tmp_path, document, report, update=True)
-    with then(t'the {pg["Citation"].l} names `test_pay_by_card`'):
+    with then(t'the {pg["citation"]} names `test_pay_by_card`'):
         attach('updated document', written)
         assert written == f'✅ [Pay by card]({URL}#scenario=t.py::test_pay_by_card)\n'
     with then('no finding remains'):
@@ -656,16 +652,16 @@ def test_an_empty_scenario_key_reads_as_one_when_repointed(tmp_path: Path) -> No
 
 
 @scenario(
-    t'A relative {pg["Report link"].l} resolves from its document to where '
-    t'`--report-path` places the {pg["Report"].l}',
+    t'A relative {pg["report link"]} resolves from its document to where '
+    t'`--report-path` places the {pg["report"]}',
     tags=['spec/citations'],
 )
 def test_relative_links_resolve_from_the_documents_directory(tmp_path: Path) -> None:
-    with given(t'a {pg["Report"].l} that stores no URL, placed at `examples/r.html`'):
+    with given(t'a {pg["report"]} that stores no URL, placed at `examples/r.html`'):
         report = report_(PAY, report_url=None)
         report_path = tmp_path / 'examples' / 'r.html'
     with given(
-        t'a stale {pg["Citation"].l} in `guide/doc.md` linking `../examples/r.html`'
+        t'a stale {pg["citation"]} in `guide/doc.md` linking `../examples/r.html`'
     ):
         document = '✓ [Pay by card](../examples/r.html#scenario=t.py::test_pay)\n'
         attach('document', document)
@@ -678,7 +674,7 @@ def test_relative_links_resolve_from_the_documents_directory(tmp_path: Path) -> 
             name='guide/doc.md',
             report_path=report_path,
         )
-    with then(t'the {pg["Citation"].l} is read as one and its glyph rewritten'):
+    with then(t'the {pg["citation"]} is read as one and its glyph rewritten'):
         attach('updated document', written)
         assert (
             written == '✅ [Pay by card](../examples/r.html#scenario=t.py::test_pay)\n'
@@ -932,8 +928,8 @@ _COVERING_REPORT = report_(
 
 
 @scenario(
-    t'`--covering` keeps each {pg["Report link"].l} whose target counts the '
-    t'{pg["Scenario"].l}, and each it cannot rule out',
+    t'`--covering` keeps each {pg["report link"]} whose target counts the '
+    t'{pg["scenario"]}, and each it cannot rule out',
     tags=['spec/citations-list'],
 )
 @pytest.mark.parametrize(
@@ -954,15 +950,15 @@ def test_covering_keeps_the_links_that_may_cite_the_scenario(
     tmp_path: Path, link: str, kept: bool
 ) -> None:
     with given(
-        t'a {pg["Report"].l} where `test_pay` is tagged `checkout/card` and in a '
-        t'{pg["Story"].l}, `test_refund` tagged `checkout/refund`'
+        t'a {pg["report"]} where `test_pay` is tagged `checkout/card` and in a '
+        t'{pg["story"]}, `test_refund` tagged `checkout/refund`'
     ):
         report = _COVERING_REPORT
-    with given(t'a document holding the {pg["Report link"].l} {link}'):
+    with given(t'a document holding the {pg["report link"]} {link}'):
         document = f'{link}\n'
     with when('its links are checked, covering `test_pay`'):
         result, _ = _run(tmp_path, document, report, covering=['t.py::test_pay'])
-    with then(t'the {pg["Report link"].l} {kept:is kept|is dropped}'):
+    with then(t'the {pg["report link"]} {kept:is kept|is dropped}'):
         assert [checked in result.listed for checked in result.links] == [kept]
 
 
@@ -1153,15 +1149,15 @@ FILLED = f'\n{NARRATION}\n\n'
 
 
 @scenario(
-    t"`citations update` writes a {pg['Narrated citation'].l}'s body from the "
-    t'{pg["Report"].l}',
+    t"`citations update` writes a {pg['narrated citation']}'s body from the "
+    t'{pg["report"]}',
     tags=['spec/narrated-citations'],
 )
 def test_update_writes_a_narrated_citations_body(tmp_path: Path) -> None:
-    with given(t'a {pg["Report"].l} whose {pg["Scenario"].l} has two steps'):
+    with given(t'a {pg["report"]} whose {pg["scenario"]} has two steps'):
         report = report_(PAID)
     with given(
-        t'a document holding a {pg["Narrated citation"].l} of it, copied with an '
+        t'a document holding a {pg["narrated citation"]} of it, copied with an '
         t'empty body'
     ):
         document = f'Paying:\n\n{_block()}'
@@ -1176,22 +1172,22 @@ def test_update_writes_a_narrated_citations_body(tmp_path: Path) -> None:
 
 
 @scenario(
-    t'`citations check` reports a {pg["Narrated citation"].l} whose body differs '
-    t'from the {pg["Report"].l}',
+    t'`citations check` reports a {pg["narrated citation"]} whose body differs '
+    t'from the {pg["report"]}',
     tags=['spec/narrated-citations'],
 )
 def test_check_reports_a_stale_narrated_body(tmp_path: Path) -> None:
-    with given(t'a {pg["Report"].l} whose {pg["Scenario"].l} ends in "it is paid"'):
+    with given(t'a {pg["report"]} whose {pg["scenario"]} ends in "it is paid"'):
         report = report_(PAID)
     with given(
-        t'a document whose {pg["Narrated citation"].l} of it still ends in "it is '
+        t'a document whose {pg["narrated citation"]} of it still ends in "it is '
         t'charged"'
     ):
         document = _block('\n- **given** a card\n- **then** it is charged\n\n')
         attach('document', document)
     with when('the document is checked'):
         result, _ = _run(tmp_path, document, report)
-    with then(t'one stale narration is the only {pg["Citation finding"].l}'):
+    with then(t'one stale narration is the only {pg["citation finding"]}'):
         assert [(f.kind, f.message) for f in result.findings] == [
             ('stale', 'stale narration')
         ]
@@ -1203,7 +1199,7 @@ def test_check_reports_a_stale_narrated_body(tmp_path: Path) -> None:
 
 
 @scenario(
-    t'A {pg["Narrated citation"].l} leaves images out, so a new screenshot makes '
+    t'A {pg["narrated citation"]} leaves images out, so a new screenshot makes '
     t'none stale',
     tags=['spec/narrated-citations', 'spec/image-attachments'],
 )
@@ -1213,9 +1209,7 @@ def test_a_new_image_leaves_a_narrated_citation_current(tmp_path: Path) -> None:
         steps[-1].attachments = [image(sha256=screenshot * 64)]
         return report_(replace(PAID, steps=steps))
 
-    with given(
-        t'a {pg["Narrated citation"].l} of a {pg["Scenario"].l} with a screenshot'
-    ):
+    with given(t'a {pg["narrated citation"]} of a {pg["scenario"]} with a screenshot'):
         _, document = _run(tmp_path, _block(), paid_with('a'), update=True)
         attach('document', document)
     with when('the document is checked after the screenshot changed'):
@@ -1227,7 +1221,7 @@ def test_a_new_image_leaves_a_narrated_citation_current(tmp_path: Path) -> None:
 
 
 @scenario(
-    t'A {pg["Narrated citation"].l} of a tag or story is a {pg["Citation finding"].l} '
+    t'A {pg["narrated citation"]} of a tag or story is a {pg["citation finding"]} '
     t'`update` leaves',
     tags=['spec/narrated-citations'],
 )
@@ -1236,15 +1230,15 @@ def test_a_narrated_tag_citation_is_a_finding_update_leaves(
     tmp_path: Path, target: str
 ) -> None:
     with given(
-        t'a {pg["Report"].l} whose {pg["Scenario"].l} is tagged `checkout` and '
-        t'covers the {pg["Story"].l} `checkout`'
+        t'a {pg["report"]} whose {pg["scenario"]} is tagged `checkout` and '
+        t'covers the {pg["story"]} `checkout`'
     ):
         report = report_(
             _narrated_scenario(tags=('checkout',), stories=('checkout',)),
             stories=(story_('checkout'),),
         )
     with given(
-        t'a document with a {pg["Narrated citation"].l} of the {target}, its glyph '
+        t'a document with a {pg["narrated citation"]} of the {target}, its glyph '
         t'and body stale'
     ):
         fragment = {'tag': 'tag=checkout', 'story': 'view=stories&story=checkout'}
@@ -1258,7 +1252,7 @@ def test_a_narrated_tag_citation_is_a_finding_update_leaves(
     with when('the document is updated'):
         result, written = _run(tmp_path, document, report, update=True)
     with then(
-        t'a stray narration is the only {pg["Citation finding"].l}, '
+        t'a stray narration is the only {pg["citation finding"]}, '
         t'one `update` cannot fix'
     ):
         assert [(f.kind, f.fixed_by_update) for f in result.findings] == [
@@ -1285,8 +1279,8 @@ _MISTYPED_DETAILS = {
 
 
 @scenario(
-    t'A `<details>` block citing the {pg["Report"].l} in any other shape is a '
-    t'mistyped {pg["Citation finding"].l}, never skipped',
+    t'A `<details>` block citing the {pg["report"]} in any other shape is a '
+    t'mistyped {pg["citation finding"]}, never skipped',
     tags=['spec/narrated-citations'],
 )
 @pytest.mark.parametrize(
@@ -1305,15 +1299,13 @@ def test_a_details_block_in_another_shape_is_a_mistyped_finding(
     tmp_path: Path, shape: str, reason: str
 ) -> None:
     with given(
-        t'a document whose `<details>` block cites the {pg["Report"].l} with {shape}'
+        t'a document whose `<details>` block cites the {pg["report"]} with {shape}'
     ):
         document = _MISTYPED_DETAILS[shape]
         attach('document', document)
     with when('the document is updated'):
         result, written = _run(tmp_path, document, report_(PAID), update=True)
-    with then(
-        t'a mistyped {pg["Citation finding"].l}, saying {reason}, is the only one'
-    ):
+    with then(t'a mistyped {pg["citation finding"]}, saying {reason}, is the only one'):
         assert [(f.kind, f.message) for f in result.findings] == [
             ('mistyped', f'a <details> block cites the report, but {reason}')
         ]
@@ -1322,7 +1314,7 @@ def test_a_details_block_in_another_shape_is_a_mistyped_finding(
 
 
 @scenario(
-    t'A {pg["Narrated citation"].l} copied from the {pg["Report"].l} is current '
+    t'A {pg["narrated citation"]} copied from the {pg["report"]} is current '
     t'once `citations update` fills its body',
     tags=['spec/narrated-citations'],
 )
@@ -1330,12 +1322,12 @@ def test_a_narrated_citation_copied_from_the_report_is_current_once_filled(
     tmp_path: Path,
 ) -> None:
     with given(
-        t'a {pg["Report"].l} whose {pg["Scenario title"].l} holds a code span and '
+        t'a {pg["report"]} whose {pg["scenario title"]} holds a code span and '
         t'an ampersand'
     ):
         report = report_(_narrated_scenario(title='Pay `a&b` & more'))
     with given(
-        t'the {pg["Narrated citation"].l} the copy menu copies, pasted into a document'
+        t'the {pg["narrated citation"]} the copy menu copies, pasted into a document'
     ):
         citation = CitationIndex.of(report).citation(
             Target('scenario', 't.py::test_pay')
@@ -1384,17 +1376,17 @@ def test_a_narrated_citation_of_a_gone_scenario_keeps_its_body(tmp_path: Path) -
 
 
 @scenario(
-    t'A failing {pg["Narrated citation"].l} has its body rewritten and stays a '
-    t'{pg["Citation finding"].l}',
+    t'A failing {pg["narrated citation"]} has its body rewritten and stays a '
+    t'{pg["citation finding"]}',
     tags=['spec/narrated-citations'],
 )
 def test_a_failed_narrated_citation_has_its_body_rewritten_and_stays_a_finding(
     tmp_path: Path,
 ) -> None:
-    with given(t'a {pg["Report"].l} whose {pg["Scenario"].l} fails'):
+    with given(t'a {pg["report"]} whose {pg["scenario"]} fails'):
         report = report_(_narrated_scenario(status='failed'))
     with given(
-        t'a document holding a {pg["Narrated citation"].l} of it, copied with an '
+        t'a document holding a {pg["narrated citation"]} of it, copied with an '
         t'empty body'
     ):
         document = _block()
@@ -1438,19 +1430,19 @@ def test_a_renamed_test_is_repointed_by_its_shown_title_with_a_code_span(
     ],
 )
 @scenario(
-    t'`citations update` adds `markdown="1"` to a {pg["Narrated citation"].l}\'s '
+    t'`citations update` adds `markdown="1"` to a {pg["narrated citation"]}\'s '
     t'opening tag, keeping its other attributes',
     tags=['spec/narrated-citations'],
 )
 def test_an_opening_tag_lacking_markdown_1_gains_it_keeping_other_attributes(
     tmp_path: Path, opening: str, expected: str
 ) -> None:
-    with given(t'a current {pg["Narrated citation"].l} whose opening tag is {opening}'):
+    with given(t'a current {pg["narrated citation"]} whose opening tag is {opening}'):
         document = _block(FILLED, opening=opening)
     with when('the document is checked'):
         checked, _ = _run(tmp_path, document, report_(PAID))
     with then(
-        t'a stale opening tag is the only {pg["Citation finding"].l}, naming its fix'
+        t'a stale opening tag is the only {pg["citation finding"]}, naming its fix'
     ):
         assert [(f.message, f.details) for f in checked.findings] == [
             ('stale opening tag', (f'{opening} → {expected}',))
@@ -1518,7 +1510,7 @@ _CONTAINED = {
 
 
 @scenario(
-    t'A {pg["Narrated citation"].l} in a list item or blockquote has its body '
+    t'A {pg["narrated citation"]} in a list item or blockquote has its body '
     t'written under that prefix',
     tags=['spec/narrated-citations'],
 )
@@ -1527,7 +1519,7 @@ def test_a_body_under_a_list_item_or_blockquote_is_written_under_its_prefix(
     tmp_path: Path, container: str
 ) -> None:
     with given(
-        t'a {pg["Narrated citation"].l} copied with an empty body into a {container}'
+        t'a {pg["narrated citation"]} copied with an empty body into a {container}'
     ):
         copied, filled = _CONTAINED[container]
         attach('document', copied)
@@ -1738,7 +1730,7 @@ DEFINED_BODY = f'\n{DEFINITION}\n\n'
 
 
 @scenario(
-    t'A {pg["Citation"].l} of a {pg["Term"].l} rolls up the {pg["Scenario"].l.s} that '
+    t'A {pg["citation"]} of a {pg["term"]} rolls up the {pg["scenario"].s} that '
     t'reference it',
     tags=['spec/term-citations'],
 )
@@ -1746,8 +1738,8 @@ def test_a_term_citation_rolls_up_the_scenarios_that_reference_it(
     tmp_path: Path,
 ) -> None:
     with given(
-        t'a {pg["Report"].l} with a passed and an xfailed {pg["Scenario"].l} holding '
-        t'a {pg["Term ref"].l} to the {pg["Term"].l} `Guest`, and a failed one holding '
+        t'a {pg["report"]} with a passed and an xfailed {pg["scenario"]} holding '
+        t'a {pg["term ref"]} to the {pg["term"]} `Guest`, and a failed one holding '
         t'none'
     ):
         report = report_(
@@ -1756,7 +1748,7 @@ def test_a_term_citation_rolls_up_the_scenarios_that_reference_it(
             scenario_('t.py::test_pay', status='failed'),
             terms=(DEFINED,),
         )
-    with given(t'a document with a {pg["Citation"].l} of the term, its glyph typed'):
+    with given(t'a document with a {pg["citation"]} of the term, its glyph typed'):
         document = f'? [guests]({GUEST_LINK})\n'
         attach('document', document)
     with when('the document is updated'):
@@ -1769,16 +1761,16 @@ def test_a_term_citation_rolls_up_the_scenarios_that_reference_it(
 
 
 @scenario(
-    t'A {pg["Term"].l} no {pg["Scenario"].l} references reads as having no '
-    t'{pg["Scenario"].l.s}',
+    t'A {pg["term"]} no {pg["scenario"]} references reads as having no '
+    t'{pg["scenario"].s}',
     tags=['spec/term-citations'],
 )
 def test_a_term_no_scenario_references_reads_as_having_no_scenarios(
     tmp_path: Path,
 ) -> None:
-    with given(t'a {pg["Report"].l} whose {pg["Glossary"].l} holds an unused term'):
+    with given(t'a {pg["report"]} whose {pg["glossary"]} holds an unused term'):
         report = report_(scenario_('t.py::test_pay'), terms=(DEFINED,))
-    with given(t'a document with a {pg["Citation"].l} of the term'):
+    with given(t'a document with a {pg["citation"]} of the term'):
         document = f'✅ [Guest]({GUEST_LINK}) (1 ✅)\n'
         attach('document', document)
     with when('the document is updated'):
@@ -1791,17 +1783,17 @@ def test_a_term_no_scenario_references_reads_as_having_no_scenarios(
 
 
 @scenario(
-    t'A {pg["Term"].l} missing from the {pg["Report"].l} is a '
-    t'{pg["Citation finding"].l}, for a {pg["Citation"].l} and a plain '
-    t'{pg["Report link"].l} alike',
+    t'A {pg["term"]} missing from the {pg["report"]} is a '
+    t'{pg["citation finding"]}, for a {pg["citation"]} and a plain '
+    t'{pg["report link"]} alike',
     tags=['spec/term-citations'],
 )
 def test_a_term_missing_from_the_report_is_a_finding(tmp_path: Path) -> None:
-    with given(t'a {pg["Report"].l} whose {pg["Glossary"].l} lacks the term `Guest`'):
+    with given(t'a {pg["report"]} whose {pg["glossary"]} lacks the term `Guest`'):
         report = report_(terms=(term_('Host'),))
     with given(
-        t'a document with a {pg["Citation"].l} of the term and a plain '
-        t'{pg["Report link"].l} to it'
+        t'a document with a {pg["citation"]} of the term and a plain '
+        t'{pg["report link"]} to it'
     ):
         document = f'✅ [Guest]({GUEST_LINK}) (1 ✅)\n\n[our guests]({GUEST_LINK})\n'
         attach('document', document)
@@ -1818,15 +1810,15 @@ def test_a_term_missing_from_the_report_is_a_finding(tmp_path: Path) -> None:
 
 
 @scenario(
-    t"`citations update` writes a {pg['Defining citation'].l}'s body from the "
-    t"{pg['Term'].l}'s definition",
+    t"`citations update` writes a {pg['defining citation']}'s body from the "
+    t"{pg['term']}'s definition",
     tags=['spec/term-citations'],
 )
 def test_update_writes_a_defining_citations_body(tmp_path: Path) -> None:
-    with given(t'a {pg["Report"].l} with a defined {pg["Term"].l}'):
+    with given(t'a {pg["report"]} with a defined {pg["term"]}'):
         report = _guest_report()
     with given(
-        t'a document holding a {pg["Defining citation"].l} of it, copied with an '
+        t'a document holding a {pg["defining citation"]} of it, copied with an '
         t'empty body'
     ):
         document = _defining()
@@ -1841,17 +1833,17 @@ def test_update_writes_a_defining_citations_body(tmp_path: Path) -> None:
 
 
 @scenario(
-    t"An undefined {pg['Term'].l}'s {pg['Defining citation'].l} has an empty body, "
+    t"An undefined {pg['term']}'s {pg['defining citation']} has an empty body, "
     t'and `citations update` empties one that holds text',
     tags=['spec/term-citations'],
 )
 def test_an_undefined_terms_defining_citation_has_an_empty_body(
     tmp_path: Path,
 ) -> None:
-    with given(t'a {pg["Report"].l} whose {pg["Term"].l} has no definition'):
+    with given(t'a {pg["report"]} whose {pg["term"]} has no definition'):
         report = report_(_stay(), terms=(term_('Guest'),))
     with given(
-        t'a document with a {pg["Defining citation"].l} of it whose body holds an old '
+        t'a document with a {pg["defining citation"]} of it whose body holds an old '
         t'definition'
     ):
         document = _defining(DEFINED_BODY)
@@ -1865,21 +1857,21 @@ def test_an_undefined_terms_defining_citation_has_an_empty_body(
     with then('its body is empty'):
         attach('updated document', written)
         assert written == _defining()
-    with then(t'the emptied block has no {pg["Citation finding"].l}'):
+    with then(t'the emptied block has no {pg["citation finding"]}'):
         current, _ = _run(tmp_path, written, report)
         assert current.findings == []
 
 
 @scenario(
-    t"A {pg['Defining citation'].l}'s body shows the definition as the "
-    t'{pg["Report"].l} shows it',
+    t"A {pg['defining citation']}'s body shows the definition as the "
+    t'{pg["report"]} shows it',
     tags=['spec/term-citations'],
 )
 def test_a_defining_citations_body_shows_the_definition_as_the_report_does(
     tmp_path: Path,
 ) -> None:
     with given(
-        t'a {pg["Term"].l} whose definition has a code span, emphasis, a link, an '
+        t'a {pg["term"]} whose definition has a code span, emphasis, a link, an '
         t'HTML tag and a line break'
     ):
         definition = (
@@ -1887,7 +1879,7 @@ def test_a_defining_citations_body_shows_the_definition_as_the_report_does(
         )
         attach('definition', definition)
         report = report_(_stay(), terms=(term_('Guest', definition),))
-    with when(t'a {pg["Defining citation"].l} of it is updated'):
+    with when(t'a {pg["defining citation"]} of it is updated'):
         _, written = _run(tmp_path, _defining(), report, update=True)
     with then('the spans stay markup, and the link and the tags stay literal text'):
         attach('updated document', written)
@@ -1895,9 +1887,7 @@ def test_a_defining_citations_body_shows_the_definition_as_the_report_does(
             '\nReads `x` *closely*, see \\[docs\\](y)<br>'
             'and \\<b>never\\</b> close \\</details>\n\n'
         )
-    with then(
-        t'rendered, the body reads as the {pg["Report"].l} renders the definition'
-    ):
+    with then(t'rendered, the body reads as the {pg["report"]} renders the definition'):
         body = written.splitlines()[3]
         rendered = MarkdownIt('commonmark', {'html': True}).renderInline(body)
         assert rendered == definition_html(definition)
@@ -1907,16 +1897,16 @@ def test_a_defining_citations_body_shows_the_definition_as_the_report_does(
 
 
 @scenario(
-    t'`--covering` keeps a {pg["Citation"].l} of a {pg["Term"].l} that counts the '
-    t'{pg["Scenario"].l}',
+    t'`--covering` keeps a {pg["citation"]} of a {pg["term"]} that counts the '
+    t'{pg["scenario"]}',
     tags=['spec/term-citations'],
 )
 def test_covering_keeps_a_term_citation_that_counts_the_scenario(
     tmp_path: Path,
 ) -> None:
     with given(
-        t'a {pg["Report"].l} with two {pg["Term"].l.s}, one used by the '
-        t'{pg["Scenario"].l} `test_stay`'
+        t'a {pg["report"]} with two {pg["term"].s}, one used by the '
+        t'{pg["scenario"]} `test_stay`'
     ):
         report = report_(_stay(), terms=(DEFINED, term_('Host')))
     with given('a document citing both terms, and plainly linking the used one'):
@@ -1933,14 +1923,14 @@ def test_covering_keeps_a_term_citation_that_counts_the_scenario(
 
 
 @scenario(
-    t'A failed {pg["Scenario"].l} holding a {pg["Term ref"].l} fails the '
-    t'{pg["Citation"].l} of its {pg["Term"].l}',
+    t'A failed {pg["scenario"]} holding a {pg["term ref"]} fails the '
+    t'{pg["citation"]} of its {pg["term"]}',
     tags=['spec/term-citations'],
 )
 def test_a_failed_scenario_using_a_term_fails_its_citation(tmp_path: Path) -> None:
-    with given(t'a {pg["Report"].l} where a failed {pg["Scenario"].l} uses `Guest`'):
+    with given(t'a {pg["report"]} where a failed {pg["scenario"]} uses `Guest`'):
         report = report_(_stay('failed'), terms=(DEFINED,))
-    with given(t'a document with a {pg["Citation"].l} of the term, read as passed'):
+    with given(t'a document with a {pg["citation"]} of the term, read as passed'):
         document = f'✅ [Guest]({GUEST_LINK}) (1 ✅)\n'
         attach('document', document)
     with when('the document is updated'):
@@ -1949,7 +1939,7 @@ def test_a_failed_scenario_using_a_term_fails_its_citation(tmp_path: Path) -> No
         attach('updated document', written)
         assert written == f'❌ [Guest]({GUEST_LINK}) (1 ❌)\n'
     with then(
-        t'a `failed` {pg["Citation finding"].l} remains, blaming a scenario using the '
+        t'a `failed` {pg["citation finding"]} remains, blaming a scenario using the '
         t'term'
     ):
         assert [(f.kind, f.message) for f in result.remaining] == [

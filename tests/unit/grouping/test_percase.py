@@ -196,8 +196,8 @@ def test_suffixed_glossary_name_keeps_its_term_ref_and_carries_the_suffix() -> N
 
 
 @scenario(
-    t'A per-case {pg["Scenario title"].l} is recorded as authored and shown '
-    t'with its {pg["Case ID"].l}',
+    t'A per-case {pg["scenario title"]} is recorded as authored and shown '
+    t'with its {pg["case ID"]}',
     tags=['parametrization', 'spec/language-neutral-schema'],
 )
 def test_a_per_case_title_is_authored_and_shown_with_its_case_id() -> None:
@@ -205,13 +205,13 @@ def test_a_per_case_title_is_authored_and_shown_with_its_case_id() -> None:
     It is generated from values, not written as prose, so no span is read in
     it."""
     with given(
-        t'a {pg["Parametrized scenario"].l} titled "Split" that declines the '
+        t'a {pg["parametrized scenario"]} titled "Split" that declines the '
         t'{pg["Group"]("grouping")}, with the case ID a*b*c'
     ):
         scenarios, param_info = _opted_out_group(
             'Split', values=('a*b*c',), statuses=('passed',)
         )
-    with when(t'its {pg["Case"].l} becomes a {pg["Scenario"].l} of its own'):
+    with when(t'its {pg["case"]} becomes a {pg["scenario"]} of its own'):
         [per_case] = group_parametrized(scenarios, param_info)
     with then('its title is recorded as "Split", and its case ID as a*b*c'):
         assert per_case.narration.text == 'Split'

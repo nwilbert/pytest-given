@@ -178,13 +178,13 @@ def test_the_json_sink_writes_the_dict_it_is_handed(tmp_path: Path) -> None:
 
 
 @scenario(
-    t'A written {pg["Report"].l} names its JSON schema',
+    t'A written {pg["report"]} names its JSON schema',
     tags=['spec/report-schema-validation'],
 )
 def test_a_written_report_names_its_schema(tmp_path: Path) -> None:
-    with given(t'a {pg["Report"].l} with one story'):
+    with given(t'a {pg["report"]} with one story'):
         report_dict = report_to_dict(story_report())
-    with when(t'the JSON sink writes the {pg["Report"].l}'):
+    with when(t'the JSON sink writes the {pg["report"]}'):
         rendered = sinks.render_sinks(
             sinks.load_report(report_dict),
             SinkConfig(json_path=tmp_path / 'report.json'),

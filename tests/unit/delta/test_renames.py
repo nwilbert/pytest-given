@@ -54,12 +54,12 @@ def _refused(text: str, label: str) -> None:
 
 
 @scenario(
-    t'A {pg["Rename log"].l} entry with neither `new` nor `cases` is refused, '
+    t'A {pg["rename log"]} entry with neither `new` nor `cases` is refused, '
     t'naming the entry',
     tags=['delta', 'spec/delta-report'],
 )
 def test_an_entry_without_new_or_cases_is_malformed() -> None:
-    with given(t'a {pg["Rename log"].l} whose second scenario entry only names `old`'):
+    with given(t'a {pg["rename log"]} whose second scenario entry only names `old`'):
         text = (
             '[[scenario]]\nold = "a.py::t"\nnew = "b.py::t"\n\n'
             '[[scenario]]\nold = "c.py::t"\n'

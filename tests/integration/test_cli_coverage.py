@@ -12,21 +12,21 @@ from tests.unit.report.story_report import story_report
 
 
 @scenario(
-    t"`pytest-given coverage` prints each {pg['Sentence'].l}'s {pg['Coverage'].l}",
+    t"`pytest-given coverage` prints each {pg['sentence']}'s {pg['coverage']}",
     tags=['spec/report-schema-validation'],
 )
 def test_coverage_prints_each_sentences_scenarios(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     with given(
-        t'a {pg["Report"].l} whose {pg["Story"].l} has a covered, an uncovered '
-        t'and an untracked {pg["Sentence"].l}'
+        t'a {pg["report"]} whose {pg["story"]} has a covered, an uncovered '
+        t'and an untracked {pg["sentence"]}'
     ):
         report_file = _written(tmp_path, story_report())
     with when('`pytest-given coverage` reads it'):
         exit_code = main(['coverage', str(report_file)])
         printed = capsys.readouterr()
-    with then(t'stdout lists every {pg["Sentence"].l} once, with its scenarios'):
+    with then(t'stdout lists every {pg["sentence"]} once, with its scenarios'):
         assert json.loads(printed.out) == [
             {
                 'story_id': 'book',
@@ -43,7 +43,7 @@ def test_coverage_prints_each_sentences_scenarios(
             },
         ]
     with then(
-        t'it exits 1, naming how many tracked {pg["Sentence"].l}s have no scenario'
+        t'it exits 1, naming how many tracked {pg["sentence"]}s have no scenario'
     ):
         assert exit_code == 1
         assert printed.err == '1 tracked sentence has no scenario.\n'

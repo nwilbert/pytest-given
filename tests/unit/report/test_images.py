@@ -95,18 +95,18 @@ def test_one_image_attached_twice_is_stored_once(shots, out):
 
 
 @scenario(
-    t'Writing a {pg["Report"].l} again removes the images it no longer names, and '
+    t'Writing a {pg["report"]} again removes the images it no longer names, and '
     t'no other file',
     tags=['spec/image-attachments'],
 )
 def test_an_image_the_document_no_longer_names_is_removed(shots, out):
     html = out / 'report.html'
-    with given(t'an HTML {pg["Report"].l} with an image in its folder'):
+    with given(t'an HTML {pg["report"]} with an image in its folder'):
         _emit(report_attaching(_in_shots(shots, PNG)), shots, html_path=html)
     with given('a `notes.txt` someone put beside the image'):
         notes = out / 'report.html.attachments' / 'notes.txt'
         notes.write_text('mine', encoding='utf-8')
-    with when(t'the {pg["Report"].l} is written again with another image'):
+    with when(t'the {pg["report"]} is written again with another image'):
         _emit(report_attaching(_in_shots(shots, OTHER)), shots, html_path=html)
     with then('the folder holds the new image and `notes.txt`'):
         assert stored_files(html) == sorted([image_name(OTHER), 'notes.txt'])

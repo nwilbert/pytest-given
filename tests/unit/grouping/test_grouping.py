@@ -144,8 +144,8 @@ def _cases(*specs: tuple[Status, str | None]) -> tuple[list[Scenario], ParamInfo
 
 
 @scenario(
-    t'A {pg["Parametrized scenario"].l} takes the {pg["Status"].l} of its worst '
-    t'{pg["Case"].l}: failed, then error, then xfailed, then passed, then skipped',
+    t'A {pg["parametrized scenario"]} takes the {pg["status"]} of its worst '
+    t'{pg["case"]}: failed, then error, then xfailed, then passed, then skipped',
     tags=['parametrization'],
     stories=adopt_pytest_given,
 )
@@ -166,7 +166,7 @@ def test_a_parametrized_scenario_takes_its_worst_cases_status(
     statuses: str, status: Status, reason: str | None
 ) -> None:
     with given(
-        t'{pg["Case"].s} of one {pg["Parametrized scenario"].l} that ended '
+        t'{pg["Case"].s} of one {pg["parametrized scenario"]} that ended '
         t'{statuses}, each xfailed one for the reason "planned"'
     ):
         cases, param_info = _cases(
@@ -180,7 +180,7 @@ def test_a_parametrized_scenario_takes_its_worst_cases_status(
         pins=adopt_pytest_given['group'],
     ):
         [grouped] = group_parametrized(cases, param_info)
-    with then(t'the {pg["Scenario"].l} is {status}'):
+    with then(t'the {pg["scenario"]} is {status}'):
         assert grouped.status == status
     with then(t'its xfail reason is {reason}'):
         assert grouped.xfail_reason == reason
@@ -198,8 +198,8 @@ def test_xfailed_outranks_skipped() -> None:
 
 
 @scenario(
-    t'A {pg["Parametrized scenario"].l} shows only the skip or xfail reason all '
-    t'its {pg["Case"].l.s} share',
+    t'A {pg["parametrized scenario"]} shows only the skip or xfail reason all '
+    t'its {pg["case"].s} share',
     tags=['parametrization'],
 )
 @pytest.mark.parametrize(
@@ -216,13 +216,13 @@ def test_a_group_shows_a_reason_only_its_cases_share(
     status: Status, first: str, second: str, shared: str | None
 ) -> None:
     with given(
-        t'two {status} {pg["Case"].l.s}, one saying {first} and one saying {second}'
+        t'two {status} {pg["case"].s}, one saying {first} and one saying {second}'
     ):
         cases = _cases((status, first), (status, second))
-    with when(t'the {pg["Case"].l.s} are {pg["Group"]("grouped")}'):
+    with when(t'the {pg["case"].s} are {pg["Group"]("grouped")}'):
         [grouped] = group_parametrized(*cases)
     with then(
-        t'the {pg["Parametrized scenario"].l} is {status}, showing the reason '
+        t'the {pg["parametrized scenario"]} is {status}, showing the reason '
         t'{shared} beside it'
     ):
         assert grouped.status == status
@@ -231,19 +231,19 @@ def test_a_group_shows_a_reason_only_its_cases_share(
 
 
 @scenario(
-    t'A skipped {pg["Case"].l} shows its reason in the {pg["Parameter table"].l}',
+    t'A skipped {pg["case"]} shows its reason in the {pg["parameter table"]}',
     tags=['parametrization', 'spec/language-neutral-schema'],
 )
 def test_skipped_case_shows_its_reason_in_the_parameter_table() -> None:
     with given(
-        t'a passed {pg["Case"].l} and one skipped for the reason "needs a grinder"'
+        t'a passed {pg["case"]} and one skipped for the reason "needs a grinder"'
     ):
         cases = _cases(('passed', None), ('skipped', 'needs a grinder'))
-    with when(t'the {pg["Case"].l.s} are {pg["Group"]("grouped")}'):
+    with when(t'the {pg["case"].s} are {pg["Group"]("grouped")}'):
         [grouped] = group_parametrized(*cases)
     with then(
-        t'the skipped {pg["Case"].l} holds the reason, and the grouped '
-        t'{pg["Scenario"].l} holds none of its own'
+        t'the skipped {pg["case"]} holds the reason, and the grouped '
+        t'{pg["scenario"]} holds none of its own'
     ):
         assert grouped.parameters is not None
         assert [case.reason for case in grouped.parameters.cases] == [
@@ -252,7 +252,7 @@ def test_skipped_case_shows_its_reason_in_the_parameter_table() -> None:
         ]
         assert grouped.reason is None
     with then(
-        t"the Markdown report's row of the skipped {pg['Case'].l} reads "
+        t"the Markdown report's row of the skipped {pg['case']} reads "
         t'"skipped: needs a grinder"'
     ):
         md = render_md(ReportData(metadata=meta(), scenarios=[grouped]))
@@ -331,13 +331,13 @@ def test_group_parametrized_mixed_pass_skip_groups_as_passed() -> None:
 
 
 @scenario(
-    t'A {pg["Parametrized scenario"].l} keeps its place among the '
-    t'{pg["Scenario"].l.s} around it',
+    t'A {pg["parametrized scenario"]} keeps its place among the '
+    t'{pg["scenario"].s} around it',
     tags=['parametrization'],
     stories=adopt_pytest_given,
 )
 def test_group_parametrized_keeps_source_order() -> None:
-    with given(t'a plain {pg["Scenario"].l} between two parametrized ones'):
+    with given(t'a plain {pg["scenario"]} between two parametrized ones'):
         first, mid, last = NodeId('t.py::a[1]'), NodeId('t.py::b'), NodeId('t.py::c[1]')
         scenarios = [
             captured(
@@ -353,25 +353,25 @@ def test_group_parametrized_keeps_source_order() -> None:
             last: ParamSpec({'n': 1}),
         }
     with when(
-        t'the {pg["Group"]("grouping")} pass runs and the {pg["Report"].l} '
+        t'the {pg["Group"]("grouping")} pass runs and the {pg["report"]} '
         t'orders its result',
         pins=adopt_pytest_given['group'],
     ):
         grouped = group_parametrized(scenarios, param_info)
         ordered = in_report_order(grouped, {first: 0, mid: 1, last: 2})
-    with then(t'the {pg["Report"].l} lists them in the order the file declares'):
+    with then(t'the {pg["report"]} lists them in the order the file declares'):
         assert [scenario_identity(s) for s in ordered] == ['t.py::a', mid, 't.py::c']
 
 
 @scenario(
-    t'Same-named {pg["Parametrized scenario"].l.s} on '
+    t'Same-named {pg["parametrized scenario"].s} on '
     t'different test functions stay apart',
     tags=['parametrization'],
 )
 def test_group_parametrized_distinct_functions_same_name_do_not_group() -> None:
     """Grouping keys on the test function (the node ID without its
     parametrize tail), not on the rendered label."""
-    with given(t'two test functions whose {pg["Case"].l.s} share one name'):
+    with given(t'two test functions whose {pg["case"].s} share one name'):
         nid1, nid2 = NodeId('t::x[1]'), NodeId('t::y[1]')
         scenarios = [
             captured(id=nid1, narration=Narration(text='same label'), suite=['m']),
@@ -384,7 +384,7 @@ def test_group_parametrized_distinct_functions_same_name_do_not_group() -> None:
     with when(t'the {pg["Group"]("grouping")} pass runs'):
         grouped = group_parametrized(scenarios, param_info)
     with then(
-        t'each function keeps its own {pg["Scenario"].l} and {pg["Parameter table"].l}'
+        t'each function keeps its own {pg["scenario"]} and {pg["parameter table"]}'
     ):
         assert {s.id for s in grouped} == {'t::x', 't::y'}
         assert {
@@ -396,14 +396,14 @@ def test_group_parametrized_distinct_functions_same_name_do_not_group() -> None:
 
 
 @scenario(
-    t'A grouped {pg["Scenario"].l} names its test, and each {pg["Case"].l} its '
-    t'{pg["Case ID"].l} and {pg["Node ID"].l}',
+    t'A grouped {pg["scenario"]} names its test, and each {pg["case"]} its '
+    t'{pg["case ID"]} and {pg["node ID"]}',
     tags=['parametrization', 'spec/language-neutral-schema'],
 )
 def test_a_grouped_scenarios_id_has_no_case() -> None:
     with given(
-        t'two {pg["Case"]("cases")} of t::x, touching-edges and apart, which '
-        t'{pg["Group"].l} into one {pg["Scenario"].l}'
+        t'two {pg["case"].s} of t::x, touching-edges and apart, which '
+        t'{pg["group"]} into one {pg["scenario"]}'
     ):
         nid1, nid2 = NodeId('t::x[touching-edges]'), NodeId('t::x[apart]')
         scenarios = [
@@ -417,14 +417,12 @@ def test_a_grouped_scenarios_id_has_no_case() -> None:
     with when('they are grouped'):
         [grouped] = group_parametrized(scenarios, param_info)
     with then(
-        t'the grouped {pg["Scenario"].l} is named t::x, without either '
-        t'{pg["Case ID"].l}, and names no case of its own'
+        t'the grouped {pg["scenario"]} is named t::x, without either '
+        t'{pg["case ID"]}, and names no case of its own'
     ):
         assert grouped.id == 't::x'
         assert grouped.case_identity is None
-    with then(
-        t'each {pg["Case"].l} keeps its {pg["Case ID"].l} and its {pg["Node ID"].l}'
-    ):
+    with then(t'each {pg["case"]} keeps its {pg["case ID"]} and its {pg["node ID"]}'):
         assert grouped.parameters is not None
         assert [(case.id, case.node_id) for case in grouped.parameters.cases] == [
             ('touching-edges', nid1),
@@ -570,11 +568,11 @@ def test_templatize_keeps_a_scenario_title_term_ref_verbatim() -> None:
 
 
 @scenario(
-    t'The grouped tree comes from the first passed {pg["Case"].l}',
+    t'The grouped tree comes from the first passed {pg["case"]}',
     tags=['parametrization'],
 )
 def test_baseline_is_the_first_passed_case_not_the_first_case() -> None:
-    with given(t'a skipped first {pg["Case"].l} and a second one that ran'):
+    with given(t'a skipped first {pg["case"]} and a second one that ran'):
         nid1, nid2 = NodeId('t.py::test_brew[200]'), NodeId('t.py::test_brew[350]')
         ran = Step(phase='when', narration=Narration(text='I brew'))
         scenarios = [
@@ -593,9 +591,9 @@ def test_baseline_is_the_first_passed_case_not_the_first_case() -> None:
             nid1: ParamSpec({'cup_size': 200}),
             nid2: ParamSpec({'cup_size': 350}),
         }
-    with when(t'the {pg["Case"].l.s} are {pg["Group"]("grouped")}'):
+    with when(t'the {pg["case"].s} are {pg["Group"]("grouped")}'):
         grouped = group_parametrized(scenarios, param_info)
-    with then(t'the tree is the one the passed {pg["Case"].l} recorded'):
+    with then(t'the tree is the one the passed {pg["case"]} recorded'):
         assert [s.narration.text for s in grouped[0].steps] == ['I brew']
 
 
@@ -790,18 +788,18 @@ def _three_case_group(
 
 
 @scenario(
-    t'A plain-str {pg["Narration"].l} that varies across {pg["Case"].l.s} is refused',
+    t'A plain-str {pg["narration"]} that varies across {pg["case"].s} is refused',
     tags=['parametrization', 'validation'],
 )
 def test_a_varying_str_narration_raises_rule_one() -> None:
-    with given(t'two {pg["Case"].l.s} whose text differs but records no parts'):
+    with given(t'two {pg["case"].s} whose text differs but records no parts'):
         scenarios, info = _two_case_group(
             [Step(phase='when', narration=Narration(text='the machine brews 200 ml'))],
             [Step(phase='when', narration=Narration(text='the machine brews 350 ml'))],
         )
     with (
         when_then(
-            t'the {pg["Case"].l.s} are {pg["Group"]("grouped")}',
+            t'the {pg["case"].s} are {pg["Group"]("grouped")}',
             'the grouping is refused',
         ),
         pytest.raises(PytestGivenError) as excinfo,
@@ -817,7 +815,7 @@ def test_a_varying_str_narration_raises_rule_one() -> None:
         assert 'Use a t-string' in message
         assert message.endswith('(t.py:12)')
     with then(
-        t'it names the {pg["Case"].l} whose values were baked in, and the '
+        t'it names the {pg["case"]} whose values were baked in, and the '
         t'per-case opt-out'
     ):
         assert 'case [200]' in message
@@ -911,16 +909,16 @@ def _value_step(
 
 
 @scenario(
-    t'A narrated value that varies becomes a derived {pg["Parameter table"].l} column',
+    t'A narrated value that varies becomes a derived {pg["parameter table"]} column',
     tags=['parametrization'],
 )
 def test_a_varying_bare_name_interpolation_becomes_a_derived_column() -> None:
-    with given(t'two {pg["Case"].l.s} narrating a value that differs'):
+    with given(t'two {pg["case"].s} narrating a value that differs'):
         scenarios, info = _two_case_group(
             [_value_step('2.0', format_spec='.2f', conversion='r')],
             [_value_step('3.5', format_spec='.2f', conversion='r')],
         )
-    with when(t'{pg["Templatize"]("templatizing")} walks the {pg["Case"].l.s}'):
+    with when(t'{pg["Templatize"]("templatizing")} walks the {pg["case"].s}'):
         grouped = group_parametrized(scenarios, info)[0]
     with then('the value becomes a derived column beside the parametrize one'):
         assert [(c.id, c.name, c.kind) for c in grouped.parameters.columns] == [
@@ -931,7 +929,7 @@ def test_a_varying_bare_name_interpolation_becomes_a_derived_column() -> None:
             ['200', '2.0'],
             ['350', '3.5'],
         ]
-    with then(t'the {pg["Step"].l} keeps a placeholder pointing at that column'):
+    with then(t'the {pg["step"]} keeps a placeholder pointing at that column'):
         part = grouped.steps[0].narration.parts[1]
         assert isinstance(part, NarrationPlaceholder)
         assert (part.name, part.column_id) == ('price', 'derived:0')
@@ -1012,20 +1010,18 @@ def test_a_param_placeholders_step_text_is_rebuilt_too() -> None:
 
 
 @scenario(
-    t'A narrated value that is the same in every {pg["Case"].l} stays inline as a '
-    t'{pg["Value highlight"].l}',
+    t'A narrated value that is the same in every {pg["case"]} stays inline as a '
+    t'{pg["value highlight"]}',
     tags=['parametrization'],
 )
 def test_a_constant_interpolation_stays_inline_and_makes_no_column() -> None:
-    with given(t'two {pg["Case"].l.s} narrating the same value'):
+    with given(t'two {pg["case"].s} narrating the same value'):
         scenarios, info = _two_case_group([_value_step('2.0')], [_value_step('2.0')])
-    with when(t'{pg["Templatize"]("templatizing")} walks the {pg["Case"].l.s}'):
+    with when(t'{pg["Templatize"]("templatizing")} walks the {pg["case"].s}'):
         grouped = group_parametrized(scenarios, info)[0]
-    with then(t'the {pg["Parameter table"].l} gains no column for it'):
+    with then(t'the {pg["parameter table"]} gains no column for it'):
         assert [c.kind for c in grouped.parameters.columns] == ['param']
-    with then(
-        t'the {pg["Step"].l} keeps the value inline, as a {pg["Value highlight"].l}'
-    ):
+    with then(t'the {pg["step"]} keeps the value inline, as a {pg["value highlight"]}'):
         assert isinstance(grouped.steps[0].narration.parts[1], NarrationValue)
         assert grouped.steps[0].narration.text == 'the drink costs 2.0 euros'
 
@@ -1035,14 +1031,14 @@ def test_a_constant_interpolation_stays_inline_and_makes_no_column() -> None:
     tags=['diagnostics', 'parametrization', 'validation'],
 )
 def test_a_varying_compound_interpolation_raises_rule_two() -> None:
-    with given(t'two {pg["Case"].l.s} narrating a computed expression'):
+    with given(t'two {pg["case"].s} narrating a computed expression'):
         scenarios, info = _two_case_group(
             [_value_step('2.0', expression='cup_size * 0.01')],
             [_value_step('3.5', expression='cup_size * 0.01')],
         )
     with (
         when_then(
-            t'the {pg["Case"].l.s} are {pg["Group"]("grouped")}',
+            t'the {pg["case"].s} are {pg["Group"]("grouped")}',
             'the grouping is refused',
         ),
         pytest.raises(PytestGivenError) as excinfo,
@@ -1104,7 +1100,7 @@ def test_rule_two_names_the_violating_steps_own_phase() -> None:
 )
 def test_rule_two_in_a_then_offers_an_expected_outcome_column() -> None:
     with given(
-        t'two {pg["Case"].l.s} whose then narrates an outcome derived from an input'
+        t'two {pg["case"].s} whose then narrates an outcome derived from an input'
     ):
         scenarios, info = _two_case_group(
             [_value_step('[1, 2]', expression='[1, 2] if enabled else []')],
@@ -1112,7 +1108,7 @@ def test_rule_two_in_a_then_offers_an_expected_outcome_column() -> None:
         )
     with (
         when_then(
-            t'the {pg["Case"].l.s} are {pg["Group"]("grouped")}',
+            t'the {pg["case"].s} are {pg["Group"]("grouped")}',
             'the grouping is refused',
         ),
         pytest.raises(PytestGivenError) as excinfo,
@@ -1419,14 +1415,14 @@ def _price_title(spec: str) -> Narration:
 
 
 @scenario(
-    t'A {pg["Parameter table"].l} cell reads the way the '
-    t'{pg["Scenario title"].l} formats it',
+    t'A {pg["parameter table"]} cell reads the way the '
+    t'{pg["scenario title"]} formats it',
     tags=['parametrization'],
 )
 def test_a_scenario_title_format_spec_reaches_its_cell() -> None:
     with given('a Template scenario title formatting its parameter'):
         scenarios, info = _titled_group(_price_title('.2f'), [], [])
-    with when(t'the {pg["Case"].l.s} are {pg["Group"]("grouped")}'):
+    with when(t'the {pg["case"].s} are {pg["Group"]("grouped")}'):
         grouped = group_parametrized(scenarios, info)
     with then('the cells carry the formatting the title declared'):
         table = grouped[0].parameters
@@ -1435,8 +1431,8 @@ def test_a_scenario_title_format_spec_reaches_its_cell() -> None:
 
 
 @scenario(
-    t'A {pg["Scenario title"].l} formatting a parameter unlike a '
-    t'{pg["Step"].l} gets its own column',
+    t'A {pg["scenario title"]} formatting a parameter unlike a '
+    t'{pg["step"]} gets its own column',
     tags=['parametrization'],
 )
 def test_a_scenario_title_disagreeing_with_a_step_gets_its_own_column() -> None:
@@ -1444,7 +1440,7 @@ def test_a_scenario_title_disagreeing_with_a_step_gets_its_own_column() -> None:
         scenarios, info = _titled_group(
             _price_title('.2f'), [_param_value_step('200')], [_param_value_step('350')]
         )
-    with when(t'the {pg["Case"].l.s} are {pg["Group"]("grouped")}'):
+    with when(t'the {pg["case"].s} are {pg["Group"]("grouped")}'):
         grouped = group_parametrized(scenarios, info)
     with then('the title points at a column holding what it renders'):
         table = grouped[0].parameters
@@ -1478,8 +1474,8 @@ def _placeholder_step(spec: str) -> Step:
 
 
 @scenario(
-    t'A {pg["Step"].l} formatting a parameter unlike the '
-    t'{pg["Scenario title"].l} gets its own column',
+    t'A {pg["step"]} formatting a parameter unlike the '
+    t'{pg["scenario title"]} gets its own column',
     tags=['parametrization'],
 )
 def test_a_step_slot_disagreeing_with_the_title_gets_its_own_column() -> None:
@@ -1494,7 +1490,7 @@ def test_a_step_slot_disagreeing_with_the_title_gets_its_own_column() -> None:
             [_placeholder_step('.2f')],
             [_placeholder_step('.2f')],
         )
-    with when(t'the {pg["Case"].l.s} are {pg["Group"]("grouped")}'):
+    with when(t'the {pg["case"].s} are {pg["Group"]("grouped")}'):
         grouped = group_parametrized(scenarios, info)
     with then('the step points at a column holding what it renders'):
         table = grouped[0].parameters
@@ -1560,18 +1556,17 @@ def test_a_title_slot_a_value_cannot_render_keeps_the_shared_column() -> None:
 
 
 @scenario(
-    t'A {pg["Step"].l} whose narrated value differs from its parameter column '
-    t'is refused',
+    t'A {pg["step"]} whose narrated value differs from its parameter column is refused',
     tags=['parametrization', 'validation'],
 )
 def test_a_rebound_parametrize_name_raises_rule_three() -> None:
-    with given(t'two {pg["Case"].l.s} narrating a value their column lacks'):
+    with given(t'two {pg["case"].s} narrating a value their column lacks'):
         scenarios, info = _two_case_group(
             [_param_value_step('400')], [_param_value_step('700')]
         )
     with (
         when_then(
-            t'the {pg["Case"].l.s} are {pg["Group"]("grouped")}',
+            t'the {pg["case"].s} are {pg["Group"]("grouped")}',
             'the grouping is refused',
         ),
         pytest.raises(PytestGivenError) as excinfo,
@@ -1901,23 +1896,23 @@ def _term_ref_step(
 
 
 @scenario(
-    t'A {pg["Term ref"].l} whose display differs between {pg["Case"].l.s} is refused',
+    t'A {pg["term ref"]} whose display differs between {pg["case"].s} is refused',
     tags=['parametrization', 'validation'],
 )
 def test_a_varying_term_ref_display_raises_rule_four() -> None:
-    with given(t'two {pg["Case"].l.s} whose {pg["Term ref"].l} reads differently'):
+    with given(t'two {pg["case"].s} whose {pg["term ref"]} reads differently'):
         scenarios, info = _two_case_group(
             [_term_ref_step('customer', 'Alice')], [_term_ref_step('customer', 'Bob')]
         )
     with (
         when_then(
-            t'the {pg["Case"].l.s} are {pg["Group"]("grouped")}',
+            t'the {pg["case"].s} are {pg["Group"]("grouped")}',
             'the grouping is refused',
         ),
         pytest.raises(PytestGivenError) as excinfo,
     ):
         group_parametrized(scenarios, info)
-    with then(t'the error names the {pg["Term ref"].l} and the split-it-out fix'):
+    with then(t'the error names the {pg["term ref"]} and the split-it-out fix'):
         message = str(excinfo.value)
         assert (
             "glossary term ref {pg['Customer'](name)} in 't.py::test_brew' varies"
@@ -1958,28 +1953,26 @@ def test_an_identical_term_ref_stays_inline() -> None:
 
 
 @scenario(
-    t'A {pg["Term ref"].l} whose display varies is refused even when a '
+    t'A {pg["term ref"]} whose display varies is refused even when a '
     t'parametrize value binds it',
     tags=['parametrization', 'validation'],
 )
 def test_a_param_bound_term_ref_that_varies_raises_rule_four() -> None:
     """Rule 4 admits no exemption for a term ref a parametrize column binds."""
-    with given(
-        t'two {pg["Case"].l.s} whose {pg["Term ref"].l} is the parameter itself'
-    ):
+    with given(t'two {pg["case"].s} whose {pg["term ref"]} is the parameter itself'):
         scenarios, info = _two_case_group(
             [_term_ref_step('guest', 'Alice', expression='cup_size')],
             [_term_ref_step('guest', 'Bob', expression='cup_size')],
         )
     with (
         when_then(
-            t'the {pg["Case"].l.s} are {pg["Group"]("grouped")}',
+            t'the {pg["case"].s} are {pg["Group"]("grouped")}',
             'the grouping is refused',
         ),
         pytest.raises(PytestGivenError) as excinfo,
     ):
         group_parametrized(scenarios, info)
-    with then(t'the error points at the per-case {pg["Scenario"].l} opt-out'):
+    with then(t'the error points at the per-case {pg["scenario"]} opt-out'):
         message = str(excinfo.value)
         assert 'must name the same term and read the same in every case' in message
         assert 'group_parametrized=False' in message
@@ -2111,13 +2104,13 @@ def _att_step(*attachments: Attachment | FileAttachment) -> Step:
 
 
 @scenario(
-    t'A {pg["Parameter table"].l} orders its columns the way the '
-    t'{pg["Narration"].l} first shows them',
+    t'A {pg["parameter table"]} orders its columns the way the '
+    t'{pg["narration"]} first shows them',
     tags=['parametrization'],
 )
 def test_a_parameter_table_orders_its_columns_by_first_narration() -> None:
     with given(
-        t'two {pg["Case"].l.s} whose given attaches a varying log and whose '
+        t'two {pg["case"].s} whose given attaches a varying log and whose '
         t'later step narrates the parameter'
     ):
         scenarios, info = _two_case_group(
@@ -2130,34 +2123,33 @@ def test_a_parameter_table_orders_its_columns_by_first_narration() -> None:
                 _param_value_step('350'),
             ],
         )
-    with when(t'{pg["Templatize"]("templatizing")} walks the {pg["Case"].l.s}'):
+    with when(t'{pg["Templatize"]("templatizing")} walks the {pg["case"].s}'):
         grouped = group_parametrized(scenarios, info)[0]
-    with then(t"the given's {pg['Attachment'].l} column comes first"):
+    with then(t"the given's {pg['attachment']} column comes first"):
         assert grouped.parameters is not None
         assert [column.id for column in grouped.parameters.columns] == [
             'attachment:0',
             'cup_size',
         ]
-    with then(t'each {pg["Case"].l} row follows the same order'):
+    with then(t'each {pg["case"]} row follows the same order'):
         assert [case.values[1] for case in grouped.parameters.cases] == ['200', '350']
 
 
 @scenario(
-    t'An {pg["Attachment"].l} whose payload varies becomes an '
-    t'{pg["Attachment"].l} column',
+    t'An {pg["attachment"]} whose payload varies becomes an {pg["attachment"]} column',
     tags=['parametrization'],
 )
 def test_a_varying_attachment_becomes_a_column_and_leaves_a_content_less_badge() -> (
     None
 ):
-    with given(t'two {pg["Case"].l.s} attaching a label with differing payloads'):
+    with given(t'two {pg["case"].s} attaching a label with differing payloads'):
         scenarios, info = _two_case_group(
             [_att_step(Attachment(label='brew log', content='log-for-vanilla'))],
             [_att_step(Attachment(label='brew log', content='log-for-mocha'))],
         )
-    with when(t'{pg["Templatize"]("templatizing")} walks the {pg["Case"].l.s}'):
+    with when(t'{pg["Templatize"]("templatizing")} walks the {pg["case"].s}'):
         grouped = group_parametrized(scenarios, info)[0]
-    with then(t'the payload moves into an {pg["Attachment"].l} column'):
+    with then(t'the payload moves into an {pg["attachment"]} column'):
         assert grouped.parameters is not None
         assert [(c.id, c.name, c.kind) for c in grouped.parameters.columns] == [
             ('cup_size', 'cup_size', 'param'),
@@ -2167,7 +2159,7 @@ def test_a_varying_attachment_becomes_a_column_and_leaves_a_content_less_badge()
             Attachment(label='brew log', content='log-for-vanilla'),
             Attachment(label='brew log', content='log-for-mocha'),
         ]
-    with then(t'the {pg["Step"].l} keeps a content-less badge pointing at it'):
+    with then(t'the {pg["step"]} keeps a content-less badge pointing at it'):
         badge = grouped.steps[0].attachments[0]
         assert badge == AttachmentRef(
             label='brew log', content_type='text', column_id='attachment:0'
@@ -2199,19 +2191,19 @@ def test_a_varying_content_type_promotes_too() -> None:
 
 
 @scenario(
-    t'A {pg["Step"].l} whose set of {pg["Attachment"].l} labels '
-    t'differs between {pg["Case"].l.s} is refused',
+    t'A {pg["step"]} whose set of {pg["attachment"]} labels '
+    t'differs between {pg["case"].s} is refused',
     tags=['parametrization', 'validation'],
 )
 def test_a_label_present_in_one_case_only_raises_rule_five() -> None:
-    with given(t'an {pg["Attachment"].l} label only one {pg["Case"].l} attaches'):
+    with given(t'an {pg["attachment"]} label only one {pg["case"]} attaches'):
         scenarios, info = _two_case_group(
             [_att_step(Attachment(label='vanilla log', content='x'))],
             [_att_step()],
         )
     with (
         when_then(
-            t'the {pg["Case"].l.s} are {pg["Group"]("grouped")}',
+            t'the {pg["case"].s} are {pg["Group"]("grouped")}',
             'the grouping is refused',
         ),
         pytest.raises(PytestGivenError) as excinfo,
@@ -2750,19 +2742,19 @@ def test_extra_occurrences_count_from_the_baseline_not_the_first_case() -> None:
 
 
 @scenario(
-    t'A {pg["Parameter table"].l} cell holds the text the {pg["Step"].l} '
+    t'A {pg["parameter table"]} cell holds the text the {pg["step"]} '
     t'pointing at it narrated',
     tags=['parametrization'],
     stories=adopt_pytest_given,
 )
 def test_a_formatted_param_cell_holds_the_text_the_step_narrated() -> None:
-    with given(t'two {pg["Case"].l.s} narrating a parameter with a format spec'):
+    with given(t'two {pg["case"].s} narrating a parameter with a format spec'):
         scenarios, info = _two_case_group(
             [_param_value_step('200.00', spec='.2f')],
             [_param_value_step('350.00', spec='.2f')],
         )
     with when(
-        t'{pg["Group"]("grouping")} builds the {pg["Parameter table"].l}',
+        t'{pg["Group"]("grouping")} builds the {pg["parameter table"]}',
         pins=adopt_pytest_given['group'],
     ):
         [grouped] = group_parametrized(scenarios, info)
@@ -2910,12 +2902,12 @@ def _tstring_step(phase: str, literal: str, expression: str, rendered: str) -> S
 
 
 @scenario(
-    t'{pg["Case"].s} that narrate different {pg["Step"].l.s} are '
+    t'{pg["Case"].s} that narrate different {pg["step"].s} are '
     t'refused rather than {pg["Group"]("grouped")}',
     tags=['parametrization', 'validation'],
 )
 def test_divergent_step_structure_refuses_the_merge() -> None:
-    with given(t'two {pg["Case"].l.s} whose {pg["Step"].l} trees differ'):
+    with given(t'two {pg["case"].s} whose {pg["step"]} trees differ'):
         scenarios, info = _two_case_group(
             [Step(phase='when', narration=Narration(text='it brews'))],
             [
@@ -2925,7 +2917,7 @@ def test_divergent_step_structure_refuses_the_merge() -> None:
         )
     with (
         when_then(
-            t'the {pg["Case"].l.s} are {pg["Group"]("grouped")}',
+            t'the {pg["case"].s} are {pg["Group"]("grouped")}',
             'the grouping is refused',
         ),
         pytest.raises(PytestGivenError) as excinfo,
@@ -3027,7 +3019,7 @@ def test_a_varying_str_narration_keeps_rule_ones_diagnosis() -> None:
 
 
 @scenario(
-    t'A failed {pg["Case"].l} must narrate the {pg["Step"].l.s} it shares with '
+    t'A failed {pg["case"]} must narrate the {pg["step"].s} it shares with '
     t'the passed ones the same way',
     tags=['parametrization', 'validation'],
 )
@@ -3035,7 +3027,7 @@ def test_a_failed_case_with_recorded_steps_must_narrate_the_baseline() -> None:
     """The classic shape of a failing parametrized test: the case dies in its
     final `then`, so its tree is complete — and its row shows under the
     baseline's sentences."""
-    with given(t'two {pg["Case"].l.s} whose {pg["Step"].l} texts differ'):
+    with given(t'two {pg["case"].s} whose {pg["step"]} texts differ'):
         scenarios, info = _two_case_group(
             [_tstring_step('when', ' items load', 'n', '3')],
             [_tstring_step('when', ' things break', 'n', '4')],
@@ -3043,7 +3035,7 @@ def test_a_failed_case_with_recorded_steps_must_narrate_the_baseline() -> None:
         scenarios[1] = dataclasses.replace(scenarios[1], status='failed')
     with (
         when_then(
-            t'the {pg["Case"].l.s} are {pg["Group"]("grouped")}',
+            t'the {pg["case"].s} are {pg["Group"]("grouped")}',
             'the grouping is refused',
         ),
         pytest.raises(PytestGivenError) as excinfo,
@@ -3057,8 +3049,8 @@ def test_a_failed_case_with_recorded_steps_must_narrate_the_baseline() -> None:
 
 
 @scenario(
-    t'A failed {pg["Case"].l} that stops early or takes another path still '
-    t'{pg["Group"]("groups")}',
+    t'A failed {pg["case"]} that stops early or takes another path still '
+    t'{pg["group"].s}',
     tags=['parametrization', 'validation'],
 )
 @pytest.mark.parametrize(
@@ -3066,13 +3058,13 @@ def test_a_failed_case_with_recorded_steps_must_narrate_the_baseline() -> None:
 )
 def test_a_failed_case_is_not_held_to_steps_it_does_not_share(retries: bool) -> None:
     """It may abort mid-tree, or fail down a path no passing case takes."""
-    with given(t'a passed {pg["Case"].l} that loads its items, then checks it is hot'):
+    with given(t'a passed {pg["case"]} that loads its items, then checks it is hot'):
         passed = [
             _tstring_step('when', ' items load', 'n', '3'),
             Step(phase='then', narration=Narration(text='it is hot')),
         ]
     with given(
-        t'a failed {pg["Case"].l} that loads its items, then '
+        t'a failed {pg["case"]} that loads its items, then '
         t'{retries:retries instead of checking it is hot|stops}'
     ):
         failed = [_tstring_step('when', ' items load', 'n', '4')]
@@ -3084,7 +3076,7 @@ def test_a_failed_case_is_not_held_to_steps_it_does_not_share(retries: bool) -> 
         )
         scenarios, info = _two_case_group(passed, failed)
         scenarios[1] = dataclasses.replace(scenarios[1], status='failed')
-    with when(t'the {pg["Case"].l.s} are {pg["Group"]("grouped")}'):
+    with when(t'the {pg["case"].s} are {pg["Group"]("grouped")}'):
         grouped = group_parametrized(scenarios, info)[0]
     with then('they make one scenario, with a row for each case'):
         assert grouped.parameters is not None
@@ -3176,8 +3168,8 @@ def _who_name() -> Narration:
 
 
 @scenario(
-    t'A {pg["Step"].l} narrating a glossary term parameter keeps pointing at '
-    t'its {pg["Parameter table"].l} column',
+    t'A {pg["step"]} narrating a glossary term parameter keeps pointing at '
+    t'its {pg["parameter table"]} column',
     tags=['parametrization'],
 )
 def test_a_step_slot_over_a_term_instance_keeps_pointing_at_its_cell() -> None:
@@ -3188,9 +3180,9 @@ def test_a_step_slot_over_a_term_instance_keeps_pointing_at_its_cell() -> None:
     """
     with given('a step narrating a parameter bound to a glossary term instance'):
         scenarios, info = _term_group([_who_step()], [_who_step()])
-    with when(t'the {pg["Case"].l.s} are {pg["Group"]("grouped")}'):
+    with when(t'the {pg["case"].s} are {pg["Group"]("grouped")}'):
         grouped = group_parametrized(scenarios, info)[0]
-    with then(t'the {pg["Parameter table"].l} holds the term displays alone'):
+    with then(t'the {pg["parameter table"]} holds the term displays alone'):
         table = grouped.parameters
         assert table is not None
         assert [(c.id, c.kind) for c in table.columns] == [('who', 'param')]
@@ -3424,12 +3416,12 @@ def test_a_boolean_local_over_a_column_of_strings_raises_rule_3() -> None:
 
 
 @scenario(
-    t'{pg["Step"].s} that word one Boolean with different {pg["Boolean phrase"].l.s} '
-    t'share its {pg["Parameter table"].l} column',
+    t'{pg["Step"].s} that word one Boolean with different {pg["boolean phrase"].s} '
+    t'share its {pg["parameter table"]} column',
     tags=['spec/boolean-phrases'],
 )
 def test_slots_with_different_phrases_share_the_param_column() -> None:
-    with given(t'two {pg["Step"].l.s} wording `pinned` with different phrases'):
+    with given(t'two {pg["step"].s} wording `pinned` with different phrases'):
         cases = _phrased_cases(
             [False, True],
             [
@@ -3437,12 +3429,12 @@ def test_slots_with_different_phrases_share_the_param_column() -> None:
                 [_pin_step('pins it'), _pin_step('moves', 'moves|stays')],
             ],
         )
-    with when(t'{pg["Templatize"]("templatizing")} walks the {pg["Case"].l.s}'):
+    with when(t'{pg["Templatize"]("templatizing")} walks the {pg["case"].s}'):
         [grouped] = group_parametrized(*cases)
     with then('the table holds one column, with the Booleans'):
         assert _column_ids(grouped) == ['pinned']
         assert _cells(grouped) == [[False], [True]]
-    with then(t'both {pg["Step"].l.s} point at that column'):
+    with then(t'both {pg["step"].s} point at that column'):
         assert [_placeholder(step).column_id for step in grouped.steps] == [
             'pinned',
             'pinned',
@@ -3491,12 +3483,12 @@ def test_a_formatted_slot_beside_a_phrased_one_leaves_the_column_its_booleans() 
 
 
 @scenario(
-    t'A varying local worded with {pg["Boolean phrase"].l.s} becomes a derived '
+    t'A varying local worded with {pg["boolean phrase"].s} becomes a derived '
     t'column of Booleans',
     tags=['spec/boolean-phrases'],
 )
 def test_a_varying_boolean_local_becomes_a_derived_column_of_booleans() -> None:
-    with given(t'two {pg["Case"].l.s} that word a local `flag` as "on" and "off"'):
+    with given(t'two {pg["case"].s} that word a local `flag` as "on" and "off"'):
         cases = _phrased_cases(
             [True, False],
             [
@@ -3504,23 +3496,23 @@ def test_a_varying_boolean_local_becomes_a_derived_column_of_booleans() -> None:
                 [_value_step('on', 'flag', 'on|off')],
             ],
         )
-    with when(t'{pg["Templatize"]("templatizing")} walks the {pg["Case"].l.s}'):
+    with when(t'{pg["Templatize"]("templatizing")} walks the {pg["case"].s}'):
         [grouped] = group_parametrized(*cases)
     with then('the local gets a derived column beside the parametrize one'):
         assert _column_ids(grouped) == ['pinned', 'derived:0']
     with then('that column holds the Boolean behind each phrase'):
         assert _cells(grouped) == [[True, False], [False, True]]
-    with then(t'the {pg["Step"].l} shows both phrases'):
+    with then(t'the {pg["step"]} shows both phrases'):
         assert '{on / off}' in grouped.steps[0].narration.text
 
 
 @scenario(
     t'{pg["Step"].s} that word one varying local with different '
-    t'{pg["Boolean phrase"].l.s} share its derived column',
+    t'{pg["boolean phrase"].s} share its derived column',
     tags=['spec/boolean-phrases'],
 )
 def test_slots_wording_one_varying_local_share_its_derived_column() -> None:
-    with given(t'two {pg["Step"].l.s} wording a local `flag` with different phrases'):
+    with given(t'two {pg["step"].s} wording a local `flag` with different phrases'):
         cases = _phrased_cases(
             [True, False],
             [
@@ -3534,12 +3526,12 @@ def test_slots_wording_one_varying_local_share_its_derived_column() -> None:
                 ],
             ],
         )
-    with when(t'{pg["Templatize"]("templatizing")} walks the {pg["Case"].l.s}'):
+    with when(t'{pg["Templatize"]("templatizing")} walks the {pg["case"].s}'):
         [grouped] = group_parametrized(*cases)
     with then('the table holds one derived column, with the Booleans'):
         assert _column_ids(grouped) == ['pinned', 'derived:0']
         assert _cells(grouped) == [[True, False], [False, True]]
-    with then(t'each {pg["Step"].l} still shows its own phrases'):
+    with then(t'each {pg["step"]} still shows its own phrases'):
         assert [step.narration.text for step in grouped.steps] == [
             'the drink costs {on / off} euros',
             'the drink costs {lit / dark} euros',

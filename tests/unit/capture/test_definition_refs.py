@@ -23,20 +23,20 @@ def _ref(term_id: str, display: str) -> NarrationTermRef:
 
 
 @scenario(
-    t'A {pg["Definition ref"].l} names its {pg["Term"].l} by canonical name or '
+    t'A {pg["definition ref"]} names its {pg["term"]} by canonical name or '
     t'{pg["S-form"]}, in any case',
     tags=['spec/definition-refs'],
 )
 def test_a_definition_ref_names_its_term_by_canonical_name_or_s_form() -> None:
     with given(
-        t'a {pg["Glossary"].l} whose Step definition bolds "phase" and "Attachments"'
+        t'a {pg["glossary"]} whose Step definition bolds "phase" and "Attachments"'
     ):
         step = term_('Step', 'In one **phase**, carrying **Attachments**.')
         glossary = Glossary(terms=[step, term_('Phase'), term_('Attachment')])
-    with when(t'its {pg["Definition ref"].l.s} resolve at session finish'):
+    with when(t'its {pg["definition ref"].s} resolve at session finish'):
         [resolved, *_] = resolve_definition_refs(glossary).terms
     with then(
-        t'each bold span is a {pg["Term ref"].l} to the {pg["Term"].l} it names, '
+        t'each bold span is a {pg["term ref"]} to the {pg["term"]} it names, '
         t'in the words its author wrote'
     ):
         assert resolved.definition is not None

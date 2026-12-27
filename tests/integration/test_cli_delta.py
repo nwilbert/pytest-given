@@ -44,7 +44,7 @@ def _read_delta() -> dict[str, object]:
 
 
 @scenario(
-    t'`pytest-given delta` writes a {pg["Delta report"].l} as JSON and HTML, '
+    t'`pytest-given delta` writes a {pg["delta report"]} as JSON and HTML, '
     t'and exits 0 whether or not anything changed',
     tags=['delta', 'spec/delta-report'],
 )
@@ -55,9 +55,9 @@ def test_delta_writes_a_delta_json_and_html_and_exits_0(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, after_title: str, listed: int
 ) -> None:
     monkeypatch.chdir(tmp_path)
-    with given(t'a before {pg["Report"].l} with a scenario titled "Pay by card"'):
+    with given(t'a before {pg["report"]} with a scenario titled "Pay by card"'):
         before = report(scn('t.py::test_pay', 'Pay by card'))
-    with given(t'an after {pg["Report"].l} that titles it "{after_title}"'):
+    with given(t'an after {pg["report"]} that titles it "{after_title}"'):
         after = report(scn('t.py::test_pay', after_title))
         inputs = _write_pair(before, after)
     with when('`pytest-given delta` compares the two'):
@@ -113,7 +113,7 @@ def test_one_output_flag_writes_only_that_output(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.chdir(tmp_path)
-    with given(t'a before and an after {pg["Report"].l}'):
+    with given(t'a before and an after {pg["report"]}'):
         inputs = _write_pair(report(), report())
     with when('`pytest-given delta` compares them with `--html out/d.html` alone'):
         exit_code = main(['delta', *inputs, '--html', 'out/d.html'])
@@ -145,9 +145,7 @@ def test_a_delta_json_alone_rerenders_the_html_only(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture
 ) -> None:
     monkeypatch.chdir(tmp_path)
-    with given(
-        t'a delta JSON listing one removed {pg["Scenario"].l}, without its HTML'
-    ):
+    with given(t'a delta JSON listing one removed {pg["scenario"]}, without its HTML'):
         inputs = _write_pair(report(scn('t.py::test_a', 'A')), report())
         main(['delta', *inputs])
         json_before = DEFAULT_DELTA_JSON_PATH.read_bytes()
@@ -169,18 +167,18 @@ def test_a_delta_json_alone_rerenders_the_html_only(
 
 
 @scenario(
-    t'A {pg["Delta report"].l} of two pytest-given versions warns, naming both',
+    t'A {pg["delta report"]} of two pytest-given versions warns, naming both',
     tags=['delta', 'spec/delta-report'],
 )
 def test_version_warnings_go_to_stderr(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture
 ) -> None:
     monkeypatch.chdir(tmp_path)
-    with given(t'a before {pg["Report"].l} written by pytest-given 0.1.0'):
+    with given(t'a before {pg["report"]} written by pytest-given 0.1.0'):
         before = ReportData(
             metadata=meta(tools=python_tools(pytest_given='0.1.0')), scenarios=[]
         )
-    with given(t'an after {pg["Report"].l} written by pytest-given 0.2.0'):
+    with given(t'an after {pg["report"]} written by pytest-given 0.2.0'):
         after = ReportData(
             metadata=meta(tools=python_tools(pytest_given='0.2.0')), scenarios=[]
         )
@@ -502,7 +500,7 @@ def test_a_rename_entry_whose_rev_is_outside_the_range_is_skipped(
 
 
 @scenario(
-    t'Without a before commit SHA, a {pg["Rename log"].l} entry applies '
+    t'Without a before commit SHA, a {pg["rename log"]} entry applies '
     t'whatever its rev, with one warning',
     tags=['delta', 'spec/delta-report'],
 )
@@ -510,11 +508,11 @@ def test_a_before_report_without_a_sha_applies_every_entry_with_one_warning(
     git_repo: GitRepo, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture
 ) -> None:
     monkeypatch.chdir(git_repo.path)
-    with given(t'a {pg["Rename log"].l} entry whose rev is tag v1'):
+    with given(t'a {pg["rename log"]} entry whose rev is tag v1'):
         Path('given-renames.toml').write_text(
             _RENAME.format(rev='v1'), encoding='utf-8'
         )
-    with given(t'a before {pg["Report"].l} without a commit SHA, holding the old test'):
+    with given(t'a before {pg["report"]} without a commit SHA, holding the old test'):
         inputs = _renamed_pair(None, git_repo.head)
     with when(
         '`pytest-given delta` compares it with an after report of the renamed test'
@@ -527,13 +525,13 @@ def test_a_before_report_without_a_sha_applies_every_entry_with_one_warning(
             'Warning: no ancestry answer (the before report has no commit SHA); '
             'rename-log entries with `rev` all apply'
         )
-    with then(t'the entry pairs the two, so the {pg["Scenario"].l} reads as changed'):
+    with then(t'the entry pairs the two, so the {pg["scenario"]} reads as changed'):
         delta = delta_from_dict(_read_delta())
         assert [item.change for item in delta.scenarios] == ['changed']
 
 
 @scenario(
-    t'Each side of a {pg["Delta report"].l} is labelled with the highest git tag '
+    t'Each side of a {pg["delta report"]} is labelled with the highest git tag '
     t'on its commit, unless a label is passed',
     tags=['delta', 'spec/delta-report'],
 )
@@ -548,7 +546,7 @@ def test_each_side_is_labelled_with_its_highest_tag_unless_a_label_is_passed(
 ) -> None:
     monkeypatch.chdir(git_repo.path)
     with given(
-        t'a before {pg["Report"].l} of the commit tagged v1, and an after one '
+        t'a before {pg["report"]} of the commit tagged v1, and an after one '
         t'of the commit tagged v1.9 and v1.10'
     ):
         inputs = _write_pair(report(sha=git_repo.first), report(sha=git_repo.head))
@@ -580,8 +578,8 @@ def test_each_side_records_its_report_s_file_name(
 
 
 @scenario(
-    t'A {pg["Delta report"].l} is titled by `--title`, '
-    t'or else by the title of the after {pg["Report"].l}',
+    t'A {pg["delta report"]} is titled by `--title`, '
+    t'or else by the title of the after {pg["report"]}',
     tags=['delta', 'spec/delta-report'],
 )
 @pytest.mark.parametrize(
@@ -595,7 +593,7 @@ def test_the_delta_is_titled_by_title_or_else_by_the_after_report(
     shown: str,
 ) -> None:
     monkeypatch.chdir(tmp_path)
-    with given(t'an after {pg["Report"].l} titled "Shop"'):
+    with given(t'an after {pg["report"]} titled "Shop"'):
         after = ReportData(metadata=meta(title='Shop'), scenarios=[])
         inputs = _write_pair(report(), after)
     with when(
@@ -634,8 +632,8 @@ def _write_image_pair() -> list[str]:
 
 
 @scenario(
-    t'A replaced image marks its {pg["Scenario"].l} changed, and the '
-    t'{pg["Delta report"].l} shows both images',
+    t'A replaced image marks its {pg["scenario"]} changed, and the '
+    t'{pg["delta report"]} shows both images',
     tags=['delta', 'spec/image-attachments'],
 )
 def test_a_changed_image_is_shown_on_both_sides(
@@ -643,7 +641,7 @@ def test_a_changed_image_is_shown_on_both_sides(
 ) -> None:
     monkeypatch.chdir(tmp_path)
     with given(
-        t'two {pg["Report"].l.s} whose {pg["Scenario"].l} attaches `page.png`, each '
+        t'two {pg["report"].s} whose {pg["scenario"]} attaches `page.png`, each '
         t'beside its own version of that file'
     ):
         before, after = _write_image_pair()
@@ -668,15 +666,15 @@ def test_a_changed_image_is_shown_on_both_sides(
 
 
 @scenario(
-    t'An image that is the same in both {pg["Report"].l.s} leaves its '
-    t'{pg["Scenario"].l} unchanged',
+    t'An image that is the same in both {pg["report"].s} leaves its '
+    t'{pg["scenario"]} unchanged',
     tags=['delta', 'spec/image-attachments'],
 )
 def test_the_same_image_leaves_its_scenario_unchanged(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.chdir(tmp_path)
-    with given(t'two {pg["Report"].l.s} whose screenshots are the same, byte for byte'):
+    with given(t'two {pg["report"].s} whose screenshots are the same, byte for byte'):
         before = _write_with_image(Path('before'), PNG)
         after = _write_with_image(Path('after'), PNG)
     with when('`pytest-given delta` compares the two'):

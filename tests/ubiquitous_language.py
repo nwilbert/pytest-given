@@ -78,7 +78,7 @@ adopt_pytest_given = story(
         # 8
         sentence(
             collector_t,
-            pg['Graft'].l.s,
+            pg['graft'].s,
             fixture_recording_t,
             'from a',
             step_fixture_t,
@@ -88,7 +88,7 @@ adopt_pytest_given = story(
         # runs at session finish in `grouping/`, not in the Collector itself.
         sentence(
             collector_t,
-            pg['Group'].l.s,
+            pg['group'].s,
             parametrized_scenario_t,
             'into a',
             parameter_table_t,

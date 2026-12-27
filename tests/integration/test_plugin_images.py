@@ -39,12 +39,12 @@ def temp_dir(pytester, monkeypatch) -> Path:
 
 
 @scenario(
-    t'An image {pg["Attachment"].l} lands in a folder beside each {pg["Report"].l} '
+    t'An image {pg["attachment"]} lands in a folder beside each {pg["report"]} '
     t'file, which names it by path and hash',
     tags=['spec/image-attachments'],
 )
 def test_an_attached_image_is_stored_beside_each_report_file(pytester):
-    with given(t'a {pg["Step"].l} that attaches the bytes of a PNG screenshot'):
+    with given(t'a {pg["step"]} that attaches the bytes of a PNG screenshot'):
         pytester.makepyfile(_suite(repr(PNG)))
     with when('the suite writes its JSON, HTML and Markdown reports'):
         result = pytester.runpytest(
@@ -79,7 +79,7 @@ def test_an_attached_image_is_stored_beside_each_report_file(pytester):
     tags=['spec/image-attachments'],
 )
 def test_embedded_images_leave_the_html_one_file(pytester):
-    with given(t'a {pg["Step"].l} that attaches the bytes of a PNG screenshot'):
+    with given(t'a {pg["step"]} that attaches the bytes of a PNG screenshot'):
         pytester.makepyfile(_suite(repr(PNG)))
     with when('the suite writes its JSON and HTML with --given-embed-attachments'):
         result = pytester.runpytest(
@@ -102,7 +102,7 @@ def test_embedded_images_leave_the_html_one_file(pytester):
     tags=['spec/image-attachments'],
 )
 def test_markdown_on_stdout_names_an_image(pytester):
-    with given(t'a {pg["Step"].l} that attaches the bytes of a PNG screenshot'):
+    with given(t'a {pg["step"]} that attaches the bytes of a PNG screenshot'):
         pytester.makepyfile(_suite(repr(PNG)))
     with when('the suite runs with a bare --given-md'):
         result = pytester.runpytest('--given-md')

@@ -20,12 +20,12 @@ def _identities(rewrites: Rewrites) -> dict[str, str]:
 
 
 @scenario(
-    t'A {pg["Rename log"].l} chain ends at the last {pg["Scenario identity"].l} '
+    t'A {pg["rename log"]} chain ends at the last {pg["scenario identity"]} '
     t'present in the after report',
     tags=['delta', 'spec/delta-report'],
 )
 def test_a_chain_ends_at_the_last_identity_present_in_after() -> None:
-    with given(t'a {pg["Rename log"].l} renaming A to B, and later B to C'):
+    with given(t'a {pg["rename log"]} renaming A to B, and later B to C'):
         entries = [_move(1, 'A', 'B'), _move(2, 'B', 'C')]
     with when('the before identity A is rewritten against reports that end at B or C'):
         to_c = rewrite_identities(['A'], {'C'}, entries, set())
@@ -40,7 +40,7 @@ def test_a_chain_ends_at_the_last_identity_present_in_after() -> None:
     tags=['delta', 'spec/delta-report'],
 )
 def test_a_chain_that_reaches_nothing_in_after_rewrites_nothing() -> None:
-    with given(t'a {pg["Rename log"].l} renaming A to B'):
+    with given(t'a {pg["rename log"]} renaming A to B'):
         entries = [_move(1, 'A', 'B')]
     with when('the after report holds neither A nor B'):
         rewrites = rewrite_identities(['A'], {'X'}, entries, set())
@@ -51,11 +51,11 @@ def test_a_chain_that_reaches_nothing_in_after_rewrites_nothing() -> None:
 
 @scenario(
     t'An entry whose rev predates the range is skipped, so a reused '
-    t'{pg["Scenario identity"].l} pairs with its old self',
+    t'{pg["scenario identity"]} pairs with its old self',
     tags=['delta', 'spec/delta-report'],
 )
 def test_an_entry_whose_rev_predates_the_range_is_skipped() -> None:
-    with given(t'a {pg["Rename log"].l} entry renaming A to B at rev v1'):
+    with given(t'a {pg["rename log"]} entry renaming A to B at rev v1'):
         entries = [_move(1, 'A', 'B', rev='v1')]
     with when('v1 predates the range and both A and B exist in the after report'):
         skipped = rewrite_identities(['A'], {'A', 'B'}, entries, {'v1'})
@@ -73,9 +73,9 @@ def test_an_entry_whose_rev_predates_the_range_is_skipped() -> None:
     tags=['delta', 'spec/delta-report'],
 )
 def test_a_swap_goes_through_a_name_neither_test_has() -> None:
-    with given(t'a {pg["Rename log"].l} swapping A and B through tmp'):
+    with given(t'a {pg["rename log"]} swapping A and B through tmp'):
         through_tmp = [_move(1, 'A', 'tmp'), _move(2, 'B', 'A'), _move(3, 'tmp', 'B')]
-    with given(t'a {pg["Rename log"].l} that writes the swap as A to B, then B to A'):
+    with given(t'a {pg["rename log"]} that writes the swap as A to B, then B to A'):
         plain = [_move(1, 'A', 'B'), _move(2, 'B', 'A')]
     with when('both are applied to before and after reports holding A and B'):
         swapped = rewrite_identities(['A', 'B'], {'A', 'B'}, through_tmp, set())
@@ -96,7 +96,7 @@ def test_a_swap_goes_through_a_name_neither_test_has() -> None:
 )
 def test_a_cases_map_from_a_later_release_leaves_an_earlier_range_alone() -> None:
     with given(
-        t'a {pg["Rename log"].l} that renames test_pricing to test_price_list at '
+        t'a {pg["rename log"]} that renames test_pricing to test_price_list at '
         t'v0.6.0 and renames the case happy-hour at v0.7.0'
     ):
         log = parse_rename_log(

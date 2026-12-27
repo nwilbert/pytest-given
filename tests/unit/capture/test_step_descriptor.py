@@ -52,16 +52,16 @@ pytestmark = pytest.mark.usefixtures('isolated_story_registry')
 
 
 @scenario(
-    t'A {pg["Step"].l} pairs its {pg["Narration"].l} with a {pg["Phase"].l}',
+    t'A {pg["step"]} pairs its {pg["narration"]} with a {pg["phase"]}',
     stories=adopt_pytest_given,
 )
 def test_context_manager_basic() -> None:
     with when(
-        t'a given {pg["Step"].l} descriptor is created',
+        t'a given {pg["step"]} descriptor is created',
         pins=adopt_pytest_given['narrate'],
     ):
         desc = StepDescriptor('given', 'a coffee machine')
-    with then(t'it carries the given {pg["Phase"].l} and its {pg["Narration"].l}'):
+    with then(t'it carries the given {pg["phase"]} and its {pg["narration"]}'):
         assert desc.phase == 'given'
         assert desc.narration.text == 'a coffee machine'
 
@@ -151,14 +151,12 @@ def test_context_manager_in_idle_collector_raises() -> None:
         set_active_collector(None)
 
 
-@scenario(
-    t'A {pg["Step"].l} opened outside a {pg["Scenario"].l} warns rather than raising'
-)
+@scenario(t'A {pg["step"]} opened outside a {pg["scenario"]} warns rather than raising')
 def test_context_manager_unannotated_test_warns_instead_of_raises() -> None:
-    with given(t'a {pg["Collector"].l} recording inside an undecorated test'):
+    with given(t'a {pg["collector"]} recording inside an undecorated test'):
         collector = Collector()
         collector.enter_unannotated_test()
-    with when(t'a given {pg["Step"].l} is opened against it'):
+    with when(t'a given {pg["step"]} is opened against it'):
         # The swap is undone inside the step: this session's own collector is
         # what the surrounding narration records onto.
         outer = get_active_collector()
@@ -310,7 +308,7 @@ def test_step_descriptor_decorator_rejects_tstring_mixed_glossary_and_value() ->
 )
 def test_when_then_records_two_sibling_steps_on_clean_exit() -> None:
     session_collector = get_active_collector()
-    with given(t'an {pg["Active scenario"].l} in a local {pg["Collector"].l}'):
+    with given(t'an {pg["active scenario"]} in a local {pg["collector"]}'):
         collector = Collector()
         collector.start_scenario('id', 'name', ['mod'], [])
     with when(
@@ -323,7 +321,7 @@ def test_when_then_records_two_sibling_steps_on_clean_exit() -> None:
             recorded = collector.finish_scenario(status='passed')
         finally:
             set_active_collector(session_collector)
-    with then(t'a when and a sibling then {pg["Step"].l} are recorded'):
+    with then(t'a when and a sibling then {pg["step"]} are recorded'):
         assert [(s.phase, s.narration.text) for s in recorded.steps] == [
             ('when', 'the action runs'),
             ('then', 'the outcome holds'),
@@ -336,7 +334,7 @@ def test_when_then_records_two_sibling_steps_on_clean_exit() -> None:
 )
 def test_when_then_pairs_with_inner_pytest_raises() -> None:
     session_collector = get_active_collector()
-    with given(t'an {pg["Active scenario"].l} in a local {pg["Collector"].l}'):
+    with given(t'an {pg["active scenario"]} in a local {pg["collector"]}'):
         collector = Collector()
         collector.start_scenario('id', 'name', ['mod'], [])
     with when(
@@ -365,7 +363,7 @@ def test_when_then_pairs_with_inner_pytest_raises() -> None:
 )
 def test_when_then_omits_then_when_body_raises_uncaught() -> None:
     session_collector = get_active_collector()
-    with given(t'an {pg["Active scenario"].l} in a local {pg["Collector"].l}'):
+    with given(t'an {pg["active scenario"]} in a local {pg["collector"]}'):
         collector = Collector()
         collector.start_scenario('id', 'name', ['mod'], [])
     with when(t'the {pg["when_then"]} body raises with nothing catching inside'):
@@ -414,11 +412,11 @@ def test_only_a_when_may_open_inside_a_when_then_body(
     phase_name: str, outcome: str
 ) -> None:
     session_collector = get_active_collector()
-    with given(t'an {pg["Active scenario"].l} in a local {pg["Collector"].l}'):
+    with given(t'an {pg["active scenario"]} in a local {pg["collector"]}'):
         collector = Collector()
         collector.start_scenario('id', 'name', ['mod'], [])
     with when(
-        t'a {phase_name} {pg["Step"].l} opens inside the {pg["when_then"]} body',
+        t'a {phase_name} {pg["step"]} opens inside the {pg["when_then"]} body',
         pins=adopt_pytest_given['narrate'],
     ):
         phase_factory = {'given': given, 'when': when, 'then': then}[phase_name]
@@ -432,7 +430,7 @@ def test_only_a_when_may_open_inside_a_when_then_body(
             refusal = str(error)
         finally:
             set_active_collector(session_collector)
-    with then(t'the inner {pg["Step"].l} is {outcome}'):
+    with then(t'the inner {pg["step"]} is {outcome}'):
         action = collector.finish_scenario(status='passed').steps[0]
         nested = [(child.phase, child.narration.text) for child in action.children]
         assert (
@@ -478,7 +476,7 @@ def test_scenario_marks_the_function_without_wrapping_it() -> None:
         assert marked is brew
         assert list(inspect.signature(marked).parameters) == ['machine']
     with then(
-        t'it is recognized as a {pg["Scenario"].l}, with its title; a plain '
+        t'it is recognized as a {pg["scenario"]}, with its title; a plain '
         t'function is not'
     ):
         assert brew._scenario.title == 'Brew coffee'  # type: ignore[attr-defined]
@@ -533,16 +531,16 @@ _BAD_LABELS: dict[str, object] = {
 
 @pytest.mark.parametrize('label_kind', list(_BAD_LABELS))
 @scenario(
-    t'An {pg["Attachment"].l} label must be plain text',
+    t'An {pg["attachment"]} label must be plain text',
     tags=['validation'],
 )
 def test_attach_rejects_a_non_str_label(label_kind: str) -> None:
-    with given(t'a non-str {pg["Attachment"].l} label of kind {label_kind}'):
+    with given(t'a non-str {pg["attachment"]} label of kind {label_kind}'):
         candidate = cast(str, _BAD_LABELS[label_kind])
     with (
         when_then(
             t'it is attached',
-            t'a PytestGivenError says {pg["Attachment"].l} labels are plain text',
+            t'a PytestGivenError says {pg["attachment"]} labels are plain text',
         ),
         pytest.raises(PytestGivenError, match='attachment labels are plain text'),
     ):
@@ -571,7 +569,7 @@ def test_step_descriptor_with_tstring_records_rendered_text_and_parts() -> None:
 
 
 @scenario(
-    t'A `Template` {pg["Narration"].l} is refused in a test body',
+    t'A `Template` {pg["narration"]} is refused in a test body',
     tags=['parametrization', 'validation'],
 )
 @pytest.mark.parametrize('phase_name', ['given', 'when', 'then'])
@@ -581,7 +579,7 @@ def test_phase_with_pytest_given_template_as_context_manager_raises(
     """`with given/when/then(Template(...))` is rejected — t-strings handle
     the body case."""
     session_collector = get_active_collector()
-    with given(t'an {pg["Active scenario"].l} in a local {pg["Collector"].l}'):
+    with given(t'an {pg["active scenario"]} in a local {pg["collector"]}'):
         phase_factory = {'given': given, 'when': when, 'then': then}[phase_name]
         collector = Collector()
         collector.start_scenario('id', 'name', ['mod'], [])
@@ -596,7 +594,7 @@ def test_phase_with_pytest_given_template_as_context_manager_raises(
 
     with (
         when_then(
-            t'a {phase_name} {pg["Step"].l} opens on a `Template`',
+            t'a {phase_name} {pg["step"]} opens on a `Template`',
             'a PytestGivenError says a template is not supported in a test body',
         ),
         pytest.raises(PytestGivenError, match='not supported in a test body'),
@@ -953,17 +951,17 @@ def test_step_descriptor_records_the_pins_of_its_handles():
 
 
 @scenario(
-    t'A {pg["Pin"].l} takes a {pg["Sentence"].l} handle from its {pg["Story"].l}, '
+    t'A {pg["pin"]} takes a {pg["sentence"]} handle from its {pg["story"]}, '
     t'never a bare number or name',
     tags=['validation'],
 )
 @pytest.mark.parametrize('written', [2, 'cancel', [1, 2]])
 def test_a_pin_refuses_a_bare_sentence_number_or_name(written):
-    with given(t'the bare {pg["Sentence"].l} reference {written}'):
+    with given(t'the bare {pg["sentence"]} reference {written}'):
         pins = written
     with (
         when_then(
-            t'a {pg["Step"].l} is declared with it as its {pg["Pin"].l}',
+            t'a {pg["step"]} is declared with it as its {pg["pin"]}',
             'a PytestGivenError shows the handle form',
         ),
         pytest.raises(PytestGivenError, match=r"the_story\['name'\]"),

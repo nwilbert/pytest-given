@@ -33,14 +33,14 @@ def _facts_of(
 
 
 @scenario(
-    t'A renamed {pg["Term"].l} pairs only through a `[[term]]` entry in the '
-    t'{pg["Rename log"].l}',
+    t'A renamed {pg["term"]} pairs only through a `[[term]]` entry in the '
+    t'{pg["rename log"]}',
     tags=['delta', 'spec/delta-report'],
 )
 def test_a_renamed_term_pairs_only_through_a_term_entry() -> None:
     with given(
-        t'a {pg["Glossary"].l} whose guest term is called visitor in the next one, '
-        t'and a {pg["Rename log"].l} with a `[[term]]` entry for guest'
+        t'a {pg["glossary"]} whose guest term is called visitor in the next one, '
+        t'and a {pg["rename log"]} with a `[[term]]` entry for guest'
     ):
         before = report(glossary=glossary_of(term('guest', 'Guest')))
         after = report(glossary=glossary_of(term('visitor', 'Visitor')))
@@ -64,12 +64,12 @@ def test_a_renamed_term_pairs_only_through_a_term_entry() -> None:
 
 
 @scenario(
-    t'A {pg["Term"].l} whose kind changed is listed twice',
+    t'A {pg["term"]} whose kind changed is listed twice',
     tags=['delta', 'spec/delta-report'],
 )
 def test_a_term_whose_kind_changed_is_listed_twice() -> None:
     with given(
-        t'a {pg["Term"].l} that is an object in one {pg["Glossary"].l} and an actor '
+        t'a {pg["term"]} that is an object in one {pg["glossary"]} and an actor '
         t'in the next'
     ):
         before = report(glossary=glossary_of(term('guest', 'Guest', kind='object')))
@@ -146,13 +146,12 @@ def test_a_changed_canonical_name_alone_is_changed_without_a_definition_diff() -
 
 
 @scenario(
-    t'A {pg["Term"].l} whose {pg["Avoided word"].l.s} alone changed is listed as '
-    t'changed',
+    t'A {pg["term"]} whose {pg["avoided word"].s} alone changed is listed as changed',
     tags=['delta', 'spec/delta-report'],
 )
 def test_a_term_whose_avoided_words_alone_changed_is_changed() -> None:
     with given(
-        t'a {pg["Glossary"].l} whose Guest avoids "Customer", and one that also '
+        t'a {pg["glossary"]} whose Guest avoids "Customer", and one that also '
         t'avoids "Client"'
     ):
         before = term('guest', 'Guest', avoid=('Customer',))

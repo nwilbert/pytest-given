@@ -27,7 +27,7 @@ def test_compile_source_link_rejects_empty_positional_field() -> None:
 _RAW_TEMPLATE = 'https://github.com/o/r/blob/{sha}/{relpath}#L{line}'
 
 
-@scenario(t'A {pg["Source link"].l} config value resolves to its template')
+@scenario(t'A {pg["source link"]} config value resolves to its template')
 @pytest.mark.parametrize(
     ('value', 'template'),
     [
@@ -43,7 +43,7 @@ def test_a_source_link_config_value_resolves_to_its_template(
     value: str, template: str | None
 ) -> None:
     """A `None` template renders no source link at all."""
-    with given(t'the {pg["Source link"].l} config set to {value}'):
+    with given(t'the {pg["source link"]} config set to {value}'):
         config = value
     with when('the config value is resolved'):
         resolved = resolve_source_link_template(config)

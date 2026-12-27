@@ -50,13 +50,12 @@ def _clause(*parts):
 
 
 @scenario(
-    t'A {pg["Sentence"].l} references its {pg["Term"].l.s}, whatever surface '
+    t'A {pg["sentence"]} references its {pg["term"].s}, whatever surface '
     t'form they take',
 )
 def test_sentence_term_refs_collects_term_ids_whatever_the_display():
     with given(
-        t'a {pg["Sentence"].l} written with an {pg["Instance"].l} and an '
-        t'{pg["Inflection"].l}'
+        t'a {pg["sentence"]} written with an {pg["instance"]} and an {pg["inflection"]}'
     ):
         a = Sentence(
             id=SentenceId(1),
@@ -69,18 +68,17 @@ def test_sentence_term_refs_collects_term_ids_whatever_the_display():
                 ),
             ),
         )
-    with when(t'{pg["Coverage"].l} collects the {pg["Sentence"].l} references'):
+    with when(t'{pg["coverage"]} collects the {pg["sentence"]} references'):
         refs = sentence_term_refs(a)
-    with then(t'they are the {pg["Term"].l} ids alone; words contribute nothing'):
+    with then(t'they are the {pg["term"]} ids alone; words contribute nothing'):
         assert refs == {TermId('guest'), TermId('search'), TermId('room')}
 
 
 @scenario(
-    t'A multi-clause {pg["Sentence"].l} unions references across its '
-    t'{pg["Clause"].l.s}',
+    t'A multi-clause {pg["sentence"]} unions references across its {pg["clause"].s}',
 )
 def test_sentence_term_refs_unions_across_multi_clause_sentence():
-    with given(t'a {pg["Sentence"].l} with two {pg["Clause"].l.s}'):
+    with given(t'a {pg["sentence"]} with two {pg["clause"].s}'):
         a = Sentence(
             id=SentenceId(1),
             clauses=(
@@ -96,20 +94,20 @@ def test_sentence_term_refs_unions_across_multi_clause_sentence():
                 ),
             ),
         )
-    with when(t'{pg["Coverage"].l} collects the {pg["Sentence"].l} references'):
+    with when(t'{pg["coverage"]} collects the {pg["sentence"]} references'):
         refs = sentence_term_refs(a)
-    with then(t'the {pg["Term"].l.s} of both clauses are present'):
+    with then(t'the {pg["term"].s} of both clauses are present'):
         assert TermId('room') in refs
         assert TermId('booking') in refs
 
 
 @scenario(
-    t'A {pg["Sentence"].l} whose {pg["Clause"].l.s} start at '
-    t'different {pg["Actor"].l.s} builds and is covered',
+    t'A {pg["sentence"]} whose {pg["clause"].s} start at '
+    t'different {pg["actor"].s} builds and is covered',
 )
 def test_sentence_with_clauses_from_different_actors_is_covered():
     with given(
-        t'a {pg["Sentence"].l} of two {pg["Clause"].l.s}: a guest signs the '
+        t'a {pg["sentence"]} of two {pg["clause"].s}: a guest signs the '
         t'register, and a clerk signs the register'
     ):
         g = Glossary()
@@ -121,7 +119,7 @@ def test_sentence_with_clauses_from_different_actors_is_covered():
         )
         built = Sentence(id=SentenceId(1), clauses=unnumbered.clauses)
         story = Story(id=StoryId('s'), title='S', sentences=(built,))
-    with given(t'a {pg["Step"].l} naming both actors, the activity and the register'):
+    with given(t'a {pg["step"]} naming both actors, the activity and the register'):
         scenario_ = _scenario_with_steps(
             _step(
                 'when',
@@ -131,9 +129,9 @@ def test_sentence_with_clauses_from_different_actors_is_covered():
                 _term_ref('register', 'Register'),
             )
         )
-    with when(t'{pg["Coverage"].l} is computed against the {pg["Story"].l}'):
+    with when(t'{pg["coverage"]} is computed against the {pg["story"]}'):
         coverage = compute_coverage(scenario_, build_story_index(story))
-    with then(t'the {pg["Sentence"].l} is covered'):
+    with then(t'the {pg["sentence"]} is covered'):
         assert coverage == {built.id}
 
 
@@ -160,19 +158,16 @@ def _term_ref(tid, display):
 
 
 @scenario(
-    t'A {pg["Step"].l} references its {pg["Term"].l.s}, whatever surface form '
-    t'they take',
+    t'A {pg["step"]} references its {pg["term"].s}, whatever surface form they take',
 )
 def test_step_term_refs_collects_term_ids_whatever_the_display():
-    with given(
-        t'a {pg["Step"].l} naming an {pg["Instance"].l} and an {pg["Inflection"].l}'
-    ):
+    with given(t'a {pg["step"]} naming an {pg["instance"]} and an {pg["inflection"]}'):
         step = _step(
             'when', _term_ref('guest', 'Alice'), _term_ref('search', 'searches for')
         )
-    with when(t'{pg["Coverage"].l} collects the {pg["Step"].l} references'):
+    with when(t'{pg["coverage"]} collects the {pg["step"]} references'):
         refs = step_term_refs(step)
-    with then(t'they are the {pg["Term"].l} ids alone'):
+    with then(t'they are the {pg["term"]} ids alone'):
         assert refs == {TermId('guest'), TermId('search')}
 
 
@@ -188,10 +183,10 @@ def _scenario_with_steps(*steps, pins=None, pins_story='s', stories=('s',)):
 
 
 @scenario(
-    t'An {pg["Instance"].l} and its bare {pg["Term"].l} cover each other',
+    t'An {pg["instance"]} and its bare {pg["term"]} cover each other',
 )
 def test_compute_coverage_matches_instance_and_bare_term_both_ways():
-    with given(t'a {pg["Sentence"].l} naming a bare {pg["Actor"].l}'):
+    with given(t'a {pg["sentence"]} naming a bare {pg["actor"]}'):
         bare = Sentence(
             id=SentenceId(1),
             clauses=(
@@ -202,9 +197,7 @@ def test_compute_coverage_matches_instance_and_bare_term_both_ways():
                 ),
             ),
         )
-    with given(
-        t'the same {pg["Sentence"].l} naming an {pg["Instance"].l} of that actor'
-    ):
+    with given(t'the same {pg["sentence"]} naming an {pg["instance"]} of that actor'):
         instance = Sentence(
             id=SentenceId(1),
             clauses=(
@@ -216,7 +209,7 @@ def test_compute_coverage_matches_instance_and_bare_term_both_ways():
             ),
         )
     with given(
-        t'a {pg["Step"].l} naming the {pg["Instance"].l}, and one naming the bare actor'
+        t'a {pg["step"]} naming the {pg["instance"]}, and one naming the bare actor'
     ):
         instance_step = _scenario_with_steps(
             _step(
@@ -234,7 +227,7 @@ def test_compute_coverage_matches_instance_and_bare_term_both_ways():
                 _term_ref('room', 'Room'),
             ),
         )
-    with when(t'{pg["Coverage"].l} is computed for each pairing'):
+    with when(t'{pg["coverage"]} is computed for each pairing'):
         bare_index = build_story_index(
             Story(id=StoryId('s'), title='S', sentences=(bare,))
         )
@@ -243,19 +236,15 @@ def test_compute_coverage_matches_instance_and_bare_term_both_ways():
         )
         bare_by_instance = compute_coverage(instance_step, bare_index)
         instance_by_bare = compute_coverage(bare_step, instance_index)
-    with then(
-        t'the {pg["Instance"].l} {pg["Step"].l} covers the bare {pg["Sentence"].l}'
-    ):
+    with then(t'the {pg["instance"]} {pg["step"]} covers the bare {pg["sentence"]}'):
         assert SentenceId(1) in bare_by_instance
-    with then(
-        t'the bare {pg["Step"].l} covers the {pg["Instance"].l} {pg["Sentence"].l}'
-    ):
+    with then(t'the bare {pg["step"]} covers the {pg["instance"]} {pg["sentence"]}'):
         assert SentenceId(1) in instance_by_bare
 
 
 @scenario(
-    t'A {pg["Sentence"].l} is covered by one {pg["Step"].l} naming all its '
-    t'{pg["Term"].l.s}, never by several {pg["Step"].l.s} together',
+    t'A {pg["sentence"]} is covered by one {pg["step"]} naming all its '
+    t'{pg["term"].s}, never by several {pg["step"].s} together',
 )
 @pytest.mark.parametrize(
     ('steps_naming', 'covered'),
@@ -268,37 +257,35 @@ def test_compute_coverage_matches_instance_and_bare_term_both_ways():
 def test_a_sentence_is_covered_by_one_step_never_by_several_together(
     steps_naming, covered
 ):
-    with given(
-        t'a {pg["Story"].l} whose {pg["Sentence"].l} names guest, search and room'
-    ):
+    with given(t'a {pg["story"]} whose {pg["sentence"]} names guest, search and room'):
         index = build_story_index(_guest_search_room_story())
-    with given(t'a {pg["Scenario"].l} whose {pg["Step"].l.s} name {steps_naming}'):
+    with given(t'a {pg["scenario"]} whose {pg["step"].s} name {steps_naming}'):
         scenario_ = _scenario_with_steps(
             *(
                 _step('when', *(_term_ref(term_id, term_id) for term_id in names))
                 for names in steps_naming
             )
         )
-    with when(t'{pg["Coverage"].l} is computed against the {pg["Story"].l}'):
+    with when(t'{pg["coverage"]} is computed against the {pg["story"]}'):
         coverage = compute_coverage(scenario_, index)
-    with then(t'the {pg["Sentence"].l} {covered:is covered|is not covered}'):
+    with then(t'the {pg["sentence"]} {covered:is covered|is not covered}'):
         assert (SentenceId(1) in coverage) == covered
 
 
 @scenario(
-    t'Promoting a bare word to an {pg["Activity"].l} ref drops '
-    t'{pg["Coverage"].l} from a {pg["Step"].l} that matched',
+    t'Promoting a bare word to an {pg["activity"]} ref drops '
+    t'{pg["coverage"]} from a {pg["step"]} that matched',
 )
 def test_compute_coverage_lost_when_sentence_gains_a_term():
     """Widening a sentence's identity set silently uncovers it: a step that
     covered the sentence before the edit no longer does."""
-    with given(t'a {pg["Step"].l} naming two {pg["Term ref"].l.s}'):
+    with given(t'a {pg["step"]} naming two {pg["term ref"].s}'):
         scenario = _scenario_with_steps(
             _step('when', _term_ref('guest', 'Guest'), _term_ref('room', 'Room'))
         )
     with given(
-        t'the same {pg["Sentence"].l} with that middle slot a bare word, '
-        t'then an {pg["Activity"].l} ref'
+        t'the same {pg["sentence"]} with that middle slot a bare word, '
+        t'then an {pg["activity"]} ref'
     ):
         bare = Sentence(
             id=SentenceId(1),
@@ -320,7 +307,7 @@ def test_compute_coverage_lost_when_sentence_gains_a_term():
                 ),
             ),
         )
-    with when(t'{pg["Coverage"].l} is computed against each {pg["Story"].l}'):
+    with when(t'{pg["coverage"]} is computed against each {pg["story"]}'):
         before = compute_coverage(
             scenario,
             build_story_index(Story(id=StoryId('s'), title='S', sentences=(bare,))),
@@ -329,9 +316,9 @@ def test_compute_coverage_lost_when_sentence_gains_a_term():
             scenario,
             build_story_index(Story(id=StoryId('s'), title='S', sentences=(promoted,))),
         )
-    with then(t'the two-ref {pg["Sentence"].l} is covered'):
+    with then(t'the two-ref {pg["sentence"]} is covered'):
         assert SentenceId(1) in before
-    with then(t'the widened {pg["Sentence"].l} is no longer covered'):
+    with then(t'the widened {pg["sentence"]} is no longer covered'):
         assert SentenceId(1) not in after
 
 
@@ -406,7 +393,7 @@ def _search_and_book_story():
 
 
 @scenario(
-    t'A {pg["Pin"].l} on a {pg["Step"].l} or its {pg["Scenario"].l} replaces '
+    t'A {pg["pin"]} on a {pg["step"]} or its {pg["scenario"]} replaces '
     t'narration matching',
 )
 @pytest.mark.parametrize(
@@ -438,12 +425,12 @@ def test_narration_matching_runs_only_where_nothing_pins(
     ],
     covered: list[int],
 ):
-    with when(t'{pg["Coverage"].l} is computed against the {pg["Story"].l}'):
+    with when(t'{pg["coverage"]} is computed against the {pg["story"]}'):
         coverage = compute_coverage(
             _scenario_with_steps(_matching_step(pins=step_pins), pins=scenario_pins),
             build_story_index(_search_and_book_story()),
         )
-    with then(t'the {pg["Scenario"].l} covers the {pg["Sentence"].l.s} {covered}'):
+    with then(t'the {pg["scenario"]} covers the {pg["sentence"].s} {covered}'):
         assert sorted(coverage) == covered
 
 
@@ -490,8 +477,8 @@ def _sentence_naming(*term_ids):
 
 
 @scenario(
-    t'A {pg["Sentence"].l} is {pg["Coverage"].l}-eligible only with two '
-    t'distinct {pg["Term"].l.s}',
+    t'A {pg["sentence"]} is {pg["coverage"]}-eligible only with two '
+    t'distinct {pg["term"].s}',
 )
 @pytest.mark.parametrize(
     ('term_ids', 'eligible'),
@@ -503,9 +490,9 @@ def _sentence_naming(*term_ids):
     ],
 )
 def test_coverage_eligibility_needs_two_distinct_terms(term_ids, eligible):
-    with given(t'a {pg["Sentence"].l} referencing the {pg["Term"].l.s} {term_ids}'):
+    with given(t'a {pg["sentence"]} referencing the {pg["term"].s} {term_ids}'):
         sentence = _sentence_naming(*term_ids)
-    with when(t'its {pg["Coverage"].l} eligibility is checked'):
+    with when(t'its {pg["coverage"]} eligibility is checked'):
         checked = is_coverage_eligible(sentence)
     with then(t'it {eligible:is eligible|is not eligible}'):
         assert checked == eligible
@@ -531,11 +518,11 @@ def test_narration_alone_covers_a_sentence_with_two_distinct_terms():
 
 
 @scenario(
-    t'A nested {pg["Step"].l} covers a {pg["Sentence"].l} like a top-level one',
+    t'A nested {pg["step"]} covers a {pg["sentence"]} like a top-level one',
 )
 def test_compute_coverage_nested_steps_are_walked():
     """Steps nested as children are also examined for coverage."""
-    with given(t'a {pg["Story"].l} with one canonical {pg["Sentence"].l}'):
+    with given(t'a {pg["story"]} with one canonical {pg["sentence"]}'):
         a = Sentence(
             id=SentenceId(1),
             clauses=(
@@ -547,7 +534,7 @@ def test_compute_coverage_nested_steps_are_walked():
             ),
         )
         story = Story(id=StoryId('s'), title='S', sentences=(a,))
-    with given(t'the covering {pg["Term ref"].l.s} in a nested child {pg["Step"].l}'):
+    with given(t'the covering {pg["term ref"].s} in a nested child {pg["step"]}'):
         parent = _step('given')
         child = _step(
             'when',
@@ -557,9 +544,9 @@ def test_compute_coverage_nested_steps_are_walked():
         )
         parent.children.append(child)
         scenario = _scenario_with_steps(parent)
-    with when(t'{pg["Coverage"].l} is computed against the {pg["Story"].l}'):
+    with when(t'{pg["coverage"]} is computed against the {pg["story"]}'):
         coverage = compute_coverage(scenario, build_story_index(story))
     with then(
-        t'the nested {pg["Step"].l} still counts and the {pg["Sentence"].l} is covered'
+        t'the nested {pg["step"]} still counts and the {pg["sentence"]} is covered'
     ):
         assert SentenceId(1) in coverage

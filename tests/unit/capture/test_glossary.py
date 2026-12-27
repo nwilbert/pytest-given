@@ -25,7 +25,7 @@ from pytest_given.model import Definition, GlossaryTerm, SourceLocation, TermId
 from tests.ubiquitous_language import adopt_pytest_given, pg
 
 
-@scenario(t"A {pg['Term'].l}'s ID is its name as a URL-safe slug")
+@scenario(t"A {pg['term']}'s ID is its name as a URL-safe slug")
 @pytest.mark.parametrize(
     ('text', 'slug'),
     [
@@ -43,14 +43,14 @@ def test_term_ids_are_derived_as_url_safe_slugs(
     text: Annotated[str, given(Template('the name {text!r}'))],
     slug,
 ):
-    with when(t'it is slugified into a {pg["Term"].l} id'):
+    with when(t'it is slugified into a {pg["term"]} id'):
         derived = id_derive(text)
     with then(t'the id is {slug!r}'):
         assert derived == slug
 
 
 @scenario(
-    t'A {pg["Term"].l} name that leaves no slug is refused',
+    t'A {pg["term"]} name that leaves no slug is refused',
     tags=['validation'],
 )
 @pytest.mark.parametrize('text', ['---', '   ', '', '###'])
@@ -59,7 +59,7 @@ def test_a_term_name_that_leaves_no_slug_is_refused(
 ):
     with (
         when_then(
-            t'it is slugified into a {pg["Term"].l} id',
+            t'it is slugified into a {pg["term"]} id',
             'a PytestGivenError reports the derived id is empty',
         ),
         pytest.raises(PytestGivenError, match='derived id is empty'),
@@ -80,15 +80,15 @@ def test_a_handle_reads_its_term():
 
 
 @scenario(
-    t'Calling an {pg["Actor"].l} names a distinct {pg["Instance"].l}',
+    t'Calling an {pg["actor"]} names a distinct {pg["instance"]}',
 )
 def test_actor_call_returns_instance_with_distinct_display():
-    with given(t'an {pg["Actor"].l} handle for Guest'):
+    with given(t'an {pg["actor"]} handle for Guest'):
         t = GlossaryTerm(id=TermId('guest'), kind='actor', canonical='Guest')
         a = TermHandle(t, t.canonical)
-    with when(t'the {pg["Actor"].l} is called with a name'):
+    with when(t'the {pg["actor"]} is called with a name'):
         inst = a('Alice')
-    with then(t'an {pg["Instance"].l} with a distinct display is returned'):
+    with then(t'an {pg["instance"]} with a distinct display is returned'):
         assert isinstance(inst, TermInstance)
         assert inst.term is t
         assert inst.display == 'Alice'
@@ -104,16 +104,16 @@ def test_work_object_call_returns_instance_with_distinct_display():
 
 
 @scenario(
-    t'Calling an {pg["Activity"].l} records an {pg["Inflection"].l} '
-    t'of the same {pg["Term"].l}',
+    t'Calling an {pg["activity"]} records an {pg["inflection"]} '
+    t'of the same {pg["term"]}',
 )
 def test_activity_call_returns_inflection_sharing_term_identity():
-    with given(t'an {pg["Activity"].l} handle for confirm'):
+    with given(t'an {pg["activity"]} handle for confirm'):
         t = GlossaryTerm(id=TermId('confirm'), kind='activity', canonical='confirm')
         v = TermHandle(t, t.canonical)
-    with when(t'the {pg["Activity"].l} is called with a surface form'):
+    with when(t'the {pg["activity"]} is called with a surface form'):
         infl = v('confirms')
-    with then(t'an {pg["Inflection"].l} sharing the activity identity is returned'):
+    with then(t'an {pg["inflection"]} sharing the activity identity is returned'):
         assert isinstance(infl, TermInstance)
         assert infl.term is t
         assert infl.display == 'confirms'
@@ -123,18 +123,18 @@ def test_activity_call_returns_inflection_sharing_term_identity():
 
 
 @scenario(
-    t'Registering an {pg["Actor"].l} returns a typed handle',
+    t'Registering an {pg["actor"]} returns a typed handle',
     stories=adopt_pytest_given,
 )
 def test_glossary_actor_registers_and_returns_handle():
     with given('an empty glossary'):
         g = Glossary()
     with when(
-        t'an {pg["Actor"].l} is registered with a definition',
+        t'an {pg["actor"]} is registered with a definition',
         pins=adopt_pytest_given['build'],
     ):
         a = g.actor('Guest', definition='Person booking accommodation.')
-    with then(t'a handle carrying the {pg["Actor"].l} kind is returned'):
+    with then(t'a handle carrying the {pg["actor"]} kind is returned'):
         assert isinstance(a, TermHandle)
         assert a.declared_kind == 'actor'
         assert a.id == 'guest'
@@ -158,7 +158,7 @@ def test_glossary_activity_registers_and_returns_handle():
 
 
 @scenario(
-    t'Re-registering a {pg["Term"].l} is idempotent only with matching fields',
+    t'Re-registering a {pg["term"]} is idempotent only with matching fields',
     stories=adopt_pytest_given,
     tags=['validation'],
 )
@@ -169,7 +169,7 @@ def test_glossary_activity_registers_and_returns_handle():
 def test_re_registering_a_term_is_idempotent_only_with_matching_fields(
     same_definition, outcome
 ):
-    with given(t'an {pg["Actor"].l} already registered with a definition'):
+    with given(t'an {pg["actor"]} already registered with a definition'):
         g = Glossary()
         first = g.actor('Guest', definition='d')
     with when(
@@ -196,12 +196,12 @@ def test_re_registering_a_term_is_idempotent_only_with_matching_fields(
     tags=['validation'],
 )
 def test_glossary_cross_kind_collision_raises():
-    with given(t'a name already registered as an {pg["Actor"].l}'):
+    with given(t'a name already registered as an {pg["actor"]}'):
         g = Glossary()
         g.actor('Foo')
     with (
         when_then(
-            t'the same name is registered as an {pg["Activity"].l}',
+            t'the same name is registered as an {pg["activity"]}',
             'a PytestGivenError reports the conflict with the prior registration',
         ),
         pytest.raises(PytestGivenError, match='conflicts with prior registration'),
@@ -216,16 +216,16 @@ def test_glossary_actor_empty_name_raises():
 
 
 @scenario(
-    t'Registering an {pg["Actor"].l} captures its definition site',
+    t'Registering an {pg["actor"]} captures its definition site',
 )
 def test_glossary_actor_captures_source():
     source_mod.set_rootdir(Path(__file__).resolve().parents[3])
     try:
         with given('a rootdir-aware glossary'):
             g = Glossary()
-        with when(t'an {pg["Actor"].l} is registered'):
+        with when(t'an {pg["actor"]} is registered'):
             a = g.actor('Guest')
-        with then(t'the {pg["Term"].l} records a {pg["Source link"].l} to this file'):
+        with then(t'the {pg["term"]} records a {pg["source link"]} to this file'):
             assert a.term.source is not None
             assert a.term.source.relpath.endswith('test_glossary.py')
             assert a.term.source.line > 0
@@ -317,19 +317,18 @@ def test_real_definition_is_kept():
 
 
 @scenario(
-    t'Calling the {pg["Glossary"].l} declares an {pg["Uncategorized"].l} '
-    t'{pg["Term"].l}',
+    t'Calling the {pg["glossary"]} declares an {pg["uncategorized"]} {pg["term"]}',
     stories=adopt_pytest_given,
 )
 def test_call_declares_uncategorized_term():
     with given('an empty glossary'):
         g = Glossary()
     with when(
-        t'a {pg["Term"].l} is declared by call, without a kind',
+        t'a {pg["term"]} is declared by call, without a kind',
         pins=adopt_pytest_given['build'],
     ):
         handle = g('loyalty points')
-    with then(t'the {pg["Term"].l} is registered as {pg["Uncategorized"].l}'):
+    with then(t'the {pg["term"]} is registered as {pg["uncategorized"]}'):
         assert handle.term.kind is None
         assert handle.term.canonical == 'loyalty points'
 
@@ -372,7 +371,7 @@ def test_a_lookup_equals_the_registration_of_the_same_term():
 
 
 @scenario(
-    t'The lowercase {pg["Handle"].l} form lowercases only capitalized words',
+    t'The lowercase {pg["handle"]} form lowercases only capitalized words',
 )
 @pytest.mark.parametrize(
     ('canonical', 'lowered'),
@@ -388,17 +387,17 @@ def test_a_lookup_equals_the_registration_of_the_same_term():
     ],
 )
 def test_lowercase_form_keeps_acronyms_and_mixed_case_words(canonical, lowered):
-    with given(t'a {pg["Term"].l} named {canonical!r}'):
+    with given(t'a {pg["term"]} named {canonical!r}'):
         handle = Glossary()(canonical)
-    with when(t'its lowercase {pg["Handle"].l} form is taken'):
+    with when(t'its lowercase {pg["handle"]} form is taken'):
         result = handle.l
     with then(t'it reads {lowered!r}'):
         assert result.display == lowered
 
 
 @scenario(
-    t'The {pg["S-form"]} and lowercase {pg["Handle"].l} forms chain, '
-    t'and every reading stays the same {pg["Term"].l}',
+    t'The {pg["S-form"]} and lowercase {pg["handle"]} forms chain, '
+    t'and every reading stays the same {pg["term"]}',
 )
 @pytest.mark.parametrize(
     ('canonical', 'forms', 'reading'),
@@ -414,39 +413,39 @@ def test_lowercase_form_keeps_acronyms_and_mixed_case_words(canonical, lowered):
     ],
 )
 def test_s_form_chains_with_lowercase_form(canonical, forms, reading):
-    with given(t'a {pg["Term"].l} named {canonical!r}'):
+    with given(t'a {pg["term"]} named {canonical!r}'):
         handle = Glossary()(canonical)
-    with when(t'the {pg["Handle"].l} forms {forms!r} are applied in order'):
+    with when(t'the {pg["handle"]} forms {forms!r} are applied in order'):
         result = attrgetter(forms)(handle)
-    with then(t'it reads {reading!r} and refers to the same {pg["Term"].l}'):
+    with then(t'it reads {reading!r} and refers to the same {pg["term"]}'):
         assert result.display == reading
         assert result.term is handle.term
 
 
 @scenario(
-    t'The {pg["S-form"]} and lowercase {pg["Handle"].l} forms also apply to '
+    t'The {pg["S-form"]} and lowercase {pg["handle"]} forms also apply to '
     t'a called form',
 )
 def test_s_form_and_lowercase_form_apply_to_a_called_form():
-    with given(t'a {pg["Term"].l} named "Room"'):
+    with given(t'a {pg["term"]} named "Room"'):
         room = Glossary()('Room')
     with when(t'it is called as "Deluxe Suite" and both forms are applied'):
         suites = room('Deluxe Suite').l.s
-    with then(t'it reads "deluxe suites" and refers to the same {pg["Term"].l}'):
+    with then(t'it reads "deluxe suites" and refers to the same {pg["term"]}'):
         assert suites.display == 'deluxe suites'
         assert suites.term is room.term
 
 
 @scenario(
-    t'Subscript looks up an already-declared {pg["Term"].l}',
+    t'Subscript looks up an already-declared {pg["term"]}',
 )
 def test_subscript_get_only_returns_handle():
-    with given(t'a glossary with one declared {pg["Term"].l}'):
+    with given(t'a glossary with one declared {pg["term"]}'):
         g = Glossary()
         g('redeems')
     with when('the name is looked up by subscript'):
         handle = g['redeems']
-    with then(t'the returned {pg["Term"].l} is the declared one'):
+    with then(t'the returned {pg["term"]} is the declared one'):
         assert handle.term.canonical == 'redeems'
 
 
@@ -455,7 +454,7 @@ def test_subscript_get_only_returns_handle():
     tags=['diagnostics', 'validation'],
 )
 def test_subscript_unknown_name_raises_with_hint():
-    with given(t'a glossary with one declared {pg["Term"].l}'):
+    with given(t'a glossary with one declared {pg["term"]}'):
         g = Glossary()
         g('redeems')
     with (
@@ -476,24 +475,21 @@ def test_subscript_miss_is_a_lookup_error():
 
 
 @scenario(
-    t'A code {pg["Glossary"].l} groups {pg["Term"].l.s} into '
-    t'{pg["Glossary section"].l.s}',
+    t'A code {pg["glossary"]} groups {pg["term"].s} into {pg["glossary section"].s}',
     tags=['spec/glossary-sections'],
 )
 def test_section_terms_carry_it():
     source_mod.set_rootdir(Path(__file__).resolve().parents[3])
     try:
-        with given(t'a {pg["Glossary"].l} with a "Booking" section'):
+        with given(t'a {pg["glossary"]} with a "Booking" section'):
             g = Glossary()
             booking = g.section('Booking')
         with when(
-            t'a {pg["Term"].l} is declared through the section and another outside it'
+            t'a {pg["term"]} is declared through the section and another outside it'
         ):
             guest = booking.actor('Guest')
             clerk = g.actor('Clerk')
-        with then(
-            t'only the first {pg["Term"].l} carries the {pg["Glossary section"].l}'
-        ):
+        with then(t'only the first {pg["term"]} carries the {pg["glossary section"]}'):
             assert guest.term.section == 'Booking'
             assert clerk.term.section is None
         with then('the declared term records the line of the call in this file'):

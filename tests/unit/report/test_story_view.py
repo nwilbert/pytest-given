@@ -215,8 +215,8 @@ def test_a_scenario_is_listed_under_its_stories_and_the_stories_it_covers() -> N
 
 
 @scenario(
-    t'A {pg["Sentence"].l} with fewer than two {pg["Term"].l.s} reads as untracked '
-    t'until a {pg["Pin"].l} covers it',
+    t'A {pg["sentence"]} with fewer than two {pg["term"].s} reads as untracked '
+    t'until a {pg["pin"]} covers it',
 )
 @pytest.mark.parametrize(('pinned', 'untracked'), [(False, True), (True, False)])
 def test_an_under_anchored_sentence_reads_as_untracked_until_pinned(
@@ -224,7 +224,7 @@ def test_an_under_anchored_sentence_reads_as_untracked_until_pinned(
 ) -> None:
     """`untracked` is what the timeline renders as '—'."""
     with given(
-        t'a {pg["Story"].l} whose only {pg["Sentence"].l} names a single {pg["Term"].l}'
+        t'a {pg["story"]} whose only {pg["sentence"]} names a single {pg["term"]}'
     ):
         parts = (
             ref('guest', 'Guest'),
@@ -234,8 +234,8 @@ def test_an_under_anchored_sentence_reads_as_untracked_until_pinned(
         only = Sentence(id=SentenceId(1), clauses=(Clause(parts=parts),))
         story = Story(id=StoryId('book'), title='Book', sentences=(only,))
     with given(
-        t'a {pg["Scenario"].l} whose {pg["Step"].l} narrates that {pg["Term"].l}, '
-        t'and {pinned:carries a|carries no} {pg["Pin"].l} for the {pg["Sentence"].l}'
+        t'a {pg["scenario"]} whose {pg["step"]} narrates that {pg["term"]}, '
+        t'and {pinned:carries a|carries no} {pg["pin"]} for the {pg["sentence"]}'
     ):
         scenario_ = Scenario(
             id=NodeId('test::a'),
@@ -396,12 +396,10 @@ def test_sentence_covered_only_by_error_counts_failing() -> None:
 
 
 @scenario(
-    t'A {pg["Scenario"].l} bound to two {pg["Story"].l.s} is listed under each',
+    t'A {pg["scenario"]} bound to two {pg["story"].s} is listed under each',
 )
 def test_build_story_rollups_lists_a_scenario_under_each_bound_story() -> None:
-    with given(
-        t'two {pg["Story"].l.s} each with a guest-search-room {pg["Sentence"].l}'
-    ):
+    with given(t'two {pg["story"].s} each with a guest-search-room {pg["sentence"]}'):
         glossary = booking_glossary()
         clauses = (
             Clause(
@@ -423,7 +421,7 @@ def test_build_story_rollups_lists_a_scenario_under_each_bound_story() -> None:
             sentences=(Sentence(id=SentenceId(1), clauses=clauses),),
         )
     with given(
-        t'a {pg["Scenario"].l} bound to both whose {pg["Step"].l} names those terms'
+        t'a {pg["scenario"]} bound to both whose {pg["step"]} names those terms'
     ):
         both = dataclasses.replace(
             _covering_scn('test::both', 'passed'),
@@ -435,7 +433,7 @@ def test_build_story_rollups_lists_a_scenario_under_each_bound_story() -> None:
     with when('the story rollups are built'):
         rollups = build_story_rollups(report, build_coverage_map(report))
     with then(
-        t'the {pg["Scenario"].l} is listed under, and covers, both {pg["Story"].l.s}'
+        t'the {pg["scenario"]} is listed under, and covers, both {pg["story"].s}'
     ):
         for story_id in (StoryId('book'), StoryId('stay')):
             assert rollups[story_id].scenarios == [both]
@@ -445,10 +443,10 @@ def test_build_story_rollups_lists_a_scenario_under_each_bound_story() -> None:
 
 
 @scenario(
-    t'A {pg["Sentence"].l} is labeled by the prose of its {pg["Clause"].l.s}',
+    t'A {pg["sentence"]} is labeled by the prose of its {pg["clause"].s}',
 )
 def test_build_sentence_labels_joins_parts_into_prose() -> None:
-    with given(t'a {pg["Story"].l} with a two-{pg["Clause"].l} {pg["Sentence"].l}'):
+    with given(t'a {pg["story"]} with a two-{pg["clause"]} {pg["sentence"]}'):
         sentence = Sentence(
             id=SentenceId(3),
             clauses=(
@@ -465,11 +463,11 @@ def test_build_sentence_labels_joins_parts_into_prose() -> None:
         )
         story = Story(id=StoryId('book'), title='Book', sentences=(sentence,))
         rd = ReportData(metadata=meta(), stories=[story], glossary=booking_glossary())
-    with when(t'the {pg["Sentence"].l} labels are built'):
+    with when(t'the {pg["sentence"]} labels are built'):
         labels = build_sentence_labels(rd)
     with then(
         t'the label gives the number, then reads as prose under a story-scoped '
-        t'key, with the {pg["Clause"].l} texts joined'
+        t'key, with the {pg["clause"]} texts joined'
     ):
         assert labels == {'book:3': 'Sentence 3: Carol search for Room · Bob search'}
 

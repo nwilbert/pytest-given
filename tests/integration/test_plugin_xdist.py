@@ -38,7 +38,7 @@ _OK = pytest.ExitCode.OK.value
 
 
 @scenario(
-    t'Under pytest-xdist, a {pg["Report"].l} or the {pg["Narration lint"].l} '
+    t'Under pytest-xdist, a {pg["report"]} or the {pg["narration lint"]} '
     t'runs on --dist loadfile, which pytest-given picks when no --dist is given',
     tags=['spec/xdist-reports'],
 )
@@ -67,7 +67,7 @@ def test_a_report_or_lint_under_xdist_runs_on_loadfile(pytester, args, dist):
 
 
 @scenario(
-    t'Under pytest-xdist, a {pg["Report"].l} or the {pg["Narration lint"].l} '
+    t'Under pytest-xdist, a {pg["report"]} or the {pg["narration lint"]} '
     t'stops before it collects when another --dist is chosen',
     tags=['validation', 'spec/xdist-reports'],
 )
@@ -234,9 +234,9 @@ def _comparable(path: Path) -> dict:
 
 
 @scenario(
-    t'Under pytest-xdist, the {pg["Report"].l} and the {pg["Narration lint"].l} '
-    t'see the same {pg["Scenario"].l}s, {pg["Story"].l}s and '
-    t'{pg["Glossary"].l} as a serial run',
+    t'Under pytest-xdist, the {pg["report"]} and the {pg["narration lint"]} '
+    t'see the same {pg["scenario"]}s, {pg["story"]}s and '
+    t'{pg["glossary"]} as a serial run',
     tags=['spec/xdist-reports'],
 )
 def test_an_xdist_run_reports_and_lints_like_a_serial_one(pytester):

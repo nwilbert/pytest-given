@@ -86,7 +86,7 @@ _CITATIONS = {
 
 
 @scenario(
-    t'The `citations` exit code says whether a {pg["Citation finding"].l} '
+    t'The `citations` exit code says whether a {pg["citation finding"]} '
     t'remains, so CI can gate on it',
     tags=['spec/citations'],
 )
@@ -103,10 +103,10 @@ _CITATIONS = {
 def test_the_citations_exit_code_says_whether_a_finding_remains(
     tmp_path: Path, command, citation, report_state, exit_code, rewritten
 ) -> None:
-    with given(t'a document with a {pg["Citation"].l} that is {citation}'):
+    with given(t'a document with a {pg["citation"]} that is {citation}'):
         doc = _doc(tmp_path, _CITATIONS[citation])
         attach('document', _CITATIONS[citation])
-    with given(t'a JSON {pg["Report"].l} that is {report_state}'):
+    with given(t'a JSON {pg["report"]} that is {report_state}'):
         report = _write_report(tmp_path)
         if report_state == 'unreadable':
             report.write_text('{not json', encoding='utf-8')
@@ -119,21 +119,21 @@ def test_the_citations_exit_code_says_whether_a_finding_remains(
 
 
 @scenario(
-    t'`citations` refuses documents that never link the {pg["Report"].l}, rather '
+    t'`citations` refuses documents that never link the {pg["report"]}, rather '
     t'than passing them',
     tags=['spec/citations'],
 )
 def test_documents_that_never_link_the_report_are_refused(
     tmp_path: Path, capsys
 ) -> None:
-    with given(t'a document whose {pg["Citation"].l} links another URL'):
+    with given(t'a document whose {pg["citation"]} links another URL'):
         document = (
             '✅ [Pay by card](https://example.org/dev/report.html'
             '#scenario=t.py::test_pay)\n'
         )
         doc = _doc(tmp_path, document)
         attach('document', document)
-    with given(t'a JSON {pg["Report"].l} served from {URL}'):
+    with given(t'a JSON {pg["report"]} served from {URL}'):
         report = _write_report(tmp_path, report_url=URL)
     with when('`pytest-given citations check` runs on the document'):
         rc = main(['citations', 'check', str(doc), '--report', str(report)])
@@ -144,23 +144,23 @@ def test_documents_that_never_link_the_report_are_refused(
 
 
 @scenario(
-    t'Without `--report`, `citations` reads the JSON {pg["Report"].l} a bare '
+    t'Without `--report`, `citations` reads the JSON {pg["report"]} a bare '
     t'`--given-json` writes'
 )
 def test_citations_without_report_reads_the_default_json_report(
     tmp_path: Path, monkeypatch
 ) -> None:
-    with given(t'a JSON {pg["Report"].l} at `given-report/report.json`'):
+    with given(t'a JSON {pg["report"]} at `given-report/report.json`'):
         monkeypatch.chdir(tmp_path)
         _write_report(tmp_path, name=DEFAULT_JSON_PATH)
-    with given(t'a document with a stale {pg["Citation"].l}'):
+    with given(t'a document with a stale {pg["citation"]}'):
         doc = _doc(tmp_path, _CITATIONS['stale'])
         attach('document', _CITATIONS['stale'])
     with when('`pytest-given citations update` runs on it without `--report`'):
         rc = main(['citations', 'update', str(doc)])
     with then('it exits 0'):
         assert rc == 0
-    with then(t'the {pg["Citation"].l} reads what that report says'):
+    with then(t'the {pg["citation"]} reads what that report says'):
         assert doc.read_text(encoding='utf-8') == _CITATIONS['current']
 
 
@@ -379,8 +379,7 @@ _LISTED = (
 
 
 @scenario(
-    t'`citations check --list` prints every {pg["Report link"].l}, its findings '
-    t'under it',
+    t'`citations check --list` prints every {pg["report link"]}, its findings under it',
     tags=['spec/citations-list'],
 )
 def test_check_list_prints_every_report_link_with_its_findings(
@@ -388,20 +387,19 @@ def test_check_list_prints_every_report_link_with_its_findings(
 ) -> None:
     monkeypatch.chdir(tmp_path)
     with given(
-        t'a document with two {pg["Citation"].l.s}, one of them stale, and a plain '
-        t'{pg["Report link"].l}'
+        t'a document with two {pg["citation"].s}, one of them stale, and a plain '
+        t'{pg["report link"]}'
     ):
         doc = _doc(tmp_path, _LISTED).relative_to(tmp_path)
         attach('document', _LISTED)
-    with given(t'a JSON {pg["Report"].l} of its scenarios'):
+    with given(t'a JSON {pg["report"]} of its scenarios'):
         report = _write_report(tmp_path)
     with when('`pytest-given citations check --list` runs on the document'):
         rc = main(['citations', 'check', '--list', str(doc), '--report', str(report)])
         out = capsys.readouterr().out
         attach('output', out)
     with then(
-        t'each {pg["Report link"].l} is a line, with each finding indented under '
-        t'its own'
+        t'each {pg["report link"]} is a line, with each finding indented under its own'
     ):
         assert out.splitlines() == [
             f'{doc.as_posix()}:2: ✅ scenario t.py::test_pay',
@@ -416,7 +414,7 @@ def test_check_list_prints_every_report_link_with_its_findings(
 
 
 @scenario(
-    t'`--covering` leaves {pg["Report link"].l.s} out of the list but still counts '
+    t'`--covering` leaves {pg["report link"].s} out of the list but still counts '
     t'their findings',
     tags=['spec/citations-list'],
 )
@@ -425,11 +423,11 @@ def test_covering_still_counts_the_findings_it_leaves_out(
 ) -> None:
     monkeypatch.chdir(tmp_path)
     with given(
-        t'a document whose stale {pg["Citation"].l} cites `test_refund`, not `test_pay`'
+        t'a document whose stale {pg["citation"]} cites `test_refund`, not `test_pay`'
     ):
         doc = _doc(tmp_path, _LISTED).relative_to(tmp_path)
         attach('document', _LISTED)
-    with given(t'a JSON {pg["Report"].l} of its scenarios'):
+    with given(t'a JSON {pg["report"]} of its scenarios'):
         report = _write_report(tmp_path)
     with when('`pytest-given citations check --covering` names `test_pay`'):
         rc = main(
@@ -445,7 +443,7 @@ def test_covering_still_counts_the_findings_it_leaves_out(
         )
         out = capsys.readouterr().out
         attach('output', out)
-    with then(t'only the {pg["Citation"].l} of `test_pay` is listed'):
+    with then(t'only the {pg["citation"]} of `test_pay` is listed'):
         assert out.splitlines()[:-1] == [
             f'{doc.as_posix()}:2: ✅ scenario t.py::test_pay'
         ]

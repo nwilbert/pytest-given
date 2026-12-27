@@ -67,27 +67,25 @@ def _runtime(grouped=(), glossary=None, stories=()):
 
 
 @scenario(
-    t'{pg["Narration lint"]} flags a passed {pg["Scenario"].l} that skips a '
-    t'{pg["Phase"].l}',
+    t'{pg["Narration lint"]} flags a passed {pg["scenario"]} that skips a '
+    t'{pg["phase"]}',
     stories=adopt_pytest_given,
 )
 def test_missing_phase_fires_on_passed_two_phase_scenario() -> None:
-    with given(t'a passed {pg["Scenario"].l} narrating only given and then'):
+    with given(t'a passed {pg["scenario"]} narrating only given and then'):
         two_phase = _phases_scenario('test_x.py::test_a', ['given', 'then'])
-    with when(
-        t'the runtime {pg["Lint rule"].l.s} run', pins=adopt_pytest_given['flag']
-    ):
+    with when(t'the runtime {pg["lint rule"].s} run', pins=adopt_pytest_given['flag']):
         findings = _runtime(grouped=[two_phase])
     with then(
-        t'one missing-phase {pg["Lint finding"].l} names the absent when and the '
-        t'{pg["Scenario"].l} source'
+        t'one missing-phase {pg["lint finding"]} names the absent when and the '
+        t'{pg["scenario"]} source'
     ):
         [finding] = findings
         assert finding.rule == RuleId('missing-phase')
         assert finding.subject == 'test_x.py::test_a'
         assert finding.location == SourceLocation(relpath='test_x.py', line=7)
         assert finding.message == 'missing: when'
-    with then(t'its {pg["Severity"].l} is the catalog default, warn'):
+    with then(t'its {pg["severity"]} is the catalog default, warn'):
         assert DEFAULTS[finding.rule] == 'warn'
 
 
@@ -143,13 +141,13 @@ def _glossary(*names):
 
 
 @scenario(
-    t'{pg["Narration lint"]} flags a {pg["Tag"].l} that duplicates a {pg["Term"].l}',
+    t'{pg["Narration lint"]} flags a {pg["tag"]} that duplicates a {pg["term"]}',
     stories=adopt_pytest_given,
 )
 def test_tag_shadows_term_fires_once_per_unique_tag() -> None:
-    with given(t'a {pg["Glossary"].l} defining one {pg["Term"].l}'):
+    with given(t'a {pg["glossary"]} defining one {pg["term"]}'):
         glossary = _glossary('Markdown glossary')
-    with given(t'two scenarios carrying that word as a {pg["Tag"].l}'):
+    with given(t'two scenarios carrying that word as a {pg["tag"]}'):
         scenarios = [
             _phases_scenario(
                 'test_x.py::test_a',
@@ -162,15 +160,13 @@ def test_tag_shadows_term_fires_once_per_unique_tag() -> None:
                 tags=['Markdown Glossary'],
             ),
         ]
-    with when(
-        t'the runtime {pg["Lint rule"].l.s} run', pins=adopt_pytest_given['flag']
-    ):
+    with when(t'the runtime {pg["lint rule"].s} run', pins=adopt_pytest_given['flag']):
         findings = _rule_findings(
             _runtime(grouped=scenarios, glossary=glossary), 'tag-shadows-term'
         )
     with then(
-        t'a single warn {pg["Lint finding"].l} names the {pg["Tag"].l} and the '
-        t'{pg["Term"].l} it shadows, counting the scenarios and naming one'
+        t'a single warn {pg["lint finding"]} names the {pg["tag"]} and the '
+        t'{pg["term"]} it shadows, counting the scenarios and naming one'
     ):
         [finding] = findings
         assert DEFAULTS[finding.rule] == 'warn'
@@ -251,26 +247,26 @@ def _dead_term_findings(glossary, grouped=(), stories=()):
 
 
 @scenario(
-    t'{pg["Narration lint"]} flags a {pg["Term"].l} referenced by no '
-    t'{pg["Scenario title"].l}, {pg["Step"].l} or {pg["Story"].l}',
+    t'{pg["Narration lint"]} flags a {pg["term"]} referenced by no '
+    t'{pg["scenario title"]}, {pg["step"]} or {pg["story"]}',
     stories=adopt_pytest_given,
 )
 def test_dead_term_flags_unreferenced_term() -> None:
-    with given(t'a {pg["Glossary"].l} holding one unreferenced {pg["Term"].l}'):
+    with given(t'a {pg["glossary"]} holding one unreferenced {pg["term"]}'):
         glossary = _glossary('Ghost term')
     with when(
-        t'the runtime {pg["Lint rule"].l.s} run over no scenarios and no stories',
+        t'the runtime {pg["lint rule"].s} run over no scenarios and no stories',
         pins=adopt_pytest_given['flag'],
     ):
         findings = _dead_term_findings(glossary)
-    with then(t'the {pg["Lint finding"].l} names the unreferenced {pg["Term"].l}'):
+    with then(t'the {pg["lint finding"]} names the unreferenced {pg["term"]}'):
         [finding] = findings
         assert finding.subject == 'ghost-term'
         assert finding.message == (
             "term 'Ghost term' is referenced by no scenario title, "
             'no step and no story sentence'
         )
-    with then(t'its {pg["Severity"].l} is off — the rule is opt-in'):
+    with then(t'its {pg["severity"]} is off — the rule is opt-in'):
         # Catalog default; `apply_config` drops it unless the suite opts in.
         assert DEFAULTS[finding.rule] == 'off'
 
@@ -322,16 +318,16 @@ def test_dead_term_passes_term_referenced_by_a_story() -> None:
 
 
 @scenario(
-    t'{pg["Narration lint"]} counts a {pg["Term"].l} named only in the '
-    t'second {pg["Clause"].l} of a {pg["Sentence"].l} as referenced',
+    t'{pg["Narration lint"]} counts a {pg["term"]} named only in the '
+    t'second {pg["clause"]} of a {pg["sentence"]} as referenced',
 )
 def test_dead_term_passes_term_referenced_only_by_a_second_clause() -> None:
     def ref(name):
         return NarrationTermRef(term_id=id_derive(name), display=name)
 
     with given(
-        t'a {pg["Story"].l} whose one {pg["Sentence"].l} names the '
-        t'{pg["Term"].l} only in its second {pg["Clause"].l}'
+        t'a {pg["story"]} whose one {pg["sentence"]} names the '
+        t'{pg["term"]} only in its second {pg["clause"]}'
     ):
         story = Story(
             id=StoryId('s'),
@@ -346,7 +342,7 @@ def test_dead_term_passes_term_referenced_only_by_a_second_clause() -> None:
                 ),
             ),
         )
-    with when(t'the runtime {pg["Lint rule"].l.s} run over that story'):
+    with when(t'the runtime {pg["lint rule"].s} run over that story'):
         findings = _dead_term_findings(
             _glossary('Guest', 'Clerk', 'sign', 'Register'), stories=[story]
         )
@@ -367,22 +363,20 @@ def _definition_ref_findings(*terms):
 
 
 @scenario(
-    t"{pg['Narration lint']} flags a bold span in a {pg['Term'].l}'s definition "
-    t'that names no {pg["Term"].l}',
+    t"{pg['Narration lint']} flags a bold span in a {pg['term']}'s definition "
+    t'that names no {pg["term"]}',
     tags=['spec/definition-refs'],
 )
 def test_unresolved_definition_ref_flags_a_bold_span_naming_no_term() -> None:
     with given(
-        t'a {pg["Glossary"].l} whose Handle definition bolds a {pg["Term"].l} '
+        t'a {pg["glossary"]} whose Handle definition bolds a {pg["term"]} '
         t'and a word naming none'
     ):
         handle = _term('Handle', 'Names a **Term**, or a **sentence handle**.')
         glossary = (handle, _term('Term'))
-    with when(t'the runtime {pg["Lint rule"].l.s} run'):
+    with when(t'the runtime {pg["lint rule"].s} run'):
         findings = _definition_ref_findings(*glossary)
-    with then(
-        t'one {pg["Lint finding"].l} names the bold word, not the {pg["Term"].l}'
-    ):
+    with then(t'one {pg["lint finding"]} names the bold word, not the {pg["term"]}'):
         [finding] = findings
         assert finding.subject == 'handle'
         assert finding.location == handle.source
@@ -390,7 +384,7 @@ def test_unresolved_definition_ref_flags_a_bold_span_naming_no_term() -> None:
             "definition of 'Handle' bolds 'sentence handle', "
             'which names no glossary term'
         )
-    with then(t'its {pg["Severity"].l} is warn by default'):
+    with then(t'its {pg["severity"]} is warn by default'):
         assert DEFAULTS[finding.rule] == 'warn'
 
 
@@ -471,21 +465,21 @@ def _step_message(word, preferred="'Guest'"):
 
 
 @scenario(
-    t'The {pg["Narration lint"].l} flags an {pg["Avoided word"].l} in step text',
+    t'The {pg["narration lint"]} flags an {pg["avoided word"]} in step text',
     tags=['spec/glossary-sections'],
 )
 def test_plain_text_finding() -> None:
-    with given(t'a {pg["Glossary"].l} where Guest avoids Customer'):
+    with given(t'a {pg["glossary"]} where Guest avoids Customer'):
         glossary = _avoid_glossary('Customer')
-    with given(t'a {pg["Scenario"].l} whose step text says Customer'):
+    with given(t'a {pg["scenario"]} whose step text says Customer'):
         booking = _worded_scenario('the Customer books a room')
-    with when(t'the runtime {pg["Lint rule"].l.s} run'):
+    with when(t'the runtime {pg["lint rule"].s} run'):
         [finding] = _avoided_findings(glossary, booking)
-    with then(t'the {pg["Lint finding"].l} names the word and the step'):
+    with then(t'the {pg["lint finding"]} names the word and the step'):
         assert finding.subject == 'test_x.py::test_a'
         assert finding.location == SourceLocation(relpath='test_x.py', line=10)
         assert finding.message == _step_message('Customer')
-    with then(t'its {pg["Severity"].l} is warn by default'):
+    with then(t'its {pg["severity"]} is warn by default'):
         assert DEFAULTS[finding.rule] == 'warn'
 
 

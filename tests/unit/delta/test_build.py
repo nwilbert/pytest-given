@@ -101,13 +101,13 @@ def _pairs(delta: DeltaData) -> list[tuple[str, str]]:
 
 
 @scenario(
-    t"A grouped scenario's {pg['Scenario identity'].l} survives its first "
-    t'{pg["Case"].l} changing',
+    t"A grouped scenario's {pg['scenario identity']} survives its first "
+    t'{pg["case"]} changing',
     tags=['delta', 'spec/delta-report'],
 )
 def test_a_grouped_identity_survives_its_first_case_changing() -> None:
     with given(
-        t'a grouped scenario whose first {pg["Case"].l} is `t[1]` before and a new '
+        t'a grouped scenario whose first {pg["case"]} is `t[1]` before and a new '
         t'`t[0]` after'
     ):
         before = report(
@@ -126,9 +126,9 @@ def test_a_grouped_identity_survives_its_first_case_changing() -> None:
                 ),
             )
         )
-    with when(t'a {pg["Delta report"].l} is built'):
+    with when(t'a {pg["delta report"]} is built'):
         delta = _delta(before, after).delta
-    with then(t'both sides have the {pg["Scenario identity"].l} `t.py::t`'):
+    with then(t'both sides have the {pg["scenario identity"]} `t.py::t`'):
         assert scenario_identity(before.scenarios[0]) == 't.py::t'
         assert scenario_identity(after.scenarios[0]) == 't.py::t'
     with then('the two pair by it, changed by the added case'):
@@ -142,13 +142,13 @@ def test_a_grouped_identity_survives_its_first_case_changing() -> None:
 
 
 @scenario(
-    t"A {pg['Per-case scenario'].l}'s {pg['Scenario identity'].l} is its full "
-    t'{pg["Node ID"].l}',
+    t"A {pg['per-case scenario']}'s {pg['scenario identity']} is its full "
+    t'{pg["node ID"]}',
     tags=['delta', 'spec/delta-report'],
 )
 def test_a_per_case_identity_is_its_full_node_id() -> None:
     with given(
-        t'{pg["Per-case scenario"].l.s} `t[a]` and `t[b]`, and a `t[c]` only after'
+        t'{pg["per-case scenario"].s} `t[a]` and `t[b]`, and a `t[c]` only after'
     ):
         before = report(
             _per_case('t.py::t[a]', 'Cases'), _per_case('t.py::t[b]', 'Cases')
@@ -158,7 +158,7 @@ def test_a_per_case_identity_is_its_full_node_id() -> None:
             _per_case('t.py::t[b]', 'Cases'),
             _per_case('t.py::t[c]', 'Cases'),
         )
-    with when(t'a {pg["Delta report"].l} is built'):
+    with when(t'a {pg["delta report"]} is built'):
         delta = _delta(before, after).delta
     with then('`t[a]` and `t[b]` are unchanged, each under its own node ID'):
         assert _pairs(delta) == [
@@ -170,7 +170,7 @@ def test_a_per_case_identity_is_its_full_node_id() -> None:
 
 
 @scenario(
-    t'A {pg["Case"].l} pairs by its values, unless it is a {pg["Per-case scenario"].l}',
+    t'A {pg["case"]} pairs by its values, unless it is a {pg["per-case scenario"]}',
     tags=['delta', 'parametrization', 'spec/delta-report'],
 )
 @pytest.mark.parametrize(
@@ -181,7 +181,7 @@ def test_a_per_case_scenario_never_pairs_by_values(
     group_parametrized: bool, changes: str
 ) -> None:
     with given(
-        t'a {pg["Case"].l} whose custom {pg["Case ID"].l} `happy` becomes `happy-hour`'
+        t'a {pg["case"]} whose custom {pg["case ID"]} `happy` becomes `happy-hour`'
     ):
         with given(t'`group_parametrized` is {group_parametrized}'):
             if group_parametrized:
@@ -190,9 +190,9 @@ def test_a_per_case_scenario_never_pairs_by_values(
             else:
                 before = report(_per_case('t.py::t[happy]', 'Rates'))
                 after = report(_per_case('t.py::t[happy-hour]', 'Rates'))
-    with when(t'a {pg["Delta report"].l} is built'):
+    with when(t'a {pg["delta report"]} is built'):
         delta = _delta(before, after).delta
-    with then(t'the {pg["Case"].l} pairs by its values: {group_parametrized}'):
+    with then(t'the {pg["case"]} pairs by its values: {group_parametrized}'):
         pairings = [
             case.paired_by
             for scenario_delta in delta.scenarios
@@ -214,23 +214,23 @@ def _rated(case_id: str) -> Scenario:
 
 
 @scenario(
-    t'A moved test file pairs by its unique {pg["Scenario title"].l}',
+    t'A moved test file pairs by its unique {pg["scenario title"]}',
     tags=['delta', 'spec/delta-report'],
 )
 def test_a_moved_test_file_pairs_by_its_unique_title() -> None:
     with given(
-        t'a scenario moved from `a.py` to `b.py` with its {pg["Scenario title"].l} '
+        t'a scenario moved from `a.py` to `b.py` with its {pg["scenario title"]} '
         t'kept and a tag added'
     ):
         before = report(scn('a.py::t', 'Pays the bill'))
         moved = scn('b.py::t', 'Pays the bill', tags=['billing'])
-    with when(t'a {pg["Delta report"].l} is built'):
+    with when(t'a {pg["delta report"]} is built'):
         delta = _delta(before, report(moved)).delta
-    with then(t'the two pair by {pg["Scenario title"].l}'):
+    with then(t'the two pair by {pg["scenario title"]}'):
         (changed,) = delta.scenarios
         assert (changed.change, changed.paired_by) == ('changed', 'title')
         assert changed.tags_added == ('billing',)
-    with when(t'a second after scenario has the same {pg["Scenario title"].l}'):
+    with when(t'a second after scenario has the same {pg["scenario title"]}'):
         twice = report(moved, scn('c.py::t', 'Pays the bill'))
         ambiguous = _delta(before, twice).delta
     with then('nothing pairs: the old one is removed and both new ones added'):
@@ -242,12 +242,12 @@ def test_a_moved_test_file_pairs_by_its_unique_title() -> None:
 
 
 @scenario(
-    t'{pg["Pairing"]} on the rewritten {pg["Scenario identity"].l} keeps a '
+    t'{pg["Pairing"]} on the rewritten {pg["scenario identity"]} keeps a '
     t'reused ID honest',
     tags=['delta', 'spec/delta-report'],
 )
 def test_pairing_on_the_rewritten_identity_keeps_a_reused_id_honest() -> None:
-    with given(t'a {pg["Rename log"].l} entry renaming `A` to `B`'):
+    with given(t'a {pg["rename log"]} entry renaming `A` to `B`'):
         renamed = _move('t.py::A', 't.py::B')
     with given(
         'before holds `A`, after holds `B` and a new test that took the name `A`'
@@ -256,7 +256,7 @@ def test_pairing_on_the_rewritten_identity_keeps_a_reused_id_honest() -> None:
         after = report(
             scn('t.py::A', 'Sends a receipt'), scn('t.py::B', 'Books a suite')
         )
-    with when(t'a {pg["Delta report"].l} is built'):
+    with when(t'a {pg["delta report"]} is built'):
         delta = _delta(before, after, renamed).delta
     with then('the old `A` pairs with `B` through the rename log'):
         added, changed = delta.scenarios
@@ -270,12 +270,12 @@ def test_pairing_on_the_rewritten_identity_keeps_a_reused_id_honest() -> None:
 
 
 @scenario(
-    t"What doesn't make a scenario changed in a {pg['Delta report'].l}",
+    t"What doesn't make a scenario changed in a {pg['delta report']}",
     tags=['delta', 'spec/delta-report'],
 )
 def test_what_does_not_make_a_scenario_changed() -> None:
     with given(
-        t'a parametrized scenario, moved and renamed through the {pg["Rename log"].l}'
+        t'a parametrized scenario, moved and renamed through the {pg["rename log"]}'
     ):
         renamed = _move('a.py::t', 'b.py::u')
         before = report(
@@ -316,7 +316,7 @@ def test_what_does_not_make_a_scenario_changed() -> None:
                 ),
             )
         )
-    with when(t'a {pg["Delta report"].l} is built'):
+    with when(t'a {pg["delta report"]} is built'):
         delta = _delta(before, after, renamed).delta
     with then('the scenario is unchanged and nothing is listed'):
         assert delta.scenarios == ()
@@ -324,7 +324,7 @@ def test_what_does_not_make_a_scenario_changed() -> None:
 
 
 @scenario(
-    t'What makes a scenario changed in a {pg["Delta report"].l}',
+    t'What makes a scenario changed in a {pg["delta report"]}',
     tags=['delta', 'spec/delta-report'],
 )
 def test_what_makes_a_scenario_changed() -> None:
@@ -359,10 +359,10 @@ def test_what_makes_a_scenario_changed() -> None:
             ),
             scn('t.py::attach', 'Attach', _logged('b')),
         )
-    with when(t'a {pg["Delta report"].l} is built'):
+    with when(t'a {pg["delta report"]} is built'):
         listed = _delta(before, after).delta.scenarios
         _title, steps, tags, status, reason, parameters, attached = listed
-    with then(t'each is changed, and its {pg["Changed part"].l.s} name what differs'):
+    with then(t'each is changed, and its {pg["changed part"].s} name what differs'):
         assert all(scenario_delta.change == 'changed' for scenario_delta in listed)
         assert [scenario_delta.changed_in for scenario_delta in listed] == [
             ('title',),
@@ -429,13 +429,13 @@ def _logged(content: str) -> Step:
 
 @scenario(
     t"A changed attachment cell counts as attachments and an added case's "
-    t'cell as parameters in a {pg["Delta report"].l}',
+    t'cell as parameters in a {pg["delta report"]}',
     tags=['delta', 'spec/delta-report'],
 )
 def test_an_attachment_cell_change_counts_only_as_attachments() -> None:
     with given(
-        t'a grouped scenario whose paired {pg["Case"].l} changes its page cell, '
-        t'and one that adds a {pg["Case"].l} with a page cell'
+        t'a grouped scenario whose paired {pg["case"]} changes its page cell, '
+        t'and one that adds a {pg["case"]} with a page cell'
     ):
         columns: list[tuple[str, ColumnKind]] = [('n', 'param'), ('page', 'attachment')]
         one = Attachment(AttachmentLabel('page'), 'one')
@@ -466,10 +466,10 @@ def test_an_attachment_cell_change_counts_only_as_attachments() -> None:
                 ),
             ),
         )
-    with when(t'a {pg["Delta report"].l} is built'):
+    with when(t'a {pg["delta report"]} is built'):
         cell, grown = _delta(before, after).delta.scenarios
     with then(
-        t"the first scenario's one {pg['Changed part'].l} is attachments, "
+        t"the first scenario's one {pg['changed part']} is attachments, "
         t'and its changed cell sits under the page column'
     ):
         assert cell.changed_in == ('attachments',)
@@ -483,8 +483,8 @@ def test_an_attachment_cell_change_counts_only_as_attachments() -> None:
             if column.id == changed_cell.column
         ] == ['page']
     with then(
-        t"the second scenario's one {pg['Changed part'].l} is parameters, "
-        t'from its added {pg["Case"].l}'
+        t"the second scenario's one {pg['changed part']} is parameters, "
+        t'from its added {pg["case"]}'
     ):
         assert grown.changed_in == ('parameters',)
 

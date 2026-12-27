@@ -48,13 +48,13 @@ def _case_pairs(alignment: ParameterDelta) -> list[tuple[str, str]]:
 
 
 @scenario(
-    t'An added column keeps the {pg["Parameter table"].l} paired case by case',
+    t'An added column keeps the {pg["parameter table"]} paired case by case',
     tags=['delta', 'parametrization', 'spec/delta-report'],
 )
 def test_an_added_column_keeps_the_table_paired_case_by_case() -> None:
     with given(
-        t'a {pg["Parameter table"].l} of n and big, and one gaining a size column '
-        t'that changes every generated {pg["Case ID"].l}'
+        t'a {pg["parameter table"]} of n and big, and one gaining a size column '
+        t'that changes every generated {pg["case ID"]}'
     ):
         before = table(
             [('n', 'param'), ('big', 'param')],
@@ -69,7 +69,7 @@ def test_an_added_column_keeps_the_table_paired_case_by_case() -> None:
     with when('the two are aligned'):
         alignment = _align(before, after)
     with then(
-        t'the {pg["Pairing"].l} of both {pg["Case"].l.s} is by their values, '
+        t'the {pg["pairing"]} of both {pg["case"].s} is by their values, '
         t'without a changed cell'
     ):
         assert [pair.paired_by for pair in alignment.cases] == ['values'] * 2
@@ -95,12 +95,12 @@ def test_an_added_column_keeps_the_table_paired_case_by_case() -> None:
 
 
 @scenario(
-    t"An inserted {pg['Case'].l} doesn't shift the positional IDs' pairing",
+    t"An inserted {pg['case']} doesn't shift the positional IDs' pairing",
     tags=['delta', 'parametrization', 'spec/delta-report'],
 )
 def test_an_inserted_case_does_not_shift_the_positional_ids_pairing() -> None:
     with given(
-        t'a {pg["Parameter table"].l} of objects A and B with the positional IDs '
+        t'a {pg["parameter table"]} of objects A and B with the positional IDs '
         t'order0 and order1, and one with a new object Z in front of them'
     ):
         before = table([('order', 'param')], _case('order0', 'A'), _case('order1', 'B'))
@@ -130,9 +130,7 @@ def test_an_inserted_case_does_not_shift_the_positional_ids_pairing() -> None:
     tags=['delta', 'parametrization', 'spec/delta-report'],
 )
 def test_a_renamed_argname_pairs_when_its_values_did_not_change() -> None:
-    with given(
-        t'a {pg["Parameter table"].l} with a euros column, and one naming it eur'
-    ):
+    with given(t'a {pg["parameter table"]} with a euros column, and one naming it eur'):
         before = table(
             [('euros', 'param'), ('big', 'param')],
             _case('1-False', 1, False),
@@ -158,11 +156,11 @@ def test_a_renamed_argname_pairs_when_its_values_did_not_change() -> None:
 
 
 @scenario(
-    t'A value changed under a generated {pg["Case ID"].l} reads as removed and added',
+    t'A value changed under a generated {pg["case ID"]} reads as removed and added',
     tags=['delta', 'parametrization', 'spec/delta-report'],
 )
 def test_a_value_changed_under_a_generated_case_id_reads_as_removed_and_added() -> None:
-    with given(t'a {pg["Parameter table"].l} whose case 2-True became 3-True'):
+    with given(t'a {pg["parameter table"]} whose case 2-True became 3-True'):
         before = table([('n', 'param'), ('big', 'param')], _case('2-True', 2, True))
         after = table([('n', 'param'), ('big', 'param')], _case('3-True', 3, True))
     with when('the two are aligned, with and without a rename-log rewrite'):

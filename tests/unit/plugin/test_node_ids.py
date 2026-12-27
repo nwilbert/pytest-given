@@ -57,13 +57,13 @@ def build_scenario_slug_index(scenarios: Sequence[Scenario]) -> dict[str, str]:
 
 
 @scenario(
-    t'A {pg["Slug"].l} is the file and test name, gaining a case or directories '
+    t'A {pg["slug"]} is the file and test name, gaining a case or directories '
     t'only to stay unique',
     tags=['spec/language-neutral-schema'],
 )
 def test_a_slug_gains_a_case_or_directories_only_to_stay_unique() -> None:
     with given(
-        t'two {pg["Per-case scenario"]("per-case scenarios")} of one test, a test '
+        t'two {pg["per-case scenario"].s} of one test, a test '
         t'beside them, and two tests named alike in two directories'
     ):
         scenarios = [
@@ -73,11 +73,11 @@ def test_a_slug_gains_a_case_or_directories_only_to_stay_unique() -> None:
             _grouped('tests/a/test_x.py::test_y', '1'),
             _scn('tests/b/test_x.py::test_y'),
         ]
-    with when(t'the {pg["Slug"].l.s} are written'):
+    with when(t'the {pg["slug"].s} are written'):
         index = build_scenario_slug_index(scenarios)
     with then('the test beside them is its file and test name, without test_ and .py'):
         assert index['pkg/test_pour.py::test_drain'] == 'pour/drain'
-    with then(t'each {pg["Per-case scenario"].l} adds its {pg["Case ID"].l}'):
+    with then(t'each {pg["per-case scenario"]} adds its {pg["case ID"]}'):
         assert index['pkg/test_pour.py::test_pour[water]'] == 'pour/pour[water]'
         assert index['pkg/test_pour.py::test_pour[fire]'] == 'pour/pour[fire]'
     with then('the tests named alike each add their directory'):

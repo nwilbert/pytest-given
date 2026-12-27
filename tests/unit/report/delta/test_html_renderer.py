@@ -413,13 +413,13 @@ def test_a_term_whose_kind_changed_is_listed_under_each_kind() -> None:
 
 
 @scenario(
-    t'A {pg["Term"].l} listed on a {pg["Delta report"].l} shows how its '
-    t'{pg["Avoided word"].l.s} changed',
+    t'A {pg["term"]} listed on a {pg["delta report"]} shows how its '
+    t'{pg["avoided word"].s} changed',
     tags=['delta', 'spec/delta-report'],
 )
 def test_a_changed_term_marks_the_avoided_words_only_one_side_has() -> None:
     with given(
-        t'a before {pg["Glossary"].l} whose Invoice avoids "Folio" and "Statement"'
+        t'a before {pg["glossary"]} whose Invoice avoids "Folio" and "Statement"'
     ):
         before = term(
             'invoice',
@@ -434,7 +434,7 @@ def test_a_changed_term_marks_the_avoided_words_only_one_side_has() -> None:
             definition='The bill of a stay.',
             avoid=('Folio', 'Slip'),
         )
-    with when(t'the {pg["Delta report"].l} lists the {pg["Term"].l}'):
+    with when(t'the {pg["delta report"]} lists the {pg["term"]}'):
         delta = built_delta(
             report(glossary=Glossary(terms=[before])),
             report(glossary=Glossary(terms=[after])),
@@ -470,13 +470,13 @@ def test_an_added_or_removed_term_s_avoided_words_read_unmarked() -> None:
 
 
 @scenario(
-    t'The Glossary search on a {pg["Delta report"].l} finds a {pg["Term"].l} by its '
-    t'name and its {pg["Avoided word"].l.s}',
+    t'The Glossary search on a {pg["delta report"]} finds a {pg["term"]} by its '
+    t'name and its {pg["avoided word"].s}',
     tags=['delta', 'spec/delta-report'],
 )
 def test_the_glossary_search_matches_names_and_avoided_words_of_both_sides() -> None:
     with given(
-        t'a before {pg["Glossary"].l} whose Guest avoids "Customer (too broad)", and '
+        t'a before {pg["glossary"]} whose Guest avoids "Customer (too broad)", and '
         t'an after one that defines it otherwise and avoids "Client"'
     ):
         before = term(
@@ -489,10 +489,10 @@ def test_the_glossary_search_matches_names_and_avoided_words_of_both_sides() -> 
             report(glossary=Glossary(terms=[before])),
             report(glossary=Glossary(terms=[after])),
         )
-    with when(t'the {pg["Delta report"].l} is rendered'):
+    with when(t'the {pg["delta report"]} is rendered'):
         data = embedded_app_data(render_delta_html(delta, None))
     with then(
-        t'the search text of its card is the name and the {pg["Avoided word"].l.s} '
+        t'the search text of its card is the name and the {pg["avoided word"].s} '
         t'of both sides, one per line and without the note'
     ):
         [card] = data['term_rows']

@@ -66,13 +66,10 @@ def test_header_names_the_project() -> None:
 
 
 @scenario(
-    t'A passed {pg["Scenario"].l} renders as a checked heading with '
-    t'{pg["Step"].l} bullets',
+    t'A passed {pg["scenario"]} renders as a checked heading with {pg["step"]} bullets',
 )
 def test_passed_scenario_heading_and_steps() -> None:
-    with given(
-        t'a {pg["Report"].l} holding a passed {pg["Scenario"].l} with three steps'
-    ):
+    with given(t'a {pg["report"]} holding a passed {pg["scenario"]} with three steps'):
         scn = Scenario(
             id='tests/t.py::test_buy',
             narration=Narration(text='Buy coffee'),
@@ -86,9 +83,9 @@ def test_passed_scenario_heading_and_steps() -> None:
             ],
         )
         rd = _report(scn)
-    with when(t'the Markdown {pg["Report"].l} is rendered'):
+    with when(t'the Markdown {pg["report"]} is rendered'):
         md = render_md(rd)
-    with then(t'the heading is checked and each {pg["Step"].l} is a phase bullet'):
+    with then(t'the heading is checked and each {pg["step"]} is a phase bullet'):
         attach('Rendered Markdown', md)
         assert '## ✓ Buy coffee' in md
         assert '`tests/t.py::test_buy` · billing, happy-path' in md
@@ -98,12 +95,12 @@ def test_passed_scenario_heading_and_steps() -> None:
 
 
 @scenario(
-    t'A line break in a {pg["Scenario title"].l} or {pg["Step"].l} reads as a '
-    t'space in the Markdown {pg["Report"].l}',
+    t'A line break in a {pg["scenario title"]} or {pg["step"]} reads as a '
+    t'space in the Markdown {pg["report"]}',
 )
 def test_a_newline_in_a_title_or_step_reads_as_a_space() -> None:
     with given(
-        t'a {pg["Scenario"].l} whose title, and a value in its {pg["Step"].l}, '
+        t'a {pg["scenario"]} whose title, and a value in its {pg["step"]}, '
         t'break across lines'
     ):
         scn = Scenario(
@@ -124,12 +121,12 @@ def test_a_newline_in_a_title_or_step_reads_as_a_space() -> None:
                 )
             ],
         )
-    with when(t'the Markdown {pg["Report"].l} is rendered'):
+    with when(t'the Markdown {pg["report"]} is rendered'):
         md = render_md(_report(scn))
         attach('Rendered Markdown', md)
     with then('the heading reads on one line'):
         assert '## ✓ line one line two' in md
-    with then(t'so does the {pg["Step"].l} bullet'):
+    with then(t'so does the {pg["step"]} bullet'):
         assert '- **when** act one act two' in md
 
 
@@ -210,12 +207,12 @@ def test_source_without_location_is_the_id(
 
 
 @scenario(
-    t'Structured {pg["Narration"].l} renders {pg["Term"].l.s}, values and placeholders',
+    t'Structured {pg["narration"]} renders {pg["term"].s}, values and placeholders',
 )
 def test_narration_parts_resolve_terms_and_values() -> None:
     with given(
-        t'a {pg["Step"].l} whose {pg["Narration"].l} carries a '
-        t'{pg["Term ref"].l}, '
+        t'a {pg["step"]} whose {pg["narration"]} carries a '
+        t'{pg["term ref"]}, '
         t'a value and a placeholder'
     ):
         scn = Scenario(
@@ -237,10 +234,10 @@ def test_narration_parts_resolve_terms_and_values() -> None:
                 )
             ],
         )
-    with when(t'the Markdown {pg["Report"].l} is rendered'):
+    with when(t'the Markdown {pg["report"]} is rendered'):
         md = render_md(_report(scn))
     with then(
-        t'the {pg["Term ref"].l} renders in guillemets, the value verbatim '
+        t'the {pg["term ref"]} renders in guillemets, the value verbatim '
         t'and the placeholder in braces'
     ):
         attach('Rendered Markdown', md)
@@ -288,13 +285,13 @@ def test_single_case_heading_says_one_case_not_one_cases() -> None:
 
 
 @scenario(
-    t'A {pg["Parametrized scenario"].l} renders its {pg["Parameter table"].l}',
+    t'A {pg["parametrized scenario"]} renders its {pg["parameter table"]}',
     tags=['parametrization'],
 )
 def test_parametrized_scenario_renders_table() -> None:
     with given(
-        t'a {pg["Parametrized scenario"].l} with a two-{pg["Case"].l} '
-        t'{pg["Parameter table"].l}'
+        t'a {pg["parametrized scenario"]} with a two-{pg["case"]} '
+        t'{pg["parameter table"]}'
     ):
         scn = Scenario(
             id='tests/t.py::test_price',
@@ -322,10 +319,10 @@ def test_parametrized_scenario_renders_table() -> None:
                 ],
             ),
         )
-    with when(t'the Markdown {pg["Report"].l} is rendered'):
+    with when(t'the Markdown {pg["report"]} is rendered'):
         md = render_md(_report(scn))
     with then(
-        t'the heading counts the cases and the {pg["Parameter table"].l} lists each row'
+        t'the heading counts the cases and the {pg["parameter table"]} lists each row'
     ):
         attach('Rendered Markdown', md)
         assert '## ✓ Pricing · 2 cases' in md
@@ -335,14 +332,14 @@ def test_parametrized_scenario_renders_table() -> None:
 
 
 @scenario(
-    t'A Boolean cell prints true or false in the {pg["Parameter table"].l}',
+    t'A Boolean cell prints true or false in the {pg["parameter table"]}',
     tags=['parametrization', 'spec/language-neutral-schema'],
 )
 def test_boolean_cell_prints_true_false_without_phrase() -> None:
     """The same in every language; a phrase words the Boolean only in a step
     whose placeholder carries one, so the token shows both phrases instead."""
     with given(
-        t'a {pg["Parameter table"].l} with a Boolean column and a step whose '
+        t'a {pg["parameter table"]} with a Boolean column and a step whose '
         t'placeholder words it by phrases'
     ):
         scn = Scenario(
@@ -378,7 +375,7 @@ def test_boolean_cell_prints_true_false_without_phrase() -> None:
                 ],
             ),
         )
-    with when(t'the Markdown {pg["Report"].l} is rendered'):
+    with when(t'the Markdown {pg["report"]} is rendered'):
         md = render_md(_report(scn))
     with then('the table prints true and false, and the step shows both phrases'):
         attach('Rendered Markdown', md)
@@ -388,7 +385,7 @@ def test_boolean_cell_prints_true_false_without_phrase() -> None:
 
 
 @scenario(
-    t'The {pg["Parameter table"].l} shows a status column only when its '
+    t'The {pg["parameter table"]} shows a status column only when its '
     t'cases differ in status',
     tags=['parametrization'],
 )
@@ -406,7 +403,7 @@ def test_param_table_shows_status_column_only_when_case_statuses_differ(
     first_status: Status, second_status: Status, header: str
 ) -> None:
     with given(
-        t'a {pg["Parameter table"].l} whose first {pg["Case"].l} is '
+        t'a {pg["parameter table"]} whose first {pg["case"]} is '
         t'{first_status} and whose second is {second_status}'
     ):
         table = ParameterTable(
@@ -426,7 +423,7 @@ def test_param_table_shows_status_column_only_when_case_statuses_differ(
                 ),
             ],
         )
-    with when(t'the Markdown {pg["Report"].l} is rendered'):
+    with when(t'the Markdown {pg["report"]} is rendered'):
         md = render_md(_report_with(table))
     with then(t'the table header reads {header}'):
         attach('Rendered Markdown', md)
@@ -437,11 +434,11 @@ def test_param_table_shows_status_column_only_when_case_statuses_differ(
 
 
 @scenario(
-    t'A failed {pg["Scenario"].l} ends with a minimal error digest',
+    t'A failed {pg["scenario"]} ends with a minimal error digest',
 )
 def test_failing_scenario_renders_a_minimal_error() -> None:
     with given(
-        t'a failed {pg["Scenario"].l} carrying a two-line error and an internal frame'
+        t'a failed {pg["scenario"]} carrying a two-line error and an internal frame'
     ):
         scn = Scenario(
             id='tests/t.py::test_sold_out',
@@ -476,7 +473,7 @@ def test_failing_scenario_renders_a_minimal_error() -> None:
         )
         rd = _report(scn)
         attach('Error record', report_to_dict(rd)['scenarios'][0]['error'])
-    with when(t'the Markdown {pg["Report"].l} is rendered'):
+    with when(t'the Markdown {pg["report"]} is rendered'):
         md = render_md(rd)
     with then('the heading is crossed and the error follows the steps'):
         attach('Rendered Markdown', md)
@@ -508,10 +505,10 @@ def test_single_line_attachment_renders_inline() -> None:
 
 
 @scenario(
-    t'A multi-line {pg["Attachment"].l} renders as a fenced block',
+    t'A multi-line {pg["attachment"]} renders as a fenced block',
 )
 def test_multiline_attachment_renders_fenced_block() -> None:
-    with given(t'a {pg["Step"].l} carrying a multi-line {pg["Attachment"].l}'):
+    with given(t'a {pg["step"]} carrying a multi-line {pg["attachment"]}'):
         scn = Scenario(
             id='tests/t.py::test_multiline',
             narration=Narration(text='Multi'),
@@ -524,11 +521,9 @@ def test_multiline_attachment_renders_fenced_block() -> None:
                 )
             ],
         )
-    with when(t'the Markdown {pg["Report"].l} is rendered'):
+    with when(t'the Markdown {pg["report"]} is rendered'):
         md = render_md(_report(scn))
-    with then(
-        t'the {pg["Attachment"].l} content sits in an indented fence, not inline'
-    ):
+    with then(t'the {pg["attachment"]} content sits in an indented fence, not inline'):
         attach('Rendered Markdown', md)
         assert '    - 📎 Doc:' in md
         assert '\n        ```\n' in md
@@ -700,7 +695,7 @@ def test_param_table_renders_a_null_cell_blank() -> None:
     'A skipped scenario shows its skip reason',
 )
 def test_skipped_scenario_shows_reason() -> None:
-    with given(t'a skipped {pg["Scenario"].l} with a reason'):
+    with given(t'a skipped {pg["scenario"]} with a reason'):
         scn = Scenario(
             id='tests/t.py::test_skip',
             narration=Narration(text='Later'),
@@ -709,7 +704,7 @@ def test_skipped_scenario_shows_reason() -> None:
             reason='needs fixture data',
             steps=[Step(phase='when', narration=Narration(text='act'))],
         )
-    with when(t'the Markdown {pg["Report"].l} is rendered'):
+    with when(t'the Markdown {pg["report"]} is rendered'):
         md = render_md(_report(scn))
     with then('the heading is marked skipped and the reason follows the node ID'):
         attach('Rendered Markdown', md)
@@ -1112,14 +1107,14 @@ def test_every_other_text_is_literal() -> None:
 
 
 @scenario(
-    t'The Markdown {pg["Report"].l} lists further errors after a '
-    t"{pg['Scenario'].l}'s error, in order",
+    t'The Markdown {pg["report"]} lists further errors after a '
+    t"{pg['scenario']}'s error, in order",
     tags=['spec/language-neutral-schema'],
 )
 def test_further_errors_follow_the_first() -> None:
     """A soft assertion in another runner records several errors for one
     test; the first stays the scenario's error."""
-    with given(t'a failed {pg["Scenario"].l} whose error lists two further errors'):
+    with given(t'a failed {pg["scenario"]} whose error lists two further errors'):
         scn = Scenario(
             id='tests/t.py::test_soft',
             narration=Narration(text='Soft checks'),
@@ -1134,7 +1129,7 @@ def test_further_errors_follow_the_first() -> None:
                 ],
             ),
         )
-    with when(t'the Markdown {pg["Report"].l} is rendered'):
+    with when(t'the Markdown {pg["report"]} is rendered'):
         md = render_md(_report(scn))
     with then('the three errors follow one another, first to third'):
         attach('Rendered Markdown', md)
@@ -1352,13 +1347,13 @@ def test_a_custom_id_shows_whole_however_long() -> None:
 
 
 @scenario(
-    t'Failure notes below a {pg["Parameter table"].l} that would share a key add '
+    t'Failure notes below a {pg["parameter table"]} that would share a key add '
     t'their row number',
 )
 def test_notes_sharing_a_key_add_their_row() -> None:
     """A hidden id falls back to its values, which a custom ID may match."""
     with given(
-        t'three failed {pg["Case"].l.s}: one with the custom ID 11, one with no ID '
+        t'three failed {pg["case"].s}: one with the custom ID 11, one with no ID '
         t'whose value is 11, and one with the ID 3'
     ):
         error = ErrorInfo(message='clash')
@@ -1379,7 +1374,7 @@ def test_notes_sharing_a_key_add_their_row() -> None:
                 error=error,
             ),
         )
-    with when(t'the Markdown {pg["Report"].l} is rendered'):
+    with when(t'the Markdown {pg["report"]} is rendered'):
         md = render_md(_report_with(table))
         attach('Rendered Markdown', md)
     with then('the two notes keyed 11 each add their row number'):
@@ -1390,11 +1385,11 @@ def test_notes_sharing_a_key_add_their_row() -> None:
 
 
 @scenario(
-    t'The Markdown {pg["Report"].l} nests steps by four spaces',
+    t'The Markdown {pg["report"]} nests steps by four spaces',
     tags=['spec/narrated-citations'],
 )
 def test_nested_steps_and_attachments_indent_by_four_spaces() -> None:
-    with given(t'a {pg["Step"].l} with a child whose attachment is multi-line'):
+    with given(t'a {pg["step"]} with a child whose attachment is multi-line'):
         scn = Scenario(
             id='tests/t.py::test_nest',
             narration=Narration(text='Nest'),
@@ -1413,7 +1408,7 @@ def test_nested_steps_and_attachments_indent_by_four_spaces() -> None:
                 )
             ],
         )
-    with when(t'the Markdown {pg["Report"].l} is rendered'):
+    with when(t'the Markdown {pg["report"]} is rendered'):
         lines = render_md(_report(scn)).splitlines()
     with then('each level, its attachment and the attachment fence indent four more'):
         assert '- **given** a' in lines
@@ -1463,26 +1458,25 @@ def test_a_note_below_the_parameter_table_indents_its_block_by_four_spaces() -> 
 
 
 @scenario(
-    t"A {pg['Narrated citation'].l}'s body is the scenario's Markdown narration "
+    t"A {pg['narrated citation']}'s body is the scenario's Markdown narration "
     t'without heading, anchor line or errors',
     tags=['spec/narrated-citations'],
 )
 def test_the_narration_body_leaves_out_heading_subtitle_and_errors() -> None:
     with given(
-        t'a failed grouped {pg["Scenario"].l} with a tag, a skip reason and a '
-        t'failed case'
+        t'a failed grouped {pg["scenario"]} with a tag, a skip reason and a failed case'
     ):
         scn = _failed_case_scenario()
     with when(t'its narration body is taken'):
         body = narration_body_md(scn)
-    with then(t'it holds the steps and the {pg["Parameter table"].l} only'):
+    with then(t'it holds the steps and the {pg["parameter table"]} only'):
         assert body.startswith('- **')
         assert '| coin |' in body
         assert '## ' not in body
         assert '`tests/t.py' not in body
         assert '> ' not in body
         assert not body.endswith('\n')
-    with then(t'the full Markdown {pg["Report"].l} contains it verbatim'):
+    with then(t'the full Markdown {pg["report"]} contains it verbatim'):
         assert body in render_md(_report(scn))
 
 

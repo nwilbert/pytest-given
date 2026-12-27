@@ -77,7 +77,7 @@ def _swapping(term_id: str, display: str) -> Scenario:
 
 @scenario(
     t'A removed and an added scenario with nearly the same steps are a '
-    t'{pg["Suggested match"].l}, never applied',
+    t'{pg["suggested match"]}, never applied',
     tags=['delta', 'spec/delta-report'],
 )
 def test_nearly_the_same_steps_are_a_suggested_match_never_applied() -> None:
@@ -106,14 +106,14 @@ def test_nearly_the_same_steps_are_a_suggested_match_never_applied() -> None:
 
 
 @scenario(
-    t'A {pg["Suggested match"].l} of two '
-    t'{pg["Per-case scenario"]("per-case scenarios")} is the rename-log entry '
+    t'A {pg["suggested match"]} of two '
+    t'{pg["per-case scenario"].s} is the rename-log entry '
     t'pairing them',
     tags=['delta', 'spec/language-neutral-schema'],
 )
 def test_a_suggested_match_reads_as_a_rename_log_entry() -> None:
     with given(
-        t'a {pg["Per-case scenario"].l} t.py::test_stay of case 2-nights removed, '
+        t'a {pg["per-case scenario"]} t.py::test_stay of case 2-nights removed, '
         t'and one of case two-nights added with the same steps, beside a plain '
         t'scenario added with them too'
     ):

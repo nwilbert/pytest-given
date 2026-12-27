@@ -33,10 +33,10 @@ def simple_doc():
 
 
 @scenario(
-    t'A pipe table parses into {pg["Term"].l} and definition rows',
+    t'A pipe table parses into {pg["term"]} and definition rows',
 )
 def test_parses_default_columns(simple_doc):
-    with when(t'the parser reads it into rows for a {pg["Markdown glossary"].l}'):
+    with when(t'the parser reads it into rows for a {pg["markdown glossary"]}'):
         rows = parse_glossary_tables(
             simple_doc,
             term_column=0,
@@ -44,7 +44,7 @@ def test_parses_default_columns(simple_doc):
             kind_column=None,
             avoid_column=None,
         )
-    with then(t'each row carries a {pg["Term"].l}, definition and source line'):
+    with then(t'each row carries a {pg["term"]}, definition and source line'):
         assert rows == [
             GlossaryRow(
                 term='Guest', definition='A person booking.', kind=None, line=5
@@ -71,7 +71,7 @@ def test_merges_multiple_tables():
             kind_column=None,
             avoid_column=None,
         )
-    with then(t'every table contributes its {pg["Term"].l} rows'):
+    with then(t'every table contributes its {pg["term"]} rows'):
         assert [row.term for row in rows] == ['Guest', 'Room', 'Search']
 
 
@@ -122,7 +122,7 @@ _UNREADABLE_DOCUMENTS = {
 
 
 @scenario(
-    t'A {pg["Markdown glossary"].l} table the parser cannot read is refused, saying '
+    t'A {pg["markdown glossary"]} table the parser cannot read is refused, saying '
     t'what is wrong',
     tags=['diagnostics', 'validation'],
 )
@@ -186,8 +186,7 @@ _GFM_DOCUMENTS = {
 
 
 @scenario(
-    t'A {pg["Markdown glossary"].l} reads the tables a GFM renderer shows, '
-    t'and no others',
+    t'A {pg["markdown glossary"]} reads the tables a GFM renderer shows, and no others',
 )
 @pytest.mark.parametrize(
     ('document', 'rows'),
@@ -217,7 +216,7 @@ def test_a_glossary_reads_the_tables_a_gfm_renderer_shows(document, rows):
 
 
 @scenario(
-    t'A {pg["Term"].l} or kind cell is read as its plain text, with emphasis unwrapped',
+    t'A {pg["term"]} or kind cell is read as its plain text, with emphasis unwrapped',
 )
 @pytest.mark.parametrize(
     ('column', 'cell', 'plain'),

@@ -37,13 +37,13 @@ def test_guest_searches():
 
 
 @scenario(
-    t"A {pg['Markdown glossary'].l}'s {pg['Uncategorized'].l} {pg['Term'].l.s} "
-    t'reach the {pg["Report"].l} with the kinds the run infers',
+    t"A {pg['markdown glossary']}'s {pg['uncategorized']} {pg['term'].s} "
+    t'reach the {pg["report"]} with the kinds the run infers',
 )
 def test_file_glossary_kinds_resolved_in_report(pytester):
     with given(
-        t'a {pg["Markdown glossary"].l} of {pg["Uncategorized"].l} {pg["Term"].l.s} '
-        t'and a {pg["Story"].l} whose {pg["Sentence"].l} uses them'
+        t'a {pg["markdown glossary"]} of {pg["uncategorized"]} {pg["term"].s} '
+        t'and a {pg["story"]} whose {pg["sentence"]} uses them'
     ):
         pytester.makefile('.md', GLOSSARY=GLOSSARY_MD)
         pytester.makeconftest(CONFTEST)
@@ -56,8 +56,8 @@ def test_file_glossary_kinds_resolved_in_report(pytester):
     with then('the scenario passes'):
         result.assert_outcomes(passed=1)
     with then(
-        t'each {pg["Term"].l} in the {pg["Report"].l} takes the kind of its '
-        t'{pg["Slot"].l}: actor, activity, object'
+        t'each {pg["term"]} in the {pg["report"]} takes the kind of its '
+        t'{pg["slot"]}: actor, activity, object'
     ):
         data = json.loads(json_path.read_text(encoding='utf-8'))
         kinds = {term['id']: term['kind'] for term in data['glossary']['terms']}
@@ -130,21 +130,21 @@ def test_guest_books():
 
 
 @scenario(
-    t"A saved {pg['Report'].l} re-renders with each {pg['Term'].l}'s "
-    t'{pg["Glossary section"].l} and {pg["Avoided word"].l.s}',
+    t"A saved {pg['report']} re-renders with each {pg['term']}'s "
+    t'{pg["glossary section"]} and {pg["avoided word"].s}',
     tags=['spec/glossary-sections'],
 )
 def test_saved_json_rerenders_sections_and_avoid(pytester):
     with given(
-        t'a suite whose code {pg["Glossary"].l} sorts {pg["Term"].l.s} into two '
-        t'{pg["Glossary section"].l.s} and gives one {pg["Avoided word"].l.s}'
+        t'a suite whose code {pg["glossary"]} sorts {pg["term"].s} into two '
+        t'{pg["glossary section"].s} and gives one {pg["avoided word"].s}'
     ):
         pytester.makeconftest(SECTIONED_CONFTEST)
         pytester.makepyfile(test_file=SECTIONED_TEST_FILE)
         attach('conftest.py', SECTIONED_CONFTEST.strip())
         json_path = pytester.path / 'report.json'
         html_path = pytester.path / 'report.html'
-    with when(t'it runs with --given-json and the {pg["Report"].l} is re-rendered'):
+    with when(t'it runs with --given-json and the {pg["report"]} is re-rendered'):
         result = pytester.runpytest_subprocess('--given-json', str(json_path))
         report = read_report(json_path)
         exit_code = main(['report', str(json_path), '-o', str(html_path)])
@@ -153,15 +153,15 @@ def test_saved_json_rerenders_sections_and_avoid(pytester):
         assert exit_code == 0
         assert html_path.exists()
     with then(
-        t'the {pg["Glossary"].l} view groups the {pg["Term"].l.s} by '
-        t'{pg["Glossary section"].l}'
+        t'the {pg["glossary"]} view groups the {pg["term"].s} by '
+        t'{pg["glossary section"]}'
     ):
         view = build_glossary_view(report)
         assert [group.label for group in view.section_groups] == ['People', 'Places']
-    with then(t'the {pg["Avoided word"].l.s} survive, note included'):
+    with then(t'the {pg["avoided word"].s} survive, note included'):
         [guest] = view.section_groups[0].entries
         assert guest.term.avoid == ('Customer (too broad)', '**Client**')
-    with then(t'the page data carries each {pg["Avoided word"].l} as a plain word'):
+    with then(t'the page data carries each {pg["avoided word"]} as a plain word'):
         rows = app_data(report)['term_rows']
         assert isinstance(rows, list)
         [guest_row] = [row for row in rows if row['key'] == 'guest']

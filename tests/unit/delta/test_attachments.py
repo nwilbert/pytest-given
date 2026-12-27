@@ -46,13 +46,13 @@ def test_payloads_pair_by_label_and_unpaired_ones_are_added_or_removed() -> None
 
 
 @scenario(
-    t'Attachments pair by label in a {pg["Delta report"].l}, a repeated label '
+    t'Attachments pair by label in a {pg["delta report"]}, a repeated label '
     t'pairing its unchanged ones first',
     tags=['delta', 'spec/delta-report'],
 )
 def test_a_repeated_label_pairs_its_unchanged_attachments_first() -> None:
     with given(
-        t'a before {pg["Step"].l} attaching two responses and a receipt, and an '
+        t'a before {pg["step"]} attaching two responses and a receipt, and an '
         t'after one attaching the receipt first and a new response ahead of the '
         t'two'
     ):
@@ -67,7 +67,7 @@ def test_a_repeated_label_pairs_its_unchanged_attachments_first() -> None:
             _payload('response', '200 OK'),
             _payload('response', '404'),
         ]
-    with when(t'their {pg["Attachment"].l.s} are aligned'):
+    with when(t'their {pg["attachment"].s} are aligned'):
         deltas = align_attachments(before, after, {})
     with then('the receipt pairs with the receipt, unchanged'):
         assert deltas[0] == AttachmentDelta(change='equal', before=2, after=0)
@@ -137,19 +137,18 @@ def test_line_diff_keeps_equal_lines_as_runs() -> None:
 
 @scenario(
     t'A reworded line of a changed attachment carries its word diff in a '
-    t'{pg["Delta report"].l}',
+    t'{pg["delta report"]}',
     tags=['delta', 'spec/delta-report'],
 )
 def test_a_similar_line_is_modified_with_its_word_diff() -> None:
     with given(
-        t'a before and an after {pg["Attachment"].l} whose one line has one word '
-        t'reworded'
+        t'a before and an after {pg["attachment"]} whose one line has one word reworded'
     ):
         before = [_payload('log', 'the cat sat')]
         after = [_payload('log', 'the dog sat')]
-    with when(t'the two {pg["Attachment"].l.s} are aligned'):
+    with when(t'the two {pg["attachment"].s} are aligned'):
         (delta,) = align_attachments(before, after, {})
-    with then(t'the {pg["Attachment"].l} is changed and its line is modified'):
+    with then(t'the {pg["attachment"]} is changed and its line is modified'):
         assert delta.change == 'modified'
         assert [(line.change, line.before, line.after) for line in delta.lines] == [
             ('modified', 0, 0)

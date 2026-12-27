@@ -60,12 +60,12 @@ def search(g):
 
 
 @scenario(
-    t'An {pg["Actor"].l} handle in a {pg["Clause"].l} becomes a {pg["Term ref"].l}',
+    t'An {pg["actor"]} handle in a {pg["clause"]} becomes a {pg["term ref"]}',
 )
 def test_clause_dispatches_actor_to_clause_term_ref(guest, search, room):
-    with when(t'a {pg["Clause"].l} is built from three glossary handles'):
+    with when(t'a {pg["clause"]} is built from three glossary handles'):
         built = clause(guest, search, room)
-    with then(t'the {pg["Actor"].l} slot becomes a {pg["Term ref"].l}'):
+    with then(t'the {pg["actor"]} slot becomes a {pg["term ref"]}'):
         assert isinstance(built, Clause)
         assert built.parts[0] == NarrationTermRef(term_id=guest.id, display='Guest')
 
@@ -103,20 +103,20 @@ def test_clause_dispatches_activity_to_clause_term_ref_with_canonical_display(
 
 
 @scenario(
-    t'An inflected {pg["Activity"].l} keeps its {pg["Term"].l} identity '
-    t'but shows the {pg["Inflection"].l}',
+    t'An inflected {pg["activity"]} keeps its {pg["term"]} identity '
+    t'but shows the {pg["inflection"]}',
 )
 def test_clause_dispatches_inflected_activity_to_clause_term_ref_with_inflected_display(
     guest,
     search,
     room,
 ):
-    with given(t'an {pg["Activity"].l} handle called with an {pg["Inflection"].l}'):
+    with given(t'an {pg["activity"]} handle called with an {pg["inflection"]}'):
         inflected = search('searches for')
-    with when(t'it takes the verb slot of a {pg["Clause"].l}'):
+    with when(t'it takes the verb slot of a {pg["clause"]}'):
         built = clause(guest, inflected, room)
     with then(
-        t'the {pg["Term ref"].l} shows the inflection over the same {pg["Activity"].l}'
+        t'the {pg["term ref"]} shows the inflection over the same {pg["activity"]}'
     ):
         assert built.parts[1] == NarrationTermRef(
             term_id=search.id, display='searches for'
@@ -124,13 +124,13 @@ def test_clause_dispatches_inflected_activity_to_clause_term_ref_with_inflected_
 
 
 @scenario(
-    t'A bare string in a {pg["Clause"].l} becomes a connective word',
+    t'A bare string in a {pg["clause"]} becomes a connective word',
 )
 def test_clause_dispatches_bare_string_to_clause_word(guest, search, room):
-    with when(t'a {pg["Clause"].l} is built with a bare word between term nodes'):
+    with when(t'a {pg["clause"]} is built with a bare word between term nodes'):
         built = clause(guest, search, room, 'for', guest('Alice'))
     with then(
-        t'the bare word becomes a {pg["Clause part"].l} word, not a {pg["Term ref"].l}'
+        t'the bare word becomes a {pg["clause part"]} word, not a {pg["term ref"]}'
     ):
         assert built.parts[3] == NarrationLiteral(value='for')
 
@@ -139,14 +139,13 @@ def test_clause_dispatches_bare_string_to_clause_word(guest, search, room):
 
 
 @scenario(
-    t'A {pg["Clause"].l} needs at least an {pg["Actor"].l}, an '
-    t'{pg["Activity"].l} and a node',
+    t'A {pg["clause"]} needs at least an {pg["actor"]}, an {pg["activity"]} and a node',
     tags=['validation'],
 )
 def test_clause_rejects_fewer_than_three_parts(guest, search):
     with (
         when_then(
-            t'a {pg["Clause"].l} of only two parts is built',
+            t'a {pg["clause"]} of only two parts is built',
             'a PytestGivenError rejects it as too short, counting the parts',
         ),
         # The part count is the only thing separating this message from the
@@ -157,7 +156,7 @@ def test_clause_rejects_fewer_than_three_parts(guest, search):
 
 
 @scenario(
-    t'A {pg["Clause"].l} position takes only the kinds its {pg["Slot"].l} accepts',
+    t'A {pg["clause"]} position takes only the kinds its {pg["slot"]} accepts',
     tags=['validation'],
 )
 @pytest.mark.parametrize(
@@ -180,10 +179,10 @@ def test_clause_rejects_fewer_than_three_parts(guest, search):
 def test_a_clause_position_takes_only_the_kinds_its_slot_accepts(
     g, guest, search, room, kind, position, outcome
 ):
-    with given(t'a {pg["Term"].l} declared as {kind}'):
+    with given(t'a {pg["term"]} declared as {kind}'):
         g.register(GlossaryTerm(id=TermId('thing'), kind=kind, canonical='Thing'))
         part = g['Thing']
-    with when(t'a {pg["Clause"].l} is built with it at position {position}'):
+    with when(t'a {pg["clause"]} is built with it at position {position}'):
         parts = [guest, search, room]
         parts[position] = part
         try:
@@ -191,7 +190,7 @@ def test_a_clause_position_takes_only_the_kinds_its_slot_accepts(
             refusal = ''
         except PytestGivenError as error:
             refusal = str(error)
-    with then(t'the {pg["Term"].l} is {outcome}'):
+    with then(t'the {pg["term"]} is {outcome}'):
         assert ('refused' if refusal else 'accepted') == outcome
     with then('a refusal names the position and the declared kind'):
         assert (
@@ -201,32 +200,32 @@ def test_a_clause_position_takes_only_the_kinds_its_slot_accepts(
 
 
 @scenario(
-    t'A bare string may fill any {pg["Slot"].l} of a {pg["Clause"].l}, as a word',
+    t'A bare string may fill any {pg["slot"]} of a {pg["clause"]}, as a word',
 )
 @pytest.mark.parametrize('position', [0, 1, 2])
 def test_a_bare_string_may_fill_any_slot(guest, search, room, position):
     with given('the bare string "plain"'):
         word = 'plain'
-    with when(t'a {pg["Clause"].l} is built with it at position {position}'):
+    with when(t'a {pg["clause"]} is built with it at position {position}'):
         parts: list[object] = [guest, search, room]
         parts[position] = word
         built = clause(*parts)
-    with then(t'it becomes a {pg["Clause part"].l} word there'):
+    with then(t'it becomes a {pg["clause part"]} word there'):
         assert built.parts[position] == NarrationLiteral(value='plain')
-    with then(t'the other parts stay {pg["Term ref"].l.s}'):
+    with then(t'the other parts stay {pg["term ref"].s}'):
         others = [part for index, part in enumerate(built.parts) if index != position]
         assert all(isinstance(part, NarrationTermRef) for part in others)
 
 
 @scenario(
-    t'A {pg["Clause"].l} may be fully bare words',
+    t'A {pg["clause"]} may be fully bare words',
 )
 def test_clause_allows_fully_bare_words():
     with given('three plain words with no glossary handles'):
         words = ('Guest', 'receives', 'Confirmation')
-    with when(t'a {pg["Clause"].l} is built from them'):
+    with when(t'a {pg["clause"]} is built from them'):
         built = clause(*words)
-    with then(t'every part is a {pg["Clause part"].l} word'):
+    with then(t'every part is a {pg["clause part"]} word'):
         assert [type(part) for part in built.parts] == [
             NarrationLiteral,
             NarrationLiteral,
@@ -238,11 +237,11 @@ def test_clause_allows_fully_bare_words():
 
 
 @scenario(
-    t'A connective word may join a second {pg["Actor"].l} onto a {pg["Clause"].l}',
+    t'A connective word may join a second {pg["actor"]} onto a {pg["clause"]}',
 )
 def test_clause_allows_node_edge_alternation_with_connective():
     with given(
-        t'an {pg["Actor"].l}, an {pg["Activity"].l}, a {pg["Work Object"].l} '
+        t'an {pg["actor"]}, an {pg["activity"]}, a {pg["work object"]} '
         t'and a second actor'
     ):
         g = Glossary()
@@ -250,7 +249,7 @@ def test_clause_allows_node_edge_alternation_with_connective():
         verb = g.activity('adds')
         guest = g.actor('Guest')
         booking = g.work_object('Booking')
-    with when(t'they form a five-part {pg["Clause"].l} joined by a connective'):
+    with when(t'they form a five-part {pg["clause"]} joined by a connective'):
         result = clause(actor, verb, booking, 'to', guest)
     with then('even positions are term-ref nodes and the connective stays a word'):
         assert [type(part) for part in result.parts] == [
@@ -264,14 +263,12 @@ def test_clause_allows_node_edge_alternation_with_connective():
 
 
 @scenario(
-    t'A {pg["Clause"].l} may not end on a dangling edge',
+    t'A {pg["clause"]} may not end on a dangling edge',
     tags=['validation'],
 )
 def test_clause_rejects_dangling_edge():
     with given(
-        t'an {pg["Actor"].l}, {pg["Activity"].l} and {pg["Work Object"].l} plus '
-        t'a '
-        t'connective'
+        t'an {pg["actor"]}, {pg["activity"]} and {pg["work object"]} plus a connective'
     ):
         g = Glossary()
         actor = g.actor('Organizer')
@@ -294,31 +291,31 @@ def test_clause_rejects_dangling_edge():
 
 
 @scenario(
-    t'A {pg["Sentence"].l} built from loose parts holds them as one {pg["Clause"].l}',
+    t'A {pg["sentence"]} built from loose parts holds them as one {pg["clause"]}',
     stories=adopt_pytest_given,
 )
 def test_sentence_single_clause_synthesizes_one_clause(guest, search, room):
     with when(
-        t'a {pg["Sentence"].l} is built from handles directly',
+        t'a {pg["sentence"]} is built from handles directly',
         pins=adopt_pytest_given['capture'],
     ):
         a = sentence(guest, search, room)
-    with then(t'it wraps a single {pg["Clause"].l}'):
+    with then(t'it wraps a single {pg["clause"]}'):
         assert isinstance(a, UnnumberedSentence)
         assert len(a.clauses) == 1
         assert a.clauses[0].parts[0].display == 'Guest'
 
 
 @scenario(
-    t'A {pg["Sentence"].l} may hold several {pg["Clause"].l.s}',
+    t'A {pg["sentence"]} may hold several {pg["clause"].s}',
     stories=adopt_pytest_given,
 )
 def test_sentence_accepts_multiple_clauses(guest, search, room):
-    with given(t'two {pg["Clause"].l.s}'):
+    with given(t'two {pg["clause"].s}'):
         first = clause(guest, search, room)
         second = clause(guest('Bob'), search, room)
     with when(
-        t'they are combined into one {pg["Sentence"].l}',
+        t'they are combined into one {pg["sentence"]}',
         pins=adopt_pytest_given['capture'],
     ):
         a = sentence(first, second)
@@ -327,15 +324,15 @@ def test_sentence_accepts_multiple_clauses(guest, search, room):
 
 
 @scenario(
-    t'Mixing loose parts and prebuilt {pg["Clause"].l.s} is rejected',
+    t'Mixing loose parts and prebuilt {pg["clause"].s} is rejected',
     tags=['validation'],
 )
 def test_sentence_mixing_parts_and_clauses_raises(guest, search, room):
-    with given(t'a prebuilt {pg["Clause"].l}'):
+    with given(t'a prebuilt {pg["clause"]}'):
         built = clause(guest, search, room)
     with (
         when_then(
-            t'it is combined with loose handles in one {pg["Sentence"].l}',
+            t'it is combined with loose handles in one {pg["sentence"]}',
             'a PytestGivenError rejects the mix',
         ),
         pytest.raises(PytestGivenError, match='mix'),
@@ -347,12 +344,12 @@ def test_sentence_mixing_parts_and_clauses_raises(guest, search, room):
 
 
 @scenario(
-    t'A {pg["Story"].l} auto-numbers its {pg["Sentence"].l.s} from one',
+    t'A {pg["story"]} auto-numbers its {pg["sentence"].s} from one',
     stories=adopt_pytest_given,
 )
 def test_story_auto_numbers_sentences_from_one(guest, search, room):
     with when(
-        t'a {pg["Story"].l} is built from two {pg["Sentence"].l} rows',
+        t'a {pg["story"]} is built from two {pg["sentence"]} rows',
         pins=adopt_pytest_given['capture'],
     ):
         s = story(
@@ -365,12 +362,12 @@ def test_story_auto_numbers_sentences_from_one(guest, search, room):
 
 
 @scenario(
-    t'A {pg["Story"].l} derives its id from its title',
+    t'A {pg["story"]} derives its id from its title',
 )
 def test_story_derives_id_from_title():
     with given('a human-readable story title'):
         title = 'Book a Room'
-    with when(t'a {pg["Story"].l} is built from it'):
+    with when(t'a {pg["story"]} is built from it'):
         s = story(title, [])
     with then('its id is the slugified title'):
         assert s.id == StoryId('book-a-room')
@@ -402,10 +399,10 @@ def test_story_captures_source_from_call_site(g):
 
 
 @scenario(
-    t'A {pg["Sentence"].l} {pg["Handle"].l} is looked up by name or by number',
+    t'A {pg["sentence"]} {pg["handle"]} is looked up by name or by number',
 )
 def test_story_hands_out_a_sentence_by_name_and_by_number(guest, search, room):
-    with given(t'a {pg["Story"].l} whose second {pg["Sentence"].l} is named'):
+    with given(t'a {pg["story"]} whose second {pg["sentence"]} is named'):
         built = story(
             'Lookup',
             [
@@ -413,24 +410,24 @@ def test_story_hands_out_a_sentence_by_name_and_by_number(guest, search, room):
                 sentence(guest('Alice'), search, room, name='cancel'),
             ],
         )
-    with when(t'the {pg["Sentence"].l} is looked up by its name and by its number'):
+    with when(t'the {pg["sentence"]} is looked up by its name and by its number'):
         by_name = built['cancel']
         by_number = built[2]
-    with then(t'both {pg["Handle"].l.s} name sentence 2 of that {pg["Story"].l}'):
+    with then(t'both {pg["handle"].s} name sentence 2 of that {pg["story"]}'):
         expected = Pin(story_id=built.id, sentence_id=SentenceId(2))
         assert by_name.pin == by_number.pin == expected
 
 
-@scenario(t'Iterating a {pg["Story"].l} yields its {pg["Sentence"].l} handles')
+@scenario(t'Iterating a {pg["story"]} yields its {pg["sentence"]} handles')
 def test_iterating_a_story_yields_its_sentence_handles(guest, search, room):
-    with given(t'a {pg["Story"].l} of two {pg["Sentence"].l.s}'):
+    with given(t'a {pg["story"]} of two {pg["sentence"].s}'):
         built = story(
             'Iterated',
             [sentence(guest, search, room), sentence(guest('Alice'), search, room)],
         )
-    with when(t'the {pg["Story"].l} is iterated'):
+    with when(t'the {pg["story"]} is iterated'):
         handles = list(built)
-    with then(t'it yields each {pg["Sentence"].l} handle in order'):
+    with then(t'it yields each {pg["sentence"]} handle in order'):
         assert handles == [built[1], built[2]]
 
 
@@ -458,10 +455,10 @@ def test_the_registry_lists_declared_stories_in_order(guest, search, room):
 
 
 @scenario(
-    t'Looking up a missing {pg["Sentence"].l} lists the ones the {pg["Story"].l} has',
+    t'Looking up a missing {pg["sentence"]} lists the ones the {pg["story"]} has',
 )
 def test_story_lookup_miss_lists_the_sentences(guest, search, room):
-    with given(t'a {pg["Story"].l} with an unnamed and a named {pg["Sentence"].l}'):
+    with given(t'a {pg["story"]} with an unnamed and a named {pg["sentence"]}'):
         built = story(
             'Lookup Miss',
             [
@@ -525,16 +522,16 @@ def test_story_numbers_sentences_by_position(guest, search, room):
 
 
 @scenario(
-    t'Two {pg["Sentence"].l.s} of one {pg["Story"].l} cannot share a name',
+    t'Two {pg["sentence"].s} of one {pg["story"]} cannot share a name',
     tags=['validation'],
 )
 def test_story_rejects_duplicate_sentence_names(guest, search, room):
-    with given(t'two {pg["Sentence"].l.s} both named "cancel"'):
+    with given(t'two {pg["sentence"].s} both named "cancel"'):
         first = sentence(guest, search, room, name='cancel')
         second = sentence(guest('Alice'), search, room, name='cancel')
     with (
         when_then(
-            t'a {pg["Story"].l} is built from them',
+            t'a {pg["story"]} is built from them',
             'a PytestGivenError names the duplicate and both numbers',
         ),
         pytest.raises(PytestGivenError, match=r"'cancel'.*sentences 1 and 2"),
@@ -543,16 +540,16 @@ def test_story_rejects_duplicate_sentence_names(guest, search, room):
 
 
 @scenario(
-    t'A {pg["Sentence"].l} name must be non-empty and unpadded',
+    t'A {pg["sentence"]} name must be non-empty and unpadded',
     tags=['validation'],
 )
 @pytest.mark.parametrize('name', ['', ' cancel', 'cancel '])
 def test_a_sentence_name_must_be_non_empty_and_unpadded(guest, search, room, name):
-    with given(t'the {pg["Sentence"].l} name {name!r}'):
+    with given(t'the {pg["sentence"]} name {name!r}'):
         sentence_name = name
     with (
         when_then(
-            t'a {pg["Sentence"].l} is built with that name',
+            t'a {pg["sentence"]} is built with that name',
             'a PytestGivenError says what a name must be',
         ),
         pytest.raises(
@@ -567,11 +564,11 @@ def test_a_sentence_name_must_be_non_empty_and_unpadded(guest, search, room, nam
 
 
 @scenario(
-    t'Two {pg["Story"].l.s} with the same id collide',
+    t'Two {pg["story"].s} with the same id collide',
     tags=['validation'],
 )
 def test_story_id_collision_raises_with_both_sites():
-    with given(t'a {pg["Story"].l} already declared under an id'):
+    with given(t'a {pg["story"]} already declared under an id'):
         story('Book a Room', [])
     with (
         when_then(
@@ -627,13 +624,11 @@ def test_clause_accepts_extended_alternation(guest, search, room):
 
 
 @scenario(
-    t'A {pg["Clause"].l} may chain a second verb-object pair',
+    t'A {pg["clause"]} may chain a second verb-object pair',
 )
 def test_clause_allows_second_verb_edge():
     with given(
-        t'an {pg["Actor"].l}, two {pg["Activity"].l} and two '
-        t'{pg["Work Object"].l} '
-        t'handles'
+        t'an {pg["actor"]}, two {pg["activity"]} and two {pg["work object"]} handles'
     ):
         g = Glossary()
         actor = g.actor('System')
@@ -641,11 +636,9 @@ def test_clause_allows_second_verb_edge():
         booking = g.work_object('Booking')
         send = g.activity('sends')
         note = g.work_object('Confirmation')
-    with when(
-        t'they form a five-node {pg["Clause"].l} (actor verb object verb object)'
-    ):
+    with when(t'they form a five-node {pg["clause"]} (actor verb object verb object)'):
         result = clause(actor, confirm, booking, send, note)
-    with then(t'every slot is a {pg["Term ref"].l}, with no bare words'):
+    with then(t'every slot is a {pg["term ref"]}, with no bare words'):
         assert [type(part) for part in result.parts] == [NarrationTermRef] * 5
 
 
@@ -679,12 +672,12 @@ def test_top_level_imports():
 
 
 @scenario(
-    t"A {pg['Markdown glossary'].l}'s declared kind is checked when a "
-    t'{pg["Clause"].l} is built',
+    t"A {pg['markdown glossary']}'s declared kind is checked when a "
+    t'{pg["clause"]} is built',
     tags=['validation'],
 )
 def test_file_glossary_declared_kind_in_wrong_slot_raises(tmp_path):
-    with given(t'a {pg["Markdown glossary"].l} declaring Room a work object'):
+    with given(t'a {pg["markdown glossary"]} declaring Room a work object'):
         glossary_file = tmp_path / 'GLOSSARY.md'
         glossary_file.write_text(
             '| Term | Meaning | Kind |\n'
@@ -696,7 +689,7 @@ def test_file_glossary_declared_kind_in_wrong_slot_raises(tmp_path):
         fg = TableGlossary(glossary_file, kind_column='Kind')
     with (
         when_then(
-            t'Room is placed in the verb {pg["Slot"].l}',
+            t'Room is placed in the verb {pg["slot"]}',
             'a PytestGivenError names the term and its declared kind',
         ),
         pytest.raises(PytestGivenError, match=r"'Room'.*declared a work object"),
@@ -705,13 +698,13 @@ def test_file_glossary_declared_kind_in_wrong_slot_raises(tmp_path):
 
 
 @scenario(
-    t'A {pg["Slot"].l} error names the {pg["Term"].l}, not its repr',
+    t'A {pg["slot"]} error names the {pg["term"]}, not its repr',
     tags=['diagnostics'],
 )
 def test_slot_error_message_stays_compact(guest, room, search):
     with (
         when_then(
-            t'a {pg["Work Object"].l} is placed in the verb slot',
+            t'a {pg["work object"]} is placed in the verb slot',
             'the message names the term without dumping the glossary',
         ),
         pytest.raises(PytestGivenError) as excinfo,
@@ -726,13 +719,13 @@ def test_slot_error_message_stays_compact(guest, room, search):
 
 
 @scenario(
-    t'A non-handle {pg["Clause part"].l} names its type',
+    t'A non-handle {pg["clause part"]} names its type',
     tags=['validation', 'diagnostics'],
 )
 def test_non_handle_part_names_its_type(guest, room):
     with (
         when_then(
-            t'an int is passed where an {pg["Activity"].l} handle belongs',
+            t'an int is passed where an {pg["activity"]} handle belongs',
             'a PytestGivenError names the offending type and the clause',
         ),
         pytest.raises(

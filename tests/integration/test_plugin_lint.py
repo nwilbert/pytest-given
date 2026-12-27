@@ -88,7 +88,7 @@ def _run_observed(pytester, source, *args):
 
 @scenario(t'{pg["Narration lint"]} is off unless it is asked for')
 def test_disabled_by_default_records_no_sources_and_reports_nothing(pytester):
-    with given(t'a suite with one flawed {pg["Step"].l}'):
+    with given(t'a suite with one flawed {pg["step"]}'):
         attach('suite', EMPTY_GIVEN)
     with when('the suite runs without the lint flag'):
         result, steps = _run_observed(pytester, EMPTY_GIVEN)
@@ -110,15 +110,15 @@ def test_an_error_finding_shows_in_the_summary_line(pytester):
 
 
 @scenario(
-    t'An error-{pg["Severity"].l} {pg["Lint finding"].l} fails the run',
+    t'An error-{pg["severity"]} {pg["lint finding"]} fails the run',
     stories=adopt_pytest_given,
 )
 def test_enabled_error_finding_fails_the_run(pytester):
-    with given(t'a suite whose given {pg["Step"].l} has an empty body'):
+    with given(t'a suite whose given {pg["step"]} has an empty body'):
         attach('suite', EMPTY_GIVEN)
     with when('the suite runs with the lint enabled', pins=adopt_pytest_given['flag']):
         result = _run(pytester, EMPTY_GIVEN, '--given-lint')
-    with then(t'the run exits failed, naming the {pg["Lint rule"].l} and the step'):
+    with then(t'the run exits failed, naming the {pg["lint rule"]} and the step'):
         # The test itself passed; the error is pytest-given's own, registered
         # so the summary line cannot read green over a non-zero exit.
         result.assert_outcomes(passed=1, errors=1)
@@ -135,10 +135,10 @@ def test_enabled_error_finding_fails_the_run(pytester):
 
 
 @scenario(
-    t'A {pg["Narration lint"].l} run that finds nothing says so',
+    t'A {pg["narration lint"]} run that finds nothing says so',
 )
 def test_enabled_clean_suite_exits_zero_and_captures_sources(pytester):
-    with given(t'a suite whose {pg["Step"].l.s} are all sound'):
+    with given(t'a suite whose {pg["step"].s} are all sound'):
         attach('suite', CLEAN)
     with when('the suite runs with the lint enabled'):
         result, steps = _run_observed(pytester, CLEAN, '--given-lint')
@@ -147,20 +147,20 @@ def test_enabled_clean_suite_exits_zero_and_captures_sources(pytester):
         assert result.ret == 0
     with then('the summary says the lint ran and found nothing'):
         assert 'pytest-given: narration lint (no findings)' in result.stdout.str()
-    with then(t'every {pg["Step"].l} source is recorded for the AST rules'):
+    with then(t'every {pg["step"]} source is recorded for the AST rules'):
         assert steps
         assert all(step.source is not None for step in steps)
 
 
 @scenario(
-    t'A {pg["Lint rule"].l} downgraded to warn reports without failing the run',
+    t'A {pg["lint rule"]} downgraded to warn reports without failing the run',
     stories=adopt_pytest_given,
 )
 def test_warn_override_prints_but_does_not_fail(pytester):
-    with given(t'a suite whose given {pg["Step"].l} has an empty body'):
+    with given(t'a suite whose given {pg["step"]} has an empty body'):
         attach('suite', EMPTY_GIVEN)
     with when(
-        t'the suite runs with that {pg["Lint rule"].l} set to warn',
+        t'the suite runs with that {pg["lint rule"]} set to warn',
         pins=adopt_pytest_given['flag'],
     ):
         result = _run(
@@ -173,7 +173,7 @@ def test_warn_override_prints_but_does_not_fail(pytester):
     with then('the run still passes'):
         result.assert_outcomes(passed=1)
         assert result.ret == 0
-    with then(t'the {pg["Lint finding"].l} is printed anyway'):
+    with then(t'the {pg["lint finding"]} is printed anyway'):
         # One fnmatch pattern means "some line matches"; the assert says the
         # same thing, and `then-without-check` can see it.
         assert any(
@@ -197,7 +197,7 @@ _IGNORE_SUITES = {'a flawed step': EMPTY_GIVEN, 'a clean step': CLEAN}
 
 
 @scenario(
-    t'An ignore entry suppresses the {pg["Lint finding"].l.s} it matches, and one that '
+    t'An ignore entry suppresses the {pg["lint finding"].s} it matches, and one that '
     t'matches nothing fails the run',
     tags=['validation'],
 )
@@ -224,7 +224,7 @@ def test_an_ignore_entry_suppresses_what_it_matches(pytester, suite, entry, outc
         out = result.stdout.str()
     with then(t'the lint outcome is {outcome}, and only a suppressed run passes'):
         assert (result.ret == 0) == (outcome == 'suppressed')
-    with then(t'an unsuppressed {pg["Lint finding"].l} is reported as an error'):
+    with then(t'an unsuppressed {pg["lint finding"]} is reported as an error'):
         assert ('ERROR' in out and 'empty-step' in out) == (outcome == 'reported')
     with then('an entry that suppressed nothing is reported as stale'):
         assert ('stale-ignore' in out and 'suppressed no finding' in out) == (
@@ -233,11 +233,11 @@ def test_an_ignore_entry_suppresses_what_it_matches(pytester, suite, entry, outc
 
 
 @scenario(
-    t'Either {pg["Narration lint"].l} flag overrides the ini for one run',
+    t'Either {pg["narration lint"]} flag overrides the ini for one run',
     stories=adopt_pytest_given,
 )
 def test_the_flag_overrides_the_ini_in_both_directions(pytester):
-    with given(t'a suite with one flawed {pg["Step"].l}'):
+    with given(t'a suite with one flawed {pg["step"]}'):
         attach('suite', EMPTY_GIVEN)
     with when('the suite runs with the lint enabled by ini but off by flag'):
         off = _run(pytester, EMPTY_GIVEN, '-o', 'given_lint=true', '--no-given-lint')
@@ -504,7 +504,7 @@ def test_removed_phase_check_ini_key_is_unknown(pytester):
     assert 'Unknown config option: given_phase_check' in result.stdout.str()
 
 
-@scenario(t'An error {pg["Lint finding"].l} leaves a more specific exit code alone')
+@scenario(t'An error {pg["lint finding"]} leaves a more specific exit code alone')
 def test_lint_error_does_not_mask_a_more_specific_exit_code(pytester):
     with given('a suite whose lint would fail, under a stale ignore entry'):
         attach('suite', EMPTY_GIVEN)
@@ -515,7 +515,7 @@ def test_lint_error_does_not_mask_a_more_specific_exit_code(pytester):
     with when('the suite runs deselected, so nothing is collected'):
         result = pytester.runpytest_inprocess('-k', 'no-such-test')
     with then(
-        t'the lint still reports the stale entry as an error {pg["Lint finding"].l}'
+        t'the lint still reports the stale entry as an error {pg["lint finding"]}'
     ):
         result.stdout.fnmatch_lines(
             ['*narration lint (1 finding, 1 error)*', '*ERROR*stale-ignore*']
@@ -528,7 +528,7 @@ def test_lint_error_does_not_mask_a_more_specific_exit_code(pytester):
 
 
 @scenario(
-    t'A failure inside the lint keeps the {pg["Report"].l} it was handed',
+    t'A failure inside the lint keeps the {pg["report"]} it was handed',
     tags=['validation'],
 )
 def test_a_lint_failure_is_reported_and_keeps_the_written_report(pytester):

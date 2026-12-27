@@ -145,14 +145,14 @@ def test_definition_filter_renders_an_undefined_term_empty() -> None:
 
 
 @scenario(
-    t'The Glossary tab renders each {pg["Definition ref"].l} as a '
-    t'{pg["Term ref"].l} to the {pg["Term"].l} it names',
+    t'The Glossary tab renders each {pg["definition ref"]} as a '
+    t'{pg["term ref"]} to the {pg["term"]} it names',
     tags=['spec/definition-refs'],
 )
 def test_the_glossary_tab_renders_each_definition_ref_as_a_term_ref() -> None:
     with given(
-        t'a {pg["Glossary"].l} whose Step definition bolds Phase, attachments, '
-        t'Steps itself and a word naming no {pg["Term"].l}'
+        t'a {pg["glossary"]} whose Step definition bolds Phase, attachments, '
+        t'Steps itself and a word naming no {pg["term"]}'
     ):
         glossary, step = _DEFINITION_GLOSSARY, _STEP
     with when('the Glossary tab renders the Step definition'):
@@ -160,7 +160,7 @@ def test_the_glossary_tab_renders_each_definition_ref_as_a_term_ref() -> None:
         rendered = str(make_definition_filter(glossary)(replace(step)))
         attach('definition', rendered)
     with then(
-        t'Phase and attachments are {pg["Term ref"].l.s}, in the words its author '
+        t'Phase and attachments are {pg["term ref"].s}, in the words its author '
         t'wrote, and neither Steps nor the other bold word links anywhere'
     ):
         assert term_refs(rendered) == [
@@ -361,12 +361,12 @@ def test_render_attachments_and_errors(tmp_path: Path) -> None:
 )
 def test_render_parametrized_step_with_structured_narration(tmp_path: Path) -> None:
     with given(
-        t'a {pg["Report"].l} holding a {pg["Parametrized scenario"].l} '
-        t'with a {pg["Parameter table"].l} of the columns euros and expect'
+        t'a {pg["report"]} holding a {pg["parametrized scenario"]} '
+        t'with a {pg["parameter table"]} of the columns euros and expect'
     ):
         report = _report(_parametrized_report())
     with when(
-        t'the {pg["Renderer"].l} renders the HTML page',
+        t'the {pg["renderer"]} renders the HTML page',
         pins=adopt_pytest_given['render'],
     ):
         html_path = tmp_path / 'report.html'
@@ -780,14 +780,14 @@ def test_render_clickable_tag_badges(tmp_path: Path) -> None:
 
 
 @scenario(
-    t'A {pg["Suite"].l} renders as a tree of its own segments, never split',
+    t'A {pg["suite"]} renders as a tree of its own segments, never split',
     tags=['spec/language-neutral-schema'],
 )
 def test_suite_renders_as_tree_without_splitting() -> None:
     """A JavaScript recorder's file segment holds dots, which a pytest module
     name once split on."""
     with given(
-        t'a {pg["Scenario"].l} whose {pg["Suite"].l} names a folder, a file whose '
+        t'a {pg["scenario"]} whose {pg["suite"]} names a folder, a file whose '
         t'name holds dots, and a describe block'
     ):
         report = built_report(
@@ -913,11 +913,11 @@ def test_render_omits_terms_segment_without_a_glossary(tmp_path: Path) -> None:
 
 
 @scenario(
-    t'A {pg["Report"].l} without {pg["Scenario"].l.s} leaves out the '
-    t'Scenarios tab and opens on its {pg["Glossary"].l}',
+    t'A {pg["report"]} without {pg["scenario"].s} leaves out the '
+    t'Scenarios tab and opens on its {pg["glossary"]}',
 )
 def test_a_report_without_scenarios_opens_on_its_glossary() -> None:
-    with given(t'a {pg["Report"].l} with {pg["Term"].l.s} and no {pg["Scenario"].l.s}'):
+    with given(t'a {pg["report"]} with {pg["term"].s} and no {pg["scenario"].s}'):
         report = _report(
             {
                 'glossary': {
@@ -929,7 +929,7 @@ def test_a_report_without_scenarios_opens_on_its_glossary() -> None:
         )
     with when('it is rendered as HTML'):
         content = render_html_string(report, source_link_template=None)
-    with then(t'the {pg["Glossary"].l} is its only view'):
+    with then(t'the {pg["glossary"]} is its only view'):
         assert embedded_app_data(content)['views'] == ['glossary']
 
 
@@ -1366,7 +1366,7 @@ def _placeholder_narration(column_id: str, conversion: str | None) -> Narration:
 
 
 @scenario(
-    t'The {pg["Renderer"].l} treats a {pg["Parameter table"].l} column '
+    t'The {pg["renderer"]} treats a {pg["parameter table"]} column '
     t'narrated with !r or !a as a repr column',
     tags=['parametrization'],
 )
@@ -1387,7 +1387,7 @@ def test_a_column_narrated_with_r_or_a_is_a_repr_column(
             ],
             ['value'],
         )
-    with when(t'the {pg["Renderer"].l} picks the repr columns'):
+    with when(t'the {pg["renderer"]} picks the repr columns'):
         columns = repr_columns(table_scenario)
     with then(t'the column {repr_column:is one of them|is not one of them}'):
         assert (ColumnId('value') in columns) == repr_column

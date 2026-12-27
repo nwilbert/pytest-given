@@ -35,15 +35,15 @@ def test_build_glossary_aggregations_empty_when_no_glossary() -> None:
 
 
 @scenario(
-    t'The {pg["Glossary"].l} view aggregates {pg["Instance"].l.s} '
-    t'and {pg["Activity"].l} forms',
+    t'The {pg["glossary"]} view aggregates {pg["instance"].s} '
+    t'and {pg["activity"]} forms',
 )
 def test_build_glossary_aggregations_collects_instances_and_forms() -> None:
     with given(
-        t'a {pg["Report"].l} whose {pg["Story"].l} and {pg["Scenario"].l} '
+        t'a {pg["report"]} whose {pg["story"]} and {pg["scenario"]} '
         t'reference '
-        t'{pg["Instance"].l.s} of an actor and a work object, and an '
-        t'{pg["Inflection"].l}'
+        t'{pg["instance"].s} of an actor and a work object, and an '
+        t'{pg["inflection"]}'
     ):
         g = booking_glossary()
         a = Sentence(
@@ -82,13 +82,13 @@ def test_build_glossary_aggregations_collects_instances_and_forms() -> None:
         )
         rd = ReportData(metadata=meta(), scenarios=[scn], stories=[story], glossary=g)
         attach('Report data', report_to_dict(rd))
-    with when(t'the {pg["Glossary"].l} aggregations are built'):
+    with when(t'the {pg["glossary"]} aggregations are built'):
         aggs = _crossrefs(rd).aggregations
-    with then(t'the actor and the work object collect their {pg["Instance"].l.s}'):
+    with then(t'the actor and the work object collect their {pg["instance"].s}'):
         assert 'Alice' in aggs[TermId('guest')].other_forms
         assert 'Deluxe Suite' in aggs[TermId('room')].other_forms
     with then(
-        t'the activity collects its {pg["Inflection"].l} but not its canonical form'
+        t'the activity collects its {pg["inflection"]} but not its canonical form'
     ):
         forms = aggs[TermId('search')].other_forms
         assert 'searches for' in forms
@@ -140,12 +140,11 @@ def test_build_glossary_aggregations_walks_nested_steps() -> None:
 
 
 @scenario(
-    t'{pg["Term"].s} referenced by a {pg["Sentence"].l} record the {pg["Story"].l}',
+    t'{pg["Term"].s} referenced by a {pg["sentence"]} record the {pg["story"]}',
 )
 def test_build_glossary_aggregations_records_story_refs_via_sentences() -> None:
     with given(
-        t'a {pg["Story"].l} whose {pg["Sentence"].l} references an actor and an '
-        t'activity'
+        t'a {pg["story"]} whose {pg["sentence"]} references an actor and an activity'
     ):
         g = booking_glossary()
         a = Sentence(
@@ -162,20 +161,20 @@ def test_build_glossary_aggregations_records_story_refs_via_sentences() -> None:
         )
         story = Story(id=StoryId('book'), title='Book', sentences=(a,))
         rd = ReportData(metadata=meta(), stories=[story], glossary=g)
-    with when(t'the {pg["Glossary"].l} aggregations are built'):
+    with when(t'the {pg["glossary"]} aggregations are built'):
         aggs = _crossrefs(rd).aggregations
-    with then(t'the actor and the activity each list that {pg["Story"].l}'):
+    with then(t'the actor and the activity each list that {pg["story"]}'):
         assert aggs[TermId('guest')].stories == [StoryId('book')]
         assert aggs[TermId('search')].stories == [StoryId('book')]
 
 
 @scenario(
-    t'A {pg["Story"].l} referencing a {pg["Term"].l} twice lists it once',
+    t'A {pg["story"]} referencing a {pg["term"]} twice lists it once',
 )
 def test_repeated_references_within_one_story_are_recorded_once() -> None:
     with given(
-        t'a {pg["Story"].l} whose two {pg["Sentence"].l.s} repeat the '
-        t'same {pg["Term"].l} and the same {pg["Inflection"].l}'
+        t'a {pg["story"]} whose two {pg["sentence"].s} repeat the '
+        t'same {pg["term"]} and the same {pg["inflection"]}'
     ):
         g = booking_glossary()
         parts = (
@@ -192,9 +191,9 @@ def test_repeated_references_within_one_story_are_recorded_once() -> None:
             ),
         )
         rd = ReportData(metadata=meta(), stories=[story], glossary=g)
-    with when(t'the {pg["Glossary"].l} aggregations are built'):
+    with when(t'the {pg["glossary"]} aggregations are built'):
         aggs = _crossrefs(rd).aggregations
-    with then(t'the {pg["Story"].l} and the {pg["Inflection"].l} appear once each'):
+    with then(t'the {pg["story"]} and the {pg["inflection"]} appear once each'):
         assert aggs[TermId('guest')].stories == [StoryId('book')]
         assert aggs[TermId('search')].other_forms == ['searches for']
 
@@ -226,13 +225,13 @@ def test_build_glossary_aggregations_activity_in_step_not_collected_as_instance(
 
 @scenario(
     t'A canonical reference to an actor or work object is not an '
-    t'{pg["Instance"].l}, whatever its case',
+    t'{pg["instance"]}, whatever its case',
 )
 def test_build_glossary_aggregations_canonical_ref_is_not_an_instance() -> None:
     with given(
-        t'a {pg["Story"].l} sentence referencing an actor and a work object by '
+        t'a {pg["story"]} sentence referencing an actor and a work object by '
         t'canonical name, '
-        t'and a {pg["Step"].l} referencing one in lowercase'
+        t'and a {pg["step"]} referencing one in lowercase'
     ):
         g = booking_glossary()
         a = Sentence(
@@ -265,21 +264,21 @@ def test_build_glossary_aggregations_canonical_ref_is_not_an_instance() -> None:
             story_ids=(StoryId('book'),),
         )
         rd = ReportData(metadata=meta(), scenarios=[scn], stories=[story], glossary=g)
-    with when(t'the {pg["Glossary"].l} aggregations are built'):
+    with when(t'the {pg["glossary"]} aggregations are built'):
         aggs = _crossrefs(rd).aggregations
-    with then(t'neither the actor nor the work object records an {pg["Instance"].l}'):
+    with then(t'neither the actor nor the work object records an {pg["instance"]}'):
         assert aggs[TermId('guest')].other_forms == []
         assert aggs[TermId('room')].other_forms == []
 
 
 @scenario(
-    t'An {pg["S-form"]} reference is the {pg["Term"].l} itself, '
-    t'not an {pg["Instance"].l} or an {pg["Inflection"].l}',
+    t'An {pg["S-form"]} reference is the {pg["term"]} itself, '
+    t'not an {pg["instance"]} or an {pg["inflection"]}',
 )
 def test_build_glossary_aggregations_s_form_ref_is_the_term_itself() -> None:
     with given(
-        t'a {pg["Story"].l} {pg["Sentence"].l} referencing a work object and an '
-        t'activity by their {pg["S-form"].l.s}, each lowercase and capitalized'
+        t'a {pg["story"]} {pg["sentence"]} referencing a work object and an '
+        t'activity by their {pg["s-form"].s}, each lowercase and capitalized'
     ):
         clause = Clause(
             parts=(
@@ -295,11 +294,11 @@ def test_build_glossary_aggregations_s_form_ref_is_the_term_itself() -> None:
             sentences=(Sentence(id=SentenceId(1), clauses=(clause,)),),
         )
         rd = ReportData(metadata=meta(), stories=[story], glossary=booking_glossary())
-    with when(t'the {pg["Glossary"].l} aggregations are built'):
+    with when(t'the {pg["glossary"]} aggregations are built'):
         aggs = _crossrefs(rd).aggregations
     with then(
-        t'the work object records no {pg["Instance"].l} '
-        t'and the activity no {pg["Inflection"].l}'
+        t'the work object records no {pg["instance"]} '
+        t'and the activity no {pg["inflection"]}'
     ):
         assert aggs[TermId('room')].other_forms == []
         assert aggs[TermId('search')].other_forms == []
@@ -359,14 +358,13 @@ def test_build_glossary_aggregations_skips_unknown_term_ref_in_sentence() -> Non
 
 
 @scenario(
-    t'An {pg["Uncategorized"].l} {pg["Term"].l} records only its {pg["Story"].l} ref',
+    t'An {pg["uncategorized"]} {pg["term"]} records only its {pg["story"]} ref',
 )
 def test_build_glossary_aggregations_uncategorized_term_records_only_story_ref() -> (
     None
 ):
     with given(
-        t'an {pg["Uncategorized"].l} {pg["Term"].l} referenced by a '
-        t'{pg["Story"].l} sentence'
+        t'an {pg["uncategorized"]} {pg["term"]} referenced by a {pg["story"]} sentence'
     ):
         g = booking_glossary()
         g.register(GlossaryTerm(id=TermId('widget'), kind=None, canonical='Widget'))
@@ -379,11 +377,11 @@ def test_build_glossary_aggregations_uncategorized_term_records_only_story_ref()
         )
         story = Story(id=StoryId('book'), title='Book', sentences=(a,))
         rd = ReportData(metadata=meta(), stories=[story], glossary=g)
-    with when(t'the {pg["Glossary"].l} aggregations are built'):
+    with when(t'the {pg["glossary"]} aggregations are built'):
         aggs = _crossrefs(rd).aggregations
     with then(
-        t'the {pg["Term"].l} lists the {pg["Story"].l} but no {pg["Instance"].l} '
-        t'and no {pg["Inflection"].l}'
+        t'the {pg["term"]} lists the {pg["story"]} but no {pg["instance"]} '
+        t'and no {pg["inflection"]}'
     ):
         assert TermId('widget') in aggs, (
             'uncategorized term should still appear in aggregations'
@@ -430,12 +428,11 @@ def test_build_term_scenario_index_maps_terms_to_scenarios() -> None:
 
 
 @scenario(
-    t'The {pg["Term"].l} index maps each {pg["Term"].l} to its '
-    t'{pg["Scenario"].l.s} once',
+    t'The {pg["term"]} index maps each {pg["term"]} to its {pg["scenario"].s} once',
 )
 def test_build_term_scenario_index_dedups_and_includes_scenario_narration() -> None:
     with given(
-        t'a {pg["Scenario"].l} referencing one {pg["Term"].l} in two steps '
+        t'a {pg["scenario"]} referencing one {pg["term"]} in two steps '
         t'and another in its name'
     ):
         g = booking_glossary()
@@ -465,6 +462,6 @@ def test_build_term_scenario_index_dedups_and_includes_scenario_narration() -> N
         rd = ReportData(metadata=meta(), scenarios=[scn], glossary=g)
     with when('the term-scenario index is built'):
         index = _crossrefs(rd).term_scenarios
-    with then(t'each {pg["Term"].l} maps to the scenario exactly once'):
+    with then(t'each {pg["term"]} maps to the scenario exactly once'):
         assert index[TermId('guest')] == [NodeId('test::a')]  # dedup across steps
         assert index[TermId('room')] == [NodeId('test::a')]  # narration counts

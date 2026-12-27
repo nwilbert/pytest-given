@@ -518,13 +518,13 @@ def test_report_from_dict_rejects_an_out_of_range_literal(mutate, expected) -> N
 
 
 @scenario(
-    t'A {pg["Report"].l} value of the wrong JSON type is refused, not coerced',
+    t'A {pg["report"]} value of the wrong JSON type is refused, not coerced',
     tags=['spec/report-schema-validation'],
 )
 def test_a_value_of_the_wrong_json_type_is_refused_not_coerced():
     with given(
-        t'a {pg["Report"].l} dict whose duration is the string "5" and whose '
-        t'{pg["Case"].l} says it has a custom ID with the string "false"'
+        t'a {pg["report"]} dict whose duration is the string "5" and whose '
+        t'{pg["case"]} says it has a custom ID with the string "false"'
     ):
         payload = report_to_dict(every_field_populated())
         payload['scenarios'][0]['duration_ms'] = '5'
@@ -972,12 +972,12 @@ def test_glossary_term_section_and_avoid_round_trip() -> None:
 
 
 @scenario(
-    t'A malformed {pg["Report"].l} is refused with the path and reason of each problem',
+    t'A malformed {pg["report"]} is refused with the path and reason of each problem',
     tags=['spec/report-schema-validation'],
 )
 def test_a_malformed_report_lists_the_path_and_reason_of_each_problem():
     with given(
-        t'a {pg["Report"].l} dict with an unknown scenario status and a misspelled key'
+        t'a {pg["report"]} dict with an unknown scenario status and a misspelled key'
     ):
         payload = report_to_dict(every_field_populated())
         payload['scenarios'][0]['status'] = 'errored'

@@ -18,14 +18,14 @@ from tests.ubiquitous_language import adopt_pytest_given, pg
 
 
 @scenario(
-    t'A {pg["Scenario"].l} reaches the {pg["Report"].l} with its {pg["Tag"].l.s} '
-    t'and {pg["Term ref"].l.s}',
+    t'A {pg["scenario"]} reaches the {pg["report"]} with its {pg["tag"].s} '
+    t'and {pg["term ref"].s}',
     stories=adopt_pytest_given,
 )
 def test_a_scenario_reaches_the_report_with_its_tags_and_term_refs(pytester, tmp_path):
     with given(
-        t'a {pg["Scenario"].l} with a {pg["Tag"].l}, whose {pg["Step"].l} names a '
-        t'{pg["Glossary"].l} term'
+        t'a {pg["scenario"]} with a {pg["tag"]}, whose {pg["step"]} names a '
+        t'{pg["glossary"]} term'
     ):
         suite = """
             from pytest_given import Glossary, scenario, given, when, then
@@ -50,24 +50,24 @@ def test_a_scenario_reaches_the_report_with_its_tags_and_term_refs(pytester, tmp
     with then('the test passes'):
         result.assert_outcomes(passed=1)
     with then(
-        t'the {pg["Scenario"].l} carries its title, its {pg["Tag"].l} and its '
-        t'three {pg["Step"].l.s}'
+        t'the {pg["scenario"]} carries its title, its {pg["tag"]} and its '
+        t'three {pg["step"].s}'
     ):
         s = json.loads(json_path.read_text(encoding='utf-8'))['scenarios'][0]
         assert s['narration']['text'] == 'Check in'
         assert s['tags'] == ['smoke']
         assert [step['phase'] for step in s['steps']] == ['given', 'when', 'then']
-    with then(t'the given {pg["Step"].l} holds a {pg["Term ref"].l} to the term'):
+    with then(t'the given {pg["step"]} holds a {pg["term ref"]} to the term'):
         parts = s['steps'][0]['narration']['parts']
         assert [part['term_id'] for part in parts if 'term_id' in part] == ['guest']
 
 
 @scenario(
-    t'A JSON {pg["Report"].l} records its kind and the schema version of its shape',
+    t'A JSON {pg["report"]} records its kind and the schema version of its shape',
     tags=['delta', 'spec/delta-report'],
 )
 def test_the_json_report_records_its_kind_and_schema_version(pytester, tmp_path):
-    with given(t'a suite with one {pg["Scenario"].l}'):
+    with given(t'a suite with one {pg["scenario"]}'):
         pytester.makepyfile(
             """
             from pytest_given import scenario, when
@@ -82,7 +82,7 @@ def test_the_json_report_records_its_kind_and_schema_version(pytester, tmp_path)
     with when('the suite runs with --given-json'):
         result = pytester.runpytest(f'--given-json={json_path}')
     with then(
-        t"the {pg['Report'].l}'s `metadata.kind` is `report` and its "
+        t"the {pg['report']}'s `metadata.kind` is `report` and its "
         t"`metadata.schema_version` is this pytest-given's `REPORT_SCHEMA_VERSION`"
     ):
         result.assert_outcomes(passed=1)
@@ -233,7 +233,7 @@ def test_chained_failure_keeps_the_frames_of_its_own_error(pytester, tmp_path):
     """`getrepr` chains by default: a `raise … from …` renders the cause's
     block first. The error's frames must be its own, not its cause's — the
     Markdown's failure location reads them."""
-    with given(t'a {pg["Scenario"].l} failing through a cause'):
+    with given(t'a {pg["scenario"]} failing through a cause'):
         pytester.makepyfile(_CHAINED_FAILURE)
         json_path = tmp_path / 'report.json'
     with when('the suite fails and the report is written'):
@@ -301,7 +301,7 @@ _AUTHORING_MISTAKES = """
 
 
 @scenario(
-    t"A {pg['Scenario'].l} failing on a pytest-given refusal points pytest's "
+    t"A {pg['scenario']} failing on a pytest-given refusal points pytest's "
     t'one-line traceback at the test, not at pytest-given',
     tags=['validation'],
 )
@@ -340,7 +340,7 @@ _CLASS_ABOVE_FUNCTION = """
 
 
 @scenario(
-    t'The {pg["Report"].l} lists {pg["Scenario"].l}s by file, then by line, '
+    t'The {pg["report"]} lists {pg["scenario"]}s by file, then by line, '
     t'whatever order pytest ran them in',
     tags=['spec/xdist-reports'],
 )
@@ -431,7 +431,7 @@ def test_an_item_a_plugin_adds_after_collection_sorts_last_among_ties(
     ]
 
 
-@scenario(t'A test without `@scenario` stays out of the {pg["Report"].l}')
+@scenario(t'A test without `@scenario` stays out of the {pg["report"]}')
 def test_unannotated_test_not_in_report(pytester, tmp_path):
     with given('a suite whose only test is undecorated'):
         pytester.makepyfile(
@@ -445,7 +445,7 @@ def test_unannotated_test_not_in_report(pytester, tmp_path):
         result = pytester.runpytest(f'--given-json={json_path}')
     with then('the test itself passes'):
         result.assert_outcomes(passed=1)
-    with then(t'the {pg["Report"].l} holds no {pg["Scenario"].l}'):
+    with then(t'the {pg["report"]} holds no {pg["scenario"]}'):
         data = json.loads(json_path.read_text(encoding='utf-8'))
         assert len(data['scenarios']) == 0
 
@@ -502,12 +502,11 @@ def test_attach_outside_a_step_fails_the_test(pytester, tmp_path):
 
 
 @scenario(
-    t'A {pg["Step fixture"].l} is {pg["Graft"]("grafted")} in as a given '
-    t'{pg["Step"].l}',
+    t'A {pg["step fixture"]} is {pg["Graft"]("grafted")} in as a given {pg["step"]}',
     stories=adopt_pytest_given,
 )
 def test_step_fixture_appears_as_given_step(pytester, tmp_path):
-    with given(t'a {pg["Scenario"].l} consuming a {pg["Step fixture"].l}'):
+    with given(t'a {pg["scenario"]} consuming a {pg["step fixture"]}'):
         suite = """
             import pytest
             from pytest_given import scenario, given, then
@@ -529,7 +528,7 @@ def test_step_fixture_appears_as_given_step(pytester, tmp_path):
         result = pytester.runpytest(f'--given-json={json_path}')
     with then('the test passes'):
         result.assert_outcomes(passed=1)
-    with then(t'the {pg["Step"].l} from the fixture leads the recorded steps'):
+    with then(t'the {pg["step"]} from the fixture leads the recorded steps'):
         data = json.loads(json_path.read_text(encoding='utf-8'))
         steps = data['scenarios'][0]['steps']
         assert steps[0]['phase'] == 'given'
@@ -537,12 +536,10 @@ def test_step_fixture_appears_as_given_step(pytester, tmp_path):
 
 
 @scenario(
-    t'A {pg["Scenario"].l} is timed from past its {pg["Step fixture"].l} setup',
+    t'A {pg["scenario"]} is timed from past its {pg["step fixture"]} setup',
 )
 def test_a_scenario_is_timed_from_past_its_step_fixture_setup(pytester, tmp_path):
-    with given(
-        t'a {pg["Scenario"].l} whose {pg["Step fixture"].l} takes half a second'
-    ):
+    with given(t'a {pg["scenario"]} whose {pg["step fixture"]} takes half a second'):
         suite = """
             import time
             import pytest
@@ -575,13 +572,13 @@ def test_a_scenario_is_timed_from_past_its_step_fixture_setup(pytester, tmp_path
 
 
 @scenario(
-    t'The {pg["Case"].l.s} of a {pg["Parametrized scenario"].l} become one '
-    t'{pg["Scenario"].l} with a {pg["Parameter table"].l}',
+    t'The {pg["case"].s} of a {pg["parametrized scenario"]} become one '
+    t'{pg["scenario"]} with a {pg["parameter table"]}',
     tags=['parametrization'],
     stories=adopt_pytest_given,
 )
 def test_parametrized_test_as_table(pytester, tmp_path):
-    with given(t'a {pg["Parametrized scenario"].l} over two {pg["Case"].l.s}'):
+    with given(t'a {pg["parametrized scenario"]} over two {pg["case"].s}'):
         suite = """
             import pytest
             from pytest_given import scenario, given, when, then
@@ -601,18 +598,18 @@ def test_parametrized_test_as_table(pytester, tmp_path):
         result = pytester.runpytest(f'--given-json={json_path}')
     with then('both cases pass'):
         result.assert_outcomes(passed=2)
-    with then(t'the two runs collapse into one {pg["Scenario"].l}'):
+    with then(t'the two runs collapse into one {pg["scenario"]}'):
         data = json.loads(json_path.read_text(encoding='utf-8'))
         assert len(data['scenarios']) == 1
         s = data['scenarios'][0]
         assert s['narration']['text'] == 'Param test'
-    with then(t'the {pg["Parameter table"].l} holds a param column per argument'):
+    with then(t'the {pg["parameter table"]} holds a param column per argument'):
         assert s['parameters'] is not None
         columns = s['parameters']['columns']
         assert [c['name'] for c in columns] == ['a', 'b', 'expected']
         assert all(c['kind'] == 'param' for c in columns)
         assert all(c['id'] == c['name'] for c in columns)
-    with then(t"it holds one row per {pg['Case'].l}, with that row's values"):
+    with then(t"it holds one row per {pg['case']}, with that row's values"):
         assert len(s['parameters']['cases']) == 2
         assert s['parameters']['cases'][0]['values'] == ['1', '2', '3']
         assert s['parameters']['cases'][0]['status'] == 'passed'
@@ -625,7 +622,7 @@ def test_parametrized_test_as_table(pytester, tmp_path):
 
 
 @scenario(
-    t'A {pg["Parameter table"].l} names its rows by their {pg["Case ID"].l.s} '
+    t'A {pg["parameter table"]} names its rows by their {pg["case ID"].s} '
     t'when any is custom',
     tags=['parametrization', 'spec/parameter-table-case-ids'],
 )
@@ -640,7 +637,7 @@ def test_a_parameter_table_names_its_rows_by_their_case_ids(
     pytester, tmp_path, first_case, id_column
 ):
     with given(
-        t'a {pg["Parametrized scenario"].l} whose first {pg["Case"].l} is written '
+        t'a {pg["parametrized scenario"]} whose first {pg["case"]} is written '
         t'{first_case}, the other left to pytest'
     ):
         suite = f"""
@@ -660,11 +657,11 @@ def test_a_parameter_table_names_its_rows_by_their_case_ids(
         md = md_path.read_text(encoding='utf-8')
     with then('both cases pass'):
         result.assert_outcomes(passed=2)
-    with then(t'the {pg["Parameter table"].l} case ID column is {id_column}'):
+    with then(t'the {pg["parameter table"]} case ID column is {id_column}'):
         header = next(line for line in md.splitlines() if 'start | clashes' in line)
         assert header.startswith('| case ID |') == (id_column == 'shown')
     with then(
-        t'a shown column puts the custom {pg["Case ID"].l} beside the generated one'
+        t'a shown column puts the custom {pg["case ID"]} beside the generated one'
     ):
         assert id_column == 'omitted' or (
             '| touching-edges | 20 | false |' in md and '| 19-True | 19 | true |' in md
@@ -773,8 +770,7 @@ def test_a_mutated_parametrize_value_is_captured_as_it_was_at_setup(pytester, tm
 
 
 @scenario(
-    t'A refusal on a run that writes no {pg["Report"].l} does not claim one was '
-    t'skipped',
+    t'A refusal on a run that writes no {pg["report"]} does not claim one was skipped',
     tags=['validation'],
 )
 def test_a_grouping_error_without_sinks_does_not_say_report_not_written(pytester):
@@ -802,7 +798,7 @@ def test_a_grouping_error_without_sinks_does_not_say_report_not_written(pytester
 
 
 @scenario(
-    t"A refused run discards the previous run's {pg['Report'].l}",
+    t"A refused run discards the previous run's {pg['report']}",
     tags=['validation'],
 )
 def test_a_grouping_error_discards_the_previous_report(pytester, tmp_path):
@@ -823,7 +819,7 @@ def test_a_grouping_error_discards_the_previous_report(pytester, tmp_path):
             """
         pytester.makepyfile(suite)
         attach('suite', textwrap.dedent(suite).strip())
-    with given(t'a {pg["Report"].l} on disk from a previous run'):
+    with given(t'a {pg["report"]} on disk from a previous run'):
         json_path = tmp_path / 'report.json'
         html_path = tmp_path / 'report.html'
         json_path.write_text('{"stale": true}')
@@ -841,13 +837,13 @@ def test_a_grouping_error_discards_the_previous_report(pytester, tmp_path):
 
 
 @scenario(
-    t'A pytest-given refusal fails the run and writes no {pg["Report"].l}, also '
+    t'A pytest-given refusal fails the run and writes no {pg["report"]}, also '
     t'where pytest counts the test as an expected failure',
     tags=['validation'],
 )
 def test_a_refusal_under_xfail_fails_the_run_and_writes_no_report(pytester, tmp_path):
     with given(
-        t'a {pg["Scenario"].l} marked xfail that attaches outside every {pg["Step"].l}'
+        t'a {pg["scenario"]} marked xfail that attaches outside every {pg["step"]}'
     ):
         suite = """
             import pytest
@@ -867,7 +863,7 @@ def test_a_refusal_under_xfail_fails_the_run_and_writes_no_report(pytester, tmp_
         result.assert_outcomes(xfailed=1, errors=1)
         assert result.ret == pytest.ExitCode.TESTS_FAILED
     with then(
-        t'no {pg["Report"].l} is written, and the summary names the test and '
+        t'no {pg["report"]} is written, and the summary names the test and '
         t'what pytest-given refused'
     ):
         assert not json_path.exists()
@@ -956,7 +952,7 @@ def test_two_test_files_sharing_a_basename_render_fine(pytester, tmp_path):
 
 
 @scenario(
-    t'A {pg["Source link"].l} value that cannot work stops the run before it collects',
+    t'A {pg["source link"]} value that cannot work stops the run before it collects',
     tags=['validation'],
 )
 @pytest.mark.parametrize(
@@ -998,7 +994,7 @@ def test_a_source_link_that_cannot_work_fails_before_the_suite_runs(
 
 
 @scenario(
-    t'An unknown {pg["Source link"].l} preset in an ini reports the ini name',
+    t'An unknown {pg["source link"]} preset in an ini reports the ini name',
     tags=['validation'],
 )
 def test_an_unknown_source_link_preset_in_an_ini_names_the_ini(pytester):
@@ -1034,7 +1030,7 @@ def test_a_bad_source_link_template_fails_before_the_tests_run(pytester, templat
 
 
 @scenario(
-    t'A {pg["Report"].l} that fails to render leaves no report behind, not even '
+    t'A {pg["report"]} that fails to render leaves no report behind, not even '
     t'the previous one',
     tags=['validation'],
 )
@@ -1046,7 +1042,7 @@ def test_a_render_failure_leaves_no_half_replaced_report(
     Otherwise the JSON lands, the HTML render raises, and the pair on disk
     describes two different runs with nothing saying so.
     """
-    with given(t'a suite with one {pg["Scenario"].l}'):
+    with given(t'a suite with one {pg["scenario"]}'):
         pytester.makepyfile(
             """
             from pytest_given import scenario, then
@@ -1057,12 +1053,12 @@ def test_a_render_failure_leaves_no_half_replaced_report(
                     assert True
             """
         )
-    with given(t'a {pg["Report"].l} pair on disk from a previous run'):
+    with given(t'a {pg["report"]} pair on disk from a previous run'):
         json_path = tmp_path / 'report.json'
         html_path = tmp_path / 'report.html'
         json_path.write_text('{"stale": true}')
         html_path.write_text('<html>stale</html>')
-    with when(t'the run trips a {pg["Renderer"].l} failure'):
+    with when(t'the run trips a {pg["renderer"]} failure'):
         # `{sha}` passes validation at configure time and fails only when the
         # renderer finds no commit to fill in — the last point a sink can raise.
         monkeypatch.setattr(session, 'detect_commit_sha', lambda: None)
@@ -1220,8 +1216,7 @@ def test_full_html_report_generation(pytester, tmp_path):
 
 
 @scenario(
-    t'A fixture failing in setup or teardown records an error on its '
-    t'{pg["Scenario"].l}',
+    t'A fixture failing in setup or teardown records an error on its {pg["scenario"]}',
     tags=['spec/language-neutral-schema'],
 )
 @pytest.mark.parametrize(('phase', 'passed'), [('setup', 0), ('teardown', 1)])
@@ -1229,7 +1224,7 @@ def test_a_failing_fixture_records_an_error(pytester, tmp_path, phase, passed):
     """A setup error leaves no call phase to finish the scenario, and a teardown
     error arrives after `finish_scenario` cleared it: each needs its own path,
     or the scenario is dropped or stays `passed`."""
-    with given(t'a {pg["Scenario"].l} whose fixture raises in {phase}'):
+    with given(t'a {pg["scenario"]} whose fixture raises in {phase}'):
         fixture_body = ['yield 1', 'raise RuntimeError("fixture boom")']
         if phase == 'setup':
             fixture_body.reverse()
@@ -1257,7 +1252,7 @@ def test_a_failing_fixture_records_an_error(pytester, tmp_path, phase, passed):
     with then(t'pytest counts {passed} passed and one error'):
         result.assert_outcomes(passed=passed, errors=1)
     with then(
-        t'the {pg["Report"].l} holds the {pg["Scenario"].l}, marked an error with '
+        t'the {pg["report"]} holds the {pg["scenario"]}, marked an error with '
         t"the fixture's error"
     ):
         data = json.loads(json_path.read_text(encoding='utf-8'))
@@ -1363,13 +1358,13 @@ _LATE_TEARDOWN_CALLS = {
 
 
 @scenario(
-    t'A {pg["Step fixture"].l} refuses {pg["Step"].l.s} and '
-    t'{pg["Attachment"].l.s} in its teardown',
+    t'A {pg["step fixture"]} refuses {pg["step"].s} and '
+    t'{pg["attachment"].s} in its teardown',
     tags=['validation'],
 )
 @pytest.mark.parametrize('late', list(_LATE_TEARDOWN_CALLS))
 def test_step_fixture_teardown_refuses_steps_and_attachments(pytester, late):
-    with given(t'a {pg["Step fixture"].l} that adds a {late} after its yield'):
+    with given(t'a {pg["step fixture"]} that adds a {late} after its yield'):
         suite = f"""
             import pytest
             from pytest_given import scenario, given, then, attach
@@ -1999,11 +1994,11 @@ def test_parametrized_all_cases_skipped_groups_as_skipped(pytester, tmp_path):
 
 
 @scenario(
-    t'A {pg["Scenario"].l} that fails as expected keeps its steps, error '
+    t'A {pg["scenario"]} that fails as expected keeps its steps, error '
     t'and reason under its own status',
 )
 def test_marked_expected_failure_is_xfailed(pytester, tmp_path):
-    with given(t'a {pg["Scenario"].l} marked xfail whose body fails'):
+    with given(t'a {pg["scenario"]} marked xfail whose body fails'):
         suite = """
             import pytest
             from pytest_given import scenario, given, then
@@ -2024,7 +2019,7 @@ def test_marked_expected_failure_is_xfailed(pytester, tmp_path):
     with then('pytest counts the test xfailed'):
         result.assert_outcomes(xfailed=1)
     with then(
-        t'the {pg["Report"].l} marks the {pg["Scenario"].l} xfailed with '
+        t'the {pg["report"]} marks the {pg["scenario"]} xfailed with '
         t'its reason, its steps and the error that broke it'
     ):
         s = json.loads(json_path.read_text(encoding='utf-8'))['scenarios'][0]
@@ -2405,11 +2400,9 @@ def test_parametrized_group_with_one_xfailed_row_is_xfailed(pytester, tmp_path):
 # --- Reruns ---
 
 
-@scenario(t'A rerun {pg["Scenario"].l} is reported as its last attempt ran')
+@scenario(t'A rerun {pg["scenario"]} is reported as its last attempt ran')
 def test_a_rerun_scenario_is_reported_as_its_last_attempt(pytester, tmp_path):
-    with given(
-        t'a {pg["Scenario"].l} that fails its first attempt and passes the next'
-    ):
+    with given(t'a {pg["scenario"]} that fails its first attempt and passes the next'):
         suite = """
             from pytest_given import scenario, given, then
 
@@ -2431,7 +2424,7 @@ def test_a_rerun_scenario_is_reported_as_its_last_attempt(pytester, tmp_path):
     with then('pytest counts one rerun and one pass'):
         assert result.parseoutcomes() == {'passed': 1, 'rerun': 1}
     with then(
-        t'the {pg["Report"].l} shows the {pg["Scenario"].l} passed, with the steps '
+        t'the {pg["report"]} shows the {pg["scenario"]} passed, with the steps '
         t'of its second attempt'
     ):
         [s] = json.loads(json_path.read_text(encoding='utf-8'))['scenarios']
@@ -2696,16 +2689,16 @@ def test_glossary_term_source_captured_in_json(pytester, tmp_path):
 
 
 @scenario(
-    t'The {pg["Report"].l} stores a definition as written, each '
-    t'{pg["Definition ref"].l} a {pg["Term ref"].l} part',
+    t'The {pg["report"]} stores a definition as written, each '
+    t'{pg["definition ref"]} a {pg["term ref"]} part',
     tags=['spec/definition-refs'],
 )
 def test_the_report_stores_a_definition_as_written_with_its_refs_as_parts(
     pytester, tmp_path
 ):
     with given(
-        t'a {pg["Glossary"].l} declared in code whose Guest definition bolds Room, '
-        t'a {pg["Term"].l} declared after it'
+        t'a {pg["glossary"]} declared in code whose Guest definition bolds Room, '
+        t'a {pg["term"]} declared after it'
     ):
         conftest = """
             from pytest_given import Glossary
@@ -2738,7 +2731,7 @@ def test_the_report_stores_a_definition_as_written_with_its_refs_as_parts(
     with then("the definition's text is as written, bold included"):
         assert guest['definition']['text'] == 'Books a **Room** for a stay.'
     with then(
-        t'its parts hold the {pg["Definition ref"].l} as a {pg["Term ref"].l} to Room'
+        t'its parts hold the {pg["definition ref"]} as a {pg["term ref"]} to Room'
     ):
         assert guest['definition']['parts'] == [
             {'value': 'Books a '},
@@ -2832,7 +2825,7 @@ def test_given_source_link_cli_flag_emits_anchor(pytester, tmp_path):
 
 
 @scenario(
-    t'An editor {pg["Source link"].l} opens the file under the rootdir, '
+    t'An editor {pg["source link"]} opens the file under the rootdir, '
     t'wherever pytest runs from'
 )
 def test_editor_source_link_resolves_against_the_rootdir(
@@ -3000,13 +2993,13 @@ def test_scenario_story_ids_and_pins_appear_in_report(pytester):
 
 
 @scenario(
-    t'A {pg["Scenario"].l} is matched against each of its {pg["Story"].l.s}',
+    t'A {pg["scenario"]} is matched against each of its {pg["story"].s}',
     stories=adopt_pytest_given,
 )
 def test_scenario_matched_against_two_stories(pytester, tmp_path):
     with given(
-        t'a {pg["Scenario"].l} binding two {pg["Story"].l.s} whose '
-        t'{pg["Sentence"].l} its {pg["Narration"].l} fits'
+        t'a {pg["scenario"]} binding two {pg["story"].s} whose '
+        t'{pg["sentence"]} its {pg["narration"]} fits'
     ):
         suite = """
             from pytest_given import Glossary, scenario, sentence, story, when
@@ -3031,8 +3024,8 @@ def test_scenario_matched_against_two_stories(pytester, tmp_path):
     with then('the test passes'):
         result.assert_outcomes(passed=1)
     with then(
-        t'the {pg["Scenario"].l} binds both '
-        t'{pg["Story"].l.s} and covers the {pg["Sentence"].l} of each'
+        t'the {pg["scenario"]} binds both '
+        t'{pg["story"].s} and covers the {pg["sentence"]} of each'
     ):
         data = json.loads(json_path.read_text(encoding='utf-8'))
         scenario_id = data['scenarios'][0]['id']
@@ -3072,14 +3065,14 @@ def test_scenario_pin_missing_from_its_story_raises_at_import(pytester):
 
 
 @scenario(
-    t'A declared {pg["Story"].l} appears in the report even when no '
-    t'{pg["Scenario"].l} covers it',
+    t'A declared {pg["story"]} appears in the report even when no '
+    t'{pg["scenario"]} covers it',
     stories=adopt_pytest_given,
 )
 def test_a_declared_story_no_scenario_covers_appears(pytester, tmp_path):
     with given(
-        t'a suite declaring a {pg["Story"].l} that no {pg["Scenario"].l} '
-        t'names or {pg["Pin"].l.s}'
+        t'a suite declaring a {pg["story"]} that no {pg["scenario"]} '
+        t'names or {pg["pin"].s}'
     ):
         suite = """
             from pytest_given import Glossary, given, scenario, sentence, story
@@ -3101,8 +3094,7 @@ def test_a_declared_story_no_scenario_covers_appears(pytester, tmp_path):
     with when('the suite runs with --given-json', pins=adopt_pytest_given['match']):
         pytester.runpytest(f'--given-json={json_path}')
     with then(
-        t'the report lists the {pg["Story"].l}, its {pg["Sentence"].l} covered '
-        t'by nothing'
+        t'the report lists the {pg["story"]}, its {pg["sentence"]} covered by nothing'
     ):
         data = json.loads(json_path.read_text(encoding='utf-8'))
         assert [one['title'] for one in data['stories']] == ['Unread']
@@ -3110,13 +3102,13 @@ def test_a_declared_story_no_scenario_covers_appears(pytester, tmp_path):
 
 
 @scenario(
-    t'A pinned {pg["Scenario"].l} still counts its {pg["Step"].l} {pg["Pin"].l.s}',
+    t'A pinned {pg["scenario"]} still counts its {pg["step"]} {pg["pin"].s}',
     stories=adopt_pytest_given,
 )
 def test_a_pinned_scenario_still_counts_its_step_pins(pytester, tmp_path):
     with given(
-        t'a {pg["Scenario"].l} pinning one {pg["Sentence"].l}, whose '
-        t'{pg["Step"].l.s} pin a second and narrate a third'
+        t'a {pg["scenario"]} pinning one {pg["sentence"]}, whose '
+        t'{pg["step"].s} pin a second and narrate a third'
     ):
         suite = """
             from pytest_given import Glossary, given, scenario, sentence, story
@@ -3143,7 +3135,7 @@ def test_a_pinned_scenario_still_counts_its_step_pins(pytester, tmp_path):
     with when('the suite runs with --given-json', pins=adopt_pytest_given['match']):
         pytester.runpytest(f'--given-json={json_path}')
     with then(
-        t'the {pg["Scenario"].l} covers both pinned {pg["Sentence"].l.s} '
+        t'the {pg["scenario"]} covers both pinned {pg["sentence"].s} '
         t'and not the one its narration would match'
     ):
         data = json.loads(json_path.read_text(encoding='utf-8'))
@@ -3156,13 +3148,12 @@ def test_a_pinned_scenario_still_counts_its_step_pins(pytester, tmp_path):
 
 
 @scenario(
-    t'A {pg["Step"].l} {pg["Pin"].l} into a {pg["Story"].l} outside stories= covers it',
+    t'A {pg["step"]} {pg["pin"]} into a {pg["story"]} outside stories= covers it',
     stories=adopt_pytest_given,
 )
 def test_a_step_pin_into_a_story_outside_stories_covers_it(pytester, tmp_path):
     with given(
-        t'a {pg["Step"].l} pinning a {pg["Story"].l} its {pg["Scenario"].l} '
-        t'does not name'
+        t'a {pg["step"]} pinning a {pg["story"]} its {pg["scenario"]} does not name'
     ):
         suite = """
             from pytest_given import Glossary, given, scenario, sentence, story
@@ -3185,8 +3176,8 @@ def test_a_step_pin_into_a_story_outside_stories_covers_it(pytester, tmp_path):
     with when('the suite runs with --given-json', pins=adopt_pytest_given['match']):
         result = pytester.runpytest(f'--given-json={json_path}')
     with then(
-        t'the {pg["Scenario"].l} passes and covers the pinned '
-        t'{pg["Sentence"].l}, in the {pg["Story"].l} it did not name'
+        t'the {pg["scenario"]} passes and covers the pinned '
+        t'{pg["sentence"]}, in the {pg["story"]} it did not name'
     ):
         result.assert_outcomes(passed=1)
         data = json.loads(json_path.read_text(encoding='utf-8'))
@@ -3197,13 +3188,13 @@ def test_a_step_pin_into_a_story_outside_stories_covers_it(pytester, tmp_path):
 
 
 @scenario(
-    t'A wide {pg["Fixture recording"].l} keeps its {pg["Pin"].l.s} in every '
-    t'{pg["Scenario"].l} it is grafted into',
+    t'A wide {pg["fixture recording"]} keeps its {pg["pin"].s} in every '
+    t'{pg["scenario"]} it is grafted into',
     stories=adopt_pytest_given,
 )
 def test_a_wide_fixture_pin_counts_in_every_scenario_it_reaches(pytester, tmp_path):
     with given(
-        t'a module-scoped {pg["Step fixture"].l} pinning a {pg["Sentence"].l}, '
+        t'a module-scoped {pg["step fixture"]} pinning a {pg["sentence"]}, '
         t'set up first by an unannotated test'
     ):
         suite = """
@@ -3241,8 +3232,8 @@ def test_a_wide_fixture_pin_counts_in_every_scenario_it_reaches(pytester, tmp_pa
     with when('the suite runs with --given-json', pins=adopt_pytest_given['graft']):
         result = pytester.runpytest(f'--given-json={json_path}')
     with then(
-        t'every test passes, and both {pg["Scenario"].l.s} cover the pinned '
-        t'{pg["Sentence"].l}, whichever {pg["Story"].l} they name'
+        t'every test passes, and both {pg["scenario"].s} cover the pinned '
+        t'{pg["sentence"]}, whichever {pg["story"]} they name'
     ):
         result.assert_outcomes(passed=3)
         data = json.loads(json_path.read_text(encoding='utf-8'))
@@ -3259,13 +3250,13 @@ def test_a_wide_fixture_pin_counts_in_every_scenario_it_reaches(pytester, tmp_pa
 
 
 @scenario(
-    t"A {pg['Given annotation'].l}'s {pg['Pin'].l} lands on the {pg['Step'].l} it adds",
+    t"A {pg['given annotation']}'s {pg['pin']} lands on the {pg['step']} it adds",
     stories=adopt_pytest_given,
 )
 def test_a_pin_on_a_given_annotation_pins_its_step(pytester):
     with given(
-        t'a {pg["Scenario"].l} whose {pg["Given annotation"].l} on a '
-        t'{pg["Plain fixture"].l} carries a {pg["Pin"].l}'
+        t'a {pg["scenario"]} whose {pg["given annotation"]} on a '
+        t'{pg["plain fixture"]} carries a {pg["pin"]}'
     ):
         suite = """
             from typing import Annotated
@@ -3290,7 +3281,7 @@ def test_a_pin_on_a_given_annotation_pins_its_step(pytester):
         attach('suite', textwrap.dedent(suite).strip())
     with when('the suite runs', pins=adopt_pytest_given['graft']):
         result = pytester.runpytest('--given-json=report.json')
-    with then(t"the annotation's {pg['Step'].l} carries the {pg['Pin'].l}"):
+    with then(t"the annotation's {pg['step']} carries the {pg['pin']}"):
         result.assert_outcomes(passed=1)
         data = json.loads(
             pytester.path.joinpath('report.json').read_text(encoding='utf-8')
@@ -3301,8 +3292,8 @@ def test_a_pin_on_a_given_annotation_pins_its_step(pytester):
 
 
 @scenario(
-    t'A {pg["Given annotation"].l} retells the {pg["Pin"].l.s} of the '
-    t'{pg["Step fixture"].l} label it replaces',
+    t'A {pg["given annotation"]} retells the {pg["pin"].s} of the '
+    t'{pg["step fixture"]} label it replaces',
     stories=adopt_pytest_given,
 )
 @pytest.mark.parametrize(
@@ -3314,8 +3305,8 @@ def test_a_given_annotation_retells_the_step_fixture_pins(
     pytester, annotation_pins, root_sentences
 ):
     with given(
-        t'a {pg["Story"].l} `a`, and a {pg["Given annotation"].l} with '
-        t'pins={annotation_pins} over a {pg["Step fixture"].l} pinning a[1]'
+        t'a {pg["story"]} `a`, and a {pg["given annotation"]} with '
+        t'pins={annotation_pins} over a {pg["step fixture"]} pinning a[1]'
     ):
         suite = f"""
             from typing import Annotated
@@ -3361,7 +3352,7 @@ def test_a_given_annotation_retells_the_step_fixture_pins(
             {'story_id': 'book', 'sentence_id': sentence_id}
             for sentence_id in root_sentences
         ]
-    with then(t'the inner {pg["Step"].l} keeps its own {pg["Pin"].l}, a[3]'):
+    with then(t'the inner {pg["step"]} keeps its own {pg["pin"]}, a[3]'):
         assert root['children'][0]['pins'] == [{'story_id': 'book', 'sentence_id': 3}]
 
 
@@ -3474,7 +3465,7 @@ def test_a_conftest_registered_plugin_warns_instead_of_degrading_silently(
 ):
     """Its conftest's import-time Story and GlossaryTerm declarations lose
     their source links, which would otherwise go unnoticed."""
-    with given(t'a {pg["Scenario"].l} and a conftest that registers the plugin'):
+    with given(t'a {pg["scenario"]} and a conftest that registers the plugin'):
         pytester.makeconftest("pytest_plugins = ['pytest_given.plugin']")
         pytester.makepyfile(_SUITE)
         json_path = tmp_path / 'report.json'
@@ -3489,7 +3480,7 @@ def test_a_conftest_registered_plugin_warns_instead_of_degrading_silently(
         result.assert_outcomes(passed=1)
         data = json.loads(json_path.read_text(encoding='utf-8'))
         assert data['scenarios'][0]['narration']['text'] == 'Buy coffee'
-    with then(t'the {pg["Scenario"].l} keeps its rootdir-relative source'):
+    with then(t'the {pg["scenario"]} keeps its rootdir-relative source'):
         assert data['scenarios'][0]['source']['relpath'] == (
             'test_a_conftest_registered_plugin_warns_instead_of_degrading_silently.py'
         )
@@ -3573,19 +3564,19 @@ def test_guest_arrives():
 
 
 @scenario(
-    t'A {pg["Glossary"].l} declared in a test module reaches the {pg["Report"].l} '
-    t'without a {pg["Story"].l}'
+    t'A {pg["glossary"]} declared in a test module reaches the {pg["report"]} '
+    t'without a {pg["story"]}'
 )
 def test_glossary_in_a_test_module_is_discovered_without_a_story(pytester):
     with given(
-        t'a test module that declares a {pg["Glossary"].l}, with no '
-        t'{pg["Story"].l} and no conftest'
+        t'a test module that declares a {pg["glossary"]}, with no '
+        t'{pg["story"]} and no conftest'
     ):
         pytester.makepyfile(GLOSSARY_IN_TEST_MODULE)
         attach('test_module.py', GLOSSARY_IN_TEST_MODULE.strip())
     with when('the suite runs with --given-json'):
         pytester.runpytest('--given-json=report.json')
-    with then(t'the {pg["Report"].l} carries the {pg["Glossary"].l}'):
+    with then(t'the {pg["report"]} carries the {pg["glossary"]}'):
         data = json.loads(
             pytester.path.joinpath('report.json').read_text(encoding='utf-8')
         )
@@ -3606,18 +3597,18 @@ def test_x():
 
 
 @scenario(
-    t"A {pg['Glossary'].l} a test constructs while it runs is not the suite's "
-    t'{pg["Glossary"].l}'
+    t"A {pg['glossary']} a test constructs while it runs is not the suite's "
+    t'{pg["glossary"]}'
 )
 def test_a_glossary_constructed_in_a_test_does_not_count(pytester):
     with given(
-        t'a test module with a {pg["Glossary"].l}, whose test constructs another one'
+        t'a test module with a {pg["glossary"]}, whose test constructs another one'
     ):
         pytester.makepyfile(GLOSSARY_BUILT_IN_A_TEST)
         attach('test_module.py', GLOSSARY_BUILT_IN_A_TEST.strip())
     with when('the suite runs with --given-json'):
         result = pytester.runpytest('--given-json=report.json')
-    with then(t"the {pg['Report'].l} carries the module's {pg['Glossary'].l}"):
+    with then(t"the {pg['report']} carries the module's {pg['glossary']}"):
         assert result.ret == pytest.ExitCode.OK
         data = json.loads(
             pytester.path.joinpath('report.json').read_text(encoding='utf-8')
@@ -3644,13 +3635,11 @@ def test_x():
 
 
 @scenario(
-    t"A suite's modules may construct only one {pg['Glossary'].l}",
+    t"A suite's modules may construct only one {pg['glossary']}",
     tags=['validation'],
 )
 def test_two_glossaries_raise_naming_where_each_was_constructed(pytester):
-    with given(
-        t'a conftest and a test module that each construct a {pg["Glossary"].l}'
-    ):
+    with given(t'a conftest and a test module that each construct a {pg["glossary"]}'):
         pytester.makeconftest(TWO_GLOSSARIES_CONFTEST)
         pytester.makepyfile(TWO_GLOSSARIES_TEST_MODULE)
         attach('conftest.py', TWO_GLOSSARIES_CONFTEST.strip())
@@ -3661,8 +3650,8 @@ def test_two_glossaries_raise_naming_where_each_was_constructed(pytester):
     # traceback out of console_main: the tests themselves all passed, and the
     # run has to say what went wrong with the report instead of dumping a stack.
     with then(
-        t'the run fails without a {pg["Report"].l}, naming where each '
-        t'{pg["Glossary"].l} was constructed'
+        t'the run fails without a {pg["report"]}, naming where each '
+        t'{pg["glossary"]} was constructed'
     ):
         assert result.ret == pytest.ExitCode.TESTS_FAILED
         result.stdout.fnmatch_lines(
@@ -3900,27 +3889,26 @@ _TEMPLATE_LABEL_WITHOUT_PARAMETRIZE = """
 
 
 @scenario(
-    t'A `Template` {pg["Given annotation"].l} on an unparametrized '
-    t'{pg["Scenario"].l} fails that {pg["Scenario"].l}',
+    t'A `Template` {pg["given annotation"]} on an unparametrized '
+    t'{pg["scenario"]} fails that {pg["scenario"]}',
     tags=['parametrization', 'validation'],
 )
 def test_a_template_given_annotation_without_parametrize_fails_the_scenario(
     pytester: pytest.Pytester,
 ) -> None:
     with given(
-        t'a `Template` {pg["Given annotation"].l} on a {pg["Plain fixture"].l} '
-        t'parameter'
+        t'a `Template` {pg["given annotation"]} on a {pg["plain fixture"]} parameter'
     ):
         pytester.makepyfile(_TEMPLATE_LABEL_WITHOUT_PARAMETRIZE)
         attach('suite', textwrap.dedent(_TEMPLATE_LABEL_WITHOUT_PARAMETRIZE).strip())
-    with when(t'the suite runs with an HTML {pg["Report"].l}'):
+    with when(t'the suite runs with an HTML {pg["report"]}'):
         result = pytester.runpytest('--given-html=report.html')
     with then('the scenario errors, naming the parameter and the fix'):
         result.assert_outcomes(errors=2)
         result.stdout.fnmatch_lines(
             ["*annotation on parameter 'room'*needs @pytest.mark.parametrize*"]
         )
-    with then(t'no HTML {pg["Report"].l} is written'):
+    with then(t'no HTML {pg["report"]} is written'):
         assert not (pytester.path / 'report.html').exists()
 
 
@@ -3942,7 +3930,7 @@ _ANNOTATED_TEMPLATE_SUITE = """
 
 
 @scenario(
-    t'A `Template` {pg["Given annotation"].l} may only hold a bare parametrize column',
+    t'A `Template` {pg["given annotation"]} may only hold a bare parametrize column',
     tags=['parametrization', 'validation'],
 )
 @pytest.mark.parametrize(
@@ -3968,8 +3956,8 @@ def test_a_template_given_annotation_needs_a_bare_parametrize_column(
     pytester, placeholder, error
 ):
     with given(
-        t'a {pg["Parametrized scenario"].l} over `x`, with a {pg["Plain fixture"].l} '
-        t'`room` whose `Template` {pg["Given annotation"].l} holds {placeholder}'
+        t'a {pg["parametrized scenario"]} over `x`, with a {pg["plain fixture"]} '
+        t'`room` whose `Template` {pg["given annotation"]} holds {placeholder}'
     ):
         suite = _ANNOTATED_TEMPLATE_SUITE.replace('PLACEHOLDER', placeholder)
         pytester.makepyfile(suite)
@@ -4059,9 +4047,9 @@ _SUITE = """
 """
 
 
-@scenario(t'A bare run writes no {pg["Report"].l} at all')
+@scenario(t'A bare run writes no {pg["report"]} at all')
 def test_no_output_flags_writes_nothing(pytester: pytest.Pytester) -> None:
-    with given(t'a suite with one {pg["Scenario"].l}'):
+    with given(t'a suite with one {pg["scenario"]}'):
         pytester.makepyfile(_SUITE)
         attach('suite', _SUITE)
     with when('the suite runs with no output flag'):
@@ -4072,9 +4060,9 @@ def test_no_output_flags_writes_nothing(pytester: pytest.Pytester) -> None:
         assert not (pytester.path / 'given-report').exists()
 
 
-@scenario(t'A bare `--given-md` prints the {pg["Narration"].l} to stdout')
+@scenario(t'A bare `--given-md` prints the {pg["narration"]} to stdout')
 def test_given_md_prints_fenced_block(pytester: pytest.Pytester) -> None:
-    with given(t'a suite with one {pg["Scenario"].l}'):
+    with given(t'a suite with one {pg["scenario"]}'):
         pytester.makepyfile(_SUITE)
     with when('the suite runs with a bare --given-md'):
         result = pytester.runpytest('--given-md')
@@ -4096,7 +4084,7 @@ def test_given_md_path_writes_file_no_stdout(pytester: pytest.Pytester) -> None:
 
 
 @scenario(
-    t'A {pg["Report"].l} is not written over by a run that runs no tests',
+    t'A {pg["report"]} is not written over by a run that runs no tests',
     tags=['validation'],
 )
 @pytest.mark.parametrize(
@@ -4112,7 +4100,7 @@ def test_a_run_that_runs_no_tests_leaves_the_previous_report_untouched(
 ) -> None:
     """Such a run looks successful, and the empty report it would write would
     discard the previous one."""
-    with given(t'a suite with one {pg["Scenario"].l} and its written {pg["Report"].l}'):
+    with given(t'a suite with one {pg["scenario"]} and its written {pg["report"]}'):
         pytester.makepyfile(_SUITE)
         json_path = pytester.path / 'report.json'
         pytester.runpytest(f'--given-json={json_path}')
@@ -4168,11 +4156,11 @@ def test_a_run_that_runs_no_tests_prints_nothing_without_sink_flags(
 
 
 @scenario(
-    t'The Markdown {pg["Report"].l} leaves the line out of each '
-    t'{pg["Scenario"].l} anchor under `given_md_lines = false`',
+    t'The Markdown {pg["report"]} leaves the line out of each '
+    t'{pg["scenario"]} anchor under `given_md_lines = false`',
 )
 def test_given_md_lines_ini_drops_the_anchor_line(pytester: pytest.Pytester) -> None:
-    with given(t'a suite with one {pg["Scenario"].l}, and `given_md_lines = false`'):
+    with given(t'a suite with one {pg["scenario"]}, and `given_md_lines = false`'):
         pytester.makepyfile(_SUITE)
         pytester.makeini(
             """
@@ -4205,17 +4193,17 @@ def test_given_md_lines_flag_wins_over_the_ini(
 
 
 @scenario(
-    t'`--given-md-source` ends each {pg["Scenario"].l} of the Markdown '
-    t'{pg["Report"].l} with its test function, under its line numbers',
+    t'`--given-md-source` ends each {pg["scenario"]} of the Markdown '
+    t'{pg["report"]} with its test function, under its line numbers',
 )
 def test_given_md_source_shows_the_test_function(pytester: pytest.Pytester) -> None:
-    with given(t'a suite with one {pg["Scenario"].l}'):
+    with given(t'a suite with one {pg["scenario"]}'):
         pytester.makepyfile(_SUITE)
         md_path = pytester.path / 'out.md'
     with when('the suite runs with --given-md and --given-md-source'):
         pytester.runpytest(f'--given-md={md_path}', '--given-md-source')
     with then(
-        t'the {pg["Narration"].l} is followed by the test function, decorator '
+        t'the {pg["narration"]} is followed by the test function, decorator '
         t'included, each line numbered as in the file'
     ):
         md = md_path.read_text(encoding='utf-8')
@@ -4236,9 +4224,9 @@ def test_given_md_source_shows_the_test_function(pytester: pytest.Pytester) -> N
         )
 
 
-@scenario(t'`--given-html` alone writes no JSON {pg["Report"].l}')
+@scenario(t'`--given-html` alone writes no JSON {pg["report"]}')
 def test_given_html_alone_writes_no_json(pytester: pytest.Pytester) -> None:
-    with given(t'a suite with one {pg["Scenario"].l}'):
+    with given(t'a suite with one {pg["scenario"]}'):
         pytester.makepyfile(_SUITE)
         html_path = pytester.path / 'r.html'
     with when('the suite runs with --given-html alone'):
@@ -4263,7 +4251,7 @@ def test_given_json_alone_writes_json(pytester: pytest.Pytester) -> None:
 def test_a_sink_path_that_is_not_a_report_file_is_refused(pytester) -> None:
     """A bare `--given-html` takes the next argument as its path, so the
     natural mis-ordering aims the renderer at the author's own test file."""
-    with given(t'a suite with one {pg["Scenario"].l}'):
+    with given(t'a suite with one {pg["scenario"]}'):
         source = pytester.makepyfile(_SUITE)
         original = source.read_text(encoding='utf-8')
     with when('a bare --given-html swallows the test path that follows it'):
@@ -4290,7 +4278,7 @@ def test_brew(cup_size):
 
 
 @scenario(
-    t'A rejected authoring form fails the run and writes no {pg["Report"].l}',
+    t'A rejected authoring form fails the run and writes no {pg["report"]}',
     tags=['parametrization', 'validation'],
 )
 def test_a_rejected_form_fails_the_run_and_writes_no_sink(pytester):
@@ -4321,9 +4309,9 @@ def test_a_rejected_form_fails_the_run_with_no_sink_flag(pytester):
 # --- Report title ---
 
 
-@scenario(t'`--given-title` names the {pg["Report"].l} instead of the rootdir')
+@scenario(t'`--given-title` names the {pg["report"]} instead of the rootdir')
 def test_given_title_cli_flag_names_the_report(pytester, tmp_path):
-    with given(t'a suite with one {pg["Scenario"].l}'):
+    with given(t'a suite with one {pg["scenario"]}'):
         pytester.makepyfile(
             """
             from pytest_given import scenario, when
@@ -4460,9 +4448,9 @@ def test_a_relative_given_report_url_is_a_usage_error(pytester):
 # --- The theme the HTML report opens in ---
 
 
-@scenario(t'`--given-theme` sets the theme the HTML {pg["Report"].l} opens in')
+@scenario(t'`--given-theme` sets the theme the HTML {pg["report"]} opens in')
 def test_given_theme_cli_flag_sets_the_report_default(pytester, tmp_path):
-    with given(t'a suite with one {pg["Scenario"].l}'):
+    with given(t'a suite with one {pg["scenario"]}'):
         pytester.makepyfile(_SUITE)
         html_path = tmp_path / 'report.html'
     with when('the suite runs with --given-theme=dark'):
@@ -4507,7 +4495,7 @@ def test_given_theme_absent_follows_the_system(pytester, tmp_path):
 
 
 @scenario(
-    t'A Markdown {pg["Report"].l} printed to stdout is UTF-8, whatever the '
+    t'A Markdown {pg["report"]} printed to stdout is UTF-8, whatever the '
     t"console's code page"
 )
 def test_md_on_stdout_is_utf8_on_a_codepage_console(pytester, monkeypatch):
@@ -4577,15 +4565,15 @@ def test_group_parametrized_false_without_parametrize_raises_at_collection(
 
 
 @scenario(
-    t'A {pg["Parametrized scenario"].l} can decline the '
-    t'{pg["Group"]("grouping")} and keep one {pg["Scenario"].l} per '
-    t'{pg["Case"].l}',
+    t'A {pg["parametrized scenario"]} can decline the '
+    t'{pg["Group"]("grouping")} and keep one {pg["scenario"]} per '
+    t'{pg["case"]}',
     tags=['parametrization'],
     stories=adopt_pytest_given,
 )
 def test_group_parametrized_false_emits_one_scenario_per_case(pytester, tmp_path):
     with given(
-        t'a {pg["Parametrized scenario"].l} over two {pg["Case"].l.s} that '
+        t'a {pg["parametrized scenario"]} over two {pg["case"].s} that '
         t'declines the {pg["Group"]("grouping")}'
     ):
         suite = """
@@ -4606,9 +4594,9 @@ def test_group_parametrized_false_emits_one_scenario_per_case(pytester, tmp_path
     with then('both cases pass'):
         result.assert_outcomes(passed=2)
     with then(
-        t'each {pg["Case"].l} is its own {pg["Scenario"].l}, titled as authored '
-        t'and naming its {pg["Case ID"].l} and {pg["Node ID"].l}, with no '
-        t'{pg["Parameter table"].l}'
+        t'each {pg["case"]} is its own {pg["scenario"]}, titled as authored '
+        t'and naming its {pg["case ID"]} and {pg["node ID"]}, with no '
+        t'{pg["parameter table"]}'
     ):
         data = json.loads(json_path.read_text(encoding='utf-8'))
         assert [s['narration']['text'] for s in data['scenarios']] == [
@@ -4665,7 +4653,7 @@ def test_bare_run_does_no_report_rendering_work(pytester, tmp_path, monkeypatch)
 
 
 @scenario(
-    t'A run that writes no {pg["Report"].l} still enforces the '
+    t'A run that writes no {pg["report"]} still enforces the '
     t'{pg["Group"]("grouping")} rules',
     tags=['parametrization', 'validation'],
 )
@@ -4715,18 +4703,18 @@ _MIXED_SUITE = """
 
 
 @scenario(
-    t'Every {pg["Scenario"].l} carries the `pytest_given` marker',
+    t'Every {pg["scenario"]} carries the `pytest_given` marker',
 )
 def test_the_marker_selects_the_scenarios_alone(pytester: pytest.Pytester) -> None:
     with given(
-        t'a suite with a {pg["Scenario"].l}, a {pg["Parametrized scenario"].l} '
+        t'a suite with a {pg["scenario"]}, a {pg["parametrized scenario"]} '
         t'and a plain test'
     ):
         pytester.makepyfile(_MIXED_SUITE)
         attach('suite', textwrap.dedent(_MIXED_SUITE).strip())
     with when('the suite runs with -m pytest_given'):
         result = pytester.runpytest('-m', 'pytest_given', '-v')
-    with then(t'the {pg["Scenario"].l} and every {pg["Case"].l} run'):
+    with then(t'the {pg["scenario"]} and every {pg["case"]} run'):
         assert result.parseoutcomes()['passed'] == 3
         result.stdout.fnmatch_lines(
             [
@@ -4800,12 +4788,12 @@ def test_a_scenario_only_run_writes_the_same_report(
 
 
 @scenario(
-    t'{pg["Boolean phrase"].s} word a Boolean in the {pg["Step"].l}, and the '
-    t'{pg["Parameter table"].l} keeps the Boolean',
+    t'{pg["Boolean phrase"].s} word a Boolean in the {pg["step"]}, and the '
+    t'{pg["parameter table"]} keeps the Boolean',
     tags=['spec/boolean-phrases'],
 )
 def test_a_boolean_column_reads_as_phrases_in_the_step(pytester, tmp_path):
-    with given(t'a {pg["Parametrized scenario"].l} narrating a Boolean with phrases'):
+    with given(t'a {pg["parametrized scenario"]} narrating a Boolean with phrases'):
         suite = """
             import pytest
             from pytest_given import given, scenario
@@ -4823,11 +4811,11 @@ def test_a_boolean_column_reads_as_phrases_in_the_step(pytester, tmp_path):
         result = pytester.runpytest(f'--given-md={md_path}')
         written = md_path.read_text(encoding='utf-8')
         attach('report', written)
-    with then(t'both {pg["Case"].l.s} pass'):
+    with then(t'both {pg["case"].s} pass'):
         result.assert_outcomes(passed=2)
-    with then(t'the {pg["Step"].l} shows both phrases'):
+    with then(t'the {pg["step"]} shows both phrases'):
         assert '- **given** a step that {pins it / does not pin it}' in written
-    with then(t'the {pg["Parameter table"].l} shows the Booleans'):
+    with then(t'the {pg["parameter table"]} shows the Booleans'):
         assert '| pinned |' in written
         assert '| false |' in written
         assert '| true |' in written
@@ -4835,14 +4823,12 @@ def test_a_boolean_column_reads_as_phrases_in_the_step(pytester, tmp_path):
 
 
 @scenario(
-    t'A t-string {pg["Boolean phrase"].l} over a value that is not a Boolean fails '
-    t'that {pg["Case"].l}, and no {pg["Report"].l} is written',
+    t'A t-string {pg["boolean phrase"]} over a value that is not a Boolean fails '
+    t'that {pg["case"]}, and no {pg["report"]} is written',
     tags=['spec/boolean-phrases', 'validation'],
 )
 def test_a_phrase_spec_on_a_non_boolean_value_fails_the_case(pytester, tmp_path):
-    with given(
-        t'a t-string {pg["Step"].l} with phrases, and a {pg["Case"].l} of `None`'
-    ):
+    with given(t'a t-string {pg["step"]} with phrases, and a {pg["case"]} of `None`'):
         suite = """
             import pytest
             from pytest_given import given, scenario
@@ -4858,13 +4844,13 @@ def test_a_phrase_spec_on_a_non_boolean_value_fails_the_case(pytester, tmp_path)
         md_path = tmp_path / 'report.md'
     with when('the suite runs with --given-md'):
         result = pytester.runpytest(f'--given-md={md_path}')
-    with then(t'that {pg["Case"].l} fails and the other passes'):
+    with then(t'that {pg["case"]} fails and the other passes'):
         result.assert_outcomes(passed=1, failed=1, errors=1)
     with then('the failure names the spec and the type of the value'):
         output = result.stdout.str()
         assert "phrase spec 'pins it|does not pin it'" in output
         assert 'NoneType' in output
-    with then(t'no {pg["Report"].l} is written'):
+    with then(t'no {pg["report"]} is written'):
         assert not md_path.exists()
 
 
@@ -4892,7 +4878,7 @@ def test_a_non_boolean_row_that_skips_before_narrating_leaves_the_report_written
 
 
 @scenario(
-    t'A `Template` {pg["Boolean phrase"].l} over a value that is not a Boolean fails '
+    t'A `Template` {pg["boolean phrase"]} over a value that is not a Boolean fails '
     t'the run',
     tags=['spec/boolean-phrases', 'validation'],
 )
@@ -4900,7 +4886,7 @@ def test_a_template_phrase_spec_on_a_non_boolean_value_fails_the_run(
     pytester, tmp_path
 ):
     with given(
-        t'a `Template` {pg["Scenario title"].l} with phrases, over a passing `None`'
+        t'a `Template` {pg["scenario title"]} with phrases, over a passing `None`'
     ):
         suite = """
             import pytest
@@ -4922,7 +4908,7 @@ def test_a_template_phrase_spec_on_a_non_boolean_value_fails_the_run(
         assert '{pinned:pins it|does not pin it}' in output
         assert "::test_pin'" in output
         assert 'binds it to NoneType' in output
-    with then(t'no {pg["Report"].l} is written'):
+    with then(t'no {pg["report"]} is written'):
         assert 'report not written' in output
         assert not md_path.exists()
 
@@ -4986,14 +4972,14 @@ def test_a_hidden_case_id_keeps_the_identity_unique_and_the_title(pytester, tmp_
 
 
 @scenario(
-    t'Two {pg["Case"].l.s} sharing a {pg["Case ID"].l} in one '
-    t'{pg["Parameter table"].l} are refused',
+    t'Two {pg["case"].s} sharing a {pg["case ID"]} in one '
+    t'{pg["parameter table"]} are refused',
     tags=['parametrization', 'validation'],
 )
 def test_a_hidden_and_an_empty_case_id_in_one_table_are_refused(pytester):
     with given(
-        t'a parametrize with a hidden {pg["Case"].l} and one whose id is empty, '
-        t'both {pg["Case ID"].l.s} empty'
+        t'a parametrize with a hidden {pg["case"]} and one whose id is empty, '
+        t'both {pg["case ID"].s} empty'
     ):
         pytester.makepyfile(
             """
@@ -5014,7 +5000,7 @@ def test_a_hidden_and_an_empty_case_id_in_one_table_are_refused(pytester):
         result = pytester.runpytest()
     with then(
         t'the {pg["Group"]("grouping")} is refused, naming both '
-        t'{pg["Node ID"].l.s} and the fixes'
+        t'{pg["node ID"].s} and the fixes'
     ):
         output = result.stdout.str()
         assert 'scenario refused' in output

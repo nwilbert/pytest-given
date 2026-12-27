@@ -71,7 +71,7 @@ def _segment(mark: Mark, *parts: NarrationPart) -> DiffSegment:
 )
 def test_a_value_compares_by_what_it_renders() -> None:
     with given(
-        t'a {pg["Narration"].l} that interpolates 200 ml from the expression volume'
+        t'a {pg["narration"]} that interpolates 200 ml from the expression volume'
     ):
         valued = narr(lit('Brew '), NarrationValue(rendered='200 ml'))
     with given('a plain narration that reads the same'):
@@ -132,12 +132,12 @@ def _phrased(format_spec: str) -> NarrationPlaceholder:
 
 
 @scenario(
-    t'A placeholder with {pg["Boolean phrase"].l.s} also compares by its phrases, '
+    t'A placeholder with {pg["boolean phrase"].s} also compares by its phrases, '
     t'which show in the step',
     tags=['delta', 'spec/delta-report'],
 )
 def test_a_placeholder_with_boolean_phrases_compares_by_its_phrases() -> None:
-    with given(t'a placeholder with two {pg["Boolean phrase"].l.s}'):
+    with given(t'a placeholder with two {pg["boolean phrase"].s}'):
         before = narr(lit('a step that '), _phrased('pins it|does not pin it'))
     with when('the true phrase is reworded on the same column'):
         reworded_after = narr(lit('a step that '), _phrased('holds it|does not pin it'))
@@ -166,13 +166,13 @@ def test_phrases_added_to_a_plain_placeholder_change_how_it_reads() -> None:
 
 
 @scenario(
-    t'A {pg["Term ref"].l} compares by term and form, not by its display',
+    t'A {pg["term ref"]} compares by term and form, not by its display',
     tags=['delta', 'spec/delta-report'],
 )
 def test_a_term_ref_compares_by_term_and_form() -> None:
     with given(
-        t'a before {pg["Term ref"].l} to room, lowercased, and a '
-        t'{pg["Rename log"].l} renaming room to suite'
+        t'a before {pg["term ref"]} to room, lowercased, and a '
+        t'{pg["rename log"]} renaming room to suite'
     ):
         before = narr(lit('book a '), ref('room', 'room'))
         before_reading = _reading(term('room', 'Room'), renames={'room': 'suite'})
@@ -195,7 +195,7 @@ def test_a_term_ref_compares_by_term_and_form() -> None:
     with then('the same form is equal and the other form differs'):
         assert lowercased
         assert not plural
-    with when(t'two {pg["Instance"].l.s} of guest, Alice and Bob, are compared'):
+    with when(t'two {pg["instance"].s} of guest, Alice and Bob, are compared'):
         guests = _reading(term('guest', 'Guest', kind='actor'))
         instances = narrations_equal(
             narr(ref('guest', 'Alice')), guests, narr(ref('guest', 'Bob')), guests
@@ -205,7 +205,7 @@ def test_a_term_ref_compares_by_term_and_form() -> None:
 
 
 @scenario(
-    t'A word diff keeps {pg["Term ref"].l.s}, placeholders and inline spans whole',
+    t'A word diff keeps {pg["term ref"].s}, placeholders and inline spans whole',
     tags=['delta', 'spec/delta-report'],
 )
 def test_a_word_diff_keeps_term_refs_placeholders_and_spans_whole() -> None:
@@ -213,7 +213,7 @@ def test_a_word_diff_keeps_term_refs_placeholders_and_spans_whole() -> None:
         before = _plain('the **later** booking is cancelled')
     with given(
         t'the after narration `the **late** {{Booking}} is cancelled and refunded`, '
-        t'with a {pg["Term ref"].l} to booking'
+        t'with a {pg["term ref"]} to booking'
     ):
         after = narr(
             lit('the **late** '),
@@ -224,7 +224,7 @@ def test_a_word_diff_keeps_term_refs_placeholders_and_spans_whole() -> None:
     with when('the two are diffed by word'):
         segments = word_diff(before, _reading(), after, reading)
     with then(
-        t'the bold span and the {pg["Term ref"].l} that replaced booking are each '
+        t'the bold span and the {pg["term ref"]} that replaced booking are each '
         t'marked whole, and the added words follow the unchanged ones'
     ):
         assert segments == (

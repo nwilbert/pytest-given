@@ -53,7 +53,7 @@ def test_template_parses_single_placeholder() -> None:
         source = 'Brew {cup_size} ml'
     with when('the template is parsed'):
         t = Template(source)
-    with then(t'it splits into literal and placeholder {pg["Narration"].l} parts'):
+    with then(t'it splits into literal and placeholder {pg["narration"]} parts'):
         assert t.parts == (
             NarrationLiteral(value='Brew '),
             captured_placeholder(
@@ -138,7 +138,7 @@ def test_template_unclosed_brace_refuses_with_a_given_error() -> None:
 
 
 @scenario(
-    t'Identical {pg["Boolean phrase"].l.s} are refused, since the {pg["Step"].l} would '
+    t'Identical {pg["boolean phrase"].s} are refused, since the {pg["step"]} would '
     t'read the same in every row',
     tags=['spec/boolean-phrases', 'validation'],
 )
@@ -200,7 +200,7 @@ def test_parse_tstring_single_interpolation() -> None:
     with when('the t-string is parsed at runtime'):
         parts = parse_tstring(t'a {cup_size} ml cup')
         rendered = narration_text(parts)
-    with then(t'the interpolation becomes a {pg["Narration"].l} value part'):
+    with then(t'the interpolation becomes a {pg["narration"]} value part'):
         assert rendered == 'a 200 ml cup'
         assert parts == (
             NarrationLiteral(value='a '),
@@ -287,7 +287,7 @@ def glossary() -> Glossary:
 
 
 @scenario(
-    t'A {pg["Handle"].l} in a t-string becomes a {pg["Term ref"].l} showing what '
+    t'A {pg["handle"]} in a t-string becomes a {pg["term ref"]} showing what '
     t'it was called with',
 )
 @pytest.mark.parametrize(
@@ -313,7 +313,7 @@ def test_a_tstring_term_ref_shows_what_its_handle_was_called_with(
         handle = term(called_with) if called_with else term
     with when('the handle is interpolated into a t-string step'):
         parts = parse_tstring(t'they meet {handle}')
-    with then(t'the step carries one {pg["Term ref"].l}, to {term_id}'):
+    with then(t'the step carries one {pg["term ref"]}, to {term_id}'):
         [term_ref] = [part for part in parts if isinstance(part, NarrationTermRef)]
         assert term_ref.term_id == term_id
     with then(t'it shows {display}'):
@@ -345,16 +345,16 @@ def test_tstring_with_term_ref_populates_expression(glossary: Glossary) -> None:
 
 
 @scenario(
-    t'A {pg["Term ref"].l} may not carry a format spec',
+    t'A {pg["term ref"]} may not carry a format spec',
     tags=['validation'],
 )
 def test_tstring_term_ref_with_format_spec_raises(glossary: Glossary) -> None:
-    with given(t'an {pg["Actor"].l} handle interpolated with a format spec'):
+    with given(t'an {pg["actor"]} handle interpolated with a format spec'):
         guest = glossary.actor('Guest')
     with (
         when_then(
             'the t-string is parsed',
-            t'a PytestGivenError says a {pg["Term ref"].l} takes no format spec',
+            t'a PytestGivenError says a {pg["term ref"]} takes no format spec',
         ),
         pytest.raises(PytestGivenError, match='format spec or conversion'),
     ):
@@ -388,16 +388,16 @@ def file_glossary(tmp_path: Path) -> TableGlossary:
 
 
 @scenario(
-    t'A {pg["Markdown glossary"].l} handle works in a t-string {pg["Step"].l}',
+    t'A {pg["markdown glossary"]} handle works in a t-string {pg["step"]}',
 )
 def test_tstring_with_file_term_handle_emits_term_ref(
     file_glossary: TableGlossary,
 ) -> None:
-    with given(t'a {pg["Term"].l} from a {pg["Markdown glossary"].l}'):
+    with given(t'a {pg["term"]} from a {pg["markdown glossary"]}'):
         guest = file_glossary['Guest']
     with when('it is interpolated into a t-string step'):
         parts = parse_tstring(t'a {guest} arrives')
-    with then(t'the step carries a single {pg["Term ref"].l}'):
+    with then(t'the step carries a single {pg["term ref"]}'):
         term_refs = [p for p in parts if isinstance(p, NarrationTermRef)]
         assert len(term_refs) == 1
         assert term_refs[0].term_id == 'guest'
@@ -426,12 +426,12 @@ def test_resolve_template_parts_rejects_a_part_template_cannot_produce() -> None
 
 
 @scenario(
-    t'A span holding a value, a placeholder or a {pg["Term ref"].l} is refused',
+    t'A span holding a value, a placeholder or a {pg["term ref"]} is refused',
     tags=['validation'],
 )
 def test_a_span_holding_a_value_is_refused(glossary: Glossary) -> None:
     with given(
-        t'a code span around a t-string value, bold around a {pg["Term ref"].l} '
+        t'a code span around a t-string value, bold around a {pg["term ref"]} '
         t'and italics around a `Template` placeholder'
     ):
         command = 'check'

@@ -39,17 +39,17 @@ def _descriptor(text: str = 'a shop') -> StepDescriptor:
 
 
 @scenario(
-    t'A {pg["Scenario"].l} records under its {pg["Node ID"].l}',
+    t'A {pg["scenario"]} records under its {pg["node ID"]}',
 )
 def test_start_and_finish_scenario() -> None:
-    with given(t'a fresh {pg["Collector"].l}'):
+    with given(t'a fresh {pg["collector"]}'):
         collector = Collector()
-    with when(t'a {pg["Scenario"].l} starts under its {pg["Node ID"].l} and finishes'):
+    with when(t'a {pg["scenario"]} starts under its {pg["node ID"]} and finishes'):
         collector.start_scenario('test.py::test_x', 'Test X', ['test_module'], ['tag1'])
         recorded = collector.finish_scenario(status='passed')
     with then(
-        t'it carries its {pg["Node ID"].l}, {pg["Scenario title"].l}, status and '
-        t'{pg["Tag"].l}'
+        t'it carries its {pg["node ID"]}, {pg["scenario title"]}, status and '
+        t'{pg["tag"]}'
     ):
         assert recorded.id == 'test.py::test_x'
         assert recorded.narration.text == 'Test X'
@@ -74,15 +74,15 @@ def test_duration_runs_from_begin_timing(monkeypatch: pytest.MonkeyPatch) -> Non
 
 
 @scenario(
-    t'The {pg["Collector"].l} records each {pg["Step"].l} with its {pg["Phase"].l}',
+    t'The {pg["collector"]} records each {pg["step"]} with its {pg["phase"]}',
     stories=adopt_pytest_given,
 )
 def test_collect_steps() -> None:
     collector = Collector()
-    with given(t'an {pg["Active scenario"].l} in a fresh {pg["Collector"].l}'):
+    with given(t'an {pg["active scenario"]} in a fresh {pg["collector"]}'):
         collector.start_scenario('id', 'name', ['mod'], [])
     with when(
-        t'a given and a when {pg["Step"].l} are pushed',
+        t'a given and a when {pg["step"]} are pushed',
         pins=adopt_pytest_given['record'],
     ):
         collector.push_step('given', _n('a machine'))
@@ -90,7 +90,7 @@ def test_collect_steps() -> None:
         collector.push_step('when', _n('I press start'))
         collector.pop_step()
         recorded = collector.finish_scenario(status='passed')
-    with then(t'each {pg["Step"].l} carries its {pg["Phase"].l}'):
+    with then(t'each {pg["step"]} carries its {pg["phase"]}'):
         assert len(recorded.steps) == 2
         assert recorded.steps[0].phase == 'given'
         assert recorded.steps[0].narration.text == 'a machine'
@@ -219,18 +219,18 @@ def test_enter_fixture_teardown_transitions_state() -> None:
 
 @scenario(
     t'{pg["Step"].s} pushed during fixture setup record into the '
-    t'{pg["Fixture recording"].l}',
+    t'{pg["fixture recording"]}',
     stories=adopt_pytest_given,
 )
 def test_push_step_during_fixture_setup_records_into_recording() -> None:
     collector = Collector()
-    with given(t'a {pg["Fixture recording"].l} under setup'):
+    with given(t'a {pg["fixture recording"]} under setup'):
         root = Step(phase='given', narration=_n('a shop'))
         recording = FixtureRecording(root=root)
         setup = ExitStack()
         setup.enter_context(collector.fixture_setup(recording, _descriptor()))
     with when(
-        t'a {pg["Step"].l} is pushed inside the fixture body',
+        t'a {pg["step"]} is pushed inside the fixture body',
         pins=adopt_pytest_given['record'],
     ):
         collector.push_step('given', _n('with 3 items'))
@@ -242,41 +242,41 @@ def test_push_step_during_fixture_setup_records_into_recording() -> None:
 
 
 @scenario(
-    t'An {pg["Attachment"].l} lands on the {pg["Step"].l} being recorded',
+    t'An {pg["attachment"]} lands on the {pg["step"]} being recorded',
     stories=adopt_pytest_given,
 )
 def test_attach_during_fixture_setup_records_into_recording() -> None:
     collector = Collector()
-    with given(t'a {pg["Fixture recording"].l} under setup'):
+    with given(t'a {pg["fixture recording"]} under setup'):
         root = Step(phase='given', narration=_n('a shop'))
         recording = FixtureRecording(root=root)
         setup = ExitStack()
         setup.enter_context(collector.fixture_setup(recording, _descriptor()))
     with when(
-        t'an {pg["Attachment"].l} is attached inside the fixture body',
+        t'an {pg["attachment"]} is attached inside the fixture body',
         pins=adopt_pytest_given['attach'],
     ):
         collector.attach('snapshot', 'data')
         setup.close()
-    with then(t'the {pg["Attachment"].l} lands on the recording root'):
+    with then(t'the {pg["attachment"]} lands on the recording root'):
         assert len(root.attachments) == 1
         assert root.attachments[0].label == 'snapshot'
 
 
 @scenario(
-    t'Fixture-body {pg["Step"].l.s} do not leak into the {pg["Active scenario"].l}',
+    t'Fixture-body {pg["step"].s} do not leak into the {pg["active scenario"]}',
     stories=adopt_pytest_given,
 )
 def test_push_step_routing_isolates_recording_from_scenario() -> None:
     collector = Collector()
     collector.start_scenario('id', 'name', ['mod'], [])
-    with given(t'an {pg["Active scenario"].l} with a {pg["Fixture recording"].l}'):
+    with given(t'an {pg["active scenario"]} with a {pg["fixture recording"]}'):
         root = Step(phase='given', narration=_n('a shop'))
         recording = FixtureRecording(root=root)
         setup = ExitStack()
         setup.enter_context(collector.fixture_setup(recording, _descriptor()))
     with when(
-        t'a {pg["Step"].l} is pushed inside the fixture body',
+        t'a {pg["step"]} is pushed inside the fixture body',
         pins=adopt_pytest_given['record'],
     ):
         collector.push_step('given', _n('fixture-internal'))
@@ -319,16 +319,16 @@ def test_attach_during_idle_raises() -> None:
 
 
 @scenario(
-    t'An {pg["Attachment"].l} outside every {pg["Step"].l} is refused',
+    t'An {pg["attachment"]} outside every {pg["step"]} is refused',
     tags=['validation'],
 )
 def test_attach_outside_any_step_raises() -> None:
-    with given(t'an {pg["Active scenario"].l} with no {pg["Step"].l} open'):
+    with given(t'an {pg["active scenario"]} with no {pg["step"]} open'):
         collector = Collector()
         collector.start_scenario(NodeId('test.py::test_x'), 'Test X', ['mod'], [])
     with (
         when_then(
-            t'an {pg["Attachment"].l} is made from the test body',
+            t'an {pg["attachment"]} is made from the test body',
             t'it is refused rather than dropped',
         ),
         pytest.raises(PytestGivenError, match='no step is open'),
@@ -337,18 +337,18 @@ def test_attach_outside_any_step_raises() -> None:
 
 
 @scenario(
-    t'Each {pg["Graft"].l} gets its own copy of the {pg["Fixture recording"].l}',
+    t'Each {pg["graft"]} gets its own copy of the {pg["fixture recording"]}',
     stories=adopt_pytest_given,
 )
 def test_graft_recording_deep_copies_into_scenario() -> None:
     collector = Collector()
     collector.start_scenario('id', 'name', ['mod'], [])
-    with given(t'a {pg["Fixture recording"].l} with a nested child {pg["Step"].l}'):
+    with given(t'a {pg["fixture recording"]} with a nested child {pg["step"]}'):
         root = Step(phase='given', narration=_n('a shop'))
         root.children.append(Step(phase='given', narration=_n('with 3 items')))
         recording = FixtureRecording(root=root)
     with when(
-        t'a {pg["Graft"].l} copies it into the {pg["Active scenario"].l}',
+        t'a {pg["graft"]} copies it into the {pg["active scenario"]}',
         pins=adopt_pytest_given['graft'],
     ):
         collector.graft_recording(recording.root)
@@ -520,10 +520,10 @@ def test_fail_marks_a_finished_scenario_failed() -> None:
 
 
 @scenario(
-    t'A teardown failure keeps the error the {pg["Scenario"].l} already carries',
+    t'A teardown failure keeps the error the {pg["scenario"]} already carries',
 )
 def test_fail_keeps_an_existing_error() -> None:
-    with given(t'a {pg["Scenario"].l} that already failed in its body'):
+    with given(t'a {pg["scenario"]} that already failed in its body'):
         collector = Collector()
         collector.start_scenario(NodeId('test.py::test_x'), 'Test X', ['mod'], [])
         collector.fail(NodeId('test.py::test_x'), _error('body boom'))
@@ -608,12 +608,12 @@ def test_fail_as_expected_drops_the_skip_reason_of_a_skipped_scenario() -> None:
 
 
 @scenario(
-    t'A {pg["Collector"].l} reports which {pg["Node ID"].l.s} it recorded',
+    t'A {pg["collector"]} reports which {pg["node ID"].s} it recorded',
 )
 def test_records_reports_only_recorded_node_ids() -> None:
     """The teardown hook asks this before doing any traceback work, so an item
     the plugin recorded nothing for never pays for a report it would discard."""
-    with given(t'a {pg["Collector"].l} that recorded one {pg["Scenario"].l}'):
+    with given(t'a {pg["collector"]} that recorded one {pg["scenario"]}'):
         collector = Collector()
         collector.start_scenario(NodeId('test.py::test_x'), 'Test X', ['mod'], [])
         collector.finish_scenario(status='passed')
@@ -626,16 +626,16 @@ def test_records_reports_only_recorded_node_ids() -> None:
 
 
 @scenario(
-    t'A {pg["Given annotation"].l} with no recording behind it is '
-    t'{pg["Graft"]("grafted")} as a childless given {pg["Step"].l}',
+    t'A {pg["given annotation"]} with no recording behind it is '
+    t'{pg["Graft"]("grafted")} as a childless given {pg["step"]}',
     stories=adopt_pytest_given,
 )
 def test_graft_given_annotation_appends_childless_given_step() -> None:
     collector = Collector()
-    with given(t'an {pg["Active scenario"].l} is being recorded'):
+    with given(t'an {pg["active scenario"]} is being recorded'):
         collector.start_scenario('id', 'name', ['mod'], [])
     with when(
-        t'a {pg["Given annotation"].l} is {pg["Graft"]("grafted")} on its own',
+        t'a {pg["given annotation"]} is {pg["Graft"]("grafted")} on its own',
         pins=adopt_pytest_given['graft'],
     ):
         collector.graft_given_annotation(_n('the name {text}'))
@@ -648,21 +648,21 @@ def test_graft_given_annotation_appends_childless_given_step() -> None:
 
 
 @scenario(
-    t'{pg["Graft"]("Grafting")} with a {pg["Given annotation"].l} replaces the '
+    t'{pg["Graft"]("Grafting")} with a {pg["given annotation"]} replaces the '
     t'root label but keeps children',
     stories=adopt_pytest_given,
 )
 def test_graft_recording_override_replaces_root_narration_keeps_children() -> None:
     collector = Collector()
     collector.start_scenario('id', 'name', ['mod'], [])
-    with given(t'a {pg["Fixture recording"].l} whose root has a label and a child'):
+    with given(t'a {pg["fixture recording"]} whose root has a label and a child'):
         root = Step(
             phase='given', narration=_n('original label'), fixture_name='machine'
         )
         root.children.append(Step(phase='given', narration=_n('a recorded child')))
         recording = FixtureRecording(root=root)
     with when(
-        t'the {pg["Graft"].l} carries a {pg["Given annotation"].l}',
+        t'the {pg["graft"]} carries a {pg["given annotation"]}',
         pins=adopt_pytest_given['graft'],
     ):
         collector.graft_recording(
@@ -678,15 +678,15 @@ def test_graft_recording_override_replaces_root_narration_keeps_children() -> No
 
 
 @scenario(
-    t'{pg["Graft"]("Grafting")} with no {pg["Active scenario"].l} is refused',
+    t'{pg["Graft"]("Grafting")} with no {pg["active scenario"]} is refused',
     tags=['validation'],
 )
 def test_graft_given_annotation_without_scenario_is_refused() -> None:
-    with given(t'a collector with no {pg["Active scenario"].l}'):
+    with given(t'a collector with no {pg["active scenario"]}'):
         collector = Collector()
     with (
         when_then(
-            t'a leaf {pg["Graft"].l} runs',
+            t'a leaf {pg["graft"]} runs',
             'the invariant is asserted rather than silently dropping the step',
         ),
         pytest.raises(AssertionError),

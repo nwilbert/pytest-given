@@ -30,15 +30,13 @@ def _outputs(title: Narration) -> tuple[str, str, str]:
 
 
 @scenario(
-    t"A {pg['Scenario title'].l}'s emphasis renders the same in every output",
+    t"A {pg['scenario title']}'s emphasis renders the same in every output",
     tags=['spec/inline-markdown'],
 )
 def test_a_title_s_emphasis_renders_the_same_in_every_output() -> None:
-    with given(t'a {pg["Scenario title"].l} with a bold word and a code span'):
+    with given(t'a {pg["scenario title"]} with a bold word and a code span'):
         title = Narration(text='Books a **suite** with `late_checkout`')
-    with when(
-        t'the HTML, the Markdown {pg["Report"].l} and a {pg["Citation"].l} show it'
-    ):
+    with when(t'the HTML, the Markdown {pg["report"]} and a {pg["citation"]} show it'):
         html, heading, citation = _outputs(title)
         attach('outputs', f'{html}\n{heading}\n{citation}')
     with then('the HTML renders the word bold and the code as code'):
@@ -51,12 +49,12 @@ def test_a_title_s_emphasis_renders_the_same_in_every_output() -> None:
 
 
 @scenario(
-    t'A span crossed by a {pg["Term ref"].l} stays literal in every output',
+    t'A span crossed by a {pg["term ref"]} stays literal in every output',
     tags=['spec/inline-markdown'],
 )
 def test_a_span_crossed_by_a_term_ref_stays_literal() -> None:
     with given(
-        t'a {pg["Scenario title"].l} whose `**` markers enclose a {pg["Term ref"].l}'
+        t'a {pg["scenario title"]} whose `**` markers enclose a {pg["term ref"]}'
     ):
         title = narration_of(
             [
@@ -65,9 +63,7 @@ def test_a_span_crossed_by_a_term_ref_stays_literal() -> None:
                 NarrationLiteral(value=' books**'),
             ]
         )
-    with when(
-        t'the HTML, the Markdown {pg["Report"].l} and a {pg["Citation"].l} show it'
-    ):
+    with when(t'the HTML, the Markdown {pg["report"]} and a {pg["citation"]} show it'):
         html, heading, citation = _outputs(title)
         attach('outputs', f'{html}\n{heading}\n{citation}')
     with then('the HTML shows both markers as written'):

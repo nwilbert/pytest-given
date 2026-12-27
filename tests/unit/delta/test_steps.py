@@ -30,12 +30,11 @@ def _align(before: list[Step], after: list[Step]) -> tuple[StepDelta, ...]:
 
 
 @scenario(
-    t'A reworded {pg["Step"].l} reads as modified, an unrelated one as '
-    t'removed and added',
+    t'A reworded {pg["step"]} reads as modified, an unrelated one as removed and added',
     tags=['delta', 'spec/delta-report'],
 )
 def test_a_reworded_step_reads_as_modified() -> None:
-    with given(t'a before and an after {pg["Step"].l} list of one booking story'):
+    with given(t'a before and an after {pg["step"]} list of one booking story'):
         before = [
             step('given', 'our guest Alice'),
             step('when', 'Alice checks in to the Deluxe Suite'),
