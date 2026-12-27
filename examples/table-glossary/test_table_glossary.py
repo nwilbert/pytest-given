@@ -60,27 +60,27 @@ def book(catalog):
 
 
 @scenario(
-    'A Guest booking an available room receives a Confirmation', stories=book_a_room
+    'A guest booking an available room receives a confirmation', stories=book_a_room
 )
 def test_book_available_room():
-    with given(t'the {g["Room"]} is available'):
+    with given(t'the {g["room"]} is available'):
         catalog = {'Standard': True, 'Suite': False}
-    with when(t'{g["Guest"]} {g["book"].s} the {g["Room"]}'):
+    with when(t'the {g["guest"]} {g["book"].s} the {g["room"]}'):
         confirmation = book(catalog)
-    with then(t'the {g["Guest"]} receives a {g["Confirmation"]}'):
+    with then(t'the {g["guest"]} receives a {g["confirmation"]}'):
         assert confirmation['room'] == 'Standard'
     # Deliberately use the uncategorized term only here in a t-string step:
     with then(  # 'Cancellation Policy' is uncategorized — neutral pill expected
-        t'the {g["Cancellation Policy"]} applies to the {g["Room"]}'
+        t'the {g["cancellation policy"]} applies to the {g["room"]}'
     ):
         assert confirmation['cancellation_policy']
 
 
-@scenario('A Guest cannot book an unavailable room', stories=book_a_room)
+@scenario('A guest cannot book an unavailable room', stories=book_a_room)
 def test_book_unavailable_room():
-    with given(t'no {g["Room"]} is available'):
+    with given(t'no {g["room"]} is available'):
         catalog = {'Suite': False}
-    with when(t'{g["Guest"]} {g["book"].s} a {g["Room"]}'):
+    with when(t'the {g["guest"]} {g["book"].s} a {g["room"]}'):
         confirmation = book(catalog)
-    with then(t'no {g["Confirmation"]} is issued'):
+    with then(t'no {g["confirmation"]} is issued'):
         assert confirmation is None

@@ -1,29 +1,29 @@
 # Paragraph Glossary Example
 
-## ✓ A Member borrows an Item for a Loan
+## ✓ A member borrows an item for a loan
 `examples/paragraph-glossary/test_paragraph_glossary.py::test_lend_an_item`
 
-- **given** a «Member» and an «Item»
-- **when** the library «lends» the «Item»
-- **then** the «Loan» ends on its «Due Date»
+- **given** a «member» and an «item»
+- **when** the library «lends» the «item»
+- **then** the «loan» ends on its «due date»
 
-## ✓ A Renewal moves the Due Date later
+## ✓ A renewal moves the due date later
 `examples/paragraph-glossary/test_paragraph_glossary.py::test_renewal`
 
-- **given** a «Loan» of an «Item»
-- **when** the «Member» asks for a «Renewal»
-- **then** the «Due Date» moves three weeks later
+- **given** a «loan» of an «item»
+- **when** the «member» asks for a «renewal»
+- **then** the «due date» moves three weeks later
 
-## ✓ A late return costs a Fine
+## ✓ A late return costs a fine
 `examples/paragraph-glossary/test_paragraph_glossary.py::test_fine_for_late_return`
 
-- **given** a «Loan» that is past its «Due Date»
-- **when** the «Member» returns the «Item» four days late
-- **then** the «Member» owes a «Fine»
+- **given** a «loan» that is past its «due date»
+- **when** the «member» returns the «item» four days late
+- **then** the «member» owes a «fine»
 
-## ✓ A timely return costs no Fine
+## ✓ A timely return costs no fine
 `examples/paragraph-glossary/test_paragraph_glossary.py::test_no_fine_for_timely_return`
 
-- **given** a «Loan» that is not yet past its «Due Date»
-- **when** the «Member» returns the «Item»
-- **then** the «Member» owes no «Fine»
+- **given** a «loan» that is not yet past its «due date»
+- **when** the «member» returns the «item»
+- **then** the «member» owes no «fine»

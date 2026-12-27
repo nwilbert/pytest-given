@@ -2,7 +2,7 @@
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json",
   "metadata": {
     "project": "pytest-given",
-    "timestamp": "2026-12-26T12:43:17.037078+00:00",
+    "timestamp": "2026-12-27T17:05:28.072087+00:00",
     "tools": [
       {
         "role": "language",
@@ -20,7 +20,7 @@
         "version": "0.8.0"
       }
     ],
-    "commit_sha": "cbb9888f8112e42d2491e4303a95736928072632",
+    "commit_sha": "700ac83c8c45693326b059e9e6e32e8d8761fc69",
     "title": "Paragraph Glossary Example",
     "report_url": "https://nwilbert.github.io/pytest-given/dev/examples/paragraph-glossary.html",
     "kind": "report",
@@ -30,7 +30,7 @@
     {
       "id": "examples/paragraph-glossary/test_paragraph_glossary.py::test_lend_an_item",
       "narration": {
-        "text": "A Member borrows an Item for a Loan",
+        "text": "A member borrows an item for a loan",
         "parts": []
       },
       "suite": [
@@ -45,21 +45,21 @@
         {
           "phase": "given",
           "narration": {
-            "text": "a Member and an Item",
+            "text": "a member and an item",
             "parts": [
               {
                 "value": "a "
               },
               {
                 "term_id": "member",
-                "display": "Member"
+                "display": "member"
               },
               {
                 "value": " and an "
               },
               {
                 "term_id": "item",
-                "display": "Item"
+                "display": "item"
               }
             ]
           },
@@ -71,7 +71,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the library lends the Item",
+            "text": "the library lends the item",
             "parts": [
               {
                 "value": "the library "
@@ -85,7 +85,7 @@
               },
               {
                 "term_id": "item",
-                "display": "Item"
+                "display": "item"
               }
             ]
           },
@@ -97,21 +97,21 @@
         {
           "phase": "then",
           "narration": {
-            "text": "the Loan ends on its Due Date",
+            "text": "the loan ends on its due date",
             "parts": [
               {
                 "value": "the "
               },
               {
                 "term_id": "loan",
-                "display": "Loan"
+                "display": "loan"
               },
               {
                 "value": " ends on its "
               },
               {
                 "term_id": "due-date",
-                "display": "Due Date"
+                "display": "due date"
               }
             ]
           },
@@ -134,7 +134,7 @@
     {
       "id": "examples/paragraph-glossary/test_paragraph_glossary.py::test_renewal",
       "narration": {
-        "text": "A Renewal moves the Due Date later",
+        "text": "A renewal moves the due date later",
         "parts": []
       },
       "suite": [
@@ -149,21 +149,21 @@
         {
           "phase": "given",
           "narration": {
-            "text": "a Loan of an Item",
+            "text": "a loan of an item",
             "parts": [
               {
                 "value": "a "
               },
               {
                 "term_id": "loan",
-                "display": "Loan"
+                "display": "loan"
               },
               {
                 "value": " of an "
               },
               {
                 "term_id": "item",
-                "display": "Item"
+                "display": "item"
               }
             ]
           },
@@ -175,21 +175,21 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the Member asks for a Renewal",
+            "text": "the member asks for a renewal",
             "parts": [
               {
                 "value": "the "
               },
               {
                 "term_id": "member",
-                "display": "Member"
+                "display": "member"
               },
               {
                 "value": " asks for a "
               },
               {
                 "term_id": "renewal",
-                "display": "Renewal"
+                "display": "renewal"
               }
             ]
           },
@@ -201,14 +201,14 @@
         {
           "phase": "then",
           "narration": {
-            "text": "the Due Date moves three weeks later",
+            "text": "the due date moves three weeks later",
             "parts": [
               {
                 "value": "the "
               },
               {
                 "term_id": "due-date",
-                "display": "Due Date"
+                "display": "due date"
               },
               {
                 "value": " moves three weeks later"
@@ -234,7 +234,7 @@
     {
       "id": "examples/paragraph-glossary/test_paragraph_glossary.py::test_fine_for_late_return",
       "narration": {
-        "text": "A late return costs a Fine",
+        "text": "A late return costs a fine",
         "parts": []
       },
       "suite": [
@@ -249,21 +249,21 @@
         {
           "phase": "given",
           "narration": {
-            "text": "a Loan that is past its Due Date",
+            "text": "a loan that is past its due date",
             "parts": [
               {
                 "value": "a "
               },
               {
                 "term_id": "loan",
-                "display": "Loan"
+                "display": "loan"
               },
               {
                 "value": " that is past its "
               },
               {
                 "term_id": "due-date",
-                "display": "Due Date"
+                "display": "due date"
               }
             ]
           },
@@ -275,21 +275,21 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the Member returns the Item four days late",
+            "text": "the member returns the item four days late",
             "parts": [
               {
                 "value": "the "
               },
               {
                 "term_id": "member",
-                "display": "Member"
+                "display": "member"
               },
               {
                 "value": " returns the "
               },
               {
                 "term_id": "item",
-                "display": "Item"
+                "display": "item"
               },
               {
                 "value": " four days late"
@@ -304,21 +304,21 @@
         {
           "phase": "then",
           "narration": {
-            "text": "the Member owes a Fine",
+            "text": "the member owes a fine",
             "parts": [
               {
                 "value": "the "
               },
               {
                 "term_id": "member",
-                "display": "Member"
+                "display": "member"
               },
               {
                 "value": " owes a "
               },
               {
                 "term_id": "fine",
-                "display": "Fine"
+                "display": "fine"
               }
             ]
           },
@@ -341,7 +341,7 @@
     {
       "id": "examples/paragraph-glossary/test_paragraph_glossary.py::test_no_fine_for_timely_return",
       "narration": {
-        "text": "A timely return costs no Fine",
+        "text": "A timely return costs no fine",
         "parts": []
       },
       "suite": [
@@ -356,21 +356,21 @@
         {
           "phase": "given",
           "narration": {
-            "text": "a Loan that is not yet past its Due Date",
+            "text": "a loan that is not yet past its due date",
             "parts": [
               {
                 "value": "a "
               },
               {
                 "term_id": "loan",
-                "display": "Loan"
+                "display": "loan"
               },
               {
                 "value": " that is not yet past its "
               },
               {
                 "term_id": "due-date",
-                "display": "Due Date"
+                "display": "due date"
               }
             ]
           },
@@ -382,21 +382,21 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the Member returns the Item",
+            "text": "the member returns the item",
             "parts": [
               {
                 "value": "the "
               },
               {
                 "term_id": "member",
-                "display": "Member"
+                "display": "member"
               },
               {
                 "value": " returns the "
               },
               {
                 "term_id": "item",
-                "display": "Item"
+                "display": "item"
               }
             ]
           },
@@ -408,21 +408,21 @@
         {
           "phase": "then",
           "narration": {
-            "text": "the Member owes no Fine",
+            "text": "the member owes no fine",
             "parts": [
               {
                 "value": "the "
               },
               {
                 "term_id": "member",
-                "display": "Member"
+                "display": "member"
               },
               {
                 "value": " owes no "
               },
               {
                 "term_id": "fine",
-                "display": "Fine"
+                "display": "fine"
               }
             ]
           },

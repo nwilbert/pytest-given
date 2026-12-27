@@ -1,16 +1,16 @@
 # Table Glossary Example
 
-## ✓ A Guest booking an available room receives a Confirmation
+## ✓ A guest booking an available room receives a confirmation
 `examples/table-glossary/test_table_glossary.py::test_book_available_room`
 
-- **given** the «Room» is available
-- **when** «Guest» «books» the «Room»
-- **then** the «Guest» receives a «Confirmation»
-- **then** the «Cancellation Policy» applies to the «Room»
+- **given** the «room» is available
+- **when** the «guest» «books» the «room»
+- **then** the «guest» receives a «confirmation»
+- **then** the «cancellation policy» applies to the «room»
 
-## ✓ A Guest cannot book an unavailable room
+## ✓ A guest cannot book an unavailable room
 `examples/table-glossary/test_table_glossary.py::test_book_unavailable_room`
 
-- **given** no «Room» is available
-- **when** «Guest» «books» a «Room»
-- **then** no «Confirmation» is issued
+- **given** no «room» is available
+- **when** the «guest» «books» a «room»
+- **then** no «confirmation» is issued

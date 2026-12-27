@@ -39,44 +39,44 @@ class Library:
         return max(days_late, 0) * 10
 
 
-@scenario('A Member borrows an Item for a Loan')
+@scenario('A member borrows an item for a loan')
 def test_lend_an_item():
-    with given(t'a {g["Member"]} and an {g["Item"]}'):
+    with given(t'a {g["member"]} and an {g["item"]}'):
         member, item = 'Ada', 'Dune'
-    with when(t'the library {g["lend"].s} the {g["Item"]}'):
+    with when(t'the library {g["lend"].s} the {g["item"]}'):
         loan = Library().lend(item, member, date(2026, 1, 1))
-    with then(t'the {g["Loan"]} ends on its {g["Due Date"]}'):
+    with then(t'the {g["loan"]} ends on its {g["due date"]}'):
         assert loan['due'] == date(2026, 1, 22)
 
 
-@scenario('A Renewal moves the Due Date later')
+@scenario('A renewal moves the due date later')
 def test_renewal():
-    with given(t'a {g["Loan"]} of an {g["Item"]}'):
+    with given(t'a {g["loan"]} of an {g["item"]}'):
         library = Library()
         library.lend('Dune', 'Ada', date(2026, 1, 1))
-    with when(t'the {g["Member"]} asks for a {g["Renewal"]}'):
+    with when(t'the {g["member"]} asks for a {g["renewal"]}'):
         library.renew('Dune')
-    with then(t'the {g["Due Date"]} moves three weeks later'):
+    with then(t'the {g["due date"]} moves three weeks later'):
         assert library.loans['Dune']['due'] == date(2026, 2, 12)
 
 
-@scenario('A late return costs a Fine')
+@scenario('A late return costs a fine')
 def test_fine_for_late_return():
-    with given(t'a {g["Loan"]} that is past its {g["Due Date"]}'):
+    with given(t'a {g["loan"]} that is past its {g["due date"]}'):
         library = Library()
         library.lend('Dune', 'Ada', date(2026, 1, 1))
-    with when(t'the {g["Member"]} returns the {g["Item"]} four days late'):
+    with when(t'the {g["member"]} returns the {g["item"]} four days late'):
         fine = library.fine('Dune', date(2026, 1, 26))
-    with then(t'the {g["Member"]} owes a {g["Fine"]}'):
+    with then(t'the {g["member"]} owes a {g["fine"]}'):
         assert fine == 40
 
 
-@scenario('A timely return costs no Fine')
+@scenario('A timely return costs no fine')
 def test_no_fine_for_timely_return():
-    with given(t'a {g["Loan"]} that is not yet past its {g["Due Date"]}'):
+    with given(t'a {g["loan"]} that is not yet past its {g["due date"]}'):
         library = Library()
         library.lend('Dune', 'Ada', date(2026, 1, 1))
-    with when(t'the {g["Member"]} returns the {g["Item"]}'):
+    with when(t'the {g["member"]} returns the {g["item"]}'):
         fine = library.fine('Dune', date(2026, 1, 10))
-    with then(t'the {g["Member"]} owes no {g["Fine"]}'):
+    with then(t'the {g["member"]} owes no {g["fine"]}'):
         assert fine == 0
