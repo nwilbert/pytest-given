@@ -251,22 +251,28 @@ def _wheel_members(wheel: Path) -> list[str]:
 
 
 def _smoke_test_install(
-    session: nox.Session, *install_args: str, described_as: str
+    session: nox.Session,
+    *install_args: str,
+    described_as: str,
+    pyproject: str | None = None,
 ) -> None:
-    """Run the smoke scenario against a pytest-given installed by `install_args`.
+    """Run the smoke scenario against a pytest-given installed by `install_args`,
+    or as a dependency of the throwaway project `pyproject` declares.
 
-    Runs from a throwaway directory: `--isolated --no-project` keeps uv from
-    resolving this repo, and being outside the project keeps pytest from finding
-    the rootdir conftest — together they guarantee the import under test is the
-    installed distribution rather than `src/`.
+    Runs from a throwaway directory: `--isolated`, with `--no-project` or a
+    project of its own, keeps uv from resolving this repo, and being outside the
+    project keeps pytest from finding the rootdir conftest — together they
+    guarantee the import under test is the installed distribution rather than
+    `src/`.
     """
-    with _throwaway_workdir(session) as workdir:
+    project_args = ['--no-project'] if pyproject is None else []
+    with _throwaway_workdir(session, pyproject) as workdir:
         (workdir / 'test_smoke.py').write_text(_SMOKE_TEST, encoding='utf-8')
         session.run(
             'uv',
             'run',
             '--isolated',
-            '--no-project',
+            *project_args,
             *install_args,
             'pytest',
             'test_smoke.py',
@@ -282,29 +288,34 @@ def _smoke_test_install(
 
 
 # uv finds no project config in a throwaway directory, so `[tool.uv]`'s
-# cooldown travels there as a uv.toml.
+# cooldown travels there, as a uv.toml or in a pyproject.toml's own `[tool.uv]`.
 _PYPROJECT = tomllib.loads(Path('pyproject.toml').read_text(encoding='utf-8'))
 _UV_CONFIG = _PYPROJECT['tool']['uv']
-_COOLDOWN_UV_TOML = '\n'.join(
-    [
-        f'exclude-newer = {json.dumps(_UV_CONFIG["exclude-newer"])}',
-        '[exclude-newer-package]',
-        *(
-            f'{json.dumps(package)} = {json.dumps(cutoff)}'
-            for package, cutoff in _UV_CONFIG.get('exclude-newer-package', {}).items()
-        ),
-        '',
-    ]
+_COOLDOWN_PACKAGES = ', '.join(
+    f'{json.dumps(package)} = {json.dumps(cutoff)}'
+    for package, cutoff in _UV_CONFIG.get('exclude-newer-package', {}).items()
 )
+_COOLDOWN_TOML = f"""\
+exclude-newer = {json.dumps(_UV_CONFIG['exclude-newer'])}
+exclude-newer-package = {{ {_COOLDOWN_PACKAGES} }}
+"""
 
 
 @contextmanager
-def _throwaway_workdir(session: nox.Session) -> Generator[Path]:
-    """Run the block from a fresh temporary directory, then restore the cwd."""
+def _throwaway_workdir(
+    session: nox.Session, pyproject: str | None = None
+) -> Generator[Path]:
+    """Run the block from a fresh temporary directory, then restore the cwd.
+
+    A `pyproject` holds the cooldown itself: uv ignores the `[tool.uv]` settings
+    that a uv.toml beside it sets too."""
     project_root = Path.cwd()
     with tempfile.TemporaryDirectory() as tmp:
         workdir = Path(tmp)
-        (workdir / 'uv.toml').write_text(_COOLDOWN_UV_TOML, encoding='utf-8')
+        if pyproject is None:
+            (workdir / 'uv.toml').write_text(_COOLDOWN_TOML, encoding='utf-8')
+        else:
+            (workdir / 'pyproject.toml').write_text(pyproject, encoding='utf-8')
         session.chdir(workdir)
         try:
             yield workdir
@@ -362,6 +373,31 @@ def _check_library_skills_discovery(
     session.log(f'library-skills discovers {", ".join(discovered)}')
 
 
+def _rehearsal_pyproject(requirement: str) -> str:
+    """A project taking pytest-given, and nothing else, from TestPyPI.
+
+    Anyone can register a dependency's name there, so the index is `explicit`:
+    uv asks it only for the packages `sources` names. An `--index` flag cannot
+    say that, and would offer TestPyPI's version of every dependency."""
+    return f"""\
+[project]
+name = "consumer"
+version = "0.0.0"
+requires-python = {json.dumps(_PYPROJECT['project']['requires-python'])}
+dependencies = [{json.dumps(requirement)}]
+
+[tool.uv]
+{_COOLDOWN_TOML}
+[[tool.uv.index]]
+name = "testpypi"
+url = "https://test.pypi.org/simple/"
+explicit = true
+
+[tool.uv.sources]
+pytest-given = {{ index = "testpypi" }}
+"""
+
+
 @nox.session
 def check_release(session: nox.Session) -> None:
     """Install pytest-given from an index and smoke-test what it serves.
@@ -387,22 +423,17 @@ def check_release(session: nox.Session) -> None:
     install_args = ['--refresh-package', 'pytest-given']
     # A release checked right after publishing is younger than the cooldown.
     install_args += ['--exclude-newer-package', 'pytest-given=false']
+    pyproject = None
     if target == 'testpypi':
-        install_args += [
-            '--index',
-            'https://test.pypi.org/simple/',
-            # pytest and jinja2 are not on TestPyPI and must still resolve
-            # against real PyPI.
-            '--index-strategy',
-            'unsafe-best-match',
-            # Rehearsals publish `.devN` versions, which are excluded by default.
-            '--prerelease',
-            'allow',
-        ]
-    install_args += ['--with', requirement]
+        pyproject = _rehearsal_pyproject(requirement)
+    else:
+        install_args += ['--with', requirement]
 
     _smoke_test_install(
-        session, *install_args, described_as=f'{requirement} from {target}'
+        session,
+        *install_args,
+        described_as=f'{requirement} from {target}',
+        pyproject=pyproject,
     )
     session.log(f'{requirement} from {target} passed a live smoke run')
 
