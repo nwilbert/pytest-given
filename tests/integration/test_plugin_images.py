@@ -75,13 +75,14 @@ def test_an_attached_image_is_stored_beside_each_report_file(pytester):
 
 
 @scenario(
-    'With --given-embed-attachments, the HTML holds its images and travels as one file',
+    'With `--given-embed-attachments`, the HTML holds its images and travels as one '
+    'file',
     tags=['spec/image-attachments'],
 )
 def test_embedded_images_leave_the_html_one_file(pytester):
     with given(t'a {pg["step"]} that attaches the bytes of a PNG screenshot'):
         pytester.makepyfile(_suite(repr(PNG)))
-    with when('the suite writes its JSON and HTML with --given-embed-attachments'):
+    with when('the suite writes its JSON and HTML with `--given-embed-attachments`'):
         result = pytester.runpytest(
             '--given-report=report.json',
             '--given-report=report.html',
@@ -128,7 +129,7 @@ def test_what_is_no_image_fails_the_run(pytester, content, remedy):
     with given(t'a test that calls attach with the label Screenshot and {content}'):
         (pytester.path / 'app.log').write_text('a line', encoding='utf-8')
         pytester.makepyfile(_suite(content))
-    with when('the suite runs with a JSON --given-report'):
+    with when('the suite runs with a JSON `--given-report`'):
         result = pytester.runpytest('--given-report=report.json')
     with then('the run fails and writes no report'):
         assert result.ret == _FAILED

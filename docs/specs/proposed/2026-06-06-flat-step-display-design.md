@@ -17,7 +17,7 @@ with given(t'a fully provisioned environment', flat=True):
 def db(): ...
 
 # Helper decorator (per the helper-args spec): collapse a multi-step routine
-@when(Template('I insert ${amount}'), flat=True)
+@when(lambda amount: t'I insert ${amount}', flat=True)
 def insert(machine, amount): ...
 
 # Annotated override: collapse someone else's noisy fixture body at the call site
@@ -50,19 +50,19 @@ The runtime path is: descriptor stores `flat` → `push_step` / fixture-recordin
 
 ```python
 def given(
-    text: str | templatelib.Template | Template,
+    text: StepText,
     *,
     flat: bool = False,
 ) -> StepDescriptor: ...
 
 def when(
-    text: str | templatelib.Template | Template,
+    text: StepText,
     *,
     flat: bool = False,
 ) -> StepDescriptor: ...
 
 def then(
-    text: str | templatelib.Template | Template,
+    text: StepText,
     *,
     flat: bool = False,
 ) -> StepDescriptor: ...

@@ -5,6 +5,7 @@ import pytest
 
 from pytest_given import attach, given, scenario, then, when, when_then
 from pytest_given.capture.file_glossary import ParagraphGlossary, TableGlossary
+from pytest_given.capture.glossary import Glossary as CodeGlossary
 from pytest_given.capture.glossary import TermHandle
 from pytest_given.capture.story import sentence
 from pytest_given.model import Glossary, NarrationTermRef, PytestGivenError, TermId
@@ -409,7 +410,9 @@ def test_a_markdown_glossary_declares_no_term_in_code(glossary_file):
         assert len(glossary.terms) == 3
     with then(t'it offers no way to declare one'):
         assert not callable(glossary)
-        assert not hasattr(glossary, 'term')
+        declaring = {'actor', 'work_object', 'activity', 'term', 'section'}
+        assert all(hasattr(CodeGlossary, name) for name in declaring)
+        assert declaring.isdisjoint(dir(glossary))
 
 
 def _write(tmp_path, text):

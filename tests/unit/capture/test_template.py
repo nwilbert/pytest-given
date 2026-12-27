@@ -181,18 +181,31 @@ def test_a_title_cannot_word_a_term_by_a_parametrize_argument(
         scenario(t'{glossary["Guest"](case.name)} books')  # type: ignore[arg-type]
 
 
+@scenario(
+    'A decorator without its call is refused, instead of taking the function below '
+    'it as its text',
+    tags=['spec/lambda-text', 'validation'],
+)
 def test_a_decorator_without_its_call_is_refused_and_calls_nothing() -> None:
-    def test_x() -> None:
-        raise AssertionError('called')
+    calls: list[str] = []
+    with given('a test function'):
 
-    for decorator in (scenario, given):
-        with pytest.raises(PytestGivenError, match='A decorator needs its text'):
-            decorator(test_x)  # type: ignore[arg-type]
+        def test_x() -> None:
+            calls.append('test_x')
+
+    with when('a bare `@scenario` and a bare `@given` are put on it'):
+        refusals = [_refusal(scenario, test_x), _refusal(given, test_x)]
+    with then('each is refused, saying that a decorator needs its text'):
+        assert all('A decorator needs its text' in refusal for refusal in refusals)
+    with then('each says that a function writing the text is called from a lambda'):
+        assert all('lambda size: cup(size)' in refusal for refusal in refusals)
+    with then('the function was not called'):
+        assert calls == []
 
 
 @scenario(
-    t'Identical {pg["boolean phrase"].s} are refused, since the {pg["step"]} would '
-    t'read the same in every row',
+    t'Identical {pg["boolean phrase"].s} in a title are refused, since it would read '
+    t'the same in every row',
     tags=['spec/boolean-phrases', 'validation'],
 )
 def test_a_title_refuses_identical_phrases_with_no_value_bound() -> None:
@@ -200,7 +213,7 @@ def test_a_title_refuses_identical_phrases_with_no_value_bound() -> None:
         title = t'it {case.flag:a|a}'
     with (
         when_then(
-            t'a {pg["scenario"]} is titled with it, with no value bound',
+            t'a {pg["scenario"]} is titled with it',
             'a `PytestGivenError` quotes the spec',
         ),
         pytest.raises(PytestGivenError, match=r'a\|a'),
@@ -488,8 +501,20 @@ def test_a_refusal_names_the_part_as_written() -> None:
         title_narration(t'a *{case.size:>5}* cup')
 
 
-@pytest.mark.parametrize('text', [3, None, len])
-def test_a_text_that_is_no_text_is_refused(text):
+@scenario(
+    t'A {pg["step"]} text or {pg["scenario title"]} of the wrong type is refused '
+    t'where it is written',
+    tags=['validation'],
+)
+@pytest.mark.parametrize('text', [3, None])
+def test_a_text_that_is_no_text_is_refused(text: object) -> None:
     """The schema would refuse the finished report without naming the step."""
-    with pytest.raises(PytestGivenError, match='a string or a t-string, or for a step'):
-        narration_from(text)
+    with given(t'a {pg["scenario title"]} and a {pg["step"]} of each phase'):
+        writers = (scenario, given, when, then)
+    with when(t'{text!r} is passed as the text of each'):
+        refusals = [_refusal(writer, text) for writer in writers]
+    with then('each is refused, saying which types a text can have'):
+        assert all(
+            'a string or a t-string, or for a step a lambda' in refusal
+            for refusal in refusals
+        )

@@ -588,7 +588,11 @@ def test_a_lambda_is_refused_in_a_test_body(
             t'a {phase_name} {pg["step"]} opens on a lambda',
             'a PytestGivenError says to pass the t-string itself',
         ),
-        pytest.raises(PytestGivenError, match='not supported in a test body'),
+        pytest.raises(
+            PytestGivenError,
+            match=rf'not supported in a test body.*pass the t-string itself, '
+            rf'{phase_name}\(t"',
+        ),
     ):
         open_lambda_step()
 

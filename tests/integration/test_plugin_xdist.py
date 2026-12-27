@@ -245,7 +245,7 @@ def test_an_xdist_run_reports_and_lints_like_a_serial_one(pytester):
         pytester.makepyfile(**_SPLIT_SUITE)
     with given('an ignore entry for test_a.py and an empty step in test_b.py'):
         pytester.makeini(_IGNORE_TEST_A_ONLY_THEN)
-    with when('the suite runs with --given-lint without -n, and on 2 xdist workers'):
+    with when('the suite runs with `--given-lint` without -n, and on 2 xdist workers'):
         serial = pytester.runpytest('--given-lint', '--given-report=serial.json')
         distributed = pytester.runpytest(
             '-n', '2', '-v', '--given-lint', '--given-report=xdist.json'

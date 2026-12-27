@@ -51,7 +51,7 @@ def test_file_glossary_kinds_resolved_in_report(pytester):
         attach('GLOSSARY.md', GLOSSARY_MD.strip())
         attach('test_file.py', TEST_FILE.strip())
         json_path = pytester.path / 'report.json'
-    with when('the suite runs with a JSON --given-report'):
+    with when('the suite runs with a JSON `--given-report`'):
         result = pytester.runpytest_subprocess('--given-report', str(json_path))
     with then('the scenario passes'):
         result.assert_outcomes(passed=1)
@@ -145,7 +145,7 @@ def test_saved_json_rerenders_sections_and_avoid(pytester):
         json_path = pytester.path / 'report.json'
         html_path = pytester.path / 'report.html'
     with when(
-        t'it runs with a JSON --given-report and the {pg["report"]} is re-rendered'
+        t'it runs with a JSON `--given-report` and the {pg["report"]} is re-rendered'
     ):
         result = pytester.runpytest_subprocess('--given-report', str(json_path))
         report = read_report(json_path)

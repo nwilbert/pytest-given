@@ -73,7 +73,7 @@ A recorder in another language writes the files beside its report itself, in any
 
 Scenarios:
 
-- ✅ [With --given-embed-attachments, the HTML holds its images and travels as one file](https://nwilbert.github.io/pytest-given/dev/examples/self-report.html#scenario=tests/integration/test_plugin_images.py::test_embedded_images_leave_the_html_one_file)
+- ✅ [With `--given-embed-attachments`, the HTML holds its images and travels as one file](https://nwilbert.github.io/pytest-given/dev/examples/self-report.html#scenario=tests/integration/test_plugin_images.py::test_embedded_images_leave_the_html_one_file)
 - ✅ [Markdown printed to stdout names an image, having no folder to link into](https://nwilbert.github.io/pytest-given/dev/examples/self-report.html#scenario=tests/integration/test_plugin_images.py::test_markdown_on_stdout_names_an_image)
 - ✅ [`pytest-given report` copies the images of a saved report beside the document it writes](https://nwilbert.github.io/pytest-given/dev/examples/self-report.html#scenario=tests/integration/test_cli.py::test_cli_report_copies_the_images)
 - ✅ [`pytest-given report` warns about an image whose file is missing, and shows its label instead](https://nwilbert.github.io/pytest-given/dev/examples/self-report.html#scenario=tests/integration/test_cli.py::test_cli_report_warns_about_a_missing_image)

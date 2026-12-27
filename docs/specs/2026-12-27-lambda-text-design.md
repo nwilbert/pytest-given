@@ -1,6 +1,6 @@
 # Lambdas as Deferred Text — Design Spec
 
-✅ [spec/lambda-text](https://nwilbert.github.io/pytest-given/dev/examples/self-report.html#tag=spec/lambda-text) (4 ✅)
+✅ [spec/lambda-text](https://nwilbert.github.io/pytest-given/dev/examples/self-report.html#tag=spec/lambda-text) (7 ✅)
 
 ## Goal
 
