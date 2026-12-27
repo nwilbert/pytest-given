@@ -228,17 +228,6 @@ def test_skipped_param_mixed(n):
 """
 
 
-def weighted_choice(rng: random.Random) -> object:
-    """Pick an emitter by weight."""
-    r = rng.random()
-    acc = 0.0
-    for emitter, weight in EMITTERS:
-        acc += weight
-        if r < acc:
-            return emitter
-    return EMITTERS[-1][0]
-
-
 HEADER = '''\
 """Auto-generated large-scenario suite for performance benchmarking.
 
@@ -265,9 +254,10 @@ def main(seed: int = 42, function_count: int = 3500) -> None:
         parts.append(emit_fixture(noun, 'session'))
         parts.append('\n')
 
+    emitters, weights = zip(*EMITTERS, strict=True)
     for i in range(function_count):
         domain = rng.choice(DOMAINS)
-        emitter = weighted_choice(rng)
+        [emitter] = rng.choices(emitters, weights)
         parts.append(emitter(i, rng, domain))
         parts.append('\n')
 

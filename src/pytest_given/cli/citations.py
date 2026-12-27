@@ -3,12 +3,10 @@ writes nothing; `update` rewrites what it can and reports what remains. The
 verb, not a flag, says whether a command line writes files."""
 
 import argparse
-import sys
 from pathlib import Path
 
 from ..citations import CitationsResult, check_citations, markdown_documents
 from ..model import (
-    PytestGivenError,
     plural,
     read_report,
     resolve_report_url,
@@ -88,18 +86,14 @@ def _add_listing_options(check_parser: argparse.ArgumentParser) -> None:
 def run_citations(args: argparse.Namespace) -> int:
     report_file: Path = args.report
     covering: list[str] = args.covering or []
-    try:
-        result = check_citations(
-            read_report(report_file),
-            markdown_documents(args.documents),
-            report_url=resolve_report_url(args.report_url, '--report-url'),
-            report_path=args.report_path,
-            update=args.update,
-            covering=covering,
-        )
-    except (PytestGivenError, OSError) as error:
-        print(f'Error: {error}', file=sys.stderr)
-        return 2
+    result = check_citations(
+        read_report(report_file),
+        markdown_documents(args.documents),
+        report_url=resolve_report_url(args.report_url, '--report-url'),
+        report_path=args.report_path,
+        update=args.update,
+        covering=covering,
+    )
     if args.update:
         return _report_update(result)
     return _report_check(result, listed=args.list_links or bool(covering))

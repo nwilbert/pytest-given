@@ -20,6 +20,7 @@ from ..model import (
     StoryId,
     TermId,
     build_term_crossrefs,
+    case_node_ids,
     rolled_up_status,
     scenario_identity,
     shown_title,
@@ -139,6 +140,23 @@ class CitationIndex:
         self._story_scenarios = story_scenarios
         self._term_scenarios = term_scenarios
         self.scenarios = _citable_scenarios(report)
+
+    @cached_property
+    def scenario_names(self) -> dict[str, ScenarioIdentity]:
+        """Each name a `#scenario=` fragment may give a scenario: a grouped
+        scenario's case node ID, the slug the copy-link button writes, and the
+        identity a citation writes, each overriding the one before."""
+        return {
+            **{
+                node_id: identity
+                for identity, scenario in self.scenarios.items()
+                for node_id in case_node_ids(scenario)
+            },
+            **{
+                scenario.slug: identity for identity, scenario in self.scenarios.items()
+            },
+            **{identity: identity for identity in self.scenarios},
+        }
 
     @cached_property
     def tags(self) -> dict[str, list[Scenario]]:

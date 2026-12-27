@@ -28,6 +28,7 @@ from ..model import (
     location_suffix,
     phrase_value_mismatch,
     render_interpolation,
+    written_format,
 )
 from .context import Format, Group, PartSite
 from .raw_params import RawParamValue, case_key
@@ -195,7 +196,7 @@ def check_promotable_expression(
     fix = 'bind it to a local and narrate that'
     if phase == 'then':
         fix = f'parametrize an expected outcome as its own column; otherwise {fix}'
-    slot_format = _written_format(part.conversion, part.format_spec)
+    slot_format = written_format(part.conversion, part.format_spec)
     raise _grouping_error(
         group,
         f'{part.expression!r} in {group.anchor.id!r} varies across '
@@ -307,7 +308,7 @@ def _check_phrase_value(
     if got is None:
         return
     raise PytestGivenError(
-        f'{{{part.name}{_written_format(part.conversion, part.format_spec)}}} in '
+        f'{{{part.name}{written_format(part.conversion, part.format_spec)}}} in '
         f'{case.id!r} is a phrase spec, which words a Boolean, so '
         f'it takes a bool and no conversion, but case {_case(case)} binds '
         f'it to {got}. Parametrize a Boolean, or drop the phrase spec and let the '
@@ -474,11 +475,4 @@ def detail_text(key: PartKey) -> str:
     if key.detail is None:
         return 'no formatting'
     conversion, format_spec = key.detail
-    return _written_format(conversion, format_spec) or 'no formatting'
-
-
-def _written_format(conversion: str | None, format_spec: str) -> str:
-    return (
-        f'{"!" + conversion if conversion else ""}'
-        f'{":" + format_spec if format_spec else ""}'
-    )
+    return written_format(conversion, format_spec) or 'no formatting'

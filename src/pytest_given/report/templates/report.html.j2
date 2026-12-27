@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme-default="{{ theme_default }}">
 <head>
-{%- set page_title = metadata.title or metadata.project %}
+{%- set page_title = metadata.display_name %}
 {% include '_head.html.j2' %}
 </head>
 <body x-data="reportApp()" :style="'--sidebar-w: ' + sidebarWidth + 'px'">
@@ -14,11 +14,10 @@
   {#- The view divs read this too: `role="tabpanel"` only where a tablist
       exists to belong to. -#}
   {%- set visible_count = tab_visibility.visible_count -%}
-  {%- set report_title = metadata.title or metadata.project %}
   <header class="topbar">
     {#- The title attribute is for when the title runs out of room and ends in
         an ellipsis. -#}
-    <div class="topbar-title" title="{{ report_title }}">{{ report_title }}</div>
+    <div class="topbar-title" title="{{ page_title }}">{{ page_title }}</div>
     {% if visible_count > 1 %}
     {#- The class paints the active tab; `aria-selected` announces it. No roving
         tabindex: three tabs do not earn the arrow-key handling. -#}
@@ -31,7 +30,7 @@
     <div class="topbar-meta">
       {#- The run by its time, the rest on hover or focus. -#}
       <span class="run-trigger" tabindex="0" aria-describedby="run-tip">
-        <time datetime="{{ metadata.timestamp }}" data-local-time>{{ (run_sheet[0] | selectattr('label', 'eq', 'Ran') | first).value }}</time>
+        <time datetime="{{ metadata.timestamp }}" data-local-time>{{ ran.value }}</time>
         {{- run_tip('run-tip', run_sheet) -}}
       </span>
       {{ theme_toggle() }}
@@ -274,7 +273,7 @@
               <span class="term-name">{{ term.canonical }}{{ copy_button('term', term.id, 'view=glossary&term=' ~ term.id) }}</span>
             </span>
             <div class="entry-body">
-              <div class="entry-def">{{ term | definition_md }}<span class="entry-def-badge" {% if term.definition %}style="display:none"{% endif %}>Undefined</span></div>
+              <div class="entry-def">{{ term | definition_md }}{% if not term.definition %}<span class="entry-def-badge">Undefined</span>{% endif %}</div>
               <div class="entry-summary meta-list">{% for part in entry.summary %}<span>{{ part }}</span>{% endfor %}</div>
             </div>
           </div>
@@ -296,18 +295,10 @@
                   {% endfor %}
                 </div>
                 {% endif %}
-                {% if entry.show_instances %}
+                {% if entry.show_other_forms %}
                 <div class="refs-line">
                   <span class="refs-label">Other forms:</span>
-                  {% for inst in agg.instances %}
-                  <span class="use-chip use-chip--static">{{ inst.display }}</span>
-                  {% endfor %}
-                </div>
-                {% endif %}
-                {% if entry.show_forms %}
-                <div class="refs-line">
-                  <span class="refs-label">Other forms:</span>
-                  {% for form in agg.forms %}
+                  {% for form in agg.other_forms %}
                   <span class="use-chip use-chip--static">{{ form }}</span>
                   {% endfor %}
                 </div>

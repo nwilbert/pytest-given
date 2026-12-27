@@ -583,7 +583,7 @@ def test_note_ignored() -> None:
 
 
 def test_one_finding_per_scenario_and_word() -> None:
-    glossary = _avoid_glossary('Customer', 'Patron')
+    glossary = _avoid_glossary('Customer', 'Client', 'Patron')
     booking = _worded_scenario('a Customer', 'the Customer again', 'a Patron')
     findings = _avoided_findings(glossary, booking)
     assert [finding.message for finding in findings] == [

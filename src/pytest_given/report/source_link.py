@@ -19,6 +19,7 @@ _STATIC_PRESETS: dict[str, str] = {
 _ALL_PRESET_NAMES = frozenset(_STATIC_PRESETS) | {'github'}
 
 _VALID_VARS = frozenset({'path', 'relpath', 'line', 'project', 'sha'})
+_VALID_VARS_LIST = ', '.join(sorted(_VALID_VARS))
 
 # The one help text for `--given-source-link` and the CLI's `--source-link`,
 # so the two entry points advertise the same presets and the same docs page.
@@ -27,11 +28,6 @@ SOURCE_LINK_HELP = (
     'none). Variables: see "Source links & tracebacks" in the pytest-given '
     'docs.'
 )
-
-
-def _valid_vars() -> str:
-    """The substitutable variables, for the messages that list them."""
-    return ', '.join(sorted(_VALID_VARS))
 
 
 def resolve_source_link_template(
@@ -84,7 +80,7 @@ def compile_source_link(
     if unknown:
         raise PytestGivenError(
             f'Unknown source-link template variable(s) {sorted(unknown)!r}. '
-            f'Valid: {_valid_vars()}.'
+            f'Valid: {_VALID_VARS_LIST}.'
         )
     if 'sha' in used and commit_sha is None:
         raise PytestGivenError(
@@ -112,7 +108,7 @@ def compile_source_link(
     except (KeyError, ValueError, IndexError) as error:
         raise PytestGivenError(
             f'Source-link template {template!r} fails to format: '
-            f'{type(error).__name__}: {error}. Valid: {_valid_vars()}.'
+            f'{type(error).__name__}: {error}. Valid: {_VALID_VARS_LIST}.'
         ) from error
     return substitute
 
@@ -137,13 +133,13 @@ def _extract_field_names(template: str) -> list[str]:
             raise PytestGivenError(
                 f'Source-link template field {{{field_name}}} uses attribute '
                 f'or index access; only bare variable names are supported. '
-                f'Valid: {_valid_vars()}.'
+                f'Valid: {_VALID_VARS_LIST}.'
             )
         if not field_name or field_name.isdigit():
             raise PytestGivenError(
                 f'Source-link template uses a positional field {{{field_name}}}; '
                 f'only named variables are supported (substitution passes '
-                f'keywords only). Valid: {_valid_vars()}.'
+                f'keywords only). Valid: {_VALID_VARS_LIST}.'
             )
         fields.append(field_name)
     return fields

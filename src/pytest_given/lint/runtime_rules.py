@@ -23,12 +23,14 @@ from ..model import (
     TermId,
     avoided_word,
     boolean_phrases,
+    build_term_crossrefs,
     definition_ref_text,
     derived_id,
-    iter_narrations,
     iter_steps,
     name_key,
     name_keys,
+    narration_parts,
+    plural,
     read_definition,
     scenario_identity,
 )
@@ -137,8 +139,7 @@ def _tag_shadows_term_findings(context: _Context) -> list[RawLintFinding]:
             shadow.scenarios.add(scenario_identity(scenario))
     findings: list[RawLintFinding] = []
     for slug, shadow in shadowing.items():
-        count = len(shadow.scenarios)
-        noun = 'scenario' if count == 1 else 'scenarios'
+        count = plural(len(shadow.scenarios), 'scenario')
         findings.append(
             RawLintFinding(
                 rule=TAG_SHADOWS_TERM,
@@ -146,7 +147,7 @@ def _tag_shadows_term_findings(context: _Context) -> list[RawLintFinding]:
                 location=None,
                 message=(
                     f'tag {shadow.tag!r} duplicates glossary term '
-                    f'{shadow.term.canonical!r} ({count} {noun}, '
+                    f'{shadow.term.canonical!r} ({count}, '
                     f'e.g. {shadow.example})'
                 ),
             )
@@ -160,19 +161,13 @@ def _dead_term_findings(context: _Context) -> list[RawLintFinding]:
     terms are often intentionally present (documented behavior)."""
     if context.glossary is None:
         return []
-    grouped, glossary, stories = context.grouped, context.glossary, context.stories
-    referenced: set[TermId] = set()
-    for scenario in grouped:
-        for narration in iter_narrations(scenario):
-            for part in narration.parts:
-                if isinstance(part, NarrationTermRef):
-                    referenced.add(part.term_id)
-    for story in stories:
-        for sentence in story.sentences:
-            for clause in sentence.clauses:
-                for ref in clause.parts:
-                    if isinstance(ref, NarrationTermRef):
-                        referenced.add(ref.term_id)
+    crossrefs = build_term_crossrefs(context.grouped, context.glossary, context.stories)
+    told = {
+        term_id
+        for term_id, aggregation in crossrefs.aggregations.items()
+        if aggregation.stories
+    }
+    referenced = crossrefs.term_scenarios.keys() | told
     return [
         RawLintFinding(
             rule=DEAD_TERM,
@@ -183,7 +178,7 @@ def _dead_term_findings(context: _Context) -> list[RawLintFinding]:
                 f'no step and no story sentence'
             ),
         )
-        for term in glossary.terms
+        for term in context.glossary.terms
         if term.id not in referenced
     ]
 
@@ -227,6 +222,9 @@ class _AvoidedWord:
     pattern: re.Pattern[str]
     preferred: tuple[str, ...]
 
+    def used_in(self, text: _Text) -> bool:
+        return self.pattern.search(text.text) is not None
+
 
 @dataclass(frozen=True)
 class _Text:
@@ -249,32 +247,32 @@ def _avoided_word_findings(context: _Context) -> list[RawLintFinding]:
         (scenario_identity(scenario), list(_scenario_texts(scenario)))
         for scenario in context.grouped
     ] + [(story.id, list(_story_texts(story))) for story in context.stories]
-    findings = (
-        _avoided_word_finding(word, texts, subject)
-        for subject, texts in subjects
-        for word in words
+    # Most texts use no avoided word, which one search can tell.
+    any_word = re.compile(
+        '|'.join(word.pattern.pattern for word in words), re.IGNORECASE
     )
-    return [finding for finding in findings if finding is not None]
+    return [
+        _avoided_word_finding(word, first_use, subject)
+        for subject, texts in subjects
+        if (suspects := [text for text in texts if any_word.search(text.text)])
+        for word in words
+        if (first_use := next(filter(word.used_in, suspects), None))
+    ]
 
 
 def _avoided_word_finding(
-    word: _AvoidedWord,
-    texts: list[_Text],
-    subject: str,
-) -> RawLintFinding | None:
-    for text in texts:
-        if word.pattern.search(text.text):
-            preferred = ' or '.join(repr(name) for name in word.preferred)
-            return RawLintFinding(
-                rule=AVOIDED_WORD,
-                subject=subject,
-                location=text.location,
-                message=(
-                    f'{text.kind} uses {word.spelling!r}, which the glossary '
-                    f'avoids in favour of {preferred}'
-                ),
-            )
-    return None
+    word: _AvoidedWord, first_use: _Text, subject: str
+) -> RawLintFinding:
+    preferred = ' or '.join(repr(name) for name in word.preferred)
+    return RawLintFinding(
+        rule=AVOIDED_WORD,
+        subject=subject,
+        location=first_use.location,
+        message=(
+            f'{first_use.kind} uses {word.spelling!r}, which the glossary '
+            f'avoids in favour of {preferred}'
+        ),
+    )
 
 
 def _avoided_words(glossary: Glossary) -> list[_AvoidedWord]:
@@ -323,10 +321,7 @@ def _scenario_texts(scenario: CapturedScenario) -> Iterator[_Text]:
 def _narration_texts(
     kind: str, location: SourceLocation | None, narration: Narration
 ) -> Iterator[_Text]:
-    if not narration.parts:
-        yield _Text(kind, location, unwrapped_text(narration.text, code=False))
-        return
-    for part in narration.parts:
+    for part in narration_parts(narration):
         if isinstance(part, NarrationLiteral):
             yield _Text(kind, location, unwrapped_text(part.value, code=False))
         elif isinstance(part, CapturedValue | CapturedPlaceholder):
@@ -348,7 +343,7 @@ def _story_texts(story: Story) -> Iterator[_Text]:
 
 
 # Keyed by rule id so `run_runtime_rules` skips a disabled rule entirely —
-# `dead-term`, off by default, walks every narration part and every clause.
+# `dead-term`, off by default, indexes every narration part and every clause.
 _RUNTIME_RULES: dict[RuleId, Callable[[_Context], list[RawLintFinding]]] = {
     MISSING_PHASE: _missing_phase_findings,
     TAG_SHADOWS_TERM: _tag_shadows_term_findings,

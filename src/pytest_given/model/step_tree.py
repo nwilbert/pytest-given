@@ -8,7 +8,7 @@ from typing import Annotated
 
 from annotated_types import Ge, MinLen
 
-from .schema import Narration, Scenario, SchemaDoc, Step
+from .schema import Narration, Scenario, SchemaDoc, Step, StoryId
 
 type StepPath = Annotated[
     tuple[Annotated[int, Ge(0)], ...],
@@ -50,3 +50,12 @@ def iter_narrations[S: Step](scenario: Scenario[S]) -> Iterator[Narration]:
     """A scenario's own narration followed by every step's, depth-first."""
     yield scenario.narration
     yield from (step.narration for step in iter_steps(scenario.steps))
+
+
+def iter_story_ids[S: Step](scenario: Scenario[S]) -> Iterator[StoryId]:
+    """Every story a scenario names, repeats included: in its `stories=`, or
+    through a pin of its own or of a step."""
+    yield from scenario.story_ids
+    yield from (pin.story_id for pin in scenario.pins or ())
+    for step in iter_steps(scenario.steps):
+        yield from (pin.story_id for pin in step.pins or ())

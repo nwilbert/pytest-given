@@ -14,7 +14,6 @@ from ..model import (
     ScenarioIdentity,
     StoryId,
     TermId,
-    case_node_ids,
     shown_title,
 )
 from ..report import (
@@ -63,14 +62,6 @@ class TargetResolver:
 
     def __init__(self, report: ReportData) -> None:
         self.index = CitationIndex.of(report)
-        self._by_slug = {
-            scenario.slug: cited for cited, scenario in self.index.scenarios.items()
-        }
-        self._by_case_node_id: dict[str, ScenarioIdentity] = {
-            node_id: cited
-            for cited, scenario in self.index.scenarios.items()
-            for node_id in case_node_ids(scenario)
-        }
         self._titled: dict[TitleForm, dict[str, list[ScenarioIdentity]]] = {}
 
     def resolve(self, target: Target) -> Target | None:
@@ -78,7 +69,8 @@ class TargetResolver:
         holds nothing it names."""
         match target.kind:
             case 'scenario':
-                return self._resolve_scenario(target.key)
+                cited = self.index.scenario_names.get(target.key)
+                return None if cited is None else Target('scenario', cited)
             case 'tag':
                 return target if target.key in self.index.tags else None
             case 'story':
@@ -148,15 +140,6 @@ class TargetResolver:
         return {
             term.canonical: term_id for term_id, (term, _) in self.index.terms.items()
         }
-
-    def _resolve_scenario(self, key: str) -> Target | None:
-        if key in self.index.scenarios:
-            return Target('scenario', key)
-        if key in self._by_slug:
-            return Target('scenario', self._by_slug[key])
-        if key in self._by_case_node_id:
-            return Target('scenario', self._by_case_node_id[key])
-        return None
 
 
 def _closest(

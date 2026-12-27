@@ -18,7 +18,7 @@ from ..model import (
 )
 from .checks import check_case_phrase_values
 from .narration import rebuilt
-from .raw_params import ParamInfo, ParamSpec, RawParamValue, case_key
+from .raw_params import ParamInfo, RawParamValue, case_key
 
 
 def per_case_scenarios(
@@ -27,13 +27,14 @@ def per_case_scenarios(
     """Each case of an opted-out group as its own scenario, its placeholders
     filled from its own parameters. Its title stays as authored, and its case
     ID comes from its `case_identity` wherever the title shows."""
-    return [_substituted(case, param_info[case_key(case)]) for case in cases]
+    return [_substituted(case, param_info[case_key(case)].params) for case in cases]
 
 
-def _substituted(scenario: CapturedScenario, spec: ParamSpec) -> CapturedScenario:
+def _substituted(
+    scenario: CapturedScenario, params: dict[str, RawParamValue]
+) -> CapturedScenario:
     """The case with every placeholder — in its name and in its steps — filled
     from its own parameters."""
-    params = spec.mapping()
     check_case_phrase_values(scenario, params)
     return replace(
         scenario,

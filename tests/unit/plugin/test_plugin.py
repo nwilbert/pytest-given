@@ -323,7 +323,12 @@ def test_makereport_takes_only_pytests_strict_xpass_message_as_an_error(
     hook = runtest.pytest_runtest_makereport(item, cast(Any, call))
     next(hook)
     report = SimpleNamespace(
-        when='call', passed=False, skipped=False, failed=True, longrepr='Timeout >1.0s'
+        when='call',
+        outcome='failed',
+        passed=False,
+        skipped=False,
+        failed=True,
+        longrepr='Timeout >1.0s',
     )
     with pytest.raises(StopIteration):
         hook.send(cast(pytest.TestReport, report))

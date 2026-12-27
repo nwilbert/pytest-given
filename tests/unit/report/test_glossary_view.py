@@ -6,7 +6,6 @@ from pytest_given.model import (
     Clause,
     Glossary,
     GlossaryTerm,
-    Metadata,
     Narration,
     NarrationTermRef,
     NodeId,
@@ -19,37 +18,13 @@ from pytest_given.model import (
     Story,
     StoryId,
     TermId,
-    Tool,
 )
 from pytest_given.report.glossary_view import (
     OTHER_SECTION,
     TermEntry,
     build_glossary_view,
 )
-
-
-def _ent(tid: str, display: str) -> NarrationTermRef:
-    return NarrationTermRef(term_id=TermId(tid), display=display)
-
-
-def _g() -> Glossary:
-    g = Glossary()
-    g.register(GlossaryTerm(id=TermId('guest'), kind='actor', canonical='Guest'))
-    g.register(GlossaryTerm(id=TermId('room'), kind='object', canonical='Room'))
-    g.register(GlossaryTerm(id=TermId('search'), kind='activity', canonical='search'))
-    return g
-
-
-def _meta() -> Metadata:
-    return Metadata(
-        project='p',
-        timestamp='t',
-        tools=(
-            Tool(role='language', name='Python', version='3.14.0'),
-            Tool(role='runner', name='pytest', version='8'),
-            Tool(role='recorder', name='pytest-given', version='0'),
-        ),
-    )
+from tests.unit.delta.builders import booking_glossary, meta, ref
 
 
 def test_a_term_summary_counts_its_other_forms_whatever_its_kind() -> None:
@@ -58,16 +33,16 @@ def test_a_term_summary_counts_its_other_forms_whatever_its_kind() -> None:
         clauses=(
             Clause(
                 parts=(
-                    _ent('guest', 'Alice'),
+                    ref('guest', 'Alice'),
                     NarrationTermRef(term_id=TermId('search'), display='searches for'),
-                    _ent('room', 'Room'),
+                    ref('room', 'Room'),
                 )
             ),
         ),
     )
     story = Story(id=StoryId('book'), title='Book', sentences=(sentence,))
     view = build_glossary_view(
-        ReportData(metadata=_meta(), stories=[story], glossary=_g())
+        ReportData(metadata=meta(), stories=[story], glossary=booking_glossary())
     )
     summaries = {
         entry.term.id: entry.summary
@@ -80,11 +55,11 @@ def test_a_term_summary_counts_its_other_forms_whatever_its_kind() -> None:
 
 
 def test_kind_summaries_use_irregular_plurals() -> None:
-    glossary = _g()
+    glossary = booking_glossary()
     glossary.register(
         GlossaryTerm(id=TermId('book'), kind='activity', canonical='book')
     )
-    view = build_glossary_view(ReportData(metadata=_meta(), glossary=glossary))
+    view = build_glossary_view(ReportData(metadata=meta(), glossary=glossary))
     assert [kind.summary for kind in view.grouping.kinds] == [
         '1 actor',
         '1 work object',
@@ -104,7 +79,7 @@ def _sectioned(*sections: str | None, kind: bool = True) -> ReportData:
             for index, section in enumerate(sections)
         ]
     )
-    return ReportData(metadata=_meta(), glossary=glossary)
+    return ReportData(metadata=meta(), glossary=glossary)
 
 
 def test_section_order_by_first_term() -> None:
@@ -184,7 +159,7 @@ def test_switch_visibility(
 
 def test_a_term_reaches_the_view_with_its_section_and_avoided_words() -> None:
     report = ReportData(
-        metadata=_meta(),
+        metadata=meta(),
         glossary=Glossary(
             terms=[
                 GlossaryTerm(
@@ -230,13 +205,15 @@ def test_term_entry_has_references_when_the_report_has_scenarios() -> None:
     scn = Scenario(
         id=NodeId('t::a'), narration=Narration(text='a'), suite=['m'], steps=[step]
     )
-    entries = _entries(ReportData(metadata=_meta(), scenarios=[scn], glossary=_g()))
+    entries = _entries(
+        ReportData(metadata=meta(), scenarios=[scn], glossary=booking_glossary())
+    )
     assert entries[TermId('room')].scenario_ids == []
     assert entries[TermId('room')].has_references is True
 
 
 def test_term_entry_has_no_references_in_a_report_without_scenarios() -> None:
-    report = ReportData(metadata=_meta(), glossary=_g())
+    report = ReportData(metadata=meta(), glossary=booking_glossary())
     assert _entries(report)[TermId('room')].has_references is False
     assert build_glossary_view(report).expandable_term_ids == []
 
@@ -249,7 +226,7 @@ def test_term_entry_has_references_with_only_an_avoid_list() -> None:
         )
     )
     glossary.register(GlossaryTerm(id=TermId('room'), kind='object', canonical='Room'))
-    report = ReportData(metadata=_meta(), glossary=glossary)
+    report = ReportData(metadata=meta(), glossary=glossary)
     assert _entries(report)[TermId('guest')].has_references is True
     assert _entries(report)[TermId('room')].has_references is False
     assert build_glossary_view(report).expandable_term_ids == [TermId('guest')]
@@ -268,7 +245,7 @@ def test_term_entry_flags_each_references_panel_line() -> None:
     )
     glossary.register(GlossaryTerm(id=TermId('room'), kind='object', canonical='Room'))
     sentence = Sentence(
-        id=SentenceId(1), clauses=(Clause(parts=(_ent('guest', 'Guest'),)),)
+        id=SentenceId(1), clauses=(Clause(parts=(ref('guest', 'Guest'),)),)
     )
     story = Story(id=StoryId('book'), title='Book', sentences=(sentence,))
     step = Step(
@@ -282,9 +259,7 @@ def test_term_entry_flags_each_references_panel_line() -> None:
         id=NodeId('t::a'), narration=Narration(text='a'), suite=['m'], steps=[step]
     )
     entries = _entries(
-        ReportData(
-            metadata=_meta(), scenarios=[scn], stories=[story], glossary=glossary
-        )
+        ReportData(metadata=meta(), scenarios=[scn], stories=[story], glossary=glossary)
     )
     guest, room = entries[TermId('guest')], entries[TermId('room')]
     assert (guest.show_avoid, guest.show_stories, guest.show_source) == (

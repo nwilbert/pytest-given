@@ -462,69 +462,52 @@ def _contains_assert_outside(stmts: list[ast.stmt], excluded: set[int]) -> bool:
     )
 
 
-def _contains_check(node: _BodyNode) -> bool:
+def _contains_check(node: ast.AST) -> bool:
     """Whether the node's subtree (body and with-items) checks anything."""
     return any(_is_check(sub) for sub in ast.walk(node))
 
 
 def _checks_unconditionally(stmts: Iterable[ast.stmt]) -> bool:
-    """Whether every run through *stmts* reaches a check.
+    """Whether every run through *stmts* reaches a check."""
+    return any(_always_checks(stmt) for stmt in stmts)
 
-    An `if` that calls `pytest.fail` counts: the `if` is the check. So does an
-    `if`/`else` whose branches all check. A loop over a literal with an
+
+def _always_checks(stmt: ast.stmt) -> bool:
+    """An `if` that calls `pytest.fail` counts: the `if` is the check. So does
+    an `if`/`else` whose branches all check. A loop over a literal with an
     unstarred item runs at least once.
     """
-    for stmt in stmts:
-        match stmt:
-            case ast.With() | ast.AsyncWith():
-                if any(
-                    _is_check(sub) for item in stmt.items for sub in ast.walk(item)
-                ) or _checks_unconditionally(stmt.body):
-                    return True
-            case ast.Try() | ast.TryStar():
-                if any(
-                    _checks_unconditionally(block)
-                    for block in (stmt.body, stmt.orelse, stmt.finalbody)
-                ):
-                    return True
-            case ast.For() | ast.AsyncFor():
-                if _runs_at_least_once(stmt.iter) and _checks_unconditionally(
-                    stmt.body
-                ):
-                    return True
-            case ast.If():
-                if any(
-                    isinstance(sub, ast.Call) and _is_pytest_call(sub.func, ('fail',))
-                    for sub in ast.walk(stmt)
-                ):
-                    return True
-                if stmt.orelse and (
-                    _checks_unconditionally(stmt.body)
-                    and _checks_unconditionally(stmt.orelse)
-                ):
-                    return True
-            case _ if not isinstance(stmt, _COMPOUND_STMTS):
-                if any(_is_check(sub) for sub in ast.walk(stmt)):
-                    return True
-    return False
-
-
-# Statements with a nested block; a check inside one runs only on some paths,
-# unless `_checks_unconditionally` knows the block always runs.
-_COMPOUND_STMTS = (
-    ast.If,
-    ast.For,
-    ast.AsyncFor,
-    ast.While,
-    ast.With,
-    ast.AsyncWith,
-    ast.Try,
-    ast.TryStar,
-    ast.Match,
-    ast.FunctionDef,
-    ast.AsyncFunctionDef,
-    ast.ClassDef,
-)
+    match stmt:
+        case ast.With() | ast.AsyncWith():
+            return any(
+                _is_check(sub) for item in stmt.items for sub in ast.walk(item)
+            ) or _checks_unconditionally(stmt.body)
+        case ast.Try() | ast.TryStar():
+            return any(
+                _checks_unconditionally(block)
+                for block in (stmt.body, stmt.orelse, stmt.finalbody)
+            )
+        case ast.For() | ast.AsyncFor():
+            return _runs_at_least_once(stmt.iter) and _checks_unconditionally(stmt.body)
+        case ast.If():
+            return any(
+                isinstance(sub, ast.Call) and _is_pytest_call(sub.func, ('fail',))
+                for sub in ast.walk(stmt)
+            ) or (
+                _checks_unconditionally(stmt.body)
+                and _checks_unconditionally(stmt.orelse)
+            )
+        case (
+            ast.While()
+            | ast.Match()
+            | ast.FunctionDef()
+            | ast.AsyncFunctionDef()
+            | ast.ClassDef()
+        ):
+            # A check in the nested block runs only on some paths.
+            return False
+        case _:
+            return _contains_check(stmt)
 
 
 def _runs_at_least_once(iterable: ast.expr) -> bool:

@@ -928,6 +928,10 @@ class Metadata:
     kind: Literal['report'] = 'report'
     schema_version: ReportSchemaVersion = REPORT_SCHEMA_VERSION
 
+    @property
+    def display_name(self) -> str:
+        return self.title or self.project
+
     def tool(self, role: ToolRole) -> Tool | None:
         return next((tool for tool in self.tools if tool.role == role), None)
 

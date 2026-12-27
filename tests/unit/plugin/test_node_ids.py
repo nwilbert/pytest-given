@@ -6,7 +6,6 @@ from pytest_given import given, scenario, then, when
 from pytest_given.model import (
     CaseId,
     CaseIdentity,
-    Metadata,
     Narration,
     NodeId,
     ParameterCase,
@@ -14,23 +13,11 @@ from pytest_given.model import (
     ParameterTable,
     ReportData,
     Scenario,
-    Tool,
     scenario_identity,
 )
 from pytest_given.plugin.node_ids import with_slugs
 from tests.ubiquitous_language import pg
-
-
-def _meta() -> Metadata:
-    return Metadata(
-        project='p',
-        timestamp='t',
-        tools=(
-            Tool(role='language', name='Python', version='3.14.0'),
-            Tool(role='runner', name='pytest', version='8'),
-            Tool(role='recorder', name='pytest-given', version='0'),
-        ),
-    )
+from tests.unit.delta.builders import meta
 
 
 def _scn(node_id: str) -> Scenario:
@@ -100,7 +87,7 @@ def test_a_slug_gains_a_case_or_directories_only_to_stay_unique() -> None:
 
 def test_scenario_slug_strips_test_prefix_and_py_and_dir() -> None:
     rd = ReportData(
-        metadata=_meta(),
+        metadata=meta(),
         scenarios=[
             _scn('examples/hotel-booking/test_hotel_booking.py::test_complete_booking')
         ],
@@ -115,7 +102,7 @@ def test_scenario_slug_strips_test_prefix_and_py_and_dir() -> None:
 
 def test_scenario_slug_drops_parametrization_tail_when_unique() -> None:
     rd = ReportData(
-        metadata=_meta(), scenarios=[_scn('pkg/test_pour.py::test_pour[water]')]
+        metadata=meta(), scenarios=[_scn('pkg/test_pour.py::test_pour[water]')]
     )
     index = build_scenario_slug_index(rd.scenarios)
     assert index[NodeId('pkg/test_pour.py::test_pour[water]')] == 'pour/pour'
@@ -123,7 +110,7 @@ def test_scenario_slug_drops_parametrization_tail_when_unique() -> None:
 
 def test_scenario_slug_drops_a_tail_holding_a_double_colon() -> None:
     rd = ReportData(
-        metadata=_meta(), scenarios=[_scn('pkg/test_ip.py::test_parse[::1]')]
+        metadata=meta(), scenarios=[_scn('pkg/test_ip.py::test_parse[::1]')]
     )
     index = build_scenario_slug_index(rd.scenarios)
     assert index[NodeId('pkg/test_ip.py::test_parse[::1]')] == 'ip/parse'
@@ -133,30 +120,30 @@ def test_scenario_slug_folds_unsafe_characters_in_the_path_too() -> None:
     """A `+` in a file or directory name would decode to a space in the
     fragment, as one in a parametrize tail would."""
     node_id = 'tests/c+d/test_a+b.py::test_x'
-    rd = ReportData(metadata=_meta(), scenarios=[_scn(node_id)])
+    rd = ReportData(metadata=meta(), scenarios=[_scn(node_id)])
     assert build_scenario_slug_index(rd.scenarios)[NodeId(node_id)] == 'a-b/x'
     rd = ReportData(
-        metadata=_meta(),
+        metadata=meta(),
         scenarios=[_scn(node_id), _scn('tests/e/test_a+b.py::test_x')],
     )
     assert build_scenario_slug_index(rd.scenarios)[NodeId(node_id)] == 'c-d/a-b/x'
 
 
 def test_scenario_slug_file_without_test_prefix_kept_verbatim() -> None:
-    rd = ReportData(metadata=_meta(), scenarios=[_scn('checks.py::test_run')])
+    rd = ReportData(metadata=meta(), scenarios=[_scn('checks.py::test_run')])
     index = build_scenario_slug_index(rd.scenarios)
     assert index[NodeId('checks.py::test_run')] == 'checks/run'
 
 
 def test_scenario_slug_empty_report_is_empty() -> None:
-    rd = ReportData(metadata=_meta())
+    rd = ReportData(metadata=meta())
     assert build_scenario_slug_index(rd.scenarios) == {}
 
 
 def test_scenario_slug_duplicate_basename_gains_its_directory() -> None:
     """Two test files sharing a basename is an ordinary layout, not an error."""
     rd = ReportData(
-        metadata=_meta(),
+        metadata=meta(),
         scenarios=[
             _scn('a/test_booking.py::test_make'),
             _scn('b/test_booking.py::test_make'),
@@ -172,7 +159,7 @@ def test_a_fallback_slug_dodges_a_slug_settled_elsewhere() -> None:
     back to their node IDs — and `d/e/f/x` is the slug `d/e/test_f.py::test_x`
     already settled on."""
     rd = ReportData(
-        metadata=_meta(),
+        metadata=meta(),
         scenarios=[
             _scn('d/e/test_f.py::test_x'),
             _scn('e/test_f.py::test_x'),
@@ -192,7 +179,7 @@ def test_scenario_slug_escalates_only_as_far_as_it_must() -> None:
     """Directories come back one level at a time, and only for the colliding
     scenarios — a scenario that is already unique keeps its short slug."""
     rd = ReportData(
-        metadata=_meta(),
+        metadata=meta(),
         scenarios=[
             _scn('t/u/a/test_x.py::test_y'),
             _scn('t/v/a/test_x.py::test_y'),
@@ -210,7 +197,7 @@ def test_scenario_slug_fallback_stays_fragment_safe() -> None:
     hand back characters `_fragment_safe` exists to remove — a `+` there
     decodes to a space and the deep link silently misses."""
     rd = ReportData(
-        metadata=_meta(),
+        metadata=meta(),
         scenarios=[_scn('test_x.py::test_y[a+b]'), _scn('test_x.py::test_y[a-b]')],
     )
     index = build_scenario_slug_index(rd.scenarios)
@@ -233,7 +220,7 @@ def test_scenario_slug_falls_back_to_the_node_id_when_paths_cannot_separate() ->
     """`test_x.py` beside `x.py` in one directory reads the same at every
     depth; the node ID is the only thing left that is unique."""
     rd = ReportData(
-        metadata=_meta(),
+        metadata=meta(),
         scenarios=[_scn('a/test_x.py::test_y'), _scn('a/x.py::test_y')],
     )
     index = build_scenario_slug_index(rd.scenarios)

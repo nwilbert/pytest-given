@@ -51,7 +51,7 @@ def render_md(
     ends its section. With no `image_target`, as for stdout, an image is named
     instead of linked.
     """
-    name = report.metadata.title or report.metadata.project
+    name = report.metadata.display_name
     blocks = [_heading(1, _text(name))]
     blocks.extend(
         _scenario_md(scenario, with_lines, sources, image_target)
@@ -182,7 +182,7 @@ def _param_table_md(
     and the trailing status column only as `has_status_column` says.
     """
     show_status = table.has_status_column
-    names = [_cell(column.name) for column in table.columns]
+    names = [_text(column.name) for column in table.columns]
     if table.has_custom_ids:
         names.insert(0, 'case ID')
     header = '| ' + ' | '.join(names) + ' |' + ' |' * show_status
@@ -193,7 +193,7 @@ def _param_table_md(
         # A generated id too long to inline only repeats a value the row shows.
         pytest_id: str = case.id
         if case.custom_id or len(pytest_id) <= _MAX_INLINE:
-            pytest_id = _cell(pytest_id)
+            pytest_id = _text(pytest_id)
         else:
             pytest_id = ''
         cells = [pytest_id] if table.has_custom_ids else []
@@ -222,7 +222,7 @@ def _case_status_cell(case: ParameterCase) -> str:
     if case.reason is None:
         return STATUS_GLYPH[case.status]
     return (
-        f'{STATUS_GLYPH[case.status]} {STATUS_LABEL[case.status]}: {_cell(case.reason)}'
+        f'{STATUS_GLYPH[case.status]} {STATUS_LABEL[case.status]}: {_text(case.reason)}'
     )
 
 
@@ -256,7 +256,7 @@ def _case_cell(
         return _text(print_cell(value))
     if _fits_inline(value.content):
         return code_span_markdown(value.content, in_table_row=True)
-    return _cell(column.name)
+    return _text(column.name)
 
 
 def _case_attachment_blocks(
@@ -306,7 +306,7 @@ def _fits_inline(content: str) -> bool:
     newline or a backtick would break the surrounding structure, and a
     300-character cell pushes every other column of the table off the terminal."""
     return (
-        not any(nl in content for nl in ('\r\n', '\n', '\r'))
+        LINE_BREAK.search(content) is None
         and '`' not in content
         and len(content) <= _MAX_INLINE
     )
@@ -338,10 +338,6 @@ def _text(text: str) -> str:
     the break in place without corrupting the surrounding structure.
     """
     return LINE_BREAK.sub('<br>', literal_markdown(text))
-
-
-def _cell(value: object) -> str:
-    return _text(str(value))
 
 
 def _step_md(step: Step, depth: int, image_target: ImageTarget | None) -> str:

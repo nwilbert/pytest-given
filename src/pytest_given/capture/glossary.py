@@ -3,7 +3,7 @@
 import difflib
 from abc import ABC, abstractmethod
 from collections.abc import Callable, Iterable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import cache
 
 from ..model import (
@@ -250,16 +250,9 @@ class TermInstance(TermHandleBase):
 
 
 def terms_match(existing: GlossaryTerm, candidate: GlossaryTerm) -> bool:
-    """Whether two terms are the same registration: kind, canonical,
-    definition, section and avoid entries agree. `source` is intentionally
-    excluded."""
-    return (
-        existing.kind == candidate.kind
-        and existing.canonical == candidate.canonical
-        and existing.definition == candidate.definition
-        and existing.section == candidate.section
-        and existing.avoid == candidate.avoid
-    )
+    """Whether two terms are the same registration: everything but `source`
+    agrees."""
+    return replace(existing, source=candidate.source) == candidate
 
 
 def unique_avoid(entries: Iterable[str]) -> tuple[str, ...]:

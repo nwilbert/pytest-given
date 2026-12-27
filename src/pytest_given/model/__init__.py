@@ -26,6 +26,7 @@ from .narration import (
     captured_placeholder,
     merged_literals,
     narration_of,
+    narration_parts,
     narration_text,
     parts_in_context,
     phrase_value_mismatch,
@@ -37,6 +38,7 @@ from .narration import (
     shown_title,
     spanned_part,
     texts_in_context,
+    written_format,
 )
 from .report_url import ReportUrl, resolve_report_url
 from .schema import (
@@ -117,7 +119,6 @@ from .schema import (
     schema_file_name,
     shared_case_reason,
     slug_problem,
-    suite_problem,
     suite_text,
 )
 from .serde import (
@@ -134,11 +135,11 @@ from .step_tree import (
     StepPath,
     iter_narrations,
     iter_steps,
+    iter_story_ids,
     map_steps,
     walk_steps,
 )
 from .term_refs import (
-    INSTANCE_KINDS,
     GlossaryAggregation,
     TermCrossRefs,
     build_term_crossrefs,
@@ -157,7 +158,6 @@ from .text import (
 __all__ = [
     'FAILING_STATUSES',
     'FILE_PATH_FORBIDDEN',
-    'INSTANCE_KINDS',
     'PHASES',
     'REPORT_SCHEMA_VERSION',
     'SCHEMAS_URL',
@@ -251,6 +251,7 @@ __all__ = [
     'iter_images',
     'iter_narrations',
     'iter_steps',
+    'iter_story_ids',
     'l_form',
     'load_document',
     'location_suffix',
@@ -259,6 +260,7 @@ __all__ = [
     'name_key',
     'name_keys',
     'narration_of',
+    'narration_parts',
     'narration_text',
     'param_id',
     'parts_in_context',
@@ -286,10 +288,10 @@ __all__ = [
     'slug_problem',
     'spanned_part',
     'stored_name',
-    'suite_problem',
     'suite_text',
     'texts_in_context',
     'walk_steps',
     'with_image_paths',
     'with_resolved_report_url',
+    'written_format',
 ]

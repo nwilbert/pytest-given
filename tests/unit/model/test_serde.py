@@ -39,6 +39,7 @@ from pytest_given.model import (
     report_to_dict,
 )
 from tests.ubiquitous_language import pg
+from tests.unit.delta.builders import meta
 from tests.unit.model.builders import every_field_populated
 
 
@@ -46,20 +47,8 @@ def _round_trip(report):
     return report_from_dict(report_to_dict(report))
 
 
-def _meta():
-    return Metadata(
-        project='p',
-        timestamp='t',
-        tools=(
-            Tool(role='language', name='Python', version='3.14.0'),
-            Tool(role='runner', name='pytest', version='8'),
-            Tool(role='recorder', name='pytest-given', version='0'),
-        ),
-    )
-
-
 def _restored(scenario: Scenario) -> Scenario:
-    return _round_trip(ReportData(metadata=_meta(), scenarios=[scenario])).scenarios[0]
+    return _round_trip(ReportData(metadata=meta(), scenarios=[scenario])).scenarios[0]
 
 
 def _dummy_metadata() -> Metadata:
@@ -224,7 +213,7 @@ def test_a_report_of_captured_steps_leaves_their_sources_out() -> None:
     scenario = Scenario(
         id=NodeId('i'), narration=Narration(text='n'), suite=['m'], steps=[step]
     )
-    step_dict = report_to_dict(ReportData(metadata=_meta(), scenarios=[scenario]))[
+    step_dict = report_to_dict(ReportData(metadata=meta(), scenarios=[scenario]))[
         'scenarios'
     ][0]['steps'][0]
     assert 'source' not in step_dict
@@ -582,7 +571,7 @@ def test_clause_part_variants_round_trip():
     path = Clause(parts=parts)
     sentence = Sentence(id=SentenceId(1), clauses=(path,))
     story = Story(id=StoryId('s'), title='S', sentences=(sentence,))
-    report = ReportData(metadata=_meta(), stories=[story])
+    report = ReportData(metadata=meta(), stories=[story])
     rt = _round_trip(report)
     rt_parts = rt.stories[0].sentences[0].clauses[0].parts
     assert rt_parts == parts
@@ -592,7 +581,7 @@ def test_glossary_round_trips_and_rebuilds_index():
     g = Glossary()
     g.register(GlossaryTerm(id=TermId('guest'), kind='actor', canonical='Guest'))
     g.register(GlossaryTerm(id=TermId('room'), kind='object', canonical='Room'))
-    report = ReportData(metadata=_meta(), glossary=g)
+    report = ReportData(metadata=meta(), glossary=g)
     rt = _round_trip(report)
     assert rt.glossary is not None
     assert rt.glossary.get(TermId('guest')).canonical == 'Guest'
@@ -608,13 +597,13 @@ def test_narration_term_ref_round_trips():
         ),
     )
     scn = Scenario(id=NodeId('n'), narration=narration, suite=['m'], slug='n')
-    report = ReportData(metadata=_meta(), scenarios=[scn])
+    report = ReportData(metadata=meta(), scenarios=[scn])
     rt = _round_trip(report)
     assert rt.scenarios[0].narration.parts == narration.parts
 
 
 def test_report_data_with_no_glossary_or_stories_round_trips():
-    report = ReportData(metadata=_meta())
+    report = ReportData(metadata=meta())
     rt = _round_trip(report)
     assert rt.glossary is None
     assert rt.stories == []
@@ -633,7 +622,7 @@ def test_scenario_story_ids_and_pins_round_trip():
         story_ids=(StoryId('book'),),
         pins=pins,
     )
-    report = ReportData(metadata=_meta(), scenarios=[scn])
+    report = ReportData(metadata=meta(), scenarios=[scn])
     rt = _round_trip(report)
     assert rt.scenarios[0].story_ids == (StoryId('book'),)
     assert rt.scenarios[0].pins == pins
@@ -654,7 +643,7 @@ def test_not_pinned_and_pinned_to_nothing_round_trip_apart():
         steps=steps,
         pins=(),
     )
-    data = report_to_dict(ReportData(metadata=_meta(), scenarios=[scn]))
+    data = report_to_dict(ReportData(metadata=meta(), scenarios=[scn]))
     assert [step['pins'] for step in data['scenarios'][0]['steps']] == [None, []]
     replayed = report_from_dict(data).scenarios[0]
     assert replayed.pins == ()
@@ -665,7 +654,7 @@ def test_sentence_name_round_trips_and_defaults_to_none():
     named = Sentence(id=SentenceId(1), clauses=(), name=SentenceName('cancel'))
     unnamed = Sentence(id=SentenceId(2), clauses=())
     story = Story(id=StoryId('book'), title='Book', sentences=(named, unnamed))
-    report = ReportData(metadata=_meta(), stories=[story])
+    report = ReportData(metadata=meta(), stories=[story])
     data = report_to_dict(report)
     assert [one['name'] for one in data['stories'][0]['sentences']] == ['cancel', None]
     del data['stories'][0]['sentences'][1]['name']
@@ -688,7 +677,7 @@ def test_step_pins_round_trip():
             )
         ],
     )
-    report = ReportData(metadata=_meta(), scenarios=[scn])
+    report = ReportData(metadata=meta(), scenarios=[scn])
     rt = _round_trip(report)
     assert rt.scenarios[0].steps[0].pins == pins
 
@@ -746,7 +735,7 @@ def test_none_definition_round_trips():
     term = GlossaryTerm(
         id=TermId('guest'), kind='actor', canonical='Guest', definition=None
     )
-    report = ReportData(metadata=_meta(), glossary=Glossary(terms=[term]))
+    report = ReportData(metadata=meta(), glossary=Glossary(terms=[term]))
     restored = report_from_dict(report_to_dict(report))
     assert restored.glossary is not None
     assert restored.glossary.terms[0].definition is None
@@ -764,7 +753,7 @@ def test_a_definition_with_ref_parts_round_trips():
     term = GlossaryTerm(
         id=TermId('book'), kind='activity', canonical='book', definition=definition
     )
-    report = ReportData(metadata=_meta(), glossary=Glossary(terms=[term]))
+    report = ReportData(metadata=meta(), glossary=Glossary(terms=[term]))
     as_dict = report_to_dict(report)
     assert as_dict['glossary']['terms'][0]['definition']['parts'][1] == {
         'term_id': 'room',
@@ -776,7 +765,7 @@ def test_a_definition_with_ref_parts_round_trips():
 
 
 def test_a_value_part_in_a_definition_is_refused():
-    as_dict = report_to_dict(ReportData(metadata=_meta(), glossary=Glossary()))
+    as_dict = report_to_dict(ReportData(metadata=meta(), glossary=Glossary()))
     as_dict['glossary'] = {
         'terms': [
             {
@@ -991,7 +980,7 @@ def test_glossary_term_section_and_avoid_round_trip() -> None:
         )
     )
     g.register(GlossaryTerm(id=TermId('room'), kind='object', canonical='Room'))
-    restored = _round_trip(ReportData(metadata=_meta(), glossary=g))
+    restored = _round_trip(ReportData(metadata=meta(), glossary=g))
     assert restored.glossary is not None
     guest = restored.glossary.get(TermId('guest'))
     assert (guest.section, guest.avoid) == ('Booking', ('Customer', 'Client (old)'))
@@ -1041,7 +1030,7 @@ def test_a_malformed_report_lists_the_path_and_reason_of_each_problem():
     ],
 )
 def test_a_report_of_another_schema_version_is_refused_in_one_line(version, named):
-    payload = report_to_dict(ReportData(metadata=_meta()))
+    payload = report_to_dict(ReportData(metadata=meta()))
     if version is None:
         del payload['metadata']['schema_version']
     else:
@@ -1072,7 +1061,7 @@ def test_a_report_with_many_errors_lists_ten_and_counts_the_rest():
     scenario = Scenario(
         id=NodeId('t.py::t'), narration=Narration(text='x'), suite=['m']
     )
-    payload = report_to_dict(ReportData(metadata=_meta(), scenarios=[scenario] * 15))
+    payload = report_to_dict(ReportData(metadata=meta(), scenarios=[scenario] * 15))
     for scenario_dict in payload['scenarios']:
         scenario_dict['status'] = 'errored'
     with pytest.raises(PytestGivenError) as raised:
@@ -1113,7 +1102,7 @@ def test_further_error_round_trips() -> None:
         further=[ErrorInfo(message='second', error_tail='E   AssertionError')],
     )
     report = ReportData(
-        metadata=_meta(),
+        metadata=meta(),
         scenarios=[
             Scenario(
                 id=NodeId('t.py::t'),

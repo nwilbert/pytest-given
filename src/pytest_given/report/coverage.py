@@ -15,6 +15,7 @@ from ..model import (
     StoryId,
     TermId,
     iter_steps,
+    iter_story_ids,
     scenario_identity,
 )
 
@@ -41,7 +42,10 @@ def build_coverage_map(report: ReportData) -> CoverageMap:
     result: CoverageMap = {}
     for scenario in report.scenarios:
         per_story: dict[StoryId, set[SentenceId]] = {}
+        named = set(iter_story_ids(scenario))
         for index in indexes:
+            if index.story_id not in named:
+                continue
             covered = compute_coverage(scenario, index)
             if covered or index.story_id in scenario.story_ids:
                 per_story[index.story_id] = covered

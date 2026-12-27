@@ -36,7 +36,7 @@ from ..model import (
     Scenario,
     Story,
     Tool,
-    iter_steps,
+    iter_story_ids,
     report_to_dict,
 )
 from ..report import emit_sinks, sink_failure, write_console_as_utf8
@@ -302,21 +302,11 @@ def _warn_of_undeclared_stories(
     earlier `pytest.main()` in the same process — is not among them, and
     neither is the coverage the scenarios naming it earn."""
     declared = {story.id for story in stories}
-    named = (
+    undeclared = dict.fromkeys(
         story_id
         for scenario in scenarios
-        for story_id in (
-            *scenario.story_ids,
-            *(pin.story_id for pin in scenario.pins or ()),
-            *(
-                pin.story_id
-                for step in iter_steps(scenario.steps)
-                for pin in step.pins or ()
-            ),
-        )
-    )
-    undeclared = dict.fromkeys(
-        story_id for story_id in named if story_id not in declared
+        for story_id in iter_story_ids(scenario)
+        if story_id not in declared
     )
     if undeclared:
         warnings.warn(

@@ -6,7 +6,6 @@ delta JSON."""
 __lazy_modules__ = ['pytest_given.delta', 'pytest_given.model', 'pytest_given.report']
 
 import argparse
-import sys
 from pathlib import Path
 
 from ..delta import Change, DeltaData, change_counts, compare_reports, delta_to_dict
@@ -116,23 +115,18 @@ def run_delta(args: argparse.Namespace) -> int:
     paths: list[Path] = (
         [args.first] if args.second is None else [args.first, args.second]
     )
-    try:
-        config = _sink_config(args, paths)
-        rendered = emit_delta_sinks(
-            lambda: (
-                (read_report_json(args.first), args.first.as_posix())
-                if args.second is None
-                else _compare(
-                    args, read_report_json(args.first), read_report_json(args.second)
-                )
-            ),
-            config,
-            before_images=image_directories(paths[0]),
-            after_images=image_directories(paths[-1]),
-        )
-    except (PytestGivenError, OSError) as error:
-        print(f'Error: {error}', file=sys.stderr)
-        return 2
+    rendered = emit_delta_sinks(
+        lambda: (
+            (read_report_json(args.first), args.first.as_posix())
+            if args.second is None
+            else _compare(
+                args, read_report_json(args.first), read_report_json(args.second)
+            )
+        ),
+        _sink_config(args, paths),
+        before_images=image_directories(paths[0]),
+        after_images=image_directories(paths[-1]),
+    )
     print_warnings(rendered.warnings)
     for rendered_file in rendered.files:
         print(f'Delta generated: {rendered_file.path}')

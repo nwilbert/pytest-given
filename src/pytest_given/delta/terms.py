@@ -143,14 +143,8 @@ def term_facts(report: ReportData) -> dict[TermId, TermFacts]:
     facts: dict[TermId, TermFacts] = {}
     for term in glossary.terms:
         aggregation = crossrefs.aggregations.get(term.id)
-        forms = (
-            [instance.display for instance in aggregation.instances]
-            + [str(form) for form in aggregation.forms]
-            if aggregation
-            else []
-        )
         facts[term.id] = TermFacts(
-            other_forms=tuple(dict.fromkeys(forms)),
+            other_forms=tuple(aggregation.other_forms) if aggregation else (),
             scenario_count=len(crossrefs.term_scenarios.get(term.id, [])),
         )
     return facts

@@ -29,7 +29,6 @@ from .checks import (
 from .columns import (
     ColumnBuilder,
     cell_text,
-    leaves_cell_plain,
     param_cell,
 )
 from .context import Format, PartSite
@@ -230,21 +229,11 @@ def _slot_renderings(
     its display, and falls back to plain coercion for a value whose
     `__format__` refuses the spec.
     """
+    fmt: Format = (part.conversion, part.format_spec)
     out: dict[NodeId, str] = {}
     for case_id, params in case_params.items():
         assert part.name in params, (
             f'{part.name!r} points at a param column, so every case binds it'
         )
-        out[case_id] = cell_text(param_cell(params[part.name], _slot_format(part)))
+        out[case_id] = cell_text(param_cell(params[part.name], fmt))
     return out
-
-
-def _slot_format(part: CapturedPlaceholder) -> Format | None:
-    """The formatting this slot needs from its cell, or None when it leaves the
-    cell plain.
-
-    None is what makes `param_cell` unwrap a glossary term instance to its
-    display, where `format(value, '')` would render the whole `Glossary` repr.
-    """
-    fmt: Format = (part.conversion, part.format_spec)
-    return None if leaves_cell_plain(fmt) else fmt

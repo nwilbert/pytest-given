@@ -19,8 +19,6 @@ from ..model import (
     FileAttachment,
     Glossary,
     ReportData,
-    ScenarioIdentity,
-    case_node_ids,
     plural,
     scenario_identity,
     shown_title,
@@ -41,7 +39,7 @@ from .html_narration import (
 )
 from .images import ImageTarget, link_target
 from .palette import param_column_colors
-from .run_facts import run_sheet
+from .run_facts import run_sheet, time_fact
 from .step_layout import (
     ParamColorMap,
     build_param_color_map,
@@ -201,6 +199,7 @@ def _render_context(
     visibility = tab_visibility(report)
     return {
         'metadata': report.metadata,
+        'ran': time_fact('Ran', report.metadata.timestamp),
         'run_sheet': run_sheet(report.metadata),
         'theme_default': theme,
         'scenarios': report.scenarios,
@@ -234,25 +233,9 @@ def _render_context(
                 'term_scenarios': glossary_view.term_scenarios,
                 'scenario_sentences': scn_covers,
                 'sentence_labels': sentence_labels,
-                'scenario_names': _scenario_names(report),
+                'scenario_names': citation_index.scenario_names,
                 'citations': citation_data(report, citation_index),
             }
         ),
         **bundled_assets(),
-    }
-
-
-def _scenario_names(report: ReportData) -> dict[str, ScenarioIdentity]:
-    """Each name `#scenario=` opens a scenario by: a grouped scenario's case
-    node ID, the slug the copy-link button writes, and the identity a citation
-    writes, each overriding the one before, as `citations check` resolves them."""
-    named = [(scenario, scenario_identity(scenario)) for scenario in report.scenarios]
-    return {
-        **{
-            node_id: identity
-            for scenario, identity in named
-            for node_id in case_node_ids(scenario)
-        },
-        **{scenario.slug: identity for scenario, identity in named},
-        **{identity: identity for _, identity in named},
     }

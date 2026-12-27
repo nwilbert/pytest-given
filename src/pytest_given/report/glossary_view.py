@@ -7,7 +7,6 @@ from dataclasses import dataclass
 from typing import Literal, NamedTuple
 
 from ..model import (
-    INSTANCE_KINDS,
     GlossaryAggregation,
     GlossaryTerm,
     ReportData,
@@ -34,8 +33,7 @@ class TermEntry:
     scenario_ids: list[ScenarioIdentity]
     show_avoid: bool
     show_stories: bool
-    show_instances: bool
-    show_forms: bool
+    show_other_forms: bool
     show_scenario_link: bool
     show_no_scenario_note: bool
     show_source: bool
@@ -48,8 +46,7 @@ class TermEntry:
         return (
             self.show_avoid
             or self.show_stories
-            or self.show_instances
-            or self.show_forms
+            or self.show_other_forms
             or self.show_scenario_link
             or self.show_no_scenario_note
             or self.show_source
@@ -253,25 +250,13 @@ def _term_entry(
 ) -> TermEntry:
     aggregation = crossrefs.aggregations.get(term.id, GlossaryAggregation())
     scenario_ids = crossrefs.term_scenarios.get(term.id, [])
-    show_instances = term.kind in INSTANCE_KINDS and bool(aggregation.instances)
-    show_forms = term.kind == 'activity' and bool(aggregation.forms)
-    # An instance and an activity's inflection are both a term's other forms:
-    # the card lists and counts them under one label.
-    other_forms = (
-        len(aggregation.instances)
-        if show_instances
-        else len(aggregation.forms)
-        if show_forms
-        else 0
-    )
     return TermEntry(
         term=term,
         aggregation=aggregation,
         scenario_ids=scenario_ids,
         show_avoid=bool(term.avoid),
         show_stories=bool(aggregation.stories),
-        show_instances=show_instances,
-        show_forms=show_forms,
+        show_other_forms=bool(aggregation.other_forms),
         show_scenario_link=bool(scenario_ids),
         # Only a report with scenarios says that none of them uses the term.
         show_no_scenario_note=has_scenarios and not scenario_ids,
@@ -279,7 +264,7 @@ def _term_entry(
         summary=tuple(
             part
             for part in (
-                plural_if_any(other_forms, 'other form'),
+                plural_if_any(len(aggregation.other_forms), 'other form'),
                 plural_if_any(len(aggregation.stories), 'story'),
                 plural_if_any(len(scenario_ids), 'scenario'),
             )

@@ -18,7 +18,7 @@
   {%- endmacro -%}
 
   {%- macro status_dot(status) -%}
-    <span class="dot-{{ status }}">{{ status | status_glyph }}</span>
+    <span class="status-dot {{ status }}">{{ status | status_glyph }}</span>
   {%- endmacro -%}
 
   {#- A case's status in its table row, and its skip or xfail reason. -#}
@@ -178,7 +178,7 @@
       <div class="error-message">{{ error.message }}</div>
       {%- if internal_count -%}
         <button class="error-toggle" type="button" @click="showInternal = !showInternal">
-          <span x-show="!showInternal">Show {{ internal_count }} internal frame{{ '' if internal_count == 1 else 's' }}</span>
+          <span x-show="!showInternal">Show {{ internal_count | plural('internal frame') }}</span>
           <span x-show="showInternal" x-cloak>Hide internal frames</span>
         </button>
       {%- endif -%}
@@ -304,7 +304,7 @@
       its children when it has any. The delta page shares these three. -#}
   {%- macro step_text(step, step_id, text) -%}
   <div class="step-text">
-    {%- if step.children and step.children | length > 0 -%}
+    {%- if step.children -%}
       <span class="step-toggle" @click="toggleStep('{{ step_id }}')">
         <button type="button" class="disclosure-btn"
                 :aria-expanded="!!expandedSteps['{{ step_id }}']"
@@ -375,7 +375,7 @@
             has. Skipped and Expected failure hide instead, being the rare
             ones. -#}
         {%- for status in statuses %}
-        <button type="button" class="btn-reset status-pill" :class="{ 'active-{{ status }}': shownStatuses.{{ status }} }" :aria-pressed="shownStatuses.{{ status }}" @click="shownStatuses.{{ status }} = !shownStatuses.{{ status }}" {% if status in ('passed', 'failed') %}:disabled="counts.{{ status }} === 0"{% else %}x-show="counts.{{ status }} > 0"{% endif %}>{{ status | status_glyph }} {{ status | status_label | capitalize }} <span x-text="counts.{{ status }}"></span></button>
+        <button type="button" class="btn-reset status-pill {{ status }}" :class="{ 'active-status': shownStatuses.{{ status }} }" :aria-pressed="shownStatuses.{{ status }}" @click="shownStatuses.{{ status }} = !shownStatuses.{{ status }}" {% if status in ('passed', 'failed') %}:disabled="counts.{{ status }} === 0"{% else %}x-show="counts.{{ status }} > 0"{% endif %}>{{ status | status_glyph }} {{ status | status_label | capitalize }} <span x-text="counts.{{ status }}"></span></button>
         {%- endfor %}
       </div>
     </div>

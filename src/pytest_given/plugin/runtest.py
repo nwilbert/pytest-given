@@ -1,7 +1,6 @@
 """The per-item hooks — what happens around one test."""
 
 from collections.abc import Generator
-from typing import TYPE_CHECKING
 
 import pytest
 from _pytest._code.code import ExceptionChainRepr
@@ -19,9 +18,6 @@ from .case_ids import is_custom_id
 from .fixtures import graft_fixture_recordings
 from .node_ids import base_id, case_identity_of
 from .state import given_config, scenario_marker, session_collector, session_state
-
-if TYPE_CHECKING:
-    from _pytest._code.code import TracebackEntry
 
 
 @pytest.hookimpl(hookwrapper=True, tryfirst=True)
@@ -90,13 +86,11 @@ def _capture_param_spec(item: pytest.Item, node_id: NodeId, *, group: bool) -> N
     if callspec is None:
         return
     funcargs = getattr(item, 'funcargs', {})
-    names = list(callspec.params.keys())
     session_state(item.config).param_info[node_id] = ParamSpec(
-        names=names,
-        values=[
-            snapshot_param_value(funcargs.get(name, callspec.params[name]))
-            for name in names
-        ],
+        params={
+            name: snapshot_param_value(funcargs.get(name, value))
+            for name, value in callspec.params.items()
+        },
         group=group,
         # Read only by a group's table, so only worked out for one.
         custom_id=group and is_custom_id(item.config, callspec.id, callspec.params),
@@ -190,23 +184,14 @@ def _finish_on_terminal_report(
     call report. Each must finish the scenario, or it is orphaned — dropped
     from the report, and still not 'idle', so a later unannotated test's
     `with given(...)` would push into it."""
-    setup_skip = report.when == 'setup' and report.skipped
-    setup_fail = report.when == 'setup' and report.failed
-    if report.when != 'call' and not setup_skip and not setup_fail:
+    ended_in_setup = report.when == 'setup' and not report.passed
+    if report.when != 'call' and not ended_in_setup:
         return
     if report.skipped and wasxfail is not None:
         collector.finish_scenario(status='xfailed', reason=_xfail_reason(wasxfail))
         return
     # pytest reports a setup exception as a failed setup phase: an error.
-    status: Status = (
-        'error'
-        if setup_fail
-        else 'passed'
-        if report.passed
-        else 'failed'
-        if report.failed
-        else 'skipped'
-    )
+    status: Status = 'error' if ended_in_setup and report.failed else report.outcome
     skip_reason = _extract_skip_reason(report.longrepr) if status == 'skipped' else None
     collector.finish_scenario(status=status, reason=skip_reason)
 
@@ -262,13 +247,11 @@ def _filter_internal_frames(excinfo: pytest.ExceptionInfo[BaseException]) -> Non
     If every entry classifies as internal, the original traceback is kept so
     ``getrepr`` still has a crash frame to format.
     """
-    filtered = excinfo.traceback.filter(lambda entry: not _is_internal_entry(entry))
+    filtered = excinfo.traceback.filter(
+        lambda entry: not is_internal_path(str(entry.path))
+    )
     if len(filtered) > 0:
         excinfo.traceback = filtered
-
-
-def _is_internal_entry(entry: TracebackEntry) -> bool:
-    return is_internal_path(str(entry.path))
 
 
 def _extract_skip_reason(longrepr: object) -> str | None:

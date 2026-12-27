@@ -114,7 +114,7 @@ function markCopyMenuClosed(trigger) {
   trigger.setAttribute('aria-expanded', 'false');
 }
 
-// `#scenario=` takes any name `html_renderer._scenario_names` maps, matched
+// `#scenario=` takes any name `CitationIndex.scenario_names` maps, matched
 // as given: the value arrives decoded from the fragment.
 function scenarioFromParam(value) {
   return lookup(window.__REPORT_DATA__.scenario_names || {}, value, null);
@@ -126,6 +126,9 @@ function scenarioFromParam(value) {
 // (they are slugs) and is implausible as a tag.
 const NO_TERMS = '!no-terms';
 const NO_TAGS = '!untagged';
+
+const TERM_KINDS = ['actor', 'object', 'activity', 'uncategorized'];
+const allKindsShown = () => Object.fromEntries(TERM_KINDS.map(kind => [kind, true]));
 
 // Sidebar width bounds, in CSS px. The floor is where a suite row still fits
 // a segment plus its count; the ceiling keeps the scenario column the wider of
@@ -286,7 +289,7 @@ function reportApp() {
     themeChoice: theme.choice,
     selectedStory: storyIds[0] || null,
     glossarySearch: '',
-    glossaryKindFilter: { actor: true, object: true, activity: true, uncategorized: true },
+    glossaryKindFilter: allKindsShown(),
     glossaryDefinitionFilter: 'all',
     // 'section', 'kind' or 'flat': the grouping the tab opens in, as the
     // template renders it. Not in the hash, as the kind checkboxes are not.
@@ -435,8 +438,7 @@ function reportApp() {
       if (this.glossaryGrouping === 'section') {
         return [...counts.section.keys()].some(key => this.sectionShown(key));
       }
-      return ['actor', 'object', 'activity', 'uncategorized']
-        .some(k => this.glossaryKindFilter[k] && counts.kind[k] > 0);
+      return TERM_KINDS.some(k => this.glossaryKindFilter[k] && counts.kind[k] > 0);
     },
     sectionShown(key) {
       return !this.sectionFilters.length || this.sectionFilters.includes(key);
@@ -791,7 +793,7 @@ function reportApp() {
     _resetTermFilters() {
       this.glossarySearch = '';
       this.glossaryDefinitionFilter = 'all';
-      this.glossaryKindFilter = { actor: true, object: true, activity: true, uncategorized: true };
+      this.glossaryKindFilter = allKindsShown();
       this.sectionFilters = [];
     },
     filterScenariosByTerm(id) {
@@ -873,8 +875,7 @@ function reportApp() {
       }
     },
     toggleAttachment(key) {
-      if (this.expandedAttachments[key]) delete this.expandedAttachments[key];
-      else this.expandedAttachments[key] = true;
+      this._toggle(this.expandedAttachments, key);
     },
     openImage(button) {
       const { src, alt } = button.querySelector('img');
@@ -1139,13 +1140,13 @@ function reportApp() {
       // Search typing replaces the current entry (no per-keystroke history
       // spam); discrete navigations and filters push a back-able one. All
       // writes are suppressed while state is being applied FROM the hash.
-      this.$watch('search', () => { if (!this._suppressHashWrite) this._writeHash('replace'); });
+      this.$watch('search', () => this._writeHash('replace'));
       ['tagFilters', 'termFilters', 'suiteFilter', 'sentenceFilter', 'shownStatuses', 'sectionFilters'].forEach(key => {
-        this.$watch(key, () => { if (!this._suppressHashWrite) this._writeHash('push'); });
+        this.$watch(key, () => this._writeHash('push'));
       });
       ['mainView', 'selectedStory'].forEach(key => {
         this.$watch(key, () => {
-          if (!this._suppressHashWrite) this._writeHash('push');
+          this._writeHash('push');
           this.fillStoryCards();
         });
       });
@@ -1369,8 +1370,7 @@ function reportApp() {
       this._readFacets(params, keep);
       keep('view', first('view'), v => v === deserializeView(params));
       keep('story', first('story'), s => storyIds.includes(s));
-      if (params.has('q')) this.search = params.get('q');
-      else this.search = '';
+      this.search = params.get('q') ?? '';
       this.mainView = deserializeView(params);
       this.selectedStory = deserializeStory(params);
       // Derived, so a pasted `#sentence-filter=` link lands the way the in-app
@@ -1419,6 +1419,7 @@ function reportApp() {
       this.$nextTick(() => { this.staleLink = stale; });
     },
     _writeHash(mode = 'push') {
+      if (this._suppressHashWrite) return;
       serializeHash(this._hashParams(), mode);
     },
     _hashParams() {

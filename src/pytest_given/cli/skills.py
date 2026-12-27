@@ -2,7 +2,6 @@
 project's ``.claude/skills/``, or report drift against them."""
 
 import argparse
-import sys
 from collections.abc import Iterator
 from importlib.resources import files
 from importlib.resources.abc import Traversable
@@ -41,11 +40,7 @@ def add_skills_parser(
 
 def _run_skills_install(args: argparse.Namespace) -> int:
     dest: Path = args.dest
-    try:
-        return _report_drift(dest) if args.check else _install_skills(dest)
-    except OSError as error:
-        print(f'Error: {error}', file=sys.stderr)
-        return 2
+    return _report_drift(dest) if args.check else _install_skills(dest)
 
 
 def _install_skills(dest: Path) -> int:

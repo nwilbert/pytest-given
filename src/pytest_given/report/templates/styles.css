@@ -84,7 +84,6 @@
   --space-md: 12px;
   --space-lg: 16px;
   --space-xl: 20px;
-  --space-2xl: 32px;
 
   --radius-sm: 4px;
   --radius-md: 6px;
@@ -139,6 +138,14 @@
 /* Form controls take the UA's system font, not the body's; without this the
    tabs, buttons and search boxes render in Arial. */
 button, input { font-family: inherit; }
+/* A status class gives its element the status colours; the rules below say
+   where they show. */
+.passed { --status-ink: var(--color-passed); --status-tint: var(--color-passed-tint); }
+.failed { --status-ink: var(--color-failed); --status-tint: var(--color-failed-tint); }
+.skipped { --status-ink: var(--color-skipped); --status-tint: var(--color-skipped-tint); }
+.error { --status-ink: var(--color-error); --status-tint: var(--color-error-tint); }
+.xfailed { --status-ink: var(--color-xfailed); --status-tint: var(--color-xfailed-tint); }
+
 /* Chip- and row-shaped controls that are real <button>s so the keyboard
    reaches them. Declared up here so the component rules below keep winning on
    font and background at equal specificity. */
@@ -363,11 +370,7 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   color: var(--text-muted);
   user-select: none;
 }
-.status-pill.active-passed { background: var(--color-passed-tint); color: var(--color-passed); border-color: var(--color-passed); }
-.status-pill.active-failed { background: var(--color-failed-tint); color: var(--color-failed); border-color: var(--color-failed); }
-.status-pill.active-skipped { background: var(--color-skipped-tint); color: var(--color-skipped); border-color: var(--color-skipped); }
-.status-pill.active-error { background: var(--color-error-tint); color: var(--color-error); border-color: var(--color-error); }
-.status-pill.active-xfailed { background: var(--color-xfailed-tint); color: var(--color-xfailed); border-color: var(--color-xfailed); }
+.status-pill.active-status { background: var(--status-tint); color: var(--status-ink); border-color: var(--status-ink); }
 /* Off reads as excluded by the strike alone, at full muted contrast. */
 .status-pill:not([class*="active-"]) { text-decoration: line-through; }
 /* A status no scenario has: nothing to filter, so no colour to raise an alarm
@@ -401,7 +404,6 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   color: var(--text-muted);
   user-select: none;
 }
-.seg-btn { border-top: 0; border-right: 0; border-bottom: 0; }
 .seg-btn:first-child { border-left: none; }
 .seg-btn:hover { color: var(--color-accent); }
 .seg-btn.active {
@@ -526,7 +528,6 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   text-align: left;
 }
 .nav-group-select:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
-.nav-status-icon { font-size: 0.625rem; }
 
 /* === Main === */
 /* A short top, so the topbar sits near the edge: the title's cap height lands
@@ -627,12 +628,8 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   bottom: 10px;
   width: 4px;
   border-radius: 2px;
-  background: var(--color-passed);
+  background: var(--status-ink);
 }
-.scenario.failed::before { background: var(--color-failed); }
-.scenario.skipped::before { background: var(--color-skipped); }
-.scenario.error::before { background: var(--color-error); }
-.scenario.xfailed::before { background: var(--color-xfailed); }
 /* A grouped scenario with several cases: a thinner, shorter bar behind the
    status mark, a second card under the first. The mark itself keeps its full
    width, so the status reads as strongly as on any other row. Hung off the
@@ -647,12 +644,8 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   bottom: 2px;
   width: 2px;
   border-radius: 1px;
-  background: var(--color-passed);
+  background: var(--status-ink);
 }
-.scenario.multi-case.failed > .scenario-header::before { background: var(--color-failed); }
-.scenario.multi-case.skipped > .scenario-header::before { background: var(--color-skipped); }
-.scenario.multi-case.error > .scenario-header::before { background: var(--color-error); }
-.scenario.multi-case.xfailed > .scenario-header::before { background: var(--color-xfailed); }
 .scenario-header {
   display: flex;
   justify-content: space-between;
@@ -730,13 +723,8 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   flex-wrap: wrap;
   justify-content: flex-end;
 }
-.scenario-status { font-size: var(--font-size-sm); font-weight: 500; }
+.scenario-status { font-size: var(--font-size-sm); font-weight: 500; color: var(--status-ink); }
 .scenario-duration { font-size: var(--font-size-sm); color: var(--text-muted); font-variant-numeric: tabular-nums; }
-.scenario-status.passed { color: var(--color-passed); }
-.scenario-status.failed { color: var(--color-failed); }
-.scenario-status.skipped { color: var(--color-skipped); }
-.scenario-status.error { color: var(--color-error); }
-.scenario-status.xfailed { color: var(--color-xfailed); }
 
 /* Narration: the keyword sits in a fixed left gutter, in the ink at medium
    weight; steps align beside it. Structure comes from alignment, so the accent
@@ -989,19 +977,17 @@ span.param-highlight {
 [x-cloak] { display: none !important; }
 
 /* Reason: why a scenario was skipped or expected to fail, in its status colour. */
-.reason-box.skipped { --reason-ink: var(--color-skipped); --reason-tint: var(--color-skipped-tint); }
-.reason-box.xfailed { --reason-ink: var(--color-xfailed); --reason-tint: var(--color-xfailed-tint); }
 .reason-box {
   margin-top: var(--space-sm);
-  background: var(--reason-tint);
-  border-left: 3px solid var(--reason-ink);
+  background: var(--status-tint);
+  border-left: 3px solid var(--status-ink);
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
   padding: var(--space-md);
   font-size: var(--font-size-sm);
   color: var(--text-secondary);
 }
 .reason-box-label {
-  color: var(--reason-ink);
+  color: var(--status-ink);
   font-weight: 600;
   margin-right: var(--space-xs);
 }
@@ -1145,11 +1131,7 @@ span.param-highlight {
 .image-viewer-stage--full img { max-width: none; max-height: none; }
 
 /* Counts & dots */
-.dot-passed { color: var(--color-passed); }
-.dot-failed { color: var(--color-failed); }
-.dot-skipped { color: var(--color-skipped); }
-.dot-error { color: var(--color-error); }
-.dot-xfailed { color: var(--color-xfailed); }
+.status-dot { color: var(--status-ink); }
 
 /* Parameter colors. Each column's color is generated per report (see
    report/palette.py) and emitted as a `.param-color-N` rule after this sheet;
@@ -1629,6 +1611,7 @@ span.param-highlight {
 
 /* Kind filter rows in sidebar */
 .kind-filter-row {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--space-sm);
@@ -1641,7 +1624,6 @@ span.param-highlight {
    hidden. The native input stays, visually hidden, so the label click, the
    keyboard and `x-model` all work as before; its focus ring moves onto the
    swatch. */
-.kind-filter-row { position: relative; }
 .kind-filter-row input[type="checkbox"] {
   position: absolute;
   width: 1px;

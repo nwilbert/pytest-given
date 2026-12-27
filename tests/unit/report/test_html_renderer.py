@@ -78,7 +78,7 @@ from pytest_given.report.step_layout import (
 )
 from tests.ubiquitous_language import adopt_pytest_given, pg
 from tests.unit.citation_reports import report_, term_
-from tests.unit.delta.builders import built_delta
+from tests.unit.delta.builders import booking_glossary, built_delta
 from tests.unit.delta.builders import report as delta_report
 from tests.unit.delta.builders import scn as delta_scn
 from tests.unit.grouping.cases import captured
@@ -1412,16 +1412,8 @@ def test_a_table_no_step_narrates_has_no_phase_blocks() -> None:
 # ---------------------------------------------------------------------------
 
 
-def _glossary() -> Glossary:
-    g = Glossary()
-    g.register(GlossaryTerm(id=TermId('guest'), kind='actor', canonical='Guest'))
-    g.register(GlossaryTerm(id=TermId('room'), kind='object', canonical='Room'))
-    g.register(GlossaryTerm(id=TermId('search'), kind='activity', canonical='search'))
-    return g
-
-
 def test_narration_filter_renders_actor_term_ref_with_actor_class() -> None:
-    g = _glossary()
+    g = booking_glossary()
     f = make_narration_filter(param_color_map={}, glossary=g)
     n = Narration(
         text='Guest',
@@ -1431,7 +1423,7 @@ def test_narration_filter_renders_actor_term_ref_with_actor_class() -> None:
 
 
 def test_narration_filter_renders_object_term_ref_with_object_class() -> None:
-    g = _glossary()
+    g = booking_glossary()
     f = make_narration_filter(param_color_map={}, glossary=g)
     n = Narration(
         text='Room',
@@ -1441,7 +1433,7 @@ def test_narration_filter_renders_object_term_ref_with_object_class() -> None:
 
 
 def test_narration_filter_renders_activity_term_ref_with_activity_class() -> None:
-    g = _glossary()
+    g = booking_glossary()
     f = make_narration_filter(param_color_map={}, glossary=g)
     n = Narration(
         text='search',
@@ -1506,9 +1498,9 @@ def test_a_term_ref_names_its_tooltip_its_card_and_its_change_where_given() -> N
         )
 
     pointed = make_narration_filter(
-        param_color_map={}, glossary=_glossary(), ref_targets=elsewhere
+        param_color_map={}, glossary=booking_glossary(), ref_targets=elsewhere
     )
-    plain = make_narration_filter(param_color_map={}, glossary=_glossary())
+    plain = make_narration_filter(param_color_map={}, glossary=booking_glossary())
     assert _term_ref_attributes(pointed(n)) == (
         'before:guest',
         'removed:guest',
@@ -1541,7 +1533,7 @@ def test_a_placeholder_takes_no_colour_without_a_colour_map() -> None:
 
 
 def test_narration_filter_handles_term_ref_with_no_glossary_match() -> None:
-    g = _glossary()
+    g = booking_glossary()
     f = make_narration_filter(param_color_map={}, glossary=g)
     n = Narration(
         text='X',
@@ -2425,7 +2417,7 @@ def _phrased_report(format_spec: str, true_text: str, false_text: str) -> Report
         for node_id, rendered in zip(ids, [true_text, false_text], strict=True)
     ]
     param_info: ParamInfo = {
-        node_id: ParamSpec(names=['pinned'], values=[value])
+        node_id: ParamSpec({'pinned': value})
         for node_id, value in zip(ids, [True, False], strict=True)
     }
     return report_(*group_parametrized(cases, param_info), report_url=None)

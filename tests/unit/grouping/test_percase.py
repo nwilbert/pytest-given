@@ -55,7 +55,7 @@ def _opted_out_group(
         for node_id, status in zip(ids, statuses, strict=True)
     ]
     param_info = {
-        node_id: ParamSpec(names=list(names), values=list(case), group=False)
+        node_id: ParamSpec(dict(zip(names, case, strict=True)), group=False)
         for node_id, case in zip(ids, cases, strict=True)
     }
     return scenarios, param_info

@@ -86,7 +86,7 @@ function deltaApp() {
     init() {
       base.init.call(this);
       for (const key of ['shownChanges', 'shownParts']) {
-        this.$watch(key, () => { if (!this._suppressHashWrite) this._writeHash('push'); });
+        this.$watch(key, () => this._writeHash('push'));
       }
       alignSides();
       scrollTogether();

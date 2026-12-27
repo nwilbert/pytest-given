@@ -20,6 +20,7 @@ from ..model import (
     ParameterColumn,
     Scenario,
     Step,
+    iter_narrations,
     iter_steps,
     print_cell,
 )
@@ -37,16 +38,12 @@ def build_param_color_map(scenarios: list[Scenario]) -> ParamColorMap:
     same color in every scenario. Attachment columns are excluded — a badge
     needs no value color."""
     color_map: ParamColorMap = {}
-    color_idx = 0
     for scenario in scenarios:
         if scenario.parameters is None:
             continue
         for column in scenario.parameters.columns:
-            if column.kind == 'attachment':
-                continue
-            if column.name not in color_map:
-                color_map[column.name] = color_idx
-                color_idx += 1
+            if column.kind != 'attachment':
+                color_map.setdefault(column.name, len(color_map))
     return color_map
 
 
@@ -106,10 +103,9 @@ def column_phase_blocks(scenario: Scenario) -> dict[ColumnId, int]:
 def repr_columns(scenario: Scenario) -> set[ColumnId]:
     """The columns a slot shows as a repr, which its author narrated that way
     because the exact value matters: a padded string, an empty one."""
-    step_narrations = (step.narration for step in iter_steps(scenario.steps))
     return {
         part.column_id
-        for narration in (scenario.narration, *step_narrations)
+        for narration in iter_narrations(scenario)
         for part in narration.parts
         if isinstance(part, NarrationPlaceholder) and part.literal
     }

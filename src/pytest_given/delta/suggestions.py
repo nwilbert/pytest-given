@@ -94,16 +94,8 @@ def suggest(
 def _scenario_suggestions(
     scenarios: Sequence[ScenarioDelta], before_reading: Reading, after_reading: Reading
 ) -> _Found[Suggestion]:
-    removed = [
-        item.before
-        for item in scenarios
-        if item.before is not None and item.after is None
-    ]
-    added = [
-        item.after
-        for item in scenarios
-        if item.after is not None and item.before is None
-    ]
+    removed = [item.shown for item in scenarios if item.change == 'removed']
+    added = [item.shown for item in scenarios if item.change == 'added']
     # No rename-log entry turns a per-case scenario into one that is not.
     matches = _mutual_best(
         [_step_words(scenario, before_reading) for scenario in removed],
@@ -228,12 +220,8 @@ def _shared_cells(
 def _swapped_terms(
     scenarios: Sequence[ScenarioDelta], glossary: GlossaryDelta
 ) -> _Swaps:
-    removed = {
-        delta.before.id for delta in glossary.terms if delta.before and not delta.after
-    }
-    added = {
-        delta.after.id for delta in glossary.terms if delta.after and not delta.before
-    }
+    removed = {delta.shown.id for delta in glossary.terms if delta.change == 'removed'}
+    added = {delta.shown.id for delta in glossary.terms if delta.change == 'added'}
     swaps: _Swaps = []
     if not (removed and added):
         return swaps
@@ -291,20 +279,18 @@ def _definition_suggestions(
     swapped_after: set[TermId],
 ) -> _Found[Suggestion]:
     before_terms = [
-        delta.before
+        delta.shown
         for delta in glossary.terms
-        if delta.before
-        and not delta.after
-        and delta.before.definition_text
-        and delta.before.id not in swapped_before
+        if delta.change == 'removed'
+        and delta.shown.definition_text
+        and delta.shown.id not in swapped_before
     ]
     after_terms = [
-        delta.after
+        delta.shown
         for delta in glossary.terms
-        if delta.after
-        and not delta.before
-        and delta.after.definition_text
-        and delta.after.id not in swapped_after
+        if delta.change == 'added'
+        and delta.shown.definition_text
+        and delta.shown.id not in swapped_after
     ]
     matches = _mutual_best(
         [_definition_words(term, before_reading) for term in before_terms],

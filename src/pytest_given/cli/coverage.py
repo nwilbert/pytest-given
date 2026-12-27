@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-from ..model import PytestGivenError, read_report
+from ..model import read_report
 from ..report import build_coverage_records
 from .arguments import add_json_report_argument
 
@@ -23,12 +23,7 @@ def add_coverage_parser(
 
 def run_coverage(args: argparse.Namespace) -> int:
     json_file: Path = args.json_file
-    try:
-        report = read_report(json_file)
-    except (PytestGivenError, OSError) as error:
-        print(f'Error: {error}', file=sys.stderr)
-        return 2
-    records = build_coverage_records(report)
+    records = build_coverage_records(read_report(json_file))
     print(json.dumps(records, indent=2))
     uncovered = sum(
         1 for record in records if record['tracked'] and not record['scenario_ids']

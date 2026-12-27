@@ -31,7 +31,6 @@ from .sinks import (
     SinkConfig,
     emit_sinks,
     refuse_writing_over_an_input,
-    require_glossary_terms,
     sink_failure,
 )
 from .slugs import SlugParts, unique_slugs
@@ -70,7 +69,6 @@ __all__ = [
     'link_text',
     'refuse_writing_over_an_input',
     'report_fragment',
-    'require_glossary_terms',
     'resolve_source_link_template',
     'resolve_theme',
     'sink_failure',

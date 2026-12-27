@@ -71,7 +71,7 @@ def _promotion(param_names: list[str]) -> columns.ColumnBuilder:
     """A filled builder over a one-case group — enough for the scenario-title
     pass, which reads only `param_names` and each case's bindings."""
     case = captured(id=NodeId('t.py::t[1]'), narration=Narration(text='x'), suite=['m'])
-    spec = ParamSpec(names=param_names, values=[0] * len(param_names))
+    spec = ParamSpec(dict.fromkeys(param_names, 0))
     group = build_group([case], {case_key(case): spec})
     return columns.ColumnBuilder.for_params(group, {})
 
@@ -94,8 +94,8 @@ def test_group_parametrized_all_skipped_groups_as_skipped() -> None:
         captured(id=nid2, narration=Narration(text='x'), suite=['m'], status='skipped'),
     ]
     param_info = {
-        nid1: ParamSpec(names=['n'], values=[1]),
-        nid2: ParamSpec(names=['n'], values=[2]),
+        nid1: ParamSpec({'n': 1}),
+        nid2: ParamSpec({'n': 2}),
     }
     grouped = group_parametrized(scenarios, param_info)
     assert len(grouped) == 1
@@ -118,8 +118,8 @@ def test_group_parametrized_all_skipped_keeps_the_skip_reason() -> None:
         for nid in (nid1, nid2)
     ]
     param_info = {
-        nid1: ParamSpec(names=['n'], values=[1]),
-        nid2: ParamSpec(names=['n'], values=[2]),
+        nid1: ParamSpec({'n': 1}),
+        nid2: ParamSpec({'n': 2}),
     }
     [grouped] = group_parametrized(scenarios, param_info)
     assert grouped.status == 'skipped'
@@ -138,7 +138,7 @@ def _cases(*specs: tuple[Status, str | None]) -> tuple[list[Scenario], ParamInfo
         for index, (status, reason) in enumerate(specs, start=1)
     ]
     param_info: ParamInfo = {
-        case_key(scenario): ParamSpec(names=['n'], values=[index])
+        case_key(scenario): ParamSpec({'n': index})
         for index, scenario in enumerate(scenarios, start=1)
     }
     return scenarios, param_info
@@ -274,8 +274,8 @@ def test_a_passed_group_does_not_inherit_a_skipped_anchors_reason() -> None:
         captured(id=nid2, narration=Narration(text='x'), suite=['m'], status='passed'),
     ]
     param_info: ParamInfo = {
-        nid1: ParamSpec(names=['n'], values=[1]),
-        nid2: ParamSpec(names=['n'], values=[2]),
+        nid1: ParamSpec({'n': 1}),
+        nid2: ParamSpec({'n': 2}),
     }
     [grouped] = group_parametrized(scenarios, param_info)
     assert grouped.status == 'passed'
@@ -301,8 +301,8 @@ def test_an_xfailed_group_does_not_inherit_a_skipped_anchors_reason() -> None:
         ),
     ]
     param_info: ParamInfo = {
-        nid1: ParamSpec(names=['n'], values=[1]),
-        nid2: ParamSpec(names=['n'], values=[2]),
+        nid1: ParamSpec({'n': 1}),
+        nid2: ParamSpec({'n': 2}),
     }
     [grouped] = group_parametrized(scenarios, param_info)
     assert grouped.status == 'xfailed'
@@ -324,8 +324,8 @@ def test_group_parametrized_mixed_pass_skip_groups_as_passed() -> None:
         captured(id=nid2, narration=Narration(text='x'), suite=['m'], status='skipped'),
     ]
     param_info = {
-        nid1: ParamSpec(names=['n'], values=[1]),
-        nid2: ParamSpec(names=['n'], values=[2]),
+        nid1: ParamSpec({'n': 1}),
+        nid2: ParamSpec({'n': 2}),
     }
     grouped = group_parametrized(scenarios, param_info)
     assert grouped[0].status == 'passed'
@@ -350,8 +350,8 @@ def test_group_parametrized_keeps_source_order() -> None:
             for node_id, line in [(first, 1), (mid, 5), (last, 9)]
         ]
         param_info = {
-            first: ParamSpec(names=['n'], values=[1]),
-            last: ParamSpec(names=['n'], values=[1]),
+            first: ParamSpec({'n': 1}),
+            last: ParamSpec({'n': 1}),
         }
     with when(
         t'the {pg["Group"]("grouping")} pass runs and the {pg["Report"].l} '
@@ -379,8 +379,8 @@ def test_group_parametrized_distinct_functions_same_name_do_not_group() -> None:
             captured(id=nid2, narration=Narration(text='same label'), suite=['m']),
         ]
         param_info = {
-            nid1: ParamSpec(names=['n'], values=[1]),
-            nid2: ParamSpec(names=['k'], values=[1]),
+            nid1: ParamSpec({'n': 1}),
+            nid2: ParamSpec({'k': 1}),
         }
     with when(t'the {pg["Group"]("grouping")} pass runs'):
         grouped = group_parametrized(scenarios, param_info)
@@ -412,8 +412,8 @@ def test_a_grouped_scenarios_id_has_no_case() -> None:
             for nid in (nid1, nid2)
         ]
         param_info = {
-            nid1: ParamSpec(names=['n'], values=[1]),
-            nid2: ParamSpec(names=['n'], values=[2]),
+            nid1: ParamSpec({'n': 1}),
+            nid2: ParamSpec({'n': 2}),
         }
     with when('they are grouped'):
         [grouped] = group_parametrized(scenarios, param_info)
@@ -451,8 +451,8 @@ def test_param_cell_unwraps_a_term_instance_to_its_display() -> None:
         captured(id=nid2, narration=Narration(text='x'), suite=['m'], status='passed'),
     ]
     param_info = {
-        nid1: ParamSpec(names=['guest'], values=[guest('Alice')]),
-        nid2: ParamSpec(names=['guest'], values=[guest('Bob')]),
+        nid1: ParamSpec({'guest': guest('Alice')}),
+        nid2: ParamSpec({'guest': guest('Bob')}),
     }
     grouped = group_parametrized(scenarios, param_info)
     assert [case.values[0] for case in grouped[0].parameters.cases] == ['Alice', 'Bob']
@@ -465,7 +465,7 @@ def test_a_non_scalar_parametrize_value_still_reaches_the_cell_as_a_string() -> 
     scenarios = [
         captured(id=nid, narration=Narration(text='x'), suite=['m'], status='passed')
     ]
-    param_info = {nid: ParamSpec(names=['when'], values=[moment])}
+    param_info = {nid: ParamSpec({'when': moment})}
     grouped = group_parametrized(scenarios, param_info)
     assert grouped[0].parameters.cases[0].values == [str(moment)]
 
@@ -487,8 +487,7 @@ def test_an_enum_parametrize_value_reaches_the_cell_as_its_narrated_text() -> No
         for nid in ids
     ]
     param_info = {
-        nid: ParamSpec(names=['x'], values=[value])
-        for nid, value in zip(ids, values, strict=True)
+        nid: ParamSpec({'x': value}) for nid, value in zip(ids, values, strict=True)
     }
     grouped = group_parametrized(scenarios, param_info)
     assert [case.values[0] for case in grouped[0].parameters.cases] == [
@@ -514,8 +513,7 @@ def test_param_cells_are_printed_strings() -> None:
         for nid in ids
     ]
     param_info = {
-        nid: ParamSpec(names=['x'], values=[value])
-        for nid, value in zip(ids, values, strict=True)
+        nid: ParamSpec({'x': value}) for nid, value in zip(ids, values, strict=True)
     }
     grouped = group_parametrized(scenarios, param_info)
     assert [case.values[0] for case in grouped[0].parameters.cases] == [
@@ -539,8 +537,7 @@ def test_a_non_finite_float_reaches_the_cell_as_a_string() -> None:
         for nid in ids
     ]
     param_info = {
-        nid: ParamSpec(names=['x'], values=[value])
-        for nid, value in zip(ids, values, strict=True)
+        nid: ParamSpec({'x': value}) for nid, value in zip(ids, values, strict=True)
     }
     grouped = group_parametrized(scenarios, param_info)
     assert [case.values[0] for case in grouped[0].parameters.cases] == [
@@ -594,8 +591,8 @@ def test_baseline_is_the_first_passed_case_not_the_first_case() -> None:
             ),
         ]
         param_info = {
-            nid1: ParamSpec(names=['cup_size'], values=[200]),
-            nid2: ParamSpec(names=['cup_size'], values=[350]),
+            nid1: ParamSpec({'cup_size': 200}),
+            nid2: ParamSpec({'cup_size': 350}),
         }
     with when(t'the {pg["Case"].l.s} are {pg["Group"]("grouped")}'):
         grouped = group_parametrized(scenarios, param_info)
@@ -628,8 +625,8 @@ def test_grouped_scenario_keeps_the_first_cases_identity_fields() -> None:
         ),
     ]
     param_info = {
-        nid1: ParamSpec(names=['cup_size'], values=[200]),
-        nid2: ParamSpec(names=['cup_size'], values=[350]),
+        nid1: ParamSpec({'cup_size': 200}),
+        nid2: ParamSpec({'cup_size': 350}),
     }
     grouped = group_parametrized(scenarios, param_info)
     assert (grouped[0].id, grouped[0].source, grouped[0].tags) == (
@@ -660,8 +657,8 @@ def test_no_case_passed_falls_back_to_the_first_case() -> None:
         ),
     ]
     param_info = {
-        nid1: ParamSpec(names=['cup_size'], values=[200]),
-        nid2: ParamSpec(names=['cup_size'], values=[350]),
+        nid1: ParamSpec({'cup_size': 200}),
+        nid2: ParamSpec({'cup_size': 350}),
     }
     grouped = group_parametrized(scenarios, param_info)
     assert [s.narration.text for s in grouped[0].steps] == ['first']
@@ -690,8 +687,8 @@ def test_with_no_passed_case_the_baseline_is_one_that_recorded_a_tree() -> None:
         ),
     ]
     param_info = {
-        nid1: ParamSpec(names=['cup_size'], values=[200]),
-        nid2: ParamSpec(names=['cup_size'], values=[350]),
+        nid1: ParamSpec({'cup_size': 200}),
+        nid2: ParamSpec({'cup_size': 350}),
     }
     grouped = group_parametrized(scenarios, param_info)[0]
     assert [s.narration.text for s in grouped.steps] == ['it brews']
@@ -699,7 +696,7 @@ def test_with_no_passed_case_the_baseline_is_one_that_recorded_a_tree() -> None:
 
 def _comparable(cases: list[Scenario]) -> list[Scenario]:
     return build_group(
-        cases, {case_key(case): ParamSpec(names=[], values=[]) for case in cases}
+        cases, {case_key(case): ParamSpec({}) for case in cases}
     ).comparable
 
 
@@ -760,8 +757,8 @@ def _two_case_group(
         ),
     ]
     return scenarios, {
-        nid1: ParamSpec(names=['cup_size'], values=[200]),
-        nid2: ParamSpec(names=['cup_size'], values=[350]),
+        nid1: ParamSpec({'cup_size': 200}),
+        nid2: ParamSpec({'cup_size': 350}),
     }
 
 
@@ -787,9 +784,9 @@ def _three_case_group(
         for nid, case_steps in ((nid1, steps1), (nid2, steps2), (nid3, steps3))
     ]
     return scenarios, {
-        nid1: ParamSpec(names=['cup_size'], values=[200]),
-        nid2: ParamSpec(names=['cup_size'], values=[350]),
-        nid3: ParamSpec(names=['cup_size'], values=[500]),
+        nid1: ParamSpec({'cup_size': 200}),
+        nid2: ParamSpec({'cup_size': 350}),
+        nid3: ParamSpec({'cup_size': 500}),
     }
 
 
@@ -1268,9 +1265,9 @@ def test_a_skipped_case_gets_blank_derived_cells() -> None:
         ),
     ]
     info = {
-        nid1: ParamSpec(names=['cup_size'], values=[200]),
-        nid2: ParamSpec(names=['cup_size'], values=[350]),
-        nid3: ParamSpec(names=['cup_size'], values=[500]),
+        nid1: ParamSpec({'cup_size': 200}),
+        nid2: ParamSpec({'cup_size': 350}),
+        nid3: ParamSpec({'cup_size': 500}),
     }
     assert [
         c.values for c in group_parametrized(scenarios, info)[0].parameters.cases
@@ -1552,7 +1549,7 @@ def test_a_title_slot_a_value_cannot_render_keeps_the_shared_column() -> None:
     in the title either, so there is no better column to point the slot at."""
     scenarios, info = _titled_group(_price_title('.2f'), [], [])
     for spec in info.values():
-        spec.values[0] = _SpecRefusing()
+        spec.params['cup_size'] = _SpecRefusing()
     grouped = group_parametrized(scenarios, info)
     table = grouped[0].parameters
     assert table is not None
@@ -1617,9 +1614,7 @@ def test_rule_three_fires_on_a_single_case_parametrize() -> None:
         ),
     ]
     with pytest.raises(PytestGivenError, match='matches a parametrize column'):
-        group_parametrized(
-            scenarios, {nid: ParamSpec(names=['cup_size'], values=[200])}
-        )
+        group_parametrized(scenarios, {nid: ParamSpec({'cup_size': 200})})
 
 
 def test_a_faithful_interpolation_does_not_raise_rule_three() -> None:
@@ -1681,8 +1676,8 @@ def test_rule_three_applies_the_conversion_before_comparing() -> None:
         ),
     ]
     info = {
-        nid1: ParamSpec(names=['name'], values=['guest']),
-        nid2: ParamSpec(names=['name'], values=['host']),
+        nid1: ParamSpec({'name': 'guest'}),
+        nid2: ParamSpec({'name': 'host'}),
     }
     assert group_parametrized(scenarios, info)[0].parameters is not None
 
@@ -1725,8 +1720,8 @@ def test_rule_three_reformats_a_non_scalar_parameter() -> None:
         ),
     ]
     info = {
-        nid1: ParamSpec(names=['when'], values=[when1]),
-        nid2: ParamSpec(names=['when'], values=[when2]),
+        nid1: ParamSpec({'when': when1}),
+        nid2: ParamSpec({'when': when2}),
     }
     grouped = group_parametrized(scenarios, info)[0]
     assert grouped.parameters is not None
@@ -1748,9 +1743,7 @@ def test_rule_three_treats_an_unformattable_raw_value_as_a_rebinding() -> None:
         ),
     ]
     with pytest.raises(PytestGivenError, match='matches a parametrize column'):
-        group_parametrized(
-            scenarios, {nid: ParamSpec(names=['cup_size'], values=[200])}
-        )
+        group_parametrized(scenarios, {nid: ParamSpec({'cup_size': 200})})
 
 
 class _Unformattable:
@@ -1781,9 +1774,7 @@ def test_rule_three_treats_an_unformattable_type_as_a_rebinding() -> None:
         ),
     ]
     with pytest.raises(PytestGivenError, match='matches a parametrize column'):
-        group_parametrized(
-            scenarios, {nid: ParamSpec(names=['cup_size'], values=[_Unformattable()])}
-        )
+        group_parametrized(scenarios, {nid: ParamSpec({'cup_size': _Unformattable()})})
 
 
 class _Exploding:
@@ -1811,7 +1802,7 @@ def test_a_raw_value_whose_format_explodes_is_skipped_not_raised() -> None:
         ),
     ]
     grouped = group_parametrized(
-        scenarios, {nid: ParamSpec(names=['cup_size'], values=[_Exploding()])}
+        scenarios, {nid: ParamSpec({'cup_size': _Exploding()})}
     )[0]
     assert grouped.parameters is not None
 
@@ -1837,8 +1828,8 @@ def test_rule_three_skips_a_failed_case() -> None:
         ),
     ]
     info = {
-        nid1: ParamSpec(names=['cup_size'], values=[200]),
-        nid2: ParamSpec(names=['cup_size'], values=[350]),
+        nid1: ParamSpec({'cup_size': 200}),
+        nid2: ParamSpec({'cup_size': 350}),
     }
     assert group_parametrized(scenarios, info)[0].parameters is not None
 
@@ -1866,8 +1857,8 @@ def test_rule_three_checks_every_passed_case_not_just_the_first() -> None:
         ),
     ]
     info = {
-        nid1: ParamSpec(names=['cup_size'], values=[200]),
-        nid2: ParamSpec(names=['cup_size'], values=[350]),
+        nid1: ParamSpec({'cup_size': 200}),
+        nid2: ParamSpec({'cup_size': 350}),
     }
     with pytest.raises(PytestGivenError) as excinfo:
         group_parametrized(scenarios, info)
@@ -1887,7 +1878,7 @@ def test_a_single_case_group_cannot_raise_a_comparison_rule() -> None:
             steps=[Step(phase='when', narration=Narration(text='brews 200 ml'))],
         ),
     ]
-    info = {nid: ParamSpec(names=['cup_size'], values=[200])}
+    info = {nid: ParamSpec({'cup_size': 200})}
     assert group_parametrized(scenarios, info)[0].steps[0].narration.text == (
         'brews 200 ml'
     )
@@ -2061,9 +2052,9 @@ def test_rule_four_checks_every_comparable_case_not_just_an_end_one() -> None:
         ),
     ]
     info = {
-        nid1: ParamSpec(names=['cup_size'], values=[200]),
-        nid2: ParamSpec(names=['cup_size'], values=[350]),
-        nid3: ParamSpec(names=['cup_size'], values=[500]),
+        nid1: ParamSpec({'cup_size': 200}),
+        nid2: ParamSpec({'cup_size': 350}),
+        nid3: ParamSpec({'cup_size': 500}),
     }
     with pytest.raises(PytestGivenError, match='glossary term ref'):
         group_parametrized(scenarios, info)
@@ -3160,7 +3151,7 @@ def _term_group(
     guest = glossary.actor('Guest')
     scenarios, info = _two_case_group(steps1, steps2)
     return scenarios, {
-        nid: ParamSpec(names=['who'], values=[guest(display)])
+        nid: ParamSpec({'who': guest(display)})
         for nid, display in zip(info, ('Alice', 'Bob'), strict=True)
     }
 
@@ -3328,8 +3319,8 @@ def test_cases_giving_a_step_different_pins_say_so(first, second) -> None:
         for nid, pins in ((nid1, first), (nid2, second))
     ]
     param_info = {
-        nid1: ParamSpec(names=['n'], values=[1]),
-        nid2: ParamSpec(names=['n'], values=[2]),
+        nid1: ParamSpec({'n': 1}),
+        nid2: ParamSpec({'n': 2}),
     }
     with pytest.raises(PytestGivenError, match='different pins='):
         group_parametrized(scenarios, param_info)
@@ -3372,7 +3363,7 @@ def _phrased_cases(
         )
     ]
     param_info: ParamInfo = {
-        node_id: ParamSpec(names=['pinned'], values=[value])
+        node_id: ParamSpec({'pinned': value})
         for node_id, value in zip(ids, values, strict=True)
     }
     return scenarios, param_info

@@ -233,6 +233,8 @@ def emit_files[Input: Loaded, Files: Rendered](
             store_images(file.path, file.images)
         # A truncated file would read as current, so none is written in place.
         write_all_or_none((file.path, file.text) for file in rendered.files)
+    except _RenderRefusedError:
+        raise
     except (PytestGivenError, OSError) as error:
         raise PytestGivenError(_failure_discarding(error, paths, protected)) from error
     except BaseException:
@@ -343,20 +345,16 @@ def _with_images_beside(report: ReportData, document: Path) -> ReportData:
     )
 
 
-def require_glossary_terms(report: ReportData) -> None:
-    """Refuse a glossary-only render with nothing to show.
-
-    Public so a caller can refuse before `emit_sinks`, which takes a refusal
-    inside it for a failed render and discards the previous report.
-    """
-    if not tab_visibility(report).glossary:
-        raise PytestGivenError(
-            'A glossary-only report needs glossary terms, but the report has none.'
-        )
+class _RenderRefusedError(PytestGivenError):
+    """A readable input that cannot be rendered as asked: nothing failed, so
+    `emit_files` keeps the previous run's files."""
 
 
 def _glossary_only(report: ReportData) -> ReportData:
-    require_glossary_terms(report)
+    if not tab_visibility(report).glossary:
+        raise _RenderRefusedError(
+            'A glossary-only report needs glossary terms, but the report has none.'
+        )
     return replace(
         report,
         scenarios=[],

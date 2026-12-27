@@ -136,21 +136,7 @@ def _stdout(
     *args: str, repo: Path | None = None, stdin: str | None = None
 ) -> str | None:
     """The stripped stdout of a `git` call, or None when it cannot answer.
-    Without a `repo` it asks the working directory, for session finish."""
-    timeout = _QUERY_TIMEOUT_SECONDS if repo else _SESSION_TIMEOUT_SECONDS
-    result = _run(list(args), repo, timeout, stdin)
-    if result is None or result.returncode != 0:
-        return None
-    return result.stdout.strip()
-
-
-def _run(
-    args: list[str],
-    repo: Path | None = None,
-    timeout: float = _QUERY_TIMEOUT_SECONDS,
-    stdin: str | None = None,
-) -> subprocess.CompletedProcess[str] | None:
-    """The finished process, or None when git could not run to completion.
+    Without a `repo` it asks the working directory, for session finish.
 
     Catches `OSError` whole: a `git` that exists but is not executable raises
     `PermissionError`, which session finish would answer by discarding every
@@ -158,14 +144,15 @@ def _run(
     """
     location = [] if repo is None else ['-C', str(repo)]
     try:
-        return subprocess.run(
+        result = subprocess.run(
             ['git', *location, *args],
             input=stdin,
             capture_output=True,
             encoding='utf-8',
             errors='replace',
-            timeout=timeout,
+            timeout=_QUERY_TIMEOUT_SECONDS if repo else _SESSION_TIMEOUT_SECONDS,
             check=False,
         )
     except OSError, subprocess.SubprocessError:
         return None
+    return result.stdout.strip() if result.returncode == 0 else None

@@ -11,6 +11,7 @@ import enum
 import hashlib
 import re
 from collections.abc import Mapping
+from dataclasses import dataclass
 
 import pytest
 
@@ -25,11 +26,50 @@ def is_custom_id(
 ) -> bool:
     """`pytest_id` is the case ID as pytest prints it, `''` where every part
     of it is hidden."""
-    tokens = [_token(config, value, name) for name, value in params.items()]
+    tokens = [
+        _Token(_token_texts(config, value, name), name)
+        for name, value in params.items()
+    ]
     return bool(pytest_id) and not _joins(pytest_id, tokens)
 
 
-def _joins(written: str, tokens: list[re.Pattern[str]]) -> bool:
+# What pytest appends to tell duplicate ids apart, after a `_` where the id
+# ends in a digit.
+_COUNTER = re.compile(r'(?:\d+)?')
+_COUNTER_PAST_DIGIT = re.compile(r'(?:_\d+)?')
+_POSITION = re.compile(r'\d+(?:_\d+)?')
+
+
+@dataclass(frozen=True)
+class _Token:
+    """What pytest generates for one value. Its fallback, `argname` and the
+    case's position in its parametrize call, is allowed for every value: the
+    position is not known here, and the fallback also names an empty parameter
+    set.
+
+    Compared as text, not as a pattern of its own: compiling one per value is
+    most of what this check would cost."""
+
+    texts: list[str]
+    argname: str
+
+    def names(self, written: str, start: int, end: int) -> bool:
+        """Whether `written[start:end]` is this token."""
+        return any(
+            written.startswith(text, start, end)
+            and _counter_after(text).fullmatch(written, start + len(text), end)
+            for text in self.texts
+        ) or (
+            written.startswith(self.argname, start, end)
+            and _POSITION.fullmatch(written, start + len(self.argname), end) is not None
+        )
+
+
+def _counter_after(text: str) -> re.Pattern[str]:
+    return _COUNTER_PAST_DIGIT if text[-1:].isdigit() else _COUNTER
+
+
+def _joins(written: str, tokens: list[_Token]) -> bool:
     """Whether `written` is the tokens joined by `-`, in order, any of them
     left out: a hidden part leaves its tokens out of the id."""
     ends = [index for index, char in enumerate(written) if char == '-']
@@ -41,25 +81,14 @@ def _joins(written: str, tokens: list[re.Pattern[str]]) -> bool:
             end + 1
             for start in starts
             for end in ends
-            if end >= start and token.fullmatch(written, start, end)
+            if end >= start and token.names(written, start, end)
         }
     return len(written) + 1 in starts
 
 
-def _token(config: pytest.Config, value: object, argname: str) -> re.Pattern[str]:
-    """What pytest generates for `value`. Its fallback, `argname` and the case's
-    position in its parametrize call, is allowed for every value: the position
-    is not known here, and the fallback also names an empty parameter set.
-    A trailing counter is what pytest appends to tell duplicate ids apart,
-    after a `_` where the id ends in a digit."""
+def _token_texts(config: pytest.Config, value: object, argname: str) -> list[str]:
     hook_text = _hook_token(config, value, argname)
-    texts = [hook_text] if hook_text is not None else _value_tokens(config, value)
-    alternatives = []
-    for text in texts:
-        counter = '_' if text[-1:].isdigit() else ''
-        alternatives.append(f'{re.escape(text)}(?:{counter}\\d+)?')
-    alternatives.append(f'{re.escape(argname)}\\d+(?:_\\d+)?')
-    return re.compile('|'.join(alternatives))
+    return [hook_text] if hook_text is not None else _value_tokens(config, value)
 
 
 def _hook_token(config: pytest.Config, value: object, argname: str) -> str | None:

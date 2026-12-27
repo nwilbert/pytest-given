@@ -20,8 +20,7 @@ from .narration import PartIndex
 from .raw_params import ParamInfo, RawParamValue, case_key
 
 # A slot's rendering details as the author wrote them: `(conversion,
-# format_spec)`. `None` for the pair as a whole means "no formatting at all",
-# which `columns.param_cell` renders differently from an empty spec.
+# format_spec)`.
 type Format = tuple[str | None, str]
 
 
@@ -78,12 +77,12 @@ def build_group(cases: list[CapturedScenario], param_info: ParamInfo) -> Group:
     comparable = [case for case in cases if case.status == 'passed']
     return Group(
         cases=cases,
-        param_names=list(param_info[case_key(cases[0])].names),
+        param_names=list(param_info[case_key(cases[0])].params),
         anchor=cases[0],
         baseline=_baseline(cases, comparable),
         comparable=comparable,
         case_params={
-            case_key(case): param_info[case_key(case)].mapping() for case in cases
+            case_key(case): param_info[case_key(case)].params for case in cases
         },
         indexed={case_key(case): dict(walk_steps(case.steps)) for case in cases},
     )

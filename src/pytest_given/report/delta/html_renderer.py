@@ -33,6 +33,7 @@ from ...model import (
     SourceLocation,
     narration_of,
     narration_text,
+    plural,
     shown_title,
     suite_text,
     texts_in_context,
@@ -87,7 +88,7 @@ def delta_render_context(
     glossary_view = delta_glossary_view(delta, listed, reach)
     tips = tip_terms(delta)
     return {
-        'title': delta.metadata.title or after.title or after.project,
+        'title': delta.metadata.title or after.display_name,
         'range': (range_side(delta, 'before'), range_side(delta, 'after')),
         # What built the delta: each side's run lists its own.
         'tools': delta.metadata.tools,
@@ -136,7 +137,6 @@ def range_side(delta: DeltaData, side: Side) -> RangeSide:
     count = len(delta.unchanged) + sum(
         item.on(side) is not None for item in delta.scenarios
     )
-    title = metadata.title or metadata.project
     return RangeSide(
         side=side,
         name=delta_side.label
@@ -146,7 +146,7 @@ def range_side(delta: DeltaData, side: Side) -> RangeSide:
             metadata,
             leading=[
                 RunFact(
-                    'Report', f'{title}, {count} scenario{"" if count == 1 else "s"}'
+                    'Report', f'{metadata.display_name}, {plural(count, "scenario")}'
                 )
             ],
             trailing=(

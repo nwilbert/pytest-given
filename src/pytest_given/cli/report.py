@@ -1,15 +1,12 @@
 """The `pytest-given report` subcommand: re-render a saved JSON report."""
 
 import argparse
-import sys
 from pathlib import Path
 
 from ..model import (
-    JsonObject,
     PytestGivenError,
     ReportUrl,
     read_report_json,
-    report_from_dict,
     resolve_report_url,
 )
 from ..report import (
@@ -23,7 +20,6 @@ from ..report import (
     emit_sinks,
     image_directories,
     refuse_writing_over_an_input,
-    require_glossary_terms,
     resolve_source_link_template,
     resolve_theme,
 )
@@ -105,54 +101,32 @@ def run_report(args: argparse.Namespace) -> int:
     the stale previous one with it.
     """
     json_file: Path = args.json_file
-    try:
-        config = _sink_config(
-            args.output,
-            args.source_link,
-            args.format,
-            args.theme,
-            args.lines,
-            resolve_report_url(args.report_url, '--report-url'),
-            args.glossary_only,
-            args.embed_attachments,
-        )
-        refuse_writing_over_an_input(
-            {'report HTML': config.html_path, 'report Markdown': config.md_path},
-            [json_file],
-        )
-        report_dict = (
-            _refuse_a_report_without_glossary_terms(json_file)
-            if args.glossary_only
-            else None
-        )
-        rendered = emit_sinks(
-            lambda: read_report_json(json_file) if report_dict is None else report_dict,
-            config,
-            json_file.as_posix(),
-            images_from=image_directories(json_file),
-        )
-    except (PytestGivenError, OSError) as error:
-        print(f'Error: {error}', file=sys.stderr)
-        return 2
+    config = _sink_config(
+        args.output,
+        args.source_link,
+        args.format,
+        args.theme,
+        args.lines,
+        resolve_report_url(args.report_url, '--report-url'),
+        args.glossary_only,
+        args.embed_attachments,
+    )
+    refuse_writing_over_an_input(
+        {'report HTML': config.html_path, 'report Markdown': config.md_path},
+        [json_file],
+    )
+    rendered = emit_sinks(
+        lambda: read_report_json(json_file),
+        config,
+        json_file.as_posix(),
+        images_from=image_directories(json_file),
+    )
     print_warnings(rendered.warnings)
     if rendered.md_stdout is not None:
         print(rendered.md_stdout)
     for rendered_file in rendered.files:
         print(f'Report generated: {rendered_file.path}')
     return 0
-
-
-def _refuse_a_report_without_glossary_terms(json_file: Path) -> JsonObject | None:
-    """The report dict read, for `emit_sinks` to render. A refusal keeps the
-    previous report, so it comes before `emit_sinks`. An unreadable input is no
-    refusal: `emit_sinks` reads it again, fails and discards."""
-    try:
-        report_dict = read_report_json(json_file)
-        report = report_from_dict(report_dict, json_file.as_posix())
-    except PytestGivenError, OSError:
-        return None
-    require_glossary_terms(report)
-    return report_dict
 
 
 def _sink_config(

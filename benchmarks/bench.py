@@ -83,7 +83,7 @@ def sweep(sizes: list[int]) -> None:
     for n in sizes:
         regen(n)
         items = collect_count()
-        t_none = run_phase(['--given-json=/tmp/discard.json'])
+        t_none = run_phase([])
         # JSON only
         t_json = run_phase(['--given-json=/tmp/pg.json'])
         t_html = run_phase(

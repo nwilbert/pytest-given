@@ -156,12 +156,19 @@ def parts_in_context(
 ) -> Iterator[tuple[NarrationPart, str, str]]:
     """Each part with the characters just before and after it, which decide how
     a literal's Markdown markers read."""
-    parts = narration.parts or (NarrationLiteral(value=narration.text),)
+    parts = narration_parts(narration)
     texts = [narration_text((part,)) for part in parts]
     for part, (before_char, after_char) in zip(
         parts, texts_in_context(texts, before=before, after=after), strict=True
     ):
         yield part, before_char, after_char
+
+
+def narration_parts[P: NarrationPart](
+    narration: Narration[P],
+) -> tuple[P | NarrationLiteral, ...]:
+    """The parts to read a narration by: one without any is a single literal."""
+    return narration.parts or (NarrationLiteral(value=narration.text),)
 
 
 def texts_in_context(
@@ -230,10 +237,9 @@ def shown_title[S: Step](scenario: Scenario[S]) -> Narration:
     narration = scenario.narration
     if scenario.case_identity is None:
         return narration
-    parts = narration.parts or (NarrationLiteral(value=narration.text),)
     return narration_of(
         (
-            *parts,
+            *narration_parts(narration),
             NarrationLiteral(value=' ['),
             NarrationValue(rendered=scenario.case_identity.id),
             NarrationLiteral(value=']'),
@@ -276,6 +282,13 @@ def render_interpolation(
             f'a local and narrate that.'
         )
     return phrases[0] if value else phrases[1]
+
+
+def written_format(conversion: str | None, format_spec: str) -> str:
+    """A conversion and format spec as an author wrote them."""
+    return (f'!{conversion}' if conversion else '') + (
+        f':{format_spec}' if format_spec else ''
+    )
 
 
 def phrase_value_mismatch(value: object, conversion: str | None) -> str | None:

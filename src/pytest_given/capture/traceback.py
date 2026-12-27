@@ -80,55 +80,31 @@ def parse_short_repr(text: str) -> tuple[list[TracebackFrame], str | None]:
     if not text:
         return [], None
 
-    frames: list[TracebackFrame] = []
-    tail_lines: list[str] = []
-    pending: _Pending | None = None
-    in_tail = False
-
-    def _flush(p: _Pending) -> None:
-        normalized = p.path.replace('\\', '/')
-        frames.append(
-            TracebackFrame(
-                path=_portable_path(normalized),
-                line=p.line,
-                func=p.func,
-                code='\n'.join(p.code),
-                is_internal=is_internal_path(normalized),
-            )
-        )
-
-    for line in text.splitlines():
-        if in_tail:
-            tail_lines.append(line)
-            continue
-        match = _FRAME_HEADER_RE.match(line)
-        if match is not None:
-            if pending is not None:
-                _flush(pending)
-            pending = _Pending(
-                path=match.group('path'),
-                line=int(match.group('line')),
-                func=match.group('func'),
-            )
-            continue
-        if line.startswith(('E   ', 'E\t')):
-            if pending is not None:
-                _flush(pending)
-                pending = None
-            in_tail = True
-            tail_lines.append(line)
-            continue
-        if pending is not None:
-            pending.code.append(line)
-
-    if pending is not None:
-        _flush(pending)
-
-    if not frames and not tail_lines:
+    lines = text.splitlines()
+    pending: list[_Pending] = []
+    tail: list[str] = []
+    for index, line in enumerate(lines):
+        if match := _FRAME_HEADER_RE.match(line):
+            pending.append(_Pending(match['path'], int(match['line']), match['func']))
+        elif line.startswith(('E   ', 'E\t')):
+            tail = lines[index:]
+            break
+        elif pending:
+            pending[-1].code.append(line)
+    if not pending and not tail:
         return [], text
+    return [_frame(frame) for frame in pending], '\n'.join(tail) if tail else None
 
-    tail = '\n'.join(tail_lines) if tail_lines else None
-    return frames, tail
+
+def _frame(pending: _Pending) -> TracebackFrame:
+    normalized = pending.path.replace('\\', '/')
+    return TracebackFrame(
+        path=_portable_path(normalized),
+        line=pending.line,
+        func=pending.func,
+        code='\n'.join(pending.code),
+        is_internal=is_internal_path(normalized),
+    )
 
 
 def _portable_path(normalized_path: str) -> str:
@@ -147,4 +123,4 @@ def is_internal_path(path: str) -> bool:
     normalized = path.replace('\\', '/')
     if any(s in normalized for s in _INTERNAL_SUBSTRINGS):
         return True
-    return any(normalized.endswith(s) for s in _INTERNAL_SUFFIXES)
+    return normalized.endswith(_INTERNAL_SUFFIXES)

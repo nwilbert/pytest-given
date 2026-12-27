@@ -11,8 +11,6 @@ from pytest_given.model import (
     CaseIdentity,
     Clause,
     Glossary,
-    GlossaryTerm,
-    Metadata,
     Narration,
     NarrationLiteral,
     NarrationTermRef,
@@ -27,7 +25,6 @@ from pytest_given.model import (
     Story,
     StoryId,
     TermId,
-    Tool,
 )
 from pytest_given.report.coverage import build_coverage_map
 from pytest_given.report.html_renderer import (
@@ -40,38 +37,11 @@ from pytest_given.report.story_view import (
     build_story_rollups,
 )
 from tests.ubiquitous_language import pg
-
-
-def _ent(tid: str, display: str) -> NarrationTermRef:
-    return NarrationTermRef(term_id=TermId(tid), display=display)
-
-
-def _activity_part(tid: str) -> NarrationTermRef:
-    return NarrationTermRef(term_id=TermId(tid), display=tid)
-
-
-def _g() -> Glossary:
-    g = Glossary()
-    g.register(GlossaryTerm(id=TermId('guest'), kind='actor', canonical='Guest'))
-    g.register(GlossaryTerm(id=TermId('room'), kind='object', canonical='Room'))
-    g.register(GlossaryTerm(id=TermId('search'), kind='activity', canonical='search'))
-    return g
-
-
-def _meta() -> Metadata:
-    return Metadata(
-        project='p',
-        timestamp='t',
-        tools=(
-            Tool(role='language', name='Python', version='3.14.0'),
-            Tool(role='runner', name='pytest', version='8'),
-            Tool(role='recorder', name='pytest-given', version='0'),
-        ),
-    )
+from tests.unit.delta.builders import booking_glossary, meta, ref
 
 
 def test_tab_visibility_keeps_scenarios_when_nothing_else_shows() -> None:
-    rd = ReportData(metadata=_meta())
+    rd = ReportData(metadata=meta())
     assert tab_visibility(rd) == TabVisibility(
         scenarios=True, stories=False, glossary=False
     )
@@ -80,7 +50,7 @@ def test_tab_visibility_keeps_scenarios_when_nothing_else_shows() -> None:
 
 
 def test_tab_visibility_hides_scenarios_when_a_report_has_none() -> None:
-    rd = ReportData(metadata=_meta(), glossary=_g())
+    rd = ReportData(metadata=meta(), glossary=booking_glossary())
     assert tab_visibility(rd).views == ('glossary',)
     assert tab_visibility(rd).visible_count == 1
 
@@ -88,10 +58,10 @@ def test_tab_visibility_hides_scenarios_when_a_report_has_none() -> None:
 def test_tab_visibility_orders_views_scenarios_stories_glossary() -> None:
     scn = Scenario(id=NodeId('t::a'), narration=Narration(text='a'), suite=['m'])
     full = ReportData(
-        metadata=_meta(),
+        metadata=meta(),
         scenarios=[scn],
         stories=[_one_sentence_story('s')],
-        glossary=_g(),
+        glossary=booking_glossary(),
     )
     assert tab_visibility(full).views == ('scenarios', 'stories', 'glossary')
     no_scenarios = dataclasses.replace(full, scenarios=[])
@@ -104,38 +74,38 @@ def test_tab_visibility_stories_visible_when_stories_non_empty() -> None:
         clauses=(
             Clause(
                 parts=(
-                    _ent('guest', 'Guest'),
-                    _activity_part('search'),
-                    _ent('room', 'Room'),
+                    ref('guest', 'Guest'),
+                    ref('search', 'search'),
+                    ref('room', 'Room'),
                 )
             ),
         ),
     )
     s = Story(id=StoryId('s'), title='S', sentences=(a,))
-    rd = ReportData(metadata=_meta(), stories=[s])
+    rd = ReportData(metadata=meta(), stories=[s])
     assert tab_visibility(rd).stories is True
 
 
 def test_tab_visibility_glossary_visible_when_glossary_has_terms() -> None:
-    rd = ReportData(metadata=_meta(), glossary=_g())
+    rd = ReportData(metadata=meta(), glossary=booking_glossary())
     assert tab_visibility(rd).glossary is True
 
 
 def test_tab_visibility_glossary_hidden_when_glossary_is_empty() -> None:
-    rd = ReportData(metadata=_meta(), glossary=Glossary())
+    rd = ReportData(metadata=meta(), glossary=Glossary())
     assert tab_visibility(rd).glossary is False
 
 
 def test_build_coverage_maps_produces_per_scenario_dicts() -> None:
-    g = _g()
+    g = booking_glossary()
     a = Sentence(
         id=SentenceId(1),
         clauses=(
             Clause(
                 parts=(
-                    _ent('guest', 'Guest'),
-                    _activity_part('search'),
-                    _ent('room', 'Room'),
+                    ref('guest', 'Guest'),
+                    ref('search', 'search'),
+                    ref('room', 'Room'),
                 )
             ),
         ),
@@ -159,20 +129,20 @@ def test_build_coverage_maps_produces_per_scenario_dicts() -> None:
         steps=[step],
         story_ids=(StoryId('book'),),
     )
-    rd = ReportData(metadata=_meta(), scenarios=[scn], stories=[story], glossary=g)
+    rd = ReportData(metadata=meta(), scenarios=[scn], stories=[story], glossary=g)
     maps = build_coverage_map(rd)
     assert SentenceId(1) in maps[NodeId('test::x')][StoryId('book')]
 
 
 def test_build_coverage_maps_empty_for_scenario_without_story() -> None:
-    g = _g()
+    g = booking_glossary()
     scn = Scenario(
         id=NodeId('t'),
         narration=Narration(text='s'),
         suite=['m'],
         steps=[],
     )
-    rd = ReportData(metadata=_meta(), scenarios=[scn], glossary=g)
+    rd = ReportData(metadata=meta(), scenarios=[scn], glossary=g)
     maps = build_coverage_map(rd)
     assert maps[NodeId('t')] == {}
 
@@ -184,14 +154,14 @@ def test_build_coverage_maps_empty_when_no_glossary() -> None:
         suite=['m'],
         steps=[],
     )
-    rd = ReportData(metadata=_meta(), scenarios=[scn])
+    rd = ReportData(metadata=meta(), scenarios=[scn])
     maps = build_coverage_map(rd)
     assert maps == {NodeId('t'): {}}
 
 
 def test_build_coverage_maps_empty_for_scenario_with_unknown_story_id() -> None:
     """Scenario has a story id that doesn't match any story in the report."""
-    g = _g()
+    g = booking_glossary()
     scn = Scenario(
         id=NodeId('t'),
         narration=Narration(text='s'),
@@ -199,7 +169,7 @@ def test_build_coverage_maps_empty_for_scenario_with_unknown_story_id() -> None:
         steps=[],
         story_ids=(StoryId('nonexistent'),),
     )
-    rd = ReportData(metadata=_meta(), scenarios=[scn], glossary=g)
+    rd = ReportData(metadata=meta(), scenarios=[scn], glossary=g)
     maps = build_coverage_map(rd)
     assert maps[NodeId('t')] == {}
 
@@ -231,7 +201,7 @@ def test_a_scenario_is_listed_under_its_stories_and_the_stories_it_covers() -> N
         story_ids=(StoryId('named'),),
     )
     rd = ReportData(
-        metadata=_meta(),
+        metadata=meta(),
         scenarios=[scn],
         stories=[_one_sentence_story('named'), _one_sentence_story('pinned')],
     )
@@ -257,7 +227,7 @@ def test_an_under_anchored_sentence_reads_as_untracked_until_pinned(
         t'a {pg["Story"].l} whose only {pg["Sentence"].l} names a single {pg["Term"].l}'
     ):
         parts = (
-            _ent('guest', 'Guest'),
+            ref('guest', 'Guest'),
             NarrationLiteral(value='browses'),
             NarrationLiteral(value='listings'),
         )
@@ -289,7 +259,10 @@ def test_an_under_anchored_sentence_reads_as_untracked_until_pinned(
             ],
         )
         rd = ReportData(
-            metadata=_meta(), scenarios=[scenario_], stories=[story], glossary=_g()
+            metadata=meta(),
+            scenarios=[scenario_],
+            stories=[story],
+            glossary=booking_glossary(),
         )
     with when('the story rollups are built'):
         coverage = build_story_rollups(rd, build_coverage_map(rd))
@@ -323,15 +296,15 @@ def _covering_scn(node_id: str, status: Status) -> Scenario:
 
 
 def test_build_story_rollups_counts_each_status_apart() -> None:
-    g = _g()
+    g = booking_glossary()
     sentence = Sentence(
         id=SentenceId(1),
         clauses=(
             Clause(
                 parts=(
-                    _ent('guest', 'Guest'),
-                    _activity_part('search'),
-                    _ent('room', 'Room'),
+                    ref('guest', 'Guest'),
+                    ref('search', 'search'),
+                    ref('room', 'Room'),
                 )
             ),
         ),
@@ -344,7 +317,7 @@ def test_build_story_rollups_counts_each_status_apart() -> None:
         _covering_scn('test::d', 'skipped'),
         _covering_scn('test::e', 'xfailed'),
     ]
-    rd = ReportData(metadata=_meta(), scenarios=scns, stories=[story], glossary=g)
+    rd = ReportData(metadata=meta(), scenarios=scns, stories=[story], glossary=g)
     rollups = build_story_rollups(rd, build_coverage_map(rd))
     cov = rollups[StoryId('book')].per_sentence[SentenceId(1)]
     assert cov.total == 5
@@ -361,9 +334,9 @@ def _per_case_report() -> ReportData:
         clauses=(
             Clause(
                 parts=(
-                    _ent('guest', 'Guest'),
-                    _activity_part('search'),
-                    _ent('room', 'Room'),
+                    ref('guest', 'Guest'),
+                    ref('search', 'search'),
+                    ref('room', 'Room'),
                 )
             ),
         ),
@@ -379,7 +352,9 @@ def _per_case_report() -> ReportData:
         for case in ('a', 'b')
     ]
     story = Story(id=StoryId('book'), title='Book', sentences=(sentence,))
-    return ReportData(metadata=_meta(), scenarios=scns, stories=[story], glossary=_g())
+    return ReportData(
+        metadata=meta(), scenarios=scns, stories=[story], glossary=booking_glossary()
+    )
 
 
 def test_each_case_of_an_ungrouped_parametrize_covers_a_sentence_by_its_node_id() -> (
@@ -402,19 +377,19 @@ def test_sentence_covered_only_by_error_counts_failing() -> None:
         clauses=(
             Clause(
                 parts=(
-                    _ent('guest', 'Guest'),
-                    _activity_part('search'),
-                    _ent('room', 'Room'),
+                    ref('guest', 'Guest'),
+                    ref('search', 'search'),
+                    ref('room', 'Room'),
                 )
             ),
         ),
     )
     story = Story(id=StoryId('book'), title='Book', sentences=(sentence,))
     rd = ReportData(
-        metadata=_meta(),
+        metadata=meta(),
         scenarios=[_covering_scn('test::a', 'error')],
         stories=[story],
-        glossary=_g(),
+        glossary=booking_glossary(),
     )
     cov = build_story_rollups(rd, build_coverage_map(rd))[StoryId('book')]
     assert cov.per_sentence[SentenceId(1)].failed == 1
@@ -427,13 +402,13 @@ def test_build_story_rollups_lists_a_scenario_under_each_bound_story() -> None:
     with given(
         t'two {pg["Story"].l.s} each with a guest-search-room {pg["Sentence"].l}'
     ):
-        glossary = _g()
+        glossary = booking_glossary()
         clauses = (
             Clause(
                 parts=(
-                    _ent('guest', 'Guest'),
-                    _activity_part('search'),
-                    _ent('room', 'Room'),
+                    ref('guest', 'Guest'),
+                    ref('search', 'search'),
+                    ref('room', 'Room'),
                 )
             ),
         )
@@ -455,7 +430,7 @@ def test_build_story_rollups_lists_a_scenario_under_each_bound_story() -> None:
             story_ids=(StoryId('book'), StoryId('stay')),
         )
         report = ReportData(
-            metadata=_meta(), scenarios=[both], stories=[book, stay], glossary=glossary
+            metadata=meta(), scenarios=[both], stories=[book, stay], glossary=glossary
         )
     with when('the story rollups are built'):
         rollups = build_story_rollups(report, build_coverage_map(report))
@@ -479,17 +454,17 @@ def test_build_sentence_labels_joins_parts_into_prose() -> None:
             clauses=(
                 Clause(
                     parts=(
-                        _ent('guest', 'Carol'),
-                        _activity_part('search'),
+                        ref('guest', 'Carol'),
+                        ref('search', 'search'),
                         NarrationLiteral(value='for'),
-                        _ent('room', 'Room'),
+                        ref('room', 'Room'),
                     )
                 ),
-                Clause(parts=(_ent('guest', 'Bob'), _activity_part('search'))),
+                Clause(parts=(ref('guest', 'Bob'), ref('search', 'search'))),
             ),
         )
         story = Story(id=StoryId('book'), title='Book', sentences=(sentence,))
-        rd = ReportData(metadata=_meta(), stories=[story], glossary=_g())
+        rd = ReportData(metadata=meta(), stories=[story], glossary=booking_glossary())
     with when(t'the {pg["Sentence"].l} labels are built'):
         labels = build_sentence_labels(rd)
     with then(
@@ -503,7 +478,7 @@ def test_build_sentence_labels_keys_same_numbered_sentences_per_story() -> None:
     """Sentence ids are per-story ints: two stories both have a sentence 1, so
     the key has to carry the story id to keep them apart, and the label the
     story title."""
-    parts = (_ent('guest', 'Guest'), _activity_part('search'))
+    parts = (ref('guest', 'Guest'), ref('search', 'search'))
     first = Story(
         id=StoryId('book'),
         title='Book',
@@ -516,12 +491,14 @@ def test_build_sentence_labels_keys_same_numbered_sentences_per_story() -> None:
             Sentence(
                 id=SentenceId(1),
                 clauses=(
-                    Clause(parts=(_ent('guest', 'Guest'), _activity_part('cancel'))),
+                    Clause(parts=(ref('guest', 'Guest'), ref('cancel', 'cancel'))),
                 ),
             ),
         ),
     )
-    rd = ReportData(metadata=_meta(), stories=[first, second], glossary=_g())
+    rd = ReportData(
+        metadata=meta(), stories=[first, second], glossary=booking_glossary()
+    )
     labels = build_sentence_labels(rd)
     assert labels == {
         'book:1': 'Book, sentence 1: Guest search',

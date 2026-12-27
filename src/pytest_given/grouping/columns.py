@@ -39,7 +39,7 @@ from .raw_params import RawParamValue, case_key
 type _SharedDerivedKey = tuple[str, tuple[tuple[NodeId, CellValue], ...]]
 
 
-def leaves_cell_plain(fmt: Format) -> bool:
+def _leaves_cell_plain(fmt: Format) -> bool:
     """Whether a slot asks nothing of its cell: it carries no formatting of its
     own, `None` and `''` alike, or a phrase spec, whose phrase hover picks from
     the raw Boolean."""
@@ -247,21 +247,19 @@ def param_cell_formats(
                 name, fmt = slot
                 seen.setdefault(name, set()).add(fmt)
     return {
-        name: next(iter(formats))
-        for name, formats in seen.items()
-        if len(formats) == 1 and not leaves_cell_plain(next(iter(formats)))
+        name: next(iter(formats)) for name, formats in seen.items() if len(formats) == 1
     }
 
 
 def param_cell(value: RawParamValue, fmt: Format | None) -> ParamValue:
     """One `param` cell: the value rendered the way its placeholders render it,
-    or `_param_value`'s plain coercion when they carry no formatting of their
-    own or the value refuses this one.
+    or `_param_value`'s plain coercion when they ask nothing of the cell or the
+    value refuses this one.
 
     The unformatted path stays `_param_value` rather than `format(value, '')`,
     so a glossary term instance still unwraps to its display.
     """
-    if fmt is None:
+    if fmt is None or _leaves_cell_plain(fmt):
         return _param_value(value)
     try:
         return render_interpolation(value, *fmt)

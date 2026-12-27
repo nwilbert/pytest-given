@@ -41,6 +41,7 @@ from pytest_given.model import (
     shared_case_reason,
 )
 from tests.unit.citation_reports import term_
+from tests.unit.delta.builders import meta
 
 
 def _n(text: str) -> Narration:
@@ -388,20 +389,8 @@ def test_narration_term_ref_is_assignable_to_narration_part() -> None:
 # --- Task 1.6: Extend ReportData, Scenario, Step with new fields ---
 
 
-def _meta() -> Metadata:
-    return Metadata(
-        project='proj',
-        timestamp='now',
-        tools=(
-            Tool(role='language', name='Python', version='3.14.0'),
-            Tool(role='runner', name='pytest', version='8'),
-            Tool(role='recorder', name='pytest-given', version='0.1.0'),
-        ),
-    )
-
-
 def test_report_data_defaults_glossary_none_and_stories_empty() -> None:
-    rd = ReportData(metadata=_meta())
+    rd = ReportData(metadata=meta())
     assert rd.glossary is None
     assert rd.stories == []
 
@@ -409,7 +398,7 @@ def test_report_data_defaults_glossary_none_and_stories_empty() -> None:
 def test_report_data_accepts_glossary_and_stories() -> None:
     g = Glossary()
     g.register(GlossaryTerm(id=TermId('x'), kind='actor', canonical='X'))
-    rd = ReportData(metadata=_meta(), glossary=g, stories=[])
+    rd = ReportData(metadata=meta(), glossary=g, stories=[])
     assert rd.glossary is g
 
 

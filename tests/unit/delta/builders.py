@@ -222,6 +222,15 @@ def glossary_of(*terms: GlossaryTerm) -> Glossary:
     return Glossary(list(terms))
 
 
+def booking_glossary() -> Glossary:
+    """A term of each kind."""
+    return glossary_of(
+        term('guest', 'Guest', 'actor'),
+        term('room', 'Room', 'object'),
+        term('search', 'search', 'activity'),
+    )
+
+
 def built_delta(
     before: ReportData,
     after: ReportData,

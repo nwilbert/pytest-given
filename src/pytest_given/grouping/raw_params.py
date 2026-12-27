@@ -15,21 +15,16 @@ type RawParamValue = object
 
 
 class ParamSpec(NamedTuple):
-    """Parameter names and raw values for a single parametrized test run.
+    """The raw parameter values of a single parametrized test run, by name.
 
     `group` carries `@scenario(group_parametrized=...)`: False declines the
     merge and emits this case as its own scenario. `custom_id` is whether
     the case's id is custom, written by hand.
     """
 
-    names: list[str]
-    values: list[RawParamValue]
+    params: dict[str, RawParamValue]
     group: bool = True
     custom_id: bool = False
-
-    def mapping(self) -> dict[str, RawParamValue]:
-        """This case's parameters by name — the pairing of the two lists."""
-        return dict(zip(self.names, self.values, strict=True))
 
 
 # Maps node IDs to their parameter specification.

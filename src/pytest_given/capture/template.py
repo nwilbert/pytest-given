@@ -19,6 +19,7 @@ from ..model import (
     param_id,
     render_interpolation,
     spanned_part,
+    written_format,
 )
 from .glossary import TermHandleBase
 
@@ -79,9 +80,7 @@ def _as_written(part: InterpolatedPart) -> str:
         if isinstance(part, CapturedPlaceholder)
         else part.expression or part.rendered
     )
-    conversion = f'!{part.conversion}' if part.conversion else ''
-    spec = f':{part.format_spec}' if part.format_spec else ''
-    return '{' + name + conversion + spec + '}'
+    return '{' + name + written_format(part.conversion, part.format_spec) + '}'
 
 
 def narration_from(value: StepText | CapturedNarration) -> CapturedNarration:
@@ -167,8 +166,7 @@ def parse_tstring(
     for chunk in tstring:
         match chunk:
             case str() as literal:
-                if literal:
-                    parts.append(NarrationLiteral(value=literal))
+                parts.append(NarrationLiteral(value=literal))
             case templatelib.Interpolation(
                 value=value,
                 expression=expression,
@@ -212,10 +210,9 @@ def try_term_ref(
         return None
     display = value.display
     if format_spec or conversion:
-        suffix = f':{format_spec}' if format_spec else ''
-        conv = f'!{conversion}' if conversion else ''
+        written = expression + written_format(conversion, format_spec)
         raise PytestGivenError(
-            f'glossary term interpolation {{{expression}{conv}{suffix}}} '
+            f'glossary term interpolation {{{written}}} '
             f'cannot carry a format spec or conversion — glossary handles '
             f'render as kind-colored term refs with a fixed display ({display!r}). '
             f'Drop the spec, or interpolate the underlying value separately.'
