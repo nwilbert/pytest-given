@@ -170,37 +170,26 @@ def templatize_scenario_title(
     """
     return rebuilt(
         narration,
-        lambda _index, part: _reconciled_slot(
-            _title_part(part, builder.group.param_names), builder
-        ),
+        lambda _index, part: _title_part(part, builder),
     )
 
 
-def _title_part(part: CapturedPart, param_names: list[str]) -> CapturedPart:
-    """One part of a scenario title: a value a column binds becomes that column's
-    slot, a placeholder has to name a column, everything else stands."""
-    match part:
-        case CapturedValue(expression=expression) if expression in param_names:
-            return _param_slot(part)
-        case CapturedPlaceholder(name=name):
-            # Collection already validated a scenario title's placeholders
-            # against this same list, and reported them with a locator this
-            # far-downstream raise could not produce.
-            assert name in param_names, (
-                f'scenario-title placeholder {name!r} is not one of {param_names}'
-            )
-    return part
-
-
-def _reconciled_slot(part: CapturedPart, builder: ColumnBuilder) -> CapturedPart:
-    """One title slot re-pointed at a column that reads the way it does.
+def _title_part(part: CapturedPart, builder: ColumnBuilder) -> CapturedPart:
+    """One part of a scenario title, a slot re-pointed at a column that reads
+    the way it does.
 
     A title slot records no per-case rendering to compare against, so this
     recomputes it from each case's raw parameter.
     """
-    # Every placeholder that survives `_title_part` names a known column.
     if not isinstance(part, CapturedPlaceholder):
         return part
+    # Collection already validated a scenario title's placeholders against this
+    # same list, and reported them with a locator this far-downstream raise
+    # could not produce.
+    param_names = builder.group.param_names
+    assert part.name in param_names, (
+        f'scenario-title placeholder {part.name!r} is not one of {param_names}'
+    )
     rendered = _slot_renderings(part, builder.group.case_params)
     if builder.reads_as(part.column_id, rendered):
         return part

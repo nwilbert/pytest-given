@@ -261,8 +261,8 @@ def test_step_descriptor_with_plain_str_has_empty_narration_parts() -> None:
 def test_step_descriptor_decorator_accepts_tstring() -> None:
     """T-strings on decorators evaluate eagerly at module load; module-level
     values (e.g. Glossary handles) interpolate, and the wrapped function
-    records the step on each call. For helpers needing bound-arg interpolation,
-    pytest_given.Template is the canonical form."""
+    records the step on each call. A helper whose text needs its
+    arguments takes a lambda instead."""
     g = Glossary()
     guest = g.actor('Guest')
     desc = StepDescriptor('given', t'our guest {guest("Alice")}')

@@ -1,7 +1,4 @@
-"""The exception and warning types every package raises, and the one error
-message two packages have to phrase identically."""
-
-from collections.abc import Sequence
+"""The exception and warning types every package raises."""
 
 
 class PytestGivenWarning(UserWarning):
@@ -29,16 +26,3 @@ class PytestGivenLookupError(PytestGivenError, LookupError):
     family: Jinja's attribute fallback, reaching a live run's capture story or
     glossary, would otherwise crash the render instead of reading a miss.
     """
-
-
-def placeholder_mismatch(
-    name: str, param_names: Sequence[str], *, where: str = ''
-) -> PytestGivenError:
-    """The error for a title's placeholder naming no parametrize column,
-    which collection and grouping both reach. `where` names the site when the
-    caller knows it."""
-    location = f' {where}' if where else ''
-    return PytestGivenError(
-        f"'{{{name}}}'{location} does not match any parametrize column "
-        f'(have: {sorted(param_names)}).'
-    )

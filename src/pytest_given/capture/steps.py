@@ -138,7 +138,9 @@ class StepDescriptor:
         pins: tuple[Pin, ...] | None = None,
     ) -> None:
         self.phase = phase
-        self._source = text
+        # Whether the label was written as a t-string (`t"…"`). The t-string
+        # itself is not kept, since it holds the live values it interpolates.
+        self.is_tstring = isinstance(text, templatelib.Template)
         self.deferred = deferred_text(text)
         self._narration = None if self.deferred is not None else narration_from(text)
         self.pins = pins
@@ -160,11 +162,6 @@ class StepDescriptor:
             return self
         narration = self.deferred.bound(values)
         return StepDescriptor(self.phase, narration, pins=self.pins)
-
-    @property
-    def is_tstring(self) -> bool:
-        """Whether the label was written as a t-string (`t"…"`)."""
-        return isinstance(self._source, templatelib.Template)
 
     def __enter__(self) -> Self:
         return self._open()

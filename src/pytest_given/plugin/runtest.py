@@ -54,18 +54,18 @@ def pytest_runtest_setup(item: pytest.Item) -> Generator[None, object]:
     set_active_collector(collector)
     # Pre-fixture-setup work done; let pytest run fixture setup here.
     #
-    # `finally`, because this matters most when setup *failed*: the scenario
-    # still needs the `given` steps its fixtures recorded before the failure.
-    # An old-style `hookwrapper` resumes after a raising inner hook anyway; a
-    # `wrapper=True` one would not without it.
-    passed = False
-    try:
-        outcome = yield
-        passed = getattr(outcome, 'excinfo', None) is None
-    finally:
-        _finish_setup(
-            item, node_id, collector, group=marker.group_parametrized, passed=passed
-        )
+    # What follows matters most when setup *failed*: the scenario still needs
+    # the `given` steps its fixtures recorded before the failure. An old-style
+    # `hookwrapper` resumes with the failure in its outcome; a `wrapper=True`
+    # one would have it raised here.
+    outcome = yield
+    _finish_setup(
+        item,
+        node_id,
+        collector,
+        group=marker.group_parametrized,
+        passed=getattr(outcome, 'excinfo', None) is None,
+    )
 
 
 def _finish_setup(

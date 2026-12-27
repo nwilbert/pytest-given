@@ -58,7 +58,7 @@ class Group:
     lacking_givens: frozenset[NodeId]
     # Each case's raw parametrize arguments by name. A slot in the scenario
     # title records no per-case rendering to compare against, so what it renders
-    # has to be recomputed from these; see `templatize._reconciled_slot`.
+    # has to be recomputed from these; see `templatize._title_part`.
     case_params: dict[NodeId, dict[str, RawParamValue]]
     # Each case's tree keyed by position, so "the same position in every other
     # case" is a lookup rather than a parallel descent through several trees.

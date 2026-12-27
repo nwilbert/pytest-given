@@ -16,7 +16,6 @@ from .errors import (
     PytestGivenError,
     PytestGivenLookupError,
     PytestGivenWarning,
-    placeholder_mismatch,
 )
 from .images import is_stored_name, iter_images, stored_name, with_image_paths
 from .narration import (
@@ -265,7 +264,6 @@ __all__ = [
     'param_id',
     'parts_in_context',
     'phrase_value_mismatch',
-    'placeholder_mismatch',
     'placeholder_token',
     'plural',
     'print_cell',

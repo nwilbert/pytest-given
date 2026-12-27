@@ -1330,26 +1330,6 @@ def test_a_grouped_steps_text_rebuild_covers_every_part_kind() -> None:
     assert step_out.narration.parts[7] == step('2.0').narration.parts[7]
 
 
-def test_templatize_scenario_title_converts_a_matching_value_to_a_placeholder() -> None:
-    """The scenario-title counterpart to the step-level NarrationValue
-    promotion: a bare-name interpolation matching a parametrize column becomes
-    a placeholder; one that doesn't match stays an inline value."""
-    narration = Narration(
-        text='Brew 200 ml for $12.5',
-        parts=(
-            NarrationLiteral(value='Brew '),
-            CapturedValue(rendered='200', expression='cup_size'),
-            NarrationLiteral(value=' ml for $'),
-            CapturedValue(rendered='12.5', expression='price'),
-        ),
-    )
-    out = templatize.templatize_scenario_title(narration, _promotion(['cup_size']))
-    placeholder = out.parts[1]
-    assert isinstance(placeholder, NarrationPlaceholder)
-    assert (placeholder.name, placeholder.column_id) == ('cup_size', 'cup_size')
-    assert isinstance(out.parts[3], NarrationValue)
-
-
 def _param_value_step(
     rendered: str, *, spec: str = '', conv: str | None = None
 ) -> Step:
@@ -3563,7 +3543,7 @@ def test_a_non_boolean_row_that_did_not_pass_keeps_its_plain_value(
 
 
 @pytest.mark.parametrize('status', ['failed', 'skipped'])
-def test_a_template_title_leaves_a_non_boolean_row_that_did_not_pass_alone(
+def test_a_title_slot_leaves_a_non_boolean_row_that_did_not_pass_alone(
     status: Status,
 ) -> None:
     [grouped] = group_parametrized(

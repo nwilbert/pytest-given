@@ -273,10 +273,8 @@ def check_phrase_values(group: Group) -> None:
     first meet here. Passed cases only: a row that did not pass keeps its plain
     value and costs nobody the report.
     """
-    slots = _phrase_slots(group.anchor)
     for case in group.comparable:
-        for slot in slots:
-            _check_phrase_value(slot, case, group.case_params[case_key(case)])
+        check_case_phrase_values(case, group.case_params[case_key(case)])
 
 
 def check_case_phrase_values(
@@ -284,23 +282,14 @@ def check_case_phrase_values(
 ) -> None:
     """Rule 7 for one case. The per-case path holds every case to it, since each
     one's title has to render."""
-    for slot in _phrase_slots(case):
-        _check_phrase_value(slot, case, params)
-
-
-def _phrase_slots(case: CapturedScenario) -> list[CapturedPlaceholder]:
-    return [
-        part
-        for part in case.narration.parts
-        if isinstance(part, CapturedPlaceholder) and part.phrases is not None
-    ]
+    for part in case.narration.parts:
+        if isinstance(part, CapturedPlaceholder) and part.phrases is not None:
+            _check_phrase_value(part, case, params)
 
 
 def _check_phrase_value(
     part: CapturedPlaceholder, case: CapturedScenario, params: dict[str, RawParamValue]
 ) -> None:
-    if part.name not in params:
-        return
     got = phrase_value_mismatch(params[part.name], part.conversion)
     if got is None:
         return

@@ -1267,7 +1267,7 @@ def test_unused_interpolation_use_in_a_with_item_counts(tmp_path) -> None:
     )
 
 
-def test_unused_interpolation_skips_template_helper_steps(tmp_path) -> None:
+def test_unused_interpolation_skips_lambda_helper_steps(tmp_path) -> None:
     # Decorated helpers are out of scope in v1: signature validation already
     # ties each placeholder to a parameter.
     src = _write(

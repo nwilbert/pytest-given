@@ -270,8 +270,8 @@ class Narration[P: NarrationPart = NarrationPart]:
     """The text of a step or scenario, plus optional structured parts.
 
     `text` is the rendered string for display. `parts` is empty for plain-string
-    inputs; non-empty when the source was a t-string or a `Template`, in which
-    case the parts reconstruct `text` and carry per-part highlighting metadata.
+    inputs; non-empty when the source was a t-string or a lambda returning one, in
+    which case the parts reconstruct `text` and carry per-part highlighting metadata.
     """
 
     text: str

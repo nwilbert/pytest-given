@@ -13,7 +13,6 @@ from ..report import (
     DEFAULT_HTML_PATH,
     DEFAULT_THEME,
     EMBED_ATTACHMENTS_HELP,
-    MD_SUFFIXES,
     SOURCE_LINK_HELP,
     THEME_HELP,
     SinkConfig,
@@ -22,6 +21,7 @@ from ..report import (
     refuse_writing_over_an_input,
     resolve_source_link_template,
     resolve_theme,
+    sink_format,
 )
 from .arguments import add_json_report_argument
 from .output import print_warnings
@@ -169,6 +169,6 @@ def _sink_config(
 
 
 def _infer_format(output: Path | None) -> str:
-    if output is not None and output.suffix.lower() in MD_SUFFIXES:
+    if output is not None and sink_format(output) == 'md':
         return 'md'
     return 'html'

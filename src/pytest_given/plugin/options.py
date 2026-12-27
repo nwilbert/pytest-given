@@ -7,8 +7,9 @@ only for an HTML run, because the `github` one shells out to `git remote`.
 """
 
 import argparse
+from collections.abc import Sequence
+from itertools import chain
 from pathlib import Path
-from typing import NamedTuple
 
 import pytest
 
@@ -17,17 +18,20 @@ from ..model import PytestGivenError, resolve_report_url
 from ..report import (
     DEFAULT_THEME,
     EMBED_ATTACHMENTS_HELP,
-    HTML_SUFFIXES,
-    JSON_SUFFIXES,
-    MD_SUFFIXES,
+    SINK_SUFFIXES,
     SOURCE_LINK_HELP,
     THEME_HELP,
     SinkConfig,
+    SinkFormat,
     resolve_source_link_template,
     resolve_theme,
+    sink_format,
 )
 from .collection import register_pytest_given_mark
 from .state import GivenConfig, store_given_config
+
+# The `--given-report` value that prints the Markdown instead of naming a file.
+_STDOUT = '-'
 
 
 def pytest_addoption(parser: pytest.Parser) -> None:
@@ -179,13 +183,14 @@ def pytest_configure(config: pytest.Config) -> None:
         lint = parse_lint_config(
             config.getini('given_lint_rules'), config.getini('given_lint_ignore')
         )
-        paths = _report_paths(config)
+        requested = config.getoption('given_report') or ()
+        paths = _report_paths(requested)
         source_link_template = (
             resolve_source_link_template(
                 _cli_over_ini(config, 'given_source_link', str),
                 setting=_setting_spelling(config, 'given_source_link'),
             )
-            if paths.html is not None
+            if 'html' in paths
             else None
         )
         theme = resolve_theme(
@@ -197,10 +202,10 @@ def pytest_configure(config: pytest.Config) -> None:
             setting=_setting_spelling(config, 'given_report_url'),
         )
         sinks = SinkConfig(
-            json_path=paths.json,
-            html_path=paths.html,
-            md_path=paths.md,
-            md_to_stdout=paths.md_to_stdout,
+            json_path=paths.get('json'),
+            html_path=paths.get('html'),
+            md_path=paths.get('md'),
+            md_to_stdout=_STDOUT in requested,
             md_lines=_cli_over_ini(config, 'given_md_lines', bool),
             md_source=bool(config.getoption('given_md_source')),
             source_link_template=source_link_template,
@@ -285,34 +290,22 @@ def _resolve_title(config: pytest.Config) -> str | None:
     return _cli_over_ini(config, 'given_title', str) or None
 
 
-class _ReportPaths(NamedTuple):
-    """What the `--given-report` flags ask for."""
-
-    json: Path | None = None
-    html: Path | None = None
-    md: Path | None = None
-    md_to_stdout: bool = False
-
-
-def _report_paths(config: pytest.Config) -> _ReportPaths:
-    """Later paths replace earlier ones of the same format, so that the command
-    line overrides `addopts`, which pytest puts before it."""
-    paths = _ReportPaths()
-    for value in config.getoption('given_report') or ():
+def _report_paths(requested: Sequence[str]) -> dict[SinkFormat, Path]:
+    """The file each format goes to. Later paths replace earlier ones of the
+    same format, so that the command line overrides `addopts`, which pytest
+    puts before it."""
+    paths: dict[SinkFormat, Path] = {}
+    for value in requested:
+        if value == _STDOUT:
+            continue
         path = Path(value)
-        suffix = path.suffix.lower()
-        if value == '-':
-            paths = paths._replace(md_to_stdout=True)
-        elif suffix in JSON_SUFFIXES:
-            paths = paths._replace(json=path)
-        elif suffix in HTML_SUFFIXES:
-            paths = paths._replace(html=path)
-        elif suffix in MD_SUFFIXES:
-            paths = paths._replace(md=path)
-        else:
-            *others, last = (*JSON_SUFFIXES, *HTML_SUFFIXES, *MD_SUFFIXES)
+        name = sink_format(path)
+        if name is None:
+            *others, last = chain.from_iterable(SINK_SUFFIXES.values())
             raise PytestGivenError(
                 f'--given-report takes a path ending in {", ".join(others)} or '
-                f'{last}, or - to print the Markdown report, but got {value!r}.'
+                f'{last}, or {_STDOUT} to print the Markdown report, but got '
+                f'{value!r}.'
             )
+        paths[name] = path
     return paths

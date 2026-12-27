@@ -33,7 +33,7 @@ from ..model import (
 )
 from .images import Image, ImageStaging
 from .source import PACKAGE_ROOT
-from .template import StepText, narration_from
+from .template import narration_from
 
 if TYPE_CHECKING:
     # `steps` imports this module, so the descriptor type can only travel
@@ -195,7 +195,7 @@ class Collector:
     def start_scenario(
         self,
         scenario_id: NodeId,
-        title: StepText | CapturedNarration,
+        title: str | CapturedNarration,
         suite: list[str],
         tags: list[str],
         source: SourceLocation | None = None,
@@ -241,6 +241,7 @@ class Collector:
         self._current_scenario = None
         self._step_stack = []
         self._started_at = None
+        self.unopened_steps = []
         self._state = 'idle'
         return scenario
 

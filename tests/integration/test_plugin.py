@@ -1516,7 +1516,7 @@ def test_shop(shop):
         ('@given(lambda shop: t"a {shop}")', '*not a named parameter of shop*'),
         ('@given(t"a {1 + 1}")', '*interpolates non-glossary value*'),
     ],
-    ids=['when', 'template', 'value-tstring'],
+    ids=['when', 'lambda', 'value-tstring'],
 )
 def test_a_step_above_pytest_fixture_is_held_to_the_same_rules(
     pytester, decorator, error
@@ -1881,7 +1881,7 @@ def test_nested_step_fixtures_appear_as_siblings(pytester, tmp_path):
     assert user_step['children'][0]['narration']['text'] == 'with admin role'
 
 
-# --- Step text: t-strings, Templates, literal braces ---
+# --- Step text: t-strings, lambdas, literal braces ---
 
 
 def test_tstring_in_non_parametrized_scenario_renders_value_with_no_placeholder(
@@ -2037,7 +2037,7 @@ def test_given_with_tstring_on_fixture_works(pytester, tmp_path):
     assert result.ret == 0
 
 
-def test_attach_with_template_raises(pytester, tmp_path):
+def test_attach_with_lambda_label_raises(pytester, tmp_path):
     pytester.makepyfile(
         """
         from pytest_given import scenario, then, attach
@@ -2769,9 +2769,7 @@ def test_a_helper_decorated_with_a_lambda_words_each_call(pytester, tmp_path):
         ]
 
 
-def test_helper_function_template_placeholder_not_in_signature_raises(
-    pytester, tmp_path
-):
+def test_helper_lambda_parameter_not_in_signature_raises(pytester, tmp_path):
     """A lambda parameter absent from the helper signature → collection error."""
     pytester.makepyfile(
         """
@@ -2787,7 +2785,7 @@ def test_helper_function_template_placeholder_not_in_signature_raises(
     result.stdout.fnmatch_lines(["*takes 'amount'*not a named parameter of insert*"])
 
 
-def test_helper_function_template_on_fixture_raises(pytester, tmp_path):
+def test_lambda_on_fixture_raises(pytester, tmp_path):
     pytester.makepyfile(
         """
         import pytest
@@ -4678,7 +4676,7 @@ def test_a_dash_prints_a_fenced_block(pytester: pytest.Pytester) -> None:
         assert start < out.index('## ✓ Buy coffee') < end
 
 
-def test_given_md_path_writes_file_no_stdout(pytester: pytest.Pytester) -> None:
+def test_a_markdown_path_writes_file_no_stdout(pytester: pytest.Pytester) -> None:
     pytester.makepyfile(_SUITE)
     md_path = pytester.path / 'out.md'
     result = pytester.runpytest(f'--given-report={md_path}')
@@ -4899,7 +4897,7 @@ def test_an_html_path_alone_writes_no_json(pytester: pytest.Pytester) -> None:
         assert not (pytester.path / 'given-report' / 'report.json').exists()
 
 
-def test_given_json_alone_writes_json(pytester: pytest.Pytester) -> None:
+def test_a_json_path_alone_writes_json(pytester: pytest.Pytester) -> None:
     pytester.makepyfile(_SUITE)
     json_path = pytester.path / 'r.json'
     pytester.runpytest(f'--given-report={json_path}')

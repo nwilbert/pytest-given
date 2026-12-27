@@ -12,7 +12,6 @@ from ..model import (
     CapturedPart,
     CapturedPlaceholder,
     CapturedScenario,
-    placeholder_mismatch,
 )
 from .checks import check_case_phrase_values
 from .narration import rebuilt
@@ -46,6 +45,5 @@ def _substituted_part(
 ) -> CapturedPart:
     if not isinstance(part, CapturedPlaceholder):
         return part
-    if part.name not in params:
-        raise placeholder_mismatch(part.name, list(params))
+    assert part.name in params, f'collection let {part.name!r} through'
     return resolved_placeholder_part(part, params[part.name])

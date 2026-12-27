@@ -20,13 +20,7 @@ from ..images import (
     locate_image,
     with_images_beside,
 )
-from ..sinks import (
-    HTML_SUFFIXES,
-    JSON_SUFFIXES,
-    RenderedFile,
-    emit_files,
-    require_sink_path,
-)
+from ..sinks import RenderedFile, emit_files, require_sink_path
 from ..theme import DEFAULT_THEME, Theme
 from .html_renderer import render_delta_html
 
@@ -40,8 +34,8 @@ class DeltaSinkConfig:
     embed_attachments: bool = False
 
     def __post_init__(self) -> None:
-        require_sink_path('JSON', self.json_path, JSON_SUFFIXES)
-        require_sink_path('HTML', self.html_path, HTML_SUFFIXES)
+        require_sink_path('json', self.json_path)
+        require_sink_path('html', self.html_path)
 
     def file_paths(self) -> list[Path]:
         return [path for path in (self.json_path, self.html_path) if path is not None]

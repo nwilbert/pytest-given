@@ -14,7 +14,7 @@ import re
 from collections.abc import Callable, Collection, Iterator, Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from pathlib import Path
-from typing import NamedTuple, Protocol
+from typing import Final, Literal, NamedTuple, Protocol
 
 from ..model import (
     FILE_PATH_FORBIDDEN,
@@ -55,9 +55,25 @@ DEFAULT_DELTA_HTML_PATH = Path('given-report/delta.html')
 
 # What each sink's path may end in, which is also how `--given-report` and the
 # `-o` of `pytest-given report` tell the format.
-JSON_SUFFIXES = ('.json',)
-HTML_SUFFIXES = ('.html', '.htm')
-MD_SUFFIXES = ('.md', '.markdown')
+type SinkFormat = Literal['json', 'html', 'md']
+SINK_SUFFIXES: Final[Mapping[SinkFormat, tuple[str, ...]]] = {
+    'json': ('.json',),
+    'html': ('.html', '.htm'),
+    'md': ('.md', '.markdown'),
+}
+_SINK_NAMES: Final[Mapping[SinkFormat, str]] = {
+    'json': 'JSON',
+    'html': 'HTML',
+    'md': 'Markdown',
+}
+
+
+def sink_format(path: Path) -> SinkFormat | None:
+    """The format a report path's suffix names, or None for any other file."""
+    suffix = path.suffix.lower()
+    return next(
+        (name for name, suffixes in SINK_SUFFIXES.items() if suffix in suffixes), None
+    )
 
 
 @dataclass(frozen=True)
@@ -90,9 +106,9 @@ class SinkConfig:
     embed_attachments: bool = False
 
     def __post_init__(self) -> None:
-        require_sink_path('JSON', self.json_path, JSON_SUFFIXES)
-        require_sink_path('HTML', self.html_path, HTML_SUFFIXES)
-        require_sink_path('Markdown', self.md_path, MD_SUFFIXES)
+        require_sink_path('json', self.json_path)
+        require_sink_path('html', self.html_path)
+        require_sink_path('md', self.md_path)
         if self.html_glossary_only and self.html_path is None:
             raise PytestGivenError(
                 'A glossary-only report is HTML, but no HTML path is set.'
@@ -117,7 +133,7 @@ class SinkConfig:
         return bool(self.file_paths()) or self.md_to_stdout
 
 
-def require_sink_path(sink: str, path: Path | None, allowed: tuple[str, ...]) -> None:
+def require_sink_path(sink: SinkFormat, path: Path | None) -> None:
     """Refuse a sink path that could not be a report file.
 
     A mistyped path could aim the renderer at the author's own source — and
@@ -129,17 +145,18 @@ def require_sink_path(sink: str, path: Path | None, allowed: tuple[str, ...]) ->
     """
     if path is None:
         return
-    if path.suffix.lower() not in allowed:
+    if sink_format(path) != sink:
         raise PytestGivenError(
-            f'The {sink} report path must end in {" or ".join(allowed)}, '
+            f'The {_SINK_NAMES[sink]} report path must end in '
+            f'{" or ".join(SINK_SUFFIXES[sink])}, '
             f'but got {str(path)!r}.'
         )
     if re.search(FILE_PATH_FORBIDDEN, path.name) or re.search(
         FILE_PATH_FORBIDDEN, path.resolve().name
     ):
         raise PytestGivenError(
-            f"The {sink} report's file name must hold no backslash and not start "
-            f'like a Windows drive, but got {str(path)!r}.'
+            f"The {_SINK_NAMES[sink]} report's file name must hold no backslash "
+            f'and not start like a Windows drive, but got {str(path)!r}.'
         )
 
 

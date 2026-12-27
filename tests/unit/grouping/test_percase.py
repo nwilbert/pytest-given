@@ -202,7 +202,7 @@ def test_a_per_case_title_is_authored_and_shown_with_its_case_id() -> None:
         )
 
 
-def test_a_template_title_ends_with_its_case_id_as_a_value() -> None:
+def test_a_slotted_title_ends_with_its_case_id_as_a_value() -> None:
     scenarios, param_info = _opted_out_group(
         t'Brew {argument.cup_size} ml', values=(200,), statuses=('passed',)
     )
@@ -239,23 +239,6 @@ def test_failed_and_skipped_cases_are_emitted_with_their_own_outcome() -> None:
     result = group_parametrized(scenarios, param_info)
 
     assert [s.status for s in result] == ['failed', 'skipped']
-
-
-@pytest.mark.parametrize(
-    'title',
-    [
-        t'Brew {argument.cup_zize} ml',
-        t'Brew {argument.cup_zize:small|large} ml',
-    ],
-    ids=['plain', 'phrased'],
-)
-def test_a_placeholder_naming_no_parameter_raises(title: TitleText) -> None:
-    """The safety net the grouped path has too: a placeholder that matches no
-    parametrize column is a typo, not a value."""
-    scenarios, param_info = _opted_out_group(title, values=(200,), statuses=('passed',))
-
-    with pytest.raises(PytestGivenError, match='cup_zize'):
-        group_parametrized(scenarios, param_info)
 
 
 def test_a_declined_scenario_title_slot_resolves_a_term_instance_to_a_term_ref() -> (
