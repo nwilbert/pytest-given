@@ -41,15 +41,56 @@ def test_lookup_is_case_insensitive(glossary_file):
         assert {h.id for h in handles} == {'guest'}
 
 
+@pytest.mark.parametrize(
+    ('spelling', 'reading'),
+    [
+        ('Parameter table', 'Parameter table'),
+        ('parameter table', 'parameter table'),
+        ('PARAMETER TABLE', 'PARAMETER TABLE'),
+        ('parameter-table', 'parameter-table'),
+        ('Search', 'Search'),
+        ('when then', 'when_then'),
+    ],
+)
 @scenario(
-    'Repeated lookups return the same handle',
+    t'A looked-up {pg["Term"].l} reads as the lookup spells it when only case or '
+    t'hyphens differ',
+)
+def test_lookup_reads_as_spelled(tmp_path, spelling, reading):
+    content = (
+        '| Term | Meaning |\n|---|---|\n'
+        '| Parameter table | One row per case. |\n'
+        '| search | Look up options. |\n'
+        '| when_then | An action and its outcome. |\n'
+    )
+    with given(t'a {pg["Markdown glossary"].l} loaded from a Markdown file'):
+        attach('Glossary file', content)
+        glossary = TableGlossary(_write(tmp_path, content))
+    with when(t'a {pg["Term"].l} is looked up as {spelling}'):
+        handle = glossary[spelling]
+    with then(t'its handle reads {reading}'):
+        assert handle.display == reading
+
+
+def test_forms_build_on_the_spelling_looked_up(glossary_file):
+    glossary = TableGlossary(glossary_file)
+    assert glossary['room'].s.display == 'rooms'
+    assert glossary['ROOM'].l.display == 'ROOM'
+
+
+def test_whitespace_around_a_looked_up_name_is_not_read(glossary_file):
+    assert TableGlossary(glossary_file)[' room '].display == 'room'
+
+
+@scenario(
+    'Repeated lookups of one spelling return the same handle',
 )
 def test_handles_are_memoized(glossary_file):
     with given(t'a {pg["Markdown glossary"].l} loaded from a Markdown file'):
         attach('Glossary file', GLOSSARY_MD)
         glossary = TableGlossary(glossary_file)
-    with when(t'the same {pg["Term"].l} is looked up twice'):
-        first, second = glossary['Room'], glossary['room']
+    with when(t'the same {pg["Term"].l} is looked up twice in one spelling'):
+        first, second = glossary['room'], glossary['room']
     with then('both lookups return the one memoized handle'):
         assert first is second
 

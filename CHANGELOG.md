@@ -19,6 +19,7 @@ form `## [x.y.z] - YYYY-MM-DD`.
 
 ### Changed
 
+- **Breaking.** A term looked up by name reads as the lookup spells it (`g['guest']` reads *guest*): to keep the glossary's spelling in the report, write the name as the glossary does.
 - `pytest-given delta` lists a glossary term as changed when only its avoided words differ.
 - A term's card on a delta report counts the unchanged scenarios that use the term beside its links to the listed ones, instead of all of them once per side.
 - The HTML and delta reports are visually tidied: tags and links have nearly square corners, most labels that can't be clicked are plain text instead of a chip, and a delta marks a changed tag or scenario link by a coloured glyph alone.
@@ -28,6 +29,7 @@ form `## [x.y.z] - YYYY-MM-DD`.
 - In a narrow window, the source link on an open Glossary card no longer covers the *Show N scenarios using this term* button.
 - The Glossary search on a delta report also finds a term by its avoided words, as the HTML report's does.
 - A scenario whose setup phase a `pytest_runtest_makereport` hook gives an outcome of its own is in the report, as skipped, instead of missing.
+- A delta report no longer lists a scenario as changed because a renamed term reads there with a capital first letter or in another spelling of its name.
 
 ## [0.8.0] - 2026-12-26
 

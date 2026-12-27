@@ -143,6 +143,7 @@ from .term_refs import (
     GlossaryAggregation,
     TermCrossRefs,
     build_term_crossrefs,
+    is_own_name,
 )
 from .text import (
     definition_ref_text,
@@ -245,6 +246,7 @@ __all__ = [
     'dump_document',
     'id_derive',
     'is_delta_dict',
+    'is_own_name',
     'is_report_dict',
     'is_schema_version',
     'is_stored_name',

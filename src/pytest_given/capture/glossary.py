@@ -29,28 +29,29 @@ from .source import capture_caller_source
 
 class LookupGlossary(BaseGlossary):
     """A glossary that reads a term back by name, as `g['Guest']`. A repeated
-    lookup hands back the *same* handle."""
+    lookup of one spelling hands back the *same* handle."""
 
     def __post_init__(self) -> None:
         super().__post_init__()
-        self._handles: dict[TermId, TermHandle] = {}
+        # By how each handle reads, which no two terms share.
+        self._handles: dict[str, TermHandle] = {}
 
     def __getitem__(self, name: str) -> TermHandle:
-        """Name-based, case-insensitive get-only lookup. Raises
-        `PytestGivenLookupError` with a did-you-mean hint on an unknown name."""
-        term_id = TermId(id_derive(name))
-        if term_id in self._handles:
-            return self._handles[term_id]
-        term = self.get(term_id)
+        """Get-only lookup by slug. The handle reads as `name` spells the term
+        when only case, hyphens or spaces differ, else as the canonical name.
+        Raises `PytestGivenLookupError` with a did-you-mean hint on an unknown
+        name."""
+        term = self.get(TermId(id_derive(name)))
         if term is None:
             close = difflib.get_close_matches(
                 name, [candidate.canonical for candidate in self.terms], n=3
             )
             hint = f' Did you mean: {", ".join(close)}?' if close else ''
             raise PytestGivenLookupError(f'no glossary term named {name!r}.{hint}')
-        handle = TermHandle(_term=term)
-        self._handles[term_id] = handle
-        return handle
+        display = name.strip()
+        if name_key(display) != name_key(term.canonical):
+            display = term.canonical
+        return self._handles.setdefault(display, TermHandle(term, display))
 
 
 class _TermDeclarations(ABC):
@@ -122,7 +123,7 @@ class Glossary(LookupGlossary, _TermDeclarations):
         term = _register_kind(
             self, kind, name, definition, section, avoid, capture_caller_source()
         )
-        return TermHandle(_term=term)
+        return TermHandle(term, term.canonical)
 
 
 @dataclass(frozen=True)
@@ -153,18 +154,14 @@ def normalize_definition(definition: str | None) -> Definition | None:
     return Definition.literal(stripped) if stripped else None
 
 
-class TermHandleBase(ABC):
+@dataclass(frozen=True)
+class TermHandleBase:
     """Something that names a glossary term and knows how it should read.
     Consumers outside this module go through `id` / `display` rather than
     branching on which shape they got."""
 
-    @property
-    @abstractmethod
-    def term(self) -> GlossaryTerm: ...
-
-    @property
-    @abstractmethod
-    def display(self) -> str: ...
+    term: GlossaryTerm
+    display: str
 
     @property
     def id(self) -> TermId:
@@ -190,17 +187,13 @@ class TermHandleBase(ABC):
         (``room.s``, ``room.l.s``)."""
         return self._reading(s_form(self.display))
 
-    @abstractmethod
-    def _reading(self, surface: str) -> TermInstance:
-        """The same term, read as `surface`."""
+    def _reading(self, display: str) -> TermInstance:
+        return TermInstance(self.term, display)
 
 
-@dataclass(frozen=True)
 class TermHandle(TermHandleBase):
     """What a glossary hands back for a `GlossaryTerm` of any kind: the kind is
     read off the term at use time."""
-
-    _term: GlossaryTerm
 
     def __call__(self, display: str) -> TermInstance:
         """This term as one call site reads it (``guest('Alice')``).
@@ -209,44 +202,15 @@ class TermHandle(TermHandleBase):
         or an inflection: an actor's `Alice` is its own identity, an activity's
         `books` is the same term in another form.
         """
-        return TermInstance(handle=self, surface=display)
-
-    def _reading(self, surface: str) -> TermInstance:
-        return self(surface)
-
-    @property
-    def term(self) -> GlossaryTerm:
-        return self._term
+        return self._reading(display)
 
     @property
     def canonical(self) -> str:
-        return self._term.canonical
-
-    @property
-    def display(self) -> str:
-        """A bare handle reads as its canonical name."""
-        return self._term.canonical
+        return self.term.canonical
 
 
-@dataclass(frozen=True)
 class TermInstance(TermHandleBase):
-    """A term wearing one surface form: the handle it came from, plus display."""
-
-    handle: TermHandle
-    # Named apart from the `display` accessor it backs, so the field does not
-    # shadow the base's property.
-    surface: str
-
-    @property
-    def term(self) -> GlossaryTerm:
-        return self.handle.term
-
-    @property
-    def display(self) -> str:
-        return self.surface
-
-    def _reading(self, surface: str) -> TermInstance:
-        return self.handle(surface)
+    """A term wearing one surface form."""
 
 
 def terms_match(existing: GlossaryTerm, candidate: GlossaryTerm) -> bool:

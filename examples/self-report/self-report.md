@@ -1948,7 +1948,31 @@
 - **when** the same «term» is looked up in three different cases
 - **then** every lookup resolves to one handle type and the same id
 
-## ✓ Repeated lookups return the same handle
+## ✓ A looked-up «term» reads as the lookup spells it when only case or hyphens differ · 6 cases
+`tests/unit/capture/test_file_glossary.py::test_lookup_reads_as_spelled`
+
+- **given** a «markdown glossary» loaded from a Markdown file
+    - 📎 Glossary file:
+        ```
+        | Term | Meaning |
+        |---|---|
+        | Parameter table | One row per case. |
+        | search | Look up options. |
+        | when_then | An action and its outcome. |
+        ```
+- **when** a «term» is looked up as {spelling}
+- **then** its handle reads {reading}
+
+| spelling | reading |
+|---|---|
+| Parameter table | Parameter table |
+| parameter table | parameter table |
+| PARAMETER TABLE | PARAMETER TABLE |
+| parameter-table | parameter-table |
+| Search | Search |
+| when then | when_then |
+
+## ✓ Repeated lookups of one spelling return the same handle
 `tests/unit/capture/test_file_glossary.py::test_handles_are_memoized`
 
 - **given** a «markdown glossary» loaded from a Markdown file
@@ -1962,7 +1986,7 @@
         | Room   | A bookable room. |
         | search | Look up options. |
         ```
-- **when** the same «term» is looked up twice
+- **when** the same «term» is looked up twice in one spelling
 - **then** both lookups return the one memoized handle
 
 ## ✓ File-loaded «terms» start «uncategorized»

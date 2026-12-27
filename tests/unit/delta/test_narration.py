@@ -2,6 +2,8 @@
 
 from collections.abc import Mapping
 
+import pytest
+
 from pytest_given import given, scenario, then, when
 from pytest_given.delta import DiffSegment, Mark
 from pytest_given.delta.narration import (
@@ -252,23 +254,69 @@ def test_a_word_diff_keeps_term_refs_placeholders_and_spans_whole() -> None:
 
 def test_a_lowercase_canonical_reads_as_bare_and_lowercased() -> None:
     assert term_forms('guest', term('guest', 'guest')) == {'bare', 'l'}
-    assert term_forms('guests', term('guest', 'guest')) == {'s', 'l.s'}
+    assert term_forms('Guest', term('guest', 'guest')) == {'capitalized'}
+    assert term_forms('guests', term('guest', 'guest')) == {'bare.s', 'l.s'}
     assert term_forms('Alice', term('guest', 'guest')) == frozenset()
     assert term_forms('guest', None) == frozenset()
 
 
 def test_the_lowercased_form_keeps_acronyms_as_the_handle_does() -> None:
-    assert term_forms('API key', term('api-key', 'API Key')) == {'l'}
-    assert term_forms('API keys', term('api-key', 'API Key')) == {'l.s'}
+    assert term_forms('API key', term('api-key', 'API Key')) == {'l', 'capitalized'}
+    assert term_forms('API keys', term('api-key', 'API Key')) == {
+        'l.s',
+        'capitalized.s',
+    }
 
 
-def test_a_display_kept_while_the_canonical_was_recapitalized_compares_equal() -> None:
-    before = narr(ref('guest', 'guest'))
-    after = narr(ref('guest', 'guest'))
+@pytest.mark.parametrize(
+    ('canonical', 'display', 'renamed', 'renamed_display'),
+    [
+        ('Room', 'room', 'Suite', 'suite'),
+        ('search', 'Search', 'find', 'Find'),
+        ('search', 'Searches', 'find', 'Finds'),
+        ('Work Object', 'Work object', 'Domain Object', 'Domain object'),
+        ('Work Object', 'Work object', 'Listing', 'Listing'),
+        ('Work Object', 'Work objects', 'Listing', 'Listings'),
+        ('Parameter table', 'parameter-table', 'Case table', 'case-table'),
+        ('Parameter table', 'parameter-tables', 'Case table', 'case-tables'),
+    ],
+)
+def test_a_renamed_term_compares_equal_in_every_spelling_a_lookup_takes(
+    canonical: str, display: str, renamed: str, renamed_display: str
+) -> None:
     assert narrations_equal(
-        before,
+        narr(ref('old', display)),
+        _reading(term('old', canonical), renames={'old': 'new'}),
+        narr(ref('new', renamed_display)),
+        _reading(term('new', renamed)),
+    )
+
+
+@pytest.mark.parametrize(
+    ('canonical', 'before', 'after'),
+    [
+        ('Room', 'Room', 'room'),
+        ('Work Object', 'Work object', 'WORK OBJECT'),
+        ('Work Object', 'Work object', 'Work objects'),
+        ('Parameter table', 'parameter table', 'parameter-table'),
+        ('Parameter table', 'parameter-table', 'parameter-tables'),
+    ],
+)
+def test_another_spelling_of_the_same_term_compares_unequal(
+    canonical: str, before: str, after: str
+) -> None:
+    reading = _reading(term('it', canonical))
+    assert not _equal(narr(ref('it', before)), narr(ref('it', after)), reading)
+
+
+@pytest.mark.parametrize('display', ['guest', 'Guest', 'GUEST', 'Guests'])
+def test_a_display_kept_while_the_canonical_was_recapitalized_compares_equal(
+    display: str,
+) -> None:
+    assert narrations_equal(
+        narr(ref('guest', display)),
         _reading(term('guest', 'guest')),
-        after,
+        narr(ref('guest', display)),
         _reading(term('guest', 'Guest')),
     )
 

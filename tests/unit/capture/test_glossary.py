@@ -73,7 +73,7 @@ def _term(kind, name='X'):
 
 def test_a_handle_reads_its_term():
     t = _term('actor')
-    a = TermHandle(_term=t)
+    a = TermHandle(t, t.canonical)
     assert a.term is t
     assert a.canonical == 'X'
     assert a.id == 'x'
@@ -85,21 +85,21 @@ def test_a_handle_reads_its_term():
 def test_actor_call_returns_instance_with_distinct_display():
     with given(t'an {pg["Actor"].l} handle for Guest'):
         t = GlossaryTerm(id=TermId('guest'), kind='actor', canonical='Guest')
-        a = TermHandle(_term=t)
+        a = TermHandle(t, t.canonical)
     with when(t'the {pg["Actor"].l} is called with a name'):
         inst = a('Alice')
     with then(t'an {pg["Instance"].l} with a distinct display is returned'):
         assert isinstance(inst, TermInstance)
-        assert inst.handle is a
+        assert inst.term is t
         assert inst.display == 'Alice'
 
 
 def test_work_object_call_returns_instance_with_distinct_display():
     t = GlossaryTerm(id=TermId('room'), kind='object', canonical='Room')
-    w = TermHandle(_term=t)
+    w = TermHandle(t, t.canonical)
     inst = w('Deluxe Suite')
     assert isinstance(inst, TermInstance)
-    assert inst.handle is w
+    assert inst.term is t
     assert inst.display == 'Deluxe Suite'
 
 
@@ -110,12 +110,12 @@ def test_work_object_call_returns_instance_with_distinct_display():
 def test_activity_call_returns_inflection_sharing_term_identity():
     with given(t'an {pg["Activity"].l} handle for confirm'):
         t = GlossaryTerm(id=TermId('confirm'), kind='activity', canonical='confirm')
-        v = TermHandle(_term=t)
+        v = TermHandle(t, t.canonical)
     with when(t'the {pg["Activity"].l} is called with a surface form'):
         infl = v('confirms')
     with then(t'an {pg["Inflection"].l} sharing the activity identity is returned'):
         assert isinstance(infl, TermInstance)
-        assert infl.handle is v
+        assert infl.term is t
         assert infl.display == 'confirms'
 
 
@@ -420,7 +420,7 @@ def test_s_form_chains_with_lowercase_form(canonical, forms, reading):
         result = attrgetter(forms)(handle)
     with then(t'it reads {reading!r} and refers to the same {pg["Term"].l}'):
         assert result.display == reading
-        assert result.handle is handle
+        assert result.term is handle.term
 
 
 @scenario(
@@ -434,7 +434,7 @@ def test_s_form_and_lowercase_form_apply_to_a_called_form():
         suites = room('Deluxe Suite').l.s
     with then(t'it reads "deluxe suites" and refers to the same {pg["Term"].l}'):
         assert suites.display == 'deluxe suites'
-        assert suites.handle is room
+        assert suites.term is room.term
 
 
 @scenario(

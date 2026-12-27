@@ -201,8 +201,8 @@ def try_term_ref(
     """Return a CapturedTermRef if `value` is a glossary handle, instance, or
     inflection — else None (fall back to CapturedValue).
 
-    Glossary handles render as kind-colored term refs carrying the term's
-    canonical or instance display; format_spec and conversion have no
+    Glossary handles render as kind-colored term refs carrying the handle's
+    `display`; format_spec and conversion have no
     meaningful target on a term ref, so a non-empty value is rejected at
     parse time rather than silently dropped.
     """

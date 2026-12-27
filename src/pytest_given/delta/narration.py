@@ -26,8 +26,10 @@ from ..model import (
     NarrationTermRef,
     NarrationValue,
     TermId,
+    is_own_name,
     l_form,
     merged_literals,
+    name_key,
     parts_in_context,
     s_form,
 )
@@ -68,9 +70,7 @@ type TokenBucket = tuple[tuple[TokenKind, str], ...]
 class Token:
     kind: TokenKind
     key: str  # word / span source / column key / rewritten term id
-    forms: frozenset[str] = (
-        frozenset()
-    )  # a term ref's; none on a side: `display` compares
+    forms: frozenset[str] = frozenset()  # a term ref's: one shared reads alike
     display: str = ''  # a term ref's, or a placeholder's Boolean phrases
     parts: tuple[NarrationPart, ...] = field(default=(), compare=False)
     # The index of the part a value's word came from, which tells the words
@@ -99,9 +99,7 @@ def tokens_equal(a: Token, b: Token) -> bool:
         return True
     if a.key != b.key:
         return False
-    if a.kind == 'term' and a.forms and b.forms:
-        return bool(a.forms & b.forms)
-    return a.display == b.display
+    return a.display == b.display or not a.forms.isdisjoint(b.forms)
 
 
 def narrations_equal(
@@ -179,18 +177,25 @@ def token_diff(
 
 
 def term_forms(display: str, term: GlossaryTerm | None) -> frozenset[str]:
-    """The handle forms of `term` that read as `display`: none for an instance,
-    an inflection, or a term the glossary lacks."""
+    """The forms of `term` that read as `display`, by which a ref to a renamed
+    term compares. A lookup's spelling that is no usual form, `parameter-table`
+    say, is `respelled`. None for an instance, an inflection, or a term the
+    glossary lacks."""
     if term is None:
         return frozenset()
     canonical = term.canonical
+    lowered = l_form(canonical)
     spelled = {
         'bare': canonical,
-        'l': l_form(canonical),
-        's': s_form(canonical),
-        'l.s': s_form(l_form(canonical)),
+        'l': lowered,
+        'capitalized': lowered[:1].upper() + lowered[1:],
     }
-    return frozenset(form for form, text in spelled.items() if text == display)
+    spelled |= {f'{form}.s': s_form(text) for form, text in spelled.items()}
+    forms = frozenset(form for form, text in spelled.items() if text == display)
+    if forms or not is_own_name(display, term):
+        return forms
+    singular = name_key(display) == name_key(canonical)
+    return frozenset({'respelled' if singular else 'respelled.s'})
 
 
 # A Markdown link, read whole inside plain text.

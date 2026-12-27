@@ -46,24 +46,26 @@ Either way, **give the language a public home.** Define the glossary, and the st
 
 ## Using terms in narration
 
-Look up a handle by name, like `g['Room']` (case-insensitive), or use the variables a code-defined glossary returned. Both work in t-string steps, `@scenario(...)` titles and story sentences:
+Look up a handle by name, like `g['room']`, or use the variables a code-defined glossary returned. Both work in t-string steps, `@scenario(...)` titles and story sentences:
 
 ```python
-with when(t'a {g["Guest"].l} {g["book"].s} a {g["Room"].l}'):
+with when(t'a {g["guest"]} {g["book"].s} a {g["room"]}'):
     ...
 ```
 
-Every handle offers the same four forms, whether you captured it (`guest = g.actor(...)`) or looked it up (`g['Guest']`). Pick the simplest form that gives the word you need:
+**A looked-up handle reads as you spell it.** The lookup ignores case, so `g['room']` and `g['Room']` name the same term and read *room* and *Room*. Write the lowercase spelling in the middle of a sentence and the capitalized one at the start of a title. Keep an acronym's capitals (`g['LLM call']`). A hyphen for a space reads as written too (`g['parameter-table']`). Any other spelling the lookup accepts reads as the glossary spells the term. So write `g['room']`, not `g['Room'].l` or `g['Room']('room')`.
 
-- **Bare handle:** `g['Room']` renders the term's canonical text. Use it whenever the word appears unchanged. Writing `g['Room']('Room')` adds nothing.
-- **`.l`:** `g['Attachment'].l` (or `guest.l`) renders the canonical text in lowercase, the usual form in the middle of a sentence. Acronyms keep their case (`LLM Call` becomes *LLM call*). Prefer it to `g['Attachment']('attachment')`.
-- **`.s`:** the S-form. `room.s` renders *Rooms* and `book.s` renders *books*. It chains with `.l` (`room.l.s` renders *rooms*). Prefer it to `room('rooms')`. It only adds -s, -es or -ies to the last word; anything else (*people*, *checks in*) needs the called form.
+Every handle offers the same four forms, whether you captured it (`guest = g.actor(...)`) or looked it up (`g['guest']`). Pick the simplest form that gives the word you need:
+
+- **Bare handle:** renders a lookup's spelling, or a variable's canonical text.
+- **`.l`:** `guest.l` renders a variable's text in lowercase, the usual form in the middle of a sentence. Acronyms keep their case (`LLM Call` becomes *LLM call*). Prefer it to `guest('guest')`.
+- **`.s`:** the S-form. `room.s` renders *Rooms* and `book.s` renders *books*. It chains with `.l` (`room.l.s` and `g['room'].s` both render *rooms*). Prefer it to `room('rooms')`. It only adds -s, -es or -ies to the last word; anything else (*people*, *checks in*) needs the called form.
 - **Called:** `g['search']('searches for')` supplies any *other* wording: an irregular plural (`person('people')`), another inflection, or a concrete instance (`organizer('Carol')`). The Glossary tab lists them all under *Other forms*. `.l` and `.s` work on it too.
 
 ## Naming terms
 
 - **Term names are natural language, not class names.** Name the concept the way a person would say it (`Markdown glossary`, `Clause part`). A one-word term may match its class name only when the class name is already the natural word. A multi-word CamelCase name never is.
-- **Renaming or removing a term is a code change, not just a doc edit.** A term's slug is its lookup key: the name in lowercase, with each run of non-alphanumeric characters replaced by `-`. So `Term ref` and `TermRef` are *different* keys, and a rename breaks every `g['Old name']` reference. Search for the old name, update the references, and re-render the reports. A citation of the term names the old slug too, so `citations check` reports it missing until you edit its fragment. Rename the implementation too: if the code keeps the old name, you create exactly the language drift the vocabulary rule forbids (see [scenarios.md](scenarios.md)). Adding a term is always safe.
+- **Renaming or removing a term is a code change, not just a doc edit.** A term's slug is its lookup key: the name in lowercase, with each run of non-alphanumeric characters replaced by `-`. So `Term ref` and `TermRef` are *different* keys, and a rename breaks every `g['Old name']` reference. Search for the old name in any case, update the references, and re-render the reports. A citation of the term names the old slug too, so `citations check` reports it missing until you edit its fragment. Rename the implementation too: if the code keeps the old name, you create exactly the language drift the vocabulary rule forbids (see [scenarios.md](scenarios.md)). Adding a term is always safe.
 
 ## Sections and avoided words
 

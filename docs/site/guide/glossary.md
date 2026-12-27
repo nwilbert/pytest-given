@@ -23,7 +23,7 @@ book = g('book', definition='Reserve a **room** for a stay.')
 
 A definition can use [bold, italic, code and line breaks](step-text.md#formatting). Bold marks a reference to another term: in the report, `**room**` shows the Room term's definition on hover and opens its entry in the Glossary tab when clicked. A bold word matches a term's name or its [S-form](#term-refs) in any case, so `**Rooms**` works too. Use italics for emphasis, because the lint flags a bold word that names no term ([`unresolved-definition-ref`](../configuration/narration-lint.md)).
 
-Each call returns a **handle**. Declaring a term again with the same arguments returns its handle. A different kind, definition, section or avoided words raises an error. To only look up a term, use `g['Guest']`, which raises an error if the term doesn't exist.
+Each call returns a **handle**. Declaring a term again with the same arguments returns its handle. A different kind, definition, section or avoided words raises an error. To only look up a term, use [`g['Guest']`](#looking-up-a-term), which raises an error if the term doesn't exist.
 
 Every declared term appears in the report, whether a test uses it or not.
 
@@ -40,14 +40,27 @@ A term ref has four forms. Use the simplest one that fits your sentence:
 
 `.l` and `.s` chain and also apply to the called form: `{room.l.s}` reads *rooms*, `{room('suite').s}` reads *suites*. All forms work on every handle, including handles you look up by name.
 
+### Looking up a term
+
+`g['Guest']` looks a term up by name, in any case, and reads the way you spell it. This saves you the `.l`:
+
+| Lookup | Reads |
+|--------|-------|
+| `g['Cancellation policy']` | *Cancellation policy* |
+| `g['cancellation policy']` | *cancellation policy* |
+| `g['cancellation policy'].s` | *cancellation policies* |
+| `g['cancellation-policy']` | *cancellation-policy* |
+
+Every spelling names the same term, so the definition, the Glossary tab and story coverage don't depend on it. Write an acronym in capitals yourself, as in `g['LLM call']`. A name that differs from the glossary's by more than case, spaces and hyphens, such as `g['when then']` for the term `when_then`, reads as the glossary spells it.
+
 ## Markdown glossary
 
 Instead of declaring terms in Python, you can keep your glossary in a Markdown file. People and AI agents can read and edit it without touching code, and your project may already have a `GLOSSARY.md`. pytest-given reads two formats: terms in tables with `TableGlossary`, and term paragraphs with `ParagraphGlossary`. Loading a file with the wrong class raises an error that names the other one.
 
-Look up a term by name with `g['Guest']` (case-insensitive). The result is a handle like any other:
+[Look up a term](#looking-up-a-term) by name. The result is a handle like any other:
 
 ```python
-with when(t'{g["Guest"]} {g["book"].s} a {g["Room"]}'):
+with when(t'the {g["guest"]} {g["book"].s} a {g["room"]}'):
     ...
 ```
 
