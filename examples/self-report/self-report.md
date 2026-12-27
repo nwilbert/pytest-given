@@ -1344,6 +1344,61 @@
 - **then** the given «step» reads the fixture value and points `nights` at its column
 - **then** it holds the «term ref»
 
+## ✓ A lambda takes the parameters its text needs, by name
+`tests/integration/test_plugin.py::test_a_lambda_takes_the_parameters_its_text_needs_by_name` · spec/lambda-text
+
+- **given** a helper whose lambda leaves out one parameter and swaps the others
+    - 📎 helper:
+        ```
+        @when(lambda nights, guest: t'{guest} books {nights} nights')
+        def book(guest, room, nights):
+            return f'{guest}, {room}, {nights}'
+        ```
+- **given** a test that calls it, whose «given annotation» takes one of two parametrized values
+    - 📎 test:
+        ```
+        @scenario('Booking a room')
+        @pytest.mark.parametrize(('room', 'floor'), [('suite', 3)])
+        def test_book(
+            room,
+            floor: Annotated[int, given(lambda floor: t'a room on floor {floor}')],
+        ):
+            booking = book('Ada', room, 2)
+            with then('it is booked'):
+                assert booking == 'Ada, suite, 2'
+        ```
+- **when** the suite runs with a JSON `--given-report`
+- **then** the «step» of the helper reads "Ada books 2 nights"
+- **then** the «given annotation» points at the column it names
+
+## ✓ A «case» whose setup stopped early does not keep the others from being reported
+`tests/integration/test_plugin.py::test_a_case_that_stopped_before_a_step_fixture_does_not_cost_the_report` · parametrization
+
+- **given** a «parametrized scenario» whose second «case» fails in a «plain fixture», before its «step fixture» runs
+    - 📎 suite:
+        ```
+        from typing import Annotated
+
+        @pytest.fixture
+        def payment(n):
+            if n == 2:
+                raise ValueError('no')
+
+        @pytest.fixture
+        @given('a till')
+        def till(payment):
+            pass
+
+        @scenario('Paying')
+        @pytest.mark.parametrize('n', [1, 2])
+        def test_it(payment, till, n: Annotated[int, given('some coins')]):
+            with then('it is paid'):
+                pass
+        ```
+- **when** the suite runs with a JSON `--given-report`
+- **then** the «scenario» has every «step» of the first «case»
+- **then** its «parameter table» shows the second «case» as an error
+
 ## ✓ A bare run writes no «report» at all
 `tests/integration/test_plugin.py::test_no_output_flags_writes_nothing`
 
@@ -1510,9 +1565,9 @@
     - 📎 suite:
         ```
         import pytest
-        from pytest_given import scenario, then
+        from pytest_given import case, scenario, then
 
-        @scenario(lambda cup_size: t'Brew {cup_size} ml', group_parametrized=False)
+        @scenario(t'Brew {case.cup_size} ml', group_parametrized=False)
         @pytest.mark.parametrize('cup_size', [200, 300])
         def test_brew(cup_size):
             with then('it brews'):
@@ -1628,9 +1683,9 @@
     - 📎 suite:
         ```
         import pytest
-        from pytest_given import given, scenario
+        from pytest_given import case, given, scenario
 
-        @scenario(lambda pinned: t'A step that {pinned:pins it|does not pin it}')
+        @scenario(t'A step that {case.pinned:pins it|does not pin it}')
         @pytest.mark.parametrize('pinned', [True, None])
         def test_pin(pinned):
             with given('a step'):
@@ -3223,29 +3278,32 @@
 - **when** an int is passed where an «activity» handle belongs
 - **then** a PytestGivenError names the offending type and the clause
 
-## ✓ A title written as a lambda can hold a parameter and a «term ref»
-`tests/unit/capture/test_template.py::test_a_title_lambda_holds_a_parameter_and_a_term_ref` · parametrization, spec/lambda-text
+## ✓ A title can hold a parametrize argument and a «term ref»
+`tests/unit/capture/test_template.py::test_a_title_holds_a_parametrize_argument_and_a_term_ref` · parametrization, spec/lambda-text
 
 - **given** the «term» Guest of a «glossary»
-- **when** a «scenario» is titled with a lambda over `nights` that also names the «term»
+- **when** a «scenario» is titled with a t-string over `case.nights` that also names the «term»
 - **then** the title starts with the «term ref»
 - **then** it keeps a slot for `nights`, to be filled from the parametrize column
 
-## ✓ A title written as a lambda interpolates its parameters by bare name only · 6 cases
-`tests/unit/capture/test_template.py::test_a_title_lambda_takes_bare_parameters_only` · parametrization, spec/lambda-text, validation
+## ✓ A title takes a parametrize argument on its own, not in an expression · 9 cases
+`tests/unit/capture/test_template.py::test_a_title_takes_bare_parametrize_arguments_only` · parametrization, spec/lambda-text, validation
 
-- **given** a title that interpolates {written}
+- **given** the title "up to {written}", as a t-string
 - **when** a «scenario» is titled with it
-- **then** a PytestGivenError says to parametrize the value as its own column
+- **then** a PytestGivenError says to parametrize the value as its own argument
 
 | case ID | written |
 |---|---|
-| attribute | {room.name} |
-| arithmetic | {nights + 1} |
-| call | {str(nights)} |
+| attribute | {case.room.name} |
+| index | {case.rooms\[0\]} |
+| arithmetic | {case.nights + 1} |
+| reflected | {2 \* case.nights} |
+| comparison | {case.nights > 1} |
+| call | {str(case.nights)} |
 | constant | {LIMIT} |
-| condition | {nights or "no"} |
-| nested-spec | {nights:{room}} |
+| condition | {case.nights or "no"} |
+| nested-spec | {case.nights:{case.room}} |
 
 ## ✓ A decorator without its call is refused, instead of taking the function below it as its text
 `tests/unit/capture/test_template.py::test_a_decorator_without_its_call_is_refused_and_calls_nothing` · spec/lambda-text, validation
@@ -3253,12 +3311,13 @@
 - **given** a test function
 - **when** a bare `@scenario` and a bare `@given` are put on it
 - **then** each is refused, saying that a decorator needs its text
+- **then** each says that a function writing the text is called from a lambda
 - **then** the function was not called
 
 ## ✓ Identical «boolean phrases» in a title are refused, since it would read the same in every row
 `tests/unit/capture/test_template.py::test_a_title_refuses_identical_phrases_with_no_value_bound` · spec/boolean-phrases, validation
 
-- **given** a lambda with the same phrase on both sides of its format spec
+- **given** a title with the same phrase on both sides of its format spec
 - **when** a «scenario» is titled with it
 - **then** a `PytestGivenError` quotes the spec
 
@@ -3310,7 +3369,7 @@
 ## ✓ A span holding a value, a placeholder or a «term ref» is refused
 `tests/unit/capture/test_template.py::test_a_span_holding_a_value_is_refused` · validation
 
-- **given** a code span around a t-string value, bold around a «term ref» and italics around the parameter of a title
+- **given** a code span around a t-string value, bold around a «term ref» and italics around a parametrize argument in a title
 - **when** the narration of each is built
 - **then** each is refused, naming the part its span holds
 - **then** each says the span would not render
