@@ -1158,8 +1158,7 @@ span.param-highlight {
 /* In a scenario card the link stays in flow: anchored to the corner it
    fought every full-width last element,
    covering a parameter table's rightmost cells and needing its own chip to
-   stay legible over an error box. A refs panel's scenario line is short and
-   never reaches the corner, so beside it the anchor still pays for itself. */
+   stay legible over an error box. */
 /* After narration the link shares the last line when the steps leave room for
    it, and wraps under them only when they don't. A flex line breaks on the
    steps' widest line, collapsed sub-steps included, so a fit never overlaps. */
@@ -1175,13 +1174,17 @@ span.param-highlight {
   padding-bottom: calc(var(--space-sm) / 2);
 }
 .scenario-body-inner > .steps + .scenario-source { flex: 0 0 auto; margin-left: auto; }
-/* Beside the scenario line only: that line is short, where an Avoid line or
-   a row of chips can wrap under the link. Elsewhere it takes its own line. */
-.refs-content > .refs-scenarios + .scenario-source {
-  position: absolute;
-  right: 0;
-  bottom: var(--space-md);
-  padding-block: 0;
+/* A term's panel likewise: the link shares its last line, whose chips can run
+   long. Its end is the card's text edge, level with the row's counts. */
+.refs-content:has(> .refs-line + .scenario-source) {
+  flex-flow: row wrap;
+  align-items: last baseline;
+}
+.refs-content:has(> .refs-line + .scenario-source) > .refs-line:not(:has(+ .scenario-source)) { flex: 1 0 100%; }
+.refs-content > .refs-line + .scenario-source {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 0;
 }
 
 /* === Term refs in narration (actor / object / activity / no kind) ===
@@ -1787,7 +1790,6 @@ span.param-highlight {
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
-  position: relative;
 }
 .refs-line {
   display: flex;

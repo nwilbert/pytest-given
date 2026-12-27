@@ -380,19 +380,6 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
 /* Set off from two sides above: the scenarios are the card's, not those of the
    side they start under. */
 .delta .entry:has(.delta-rule) .refs-content { padding-top: var(--space-sm); }
-/* The source link shares the Scenarios line when its chips leave room,
-   and wraps under them when they don't, as after a scenario's steps: the
-   chips can run long, where the report's anchored link would cover them. */
-.delta .refs-content:has(> .refs-line + .scenario-source) {
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: last baseline;
-}
-.delta .refs-content > .refs-line + .scenario-source {
-  flex: 0 0 auto;
-  margin-left: auto;
-  padding-block: 0;
-}
 .delta-term-more-inner {
   overflow: hidden;
   min-height: 0;
