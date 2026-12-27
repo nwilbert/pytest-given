@@ -984,6 +984,11 @@ def test_scenario_takes_one_tag_or_a_sequence_of_them(tags, expected):
     assert scenario('x', tags=tags).tags == expected
 
 
+def test_scenario_takes_its_tags_by_keyword_only():
+    with pytest.raises(TypeError, match='positional'):
+        scenario('x', ['pricing'])  # type: ignore[misc]
+
+
 @pytest.mark.parametrize('tags', [3, ['pricing', 3], {'pricing'}])
 def test_scenario_refuses_tags_that_are_no_strings(tags):
     """Caught here, where the traceback shows the scenario; the schema would

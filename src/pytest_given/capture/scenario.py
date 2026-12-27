@@ -56,8 +56,8 @@ def scenario_marker(func: object) -> ScenarioDecorator | None:
 
 def scenario(
     title: StepText,
-    tags: str | Sequence[str] | None = None,
     *,
+    tags: str | Sequence[str] | None = None,
     stories: Story | Sequence[Story] | None = None,
     pins: Pins | None = None,
     group_parametrized: bool = True,
