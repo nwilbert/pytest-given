@@ -1,4 +1,3 @@
-from operator import attrgetter
 from pathlib import Path
 from typing import Annotated
 
@@ -371,68 +370,40 @@ def test_a_lookup_equals_the_registration_of_the_same_term():
 
 
 @scenario(
-    t'The lowercase {pg["handle"]} form lowercases only capitalized words',
+    t'The {pg["S-form"]} adds the regular English ending and stays the same '
+    t'{pg["term"]}',
 )
 @pytest.mark.parametrize(
-    ('canonical', 'lowered'),
+    ('canonical', 'reading'),
     [
-        ('Booking Request', 'booking request'),
-        ('LLM Call', 'LLM call'),
-        ('Check-In', 'check-in'),
-        ('Plan B', 'plan B'),
-        ('E-Mail', 'e-mail'),
-        ('LLM-Based Search', 'LLM-based search'),
-        ('iPhone', 'iPhone'),
-        ('McDonald', 'McDonald'),
+        ('Room', 'Rooms'),
+        ('Box', 'Boxes'),
+        ('Category', 'Categories'),
+        ('API key', 'API keys'),
+        ('API', 'APIs'),
+        ('book', 'books'),
     ],
 )
-def test_lowercase_form_keeps_acronyms_and_mixed_case_words(canonical, lowered):
+def test_s_form_adds_the_regular_ending(canonical, reading):
     with given(t'a {pg["term"]} named {canonical!r}'):
         handle = Glossary()(canonical)
-    with when(t'its lowercase {pg["handle"]} form is taken'):
-        result = handle.l
-    with then(t'it reads {lowered!r}'):
-        assert result.display == lowered
-
-
-@scenario(
-    t'The {pg["S-form"]} and lowercase {pg["handle"]} forms chain, '
-    t'and every reading stays the same {pg["term"]}',
-)
-@pytest.mark.parametrize(
-    ('canonical', 'forms', 'reading'),
-    [
-        ('Room', 's', 'Rooms'),
-        ('Room', 'l.s', 'rooms'),
-        ('Room', 's.l', 'rooms'),
-        ('Box', 'l.s', 'boxes'),
-        ('Category', 'l.s', 'categories'),
-        ('API Key', 'l.s', 'API keys'),
-        ('API', 's', 'APIs'),
-        ('book', 's', 'books'),
-    ],
-)
-def test_s_form_chains_with_lowercase_form(canonical, forms, reading):
-    with given(t'a {pg["term"]} named {canonical!r}'):
-        handle = Glossary()(canonical)
-    with when(t'the {pg["handle"]} forms {forms!r} are applied in order'):
-        result = attrgetter(forms)(handle)
+    with when(t'its {pg["S-form"]} is taken'):
+        result = handle.s
     with then(t'it reads {reading!r} and refers to the same {pg["term"]}'):
         assert result.display == reading
         assert result.term is handle.term
 
 
 @scenario(
-    t'The {pg["S-form"]} and lowercase {pg["handle"]} forms also apply to '
-    t'a called form',
+    t'The {pg["S-form"]} also applies to a called form',
 )
-def test_s_form_and_lowercase_form_apply_to_a_called_form():
+def test_s_form_applies_to_a_called_form():
     with given(t'a {pg["term"]} named "Room"'):
         room = Glossary()('Room')
-    with when(t'it is called as "Deluxe Suite" and both forms are applied'):
-        suites = room('Deluxe Suite').l.s
-    with then(t'it reads "deluxe suites" and refers to the same {pg["term"]}'):
-        assert suites.display == 'deluxe suites'
+    with when(t'the {pg["S-form"]} of it called as "suite" is taken'):
+        suites = room('suite').s
+    with then(t'it reads "suites" and refers to the same {pg["term"]}'):
+        assert suites.display == 'suites'
         assert suites.term is room.term
 
 

@@ -33,7 +33,7 @@ Setup (installation, report flags, source links, lint configuration) is in the p
 |---|---|---|
 | Plain string / f-string | anywhere | Rendered as written, braces included, so a handle in a plain string is no term ref. f-string values are not highlighted. In a parametrized scenario, text that varies between cases fails the run, so use a t-string. |
 | T-string `t'a {cup_size} cup'` | test-body steps only | Interpolated at runtime. A value is color-coded when its expression matches a parametrize column. Any expression is allowed. |
-| T-string `t'A {guest.l} checks in'` | `@scenario(...)` title, glossary handles only | Evaluated at import. Each handle renders as a term ref in the title. Interpolating a value or an expression is rejected, because values aren't available at import. |
+| T-string `t'A {g["guest"]} checks in'` | `@scenario(...)` title, glossary handles only | Evaluated at import. Each handle renders as a term ref in the title. Interpolating a value or an expression is rejected, because values aren't available at import. |
 | `Template('… {col} …')` | `@scenario(...)`, helper decorators, `Annotated[..., given(...)]` | Filled in later: from parametrize columns (`@scenario`, `Annotated`), or from the helper's arguments (decorators). |
 
 Hard rules (each raises `PytestGivenError`):

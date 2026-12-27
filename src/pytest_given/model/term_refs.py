@@ -90,7 +90,7 @@ def build_term_crossrefs[S: Step](
 
 def is_own_name(display: str, term: GlossaryTerm) -> bool:
     """Whether a reference reads as the term's canonical name or its S-form, in
-    any case — `Guest`, `guest.l` and `guest.l.s` alike — and so names the
+    any case — `Guest`, `guest` and `guests` alike — and so names the
     concept itself rather than an instance or an inflection of it."""
     return name_key(display) in name_keys(term.canonical)
 

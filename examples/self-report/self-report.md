@@ -2449,48 +2449,28 @@
 - **when** a «term» is declared by call, without a kind
 - **then** the «term» is registered as «uncategorized»
 
-## ✓ The lowercase «handle» form lowercases only capitalized words · 8 cases
-`tests/unit/capture/test_glossary.py::test_lowercase_form_keeps_acronyms_and_mixed_case_words`
+## ✓ The «S-form» adds the regular English ending and stays the same «term» · 6 cases
+`tests/unit/capture/test_glossary.py::test_s_form_adds_the_regular_ending`
 
 - **given** a «term» named {canonical}
-- **when** its lowercase «handle» form is taken
-- **then** it reads {lowered}
-
-| canonical | lowered |
-|---|---|
-| 'Booking Request' | 'booking request' |
-| 'LLM Call' | 'LLM call' |
-| 'Check-In' | 'check-in' |
-| 'Plan B' | 'plan B' |
-| 'E-Mail' | 'e-mail' |
-| 'LLM-Based Search' | 'LLM-based search' |
-| 'iPhone' | 'iPhone' |
-| 'McDonald' | 'McDonald' |
-
-## ✓ The «S-form» and lowercase «handle» forms chain, and every reading stays the same «term» · 8 cases
-`tests/unit/capture/test_glossary.py::test_s_form_chains_with_lowercase_form`
-
-- **given** a «term» named {canonical}
-- **when** the «handle» forms {forms} are applied in order
+- **when** its «S-form» is taken
 - **then** it reads {reading} and refers to the same «term»
 
-| canonical | forms | reading |
-|---|---|---|
-| 'Room' | 's' | 'Rooms' |
-| 'Room' | 'l.s' | 'rooms' |
-| 'Room' | 's.l' | 'rooms' |
-| 'Box' | 'l.s' | 'boxes' |
-| 'Category' | 'l.s' | 'categories' |
-| 'API Key' | 'l.s' | 'API keys' |
-| 'API' | 's' | 'APIs' |
-| 'book' | 's' | 'books' |
+| canonical | reading |
+|---|---|
+| 'Room' | 'Rooms' |
+| 'Box' | 'Boxes' |
+| 'Category' | 'Categories' |
+| 'API key' | 'API keys' |
+| 'API' | 'APIs' |
+| 'book' | 'books' |
 
-## ✓ The «S-form» and lowercase «handle» forms also apply to a called form
-`tests/unit/capture/test_glossary.py::test_s_form_and_lowercase_form_apply_to_a_called_form`
+## ✓ The «S-form» also applies to a called form
+`tests/unit/capture/test_glossary.py::test_s_form_applies_to_a_called_form`
 
 - **given** a «term» named "Room"
-- **when** it is called as "Deluxe Suite" and both forms are applied
-- **then** it reads "deluxe suites" and refers to the same «term»
+- **when** the «S-form» of it called as "suite" is taken
+- **then** it reads "suites" and refers to the same «term»
 
 ## ✓ Subscript looks up an already-declared «term»
 `tests/unit/capture/test_glossary.py::test_subscript_get_only_returns_handle`

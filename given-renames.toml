@@ -58,3 +58,11 @@ rev = "a65dcbdf7533cc2e1c92d9578a7a8f24aa66c018"  # v0.7.0
 [[scenario]]
 old = "tests/unit/delta/test_narration.py::test_a_term_ref_compares_by_term_and_form"
 new = "tests/unit/delta/test_narration.py::test_a_term_ref_compares_equal_across_a_rename_of_its_term"
+
+[[scenario]]
+old = "tests/unit/capture/test_glossary.py::test_s_form_chains_with_lowercase_form"
+new = "tests/unit/capture/test_glossary.py::test_s_form_adds_the_regular_ending"
+
+[[scenario]]
+old = "tests/unit/capture/test_glossary.py::test_s_form_and_lowercase_form_apply_to_a_called_form"
+new = "tests/unit/capture/test_glossary.py::test_s_form_applies_to_a_called_form"

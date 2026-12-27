@@ -77,7 +77,7 @@ pytest-given works out which sentences of these stories the scenario covers. By 
 
 ### Narration matching
 
-A step covers a sentence when the step's text mentions every glossary term in that sentence. The form of the term ref doesn't matter: `{room}`, `{room.l.s}` and `room('Deluxe Suite')` all count as the term *Room*.
+A step covers a sentence when the step's text mentions every glossary term in that sentence. The form of the term ref doesn't matter: `{room}`, `{room.s}` and `room('Deluxe Suite')` all count as the term *Room*.
 
 ### Sentence handles
 
