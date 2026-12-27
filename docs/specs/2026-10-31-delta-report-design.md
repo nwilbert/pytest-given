@@ -517,8 +517,8 @@ the git tag pointing at that SHA (the highest by version order when several do),
   changes.
 - **Title.** A renamed title shows the new title, with `was <old title>` struck through beneath it.
   A removed scenario's title is struck through.
-- **Rename log pairing.** A scenario paired by the rename log carries a small `mapped by hand`
-  badge.
+- **Rename log pairing.** A scenario paired by the rename log says `mapped by hand` in small
+  muted text.
 - **Tags.** All of a scenario's tags are shown. A tag keeps the report's look: an added one is
   led by a green `+`, and a removed one by a red `−`, struck through.
 - **Status.** Shown by its glyph and word in muted ink, never in its status colour. A changed status
@@ -648,10 +648,10 @@ Opening it shows the rest:
   words and other forms under its definition.
 - A changed definition marks its removed words on the *before* side, struck through on red, and its
   added words on the *after* side, on green, as a modified step does.
-- Avoided words read as in the report, in one line of text, the ones only one side has marked as a
-  definition's changed words are. Other forms and listed scenarios keep the report's chips, a
-  changed one led by its glyph, `+`, `−` or `~`, in its change's colour, and a removed form struck
-  through. Avoided words that changed show on the closed card, as a changed name or definition does.
+- Avoided words and other forms read as in the report, each in one line of text, the ones only one
+  side has marked as a definition's changed words are. Listed scenarios keep the report's chips, as
+  they are links, each led by its change's glyph, `+`, `−` or `~`, in that change's colour.
+  Avoided words that changed show on the closed card, as a changed name or definition does.
   Other forms and the scenarios that use a term don't make it changed by themselves. Story counts are
   left out with stories.
 - Added and removed terms show their one side alone, in one column from the left, as an added or

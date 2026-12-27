@@ -284,7 +284,7 @@
                 {% if entry.show_avoid %}
                 <div class="refs-line">
                   <span class="refs-label">Avoid:</span>
-                  <span class="refs-avoid">{{ term | avoid_html }}</span>
+                  <span class="refs-text">{{ term | avoid_html }}</span>
                 </div>
                 {% endif %}
                 {% if entry.show_stories %}
@@ -298,9 +298,7 @@
                 {% if entry.show_other_forms %}
                 <div class="refs-line">
                   <span class="refs-label">Other forms:</span>
-                  {% for form in agg.other_forms %}
-                  <span class="use-chip use-chip--static">{{ form }}</span>
-                  {% endfor %}
+                  <span class="refs-text">{{ agg.other_forms | join(', ') }}</span>
                 </div>
                 {% endif %}
                 {% if entry.show_scenario_link %}

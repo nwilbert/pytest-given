@@ -120,7 +120,6 @@
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 8px;
-  --radius-pill: 9999px;
 }
 [data-theme="dark"] {
   --bg-page: #16121b;
@@ -738,7 +737,7 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   color: var(--text-secondary);
   font-size: var(--font-size-sm);
   padding: 1px 7px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   cursor: pointer;
   border: 1px solid var(--border);
   white-space: nowrap;
@@ -1561,7 +1560,7 @@ span.param-highlight {
 }
 
 
-.sentence-cov { flex-shrink: 0; display: flex; align-items: center; gap: var(--space-sm); }
+.sentence-cov { flex-shrink: 0; display: flex; align-items: baseline; gap: var(--space-sm); }
 
 
 .cov-count {
@@ -1576,12 +1575,7 @@ span.param-highlight {
 .cov-untracked { cursor: help; }
 
 
-
 .sentence-name {
-  padding: 1px 7px;
-  background: var(--bg-page);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
   font-family: var(--font-mono);
   font-size: var(--font-size-sm);
   color: var(--text-muted);
@@ -1591,7 +1585,7 @@ span.param-highlight {
 .use-chip {
   display: inline-block;
   padding: 2px 8px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   font-size: var(--font-size-sm);
   background: var(--bg-page);
   border: 1px solid var(--border);
@@ -1600,9 +1594,6 @@ span.param-highlight {
   cursor: pointer;
 }
 .use-chip:hover { border-color: var(--color-accent); color: var(--color-accent); }
-
-.use-chip--static { cursor: default; }
-.use-chip--static:hover { border-color: var(--border); color: var(--text-secondary); }
 
 
 
@@ -1627,6 +1618,7 @@ span.param-highlight {
 
 .scn-sentence-strip .use-chip[data-sentence-id] {
   min-width: 22px;
+  border-radius: 11px;
   padding-inline: 6px;
   justify-content: center;
 }
@@ -1838,16 +1830,16 @@ span.param-highlight {
 .refs-label {
   font-size: var(--font-size-sm);
   color: var(--text-muted);
-  font-weight: 500;
   white-space: nowrap;
 }
 
 
-.refs-line:has(> .refs-avoid) { align-items: baseline; }
-.refs-avoid {
-  flex: 1 1 0;
-  font-size: var(--font-size-sm);
-  color: var(--text-secondary);
+
+
+.refs-line:has(> .refs-text) { display: block; }
+.refs-text {
+  font-size: var(--font-size-md);
+  color: var(--text-narration);
 }
 .refs-none {
   font-size: var(--font-size-sm);
@@ -1862,10 +1854,6 @@ span.param-highlight {
   background: var(--color-accent-tint);
   color: var(--color-accent);
   border: 1px solid var(--color-accent);
-  
-
-
-
   border-radius: var(--radius-sm);
   font-size: var(--font-size-sm);
   padding: 2px 8px;
@@ -2088,12 +2076,9 @@ body.delta span[data-subst] { color: var(--text-primary); font-weight: 700; }
   font-weight: 600;
   color: var(--change-ink);
 }
-.delta-badge {
+.delta-by-hand {
   font-size: var(--font-size-sm);
-  color: var(--text-secondary);
-  border: 1px dashed var(--border);
-  border-radius: var(--radius-pill);
-  padding: 0 7px;
+  color: var(--text-muted);
   white-space: nowrap;
 }
 
@@ -2400,8 +2385,6 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
 
 .delta-term-more-inner > :first-child { margin-top: var(--space-xs); }
 .delta-refs-note { font-size: var(--font-size-sm); color: var(--text-muted); }
-
-.refs-avoid .delta-words { color: var(--text-narration); }
 
 
 </style>
@@ -7996,7 +7979,7 @@ when it retries</pre></div>
               </div>
               <span class="delta-term-meta">
                 <span class="delta-change-label" data-change="changed">changed</span>
-                <span class="delta-badge" title="Paired by the rename log">mapped by hand</span>
+                <span class="delta-by-hand" title="Paired by the rename log">mapped by hand</span>
               </span>
             </div>
           </div>

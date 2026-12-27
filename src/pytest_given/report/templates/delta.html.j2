@@ -111,7 +111,7 @@
       <span class="scenario-meta">
         <span class="delta-change-label" data-change="{{ item.change }}">{{ item.change }}</span>
         {%- if item.delta.paired_by == 'rename-log' %}
-        <span class="delta-badge" title="Paired by the rename log">mapped by hand</span>
+        <span class="delta-by-hand" title="Paired by the rename log">mapped by hand</span>
         {%- endif %}
         {%- for tag in scenario.tags %}
         {%- set added = tag in item.delta.tags_added %}

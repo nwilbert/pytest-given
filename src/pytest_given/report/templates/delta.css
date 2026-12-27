@@ -94,12 +94,9 @@ body.delta span[data-subst] { color: var(--text-primary); font-weight: 700; }
   font-weight: 600;
   color: var(--change-ink);
 }
-.delta-badge {
+.delta-by-hand {
   font-size: var(--font-size-sm);
-  color: var(--text-secondary);
-  border: 1px dashed var(--border);
-  border-radius: var(--radius-pill);
-  padding: 0 7px;
+  color: var(--text-muted);
   white-space: nowrap;
 }
 /* A removed tag filters nothing. */
@@ -273,9 +270,9 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
    a step's text does. */
 .delta-gaps > .delta-gap { --gap-indent: calc(3em + var(--space-sm)); }
 
-/* The change of a step's attachment, a tag, another form or a listed
-   scenario, by the glyph leading its badge, which keeps the report's look; a
-   removed one's label is struck. On a filtered tag's fill, in its ink. */
+/* The change of a step's attachment, a tag or a listed scenario, by the glyph
+   leading its badge, which keeps the report's look; a removed attachment's or
+   tag's label is struck. On a filtered tag's fill, in its ink. */
 .delta-change-lead {
   margin-right: 4px;
   font-weight: 700;
@@ -406,5 +403,3 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
 /* Opened, its top edge parts it from the definition; collapsed, nothing. */
 .delta-term-more-inner > :first-child { margin-top: var(--space-xs); }
 .delta-refs-note { font-size: var(--font-size-sm); color: var(--text-muted); }
-/* The avoid line's secondary ink is too faint on a changed word's tint. */
-.refs-avoid .delta-words { color: var(--text-narration); }

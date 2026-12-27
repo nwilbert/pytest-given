@@ -38,30 +38,31 @@
     </fieldset>
   {%- endmacro -%}
 
-  {#- A chip as the report's, its change in its glyph alone. -#}
-  {%- macro form_chip(form) -%}
-    <span class="use-chip use-chip--static"{% if form.change %} data-change="{{ form.change }}" title="{{ form.change | capitalize }} form"{% endif %}>{{ change_lead(form.change) }}{{ change_text(form.text, form.change) }}</span>
-  {%- endmacro -%}
-
-  {#- Plain text as the report's, an entry only this side has marked as a
-      definition's changed words are. -#}
-  {%- macro avoid_line(entries) -%}
+  {#- A side's avoid entries or other forms in one line of plain text, as the
+      report's, each one only this side has marked as a definition's changed
+      words are. -#}
+  {%- macro entries_line(label, entries, noun, markdown=false) -%}
     {%- if entries -%}
     <div class="refs-line">
-      <span class="refs-label">Avoid:</span>
-      <span class="refs-avoid">
+      <span class="refs-label">{{ label }}</span>
+      <span class="refs-text">
     {%- for entry in entries -%}
+    {%- set text = entry.text | inline_md if markdown else entry.text -%}
     {%- if entry.change -%}
     {%- set mark = 'del' if entry.change == 'removed' else 'ins' -%}
-    <{{ mark }} class="delta-words" title="{{ entry.change | capitalize }} avoided word">{{ entry.text | inline_md }}</{{ mark }}>
+    <{{ mark }} class="delta-words" title="{{ entry.change | capitalize }} {{ noun }}">{{ text }}</{{ mark }}>
     {%- else -%}
-    {{ entry.text | inline_md }}
+    {{ text }}
     {%- endif -%}
     {{ ', ' if not loop.last }}
     {%- endfor -%}
       </span>
     </div>
     {%- endif -%}
+  {%- endmacro -%}
+
+  {%- macro avoid_line(entries) -%}
+    {{ entries_line('Avoid:', entries, 'avoided word', markdown=true) }}
   {%- endmacro -%}
 
   {#- A listed term's card, a row as the report's Glossary entry is: its
@@ -102,12 +103,7 @@
                   <div class="delta-term-more" data-term-id="{{ key }}" :class="{ expanded: expandedTerms[$el.dataset.termId] }">
                     <div class="delta-term-more-inner">
                       {{- avoid_line(avoid) }}
-                      {%- if forms %}
-                      <div class="refs-line">
-                        <span class="refs-label">Other forms:</span>
-                        {%- for form in forms %}{{ form_chip(form) }}{% endfor %}
-                      </div>
-                      {%- endif %}
+                      {{- entries_line('Other forms:', forms, 'form') }}
                     </div>
                   </div>
                   {%- endif %}
@@ -117,7 +113,7 @@
               <span class="delta-term-meta">
                 <span class="delta-change-label" data-change="{{ card.change }}">{{ card.change }}</span>
                 {%- if card.delta.paired_by == 'rename-log' %}
-                <span class="delta-badge" title="Paired by the rename log">mapped by hand</span>
+                <span class="delta-by-hand" title="Paired by the rename log">mapped by hand</span>
                 {%- endif %}
               </span>
             </div>

@@ -88,7 +88,6 @@
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 8px;
-  --radius-pill: 9999px;
 }
 [data-theme="dark"] {
   --bg-page: #16121b;
@@ -706,7 +705,7 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   color: var(--text-secondary);
   font-size: var(--font-size-sm);
   padding: 1px 7px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   cursor: pointer;
   border: 1px solid var(--border);
   white-space: nowrap;
@@ -1529,9 +1528,9 @@ span.param-highlight {
 }
 
 /* === Sentence coverage === */
-.sentence-cov { flex-shrink: 0; display: flex; align-items: center; gap: var(--space-sm); }
-/* Plain counts, as a glossary entry's are, not a pill: in this report a pill
-   is a label or a control. Colour goes only on the part that reports trouble. */
+.sentence-cov { flex-shrink: 0; display: flex; align-items: baseline; gap: var(--space-sm); }
+/* Plain counts, as a glossary entry's are, not a box: in this report a box
+   is a control. Colour goes only on the part that reports trouble. */
 .cov-count {
   font-size: var(--font-size-sm);
   color: var(--text-muted);
@@ -1542,14 +1541,9 @@ span.param-highlight {
 .cov-skipped { color: var(--color-skipped); }
 .cov-xfailed { color: var(--color-xfailed); }
 .cov-untracked { cursor: help; }
-/* The sentence name: a code key, not a status, so a label's pill. Filled grey
-   as a tag is, which sets it apart from the plain count beside it; outlined,
-   so it keeps its shape on a selected row too. */
+/* The sentence name: a code key, which its face alone sets apart from the
+   count beside it. Unboxed, as a box is a link or a filter. */
 .sentence-name {
-  padding: 1px 7px;
-  background: var(--bg-page);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
   font-family: var(--font-mono);
   font-size: var(--font-size-sm);
   color: var(--text-muted);
@@ -1559,7 +1553,7 @@ span.param-highlight {
 .use-chip {
   display: inline-block;
   padding: 2px 8px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   font-size: var(--font-size-sm);
   background: var(--bg-page);
   border: 1px solid var(--border);
@@ -1568,9 +1562,6 @@ span.param-highlight {
   cursor: pointer;
 }
 .use-chip:hover { border-color: var(--color-accent); color: var(--color-accent); }
-/* Non-interactive chips (term instances, activity forms): no link affordance. */
-.use-chip--static { cursor: default; }
-.use-chip--static:hover { border-color: var(--border); color: var(--text-secondary); }
 /* The Covers row of a Stories-view card, under its header. Indented by the
    chevron placeholder's width plus its margin, so it starts where the title
    does and reads as the title's subtitle. */
@@ -1592,9 +1583,10 @@ span.param-highlight {
   display: inline-flex;
   align-items: center;
 }
-/* Sentence-id bubbles are single numbers: keep them round, not elongated pills. */
+/* Round, as the timeline's sentence numbers they name are. */
 .scn-sentence-strip .use-chip[data-sentence-id] {
   min-width: 22px;
+  border-radius: 11px;
   padding-inline: 6px;
   justify-content: center;
 }
@@ -1806,16 +1798,16 @@ span.param-highlight {
 .refs-label {
   font-size: var(--font-size-sm);
   color: var(--text-muted);
-  font-weight: 500;
   white-space: nowrap;
 }
-/* Rejected synonyms recede to the weight of the chips beside them. A long list
-   wraps beside its label, not under it. */
-.refs-line:has(> .refs-avoid) { align-items: baseline; }
-.refs-avoid {
-  flex: 1 1 0;
-  font-size: var(--font-size-sm);
-  color: var(--text-secondary);
+/* A term's avoided words and other forms: text, as a chip is a link, in the
+   definition's size and ink, so they stand out from their label. One run of
+   text with it, so a long list wraps as a sentence does, in a narrow delta
+   column too. */
+.refs-line:has(> .refs-text) { display: block; }
+.refs-text {
+  font-size: var(--font-size-md);
+  color: var(--text-narration);
 }
 .refs-none {
   font-size: var(--font-size-sm);
@@ -1830,10 +1822,6 @@ span.param-highlight {
   background: var(--color-accent-tint);
   color: var(--color-accent);
   border: 1px solid var(--color-accent);
-  /* Matches the selected sidebar group rather than the pill radius tags and
-     status use: a chip and a highlighted row are the same filter drawn in two
-     places, so they take the same shape. Symmetric padding for the same
-     reason — the extra left inset only balanced the curve. */
   border-radius: var(--radius-sm);
   font-size: var(--font-size-sm);
   padding: 2px 8px;

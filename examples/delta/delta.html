@@ -120,7 +120,6 @@
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 8px;
-  --radius-pill: 9999px;
 }
 [data-theme="dark"] {
   --bg-page: #16121b;
@@ -738,7 +737,7 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   color: var(--text-secondary);
   font-size: var(--font-size-sm);
   padding: 1px 7px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   cursor: pointer;
   border: 1px solid var(--border);
   white-space: nowrap;
@@ -1561,7 +1560,7 @@ span.param-highlight {
 }
 
 
-.sentence-cov { flex-shrink: 0; display: flex; align-items: center; gap: var(--space-sm); }
+.sentence-cov { flex-shrink: 0; display: flex; align-items: baseline; gap: var(--space-sm); }
 
 
 .cov-count {
@@ -1576,12 +1575,7 @@ span.param-highlight {
 .cov-untracked { cursor: help; }
 
 
-
 .sentence-name {
-  padding: 1px 7px;
-  background: var(--bg-page);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
   font-family: var(--font-mono);
   font-size: var(--font-size-sm);
   color: var(--text-muted);
@@ -1591,7 +1585,7 @@ span.param-highlight {
 .use-chip {
   display: inline-block;
   padding: 2px 8px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   font-size: var(--font-size-sm);
   background: var(--bg-page);
   border: 1px solid var(--border);
@@ -1600,9 +1594,6 @@ span.param-highlight {
   cursor: pointer;
 }
 .use-chip:hover { border-color: var(--color-accent); color: var(--color-accent); }
-
-.use-chip--static { cursor: default; }
-.use-chip--static:hover { border-color: var(--border); color: var(--text-secondary); }
 
 
 
@@ -1627,6 +1618,7 @@ span.param-highlight {
 
 .scn-sentence-strip .use-chip[data-sentence-id] {
   min-width: 22px;
+  border-radius: 11px;
   padding-inline: 6px;
   justify-content: center;
 }
@@ -1838,16 +1830,16 @@ span.param-highlight {
 .refs-label {
   font-size: var(--font-size-sm);
   color: var(--text-muted);
-  font-weight: 500;
   white-space: nowrap;
 }
 
 
-.refs-line:has(> .refs-avoid) { align-items: baseline; }
-.refs-avoid {
-  flex: 1 1 0;
-  font-size: var(--font-size-sm);
-  color: var(--text-secondary);
+
+
+.refs-line:has(> .refs-text) { display: block; }
+.refs-text {
+  font-size: var(--font-size-md);
+  color: var(--text-narration);
 }
 .refs-none {
   font-size: var(--font-size-sm);
@@ -1862,10 +1854,6 @@ span.param-highlight {
   background: var(--color-accent-tint);
   color: var(--color-accent);
   border: 1px solid var(--color-accent);
-  
-
-
-
   border-radius: var(--radius-sm);
   font-size: var(--font-size-sm);
   padding: 2px 8px;
@@ -2088,12 +2076,9 @@ body.delta span[data-subst] { color: var(--text-primary); font-weight: 700; }
   font-weight: 600;
   color: var(--change-ink);
 }
-.delta-badge {
+.delta-by-hand {
   font-size: var(--font-size-sm);
-  color: var(--text-secondary);
-  border: 1px dashed var(--border);
-  border-radius: var(--radius-pill);
-  padding: 0 7px;
+  color: var(--text-muted);
   white-space: nowrap;
 }
 
@@ -2401,8 +2386,6 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
 .delta-term-more-inner > :first-child { margin-top: var(--space-xs); }
 .delta-refs-note { font-size: var(--font-size-sm); color: var(--text-muted); }
 
-.refs-avoid .delta-words { color: var(--text-narration); }
-
 
 </style>
 </head><body class="delta" x-data="deltaApp()" :style="'--sidebar-w: ' + sidebarWidth + 'px'">
@@ -2433,7 +2416,7 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
       <span class="run-tip-row"> <span>Report</span> <span>Delta Example, 6 scenarios</span></span>
       <span class="run-tip-row"> <span>Project</span> <span>delta-example</span></span>
       <span class="run-tip-row"> <span>Commit</span> <span class="run-tip-code">e13e037f15df9e15ad79727d874f8457819b872c</span></span>
-      <span class="run-tip-row"> <span>Ran</span> <span><time datetime="2026-12-27T10:54:24.840471+00:00" data-local-time="zoned">2026-12-27 10:54 UTC</time></span></span>
+      <span class="run-tip-row"> <span>Ran</span> <span><time datetime="2026-12-27T11:11:58.073148+00:00" data-local-time="zoned">2026-12-27 11:11 UTC</time></span></span>
       <span class="run-tip-row"> <span>File</span> <span>before.json</span></span><span class="run-tip-rule"></span>
       <span class="run-tip-row"> <span>Language</span> <span>Python 3.14.11</span></span>
       <span class="run-tip-row"> <span>Runner</span> <span>pytest 9.2.0</span></span>
@@ -2442,14 +2425,14 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
       <span class="run-tip-row"> <span>Report</span> <span>Delta Example, 6 scenarios</span></span>
       <span class="run-tip-row"> <span>Project</span> <span>delta-example</span></span>
       <span class="run-tip-row"> <span>Commit</span> <span class="run-tip-code">f801e68a529717ed6f9f00492be6753acc62e9c0</span></span>
-      <span class="run-tip-row"> <span>Ran</span> <span><time datetime="2026-12-27T10:54:25.173176+00:00" data-local-time="zoned">2026-12-27 10:54 UTC</time></span></span>
+      <span class="run-tip-row"> <span>Ran</span> <span><time datetime="2026-12-27T11:11:58.402401+00:00" data-local-time="zoned">2026-12-27 11:11 UTC</time></span></span>
       <span class="run-tip-row"> <span>File</span> <span>after.json</span></span><span class="run-tip-rule"></span>
       <span class="run-tip-row"> <span>Language</span> <span>Python 3.14.11</span></span>
       <span class="run-tip-row"> <span>Runner</span> <span>pytest 9.2.0</span></span>
       <span class="run-tip-row"> <span>Recorder</span> <span>pytest-given 0.8.0</span></span></span></span>
       </p>
       <span class="run-trigger topbar-version" tabindex="0" aria-describedby="built-tip">pytest-given 0.8.0<span class="run-tip" id="built-tip" role="tooltip">
-      <span class="run-tip-row"> <span>Built</span> <span><time datetime="2026-12-27T10:54:25.404318+00:00" data-local-time="zoned">2026-12-27 10:54 UTC</time></span></span>
+      <span class="run-tip-row"> <span>Built</span> <span><time datetime="2026-12-27T11:11:58.639361+00:00" data-local-time="zoned">2026-12-27 11:11 UTC</time></span></span>
       <span class="run-tip-row"> <span>Builder</span> <span>pytest-given 0.8.0</span></span></span></span>
       <div class="seg-toggle" role="group" aria-label="Theme">
         <button type="button" class="btn-reset seg-btn" :class="{ active: themeChoice === 'light' }" :aria-pressed="themeChoice === 'light'" @click="setTheme('light')">Light</button>
@@ -2758,7 +2741,7 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
       </div>
       <span class="scenario-meta">
         <span class="delta-change-label" data-change="changed">changed</span>
-        <span class="delta-badge" title="Paired by the rename log">mapped by hand</span>
+        <span class="delta-by-hand" title="Paired by the rename log">mapped by hand</span>
         <button type="button" class="btn-reset scenario-tag" data-tag="front-desk" :class="{ 'active-tag': tagFilters.includes($el.dataset.tag) }" :aria-pressed="tagFilters.includes($el.dataset.tag)" @click.stop="filterByTag($el.dataset.tag)">front-desk</button>
         <span class="scenario-status delta-status">✓ passed</span>
         <span class="scenario-duration">0ms</span>
@@ -3429,10 +3412,10 @@ Status: pending</pre></div>
                 <div class="delta-term-side" data-side="before">
                   <div class="entry-def">Staff member who works the front desk.</div>
                   <div class="delta-term-more" data-term-id="removed:receptionist" :class="{ expanded: expandedTerms[$el.dataset.termId] }">
-                    <div class="delta-term-more-inner">
-                      <div class="refs-line">
-                        <span class="refs-label">Other forms:</span><span class="use-chip use-chip--static">Dana</span>
-                      </div>
+                    <div class="delta-term-more-inner"><div class="refs-line">
+      <span class="refs-label">Other forms:</span>
+      <span class="refs-text">Dana</span>
+    </div>
                     </div>
                   </div>
                 </div>
@@ -3533,27 +3516,27 @@ Status: pending</pre></div>
                 <div class="delta-term-side" data-side="before">
                   <div class="entry-def">A bookable hotel room.</div>
                   <div class="delta-term-more" data-term-id="suite" :class="{ expanded: expandedTerms[$el.dataset.termId] }">
-                    <div class="delta-term-more-inner">
-                      <div class="refs-line">
-                        <span class="refs-label">Other forms:</span><span class="use-chip use-chip--static" data-change="removed" title="Removed form"><span class="delta-change-lead">−</span><del>Room 101</del></span>
-                      </div>
+                    <div class="delta-term-more-inner"><div class="refs-line">
+      <span class="refs-label">Other forms:</span>
+      <span class="refs-text"><del class="delta-words" title="Removed form">Room 101</del></span>
+    </div>
                     </div>
                   </div>
                 </div>
                 <div class="delta-term-side" data-side="after">
                   <div class="entry-def">A bookable hotel room.</div>
                   <div class="delta-term-more" data-term-id="suite" :class="{ expanded: expandedTerms[$el.dataset.termId] }">
-                    <div class="delta-term-more-inner">
-                      <div class="refs-line">
-                        <span class="refs-label">Other forms:</span><span class="use-chip use-chip--static" data-change="added" title="Added form"><span class="delta-change-lead">+</span>Suite 101</span>
-                      </div>
+                    <div class="delta-term-more-inner"><div class="refs-line">
+      <span class="refs-label">Other forms:</span>
+      <span class="refs-text"><ins class="delta-words" title="Added form">Suite 101</ins></span>
+    </div>
                     </div>
                   </div>
                 </div>
               </div>
               <span class="delta-term-meta">
                 <span class="delta-change-label" data-change="changed">changed</span>
-                <span class="delta-badge" title="Paired by the rename log">mapped by hand</span>
+                <span class="delta-by-hand" title="Paired by the rename log">mapped by hand</span>
               </span>
             </div>
           </div>
@@ -3593,13 +3576,13 @@ Status: pending</pre></div>
                 <div class="delta-term-side" data-side="before">
                   <div class="entry-def"><del class="delta-words">A</del> bill <del class="delta-words">for</del> a <del class="delta-words">stay.</del></div><div class="refs-line">
       <span class="refs-label">Avoid:</span>
-      <span class="refs-avoid">Folio, <del class="delta-words" title="Removed avoided word">Statement</del></span>
+      <span class="refs-text">Folio, <del class="delta-words" title="Removed avoided word">Statement</del></span>
     </div>
                 </div>
                 <div class="delta-term-side" data-side="after">
                   <div class="entry-def"><ins class="delta-words">The itemised </ins>bill <ins class="delta-words">of</ins> a <ins class="delta-words">stay, settled at check-out.</ins></div><div class="refs-line">
       <span class="refs-label">Avoid:</span>
-      <span class="refs-avoid">Folio, <ins class="delta-words" title="Added avoided word">Charge sheet (accounting only)</ins></span>
+      <span class="refs-text">Folio, <ins class="delta-words" title="Added avoided word">Charge sheet (accounting only)</ins></span>
     </div>
                 </div>
               </div>
