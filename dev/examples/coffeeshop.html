@@ -116,12 +116,10 @@
   --space-md: 12px;
   --space-lg: 16px;
   --space-xl: 20px;
-  --space-2xl: 32px;
 
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 8px;
-  --radius-pill: 9999px;
 }
 [data-theme="dark"] {
   --bg-page: #16121b;
@@ -171,6 +169,14 @@
 
 
 button, input { font-family: inherit; }
+
+
+.passed { --status-ink: var(--color-passed); --status-tint: var(--color-passed-tint); }
+.failed { --status-ink: var(--color-failed); --status-tint: var(--color-failed-tint); }
+.skipped { --status-ink: var(--color-skipped); --status-tint: var(--color-skipped-tint); }
+.error { --status-ink: var(--color-error); --status-tint: var(--color-error-tint); }
+.xfailed { --status-ink: var(--color-xfailed); --status-tint: var(--color-xfailed-tint); }
+
 
 
 
@@ -395,11 +401,7 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   color: var(--text-muted);
   user-select: none;
 }
-.status-pill.active-passed { background: var(--color-passed-tint); color: var(--color-passed); border-color: var(--color-passed); }
-.status-pill.active-failed { background: var(--color-failed-tint); color: var(--color-failed); border-color: var(--color-failed); }
-.status-pill.active-skipped { background: var(--color-skipped-tint); color: var(--color-skipped); border-color: var(--color-skipped); }
-.status-pill.active-error { background: var(--color-error-tint); color: var(--color-error); border-color: var(--color-error); }
-.status-pill.active-xfailed { background: var(--color-xfailed-tint); color: var(--color-xfailed); border-color: var(--color-xfailed); }
+.status-pill.active-status { background: var(--status-tint); color: var(--status-ink); border-color: var(--status-ink); }
 
 .status-pill:not([class*="active-"]) { text-decoration: line-through; }
 
@@ -433,7 +435,6 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   color: var(--text-muted);
   user-select: none;
 }
-.seg-btn { border-top: 0; border-right: 0; border-bottom: 0; }
 .seg-btn:first-child { border-left: none; }
 .seg-btn:hover { color: var(--color-accent); }
 .seg-btn.active {
@@ -558,7 +559,6 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   text-align: left;
 }
 .nav-group-select:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
-.nav-status-icon { font-size: 0.625rem; }
 
 
 
@@ -659,12 +659,8 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   bottom: 10px;
   width: 4px;
   border-radius: 2px;
-  background: var(--color-passed);
+  background: var(--status-ink);
 }
-.scenario.failed::before { background: var(--color-failed); }
-.scenario.skipped::before { background: var(--color-skipped); }
-.scenario.error::before { background: var(--color-error); }
-.scenario.xfailed::before { background: var(--color-xfailed); }
 
 
 
@@ -679,12 +675,8 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   bottom: 2px;
   width: 2px;
   border-radius: 1px;
-  background: var(--color-passed);
+  background: var(--status-ink);
 }
-.scenario.multi-case.failed > .scenario-header::before { background: var(--color-failed); }
-.scenario.multi-case.skipped > .scenario-header::before { background: var(--color-skipped); }
-.scenario.multi-case.error > .scenario-header::before { background: var(--color-error); }
-.scenario.multi-case.xfailed > .scenario-header::before { background: var(--color-xfailed); }
 .scenario-header {
   display: flex;
   justify-content: space-between;
@@ -745,13 +737,14 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   color: var(--text-secondary);
   font-size: var(--font-size-sm);
   padding: 1px 7px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   cursor: pointer;
   border: 1px solid var(--border);
   white-space: nowrap;
   flex-shrink: 0;
 }
-.scenario-tag:hover { border-color: var(--color-accent); color: var(--color-accent); }
+
+.scenario-tag:where(button):hover { border-color: var(--color-accent); color: var(--color-accent); }
 .scenario-tag.active-tag { background: var(--color-accent); color: var(--on-accent); border-color: var(--color-accent); font-weight: 600; }
 .scenario-tag-more { background: transparent; border-style: dashed; }
 .scenario-tag-more:hover { background: var(--color-accent-tint); border-style: solid; }
@@ -762,13 +755,8 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   flex-wrap: wrap;
   justify-content: flex-end;
 }
-.scenario-status { font-size: var(--font-size-sm); font-weight: 500; }
+.scenario-status { font-size: var(--font-size-sm); font-weight: 500; color: var(--status-ink); }
 .scenario-duration { font-size: var(--font-size-sm); color: var(--text-muted); font-variant-numeric: tabular-nums; }
-.scenario-status.passed { color: var(--color-passed); }
-.scenario-status.failed { color: var(--color-failed); }
-.scenario-status.skipped { color: var(--color-skipped); }
-.scenario-status.error { color: var(--color-error); }
-.scenario-status.xfailed { color: var(--color-xfailed); }
 
 
 
@@ -950,17 +938,15 @@ span.param-highlight {
 
 
 .error-block {
-  --error-ink: var(--color-failed);
   --error-ground: var(--bg-traceback);
   margin-top: var(--space-sm);
   background: var(--error-ground);
-  border-left: 3px solid var(--error-ink);
+  border-left: 3px solid var(--status-ink);
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
   padding: var(--space-md);
 }
-.error-block.error { --error-ink: var(--color-error); }
-.error-block.xfailed { --error-ink: var(--color-xfailed); --error-ground: var(--bg-page); }
-.error-message { color: var(--error-ink); font-family: var(--font-mono); font-weight: 600; font-size: var(--font-size-sm); margin-bottom: var(--space-xs); white-space: pre-wrap; }
+.error-block.xfailed { --error-ground: var(--bg-page); }
+.error-message { color: var(--status-ink); font-family: var(--font-mono); font-weight: 600; font-size: var(--font-size-sm); margin-bottom: var(--space-xs); white-space: pre-wrap; }
 .error-toggle {
   margin-top: var(--space-xs);
   background: transparent;
@@ -1010,7 +996,7 @@ span.param-highlight {
   font-family: var(--font-mono);
   font-size: var(--font-size-sm);
   white-space: pre-wrap;
-  color: var(--error-ink);
+  color: var(--status-ink);
 }
 .error-connector {
   margin-top: var(--space-sm);
@@ -1021,19 +1007,17 @@ span.param-highlight {
 [x-cloak] { display: none !important; }
 
 
-.reason-box.skipped { --reason-ink: var(--color-skipped); --reason-tint: var(--color-skipped-tint); }
-.reason-box.xfailed { --reason-ink: var(--color-xfailed); --reason-tint: var(--color-xfailed-tint); }
 .reason-box {
   margin-top: var(--space-sm);
-  background: var(--reason-tint);
-  border-left: 3px solid var(--reason-ink);
+  background: var(--status-tint);
+  border-left: 3px solid var(--status-ink);
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
   padding: var(--space-md);
   font-size: var(--font-size-sm);
   color: var(--text-secondary);
 }
 .reason-box-label {
-  color: var(--reason-ink);
+  color: var(--status-ink);
   font-weight: 600;
   margin-right: var(--space-xs);
 }
@@ -1177,11 +1161,7 @@ span.param-highlight {
 .image-viewer-stage--full img { max-width: none; max-height: none; }
 
 
-.dot-passed { color: var(--color-passed); }
-.dot-failed { color: var(--color-failed); }
-.dot-skipped { color: var(--color-skipped); }
-.dot-error { color: var(--color-error); }
-.dot-xfailed { color: var(--color-xfailed); }
+.status-dot { color: var(--status-ink); }
 
 
 
@@ -1209,11 +1189,6 @@ span.param-highlight {
 
 
 
-
-
-
-
-
 .scenario-body-inner:has(> .steps + .scenario-source) {
   display: flex;
   flex-wrap: wrap;
@@ -1226,14 +1201,6 @@ span.param-highlight {
   padding-bottom: calc(var(--space-sm) / 2);
 }
 .scenario-body-inner > .steps + .scenario-source { flex: 0 0 auto; margin-left: auto; }
-
-
-.refs-content > .refs-scenarios + .scenario-source {
-  position: absolute;
-  right: 0;
-  bottom: var(--space-md);
-  padding-block: 0;
-}
 
 
 
@@ -1579,7 +1546,7 @@ span.param-highlight {
 }
 
 
-.sentence-cov { flex-shrink: 0; display: flex; align-items: center; gap: var(--space-sm); }
+.sentence-cov { flex-shrink: 0; display: flex; align-items: baseline; gap: var(--space-sm); }
 
 
 .cov-count {
@@ -1594,12 +1561,7 @@ span.param-highlight {
 .cov-untracked { cursor: help; }
 
 
-
 .sentence-name {
-  padding: 1px 7px;
-  background: var(--bg-page);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
   font-family: var(--font-mono);
   font-size: var(--font-size-sm);
   color: var(--text-muted);
@@ -1609,7 +1571,7 @@ span.param-highlight {
 .use-chip {
   display: inline-block;
   padding: 2px 8px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   font-size: var(--font-size-sm);
   background: var(--bg-page);
   border: 1px solid var(--border);
@@ -1618,9 +1580,6 @@ span.param-highlight {
   cursor: pointer;
 }
 .use-chip:hover { border-color: var(--color-accent); color: var(--color-accent); }
-
-.use-chip--static { cursor: default; }
-.use-chip--static:hover { border-color: var(--border); color: var(--text-secondary); }
 
 
 
@@ -1645,6 +1604,7 @@ span.param-highlight {
 
 .scn-sentence-strip .use-chip[data-sentence-id] {
   min-width: 22px;
+  border-radius: 11px;
   padding-inline: 6px;
   justify-content: center;
 }
@@ -1661,6 +1621,7 @@ span.param-highlight {
 
 
 .kind-filter-row {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--space-sm);
@@ -1673,7 +1634,6 @@ span.param-highlight {
 
 
 
-.kind-filter-row { position: relative; }
 .kind-filter-row input[type="checkbox"] {
   position: absolute;
   width: 1px;
@@ -1843,10 +1803,15 @@ span.param-highlight {
 .refs-content {
   padding: 0 var(--space-lg) var(--space-md) 0;
   display: flex;
-  flex-direction: column;
+  flex-flow: row wrap;
+  align-items: last baseline;
   gap: var(--space-sm);
-  position: relative;
 }
+
+
+.refs-content > .refs-line { flex: 1 0 100%; }
+.refs-content > .refs-line:has(+ .scenario-source) { flex: 0 1 auto; }
+.refs-content > .scenario-source { flex: 0 0 auto; margin-left: auto; padding: 0; }
 .refs-line {
   display: flex;
   align-items: center;
@@ -1856,15 +1821,18 @@ span.param-highlight {
 .refs-label {
   font-size: var(--font-size-sm);
   color: var(--text-muted);
-  font-weight: 500;
   white-space: nowrap;
 }
 
-.refs-avoid {
-  font-size: var(--font-size-sm);
-  color: var(--text-secondary);
+
+
+
+.refs-line:has(> .refs-text) { display: block; }
+.refs-text {
+  font-size: var(--font-size-md);
+  color: var(--text-narration);
 }
-.refs-none {
+.refs-note {
   font-size: var(--font-size-sm);
   color: var(--text-muted);
 }
@@ -1877,10 +1845,6 @@ span.param-highlight {
   background: var(--color-accent-tint);
   color: var(--color-accent);
   border: 1px solid var(--color-accent);
-  
-
-
-
   border-radius: var(--radius-sm);
   font-size: var(--font-size-sm);
   padding: 2px 8px;
@@ -2039,8 +2003,7 @@ span.param-highlight {
       <symbol id="icon-citation" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18V6l5 5.5L12 6v12"/><path d="M18.5 6v12"/><path d="m14.5 14 4 4 4-4"/></g></symbol>
       <symbol id="icon-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="13" height="13" x="9" y="9" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></g></symbol>
       <symbol id="icon-narrated" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12V3l5 5 5-5v9"/><path d="M18.5 3v9"/><path d="m15 9 3.5 3.5L22 9"/><path d="M2 17h20"/><path d="M2 21.5h12"/></g></symbol>
-    </svg>
-  <header class="topbar"><div class="topbar-title" title="Coffee Shop Example">Coffee Shop Example</div>
+    </svg><header class="topbar"><div class="topbar-title" title="Coffee Shop Example">Coffee Shop Example</div>
     
     <div class="topbar-meta"><span class="run-trigger" tabindex="0" aria-describedby="run-tip">
         <time datetime="2026-12-26T12:43:14.823393+00:00" data-local-time>2026-12-26 12:43 UTC</time><span class="run-tip" id="run-tip" role="tooltip">
@@ -2074,11 +2037,11 @@ span.param-highlight {
     <div class="sidebar-section">
       <div class="sidebar-label">Status</div>
       <div class="status-pills">
-        <button type="button" class="btn-reset status-pill" :class="{ 'active-passed': shownStatuses.passed }" :aria-pressed="shownStatuses.passed" @click="shownStatuses.passed = !shownStatuses.passed" :disabled="counts.passed === 0">✓ Passed <span x-text="counts.passed"></span></button>
-        <button type="button" class="btn-reset status-pill" :class="{ 'active-failed': shownStatuses.failed }" :aria-pressed="shownStatuses.failed" @click="shownStatuses.failed = !shownStatuses.failed" :disabled="counts.failed === 0">✗ Failed <span x-text="counts.failed"></span></button>
-        <button type="button" class="btn-reset status-pill" :class="{ 'active-error': shownStatuses.error }" :aria-pressed="shownStatuses.error" @click="shownStatuses.error = !shownStatuses.error" x-show="counts.error > 0">⚠ Error <span x-text="counts.error"></span></button>
-        <button type="button" class="btn-reset status-pill" :class="{ 'active-skipped': shownStatuses.skipped }" :aria-pressed="shownStatuses.skipped" @click="shownStatuses.skipped = !shownStatuses.skipped" x-show="counts.skipped > 0">○ Skipped <span x-text="counts.skipped"></span></button>
-        <button type="button" class="btn-reset status-pill" :class="{ 'active-xfailed': shownStatuses.xfailed }" :aria-pressed="shownStatuses.xfailed" @click="shownStatuses.xfailed = !shownStatuses.xfailed" x-show="counts.xfailed > 0">⊗ Expected failure <span x-text="counts.xfailed"></span></button>
+        <button type="button" class="btn-reset status-pill passed" :class="{ 'active-status': shownStatuses.passed }" :aria-pressed="shownStatuses.passed" @click="shownStatuses.passed = !shownStatuses.passed" :disabled="counts.passed === 0">✓ Passed <span x-text="counts.passed"></span></button>
+        <button type="button" class="btn-reset status-pill failed" :class="{ 'active-status': shownStatuses.failed }" :aria-pressed="shownStatuses.failed" @click="shownStatuses.failed = !shownStatuses.failed" :disabled="counts.failed === 0">✗ Failed <span x-text="counts.failed"></span></button>
+        <button type="button" class="btn-reset status-pill error" :class="{ 'active-status': shownStatuses.error }" :aria-pressed="shownStatuses.error" @click="shownStatuses.error = !shownStatuses.error" x-show="counts.error > 0">⚠ Error <span x-text="counts.error"></span></button>
+        <button type="button" class="btn-reset status-pill skipped" :class="{ 'active-status': shownStatuses.skipped }" :aria-pressed="shownStatuses.skipped" @click="shownStatuses.skipped = !shownStatuses.skipped" x-show="counts.skipped > 0">○ Skipped <span x-text="counts.skipped"></span></button>
+        <button type="button" class="btn-reset status-pill xfailed" :class="{ 'active-status': shownStatuses.xfailed }" :aria-pressed="shownStatuses.xfailed" @click="shownStatuses.xfailed = !shownStatuses.xfailed" x-show="counts.xfailed > 0">⊗ Expected failure <span x-text="counts.xfailed"></span></button>
       </div>
     </div>
 
@@ -2434,7 +2397,7 @@ Total:        $2.00</pre></div>
             
             <td data-param="expect" data-block="2" data-subst="expect" data-boolean="False">false</td>
             
-            <td class="param-status" data-block="frame"><span class="dot-passed">✓</span></td>
+            <td class="param-status" data-block="frame"><span class="status-dot passed">✓</span></td>
           </tr>
           
           <tr data-case-row class="">
@@ -2444,7 +2407,7 @@ Total:        $2.00</pre></div>
             
             <td data-param="expect" data-block="2" data-subst="expect" data-boolean="True">true</td>
             
-            <td class="param-status" data-block="frame"><span class="dot-passed">✓</span></td>
+            <td class="param-status" data-block="frame"><span class="status-dot passed">✓</span></td>
           </tr>
           
           <tr data-case-row class="">
@@ -2454,7 +2417,7 @@ Total:        $2.00</pre></div>
             
             <td data-param="expect" data-block="2" data-subst="expect" data-boolean="True">true</td>
             
-            <td class="param-status" data-block="frame"><span class="dot-passed">✓</span></td>
+            <td class="param-status" data-block="frame"><span class="status-dot passed">✓</span></td>
           </tr>
           
           <tr data-case-row class="xfailed-row">
@@ -2464,7 +2427,7 @@ Total:        $2.00</pre></div>
             
             <td data-param="expect" data-block="2" data-subst="expect" data-boolean="True">true</td>
             
-            <td class="param-status" data-block="frame"><span class="dot-xfailed">⊗</span><span class="param-reason">happy-hour pricing not implemented yet</span></td>
+            <td class="param-status" data-block="frame"><span class="status-dot xfailed">⊗</span><span class="param-reason">happy-hour pricing not implemented yet</span></td>
           </tr>
           
           <tr>
@@ -3800,7 +3763,7 @@ Total:        $2.00</pre></div>
 </div>
 
 <script>
-window.__REPORT_DATA__ = JSON.parse("{\"status_labels\":{\"passed\":\"passed\",\"failed\":\"failed\",\"error\":\"error\",\"skipped\":\"skipped\",\"xfailed\":\"expected failure\"},\"suite_sep\":\" \\u203a \",\"glossary\":null,\"scenarios\":[{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"checkout\"],\"status\":\"passed\",\"search_text\":\"Buying a coffee takes one from the machine\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_text_attachment\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Plain text attachment\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_image_attachment\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Image attachment\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Generator fixture with yield and teardown\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"pricing\"],\"status\":\"xfailed\",\"search_text\":\"Parametrized test (renders as a parameter table)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Parametrize value surfaced as a given (Annotated)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"T-string with a non-parametrize value (neutral highlight)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_brew\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Brew {cup_size} ml (templated scenario title)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[200]\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Serve a 200 ml cup (one scenario per case) [200]\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[400]\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Serve a 400 ml cup (one scenario per case) [400]\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"pricing\"],\"status\":\"passed\",\"search_text\":\"Brew a {flavor} coffee (per-case columns)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"checkout\",\"validation\",\"ticket/CS-42\"],\"status\":\"passed\",\"search_text\":\"Helper functions can record their own steps\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_complex_order\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"checkout\",\"loyalty\",\"discounts\",\"ticket/CS-7\"],\"status\":\"passed\",\"search_text\":\"Top-level given block and deeply nested steps\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"checkout\",\"validation\",\"ticket/CS-42\"],\"status\":\"passed\",\"search_text\":\"An expected error, narrated as when + then (when_then)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"checkout\",\"loyalty\",\"discounts\",\"pricing\",\"inventory\"],\"status\":\"passed\",\"search_text\":\"Many tags (the report collapses them behind a +N pill)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_failing\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"failed\",\"search_text\":\"Failure rendering (intentionally failing)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_setup_error\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"error\",\"search_text\":\"Error rendering (fixture setup raises)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_skipped\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"skipped\",\"search_text\":\"Skipped scenario rendering\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"loyalty\"],\"status\":\"xfailed\",\"search_text\":\"Loyalty card earns a free coffee (planned feature)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"skipped\",\"search_text\":\"All cases skipped\"}],\"views\":[\"scenarios\"],\"story_ids\":[],\"expandable_term_ids\":[],\"term_scenarios\":{},\"scenario_sentences\":{\"examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\":{},\"examples/coffeeshop/test_coffeeshop.py::test_text_attachment\":{},\"examples/coffeeshop/test_coffeeshop.py::test_image_attachment\":{},\"examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\":{},\"examples/coffeeshop/test_coffeeshop.py::test_pricing\":{},\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\":{},\"examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\":{},\"examples/coffeeshop/test_coffeeshop.py::test_brew\":{},\"examples/coffeeshop/test_coffeeshop.py::test_serve[200]\":{},\"examples/coffeeshop/test_coffeeshop.py::test_serve[400]\":{},\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\":{},\"examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\":{},\"examples/coffeeshop/test_coffeeshop.py::test_complex_order\":{},\"examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\":{},\"examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\":{},\"examples/coffeeshop/test_coffeeshop.py::test_failing\":{},\"examples/coffeeshop/test_coffeeshop.py::test_setup_error\":{},\"examples/coffeeshop/test_coffeeshop.py::test_skipped\":{},\"examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\":{},\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\":{}},\"sentence_labels\":{},\"scenario_names\":{\"examples/coffeeshop/test_coffeeshop.py::test_pricing[a-euro-short]\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"examples/coffeeshop/test_coffeeshop.py::test_pricing[2-True]\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"examples/coffeeshop/test_coffeeshop.py::test_pricing[3-True]\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"examples/coffeeshop/test_coffeeshop.py::test_pricing[happy-hour]\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label[200]\":\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label[350]\":\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"examples/coffeeshop/test_coffeeshop.py::test_brew[200]\":\"examples/coffeeshop/test_coffeeshop.py::test_brew\",\"examples/coffeeshop/test_coffeeshop.py::test_brew[300]\":\"examples/coffeeshop/test_coffeeshop.py::test_brew\",\"examples/coffeeshop/test_coffeeshop.py::test_serve[200]\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[200]\",\"examples/coffeeshop/test_coffeeshop.py::test_serve[400]\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[400]\",\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns[vanilla]\":\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns[mocha]\":\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped[1]\":\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\",\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped[2]\":\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\",\"coffeeshop/buy_coffee\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\",\"coffeeshop/text_attachment\":\"examples/coffeeshop/test_coffeeshop.py::test_text_attachment\",\"coffeeshop/image_attachment\":\"examples/coffeeshop/test_coffeeshop.py::test_image_attachment\",\"coffeeshop/generator_fixture\":\"examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\",\"coffeeshop/pricing\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"coffeeshop/annotated_given_label\":\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"coffeeshop/neutral_highlight\":\"examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\",\"coffeeshop/brew\":\"examples/coffeeshop/test_coffeeshop.py::test_brew\",\"coffeeshop/serve[200]\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[200]\",\"coffeeshop/serve[400]\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[400]\",\"coffeeshop/flavor_columns\":\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"coffeeshop/buy_with_validation\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\",\"coffeeshop/complex_order\":\"examples/coffeeshop/test_coffeeshop.py::test_complex_order\",\"coffeeshop/sold_out_is_rejected\":\"examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\",\"coffeeshop/discounted_purchase\":\"examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\",\"coffeeshop/failing\":\"examples/coffeeshop/test_coffeeshop.py::test_failing\",\"coffeeshop/setup_error\":\"examples/coffeeshop/test_coffeeshop.py::test_setup_error\",\"coffeeshop/skipped\":\"examples/coffeeshop/test_coffeeshop.py::test_skipped\",\"coffeeshop/loyalty_card_free_coffee\":\"examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\",\"coffeeshop/parametrized_all_skipped\":\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\",\"examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\",\"examples/coffeeshop/test_coffeeshop.py::test_text_attachment\":\"examples/coffeeshop/test_coffeeshop.py::test_text_attachment\",\"examples/coffeeshop/test_coffeeshop.py::test_image_attachment\":\"examples/coffeeshop/test_coffeeshop.py::test_image_attachment\",\"examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\":\"examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\",\"examples/coffeeshop/test_coffeeshop.py::test_pricing\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\":\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\":\"examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\",\"examples/coffeeshop/test_coffeeshop.py::test_brew\":\"examples/coffeeshop/test_coffeeshop.py::test_brew\",\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\":\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\",\"examples/coffeeshop/test_coffeeshop.py::test_complex_order\":\"examples/coffeeshop/test_coffeeshop.py::test_complex_order\",\"examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\":\"examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\",\"examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\":\"examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\",\"examples/coffeeshop/test_coffeeshop.py::test_failing\":\"examples/coffeeshop/test_coffeeshop.py::test_failing\",\"examples/coffeeshop/test_coffeeshop.py::test_setup_error\":\"examples/coffeeshop/test_coffeeshop.py::test_setup_error\",\"examples/coffeeshop/test_coffeeshop.py::test_skipped\":\"examples/coffeeshop/test_coffeeshop.py::test_skipped\",\"examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\":\"examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\",\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\":\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\"},\"citations\":{\"templates\":{\"citation\":[\"\",\"glyph\",\" [\",\"title\",\"](https://nwilbert.github.io/pytest-given/dev/examples/coffeeshop.html#\",\"fragment\",\")\",\"summary\",\"\"],\"narrated\":[\"<details markdown=\\\"1\\\">\\n<summary>\",\"glyph\",\" <a href=\\\"https://nwilbert.github.io/pytest-given/dev/examples/coffeeshop.html#\",\"fragment\",\"\\\">\",\"html_title\",\"<\/a><\/summary>\\n\\n<\/details>\"],\"defining\":[\"<details markdown=\\\"1\\\">\\n<summary>\",\"glyph\",\" <a href=\\\"https://nwilbert.github.io/pytest-given/dev/examples/coffeeshop.html#\",\"fragment\",\"\\\">\",\"html_title\",\"<\/a>\",\"summary\",\"<\/summary>\\n\\n<\/details>\"]},\"scenario\":[[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\",\"Buying a coffee takes one from the machine\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_text_attachment\",\"Plain text attachment\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_image_attachment\",\"Image attachment\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\",\"Generator fixture with `yield` and *teardown*\",\"\",\"Generator fixture with <code>yield<\/code> and <em>teardown<\/em>\"],[\"\\ud83d\\udd35\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"Parametrized test (renders as a parameter table)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"Parametrize value surfaced as a given (Annotated)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\",\"T-string with a non-parametrize value (neutral highlight)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_brew\",\"Brew {cup_size} ml (templated scenario title)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_serve%5B200%5D\",\"Serve a 200 ml cup (one scenario per case) \\\\[200\\\\]\",\"\",\"Serve a 200 ml cup (one scenario per case) [200]\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_serve%5B400%5D\",\"Serve a 400 ml cup (one scenario per case) \\\\[400\\\\]\",\"\",\"Serve a 400 ml cup (one scenario per case) [400]\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"Brew a {flavor} coffee (per-case columns)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\",\"Helper functions can record their own steps\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_complex_order\",\"Top-level `given` block and deeply nested steps\",\"\",\"Top-level <code>given<\/code> block and deeply nested steps\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\",\"An expected error, narrated as when + then (when_then)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\",\"Many tags (the report collapses them behind a +N pill)\"],[\"\\u274c\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_failing\",\"Failure rendering (intentionally failing)\"],[\"\\u26a0\\ufe0f\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_setup_error\",\"Error rendering (fixture setup raises)\"],[\"\\ud83d\\udfe0\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_skipped\",\"Skipped scenario rendering\"],[\"\\ud83d\\udd35\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\",\"Loyalty card earns a free coffee (planned feature)\"],[\"\\ud83d\\udfe0\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\",\"All cases skipped\"]],\"tag\":{\"checkout\":[\"\\u2705\",\"tag=checkout\",\"checkout\",\" (5 \\u2705)\"],\"discounts\":[\"\\u2705\",\"tag=discounts\",\"discounts\",\" (2 \\u2705)\"],\"inventory\":[\"\\u2705\",\"tag=inventory\",\"inventory\",\" (1 \\u2705)\"],\"loyalty\":[\"\\ud83d\\udd35\",\"tag=loyalty\",\"loyalty\",\" (2 \\u2705 \\u00b7 1 \\ud83d\\udd35)\"],\"pricing\":[\"\\ud83d\\udd35\",\"tag=pricing\",\"pricing\",\" (2 \\u2705 \\u00b7 1 \\ud83d\\udd35)\"],\"ticket\":[\"\\u2705\",\"tag=ticket\",\"ticket\",\" (3 \\u2705)\"],\"ticket/CS-42\":[\"\\u2705\",\"tag=ticket/CS-42\",\"ticket/CS-42\",\" (2 \\u2705)\"],\"ticket/CS-7\":[\"\\u2705\",\"tag=ticket/CS-7\",\"ticket/CS-7\",\" (1 \\u2705)\"],\"validation\":[\"\\u2705\",\"tag=validation\",\"validation\",\" (2 \\u2705)\"]},\"story\":{},\"term\":{}}}");
+window.__REPORT_DATA__ = JSON.parse("{\"status_labels\":{\"passed\":\"passed\",\"failed\":\"failed\",\"error\":\"error\",\"skipped\":\"skipped\",\"xfailed\":\"expected failure\"},\"suite_sep\":\" \\u203a \",\"glossary\":{\"terms\":[]},\"term_rows\":[],\"scenarios\":[{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"checkout\"],\"status\":\"passed\",\"search_text\":\"Buying a coffee takes one from the machine\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_text_attachment\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Plain text attachment\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_image_attachment\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Image attachment\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Generator fixture with yield and teardown\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"pricing\"],\"status\":\"xfailed\",\"search_text\":\"Parametrized test (renders as a parameter table)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Parametrize value surfaced as a given (Annotated)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"T-string with a non-parametrize value (neutral highlight)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_brew\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Brew {cup_size} ml (templated scenario title)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[200]\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Serve a 200 ml cup (one scenario per case) [200]\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[400]\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Serve a 400 ml cup (one scenario per case) [400]\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"pricing\"],\"status\":\"passed\",\"search_text\":\"Brew a {flavor} coffee (per-case columns)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"checkout\",\"validation\",\"ticket/CS-42\"],\"status\":\"passed\",\"search_text\":\"Helper functions can record their own steps\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_complex_order\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"checkout\",\"loyalty\",\"discounts\",\"ticket/CS-7\"],\"status\":\"passed\",\"search_text\":\"Top-level given block and deeply nested steps\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"checkout\",\"validation\",\"ticket/CS-42\"],\"status\":\"passed\",\"search_text\":\"An expected error, narrated as when + then (when_then)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"checkout\",\"loyalty\",\"discounts\",\"pricing\",\"inventory\"],\"status\":\"passed\",\"search_text\":\"Many tags (the report collapses them behind a +N pill)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_failing\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"failed\",\"search_text\":\"Failure rendering (intentionally failing)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_setup_error\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"error\",\"search_text\":\"Error rendering (fixture setup raises)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_skipped\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"skipped\",\"search_text\":\"Skipped scenario rendering\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"loyalty\"],\"status\":\"xfailed\",\"search_text\":\"Loyalty card earns a free coffee (planned feature)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"skipped\",\"search_text\":\"All cases skipped\"}],\"views\":[\"scenarios\"],\"story_ids\":[],\"expandable_term_ids\":[],\"term_scenarios\":{},\"scenario_sentences\":{\"examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\":{},\"examples/coffeeshop/test_coffeeshop.py::test_text_attachment\":{},\"examples/coffeeshop/test_coffeeshop.py::test_image_attachment\":{},\"examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\":{},\"examples/coffeeshop/test_coffeeshop.py::test_pricing\":{},\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\":{},\"examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\":{},\"examples/coffeeshop/test_coffeeshop.py::test_brew\":{},\"examples/coffeeshop/test_coffeeshop.py::test_serve[200]\":{},\"examples/coffeeshop/test_coffeeshop.py::test_serve[400]\":{},\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\":{},\"examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\":{},\"examples/coffeeshop/test_coffeeshop.py::test_complex_order\":{},\"examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\":{},\"examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\":{},\"examples/coffeeshop/test_coffeeshop.py::test_failing\":{},\"examples/coffeeshop/test_coffeeshop.py::test_setup_error\":{},\"examples/coffeeshop/test_coffeeshop.py::test_skipped\":{},\"examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\":{},\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\":{}},\"sentence_labels\":{},\"scenario_names\":{\"examples/coffeeshop/test_coffeeshop.py::test_pricing[a-euro-short]\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"examples/coffeeshop/test_coffeeshop.py::test_pricing[2-True]\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"examples/coffeeshop/test_coffeeshop.py::test_pricing[3-True]\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"examples/coffeeshop/test_coffeeshop.py::test_pricing[happy-hour]\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label[200]\":\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label[350]\":\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"examples/coffeeshop/test_coffeeshop.py::test_brew[200]\":\"examples/coffeeshop/test_coffeeshop.py::test_brew\",\"examples/coffeeshop/test_coffeeshop.py::test_brew[300]\":\"examples/coffeeshop/test_coffeeshop.py::test_brew\",\"examples/coffeeshop/test_coffeeshop.py::test_serve[200]\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[200]\",\"examples/coffeeshop/test_coffeeshop.py::test_serve[400]\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[400]\",\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns[vanilla]\":\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns[mocha]\":\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped[1]\":\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\",\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped[2]\":\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\",\"coffeeshop/buy_coffee\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\",\"coffeeshop/text_attachment\":\"examples/coffeeshop/test_coffeeshop.py::test_text_attachment\",\"coffeeshop/image_attachment\":\"examples/coffeeshop/test_coffeeshop.py::test_image_attachment\",\"coffeeshop/generator_fixture\":\"examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\",\"coffeeshop/pricing\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"coffeeshop/annotated_given_label\":\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"coffeeshop/neutral_highlight\":\"examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\",\"coffeeshop/brew\":\"examples/coffeeshop/test_coffeeshop.py::test_brew\",\"coffeeshop/serve[200]\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[200]\",\"coffeeshop/serve[400]\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[400]\",\"coffeeshop/flavor_columns\":\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"coffeeshop/buy_with_validation\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\",\"coffeeshop/complex_order\":\"examples/coffeeshop/test_coffeeshop.py::test_complex_order\",\"coffeeshop/sold_out_is_rejected\":\"examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\",\"coffeeshop/discounted_purchase\":\"examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\",\"coffeeshop/failing\":\"examples/coffeeshop/test_coffeeshop.py::test_failing\",\"coffeeshop/setup_error\":\"examples/coffeeshop/test_coffeeshop.py::test_setup_error\",\"coffeeshop/skipped\":\"examples/coffeeshop/test_coffeeshop.py::test_skipped\",\"coffeeshop/loyalty_card_free_coffee\":\"examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\",\"coffeeshop/parametrized_all_skipped\":\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\",\"examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\",\"examples/coffeeshop/test_coffeeshop.py::test_text_attachment\":\"examples/coffeeshop/test_coffeeshop.py::test_text_attachment\",\"examples/coffeeshop/test_coffeeshop.py::test_image_attachment\":\"examples/coffeeshop/test_coffeeshop.py::test_image_attachment\",\"examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\":\"examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\",\"examples/coffeeshop/test_coffeeshop.py::test_pricing\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\":\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\":\"examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\",\"examples/coffeeshop/test_coffeeshop.py::test_brew\":\"examples/coffeeshop/test_coffeeshop.py::test_brew\",\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\":\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\",\"examples/coffeeshop/test_coffeeshop.py::test_complex_order\":\"examples/coffeeshop/test_coffeeshop.py::test_complex_order\",\"examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\":\"examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\",\"examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\":\"examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\",\"examples/coffeeshop/test_coffeeshop.py::test_failing\":\"examples/coffeeshop/test_coffeeshop.py::test_failing\",\"examples/coffeeshop/test_coffeeshop.py::test_setup_error\":\"examples/coffeeshop/test_coffeeshop.py::test_setup_error\",\"examples/coffeeshop/test_coffeeshop.py::test_skipped\":\"examples/coffeeshop/test_coffeeshop.py::test_skipped\",\"examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\":\"examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\",\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\":\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\"},\"citations\":{\"templates\":{\"citation\":[\"\",\"glyph\",\" [\",\"title\",\"](https://nwilbert.github.io/pytest-given/dev/examples/coffeeshop.html#\",\"fragment\",\")\",\"summary\",\"\"],\"narrated\":[\"<details markdown=\\\"1\\\">\\n<summary>\",\"glyph\",\" <a href=\\\"https://nwilbert.github.io/pytest-given/dev/examples/coffeeshop.html#\",\"fragment\",\"\\\">\",\"html_title\",\"<\/a><\/summary>\\n\\n<\/details>\"],\"defining\":[\"<details markdown=\\\"1\\\">\\n<summary>\",\"glyph\",\" <a href=\\\"https://nwilbert.github.io/pytest-given/dev/examples/coffeeshop.html#\",\"fragment\",\"\\\">\",\"html_title\",\"<\/a>\",\"summary\",\"<\/summary>\\n\\n<\/details>\"]},\"scenario\":[[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\",\"Buying a coffee takes one from the machine\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_text_attachment\",\"Plain text attachment\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_image_attachment\",\"Image attachment\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\",\"Generator fixture with `yield` and *teardown*\",\"\",\"Generator fixture with <code>yield<\/code> and <em>teardown<\/em>\"],[\"\\ud83d\\udd35\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"Parametrized test (renders as a parameter table)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"Parametrize value surfaced as a given (Annotated)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\",\"T-string with a non-parametrize value (neutral highlight)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_brew\",\"Brew {cup_size} ml (templated scenario title)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_serve%5B200%5D\",\"Serve a 200 ml cup (one scenario per case) \\\\[200\\\\]\",\"\",\"Serve a 200 ml cup (one scenario per case) [200]\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_serve%5B400%5D\",\"Serve a 400 ml cup (one scenario per case) \\\\[400\\\\]\",\"\",\"Serve a 400 ml cup (one scenario per case) [400]\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"Brew a {flavor} coffee (per-case columns)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\",\"Helper functions can record their own steps\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_complex_order\",\"Top-level `given` block and deeply nested steps\",\"\",\"Top-level <code>given<\/code> block and deeply nested steps\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\",\"An expected error, narrated as when + then (when_then)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\",\"Many tags (the report collapses them behind a +N pill)\"],[\"\\u274c\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_failing\",\"Failure rendering (intentionally failing)\"],[\"\\u26a0\\ufe0f\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_setup_error\",\"Error rendering (fixture setup raises)\"],[\"\\ud83d\\udfe0\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_skipped\",\"Skipped scenario rendering\"],[\"\\ud83d\\udd35\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\",\"Loyalty card earns a free coffee (planned feature)\"],[\"\\ud83d\\udfe0\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\",\"All cases skipped\"]],\"tag\":{\"checkout\":[\"\\u2705\",\"tag=checkout\",\"checkout\",\" (5 \\u2705)\"],\"discounts\":[\"\\u2705\",\"tag=discounts\",\"discounts\",\" (2 \\u2705)\"],\"inventory\":[\"\\u2705\",\"tag=inventory\",\"inventory\",\" (1 \\u2705)\"],\"loyalty\":[\"\\ud83d\\udd35\",\"tag=loyalty\",\"loyalty\",\" (2 \\u2705 \\u00b7 1 \\ud83d\\udd35)\"],\"pricing\":[\"\\ud83d\\udd35\",\"tag=pricing\",\"pricing\",\" (2 \\u2705 \\u00b7 1 \\ud83d\\udd35)\"],\"ticket\":[\"\\u2705\",\"tag=ticket\",\"ticket\",\" (3 \\u2705)\"],\"ticket/CS-42\":[\"\\u2705\",\"tag=ticket/CS-42\",\"ticket/CS-42\",\" (2 \\u2705)\"],\"ticket/CS-7\":[\"\\u2705\",\"tag=ticket/CS-7\",\"ticket/CS-7\",\" (1 \\u2705)\"],\"validation\":[\"\\u2705\",\"tag=validation\",\"validation\",\" (2 \\u2705)\"]},\"story\":{},\"term\":{}}}");
 
 function parseHash() {
   return new URLSearchParams(window.location.hash.slice(1));
@@ -3930,6 +3893,9 @@ function scenarioFromParam(value) {
 const NO_TERMS = '!no-terms';
 const NO_TAGS = '!untagged';
 
+const TERM_KINDS = ['actor', 'object', 'activity', 'uncategorized'];
+const allKindsShown = () => Object.fromEntries(TERM_KINDS.map(kind => [kind, true]));
+
 
 
 
@@ -3977,7 +3943,7 @@ function reportApp() {
   const data = window.__REPORT_DATA__;
   const SUITE_SEP = data.suite_sep;
   const storyIds = data.story_ids || [];
-  const glossaryTerms = (data.glossary && data.glossary.terms) || [];
+  const glossaryTerms = data.glossary.terms;
 
 
   const scenarioSentences = data.scenario_sentences || {};
@@ -3995,7 +3961,11 @@ function reportApp() {
   const termsById = new Map(glossaryTerms.map((t) => [t.id, t]));
 
 
-  const knownSections = new Set(glossaryTerms.map(t => t.section_key).filter(Boolean));
+  const termRows = data.term_rows || [];
+  const termRowsByKey = new Map(termRows.map(row => [row.key, row]));
+
+
+  const knownSections = new Set(termRows.map(row => row.section).filter(Boolean));
   const sectioned = knownSections.size > 0;
   const termScenarios = data.term_scenarios || {};
 
@@ -4056,18 +4026,6 @@ function reportApp() {
   let visibleCache = null;
   let termCountCache = null;
 
-
-
-
-  const termRows = data.term_rows || glossaryTerms.map(t => ({
-    key: t.id,
-    kind: t.kind || 'uncategorized',
-    section: t.section_key,
-    defined: t.definition !== null && t.definition !== undefined,
-    search: [t.canonical, ...t.avoid].join('\n').toLowerCase(),
-  }));
-  const termRowsByKey = new Map(termRows.map(row => [row.key, row]));
-
   let copyMenu = null;
   let copyMenuTrigger = null;
   return {
@@ -4089,7 +4047,7 @@ function reportApp() {
     themeChoice: theme.choice,
     selectedStory: storyIds[0] || null,
     glossarySearch: '',
-    glossaryKindFilter: { actor: true, object: true, activity: true, uncategorized: true },
+    glossaryKindFilter: allKindsShown(),
     glossaryDefinitionFilter: 'all',
 
 
@@ -4238,8 +4196,7 @@ function reportApp() {
       if (this.glossaryGrouping === 'section') {
         return [...counts.section.keys()].some(key => this.sectionShown(key));
       }
-      return ['actor', 'object', 'activity', 'uncategorized']
-        .some(k => this.glossaryKindFilter[k] && counts.kind[k] > 0);
+      return TERM_KINDS.some(k => this.glossaryKindFilter[k] && counts.kind[k] > 0);
     },
     sectionShown(key) {
       return !this.sectionFilters.length || this.sectionFilters.includes(key);
@@ -4594,7 +4551,7 @@ function reportApp() {
     _resetTermFilters() {
       this.glossarySearch = '';
       this.glossaryDefinitionFilter = 'all';
-      this.glossaryKindFilter = { actor: true, object: true, activity: true, uncategorized: true };
+      this.glossaryKindFilter = allKindsShown();
       this.sectionFilters = [];
     },
     filterScenariosByTerm(id) {
@@ -4676,8 +4633,7 @@ function reportApp() {
       }
     },
     toggleAttachment(key) {
-      if (this.expandedAttachments[key]) delete this.expandedAttachments[key];
-      else this.expandedAttachments[key] = true;
+      this._toggle(this.expandedAttachments, key);
     },
     openImage(button) {
       const { src, alt } = button.querySelector('img');
@@ -4758,7 +4714,7 @@ function reportApp() {
       copyMenu.querySelector('[data-copy-citations]').hidden = !cited;
       copyMenu.querySelector('[data-copy-entry="citation"]').hidden = !cited;
       copyMenu.querySelector('[data-copy-entry="narrated"]').hidden = !cited || kind !== 'scenario';
-      copyMenu.querySelector('[data-copy-entry="defining"]').hidden = !cited || kind !== 'term' || !termsById.get(key)?.definition;
+      copyMenu.querySelector('[data-copy-entry="defining"]').hidden = !cited || kind !== 'term' || !termRowsByKey.get(key)?.defined;
       copyMenu.hidden = false;
       copyMenuTrigger = trigger;
       trigger.setAttribute('aria-expanded', 'true');
@@ -4942,13 +4898,13 @@ function reportApp() {
 
 
 
-      this.$watch('search', () => { if (!this._suppressHashWrite) this._writeHash('replace'); });
+      this.$watch('search', () => this._writeHash('replace'));
       ['tagFilters', 'termFilters', 'suiteFilter', 'sentenceFilter', 'shownStatuses', 'sectionFilters'].forEach(key => {
-        this.$watch(key, () => { if (!this._suppressHashWrite) this._writeHash('push'); });
+        this.$watch(key, () => this._writeHash('push'));
       });
       ['mainView', 'selectedStory'].forEach(key => {
         this.$watch(key, () => {
-          if (!this._suppressHashWrite) this._writeHash('push');
+          this._writeHash('push');
           this.fillStoryCards();
         });
       });
@@ -5172,8 +5128,7 @@ function reportApp() {
       this._readFacets(params, keep);
       keep('view', first('view'), v => v === deserializeView(params));
       keep('story', first('story'), s => storyIds.includes(s));
-      if (params.has('q')) this.search = params.get('q');
-      else this.search = '';
+      this.search = params.get('q') ?? '';
       this.mainView = deserializeView(params);
       this.selectedStory = deserializeStory(params);
 
@@ -5222,6 +5177,7 @@ function reportApp() {
       this.$nextTick(() => { this.staleLink = stale; });
     },
     _writeHash(mode = 'push') {
+      if (this._suppressHashWrite) return;
       serializeHash(this._hashParams(), mode);
     },
     _hashParams() {

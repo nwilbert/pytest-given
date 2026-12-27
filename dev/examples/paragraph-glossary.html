@@ -116,12 +116,10 @@
   --space-md: 12px;
   --space-lg: 16px;
   --space-xl: 20px;
-  --space-2xl: 32px;
 
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 8px;
-  --radius-pill: 9999px;
 }
 [data-theme="dark"] {
   --bg-page: #16121b;
@@ -171,6 +169,14 @@
 
 
 button, input { font-family: inherit; }
+
+
+.passed { --status-ink: var(--color-passed); --status-tint: var(--color-passed-tint); }
+.failed { --status-ink: var(--color-failed); --status-tint: var(--color-failed-tint); }
+.skipped { --status-ink: var(--color-skipped); --status-tint: var(--color-skipped-tint); }
+.error { --status-ink: var(--color-error); --status-tint: var(--color-error-tint); }
+.xfailed { --status-ink: var(--color-xfailed); --status-tint: var(--color-xfailed-tint); }
+
 
 
 
@@ -395,11 +401,7 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   color: var(--text-muted);
   user-select: none;
 }
-.status-pill.active-passed { background: var(--color-passed-tint); color: var(--color-passed); border-color: var(--color-passed); }
-.status-pill.active-failed { background: var(--color-failed-tint); color: var(--color-failed); border-color: var(--color-failed); }
-.status-pill.active-skipped { background: var(--color-skipped-tint); color: var(--color-skipped); border-color: var(--color-skipped); }
-.status-pill.active-error { background: var(--color-error-tint); color: var(--color-error); border-color: var(--color-error); }
-.status-pill.active-xfailed { background: var(--color-xfailed-tint); color: var(--color-xfailed); border-color: var(--color-xfailed); }
+.status-pill.active-status { background: var(--status-tint); color: var(--status-ink); border-color: var(--status-ink); }
 
 .status-pill:not([class*="active-"]) { text-decoration: line-through; }
 
@@ -433,7 +435,6 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   color: var(--text-muted);
   user-select: none;
 }
-.seg-btn { border-top: 0; border-right: 0; border-bottom: 0; }
 .seg-btn:first-child { border-left: none; }
 .seg-btn:hover { color: var(--color-accent); }
 .seg-btn.active {
@@ -558,7 +559,6 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   text-align: left;
 }
 .nav-group-select:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
-.nav-status-icon { font-size: 0.625rem; }
 
 
 
@@ -659,12 +659,8 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   bottom: 10px;
   width: 4px;
   border-radius: 2px;
-  background: var(--color-passed);
+  background: var(--status-ink);
 }
-.scenario.failed::before { background: var(--color-failed); }
-.scenario.skipped::before { background: var(--color-skipped); }
-.scenario.error::before { background: var(--color-error); }
-.scenario.xfailed::before { background: var(--color-xfailed); }
 
 
 
@@ -679,12 +675,8 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   bottom: 2px;
   width: 2px;
   border-radius: 1px;
-  background: var(--color-passed);
+  background: var(--status-ink);
 }
-.scenario.multi-case.failed > .scenario-header::before { background: var(--color-failed); }
-.scenario.multi-case.skipped > .scenario-header::before { background: var(--color-skipped); }
-.scenario.multi-case.error > .scenario-header::before { background: var(--color-error); }
-.scenario.multi-case.xfailed > .scenario-header::before { background: var(--color-xfailed); }
 .scenario-header {
   display: flex;
   justify-content: space-between;
@@ -745,13 +737,14 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   color: var(--text-secondary);
   font-size: var(--font-size-sm);
   padding: 1px 7px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   cursor: pointer;
   border: 1px solid var(--border);
   white-space: nowrap;
   flex-shrink: 0;
 }
-.scenario-tag:hover { border-color: var(--color-accent); color: var(--color-accent); }
+
+.scenario-tag:where(button):hover { border-color: var(--color-accent); color: var(--color-accent); }
 .scenario-tag.active-tag { background: var(--color-accent); color: var(--on-accent); border-color: var(--color-accent); font-weight: 600; }
 .scenario-tag-more { background: transparent; border-style: dashed; }
 .scenario-tag-more:hover { background: var(--color-accent-tint); border-style: solid; }
@@ -762,13 +755,8 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   flex-wrap: wrap;
   justify-content: flex-end;
 }
-.scenario-status { font-size: var(--font-size-sm); font-weight: 500; }
+.scenario-status { font-size: var(--font-size-sm); font-weight: 500; color: var(--status-ink); }
 .scenario-duration { font-size: var(--font-size-sm); color: var(--text-muted); font-variant-numeric: tabular-nums; }
-.scenario-status.passed { color: var(--color-passed); }
-.scenario-status.failed { color: var(--color-failed); }
-.scenario-status.skipped { color: var(--color-skipped); }
-.scenario-status.error { color: var(--color-error); }
-.scenario-status.xfailed { color: var(--color-xfailed); }
 
 
 
@@ -950,17 +938,15 @@ span.param-highlight {
 
 
 .error-block {
-  --error-ink: var(--color-failed);
   --error-ground: var(--bg-traceback);
   margin-top: var(--space-sm);
   background: var(--error-ground);
-  border-left: 3px solid var(--error-ink);
+  border-left: 3px solid var(--status-ink);
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
   padding: var(--space-md);
 }
-.error-block.error { --error-ink: var(--color-error); }
-.error-block.xfailed { --error-ink: var(--color-xfailed); --error-ground: var(--bg-page); }
-.error-message { color: var(--error-ink); font-family: var(--font-mono); font-weight: 600; font-size: var(--font-size-sm); margin-bottom: var(--space-xs); white-space: pre-wrap; }
+.error-block.xfailed { --error-ground: var(--bg-page); }
+.error-message { color: var(--status-ink); font-family: var(--font-mono); font-weight: 600; font-size: var(--font-size-sm); margin-bottom: var(--space-xs); white-space: pre-wrap; }
 .error-toggle {
   margin-top: var(--space-xs);
   background: transparent;
@@ -1010,7 +996,7 @@ span.param-highlight {
   font-family: var(--font-mono);
   font-size: var(--font-size-sm);
   white-space: pre-wrap;
-  color: var(--error-ink);
+  color: var(--status-ink);
 }
 .error-connector {
   margin-top: var(--space-sm);
@@ -1021,19 +1007,17 @@ span.param-highlight {
 [x-cloak] { display: none !important; }
 
 
-.reason-box.skipped { --reason-ink: var(--color-skipped); --reason-tint: var(--color-skipped-tint); }
-.reason-box.xfailed { --reason-ink: var(--color-xfailed); --reason-tint: var(--color-xfailed-tint); }
 .reason-box {
   margin-top: var(--space-sm);
-  background: var(--reason-tint);
-  border-left: 3px solid var(--reason-ink);
+  background: var(--status-tint);
+  border-left: 3px solid var(--status-ink);
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
   padding: var(--space-md);
   font-size: var(--font-size-sm);
   color: var(--text-secondary);
 }
 .reason-box-label {
-  color: var(--reason-ink);
+  color: var(--status-ink);
   font-weight: 600;
   margin-right: var(--space-xs);
 }
@@ -1177,11 +1161,7 @@ span.param-highlight {
 .image-viewer-stage--full img { max-width: none; max-height: none; }
 
 
-.dot-passed { color: var(--color-passed); }
-.dot-failed { color: var(--color-failed); }
-.dot-skipped { color: var(--color-skipped); }
-.dot-error { color: var(--color-error); }
-.dot-xfailed { color: var(--color-xfailed); }
+.status-dot { color: var(--status-ink); }
 
 
 
@@ -1209,11 +1189,6 @@ span.param-highlight {
 
 
 
-
-
-
-
-
 .scenario-body-inner:has(> .steps + .scenario-source) {
   display: flex;
   flex-wrap: wrap;
@@ -1226,14 +1201,6 @@ span.param-highlight {
   padding-bottom: calc(var(--space-sm) / 2);
 }
 .scenario-body-inner > .steps + .scenario-source { flex: 0 0 auto; margin-left: auto; }
-
-
-.refs-content > .refs-scenarios + .scenario-source {
-  position: absolute;
-  right: 0;
-  bottom: var(--space-md);
-  padding-block: 0;
-}
 
 
 
@@ -1579,7 +1546,7 @@ span.param-highlight {
 }
 
 
-.sentence-cov { flex-shrink: 0; display: flex; align-items: center; gap: var(--space-sm); }
+.sentence-cov { flex-shrink: 0; display: flex; align-items: baseline; gap: var(--space-sm); }
 
 
 .cov-count {
@@ -1594,12 +1561,7 @@ span.param-highlight {
 .cov-untracked { cursor: help; }
 
 
-
 .sentence-name {
-  padding: 1px 7px;
-  background: var(--bg-page);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
   font-family: var(--font-mono);
   font-size: var(--font-size-sm);
   color: var(--text-muted);
@@ -1609,7 +1571,7 @@ span.param-highlight {
 .use-chip {
   display: inline-block;
   padding: 2px 8px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   font-size: var(--font-size-sm);
   background: var(--bg-page);
   border: 1px solid var(--border);
@@ -1618,9 +1580,6 @@ span.param-highlight {
   cursor: pointer;
 }
 .use-chip:hover { border-color: var(--color-accent); color: var(--color-accent); }
-
-.use-chip--static { cursor: default; }
-.use-chip--static:hover { border-color: var(--border); color: var(--text-secondary); }
 
 
 
@@ -1645,6 +1604,7 @@ span.param-highlight {
 
 .scn-sentence-strip .use-chip[data-sentence-id] {
   min-width: 22px;
+  border-radius: 11px;
   padding-inline: 6px;
   justify-content: center;
 }
@@ -1661,6 +1621,7 @@ span.param-highlight {
 
 
 .kind-filter-row {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--space-sm);
@@ -1673,7 +1634,6 @@ span.param-highlight {
 
 
 
-.kind-filter-row { position: relative; }
 .kind-filter-row input[type="checkbox"] {
   position: absolute;
   width: 1px;
@@ -1843,10 +1803,15 @@ span.param-highlight {
 .refs-content {
   padding: 0 var(--space-lg) var(--space-md) 0;
   display: flex;
-  flex-direction: column;
+  flex-flow: row wrap;
+  align-items: last baseline;
   gap: var(--space-sm);
-  position: relative;
 }
+
+
+.refs-content > .refs-line { flex: 1 0 100%; }
+.refs-content > .refs-line:has(+ .scenario-source) { flex: 0 1 auto; }
+.refs-content > .scenario-source { flex: 0 0 auto; margin-left: auto; padding: 0; }
 .refs-line {
   display: flex;
   align-items: center;
@@ -1856,15 +1821,18 @@ span.param-highlight {
 .refs-label {
   font-size: var(--font-size-sm);
   color: var(--text-muted);
-  font-weight: 500;
   white-space: nowrap;
 }
 
-.refs-avoid {
-  font-size: var(--font-size-sm);
-  color: var(--text-secondary);
+
+
+
+.refs-line:has(> .refs-text) { display: block; }
+.refs-text {
+  font-size: var(--font-size-md);
+  color: var(--text-narration);
 }
-.refs-none {
+.refs-note {
   font-size: var(--font-size-sm);
   color: var(--text-muted);
 }
@@ -1877,10 +1845,6 @@ span.param-highlight {
   background: var(--color-accent-tint);
   color: var(--color-accent);
   border: 1px solid var(--color-accent);
-  
-
-
-
   border-radius: var(--radius-sm);
   font-size: var(--font-size-sm);
   padding: 2px 8px;
@@ -2021,8 +1985,7 @@ span.param-highlight {
       <symbol id="icon-citation" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18V6l5 5.5L12 6v12"/><path d="M18.5 6v12"/><path d="m14.5 14 4 4 4-4"/></g></symbol>
       <symbol id="icon-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="13" height="13" x="9" y="9" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></g></symbol>
       <symbol id="icon-narrated" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12V3l5 5 5-5v9"/><path d="M18.5 3v9"/><path d="m15 9 3.5 3.5L22 9"/><path d="M2 17h20"/><path d="M2 21.5h12"/></g></symbol>
-    </svg>
-  <header class="topbar"><div class="topbar-title" title="Paragraph Glossary Example">Paragraph Glossary Example</div>
+    </svg><header class="topbar"><div class="topbar-title" title="Paragraph Glossary Example">Paragraph Glossary Example</div>
     <nav class="frame-nav" role="tablist" aria-label="Report views">
       <button class="nav-tab" role="tab" id="tab-scenarios" aria-controls="view-scenarios"
               :class="{ 'nav-tab-active': mainView === 'scenarios' }"
@@ -2067,11 +2030,11 @@ span.param-highlight {
     <div class="sidebar-section">
       <div class="sidebar-label">Status</div>
       <div class="status-pills">
-        <button type="button" class="btn-reset status-pill" :class="{ 'active-passed': shownStatuses.passed }" :aria-pressed="shownStatuses.passed" @click="shownStatuses.passed = !shownStatuses.passed" :disabled="counts.passed === 0">✓ Passed <span x-text="counts.passed"></span></button>
-        <button type="button" class="btn-reset status-pill" :class="{ 'active-failed': shownStatuses.failed }" :aria-pressed="shownStatuses.failed" @click="shownStatuses.failed = !shownStatuses.failed" :disabled="counts.failed === 0">✗ Failed <span x-text="counts.failed"></span></button>
-        <button type="button" class="btn-reset status-pill" :class="{ 'active-error': shownStatuses.error }" :aria-pressed="shownStatuses.error" @click="shownStatuses.error = !shownStatuses.error" x-show="counts.error > 0">⚠ Error <span x-text="counts.error"></span></button>
-        <button type="button" class="btn-reset status-pill" :class="{ 'active-skipped': shownStatuses.skipped }" :aria-pressed="shownStatuses.skipped" @click="shownStatuses.skipped = !shownStatuses.skipped" x-show="counts.skipped > 0">○ Skipped <span x-text="counts.skipped"></span></button>
-        <button type="button" class="btn-reset status-pill" :class="{ 'active-xfailed': shownStatuses.xfailed }" :aria-pressed="shownStatuses.xfailed" @click="shownStatuses.xfailed = !shownStatuses.xfailed" x-show="counts.xfailed > 0">⊗ Expected failure <span x-text="counts.xfailed"></span></button>
+        <button type="button" class="btn-reset status-pill passed" :class="{ 'active-status': shownStatuses.passed }" :aria-pressed="shownStatuses.passed" @click="shownStatuses.passed = !shownStatuses.passed" :disabled="counts.passed === 0">✓ Passed <span x-text="counts.passed"></span></button>
+        <button type="button" class="btn-reset status-pill failed" :class="{ 'active-status': shownStatuses.failed }" :aria-pressed="shownStatuses.failed" @click="shownStatuses.failed = !shownStatuses.failed" :disabled="counts.failed === 0">✗ Failed <span x-text="counts.failed"></span></button>
+        <button type="button" class="btn-reset status-pill error" :class="{ 'active-status': shownStatuses.error }" :aria-pressed="shownStatuses.error" @click="shownStatuses.error = !shownStatuses.error" x-show="counts.error > 0">⚠ Error <span x-text="counts.error"></span></button>
+        <button type="button" class="btn-reset status-pill skipped" :class="{ 'active-status': shownStatuses.skipped }" :aria-pressed="shownStatuses.skipped" @click="shownStatuses.skipped = !shownStatuses.skipped" x-show="counts.skipped > 0">○ Skipped <span x-text="counts.skipped"></span></button>
+        <button type="button" class="btn-reset status-pill xfailed" :class="{ 'active-status': shownStatuses.xfailed }" :aria-pressed="shownStatuses.xfailed" @click="shownStatuses.xfailed = !shownStatuses.xfailed" x-show="counts.xfailed > 0">⊗ Expected failure <span x-text="counts.xfailed"></span></button>
       </div>
     </div>
 
@@ -2454,7 +2417,7 @@ span.param-highlight {
               <span class="term-name">Member<button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="view=glossary&amp;term=member" data-citation-kind="term" data-citation-key="member" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button></span>
             </span>
             <div class="entry-body">
-              <div class="entry-def">A person registered to borrow from the library.<span class="entry-def-badge" style="display:none">Undefined</span></div>
+              <div class="entry-def">A person registered to borrow from the library.</div>
               <div class="entry-summary meta-list"><span>4 scenarios</span></div>
             </div>
           </div>
@@ -2465,14 +2428,13 @@ span.param-highlight {
                 
                 <div class="refs-line">
                   <span class="refs-label">Avoid:</span>
-                  <span class="refs-avoid">Patron, Customer</span>
+                  <span class="refs-text">Patron, Customer</span>
                 </div>
                 
                 
                 
                 
-                
-                <div class="refs-line refs-scenarios">
+                <div class="refs-line">
                   <a class="use-chip" href="#" data-term-id="member"
                      @click.prevent="filterScenariosByTerm($el.dataset.termId)">
                     Show 4 scenarios using this term
@@ -2505,7 +2467,7 @@ span.param-highlight {
               <span class="term-name">Item<button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="view=glossary&amp;term=item" data-citation-kind="term" data-citation-key="item" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button></span>
             </span>
             <div class="entry-body">
-              <div class="entry-def">A single physical copy that a <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="member">Member</span> can borrow.<span class="entry-def-badge" style="display:none">Undefined</span></div>
+              <div class="entry-def">A single physical copy that a <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="member">Member</span> can borrow.</div>
               <div class="entry-summary meta-list"><span>4 scenarios</span></div>
             </div>
           </div>
@@ -2516,14 +2478,13 @@ span.param-highlight {
                 
                 <div class="refs-line">
                   <span class="refs-label">Avoid:</span>
-                  <span class="refs-avoid">Book (items include DVDs and games)</span>
+                  <span class="refs-text">Book (items include DVDs and games)</span>
                 </div>
                 
                 
                 
                 
-                
-                <div class="refs-line refs-scenarios">
+                <div class="refs-line">
                   <a class="use-chip" href="#" data-term-id="item"
                      @click.prevent="filterScenariosByTerm($el.dataset.termId)">
                     Show 4 scenarios using this term
@@ -2556,7 +2517,7 @@ span.param-highlight {
               <span class="term-name">Loan<button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="view=glossary&amp;term=loan" data-citation-kind="term" data-citation-key="loan" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button></span>
             </span>
             <div class="entry-body">
-              <div class="entry-def">The period in which a <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="member">Member</span> holds an <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="item">Item</span>.<span class="entry-def-badge" style="display:none">Undefined</span></div>
+              <div class="entry-def">The period in which a <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="member">Member</span> holds an <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="item">Item</span>.</div>
               <div class="entry-summary meta-list"><span>4 scenarios</span></div>
             </div>
           </div>
@@ -2567,14 +2528,13 @@ span.param-highlight {
                 
                 <div class="refs-line">
                   <span class="refs-label">Avoid:</span>
-                  <span class="refs-avoid">Checkout, Rental (in billing exports only)</span>
+                  <span class="refs-text">Checkout, Rental (in billing exports only)</span>
                 </div>
                 
                 
                 
                 
-                
-                <div class="refs-line refs-scenarios">
+                <div class="refs-line">
                   <a class="use-chip" href="#" data-term-id="loan"
                      @click.prevent="filterScenariosByTerm($el.dataset.termId)">
                     Show 4 scenarios using this term
@@ -2607,7 +2567,7 @@ span.param-highlight {
               <span class="term-name">lend<button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="view=glossary&amp;term=lend" data-citation-kind="term" data-citation-key="lend" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button></span>
             </span>
             <div class="entry-body">
-              <div class="entry-def">Hand an <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="item">Item</span> to a <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="member">Member</span> as a <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="loan">Loan</span>.<span class="entry-def-badge" style="display:none">Undefined</span></div>
+              <div class="entry-def">Hand an <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="item">Item</span> to a <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="member">Member</span> as a <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="loan">Loan</span>.</div>
               <div class="entry-summary meta-list"><span>1 scenario</span></div>
             </div>
           </div>
@@ -2619,8 +2579,7 @@ span.param-highlight {
                 
                 
                 
-                
-                <div class="refs-line refs-scenarios">
+                <div class="refs-line">
                   <a class="use-chip" href="#" data-term-id="lend"
                      @click.prevent="filterScenariosByTerm($el.dataset.termId)">
                     Show 1 scenario using this term
@@ -2653,7 +2612,7 @@ span.param-highlight {
               <span class="term-name">Due Date<button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="view=glossary&amp;term=due-date" data-citation-kind="term" data-citation-key="due-date" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button></span>
             </span>
             <div class="entry-body">
-              <div class="entry-def">The day a <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="loan">Loan</span> ends, after which a <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="fine">Fine</span> accrues.<span class="entry-def-badge" style="display:none">Undefined</span></div>
+              <div class="entry-def">The day a <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="loan">Loan</span> ends, after which a <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="fine">Fine</span> accrues.</div>
               <div class="entry-summary meta-list"><span>4 scenarios</span></div>
             </div>
           </div>
@@ -2665,8 +2624,7 @@ span.param-highlight {
                 
                 
                 
-                
-                <div class="refs-line refs-scenarios">
+                <div class="refs-line">
                   <a class="use-chip" href="#" data-term-id="due-date"
                      @click.prevent="filterScenariosByTerm($el.dataset.termId)">
                     Show 4 scenarios using this term
@@ -2710,7 +2668,7 @@ span.param-highlight {
               <span class="term-name">Fine<button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="view=glossary&amp;term=fine" data-citation-kind="term" data-citation-key="fine" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button></span>
             </span>
             <div class="entry-body">
-              <div class="entry-def">A charge on a <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="member">Member</span> for keeping a <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="loan">Loan</span> past its <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="due-date">Due Date</span>.<span class="entry-def-badge" style="display:none">Undefined</span></div>
+              <div class="entry-def">A charge on a <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="member">Member</span> for keeping a <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="loan">Loan</span> past its <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="due-date">Due Date</span>.</div>
               <div class="entry-summary meta-list"><span>2 scenarios</span></div>
             </div>
           </div>
@@ -2721,14 +2679,13 @@ span.param-highlight {
                 
                 <div class="refs-line">
                   <span class="refs-label">Avoid:</span>
-                  <span class="refs-avoid">Penalty, Late Fee</span>
+                  <span class="refs-text">Penalty, Late Fee</span>
                 </div>
                 
                 
                 
                 
-                
-                <div class="refs-line refs-scenarios">
+                <div class="refs-line">
                   <a class="use-chip" href="#" data-term-id="fine"
                      @click.prevent="filterScenariosByTerm($el.dataset.termId)">
                     Show 2 scenarios using this term
@@ -2772,7 +2729,7 @@ span.param-highlight {
               <span class="term-name">Renewal<button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="view=glossary&amp;term=renewal" data-citation-kind="term" data-citation-key="renewal" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button></span>
             </span>
             <div class="entry-body">
-              <div class="entry-def">An extension of a <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="loan">Loan</span>, which moves its <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="due-date">Due Date</span> later.<span class="entry-def-badge" style="display:none">Undefined</span></div>
+              <div class="entry-def">An extension of a <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="loan">Loan</span>, which moves its <span class="term-ref-unknown term-ref--link has-term-tip" data-term-id="due-date">Due Date</span> later.</div>
               <div class="entry-summary meta-list"><span>1 scenario</span></div>
             </div>
           </div>
@@ -2784,8 +2741,7 @@ span.param-highlight {
                 
                 
                 
-                
-                <div class="refs-line refs-scenarios">
+                <div class="refs-line">
                   <a class="use-chip" href="#" data-term-id="renewal"
                      @click.prevent="filterScenariosByTerm($el.dataset.termId)">
                     Show 1 scenario using this term
@@ -2871,7 +2827,7 @@ span.param-highlight {
 </div>
 
 <script>
-window.__REPORT_DATA__ = JSON.parse("{\"status_labels\":{\"passed\":\"passed\",\"failed\":\"failed\",\"error\":\"error\",\"skipped\":\"skipped\",\"xfailed\":\"expected failure\"},\"suite_sep\":\" \\u203a \",\"glossary\":{\"terms\":[{\"id\":\"member\",\"canonical\":\"Member\",\"kind\":null,\"definition\":\"A person registered to borrow from the library.\",\"definition_html\":\"A person registered to borrow from the library.\",\"section_key\":\"Lending\",\"avoid\":[\"Patron\",\"Customer\"]},{\"id\":\"item\",\"canonical\":\"Item\",\"kind\":null,\"definition\":\"A single physical copy that a **Member** can borrow.\",\"definition_html\":\"A single physical copy that a <strong>Member<\/strong> can borrow.\",\"section_key\":\"Lending\",\"avoid\":[\"Book\"]},{\"id\":\"loan\",\"canonical\":\"Loan\",\"kind\":null,\"definition\":\"The period in which a **Member** holds an **Item**.\",\"definition_html\":\"The period in which a <strong>Member<\/strong> holds an <strong>Item<\/strong>.\",\"section_key\":\"Lending\",\"avoid\":[\"Checkout\",\"Rental\"]},{\"id\":\"lend\",\"canonical\":\"lend\",\"kind\":null,\"definition\":\"Hand an **Item** to a **Member** as a **Loan**.\",\"definition_html\":\"Hand an <strong>Item<\/strong> to a <strong>Member<\/strong> as a <strong>Loan<\/strong>.\",\"section_key\":\"Lending\",\"avoid\":[]},{\"id\":\"due-date\",\"canonical\":\"Due Date\",\"kind\":null,\"definition\":\"The day a **Loan** ends, after which a **Fine** accrues.\",\"definition_html\":\"The day a <strong>Loan<\/strong> ends, after which a <strong>Fine<\/strong> accrues.\",\"section_key\":\"Lending\",\"avoid\":[]},{\"id\":\"fine\",\"canonical\":\"Fine\",\"kind\":null,\"definition\":\"A charge on a **Member** for keeping a **Loan** past its **Due Date**.\",\"definition_html\":\"A charge on a <strong>Member<\/strong> for keeping a <strong>Loan<\/strong> past its <strong>Due Date<\/strong>.\",\"section_key\":\"Penalties\",\"avoid\":[\"Penalty\",\"Late Fee\"]},{\"id\":\"renewal\",\"canonical\":\"Renewal\",\"kind\":null,\"definition\":\"An extension of a **Loan**, which moves its **Due Date** later.\",\"definition_html\":\"An extension of a <strong>Loan<\/strong>, which moves its <strong>Due Date<\/strong> later.\",\"section_key\":\"Q&A\",\"avoid\":[]}]},\"scenarios\":[{\"id\":\"examples/paragraph-glossary/test_paragraph_glossary.py::test_lend_an_item\",\"suite\":[\"test_paragraph_glossary\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"A Member borrows an Item for a Loan\"},{\"id\":\"examples/paragraph-glossary/test_paragraph_glossary.py::test_renewal\",\"suite\":[\"test_paragraph_glossary\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"A Renewal moves the Due Date later\"},{\"id\":\"examples/paragraph-glossary/test_paragraph_glossary.py::test_fine_for_late_return\",\"suite\":[\"test_paragraph_glossary\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"A late return costs a Fine\"},{\"id\":\"examples/paragraph-glossary/test_paragraph_glossary.py::test_no_fine_for_timely_return\",\"suite\":[\"test_paragraph_glossary\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"A timely return costs no Fine\"}],\"views\":[\"scenarios\",\"glossary\"],\"story_ids\":[],\"expandable_term_ids\":[\"member\",\"item\",\"loan\",\"lend\",\"due-date\",\"fine\",\"renewal\"],\"term_scenarios\":{\"member\":[\"examples/paragraph-glossary/test_paragraph_glossary.py::test_lend_an_item\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_renewal\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_fine_for_late_return\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_no_fine_for_timely_return\"],\"item\":[\"examples/paragraph-glossary/test_paragraph_glossary.py::test_lend_an_item\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_renewal\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_fine_for_late_return\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_no_fine_for_timely_return\"],\"lend\":[\"examples/paragraph-glossary/test_paragraph_glossary.py::test_lend_an_item\"],\"loan\":[\"examples/paragraph-glossary/test_paragraph_glossary.py::test_lend_an_item\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_renewal\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_fine_for_late_return\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_no_fine_for_timely_return\"],\"due-date\":[\"examples/paragraph-glossary/test_paragraph_glossary.py::test_lend_an_item\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_renewal\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_fine_for_late_return\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_no_fine_for_timely_return\"],\"renewal\":[\"examples/paragraph-glossary/test_paragraph_glossary.py::test_renewal\"],\"fine\":[\"examples/paragraph-glossary/test_paragraph_glossary.py::test_fine_for_late_return\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_no_fine_for_timely_return\"]},\"scenario_sentences\":{\"examples/paragraph-glossary/test_paragraph_glossary.py::test_lend_an_item\":{},\"examples/paragraph-glossary/test_paragraph_glossary.py::test_renewal\":{},\"examples/paragraph-glossary/test_paragraph_glossary.py::test_fine_for_late_return\":{},\"examples/paragraph-glossary/test_paragraph_glossary.py::test_no_fine_for_timely_return\":{}},\"sentence_labels\":{},\"scenario_names\":{\"paragraph_glossary/lend_an_item\":\"examples/paragraph-glossary/test_paragraph_glossary.py::test_lend_an_item\",\"paragraph_glossary/renewal\":\"examples/paragraph-glossary/test_paragraph_glossary.py::test_renewal\",\"paragraph_glossary/fine_for_late_return\":\"examples/paragraph-glossary/test_paragraph_glossary.py::test_fine_for_late_return\",\"paragraph_glossary/no_fine_for_timely_return\":\"examples/paragraph-glossary/test_paragraph_glossary.py::test_no_fine_for_timely_return\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_lend_an_item\":\"examples/paragraph-glossary/test_paragraph_glossary.py::test_lend_an_item\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_renewal\":\"examples/paragraph-glossary/test_paragraph_glossary.py::test_renewal\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_fine_for_late_return\":\"examples/paragraph-glossary/test_paragraph_glossary.py::test_fine_for_late_return\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_no_fine_for_timely_return\":\"examples/paragraph-glossary/test_paragraph_glossary.py::test_no_fine_for_timely_return\"},\"citations\":{\"templates\":{\"citation\":[\"\",\"glyph\",\" [\",\"title\",\"](https://nwilbert.github.io/pytest-given/dev/examples/paragraph-glossary.html#\",\"fragment\",\")\",\"summary\",\"\"],\"narrated\":[\"<details markdown=\\\"1\\\">\\n<summary>\",\"glyph\",\" <a href=\\\"https://nwilbert.github.io/pytest-given/dev/examples/paragraph-glossary.html#\",\"fragment\",\"\\\">\",\"html_title\",\"<\/a><\/summary>\\n\\n<\/details>\"],\"defining\":[\"<details markdown=\\\"1\\\">\\n<summary>\",\"glyph\",\" <a href=\\\"https://nwilbert.github.io/pytest-given/dev/examples/paragraph-glossary.html#\",\"fragment\",\"\\\">\",\"html_title\",\"<\/a>\",\"summary\",\"<\/summary>\\n\\n<\/details>\"]},\"scenario\":[[\"\\u2705\",\"scenario=examples/paragraph-glossary/test_paragraph_glossary.py::test_lend_an_item\",\"A Member borrows an Item for a Loan\"],[\"\\u2705\",\"scenario=examples/paragraph-glossary/test_paragraph_glossary.py::test_renewal\",\"A Renewal moves the Due Date later\"],[\"\\u2705\",\"scenario=examples/paragraph-glossary/test_paragraph_glossary.py::test_fine_for_late_return\",\"A late return costs a Fine\"],[\"\\u2705\",\"scenario=examples/paragraph-glossary/test_paragraph_glossary.py::test_no_fine_for_timely_return\",\"A timely return costs no Fine\"]],\"tag\":{},\"story\":{},\"term\":{\"member\":[\"\\u2705\",\"view=glossary&term=member\",\"Member\",\" (4 \\u2705)\"],\"item\":[\"\\u2705\",\"view=glossary&term=item\",\"Item\",\" (4 \\u2705)\"],\"loan\":[\"\\u2705\",\"view=glossary&term=loan\",\"Loan\",\" (4 \\u2705)\"],\"lend\":[\"\\u2705\",\"view=glossary&term=lend\",\"lend\",\" (1 \\u2705)\"],\"due-date\":[\"\\u2705\",\"view=glossary&term=due-date\",\"Due Date\",\" (4 \\u2705)\"],\"fine\":[\"\\u2705\",\"view=glossary&term=fine\",\"Fine\",\" (2 \\u2705)\"],\"renewal\":[\"\\u2705\",\"view=glossary&term=renewal\",\"Renewal\",\" (1 \\u2705)\"]}}}");
+window.__REPORT_DATA__ = JSON.parse("{\"status_labels\":{\"passed\":\"passed\",\"failed\":\"failed\",\"error\":\"error\",\"skipped\":\"skipped\",\"xfailed\":\"expected failure\"},\"suite_sep\":\" \\u203a \",\"glossary\":{\"terms\":[{\"id\":\"member\",\"canonical\":\"Member\",\"definition_html\":\"A person registered to borrow from the library.\"},{\"id\":\"item\",\"canonical\":\"Item\",\"definition_html\":\"A single physical copy that a <strong>Member<\/strong> can borrow.\"},{\"id\":\"loan\",\"canonical\":\"Loan\",\"definition_html\":\"The period in which a <strong>Member<\/strong> holds an <strong>Item<\/strong>.\"},{\"id\":\"lend\",\"canonical\":\"lend\",\"definition_html\":\"Hand an <strong>Item<\/strong> to a <strong>Member<\/strong> as a <strong>Loan<\/strong>.\"},{\"id\":\"due-date\",\"canonical\":\"Due Date\",\"definition_html\":\"The day a <strong>Loan<\/strong> ends, after which a <strong>Fine<\/strong> accrues.\"},{\"id\":\"fine\",\"canonical\":\"Fine\",\"definition_html\":\"A charge on a <strong>Member<\/strong> for keeping a <strong>Loan<\/strong> past its <strong>Due Date<\/strong>.\"},{\"id\":\"renewal\",\"canonical\":\"Renewal\",\"definition_html\":\"An extension of a <strong>Loan<\/strong>, which moves its <strong>Due Date<\/strong> later.\"}]},\"term_rows\":[{\"key\":\"member\",\"kind\":\"uncategorized\",\"defined\":true,\"search\":\"member\\npatron\\ncustomer\",\"section\":\"Lending\"},{\"key\":\"item\",\"kind\":\"uncategorized\",\"defined\":true,\"search\":\"item\\nbook\",\"section\":\"Lending\"},{\"key\":\"loan\",\"kind\":\"uncategorized\",\"defined\":true,\"search\":\"loan\\ncheckout\\nrental\",\"section\":\"Lending\"},{\"key\":\"lend\",\"kind\":\"uncategorized\",\"defined\":true,\"search\":\"lend\",\"section\":\"Lending\"},{\"key\":\"due-date\",\"kind\":\"uncategorized\",\"defined\":true,\"search\":\"due date\",\"section\":\"Lending\"},{\"key\":\"fine\",\"kind\":\"uncategorized\",\"defined\":true,\"search\":\"fine\\npenalty\\nlate fee\",\"section\":\"Penalties\"},{\"key\":\"renewal\",\"kind\":\"uncategorized\",\"defined\":true,\"search\":\"renewal\",\"section\":\"Q&A\"}],\"scenarios\":[{\"id\":\"examples/paragraph-glossary/test_paragraph_glossary.py::test_lend_an_item\",\"suite\":[\"test_paragraph_glossary\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"A Member borrows an Item for a Loan\"},{\"id\":\"examples/paragraph-glossary/test_paragraph_glossary.py::test_renewal\",\"suite\":[\"test_paragraph_glossary\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"A Renewal moves the Due Date later\"},{\"id\":\"examples/paragraph-glossary/test_paragraph_glossary.py::test_fine_for_late_return\",\"suite\":[\"test_paragraph_glossary\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"A late return costs a Fine\"},{\"id\":\"examples/paragraph-glossary/test_paragraph_glossary.py::test_no_fine_for_timely_return\",\"suite\":[\"test_paragraph_glossary\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"A timely return costs no Fine\"}],\"views\":[\"scenarios\",\"glossary\"],\"story_ids\":[],\"expandable_term_ids\":[\"member\",\"item\",\"loan\",\"lend\",\"due-date\",\"fine\",\"renewal\"],\"term_scenarios\":{\"member\":[\"examples/paragraph-glossary/test_paragraph_glossary.py::test_lend_an_item\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_renewal\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_fine_for_late_return\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_no_fine_for_timely_return\"],\"item\":[\"examples/paragraph-glossary/test_paragraph_glossary.py::test_lend_an_item\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_renewal\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_fine_for_late_return\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_no_fine_for_timely_return\"],\"lend\":[\"examples/paragraph-glossary/test_paragraph_glossary.py::test_lend_an_item\"],\"loan\":[\"examples/paragraph-glossary/test_paragraph_glossary.py::test_lend_an_item\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_renewal\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_fine_for_late_return\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_no_fine_for_timely_return\"],\"due-date\":[\"examples/paragraph-glossary/test_paragraph_glossary.py::test_lend_an_item\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_renewal\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_fine_for_late_return\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_no_fine_for_timely_return\"],\"renewal\":[\"examples/paragraph-glossary/test_paragraph_glossary.py::test_renewal\"],\"fine\":[\"examples/paragraph-glossary/test_paragraph_glossary.py::test_fine_for_late_return\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_no_fine_for_timely_return\"]},\"scenario_sentences\":{\"examples/paragraph-glossary/test_paragraph_glossary.py::test_lend_an_item\":{},\"examples/paragraph-glossary/test_paragraph_glossary.py::test_renewal\":{},\"examples/paragraph-glossary/test_paragraph_glossary.py::test_fine_for_late_return\":{},\"examples/paragraph-glossary/test_paragraph_glossary.py::test_no_fine_for_timely_return\":{}},\"sentence_labels\":{},\"scenario_names\":{\"paragraph_glossary/lend_an_item\":\"examples/paragraph-glossary/test_paragraph_glossary.py::test_lend_an_item\",\"paragraph_glossary/renewal\":\"examples/paragraph-glossary/test_paragraph_glossary.py::test_renewal\",\"paragraph_glossary/fine_for_late_return\":\"examples/paragraph-glossary/test_paragraph_glossary.py::test_fine_for_late_return\",\"paragraph_glossary/no_fine_for_timely_return\":\"examples/paragraph-glossary/test_paragraph_glossary.py::test_no_fine_for_timely_return\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_lend_an_item\":\"examples/paragraph-glossary/test_paragraph_glossary.py::test_lend_an_item\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_renewal\":\"examples/paragraph-glossary/test_paragraph_glossary.py::test_renewal\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_fine_for_late_return\":\"examples/paragraph-glossary/test_paragraph_glossary.py::test_fine_for_late_return\",\"examples/paragraph-glossary/test_paragraph_glossary.py::test_no_fine_for_timely_return\":\"examples/paragraph-glossary/test_paragraph_glossary.py::test_no_fine_for_timely_return\"},\"citations\":{\"templates\":{\"citation\":[\"\",\"glyph\",\" [\",\"title\",\"](https://nwilbert.github.io/pytest-given/dev/examples/paragraph-glossary.html#\",\"fragment\",\")\",\"summary\",\"\"],\"narrated\":[\"<details markdown=\\\"1\\\">\\n<summary>\",\"glyph\",\" <a href=\\\"https://nwilbert.github.io/pytest-given/dev/examples/paragraph-glossary.html#\",\"fragment\",\"\\\">\",\"html_title\",\"<\/a><\/summary>\\n\\n<\/details>\"],\"defining\":[\"<details markdown=\\\"1\\\">\\n<summary>\",\"glyph\",\" <a href=\\\"https://nwilbert.github.io/pytest-given/dev/examples/paragraph-glossary.html#\",\"fragment\",\"\\\">\",\"html_title\",\"<\/a>\",\"summary\",\"<\/summary>\\n\\n<\/details>\"]},\"scenario\":[[\"\\u2705\",\"scenario=examples/paragraph-glossary/test_paragraph_glossary.py::test_lend_an_item\",\"A Member borrows an Item for a Loan\"],[\"\\u2705\",\"scenario=examples/paragraph-glossary/test_paragraph_glossary.py::test_renewal\",\"A Renewal moves the Due Date later\"],[\"\\u2705\",\"scenario=examples/paragraph-glossary/test_paragraph_glossary.py::test_fine_for_late_return\",\"A late return costs a Fine\"],[\"\\u2705\",\"scenario=examples/paragraph-glossary/test_paragraph_glossary.py::test_no_fine_for_timely_return\",\"A timely return costs no Fine\"]],\"tag\":{},\"story\":{},\"term\":{\"member\":[\"\\u2705\",\"view=glossary&term=member\",\"Member\",\" (4 \\u2705)\"],\"item\":[\"\\u2705\",\"view=glossary&term=item\",\"Item\",\" (4 \\u2705)\"],\"loan\":[\"\\u2705\",\"view=glossary&term=loan\",\"Loan\",\" (4 \\u2705)\"],\"lend\":[\"\\u2705\",\"view=glossary&term=lend\",\"lend\",\" (1 \\u2705)\"],\"due-date\":[\"\\u2705\",\"view=glossary&term=due-date\",\"Due Date\",\" (4 \\u2705)\"],\"fine\":[\"\\u2705\",\"view=glossary&term=fine\",\"Fine\",\" (2 \\u2705)\"],\"renewal\":[\"\\u2705\",\"view=glossary&term=renewal\",\"Renewal\",\" (1 \\u2705)\"]}}}");
 
 function parseHash() {
   return new URLSearchParams(window.location.hash.slice(1));
@@ -3001,6 +2957,9 @@ function scenarioFromParam(value) {
 const NO_TERMS = '!no-terms';
 const NO_TAGS = '!untagged';
 
+const TERM_KINDS = ['actor', 'object', 'activity', 'uncategorized'];
+const allKindsShown = () => Object.fromEntries(TERM_KINDS.map(kind => [kind, true]));
+
 
 
 
@@ -3048,7 +3007,7 @@ function reportApp() {
   const data = window.__REPORT_DATA__;
   const SUITE_SEP = data.suite_sep;
   const storyIds = data.story_ids || [];
-  const glossaryTerms = (data.glossary && data.glossary.terms) || [];
+  const glossaryTerms = data.glossary.terms;
 
 
   const scenarioSentences = data.scenario_sentences || {};
@@ -3066,7 +3025,11 @@ function reportApp() {
   const termsById = new Map(glossaryTerms.map((t) => [t.id, t]));
 
 
-  const knownSections = new Set(glossaryTerms.map(t => t.section_key).filter(Boolean));
+  const termRows = data.term_rows || [];
+  const termRowsByKey = new Map(termRows.map(row => [row.key, row]));
+
+
+  const knownSections = new Set(termRows.map(row => row.section).filter(Boolean));
   const sectioned = knownSections.size > 0;
   const termScenarios = data.term_scenarios || {};
 
@@ -3127,18 +3090,6 @@ function reportApp() {
   let visibleCache = null;
   let termCountCache = null;
 
-
-
-
-  const termRows = data.term_rows || glossaryTerms.map(t => ({
-    key: t.id,
-    kind: t.kind || 'uncategorized',
-    section: t.section_key,
-    defined: t.definition !== null && t.definition !== undefined,
-    search: [t.canonical, ...t.avoid].join('\n').toLowerCase(),
-  }));
-  const termRowsByKey = new Map(termRows.map(row => [row.key, row]));
-
   let copyMenu = null;
   let copyMenuTrigger = null;
   return {
@@ -3160,7 +3111,7 @@ function reportApp() {
     themeChoice: theme.choice,
     selectedStory: storyIds[0] || null,
     glossarySearch: '',
-    glossaryKindFilter: { actor: true, object: true, activity: true, uncategorized: true },
+    glossaryKindFilter: allKindsShown(),
     glossaryDefinitionFilter: 'all',
 
 
@@ -3309,8 +3260,7 @@ function reportApp() {
       if (this.glossaryGrouping === 'section') {
         return [...counts.section.keys()].some(key => this.sectionShown(key));
       }
-      return ['actor', 'object', 'activity', 'uncategorized']
-        .some(k => this.glossaryKindFilter[k] && counts.kind[k] > 0);
+      return TERM_KINDS.some(k => this.glossaryKindFilter[k] && counts.kind[k] > 0);
     },
     sectionShown(key) {
       return !this.sectionFilters.length || this.sectionFilters.includes(key);
@@ -3665,7 +3615,7 @@ function reportApp() {
     _resetTermFilters() {
       this.glossarySearch = '';
       this.glossaryDefinitionFilter = 'all';
-      this.glossaryKindFilter = { actor: true, object: true, activity: true, uncategorized: true };
+      this.glossaryKindFilter = allKindsShown();
       this.sectionFilters = [];
     },
     filterScenariosByTerm(id) {
@@ -3747,8 +3697,7 @@ function reportApp() {
       }
     },
     toggleAttachment(key) {
-      if (this.expandedAttachments[key]) delete this.expandedAttachments[key];
-      else this.expandedAttachments[key] = true;
+      this._toggle(this.expandedAttachments, key);
     },
     openImage(button) {
       const { src, alt } = button.querySelector('img');
@@ -3829,7 +3778,7 @@ function reportApp() {
       copyMenu.querySelector('[data-copy-citations]').hidden = !cited;
       copyMenu.querySelector('[data-copy-entry="citation"]').hidden = !cited;
       copyMenu.querySelector('[data-copy-entry="narrated"]').hidden = !cited || kind !== 'scenario';
-      copyMenu.querySelector('[data-copy-entry="defining"]').hidden = !cited || kind !== 'term' || !termsById.get(key)?.definition;
+      copyMenu.querySelector('[data-copy-entry="defining"]').hidden = !cited || kind !== 'term' || !termRowsByKey.get(key)?.defined;
       copyMenu.hidden = false;
       copyMenuTrigger = trigger;
       trigger.setAttribute('aria-expanded', 'true');
@@ -4013,13 +3962,13 @@ function reportApp() {
 
 
 
-      this.$watch('search', () => { if (!this._suppressHashWrite) this._writeHash('replace'); });
+      this.$watch('search', () => this._writeHash('replace'));
       ['tagFilters', 'termFilters', 'suiteFilter', 'sentenceFilter', 'shownStatuses', 'sectionFilters'].forEach(key => {
-        this.$watch(key, () => { if (!this._suppressHashWrite) this._writeHash('push'); });
+        this.$watch(key, () => this._writeHash('push'));
       });
       ['mainView', 'selectedStory'].forEach(key => {
         this.$watch(key, () => {
-          if (!this._suppressHashWrite) this._writeHash('push');
+          this._writeHash('push');
           this.fillStoryCards();
         });
       });
@@ -4243,8 +4192,7 @@ function reportApp() {
       this._readFacets(params, keep);
       keep('view', first('view'), v => v === deserializeView(params));
       keep('story', first('story'), s => storyIds.includes(s));
-      if (params.has('q')) this.search = params.get('q');
-      else this.search = '';
+      this.search = params.get('q') ?? '';
       this.mainView = deserializeView(params);
       this.selectedStory = deserializeStory(params);
 
@@ -4293,6 +4241,7 @@ function reportApp() {
       this.$nextTick(() => { this.staleLink = stale; });
     },
     _writeHash(mode = 'push') {
+      if (this._suppressHashWrite) return;
       serializeHash(this._hashParams(), mode);
     },
     _hashParams() {

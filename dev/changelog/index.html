@@ -1358,14 +1358,30 @@
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
 <p>All notable changes to this project are documented here. The format is based on <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>, and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
 <h2 id="unreleased"><a href="https://github.com/nwilbert/pytest-given/compare/v0.8.0...HEAD">Unreleased</a><a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A term's card on a delta report lists its avoided words, marking the ones only one side has.</li>
+</ul>
+<h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>pytest-given delta</code> lists a glossary term as changed when only its avoided words differ.</li>
+<li>A term's card on a delta report counts the unchanged scenarios that use the term beside its links to the listed ones, instead of all of them once per side.</li>
+<li>The HTML and delta reports are visually tidied: tags and links have nearly square corners, most labels that can't be clicked are plain text instead of a chip, and a delta marks a changed tag or scenario link by a coloured glyph alone.</li>
+</ul>
+<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
+<ul>
+<li>In a narrow window, the source link on an open Glossary card no longer covers the <em>Show N scenarios using this term</em> button.</li>
+<li>The Glossary search on a delta report also finds a term by its avoided words, as the HTML report's does.</li>
+<li>A scenario whose setup phase a <code>pytest_runtest_makereport</code> hook gives an outcome of its own is in the report, as skipped, instead of missing.</li>
+</ul>
 <h2 id="080-2026-12-26"><a href="https://github.com/nwilbert/pytest-given/compare/v0.7.2...v0.8.0">0.8.0</a> - 2026-12-26<a class="headerlink" href="#080-2026-12-26" title="Permanent link">&para;</a></h2>
 <p>The <a href="https://nwilbert.github.io/pytest-given/latest/deltas/0.8.0.html">self-report delta</a> lists the scenarios and glossary terms this release added, removed or changed.</p>
-<h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
+<h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>attach</code> takes an image, as <code>bytes</code>, an <code>io.BytesIO</code>, a <code>pathlib.Path</code> or an SVG with <code>content_type='image/svg+xml'</code>: the HTML report shows it and enlarges it on a click, the Markdown report links it, and a delta marks it changed when its bytes differ.</li>
 <li><code>--given-embed-attachments</code>, and <code>--embed-attachments</code> on <code>pytest-given report</code> and <code>pytest-given delta</code>, put every image into the HTML, for a page that travels as one file.</li>
 </ul>
-<h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
+<h3 id="changed_1">Changed<a class="headerlink" href="#changed_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>The HTML and delta reports show a chevron on an attachment's badge, pointing down while the attachment is open.</li>
 <li>The <code>pytest-given-authoring</code> and <code>pytest-given-reviewing</code> skills say when to attach an image, and ask for one that is the same on every run.</li>
@@ -1375,12 +1391,12 @@
 </ul>
 <h2 id="072-2026-12-12"><a href="https://github.com/nwilbert/pytest-given/compare/v0.7.1...v0.7.2">0.7.2</a> - 2026-12-12<a class="headerlink" href="#072-2026-12-12" title="Permanent link">&para;</a></h2>
 <p>The <a href="https://nwilbert.github.io/pytest-given/latest/deltas/0.7.2.html">self-report delta</a> lists the scenarios and glossary terms this release added, removed or changed.</p>
-<h3 id="changed_1">Changed<a class="headerlink" href="#changed_1" title="Permanent link">&para;</a></h3>
+<h3 id="changed_2">Changed<a class="headerlink" href="#changed_2" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Breaking.</strong> A test that raises <code>PytestGivenError</code> fails the run and no report is written, also when pytest counts the test as an expected failure or a rerun passes. The terminal summary lists each such test with its message: fix what the message names.</li>
 <li>The navigating, citing and delta skills are shorter, leaving out what the JSON Schema, a command's output or another skill says.</li>
 </ul>
-<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>pytest-given skills install</code> removes a symlink or junction among the bundled skills' directories as stale, instead of deleting or overwriting the files it points at.</li>
 <li><code>pytest-given delta</code> renders a report whose timestamp Python cannot read, as <code>pytest-given report</code> does, instead of stopping with a traceback.</li>
@@ -1390,7 +1406,7 @@
 </ul>
 <h2 id="071-2026-12-05"><a href="https://github.com/nwilbert/pytest-given/compare/v0.7.0...v0.7.1">0.7.1</a> - 2026-12-05<a class="headerlink" href="#071-2026-12-05" title="Permanent link">&para;</a></h2>
 <p>The <a href="https://nwilbert.github.io/pytest-given/latest/deltas/0.7.1.html">self-report delta</a> lists the scenarios and glossary terms this release added, removed or changed.</p>
-<h3 id="changed_2">Changed<a class="headerlink" href="#changed_2" title="Permanent link">&para;</a></h3>
+<h3 id="changed_3">Changed<a class="headerlink" href="#changed_3" title="Permanent link">&para;</a></h3>
 <ul>
 <li>The published report and delta JSON Schemas state the suite-segment and <code>report_url</code> rules the reader enforces, drop the default values beside required fields, and wrap a <code>$ref</code> with a description in <code>allOf</code>.</li>
 <li>Reading a JSON report, delta or session capture refuses a value of the wrong JSON type, such as a number written as a string, as the published schema does.</li>
@@ -1398,7 +1414,7 @@
 </ul>
 <h2 id="070-2026-11-29"><a href="https://github.com/nwilbert/pytest-given/compare/v0.6.0...v0.7.0">0.7.0</a> - 2026-11-29<a class="headerlink" href="#070-2026-11-29" title="Permanent link">&para;</a></h2>
 <p>The <a href="https://nwilbert.github.io/pytest-given/latest/deltas/0.7.0.html">self-report delta</a> lists the scenarios and glossary terms this release added, removed or changed.</p>
-<h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
+<h3 id="added_2">Added<a class="headerlink" href="#added_2" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>pytest-given delta BEFORE.json AFTER.json</code> writes a delta report — the added, removed and changed scenarios and glossary terms between two JSON reports — with a <code>given-renames.toml</code> rename log for renamed tests and terms.</li>
 <li>The <code>pytest-given-delta</code> agent skill: building a delta between two commits or for a pull request, reading it, and recording renames in <code>given-renames.toml</code>.</li>
@@ -1406,7 +1422,7 @@
 <li>JSON Schemas for the report and the delta are published on the documentation site, and every written report and delta names its schema under a top-level <code>$schema</code> key.</li>
 <li>A parameter table shows a skipped or expected-to-fail case's reason beside its status, in both the HTML and the Markdown report.</li>
 </ul>
-<h3 id="changed_3">Changed<a class="headerlink" href="#changed_3" title="Permanent link">&para;</a></h3>
+<h3 id="changed_4">Changed<a class="headerlink" href="#changed_4" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Breaking.</strong> <code>pytest-given report</code> and <code>pytest-given citations</code> refuse a JSON report of another schema version, which includes every report written by 0.6.0 or earlier, and name the path and reason of each problem in a malformed one. Regenerate the report under the current pytest-given.</li>
 <li><strong>Breaking.</strong> A grouped parametrized scenario's narration lint findings name its test without a case, so a <code>given_lint_ignore</code> entry for it with a bracket, such as <code>tests/test_x.py::test_y[*]</code>, now fails the run as a <code>stale-ignore</code>. Drop the bracket: <code>tests/test_x.py::test_y</code>.</li>
@@ -1424,7 +1440,7 @@
 <li>pytest-given's development status is now Beta.</li>
 <li>pytest-given now depends on Pydantic 2.12 or later.</li>
 </ul>
-<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_2">Fixed<a class="headerlink" href="#fixed_2" title="Permanent link">&para;</a></h3>
 <ul>
 <li>A <code>str</code> or <code>int</code> enum parametrize value shows in the parameter table and a re-rendered report as the narration renders it, not as its plain value.</li>
 <li>A test session writing a report no longer crashes on a git remote URL that the system's locale encoding can't decode.</li>
@@ -1433,7 +1449,7 @@
 </ul>
 <h2 id="060-2026-11-21"><a href="https://github.com/nwilbert/pytest-given/compare/v0.5.2...v0.6.0">0.6.0</a> - 2026-11-21<a class="headerlink" href="#060-2026-11-21" title="Permanent link">&para;</a></h2>
 <p>The <a href="https://nwilbert.github.io/pytest-given/latest/deltas/0.6.0.html">self-report delta</a> lists the scenarios and glossary terms this release added, removed or changed.</p>
-<h3 id="added_2">Added<a class="headerlink" href="#added_2" title="Permanent link">&para;</a></h3>
+<h3 id="added_3">Added<a class="headerlink" href="#added_3" title="Permanent link">&para;</a></h3>
 <ul>
 <li>A format spec <code>{flag:true phrase|false phrase}</code> words a Boolean in a step while the parameter table keeps the Boolean.</li>
 <li>Glossary sections: <code>Glossary.section(name)</code> and a Markdown glossary's headings group terms, and the Glossary tab groups and filters by them.</li>
@@ -1444,7 +1460,7 @@
 <li><code>pytest-given report --glossary-only</code> renders an HTML report with only the Glossary tab.</li>
 <li>A pytest-xdist run (<code>-n</code>) writes reports and runs the narration lint, choosing <code>--dist loadfile</code> when no <code>--dist</code> is given; any other <code>--dist</code> still stops with a usage error.</li>
 </ul>
-<h3 id="changed_4">Changed<a class="headerlink" href="#changed_4" title="Permanent link">&para;</a></h3>
+<h3 id="changed_5">Changed<a class="headerlink" href="#changed_5" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Breaking.</strong> A format spec with one <code>|</code> and text on both sides now only accepts a <code>bool</code>, so <code>{when:%H|%M}</code> on a <code>datetime</code> raises <code>PytestGivenError</code>. Assign the text to a local variable and interpolate that instead.</li>
 <li><strong>Breaking.</strong> <code>FileGlossary</code> is renamed <code>TableGlossary</code>, and a term repeated under two headings of a Markdown glossary now raises, identical rows included. Rename the import and the constructor call, and keep one row of a repeated term.</li>
@@ -1455,7 +1471,7 @@
 <li>The HTML report leaves out the Scenarios tab when the report has no scenarios, and opens on its first remaining view.</li>
 <li><strong>Breaking.</strong> pytest-given finds a glossary wherever the suite's modules construct it, not only through a story or a <code>conftest.py</code>, and raises <code>PytestGivenError</code> when they construct two. Construct the glossary once and import it wherever it is used.</li>
 </ul>
-<h3 id="fixed_2">Fixed<a class="headerlink" href="#fixed_2" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_3">Fixed<a class="headerlink" href="#fixed_3" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Following a term ref to the HTML report's Glossary tab scrolls to the term, clearing the tab's search and filters when they hide it.</li>
 <li>A report link whose <code>#status=</code> names only statuses the report doesn't know now shows every scenario instead of none.</li>
@@ -1463,25 +1479,25 @@
 <li>A narrated citation of a scenario with no steps now has an empty body instead of blank lines, which <code>citations update</code> rewrites.</li>
 </ul>
 <h2 id="052-2026-11-07"><a href="https://github.com/nwilbert/pytest-given/compare/v0.5.1...v0.5.2">0.5.2</a> - 2026-11-07<a class="headerlink" href="#052-2026-11-07" title="Permanent link">&para;</a></h2>
-<h3 id="changed_5">Changed<a class="headerlink" href="#changed_5" title="Permanent link">&para;</a></h3>
+<h3 id="changed_6">Changed<a class="headerlink" href="#changed_6" title="Permanent link">&para;</a></h3>
 <ul>
 <li>The HTML report is visually tidied: scrolled content now stops short of the tab rule, a step's attachments no longer crowd the step below, and a scenario's source link shares its last step's line when there is room.</li>
 <li>An HTML report's parameter table keeps the whitespace in its values, and shows a column narrated with <code>!r</code> or <code>!a</code> in a monospace font, in its cells and when a hovered row fills in its steps.</li>
 <li>The bundled <code>pytest-given-authoring</code> and <code>pytest-given-reviewing</code> skills hold glossary terms and definitions to concepts instead of implementation details.</li>
 <li>The bundled <code>pytest-given-authoring</code> and <code>pytest-given-reviewing</code> skills move a trivial control row out of a parameter table when it complicates the narration.</li>
 </ul>
-<h3 id="fixed_3">Fixed<a class="headerlink" href="#fixed_3" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_4">Fixed<a class="headerlink" href="#fixed_4" title="Permanent link">&para;</a></h3>
 <ul>
 <li>A parameter table no longer shows an id column for a long value that pytest 9.2's <code>parametrize_long_str_id_strategy = sha256</code> names by its digest.</li>
 <li>An HTML report Glossary entry now says when no scenario uses its term, so one without stories or forms no longer opens to an empty panel.</li>
 </ul>
 <h2 id="051-2026-10-24"><a href="https://github.com/nwilbert/pytest-given/compare/v0.5.0...v0.5.1">0.5.1</a> - 2026-10-24<a class="headerlink" href="#051-2026-10-24" title="Permanent link">&para;</a></h2>
-<h3 id="added_3">Added<a class="headerlink" href="#added_3" title="Permanent link">&para;</a></h3>
+<h3 id="added_4">Added<a class="headerlink" href="#added_4" title="Permanent link">&para;</a></h3>
 <ul>
 <li>The documentation site has new <a href="https://nwilbert.github.io/pytest-given/0.5/bdd/">BDD</a>, <a href="https://nwilbert.github.io/pytest-given/0.5/html-report/">HTML report</a> and <a href="https://nwilbert.github.io/pytest-given/0.5/markdown-report/">Markdown report</a> pages.</li>
 <li><code>pytest-given citations check</code> / <code>update</code> and <code>pytest-given report</code> read <code>given-report/report-data.json</code>, where a bare <code>--given-json</code> writes it, when no JSON report is passed.</li>
 </ul>
-<h3 id="changed_6">Changed<a class="headerlink" href="#changed_6" title="Permanent link">&para;</a></h3>
+<h3 id="changed_7">Changed<a class="headerlink" href="#changed_7" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Breaking.</strong> A pytest-xdist run (<code>-n</code>) that writes a report or runs the narration lint now stops with a usage error instead of writing an empty or partial report: run it without <code>-n</code>, or pass <code>--no-given-lint</code> to a <code>-n</code> run in a project that sets <code>given_lint = true</code>.</li>
 <li><strong>Breaking.</strong> Brackets after the <code>::</code> in a <code>given_lint_ignore</code> entry now match a parametrize case literally instead of acting as a glob character class: replace a hand-escaped <code>[[]</code> with a plain <code>[</code>.</li>
@@ -1490,7 +1506,7 @@
 <li>The bundled <code>pytest-given-reviewing</code> skill flags an assertion that would still pass with its claim false and a parameter-table column of Python reprs, accepts a contrast row under a conditional claim, and asks for a scenario per new rule.</li>
 <li>The bundled skills are tightened, <code>pytest-given-navigating</code> warns that a saved report may cover only a selection and points to where an area has no scenario, and <code>pytest-given-citing</code> leaves a claim no test can show uncited.</li>
 </ul>
-<h3 id="fixed_4">Fixed<a class="headerlink" href="#fixed_4" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_5">Fixed<a class="headerlink" href="#fixed_5" title="Permanent link">&para;</a></h3>
 <ul>
 <li>A run that executes no test — <code>--collect-only</code>, <code>--setup-only</code>, <code>--setup-plan</code>, or a selection that matches nothing — no longer overwrites the previous report.</li>
 <li>An interrupted report write no longer leaves a half-written sink: each file is written to a temporary and moved into place once all of them are written.</li>
@@ -1507,7 +1523,7 @@
 <li><code>pytest-given skills install</code> now removes directories no bundled file lives in, and <code>--check</code> reports them as drift.</li>
 </ul>
 <h2 id="050-2026-10-18"><a href="https://github.com/nwilbert/pytest-given/compare/v0.4.1...v0.5.0">0.5.0</a> - 2026-10-18<a class="headerlink" href="#050-2026-10-18" title="Permanent link">&para;</a></h2>
-<h3 id="added_4">Added<a class="headerlink" href="#added_4" title="Permanent link">&para;</a></h3>
+<h3 id="added_5">Added<a class="headerlink" href="#added_5" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Markdown documents, such as design specs, can <a href="https://nwilbert.github.io/pytest-given/0.5/guide/citations/">cite</a> scenarios, tags and stories as links into the published HTML report: <code>--given-report-url</code> or the <code>given_report_url</code> setting sets the report's URL and gives it buttons that copy a citation, <code>pytest-given citations check</code> and <code>pytest-given citations update</code> keep a document's citations in line with a JSON report, a scenario's narration in a <code>&lt;details markdown="1"&gt;</code> block included, <code>citations check --list</code> prints every report link with its findings, narrowed by <code>--covering</code> to the links that <a href="https://nwilbert.github.io/pytest-given/0.5/guide/citations/#finding-the-citations-of-a-scenario">cite a scenario</a>, and the bundled <code>pytest-given-citing</code> skill writes citations and repairs the ones <code>citations update</code> cannot.</li>
 <li>When a link into the HTML report points at a scenario, tag or other filter the report no longer has, the report warns that the link is out of date, names what is missing, and ignores it.</li>
@@ -1521,7 +1537,7 @@
 <li>A <a href="https://nwilbert.github.io/pytest-given/0.5/guide/parametrized/#grouping">parameter table</a> starts with a <code>case ID</code> column when any case ID is custom, and each case in the JSON report's <code>parameters.cases[]</code> carries its node ID as <code>id</code> and a <code>custom_id</code> flag.</li>
 <li>A Tags sidebar row in the HTML report has a copy button for the tag's link and citation.</li>
 </ul>
-<h3 id="changed_7">Changed<a class="headerlink" href="#changed_7" title="Permanent link">&para;</a></h3>
+<h3 id="changed_8">Changed<a class="headerlink" href="#changed_8" title="Permanent link">&para;</a></h3>
 <ul>
 <li>The Markdown report indents nested steps and attachments by four spaces.</li>
 <li><strong>Breaking.</strong> <code>@scenario</code>'s first parameter is now <code>title</code>: replace <code>@scenario(name=...)</code> with <code>@scenario(title=...)</code>; a positional title is unaffected.</li>
@@ -1539,31 +1555,31 @@
 <li>pytest-given now depends on markdown-it-py.</li>
 <li><code>FileGlossary</code> reads the tables a GFM renderer shows, so it reads a table in a blockquote or list, skips one in an indented code or HTML block, and reads a cell missing from a row as empty instead of raising.</li>
 </ul>
-<h3 id="fixed_5">Fixed<a class="headerlink" href="#fixed_5" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_6">Fixed<a class="headerlink" href="#fixed_6" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Notes below a parameter table in the Markdown report that would share a key add their row number.</li>
 <li>The narration lint checks a test file with an encoding declaration, such as <code># -*- coding: latin-1 -*-</code>, instead of skipping it.</li>
 </ul>
 <h2 id="041-2026-10-04"><a href="https://github.com/nwilbert/pytest-given/compare/v0.4.0...v0.4.1">0.4.1</a> - 2026-10-04<a class="headerlink" href="#041-2026-10-04" title="Permanent link">&para;</a></h2>
-<h3 id="fixed_6">Fixed<a class="headerlink" href="#fixed_6" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_7">Fixed<a class="headerlink" href="#fixed_7" title="Permanent link">&para;</a></h3>
 <ul>
 <li>The HTML report's phase hover outline in a parameter table now follows an attachment payload opened or closed under the pointer.</li>
 </ul>
 <h2 id="040-2026-10-04"><a href="https://github.com/nwilbert/pytest-given/compare/v0.3.0...v0.4.0">0.4.0</a> - 2026-10-04<a class="headerlink" href="#040-2026-10-04" title="Permanent link">&para;</a></h2>
-<h3 id="added_5">Added<a class="headerlink" href="#added_5" title="Permanent link">&para;</a></h3>
+<h3 id="added_6">Added<a class="headerlink" href="#added_6" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Python 3.15 is supported.</li>
 <li>Hovering a phase in the HTML report's narration, or a column of its parameter table, highlights that phase in both.</li>
 <li>Scenarios that fail as expected (<code>xfail</code>) get their own <code>xfailed</code> status, with their reason, steps and error, in every report format.</li>
 </ul>
-<h3 id="changed_8">Changed<a class="headerlink" href="#changed_8" title="Permanent link">&para;</a></h3>
+<h3 id="changed_9">Changed<a class="headerlink" href="#changed_9" title="Permanent link">&para;</a></h3>
 <ul>
 <li>The parameter table orders its columns the way the narration first shows them, and shows its status column only when the cases differ in status.</li>
 <li>The HTML report's Stories view shows each scenario as a full card that expands in place, and a tag clicked there opens the Scenarios view filtered by it.</li>
 <li>The HTML report is visually tidied: term refs, the Glossary view, story coverage, narration spacing, hover states and the header row are restyled, and a parametrized scenario is marked by a second status bar.</li>
 <li>The bundled <code>pytest-given-authoring</code> skill asks for one scenario per rule and covers parametrized scenarios as decision tables, and the <code>pytest-given-reviewing</code> skill catches more ways scenarios, glossary rows, pins, tags and parameter tables can disagree.</li>
 </ul>
-<h3 id="fixed_7">Fixed<a class="headerlink" href="#fixed_7" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_8">Fixed<a class="headerlink" href="#fixed_8" title="Permanent link">&para;</a></h3>
 <ul>
 <li>A <code>@given</code> fixture parametrized with an unhashable value, such as a list, no longer errors every test that requests it.</li>
 <li>Editor source links build <code>{path}</code> from pytest's rootdir instead of the working directory, so they no longer point at a doubled path when pytest runs from a subdirectory.</li>
@@ -1585,7 +1601,7 @@
 <li>A parametrized scenario shows a skip reason only when every case was skipped, no longer its first case's reason beside cases that ran.</li>
 </ul>
 <h2 id="030-2026-09-27"><a href="https://github.com/nwilbert/pytest-given/compare/v0.2.0...v0.3.0">0.3.0</a> - 2026-09-27<a class="headerlink" href="#030-2026-09-27" title="Permanent link">&para;</a></h2>
-<h3 id="added_6">Added<a class="headerlink" href="#added_6" title="Permanent link">&para;</a></h3>
+<h3 id="added_7">Added<a class="headerlink" href="#added_7" title="Permanent link">&para;</a></h3>
 <ul>
 <li>A documentation site at <a href="https://nwilbert.github.io/pytest-given/">https://nwilbert.github.io/pytest-given/</a> has a user guide, configuration and CLI reference, and the example reports. The bundled skills link to it, and the CLI help names the page on source-link templates.</li>
 <li>The HTML report has a dark theme, with a Light / Dark / System control in its header that each browser remembers.</li>
@@ -1595,7 +1611,7 @@
 <li>One scenario can document a flow that spans several stories: <code>@scenario(stories=[a, b])</code> lists it under each story in the Stories tab, and the Scenarios view's sentence filter names the story when a report has several.</li>
 <li>A sentence can be named (<code>sentence(..., name='checkout')</code>), so a pin can refer to it by name and survives reordering the story. The Stories timeline shows the name beside the sentence's coverage.</li>
 </ul>
-<h3 id="changed_9">Changed<a class="headerlink" href="#changed_9" title="Permanent link">&para;</a></h3>
+<h3 id="changed_10">Changed<a class="headerlink" href="#changed_10" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Breaking.</strong> Story vocabulary follows Domain Storytelling: a story is made of <em>sentences</em>, and <em>activity</em> is the verb kind. <code>activity()</code> is now <code>sentence()</code>, <code>path()</code> is now <code>clause()</code>, and <code>Glossary.verb()</code> is now <code>Glossary.activity()</code>. A file glossary's kind column says <code>activity</code> instead of <code>verb</code>, the report's <code>#activity-filter=</code> link parameter is now <code>#sentence-filter=</code>, and the HTML report says <em>Sentence</em> and <em>Activities</em> where it said <em>Activity</em> and <em>Verbs</em>.</li>
 <li><strong>Breaking.</strong> <code>@scenario(story=)</code> is now <code>stories=</code>.</li>
@@ -1611,7 +1627,7 @@
 <li>The reviewing skill can list each scenario's narration beside its test's source for side-by-side review, and checks that a scenario demonstrates every rule the project's changelog announces. Both skills flag <code>match=</code> pins that use alternation, and a <code>when</code> that narrates setup while its body acts.</li>
 <li>The authoring, reviewing and navigating skills cover sentence handles, <code>pins=</code> and <code>stories=</code>. The reviewing skill also checks that the test body exercises each sentence its scenario pins.</li>
 </ul>
-<h3 id="fixed_8">Fixed<a class="headerlink" href="#fixed_8" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_9">Fixed<a class="headerlink" href="#fixed_9" title="Permanent link">&para;</a></h3>
 <ul>
 <li>When rendering a report fails unexpectedly, the previous run's report is still discarded instead of staying on disk looking current.</li>
 <li>A <code>#scenario=</code> deep link now opens the right scenario when two node ids differ only in a character the slug folds, and no longer breaks the URL.</li>
@@ -1629,7 +1645,7 @@
 <li>A pin on a <code>@given</code> fixture scoped wider than <code>function</code> now counts in every scenario the fixture reaches, even when a test without <code>@scenario</code> set it up first. The run used to fail with a bare <code>AssertionError</code>.</li>
 </ul>
 <h2 id="020-2026-09-04"><a href="https://github.com/nwilbert/pytest-given/compare/v0.1.0...v0.2.0">0.2.0</a> - 2026-09-04<a class="headerlink" href="#020-2026-09-04" title="Permanent link">&para;</a></h2>
-<h3 id="added_7">Added<a class="headerlink" href="#added_7" title="Permanent link">&para;</a></h3>
+<h3 id="added_8">Added<a class="headerlink" href="#added_8" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>pytest_given.PytestGivenWarning</code> is a top-level export, and a step or
   <code>attach()</code> recorded in a test without <code>@scenario</code> now warns with it instead of
@@ -1649,7 +1665,7 @@
 <li>A selected activity in the Stories view offers <strong>Open in Scenarios</strong>, filtering
   the Scenarios view down to the scenarios covering it.</li>
 </ul>
-<h3 id="changed_10">Changed<a class="headerlink" href="#changed_10" title="Permanent link">&para;</a></h3>
+<h3 id="changed_11">Changed<a class="headerlink" href="#changed_11" title="Permanent link">&para;</a></h3>
 <h4 id="cli">CLI<a class="headerlink" href="#cli" title="Permanent link">&para;</a></h4>
 <ul>
 <li><strong>Breaking.</strong> <code>--given-lint</code> is a plain boolean flag: write <code>--given-lint</code> and
@@ -1756,7 +1772,7 @@
   <code>given_lint_rules</code> or <code>given_lint_ignore</code> entry naming it, which would
   otherwise fail config parsing.</li>
 </ul>
-<h3 id="fixed_9">Fixed<a class="headerlink" href="#fixed_9" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_10">Fixed<a class="headerlink" href="#fixed_10" title="Permanent link">&para;</a></h3>
 <h4 id="authoring-api_1">Authoring API<a class="headerlink" href="#authoring-api_1" title="Permanent link">&para;</a></h4>
 <ul>
 <li>
@@ -1907,7 +1923,7 @@
 </ul>
 <h2 id="010-2026-08-08"><a href="https://github.com/nwilbert/pytest-given/releases/tag/v0.1.0">0.1.0</a> - 2026-08-08<a class="headerlink" href="#010-2026-08-08" title="Permanent link">&para;</a></h2>
 <p>First public release.</p>
-<h3 id="added_8">Added<a class="headerlink" href="#added_8" title="Permanent link">&para;</a></h3>
+<h3 id="added_9">Added<a class="headerlink" href="#added_9" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>@scenario</code> decorator plus <code>given</code> / <code>when</code> / <code>then</code> step blocks, usable as
   both context managers and decorators, including on fixtures.</li>
