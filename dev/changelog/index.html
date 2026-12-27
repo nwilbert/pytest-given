@@ -1364,6 +1364,7 @@
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
+<li><strong>Breaking.</strong> A term looked up by name reads as the lookup spells it (<code>g['guest']</code> reads <em>guest</em>): to keep the glossary's spelling in the report, write the name as the glossary does.</li>
 <li><code>pytest-given delta</code> lists a glossary term as changed when only its avoided words differ.</li>
 <li>A term's card on a delta report counts the unchanged scenarios that use the term beside its links to the listed ones, instead of all of them once per side.</li>
 <li>The HTML and delta reports are visually tidied: tags and links have nearly square corners, most labels that can't be clicked are plain text instead of a chip, and a delta marks a changed tag or scenario link by a coloured glyph alone.</li>
@@ -1373,6 +1374,7 @@
 <li>In a narrow window, the source link on an open Glossary card no longer covers the <em>Show N scenarios using this term</em> button.</li>
 <li>The Glossary search on a delta report also finds a term by its avoided words, as the HTML report's does.</li>
 <li>A scenario whose setup phase a <code>pytest_runtest_makereport</code> hook gives an outcome of its own is in the report, as skipped, instead of missing.</li>
+<li>A delta report no longer lists a scenario as changed because a renamed term reads there with a capital first letter or in another spelling of its name.</li>
 </ul>
 <h2 id="080-2026-12-26"><a href="https://github.com/nwilbert/pytest-given/compare/v0.7.2...v0.8.0">0.8.0</a> - 2026-12-26<a class="headerlink" href="#080-2026-12-26" title="Permanent link">&para;</a></h2>
 <p>The <a href="https://nwilbert.github.io/pytest-given/latest/deltas/0.8.0.html">self-report delta</a> lists the scenarios and glossary terms this release added, removed or changed.</p>

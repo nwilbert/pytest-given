@@ -1324,7 +1324,7 @@
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">book</span> <span class="o">=</span> <span class="n">g</span><span class="p">(</span><span class="s1">'book'</span><span class="p">,</span> <span class="n">definition</span><span class="o">=</span><span class="s1">'Reserve a **room** for a stay.'</span><span class="p">)</span>
 </code></pre></div>
 <p>A definition can use <a href="../step-text/#formatting">bold, italic, code and line breaks</a>. Bold marks a reference to another term: in the report, <code>**room**</code> shows the Room term's definition on hover and opens its entry in the Glossary tab when clicked. A bold word matches a term's name or its <a href="#term-refs">S-form</a> in any case, so <code>**Rooms**</code> works too. Use italics for emphasis, because the lint flags a bold word that names no term (<a href="../../configuration/narration-lint/"><code>unresolved-definition-ref</code></a>).</p>
-<p>Each call returns a <strong>handle</strong>. Declaring a term again with the same arguments returns its handle. A different kind, definition, section or avoided words raises an error. To only look up a term, use <code>g['Guest']</code>, which raises an error if the term doesn't exist.</p>
+<p>Each call returns a <strong>handle</strong>. Declaring a term again with the same arguments returns its handle. A different kind, definition, section or avoided words raises an error. To only look up a term, use <a href="#looking-up-a-term"><code>g['Guest']</code></a>, which raises an error if the term doesn't exist.</p>
 <p>Every declared term appears in the report, whether a test uses it or not.</p>
 <h2 id="term-refs">Term refs<a class="headerlink" href="#term-refs" title="Permanent link">&para;</a></h2>
 <p>A <strong>term ref</strong> is a glossary term used in a step or a scenario title. To create one, put a handle into a <a href="../step-text/">t-string</a>, like <code>t'a {guest} {book.s} a {room}'</code>. The report shows each term ref as a highlighted word with the term's definition on hover.</p>
@@ -1336,10 +1336,39 @@
 <li><strong><code>guest('Alice')</code></strong> shows any other text: an irregular form (<code>person('people')</code>), another verb form (<code>search('searches for')</code>), or a specific instance (<code>guest('Alice')</code>). Don't write <code>guest('Guest')</code>, <code>guest('guest')</code> or <code>room('rooms')</code>; use <code>{guest}</code>, <code>{guest.l}</code> or <code>{room.l.s}</code> instead. The Glossary tab lists every called form of a term under <em>Other forms</em>, whether it names an instance or is another form of the word.</li>
 </ul>
 <p><code>.l</code> and <code>.s</code> chain and also apply to the called form: <code>{room.l.s}</code> reads <em>rooms</em>, <code>{room('suite').s}</code> reads <em>suites</em>. All forms work on every handle, including handles you look up by name.</p>
+<h3 id="looking-up-a-term">Looking up a term<a class="headerlink" href="#looking-up-a-term" title="Permanent link">&para;</a></h3>
+<p><code>g['Guest']</code> looks a term up by name, in any case, and reads the way you spell it. This saves you the <code>.l</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Lookup</th>
+<th>Reads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>g['Cancellation policy']</code></td>
+<td><em>Cancellation policy</em></td>
+</tr>
+<tr>
+<td><code>g['cancellation policy']</code></td>
+<td><em>cancellation policy</em></td>
+</tr>
+<tr>
+<td><code>g['cancellation policy'].s</code></td>
+<td><em>cancellation policies</em></td>
+</tr>
+<tr>
+<td><code>g['cancellation-policy']</code></td>
+<td><em>cancellation-policy</em></td>
+</tr>
+</tbody>
+</table>
+<p>Every spelling names the same term, so the definition, the Glossary tab and story coverage don't depend on it. Write an acronym in capitals yourself, as in <code>g['LLM call']</code>. A name that differs from the glossary's by more than case, spaces and hyphens, such as <code>g['when then']</code> for the term <code>when_then</code>, reads as the glossary spells it.</p>
 <h2 id="markdown-glossary">Markdown glossary<a class="headerlink" href="#markdown-glossary" title="Permanent link">&para;</a></h2>
 <p>Instead of declaring terms in Python, you can keep your glossary in a Markdown file. People and AI agents can read and edit it without touching code, and your project may already have a <code>GLOSSARY.md</code>. pytest-given reads two formats: terms in tables with <code>TableGlossary</code>, and term paragraphs with <code>ParagraphGlossary</code>. Loading a file with the wrong class raises an error that names the other one.</p>
-<p>Look up a term by name with <code>g['Guest']</code> (case-insensitive). The result is a handle like any other:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">with</span> <span class="n">when</span><span class="p">(</span><span class="sa">t</span><span class="s1">'</span><span class="si">{</span><span class="n">g</span><span class="p">[</span><span class="s2">"Guest"</span><span class="p">]</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">g</span><span class="p">[</span><span class="s2">"book"</span><span class="p">]</span><span class="o">.</span><span class="n">s</span><span class="si">}</span><span class="s1"> a </span><span class="si">{</span><span class="n">g</span><span class="p">[</span><span class="s2">"Room"</span><span class="p">]</span><span class="si">}</span><span class="s1">'</span><span class="p">):</span>
+<p><a href="#looking-up-a-term">Look up a term</a> by name. The result is a handle like any other:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">with</span> <span class="n">when</span><span class="p">(</span><span class="sa">t</span><span class="s1">'the </span><span class="si">{</span><span class="n">g</span><span class="p">[</span><span class="s2">"guest"</span><span class="p">]</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">g</span><span class="p">[</span><span class="s2">"book"</span><span class="p">]</span><span class="o">.</span><span class="n">s</span><span class="si">}</span><span class="s1"> a </span><span class="si">{</span><span class="n">g</span><span class="p">[</span><span class="s2">"room"</span><span class="p">]</span><span class="si">}</span><span class="s1">'</span><span class="p">):</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="o">...</span>
 </code></pre></div>
 <p>A Markdown glossary is a <strong>closed vocabulary</strong>: you add new terms only in the file. Both <code>g['foo']</code> and <code>g('foo')</code> only look up a term, and raise an error if it doesn't exist.</p>
