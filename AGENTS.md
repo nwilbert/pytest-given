@@ -91,7 +91,7 @@ The public API, including the step-text authoring forms (t-string vs `Template` 
 
 ## Handling report output
 
-Outputs are opt-in; a bare `uv run pytest` writes nothing. The workflow for reading a run's narration (`--given-md`), querying the JSON report with `jq` by tag/term/status, re-rendering a saved run, and the bare-flag-order trap lives in the [navigating skill](src/pytest_given/.agents/skills/pytest-given-navigating/SKILL.md).
+Outputs are opt-in; a bare `uv run pytest` writes nothing. The workflow for reading a run's narration (`--given-report -`), querying the JSON report with `jq` by tag/term/status, and re-rendering a saved run lives in the [navigating skill](src/pytest_given/.agents/skills/pytest-given-navigating/SKILL.md).
 
 ## Report testing
 

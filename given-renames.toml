@@ -74,3 +74,11 @@ new = "tests/unit/capture/test_glossary.py::test_term_declares_uncategorized_ter
 [[scenario]]
 old = "tests/unit/capture/test_file_glossary.py::test_file_glossary_call_unknown_name_raises"
 new = "tests/unit/capture/test_file_glossary.py::test_a_markdown_glossary_declares_no_term_in_code"
+
+[[scenario]]
+old = "tests/integration/test_plugin.py::test_given_md_prints_fenced_block"
+new = "tests/integration/test_plugin.py::test_a_dash_prints_a_fenced_block"
+
+[[scenario]]
+old = "tests/integration/test_plugin.py::test_given_html_alone_writes_no_json"
+new = "tests/integration/test_plugin.py::test_an_html_path_alone_writes_no_json"

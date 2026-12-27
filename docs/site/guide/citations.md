@@ -72,7 +72,7 @@ Citations link to the HTML report you publish, but the `pytest-given citations` 
 2. **Run** the scenarios, writing both reports under `given-report/`:
 
     ```bash
-    pytest --given-json --given-html
+    pytest --given-report given-report/report.json --given-report given-report/report.html
     ```
 
 3. **Publish** `given-report/report.html` at that URL. How depends on your hosting; with a docs site served from `https://docs.example.org/`, copy it in before the site build:
@@ -91,7 +91,7 @@ Citations link to the HTML report you publish, but the `pytest-given citations` 
     pytest-given citations update docs/ README.md
     ```
 
-    It reads the JSON report at `given-report/report.json`, where a bare `--given-json` writes it. Pass `--report PATH` for one written elsewhere.
+    It reads the JSON report at `given-report/report.json`. Pass `--report PATH` for one written elsewhere.
 
 6. **Check** in CI that the documents match the report:
 
@@ -230,7 +230,7 @@ The bundled [`pytest-given-citing` skill](../ai-agents.md#agent-skills) walks an
 `pytest-given citations check` writes nothing and exits 1 on any citation finding, including what `pytest-given citations update` would rewrite. A CI job runs:
 
 ```bash
-pytest --given-json --given-html
+pytest --given-report given-report/report.json --given-report given-report/report.html
 pytest-given citations check docs/ README.md
 # then publish given-report/report.html, with its images, at given_report_url
 ```

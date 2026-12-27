@@ -2,7 +2,7 @@
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json",
   "metadata": {
     "project": "pytest-given",
-    "timestamp": "2026-12-27T18:12:43.704726+00:00",
+    "timestamp": "2026-12-27T18:15:24.387874+00:00",
     "tools": [
       {
         "role": "language",
@@ -20,7 +20,7 @@
         "version": "0.8.0"
       }
     ],
-    "commit_sha": "8d31f6c50951ac55ae35806d2d0584fcf41ab247",
+    "commit_sha": "3c2f0d0595de786664f09710b580d2c42aeaf0bc",
     "title": "pytest-given Self-Report",
     "report_url": "https://nwilbert.github.io/pytest-given/dev/examples/self-report.html",
     "kind": "report",
@@ -55,7 +55,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 72,
+      "duration_ms": 69,
       "steps": [
         {
           "phase": "given",
@@ -151,7 +151,7 @@
         "diagnostics"
       ],
       "status": "passed",
-      "duration_ms": 11,
+      "duration_ms": 7,
       "steps": [
         {
           "phase": "given",
@@ -540,7 +540,7 @@
       "slug": "cli/cli_glossary_only_renders_just_the_glossary",
       "tags": [],
       "status": "passed",
-      "duration_ms": 62,
+      "duration_ms": 59,
       "steps": [
         {
           "phase": "given",
@@ -784,7 +784,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 67,
+      "duration_ms": 56,
       "steps": [
         {
           "phase": "given",
@@ -970,7 +970,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 17,
+      "duration_ms": 13,
       "steps": [
         {
           "phase": "given",
@@ -1277,7 +1277,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 4,
+      "duration_ms": 2,
       "steps": [
         {
           "phase": "given",
@@ -1379,7 +1379,7 @@
     {
       "id": "tests/integration/test_cli_citations.py::test_citations_without_report_reads_the_default_json_report",
       "narration": {
-        "text": "Without `--report`, `citations` reads the JSON report a bare `--given-json` writes",
+        "text": "Without `--report`, `citations` reads the JSON report at `given-report/report.json`",
         "parts": [
           {
             "value": "Without `--report`, `citations` reads the JSON "
@@ -1389,7 +1389,7 @@
             "display": "report"
           },
           {
-            "value": " a bare `--given-json` writes"
+            "value": " at `given-report/report.json`"
           }
         ]
       },
@@ -1402,12 +1402,12 @@
       "slug": "cli_citations/citations_without_report_reads_the_default_json_report",
       "tags": [],
       "status": "passed",
-      "duration_ms": 4,
+      "duration_ms": 3,
       "steps": [
         {
           "phase": "given",
           "narration": {
-            "text": "a JSON report at `given-report/report.json`",
+            "text": "a JSON report at that path",
             "parts": [
               {
                 "value": "a JSON "
@@ -1417,7 +1417,7 @@
                 "display": "report"
               },
               {
-                "value": " at `given-report/report.json`"
+                "value": " at that path"
               }
             ]
           },
@@ -1534,7 +1534,7 @@
         "spec/citations-list"
       ],
       "status": "passed",
-      "duration_ms": 2,
+      "duration_ms": 3,
       "steps": [
         {
           "phase": "given",
@@ -1835,7 +1835,7 @@
         "spec/report-schema-validation"
       ],
       "status": "passed",
-      "duration_ms": 3,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -2145,7 +2145,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 80,
+      "duration_ms": 77,
       "steps": [
         {
           "phase": "given",
@@ -2239,7 +2239,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 154,
+      "duration_ms": 155,
       "steps": [
         {
           "phase": "given",
@@ -2358,7 +2358,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 77,
+      "duration_ms": 76,
       "steps": [
         {
           "phase": "given",
@@ -2477,7 +2477,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 102,
+      "duration_ms": 106,
       "steps": [
         {
           "phase": "given",
@@ -2607,7 +2607,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 213,
+      "duration_ms": 204,
       "steps": [
         {
           "phase": "given",
@@ -2770,7 +2770,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 200,
+      "duration_ms": 176,
       "steps": [
         {
           "phase": "given",
@@ -2925,7 +2925,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 105,
+      "duration_ms": 134,
       "steps": [
         {
           "phase": "given",
@@ -3058,7 +3058,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 81,
+      "duration_ms": 97,
       "steps": [
         {
           "phase": "given",
@@ -3141,7 +3141,7 @@
       "slug": "cli_skills/install_prunes_directories_emptied_by_stale_file_removal",
       "tags": [],
       "status": "passed",
-      "duration_ms": 12,
+      "duration_ms": 10,
       "steps": [
         {
           "phase": "given",
@@ -3224,7 +3224,7 @@
       "slug": "cli_skills/install_removes_a_link_where_a_skill_directory_goes",
       "tags": [],
       "status": "passed",
-      "duration_ms": 5,
+      "duration_ms": 11,
       "steps": [
         {
           "phase": "given",
@@ -3336,7 +3336,7 @@
       "slug": "plugin/a_scenario_reaches_the_report_with_its_tags_and_term_refs",
       "tags": [],
       "status": "passed",
-      "duration_ms": 45,
+      "duration_ms": 42,
       "steps": [
         {
           "phase": "given",
@@ -3390,7 +3390,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with --given-json",
+            "text": "the suite runs with a JSON --given-report",
             "parts": []
           },
           "children": [],
@@ -3518,7 +3518,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 53,
+      "duration_ms": 41,
       "steps": [
         {
           "phase": "given",
@@ -3542,7 +3542,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with --given-json",
+            "text": "the suite runs with a JSON --given-report",
             "parts": []
           },
           "children": [],
@@ -3578,7 +3578,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 65
+        "line": 67
       },
       "story_ids": [],
       "pins": null
@@ -3604,7 +3604,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 100,
+      "duration_ms": 86,
       "steps": [
         {
           "phase": "given",
@@ -3667,7 +3667,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 228
+        "line": 230
       },
       "story_ids": [],
       "pins": null
@@ -3700,7 +3700,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 41,
+      "duration_ms": 25,
       "steps": [
         {
           "phase": "given",
@@ -3758,7 +3758,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 303
+        "line": 305
       },
       "story_ids": [],
       "pins": null
@@ -3798,7 +3798,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 49,
+      "duration_ms": 36,
       "steps": [
         {
           "phase": "given",
@@ -3850,7 +3850,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 342
+        "line": 344
       },
       "story_ids": [],
       "pins": null
@@ -3878,7 +3878,7 @@
       "slug": "plugin/unannotated_test_not_in_report",
       "tags": [],
       "status": "passed",
-      "duration_ms": 42,
+      "duration_ms": 41,
       "steps": [
         {
           "phase": "given",
@@ -3894,7 +3894,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with --given-json",
+            "text": "the suite runs with a JSON --given-report",
             "parts": []
           },
           "children": [],
@@ -3945,7 +3945,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 434
+        "line": 436
       },
       "story_ids": [],
       "pins": null
@@ -3987,7 +3987,7 @@
       "slug": "plugin/step_fixture_appears_as_given_step",
       "tags": [],
       "status": "passed",
-      "duration_ms": 106,
+      "duration_ms": 42,
       "steps": [
         {
           "phase": "given",
@@ -4024,7 +4024,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with --given-json",
+            "text": "the suite runs with a JSON --given-report",
             "parts": []
           },
           "children": [],
@@ -4076,7 +4076,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 504
+        "line": 506
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -4116,7 +4116,7 @@
       "slug": "plugin/a_scenario_is_timed_from_past_its_step_fixture_setup",
       "tags": [],
       "status": "passed",
-      "duration_ms": 545,
+      "duration_ms": 549,
       "steps": [
         {
           "phase": "given",
@@ -4156,7 +4156,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with --given-json",
+            "text": "the suite runs with a JSON --given-report",
             "parts": []
           },
           "children": [],
@@ -4192,7 +4192,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 538
+        "line": 542
       },
       "story_ids": [],
       "pins": null
@@ -4243,7 +4243,7 @@
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 42,
+      "duration_ms": 41,
       "steps": [
         {
           "phase": "given",
@@ -4280,7 +4280,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with --given-json",
+            "text": "the suite runs with a JSON --given-report",
             "parts": []
           },
           "children": [],
@@ -4384,7 +4384,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 574
+        "line": 578
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -4427,7 +4427,7 @@
         "spec/parameter-table-case-ids"
       ],
       "status": "passed",
-      "duration_ms": 91,
+      "duration_ms": 84,
       "steps": [
         {
           "phase": "given",
@@ -4470,7 +4470,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with --given-md",
+            "text": "the suite runs with a Markdown --given-report",
             "parts": []
           },
           "children": [],
@@ -4584,7 +4584,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 624
+        "line": 630
       },
       "story_ids": [],
       "pins": null
@@ -4617,7 +4617,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 25,
+      "duration_ms": 29,
       "steps": [
         {
           "phase": "given",
@@ -4658,7 +4658,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 772
+        "line": 778
       },
       "story_ids": [],
       "pins": null
@@ -4688,7 +4688,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 29,
+      "duration_ms": 24,
       "steps": [
         {
           "phase": "given",
@@ -4768,7 +4768,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 800
+        "line": 806
       },
       "story_ids": [],
       "pins": null
@@ -4801,7 +4801,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 44,
+      "duration_ms": 43,
       "steps": [
         {
           "phase": "given",
@@ -4838,7 +4838,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with --given-json",
+            "text": "the suite runs with a JSON --given-report",
             "parts": []
           },
           "children": [],
@@ -4885,7 +4885,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 839
+        "line": 845
       },
       "story_ids": [],
       "pins": null
@@ -4922,7 +4922,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 35,
+      "duration_ms": 27,
       "steps": [
         {
           "phase": "given",
@@ -4955,7 +4955,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with --given-json",
+            "text": "the suite runs with a JSON --given-report",
             "parts": []
           },
           "children": [],
@@ -5013,7 +5013,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 925
+        "line": 931
       },
       "story_ids": [],
       "pins": null
@@ -5046,7 +5046,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 22,
+      "duration_ms": 30,
       "steps": [
         {
           "phase": "given",
@@ -5163,7 +5163,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 1090
+        "line": 1096
       },
       "story_ids": [],
       "pins": null
@@ -5196,7 +5196,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 10,
+      "duration_ms": 11,
       "steps": [
         {
           "phase": "given",
@@ -5237,7 +5237,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 1132
+        "line": 1138
       },
       "story_ids": [],
       "pins": null
@@ -5270,7 +5270,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 26,
+      "duration_ms": 24,
       "steps": [
         {
           "phase": "given",
@@ -5363,7 +5363,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 1168
+        "line": 1174
       },
       "story_ids": [],
       "pins": null
@@ -5393,7 +5393,7 @@
         "spec/language-neutral-schema"
       ],
       "status": "passed",
-      "duration_ms": 85,
+      "duration_ms": 80,
       "steps": [
         {
           "phase": "given",
@@ -5432,7 +5432,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with --given-json",
+            "text": "the suite runs with a JSON --given-report",
             "parts": []
           },
           "children": [],
@@ -5553,7 +5553,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 1354
+        "line": 1360
       },
       "story_ids": [],
       "pins": null
@@ -5584,7 +5584,7 @@
       "slug": "plugin/given_and_pytest_fixture_stack_in_either_order",
       "tags": [],
       "status": "passed",
-      "duration_ms": 161,
+      "duration_ms": 176,
       "steps": [
         {
           "phase": "given",
@@ -5625,7 +5625,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with --given-json",
+            "text": "the suite runs with a JSON --given-report",
             "parts": []
           },
           "children": [],
@@ -5756,7 +5756,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 1465
+        "line": 1471
       },
       "story_ids": [],
       "pins": null
@@ -5803,7 +5803,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 73,
+      "duration_ms": 77,
       "steps": [
         {
           "phase": "given",
@@ -5917,7 +5917,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 1598
+        "line": 1604
       },
       "story_ids": [],
       "pins": null
@@ -5939,7 +5939,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 62,
+      "duration_ms": 63,
       "steps": [
         {
           "phase": "given",
@@ -6043,7 +6043,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 1658
+        "line": 1664
       },
       "story_ids": [],
       "pins": null
@@ -6074,7 +6074,7 @@
       "slug": "plugin/marked_expected_failure_is_xfailed",
       "tags": [],
       "status": "passed",
-      "duration_ms": 47,
+      "duration_ms": 53,
       "steps": [
         {
           "phase": "given",
@@ -6107,7 +6107,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with --given-json",
+            "text": "the suite runs with a JSON --given-report",
             "parts": []
           },
           "children": [],
@@ -6161,7 +6161,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 2234
+        "line": 2240
       },
       "story_ids": [],
       "pins": null
@@ -6192,7 +6192,7 @@
       "slug": "plugin/a_rerun_scenario_is_reported_as_its_last_attempt",
       "tags": [],
       "status": "passed",
-      "duration_ms": 43,
+      "duration_ms": 44,
       "steps": [
         {
           "phase": "given",
@@ -6225,7 +6225,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with pytest-rerunfailures and --given-json",
+            "text": "the suite runs with pytest-rerunfailures and a JSON --given-report",
             "parts": []
           },
           "children": [],
@@ -6279,7 +6279,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 2641
+        "line": 2647
       },
       "story_ids": [],
       "pins": null
@@ -6326,7 +6326,7 @@
         "spec/definition-refs"
       ],
       "status": "passed",
-      "duration_ms": 48,
+      "duration_ms": 47,
       "steps": [
         {
           "phase": "given",
@@ -6366,7 +6366,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with --given-json",
+            "text": "the suite runs with a JSON --given-report",
             "parts": []
           },
           "children": [],
@@ -6426,7 +6426,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 2929
+        "line": 2935
       },
       "story_ids": [],
       "pins": null
@@ -6457,7 +6457,7 @@
       "slug": "plugin/editor_source_link_resolves_against_the_rootdir",
       "tags": [],
       "status": "passed",
-      "duration_ms": 98,
+      "duration_ms": 111,
       "steps": [
         {
           "phase": "given",
@@ -6498,7 +6498,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3065
+        "line": 3071
       },
       "story_ids": [],
       "pins": null
@@ -6533,7 +6533,7 @@
       "slug": "plugin/scenario_matched_against_two_stories",
       "tags": [],
       "status": "passed",
-      "duration_ms": 40,
+      "duration_ms": 48,
       "steps": [
         {
           "phase": "given",
@@ -6587,7 +6587,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with --given-json",
+            "text": "the suite runs with a JSON --given-report",
             "parts": []
           },
           "children": [],
@@ -6653,7 +6653,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3233
+        "line": 3239
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -6693,7 +6693,7 @@
       "slug": "plugin/a_declared_story_no_scenario_covers_appears",
       "tags": [],
       "status": "passed",
-      "duration_ms": 38,
+      "duration_ms": 41,
       "steps": [
         {
           "phase": "given",
@@ -6737,7 +6737,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with --given-json",
+            "text": "the suite runs with a JSON --given-report",
             "parts": []
           },
           "children": [],
@@ -6785,7 +6785,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3305
+        "line": 3313
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -6829,7 +6829,7 @@
       "slug": "plugin/a_pinned_scenario_still_counts_its_step_pins",
       "tags": [],
       "status": "passed",
-      "duration_ms": 51,
+      "duration_ms": 54,
       "steps": [
         {
           "phase": "given",
@@ -6876,7 +6876,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with --given-json",
+            "text": "the suite runs with a JSON --given-report",
             "parts": []
           },
           "children": [],
@@ -6924,7 +6924,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3342
+        "line": 3352
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -6971,7 +6971,7 @@
       "slug": "plugin/a_step_pin_into_a_story_outside_stories_covers_it",
       "tags": [],
       "status": "passed",
-      "duration_ms": 42,
+      "duration_ms": 39,
       "steps": [
         {
           "phase": "given",
@@ -7018,7 +7018,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with --given-json",
+            "text": "the suite runs with a JSON --given-report",
             "parts": []
           },
           "children": [],
@@ -7073,7 +7073,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3388
+        "line": 3400
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -7160,7 +7160,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with --given-json",
+            "text": "the suite runs with a JSON --given-report",
             "parts": []
           },
           "children": [],
@@ -7215,7 +7215,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3428
+        "line": 3442
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -7358,7 +7358,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3490
+        "line": 3506
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -7405,7 +7405,7 @@
       "slug": "plugin/a_given_annotation_retells_the_step_fixture_pins",
       "tags": [],
       "status": "passed",
-      "duration_ms": 132,
+      "duration_ms": 129,
       "steps": [
         {
           "phase": "given",
@@ -7604,7 +7604,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3532
+        "line": 3548
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -7632,7 +7632,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 439,
+      "duration_ms": 487,
       "steps": [
         {
           "phase": "given",
@@ -7717,7 +7717,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3697
+        "line": 3713
       },
       "story_ids": [],
       "pins": null
@@ -7759,7 +7759,7 @@
       "slug": "plugin/glossary_in_a_test_module_is_discovered_without_a_story",
       "tags": [],
       "status": "passed",
-      "duration_ms": 44,
+      "duration_ms": 51,
       "steps": [
         {
           "phase": "given",
@@ -7799,7 +7799,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with --given-json",
+            "text": "the suite runs with a JSON --given-report",
             "parts": []
           },
           "children": [],
@@ -7839,7 +7839,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3804
+        "line": 3820
       },
       "story_ids": [],
       "pins": null
@@ -7874,7 +7874,7 @@
       "slug": "plugin/a_glossary_constructed_in_a_test_does_not_count",
       "tags": [],
       "status": "passed",
-      "duration_ms": 51,
+      "duration_ms": 55,
       "steps": [
         {
           "phase": "given",
@@ -7907,7 +7907,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with --given-json",
+            "text": "the suite runs with a JSON --given-report",
             "parts": []
           },
           "children": [],
@@ -7947,7 +7947,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3837
+        "line": 3853
       },
       "story_ids": [],
       "pins": null
@@ -7977,7 +7977,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 32,
+      "duration_ms": 44,
       "steps": [
         {
           "phase": "given",
@@ -8012,7 +8012,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with --given-json",
+            "text": "the suite runs with a JSON --given-report",
             "parts": []
           },
           "children": [],
@@ -8055,7 +8055,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 3875
+        "line": 3891
       },
       "story_ids": [],
       "pins": null
@@ -8086,7 +8086,7 @@
       "slug": "plugin/a_given_annotation_survives_a_type_only_import",
       "tags": [],
       "status": "passed",
-      "duration_ms": 45,
+      "duration_ms": 63,
       "steps": [
         {
           "phase": "given",
@@ -8126,7 +8126,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with --given-json",
+            "text": "the suite runs with a JSON --given-report",
             "parts": []
           },
           "children": [],
@@ -8166,7 +8166,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4140
+        "line": 4156
       },
       "story_ids": [],
       "pins": null
@@ -8211,7 +8211,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 40,
+      "duration_ms": 44,
       "steps": [
         {
           "phase": "given",
@@ -8306,7 +8306,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4200
+        "line": 4216
       },
       "story_ids": [],
       "pins": null
@@ -8340,7 +8340,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 92,
+      "duration_ms": 96,
       "steps": [
         {
           "phase": "given",
@@ -8482,7 +8482,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4241
+        "line": 4257
       },
       "story_ids": [],
       "pins": null
@@ -8513,7 +8513,7 @@
       "slug": "plugin/no_output_flags_writes_nothing",
       "tags": [],
       "status": "passed",
-      "duration_ms": 25,
+      "duration_ms": 22,
       "steps": [
         {
           "phase": "given",
@@ -8579,18 +8579,18 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4359
+        "line": 4375
       },
       "story_ids": [],
       "pins": null
     },
     {
-      "id": "tests/integration/test_plugin.py::test_given_md_prints_fenced_block",
+      "id": "tests/integration/test_plugin.py::test_a_dash_prints_a_fenced_block",
       "narration": {
-        "text": "A bare `--given-md` prints the narration to stdout",
+        "text": "`--given-report -` prints the narration to stdout",
         "parts": [
           {
-            "value": "A bare `--given-md` prints the "
+            "value": "`--given-report -` prints the "
           },
           {
             "term_id": "narration",
@@ -8607,10 +8607,10 @@
         "test_plugin"
       ],
       "case_identity": null,
-      "slug": "plugin/given_md_prints_fenced_block",
+      "slug": "plugin/a_dash_prints_a_fenced_block",
       "tags": [],
       "status": "passed",
-      "duration_ms": 38,
+      "duration_ms": 44,
       "steps": [
         {
           "phase": "given",
@@ -8634,7 +8634,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with a bare --given-md",
+            "text": "the suite runs with `--given-report -`",
             "parts": []
           },
           "children": [],
@@ -8659,7 +8659,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4372
+        "line": 4388
       },
       "story_ids": [],
       "pins": null
@@ -8692,7 +8692,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 200,
+      "duration_ms": 220,
       "steps": [
         {
           "phase": "given",
@@ -8841,7 +8841,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4395
+        "line": 4411
       },
       "story_ids": [],
       "pins": null
@@ -8906,7 +8906,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with --given-md",
+            "text": "the suite runs with a Markdown --given-report",
             "parts": []
           },
           "children": [],
@@ -8931,7 +8931,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4467
+        "line": 4483
       },
       "story_ids": [],
       "pins": null
@@ -8969,7 +8969,7 @@
       "slug": "plugin/given_md_source_shows_the_test_function",
       "tags": [],
       "status": "passed",
-      "duration_ms": 42,
+      "duration_ms": 47,
       "steps": [
         {
           "phase": "given",
@@ -8993,7 +8993,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with --given-md and --given-md-source",
+            "text": "the suite runs with `--given-report -` and `--given-md-source`",
             "parts": []
           },
           "children": [],
@@ -9035,22 +9035,18 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4504
+        "line": 4520
       },
       "story_ids": [],
       "pins": null
     },
     {
-      "id": "tests/integration/test_plugin.py::test_given_html_alone_writes_no_json",
+      "id": "tests/integration/test_plugin.py::test_each_report_path_writes_the_format_of_its_suffix",
       "narration": {
-        "text": "`--given-html` alone writes no JSON report",
+        "text": "Each `--given-report` path writes the format its suffix names",
         "parts": [
           {
-            "value": "`--given-html` alone writes no JSON "
-          },
-          {
-            "term_id": "report",
-            "display": "report"
+            "value": "Each `--given-report` path writes the format its suffix names"
           }
         ]
       },
@@ -9060,10 +9056,10 @@
         "test_plugin"
       ],
       "case_identity": null,
-      "slug": "plugin/given_html_alone_writes_no_json",
+      "slug": "plugin/each_report_path_writes_the_format_of_its_suffix",
       "tags": [],
       "status": "passed",
-      "duration_ms": 131,
+      "duration_ms": 114,
       "steps": [
         {
           "phase": "given",
@@ -9087,7 +9083,117 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with --given-html alone",
+            "text": "the suite runs with a `.json`, an `.html` and an `.md` path",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "the JSON file holds the report data",
+            "parts": [
+              {
+                "value": "the JSON file holds the "
+              },
+              {
+                "term_id": "report",
+                "display": "report"
+              },
+              {
+                "value": " data"
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "the HTML file holds a page",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "the Markdown file holds the narration",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        }
+      ],
+      "parameters": null,
+      "error": null,
+      "reason": null,
+      "source": {
+        "relpath": "tests/integration/test_plugin.py",
+        "line": 4552
+      },
+      "story_ids": [],
+      "pins": null
+    },
+    {
+      "id": "tests/integration/test_plugin.py::test_an_html_path_alone_writes_no_json",
+      "narration": {
+        "text": "An HTML path alone writes no JSON report",
+        "parts": [
+          {
+            "value": "An HTML path alone writes no JSON "
+          },
+          {
+            "term_id": "report",
+            "display": "report"
+          }
+        ]
+      },
+      "suite": [
+        "tests",
+        "integration",
+        "test_plugin"
+      ],
+      "case_identity": null,
+      "slug": "plugin/an_html_path_alone_writes_no_json",
+      "tags": [],
+      "status": "passed",
+      "duration_ms": 127,
+      "steps": [
+        {
+          "phase": "given",
+          "narration": {
+            "text": "a suite with one scenario",
+            "parts": [
+              {
+                "value": "a suite with one "
+              },
+              {
+                "term_id": "scenario",
+                "display": "scenario"
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "when",
+          "narration": {
+            "text": "the suite runs with an HTML --given-report alone",
             "parts": []
           },
           "children": [],
@@ -9123,7 +9229,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4536
+        "line": 4607
       },
       "story_ids": [],
       "pins": null
@@ -9131,10 +9237,10 @@
     {
       "id": "tests/integration/test_plugin.py::test_a_sink_path_that_is_not_a_report_file_is_refused",
       "narration": {
-        "text": "An output flag pointed at a source file is refused before the suite runs",
+        "text": "A `--given-report` path naming a source file is refused before the suite runs",
         "parts": [
           {
-            "value": "An output flag pointed at a source file is refused before the suite runs"
+            "value": "A `--given-report` path naming a source file is refused before the suite runs"
           }
         ]
       },
@@ -9149,7 +9255,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 13,
+      "duration_ms": 12,
       "steps": [
         {
           "phase": "given",
@@ -9173,7 +9279,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "a bare --given-html swallows the test path that follows it",
+            "text": "the suite runs with --given-report naming the test file",
             "parts": []
           },
           "children": [],
@@ -9184,7 +9290,7 @@
         {
           "phase": "then",
           "narration": {
-            "text": "the run is refused, naming the path and the flag-order fix",
+            "text": "the run is refused, naming the path and the suffixes it takes",
             "parts": []
           },
           "children": [],
@@ -9213,7 +9319,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4556
+        "line": 4627
       },
       "story_ids": [],
       "pins": null
@@ -9244,7 +9350,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 30,
+      "duration_ms": 36,
       "steps": [
         {
           "phase": "given",
@@ -9302,7 +9408,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4589
+        "line": 4658
       },
       "story_ids": [],
       "pins": null
@@ -9333,7 +9439,7 @@
       "slug": "plugin/given_title_cli_flag_names_the_report",
       "tags": [],
       "status": "passed",
-      "duration_ms": 37,
+      "duration_ms": 52,
       "steps": [
         {
           "phase": "given",
@@ -9404,7 +9510,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4621
+        "line": 4690
       },
       "story_ids": [],
       "pins": null
@@ -9435,7 +9541,7 @@
       "slug": "plugin/given_theme_cli_flag_sets_the_report_default",
       "tags": [],
       "status": "passed",
-      "duration_ms": 97,
+      "duration_ms": 111,
       "steps": [
         {
           "phase": "given",
@@ -9495,7 +9601,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4760
+        "line": 4829
       },
       "story_ids": [],
       "pins": null
@@ -9526,7 +9632,7 @@
       "slug": "plugin/md_on_stdout_is_utf8_on_a_codepage_console",
       "tags": [],
       "status": "passed",
-      "duration_ms": 474,
+      "duration_ms": 466,
       "steps": [
         {
           "phase": "given",
@@ -9553,7 +9659,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with a bare --given-md, in its own process",
+            "text": "the suite runs with `--given-report -`, in its own process",
             "parts": []
           },
           "children": [],
@@ -9578,7 +9684,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4806
+        "line": 4875
       },
       "story_ids": [],
       "pins": null
@@ -9600,7 +9706,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 12,
+      "duration_ms": 11,
       "steps": [
         {
           "phase": "given",
@@ -9652,7 +9758,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4823
+        "line": 4892
       },
       "story_ids": [],
       "pins": null
@@ -9703,7 +9809,7 @@
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 38,
+      "duration_ms": 40,
       "steps": [
         {
           "phase": "given",
@@ -9747,7 +9853,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with --given-json",
+            "text": "the suite runs with a JSON --given-report",
             "parts": []
           },
           "children": [],
@@ -9824,7 +9930,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4876
+        "line": 4945
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -9867,7 +9973,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 21,
+      "duration_ms": 22,
       "steps": [
         {
           "phase": "given",
@@ -9914,7 +10020,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 4964
+        "line": 5035
       },
       "story_ids": [],
       "pins": null
@@ -9945,7 +10051,7 @@
       "slug": "plugin/the_marker_selects_the_scenarios_alone",
       "tags": [],
       "status": "passed",
-      "duration_ms": 22,
+      "duration_ms": 26,
       "steps": [
         {
           "phase": "given",
@@ -10039,7 +10145,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 5014
+        "line": 5085
       },
       "story_ids": [],
       "pins": null
@@ -10083,7 +10189,7 @@
         "spec/boolean-phrases"
       ],
       "status": "passed",
-      "duration_ms": 33,
+      "duration_ms": 40,
       "steps": [
         {
           "phase": "given",
@@ -10116,7 +10222,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with --given-md",
+            "text": "the suite runs with a Markdown --given-report",
             "parts": []
           },
           "children": [],
@@ -10202,7 +10308,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 5099
+        "line": 5170
       },
       "story_ids": [],
       "pins": null
@@ -10250,7 +10356,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 33,
+      "duration_ms": 41,
       "steps": [
         {
           "phase": "given",
@@ -10290,7 +10396,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with --given-md",
+            "text": "the suite runs with a Markdown --given-report",
             "parts": []
           },
           "children": [],
@@ -10359,7 +10465,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 5134
+        "line": 5205
       },
       "story_ids": [],
       "pins": null
@@ -10393,7 +10499,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 27,
+      "duration_ms": 28,
       "steps": [
         {
           "phase": "given",
@@ -10426,7 +10532,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with --given-md",
+            "text": "the suite runs with a Markdown --given-report",
             "parts": []
           },
           "children": [],
@@ -10473,7 +10579,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 5189
+        "line": 5260
       },
       "story_ids": [],
       "pins": null
@@ -10521,7 +10627,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 30,
+      "duration_ms": 20,
       "steps": [
         {
           "phase": "given",
@@ -10598,7 +10704,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin.py",
-        "line": 5283
+        "line": 5354
       },
       "story_ids": [],
       "pins": null
@@ -10650,7 +10756,7 @@
       "slug": "plugin_file_glossary/file_glossary_kinds_resolved_in_report",
       "tags": [],
       "status": "passed",
-      "duration_ms": 462,
+      "duration_ms": 437,
       "steps": [
         {
           "phase": "given",
@@ -10716,7 +10822,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with --given-json",
+            "text": "the suite runs with a JSON --given-report",
             "parts": []
           },
           "children": [],
@@ -10828,7 +10934,7 @@
         "spec/glossary-sections"
       ],
       "status": "passed",
-      "duration_ms": 536,
+      "duration_ms": 473,
       "steps": [
         {
           "phase": "given",
@@ -10879,10 +10985,10 @@
         {
           "phase": "when",
           "narration": {
-            "text": "it runs with --given-json and the report is re-rendered",
+            "text": "it runs with a JSON --given-report and the report is re-rendered",
             "parts": [
               {
-                "value": "it runs with --given-json and the "
+                "value": "it runs with a JSON --given-report and the "
               },
               {
                 "term_id": "report",
@@ -11032,7 +11138,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 95,
+      "duration_ms": 93,
       "steps": [
         {
           "phase": "given",
@@ -11235,7 +11341,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 34,
+      "duration_ms": 31,
       "steps": [
         {
           "phase": "given",
@@ -11262,7 +11368,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with a bare --given-md",
+            "text": "the suite runs with `--given-report -`",
             "parts": []
           },
           "children": [],
@@ -11314,7 +11420,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 96,
+      "duration_ms": 94,
       "steps": [
         {
           "phase": "given",
@@ -11340,7 +11446,7 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the suite runs with --given-json",
+            "text": "the suite runs with a JSON --given-report",
             "parts": []
           },
           "children": [],
@@ -11465,7 +11571,7 @@
       "slug": "plugin_lint/disabled_by_default_records_no_sources_and_reports_nothing",
       "tags": [],
       "status": "passed",
-      "duration_ms": 20,
+      "duration_ms": 21,
       "steps": [
         {
           "phase": "given",
@@ -11569,7 +11675,7 @@
       "slug": "plugin_lint/enabled_error_finding_fails_the_run",
       "tags": [],
       "status": "passed",
-      "duration_ms": 20,
+      "duration_ms": 19,
       "steps": [
         {
           "phase": "given",
@@ -11676,7 +11782,7 @@
       "slug": "plugin_lint/enabled_clean_suite_exits_zero_and_captures_sources",
       "tags": [],
       "status": "passed",
-      "duration_ms": 19,
+      "duration_ms": 18,
       "steps": [
         {
           "phase": "given",
@@ -11798,7 +11904,7 @@
       "slug": "plugin_lint/warn_override_prints_but_does_not_fail",
       "tags": [],
       "status": "passed",
-      "duration_ms": 17,
+      "duration_ms": 27,
       "steps": [
         {
           "phase": "given",
@@ -11929,7 +12035,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 75,
+      "duration_ms": 126,
       "steps": [
         {
           "phase": "given",
@@ -12170,7 +12276,7 @@
       "slug": "plugin_lint/the_flag_overrides_the_ini_in_both_directions",
       "tags": [],
       "status": "passed",
-      "duration_ms": 33,
+      "duration_ms": 34,
       "steps": [
         {
           "phase": "given",
@@ -12285,7 +12391,7 @@
       "slug": "plugin_lint/lint_error_does_not_mask_a_more_specific_exit_code",
       "tags": [],
       "status": "passed",
-      "duration_ms": 16,
+      "duration_ms": 15,
       "steps": [
         {
           "phase": "given",
@@ -12351,7 +12457,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin_lint.py",
-        "line": 507
+        "line": 509
       },
       "story_ids": [],
       "pins": null
@@ -12384,7 +12490,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 88,
+      "duration_ms": 89,
       "steps": [
         {
           "phase": "given",
@@ -12436,7 +12542,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/integration/test_plugin_lint.py",
-        "line": 530
+        "line": 532
       },
       "story_ids": [],
       "pins": null
@@ -12476,7 +12582,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 63,
+      "duration_ms": 54,
       "steps": [
         {
           "phase": "given",
@@ -12550,7 +12656,7 @@
             "id": "bare",
             "node_id": "tests/integration/test_plugin_xdist.py::test_a_report_or_lint_under_xdist_runs_on_loadfile[bare]",
             "values": [
-              "-n 2 --given-json=report.json",
+              "-n 2 --given-report=report.json",
               "loadfile"
             ],
             "status": "passed",
@@ -12629,7 +12735,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 86,
+      "duration_ms": 28,
       "steps": [
         {
           "phase": "given",
@@ -12688,7 +12794,7 @@
             "id": "load",
             "node_id": "tests/integration/test_plugin_xdist.py::test_a_report_or_lint_under_another_dist_stops[load]",
             "values": [
-              "-n 2 --dist load --given-json=report.json"
+              "-n 2 --dist load --given-report=report.json"
             ],
             "status": "passed",
             "error": null,
@@ -12710,7 +12816,7 @@
             "id": "distload",
             "node_id": "tests/integration/test_plugin_xdist.py::test_a_report_or_lint_under_another_dist_stops[distload]",
             "values": [
-              "-n 2 -d --given-json=report.json"
+              "-n 2 -d --given-report=report.json"
             ],
             "status": "passed",
             "error": null,
@@ -12784,7 +12890,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 526,
+      "duration_ms": 516,
       "steps": [
         {
           "phase": "given",
@@ -15628,7 +15734,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 4,
       "steps": [
         {
           "phase": "given",
@@ -26610,7 +26716,7 @@
       "slug": "check/update_refuses_a_document_that_changed_while_it_ran",
       "tags": [],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -27012,7 +27118,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -27179,7 +27285,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 14,
       "steps": [
         {
           "phase": "given",
@@ -27310,7 +27416,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -27496,7 +27602,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -27634,7 +27740,7 @@
         "spec/citations-list"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 3,
       "steps": [
         {
           "phase": "given",
@@ -28302,7 +28408,7 @@
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 2,
       "steps": [
         {
           "phase": "given",
@@ -28739,7 +28845,7 @@
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 3,
       "steps": [
         {
           "phase": "given",
@@ -29240,7 +29346,7 @@
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 2,
+      "duration_ms": 3,
       "steps": [
         {
           "phase": "given",
@@ -29431,7 +29537,7 @@
         "spec/term-citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -29594,7 +29700,7 @@
         "spec/term-citations"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 0,
       "steps": [
         {
           "phase": "given",
@@ -29760,7 +29866,7 @@
         "spec/term-citations"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 0,
       "steps": [
         {
           "phase": "given",
@@ -29912,7 +30018,7 @@
         "spec/term-citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -30506,7 +30612,7 @@
         "spec/term-citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -31142,7 +31248,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -33857,7 +33963,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -36201,7 +36307,7 @@
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -38155,7 +38261,7 @@
         "spec/boolean-phrases"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -38404,7 +38510,7 @@
       "slug": "ast_rules/empty_step_fires_on_pass_only_body",
       "tags": [],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -38556,7 +38662,7 @@
       "slug": "ast_rules/then_without_check_fires",
       "tags": [],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -38679,7 +38785,7 @@
       "slug": "ast_rules/conditional_check_fires_on_assert_only_under_an_if",
       "tags": [],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -41539,7 +41645,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 2,
+      "duration_ms": 5,
       "steps": [
         {
           "phase": "given",
@@ -41675,7 +41781,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 74,
+      "duration_ms": 107,
       "steps": [
         {
           "phase": "given",
@@ -43645,7 +43751,7 @@
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 83,
+      "duration_ms": 112,
       "steps": [
         {
           "phase": "given",
@@ -43876,7 +43982,7 @@
       "slug": "html_renderer/a_report_without_scenarios_opens_on_its_glossary",
       "tags": [],
       "status": "passed",
-      "duration_ms": 64,
+      "duration_ms": 69,
       "steps": [
         {
           "phase": "given",
@@ -44163,7 +44269,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 140,
+      "duration_ms": 117,
       "steps": [
         {
           "phase": "given",
@@ -44798,7 +44904,7 @@
         "spec/language-neutral-schema"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 0,
       "steps": [
         {
           "phase": "given",
@@ -45988,7 +46094,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/report/test_sinks.py",
-        "line": 180
+        "line": 179
       },
       "story_ids": [],
       "pins": null

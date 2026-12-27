@@ -14,7 +14,7 @@ The command takes its flags from the command line only. See [Standalone CLI](cli
 
 ## Getting the two reports
 
-Both reports come from `--given-json`, from full runs of the whole suite. A scenario that a partial run left out is listed as removed. Build the report of an older commit in a `git worktree` of it. In CI, unset `GITHUB_SHA`, `CI_COMMIT_SHA` and `BUILDKITE_COMMIT` for that run, or the report carries the current commit's SHA.
+Both are JSON reports, written with `--given-report before.json` and `--given-report after.json`, from full runs of the whole suite. A scenario that a partial run left out is listed as removed. Build the report of an older commit in a `git worktree` of it. In CI, unset `GITHUB_SHA`, `CI_COMMIT_SHA` and `BUILDKITE_COMMIT` for that run, or the report carries the current commit's SHA.
 
 Build both with the same pytest-given and the same pytest. Another version can narrate a test or name its cases differently, and the delta cannot tell that from a change to the suite. When the two versions differ, the command prints a warning.
 

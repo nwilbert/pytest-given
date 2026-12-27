@@ -1,6 +1,14 @@
 # pytest options
 
-A plain `pytest` run writes no report. Each `--given-*` output flag turns on one report format, and you can combine them. For example, pass both `--given-json` and `--given-html` to get both files from one run.
+A plain `pytest` run writes no report. `--given-report` writes one, and you can repeat it to write several formats from one run:
+
+```bash
+pytest --given-report report.json --given-report report.html
+```
+
+For a report outside the project, write `--given-report=PATH`. After a space, pytest takes a path that already exists for a test path when it works out its rootdir, which can change the node IDs in the report.
+
+Of two paths with the same format, the last one wins, so a path on the command line overrides one in `addopts`. The [standalone CLI](../cli.md) renders HTML or Markdown from a JSON report later, without running the tests.
 
 The checks, however, always run. Every run builds the report, even if it doesn't write it. So a step that can't be reported correctly, like one that breaks the [parametrize rules](../guide/parametrized.md#rejected-authoring-forms), fails every run, not just the first run that writes a report.
 
@@ -8,9 +16,7 @@ The checks, however, always run. Every run builds the report, even if it doesn't
 
 | Flag | Default | Description |
 |------|---------|-------------|
-| `--given-json[=PATH]` | off | Write the JSON report data. Without a path: `given-report/report.json`. It follows a published [JSON schema](../json-schemas.md). The [standalone CLI](../cli.md) renders HTML or Markdown from it later, without running the tests. |
-| `--given-html[=PATH]` | off | Write the HTML report. Without a path: `given-report/report.html`. |
-| `--given-md[=PATH]` | off | Write the [Markdown report](../markdown-report.md). **Without a path, it prints to stdout**, between `<!-- pytest-given:md:start -->` and `<!-- pytest-given:md:end -->` markers. |
+| `--given-report PATH` | off | Write a report in the format the path's suffix names: `.json` for the [JSON report](../json-schemas.md), `.html` for the [HTML report](../html-report.md), `.md` for the [Markdown report](../markdown-report.md). **`--given-report -` prints the Markdown report to stdout**, between `<!-- pytest-given:md:start -->` and `<!-- pytest-given:md:end -->` markers. Repeat the flag to write several. |
 | `--given-md-lines` / `--no-given-md-lines` | on | Show the line in the `file.py:line::test_name` anchor under each Markdown heading. Off, the anchor is the node ID, so a Markdown diff doesn't show every anchor below an inserted test. |
 | `--given-md-source` | off | End each Markdown scenario with its test function, decorators included, each line under its number in the file, for reviewing step text against step body. Only the test function is shown, not the step fixtures or helpers it uses. |
 | `--given-title=TEXT` | rootdir name | The report's name: the Markdown heading, and the HTML report's browser tab title and top bar. |
@@ -49,23 +55,14 @@ The other flags have no setting. To pass one on every run, add it to pytest's `a
 
 ```toml
 [tool.pytest]
-addopts = ["--given-html"]
+addopts = ["--given-report=report.html"]
 ```
-
-## Flag order
-
-If an output flag has no `=PATH`, pytest reads the next word on the command line as its path, not as a test to run. To avoid this, either:
-
-- put `--given-json`, `--given-html` or `--given-md` **last** on the command line, or
-- use the `=PATH` form: `--given-html=out.html`, not `--given-html out.html`.
-
-If that path can't be a report file, like a `.py` test file, pytest-given stops before running the tests, so it never overwrites your test.
 
 ## Selecting scenarios
 
 pytest-given marks every `@scenario` test, each case of a parametrized one included, with the `pytest_given` marker. You don't apply it yourself: a hand-written `@pytest.mark.pytest_given` on a plain test makes it selectable, but records nothing. The marker is registered, so `--strict-markers` accepts it. Select with pytest's own `-m`:
 
-- **A report without running the plain tests.** The report holds only scenarios, so `pytest -m pytest_given --given-html` writes the same report as a full run, faster.
+- **A report without running the plain tests.** The report holds only scenarios, so `pytest -m pytest_given --given-report report.html` writes the same report as a full run, faster.
 - **Code coverage of the scenarios.** `pytest -m pytest_given --cov=mypkg` (with pytest-cov), or `coverage run -m pytest -m pytest_given`. It counts the lines the scenarios *run*, not the lines a step *describes*, so it is an upper bound on what the report documents. Compare it with a full run's coverage: lines the suite covers but the scenarios don't are behavior only plain tests reach, and the report doesn't show.
 - **The plain tests alone**, with `pytest -m "not pytest_given"`.
 
@@ -77,7 +74,7 @@ Mind `-k`: `-k given` and `-k scenario` select every scenario too, because a sce
 
 **pytest-given writes reports and runs the narration lint under `pytest-xdist` with `--dist loadfile`.** Grouping a parametrized scenario needs all its cases on one worker, and `loadfile` sends each file to one worker.
 
-When a `-n` run asks for a report (`--given-json`, `--given-html`, `--given-md`) or the narration lint:
+When a `-n` run asks for a report (`--given-report`) or the narration lint:
 
 - a bare `-n` becomes `--dist loadfile`.
 - any other `--dist` or `-d`, including one in `addopts`, stops the run with a usage error.

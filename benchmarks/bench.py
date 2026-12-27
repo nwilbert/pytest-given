@@ -85,11 +85,11 @@ def sweep(sizes: list[int]) -> None:
         items = collect_count()
         t_none = run_phase([])
         # JSON only
-        t_json = run_phase(['--given-json=/tmp/pg.json'])
+        t_json = run_phase(['--given-report=/tmp/pg.json'])
         t_html = run_phase(
             [
-                '--given-json=/tmp/pg.json',
-                '--given-html=/tmp/pg.html',
+                '--given-report=/tmp/pg.json',
+                '--given-report=/tmp/pg.html',
                 '--given-report-url=https://example.invalid/pg.html',
             ]
         )
@@ -109,8 +109,8 @@ def profile_run(count: int) -> None:
             '--tb=no',
             '--no-header',
             '-q',
-            '--given-json=/tmp/pg.json',
-            '--given-html=/tmp/pg.html',
+            '--given-report=/tmp/pg.json',
+            '--given-report=/tmp/pg.html',
             '--given-report-url=https://example.invalid/pg.html',
         ]
     )

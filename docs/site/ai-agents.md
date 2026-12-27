@@ -21,8 +21,8 @@ Install them into your repository, where Claude Code and other harnesses that fo
 
 ## What the agent gets
 
-- **A short summary of the suite.** `pytest --given-md` prints a run's narration as [Markdown](markdown-report.md), a fraction of the tokens of the test code it summarizes. Combine it with pytest's own selection (`-k`, `--lf`, node IDs).
-- **Queries.** `--given-json` and `jq` filter scenarios by tag, status or glossary term.
+- **A short summary of the suite.** `pytest --given-report -` prints a run's narration as [Markdown](markdown-report.md), a fraction of the tokens of the test code it summarizes. Combine it with pytest's own selection (`-k`, `--lf`, node IDs).
+- **Queries.** `--given-report report.json` and `jq` filter scenarios by tag, status or glossary term.
 - **A controlled vocabulary.** A [glossary](guide/glossary.md), declared in code or read from the `GLOSSARY.md` you already keep, gives the agent the same domain terms in every session.
 
 ## What reviewers get

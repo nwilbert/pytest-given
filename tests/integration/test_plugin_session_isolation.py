@@ -46,7 +46,7 @@ def test_after():
 def test_outer_report_survives_nested_inprocess_run(pytester, tmp_path):
     pytester.makepyfile(test_outer=OUTER)
     out = tmp_path / 'report.json'
-    result = pytester.runpytest(f'--given-json={out}')
+    result = pytester.runpytest(f'--given-report={out}')
     result.assert_outcomes(passed=3)
     data = json.loads(out.read_text(encoding='utf-8'))
     names = [scenario['narration']['text'] for scenario in data['scenarios']]

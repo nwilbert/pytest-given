@@ -39,10 +39,10 @@ def test_buy_coffee(machine):
 Run it:
 
 ```bash
-pytest --given-html
+pytest --given-report report.html
 ```
 
-This produces `given-report/report.html` — one file you can open directly in a browser. See [HTML report](html-report.md) for what it offers, and [Markdown report](markdown-report.md) for a text version.
+This produces `report.html` — one file you can open directly in a browser. See [HTML report](html-report.md) for what it offers, and [Markdown report](markdown-report.md) for a text version.
 
 The Coffeeshop example's report shows this same scenario:
 

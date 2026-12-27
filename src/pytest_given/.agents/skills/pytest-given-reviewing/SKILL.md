@@ -32,11 +32,11 @@ If Markdown documents cite the report, run `pytest-given citations check` and ha
 
 ## 2. Semantic audit: step text against step body
 
-**Reviewing a change? Diff the Markdown report first.** Render `pytest <selection> --no-given-md-lines --given-md=<file>` at the base and at the head of the change, or use a committed report, and diff the two. For a saved JSON report, `pytest-given report <file> --format md --no-lines` does the same. The Markdown has no timestamps or commit SHAs, so the diff shows exactly how the described behavior changed, and it tells you what to audit. Compare it with the code diff in both directions. Changed narration means its body needs another check. A changed step *body* under unchanged narration is the typical sign of drift: the behavior changed, but the spec didn't. If the merge target has moved since the branch left it, judge vocabulary and actions against the code under test as it will be after the merge. If the project keeps a rename log (`given-renames.toml`), a scenario the diff removes and adds back under a new test name needs an entry there, as the `pytest-given-delta` skill describes, or every delta report lists it removed and added.
+**Reviewing a change? Diff the Markdown report first.** Render `pytest <selection> --no-given-md-lines --given-report=<file>.md` at the base and at the head of the change, or use a committed report, and diff the two. For a saved JSON report, `pytest-given report <file> --format md --no-lines` does the same. The Markdown has no timestamps or commit SHAs, so the diff shows exactly how the described behavior changed, and it tells you what to audit. Compare it with the code diff in both directions. Changed narration means its body needs another check. A changed step *body* under unchanged narration is the typical sign of drift: the behavior changed, but the spec didn't. If the merge target has moved since the branch left it, judge vocabulary and actions against the code under test as it will be after the merge. If the project keeps a rename log (`given-renames.toml`), a scenario the diff removes and adds back under a new test name needs an entry there, as the `pytest-given-delta` skill describes, or every delta report lists it removed and added.
 
-**No base to compare with**, as on a branch that adopts pytest-given? Audit the whole suite. Start with the scenarios whose bodies the branch changed, then go through the rest file by file. `--given-md` needs no project setup, so run it yourself even when CI only writes other formats.
+**No base to compare with**, as on a branch that adopts pytest-given? Audit the whole suite. Start with the scenarios whose bodies the branch changed, then go through the rest file by file. `--given-report -` needs no project setup, so run it yourself even when CI only writes other formats.
 
-Judge each scenario's step texts against their bodies with the rubric below. `pytest <test file> --given-md=<file> --given-md-source` prints them side by side: each scenario's narration ends with its test function, decorators included, under its line numbers, so you cite `file:line` straight from it. Only the test function is shown. A step with no `with` in the function was recorded by a step fixture or a decorated step helper the body calls, and a constant or helper the body uses is elsewhere in the file, so open the file before you judge a value.
+Judge each scenario's step texts against their bodies with the rubric below. `pytest <test file> --given-report <file>.md --given-md-source` prints them side by side: each scenario's narration ends with its test function, decorators included, under its line numbers, so you cite `file:line` straight from it. Only the test function is shown. A step with no `with` in the function was recorded by a step fixture or a decorated step helper the body calls, and a constant or helper the body uses is elsewhere in the file, so open the file before you judge a value.
 
 **Step text may abstract, but it must never overstate.**
 
@@ -75,7 +75,7 @@ For each finding, give the file:line, what the narration claims, what the body a
 **Report legibility can be reviewed; taste can't.** The report is documentation, so how it *reads* is in scope. Flag inconsistent casing or wording of the same concept across step texts. Read the scenario titles alone, as a list, by test file:
 
 ```bash
-pytest <selection> --given-json=report.json
+pytest <selection> --given-report report.json
 jq -r '.scenarios | group_by(.source.relpath)[]
        | .[0].source.relpath, (map(.narration.text) | unique[] | "  " + .)' report.json
 ```

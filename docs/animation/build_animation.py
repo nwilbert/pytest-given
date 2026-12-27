@@ -522,7 +522,7 @@ agent_line(
     1,
     T_REPORT,
     T_LINT - 0.3,
-    [('Running ', 's-dim'), ('pytest --given-html', 's-code')],
+    [('Running ', 's-dim'), ('pytest --given-report report.html', 's-code')],
 )
 agent_line(
     2,
@@ -895,7 +895,7 @@ add(
 box_x, box_top = CONTENT_X, TERM_Y + 34 + 28
 # Each test run, then the update that writes its status into the spec.
 citation_lines: list[tuple[int, float, Tokens]] = [
-    (0, T_CITE + 0.4, [('$ ', 'dim'), ('pytest --given-json', 'ink')]),
+    (0, T_CITE + 0.4, [('$ ', 'dim'), ('pytest --given-report report.json', 'ink')]),
     (1, T_CITE + 0.7, [('1 passed', 'ok')]),
     (2, C_CHECK, [('$ ', 'dim'), ('pytest-given citations check', 'ink')]),
     (3, C_CHECK + 0.4, [('docs/specs/refunds.md:6: stale glyph', 'ink')]),

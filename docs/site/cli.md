@@ -20,7 +20,7 @@ uvx --exclude-newer 7days --exclude-newer-package pytest-given=false \
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `JSON_FILE` | `given-report/report.json` | The JSON report to render. The default is where a bare `--given-json` writes it. |
+| `JSON_FILE` | `given-report/report.json` | The JSON report to render. |
 | `-o PATH` | `given-report/report.html`, stdout for Markdown | The output file. A `.md` or `.markdown` name implies `--format md`. |
 | `--format html\|md` | `html` | The output format. Markdown printed to stdout has no `<!-- pytest-given:md:start -->` markers. The plugin adds them only to separate the report from pytest's own output. |
 | `--source-link=PRESET` | `none` | The same presets and URL templates as `--given-source-link` (see [Source links](configuration/source-links.md)). With `none`, file:line is shown as plain text. With `--format md`, the option is checked but has no effect. |
@@ -51,12 +51,12 @@ pytest-given citations check docs/specs/ README.md
 pytest-given citations update docs/specs/ README.md
 ```
 
-Neither command runs tests. Both read the JSON report of an earlier run, which must hold every scenario a document may cite (`pytest -m pytest_given --given-json`).
+Neither command runs tests. Both read the JSON report of an earlier run, which must hold every scenario a document may cite (`pytest -m pytest_given --given-report given-report/report.json`).
 
 | Option | Default | Description |
 |--------|---------|-------------|
 | `DOCUMENT …` | | The Markdown files to read. A directory is searched recursively for `*.md`. |
-| `--report PATH` | `given-report/report.json` | The JSON report. The default is where a bare `--given-json` writes it. |
+| `--report PATH` | `given-report/report.json` | The JSON report. |
 | `--report-url URL` | the URL in the JSON report | The URL the HTML report is served from, like `--given-report-url`. |
 | `--report-path PATH` | none | Where the HTML report sits in the repository once your docs build has placed it, so relative links to it are read too. |
 | `--list` | off | `check` only. Print every report link on a line of its own, `path:line: glyph kind key` (`link` in place of the glyph for a plain report link), with its citation findings indented under it. The summary and exit code stay as they are. |
@@ -114,7 +114,7 @@ pytest-given coverage
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `JSON_FILE` | `given-report/report.json` | The JSON report. The default is where a bare `--given-json` writes it. |
+| `JSON_FILE` | `given-report/report.json` | The JSON report. |
 
 It prints a JSON array to stdout, one record per sentence in story then sentence order: `story_id`, `sentence_id`, `tracked` (false for a sentence with fewer than two glossary terms, which only a [pin](guide/domain-storytelling.md#pins) can cover) and `scenario_ids`.
 

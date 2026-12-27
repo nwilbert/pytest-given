@@ -59,9 +59,8 @@ def test_discarding_reports_an_unlink_failure_instead_of_raising(
 
 
 def test_a_sink_path_that_cannot_be_a_report_file_is_refused(tmp_path) -> None:
-    """A bare `--given-html` consumes the next argument, so a mis-ordered
-    invocation would otherwise aim the renderer at the user's own source file —
-    and the discard would then unlink it as a stale report."""
+    """A mistyped path would otherwise aim the renderer at the user's own source
+    file — and the discard would then unlink it as a stale report."""
     source = tmp_path / 'test_demo.py'
     source.write_text('def test_x(): pass', encoding='utf-8')
     with pytest.raises(PytestGivenError) as excinfo:

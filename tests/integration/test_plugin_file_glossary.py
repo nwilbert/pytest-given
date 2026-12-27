@@ -51,8 +51,8 @@ def test_file_glossary_kinds_resolved_in_report(pytester):
         attach('GLOSSARY.md', GLOSSARY_MD.strip())
         attach('test_file.py', TEST_FILE.strip())
         json_path = pytester.path / 'report.json'
-    with when('the suite runs with --given-json'):
-        result = pytester.runpytest_subprocess('--given-json', str(json_path))
+    with when('the suite runs with a JSON --given-report'):
+        result = pytester.runpytest_subprocess('--given-report', str(json_path))
     with then('the scenario passes'):
         result.assert_outcomes(passed=1)
     with then(
@@ -96,7 +96,7 @@ def test_paragraph_glossary_discovered_in_conftest(pytester):
     pytester.makeconftest(PARAGRAPH_CONFTEST)
     pytester.makepyfile(test_file=PARAGRAPH_TEST_FILE)
     json_path = pytester.path / 'report.json'
-    result = pytester.runpytest_subprocess('--given-json', str(json_path))
+    result = pytester.runpytest_subprocess('--given-report', str(json_path))
     result.assert_outcomes(passed=1)
     data = json.loads(json_path.read_text(encoding='utf-8'))
     [term] = data['glossary']['terms']
@@ -144,8 +144,10 @@ def test_saved_json_rerenders_sections_and_avoid(pytester):
         attach('conftest.py', SECTIONED_CONFTEST.strip())
         json_path = pytester.path / 'report.json'
         html_path = pytester.path / 'report.html'
-    with when(t'it runs with --given-json and the {pg["report"]} is re-rendered'):
-        result = pytester.runpytest_subprocess('--given-json', str(json_path))
+    with when(
+        t'it runs with a JSON --given-report and the {pg["report"]} is re-rendered'
+    ):
+        result = pytester.runpytest_subprocess('--given-report', str(json_path))
         report = read_report(json_path)
         exit_code = main(['report', str(json_path), '-o', str(html_path)])
     with then('the run passes and the re-render succeeds'):

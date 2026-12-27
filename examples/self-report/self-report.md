@@ -134,10 +134,10 @@
 - **then** it exits 2, as for a report it cannot read
 - **then** the error names the URL it looked for
 
-## ✓ Without `--report`, `citations` reads the JSON «report» a bare `--given-json` writes
+## ✓ Without `--report`, `citations` reads the JSON «report» at `given-report/report.json`
 `tests/integration/test_cli_citations.py::test_citations_without_report_reads_the_default_json_report`
 
-- **given** a JSON «report» at `given-report/report.json`
+- **given** a JSON «report» at that path
 - **given** a document with a stale «citation»
     - 📎 document:
         ```
@@ -333,7 +333,7 @@
             with then("the guest holds one key"):
                 assert keys == 1
         ```
-- **when** the suite runs with --given-json
+- **when** the suite runs with a JSON --given-report
 - **then** the test passes
 - **then** the «scenario» carries its title, its «tag» and its three «steps»
 - **then** the given «step» holds a «term ref» to the term
@@ -342,7 +342,7 @@
 `tests/integration/test_plugin.py::test_the_json_report_records_its_kind_and_schema_version` · delta, spec/delta-report
 
 - **given** a suite with one «scenario»
-- **when** the suite runs with --given-json
+- **when** the suite runs with a JSON --given-report
 - **then** the «report»'s `metadata.kind` is `report` and its `metadata.schema_version` is this pytest-given's `REPORT_SCHEMA_VERSION`
 
 ## ✓ A chained failure reports the frames of its own error, and its cause apart
@@ -392,7 +392,7 @@
 `tests/integration/test_plugin.py::test_unannotated_test_not_in_report`
 
 - **given** a suite whose only test is undecorated
-- **when** the suite runs with --given-json
+- **when** the suite runs with a JSON --given-report
 - **then** the test itself passes
 - **then** the «report» holds no «scenario»
 
@@ -415,7 +415,7 @@
             with then(f"value is {value}"):
                 assert value == 42
         ```
-- **when** the suite runs with --given-json
+- **when** the suite runs with a JSON --given-report
 - **then** the test passes
 - **then** the «step» from the fixture leads the recorded steps
 
@@ -440,7 +440,7 @@
             with then("it is one"):
                 assert slow == 1
         ```
-- **when** the suite runs with --given-json
+- **when** the suite runs with a JSON --given-report
 - **then** the test passes
 - **then** the recorded duration leaves out the half second of setup
 
@@ -461,7 +461,7 @@
             with then(t"sum is {expected}"):
                 assert a + b == expected
         ```
-- **when** the suite runs with --given-json
+- **when** the suite runs with a JSON --given-report
 - **then** both cases pass
 - **then** the two runs collapse into one «scenario»
 - **then** the «parameter table» holds a param column per argument
@@ -472,7 +472,7 @@
 `tests/integration/test_plugin.py::test_a_parameter_table_names_its_rows_by_their_case_ids` · parametrization, spec/parameter-table-case-ids
 
 - **given** a «parametrized scenario» whose first «case» is written {first_case}, the other left to pytest
-- **when** the suite runs with --given-md
+- **when** the suite runs with a Markdown --given-report
 - **then** both cases pass
 - **then** the «parameter table» case ID column is {id_column}
 - **then** a shown column puts the custom «case ID» beside the generated one
@@ -523,7 +523,7 @@
         def test_early():
             attach("log", "too early")
         ```
-- **when** the suite runs with --given-json
+- **when** the suite runs with a JSON --given-report
 - **then** pytest counts the test xfailed, and the run fails all the same
 - **then** no «report» is written, and the summary names the test and what pytest-given refused
 
@@ -544,7 +544,7 @@
             with then("9 coffees are left"):
                 assert coffees == 9
         ```
-- **when** the suite runs with --given-json
+- **when** the suite runs with a JSON --given-report
 - **then** the test fails, naming the «step» and the missing `with`
 - **then** no «report» is written
 
@@ -591,7 +591,7 @@
 
 - **given** a «scenario» whose fixture raises in {phase}
     - 📎 suite — *see parameter table*
-- **when** the suite runs with --given-json
+- **when** the suite runs with a JSON --given-report
 - **then** pytest counts {passed} passed and one error
 - **then** the «report» holds the «scenario», marked an error with the fixture's error
 
@@ -641,7 +641,7 @@
 
 - **given** a fixture decorated {order}, whose body ends in {body}
     - 📎 suite — *see parameter table*
-- **when** the suite runs with --given-json
+- **when** the suite runs with a JSON --given-report
 - **then** the «scenario» starts with the given «step» and its child
 
 | order | body | suite |
@@ -832,7 +832,7 @@
             with then("it is two"):
                 assert value == 2
         ```
-- **when** the suite runs with --given-json
+- **when** the suite runs with a JSON --given-report
 - **then** pytest counts the test xfailed
 - **then** the «report» marks the «scenario» xfailed with its reason, its steps and the error that broke it
 
@@ -854,7 +854,7 @@
             with then("it passes on a rerun"):
                 assert len(attempts) > 1
         ```
-- **when** the suite runs with pytest-rerunfailures and --given-json
+- **when** the suite runs with pytest-rerunfailures and a JSON --given-report
 - **then** pytest counts one rerun and one pass
 - **then** the «report» shows the «scenario» passed, with the steps of its second attempt
 
@@ -870,7 +870,7 @@
         guest = g.actor('Guest', 'Books a **Room** for a stay.')
         room = g.work_object('Room')
         ```
-- **when** the suite runs with --given-json
+- **when** the suite runs with a JSON --given-report
     - 📎 definition:
         ```
         {
@@ -919,7 +919,7 @@
             with when(t'the {guest} does a {search} for a {room}'):
                 pass
         ```
-- **when** the suite runs with --given-json
+- **when** the suite runs with a JSON --given-report
 - **then** the test passes
 - **then** the «scenario» binds both «stories» and covers the «sentence» of each
 
@@ -942,7 +942,7 @@
             with given('something'):
                 pass
         ```
-- **when** the suite runs with --given-json
+- **when** the suite runs with a JSON --given-report
 - **then** the report lists the «story», its «sentence» covered by nothing
 
 ## ✓ A pinned «scenario» still counts its «step» «pins»
@@ -969,7 +969,7 @@
             with given(t'the {guest} does a {search} for a {room}'):
                 pass
         ```
-- **when** the suite runs with --given-json
+- **when** the suite runs with a JSON --given-report
 - **then** the «scenario» covers both pinned «sentences» and not the one its narration would match
 
 ## ✓ A «step» «pin» into a «story» outside stories= covers it
@@ -992,7 +992,7 @@
             with given('thing', pins=b[1]):
                 pass
         ```
-- **when** the suite runs with --given-json
+- **when** the suite runs with a JSON --given-report
 - **then** the «scenario» passes and covers the pinned «sentence», in the «story» it did not name
 
 ## ✓ A wide «fixture recording» keeps its «pins» in every «scenario» it is grafted into
@@ -1029,7 +1029,7 @@
         def test_second(wide):
             pass
         ```
-- **when** the suite runs with --given-json
+- **when** the suite runs with a JSON --given-report
 - **then** every test passes, and both «scenarios» cover the pinned «sentence», whichever «story» they name
 
 ## ✓ A «given annotation»'s «pin» lands on the «step» it adds
@@ -1193,7 +1193,7 @@
             with when(t'the {guest} arrives'):
                 pass
         ```
-- **when** the suite runs with --given-json
+- **when** the suite runs with a JSON --given-report
 - **then** the «report» carries the «glossary»
 
 ## ✓ A «glossary» a test constructs while it runs is not the suite's «glossary»
@@ -1212,7 +1212,7 @@
         def test_x():
             Glossary().actor('Host')
         ```
-- **when** the suite runs with --given-json
+- **when** the suite runs with a JSON --given-report
 - **then** the «report» carries the module's «glossary»
 
 ## ✓ A suite's modules may construct only one «glossary»
@@ -1236,7 +1236,7 @@
         def test_x():
             pass
         ```
-- **when** the suite runs with --given-json
+- **when** the suite runs with a JSON --given-report
 - **then** the run fails without a «report», naming where each «glossary» was constructed
 
 ## ✓ A «given annotation» is narrated even when a type in the signature cannot be resolved
@@ -1265,7 +1265,7 @@
             with then('it is taken'):
                 assert shop
         ```
-- **when** the suite runs with --given-json
+- **when** the suite runs with a JSON --given-report
 - **then** both given «steps» are in the «report»
 
 ## ✓ A `Template` «given annotation» on an unparametrized «scenario» fails that «scenario»
@@ -1361,11 +1361,11 @@
 - **then** the run passes
 - **then** no report directory appears in the default location
 
-## ✓ A bare `--given-md` prints the «narration» to stdout
-`tests/integration/test_plugin.py::test_given_md_prints_fenced_block`
+## ✓ `--given-report -` prints the «narration» to stdout
+`tests/integration/test_plugin.py::test_a_dash_prints_a_fenced_block`
 
 - **given** a suite with one «scenario»
-- **when** the suite runs with a bare --given-md
+- **when** the suite runs with `--given-report -`
 - **then** the narration is printed between the fence markers
 
 ## ✓ A «report» is not written over by a run that runs no tests · 3 cases
@@ -1387,14 +1387,14 @@
 `tests/integration/test_plugin.py::test_given_md_lines_ini_drops_the_anchor_line`
 
 - **given** a suite with one «scenario», and `given_md_lines = false`
-- **when** the suite runs with --given-md
+- **when** the suite runs with a Markdown --given-report
 - **then** the anchor is the node ID, without a line number
 
 ## ✓ `--given-md-source` ends each «scenario» of the Markdown «report» with its test function, under its line numbers
 `tests/integration/test_plugin.py::test_given_md_source_shows_the_test_function`
 
 - **given** a suite with one «scenario»
-- **when** the suite runs with --given-md and --given-md-source
+- **when** the suite runs with `--given-report -` and `--given-md-source`
 - **then** the «narration» is followed by the test function, decorator included, each line numbered as in the file
     - 📎 Rendered Markdown:
         ````
@@ -1419,20 +1419,29 @@
         ```
         ````
 
-## ✓ `--given-html` alone writes no JSON «report»
-`tests/integration/test_plugin.py::test_given_html_alone_writes_no_json`
+## ✓ Each `--given-report` path writes the format its suffix names
+`tests/integration/test_plugin.py::test_each_report_path_writes_the_format_of_its_suffix`
 
 - **given** a suite with one «scenario»
-- **when** the suite runs with --given-html alone
+- **when** the suite runs with a `.json`, an `.html` and an `.md` path
+- **then** the JSON file holds the «report» data
+- **then** the HTML file holds a page
+- **then** the Markdown file holds the narration
+
+## ✓ An HTML path alone writes no JSON «report»
+`tests/integration/test_plugin.py::test_an_html_path_alone_writes_no_json`
+
+- **given** a suite with one «scenario»
+- **when** the suite runs with an HTML --given-report alone
 - **then** the HTML rendering is written
 - **then** no JSON lands in the default location
 
-## ✓ An output flag pointed at a source file is refused before the suite runs
+## ✓ A `--given-report` path naming a source file is refused before the suite runs
 `tests/integration/test_plugin.py::test_a_sink_path_that_is_not_a_report_file_is_refused` · validation
 
 - **given** a suite with one «scenario»
-- **when** a bare --given-html swallows the test path that follows it
-- **then** the run is refused, naming the path and the flag-order fix
+- **when** the suite runs with --given-report naming the test file
+- **then** the run is refused, naming the path and the suffixes it takes
 - **then** the source file is left exactly as it was, not overwritten
 
 ## ✓ A rejected authoring form fails the run and writes no «report»
@@ -1477,7 +1486,7 @@
 
 - **given** a suite that passes
 - **given** a console whose code page is cp1252, which has no status glyphs
-- **when** the suite runs with a bare --given-md, in its own process
+- **when** the suite runs with `--given-report -`, in its own process
 - **then** the scenario heading carries its ✓ glyph, not an escape
 
 ## ✓ An unknown theme stops the run before it collects
@@ -1503,7 +1512,7 @@
             with then('it brews'):
                 assert cup_size
         ```
-- **when** the suite runs with --given-json
+- **when** the suite runs with a JSON --given-report
 - **then** both cases pass
 - **then** each «case» is its own «scenario», titled as authored and naming its «case ID» and «node ID», with no «parameter table»
 
@@ -1567,7 +1576,7 @@
             with given(t'a step that {pinned:pins it|does not pin it}'):
                 assert pinned in (False, True)
         ```
-- **when** the suite runs with --given-md
+- **when** the suite runs with a Markdown --given-report
     - 📎 report:
         ```
         # test_a_boolean_column_reads_as_phrases_in_the_step0
@@ -1601,7 +1610,7 @@
             with given(t'a step that {pinned:pins it|does not pin it}'):
                 assert pinned in (True, None)
         ```
-- **when** the suite runs with --given-md
+- **when** the suite runs with a Markdown --given-report
 - **then** that «case» fails and the other passes
 - **then** the failure names the spec and the type of the value
 - **then** no «report» is written
@@ -1621,7 +1630,7 @@
             with given('a step'):
                 assert pinned in (True, None)
         ```
-- **when** the suite runs with --given-md
+- **when** the suite runs with a Markdown --given-report
 - **then** the run names the slot, the test and the type of the value
 - **then** no «report» is written
 
@@ -1659,7 +1668,7 @@
             with when(t'{g["Guest"]} {g["search"]("searches for")} a {g["Room"]}'):
                 pass
         ```
-- **when** the suite runs with --given-json
+- **when** the suite runs with a JSON --given-report
 - **then** the scenario passes
 - **then** each «term» in the «report» takes the kind of its «slot»: actor, activity, object
 
@@ -1677,7 +1686,7 @@
         guest = people.actor('Guest', avoid=['Customer (too broad)', '**Client**'])
         room = places.work_object('Room')
         ```
-- **when** it runs with --given-json and the «report» is re-rendered
+- **when** it runs with a JSON --given-report and the «report» is re-rendered
 - **then** the run passes and the re-render succeeds
 - **then** the «glossary» view groups the «terms» by «glossary section»
 - **then** the «avoided words» survive, note included
@@ -1706,14 +1715,14 @@
 `tests/integration/test_plugin_images.py::test_markdown_on_stdout_names_an_image` · spec/image-attachments
 
 - **given** a «step» that attaches the bytes of a PNG screenshot
-- **when** the suite runs with a bare --given-md
+- **when** the suite runs with `--given-report -`
 - **then** the image shows as `[image: Screenshot, image/png]`
 
 ## ✓ A test that attaches `bytes` or a path that is no image, or not of the format it names, fails the run, and the message says what to pass · 3 cases
 `tests/integration/test_plugin_images.py::test_what_is_no_image_fails_the_run` · validation, spec/image-attachments
 
 - **given** a test that calls attach with the label Screenshot and {content}
-- **when** the suite runs with --given-json
+- **when** the suite runs with a JSON --given-report
 - **then** the run fails and writes no report
 - **then** the message suggests {remedy}
 
@@ -1950,7 +1959,7 @@
 
 | case ID | args | dist |
 |---|---|---|
-| bare | -n 2 --given-json=report.json | loadfile |
+| bare | -n 2 --given-report=report.json | loadfile |
 | loadfile | -n 2 --dist loadfile --given-lint | loadfile |
 | neither | -n 2 --no-given-lint | load |
 
@@ -1963,9 +1972,9 @@
 
 | case ID | args |
 |---|---|
-| load | -n 2 --dist load --given-json=report.json |
+| load | -n 2 --dist load --given-report=report.json |
 | worksteal | -n 2 --dist worksteal --given-lint |
-| distload | -n 2 -d --given-json=report.json |
+| distload | -n 2 -d --given-report=report.json |
 
 ## ✓ Under pytest-xdist, the «report» and the «narration lint» see the same «scenario»s, «story»s and «glossary» as a serial run
 `tests/integration/test_plugin_xdist.py::test_an_xdist_run_reports_and_lints_like_a_serial_one` · spec/xdist-reports

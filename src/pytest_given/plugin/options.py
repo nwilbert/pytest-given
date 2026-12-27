@@ -8,20 +8,21 @@ only for an HTML run, because the `github` one shells out to `git remote`.
 
 import argparse
 from pathlib import Path
+from typing import NamedTuple
 
 import pytest
 
 from ..lint import parse_lint_config
 from ..model import PytestGivenError, resolve_report_url
 from ..report import (
-    DEFAULT_HTML_PATH,
-    DEFAULT_JSON_PATH,
     DEFAULT_THEME,
     EMBED_ATTACHMENTS_HELP,
+    HTML_SUFFIXES,
+    JSON_SUFFIXES,
+    MD_SUFFIXES,
     SOURCE_LINK_HELP,
     THEME_HELP,
     SinkConfig,
-    Theme,
     resolve_source_link_template,
     resolve_theme,
 )
@@ -32,34 +33,16 @@ from .state import GivenConfig, store_given_config
 def pytest_addoption(parser: pytest.Parser) -> None:
     group = parser.getgroup('given', 'pytest-given report generation')
     group.addoption(
-        '--given-json',
-        nargs='?',
-        const=str(DEFAULT_JSON_PATH),
+        '--given-report',
+        action='append',
         default=None,
+        metavar='PATH',
         help=(
-            'Write JSON report data. Bare uses the default path; =PATH '
-            'overrides. Off when absent.'
-        ),
-    )
-    group.addoption(
-        '--given-html',
-        nargs='?',
-        const=str(DEFAULT_HTML_PATH),
-        default=None,
-        help=(
-            'Write the HTML report. Bare uses the default path; =PATH '
-            'overrides. Off when absent.'
-        ),
-    )
-    group.addoption(
-        '--given-md',
-        nargs='?',
-        const='-',
-        default=None,
-        help=(
-            'Write the Markdown report. Bare renders to stdout between '
+            'Write a report, in the format its suffix names: .json, .html or '
+            '.md. A - prints the Markdown report to stdout, between '
             '<!-- pytest-given:md:start --> / <!-- pytest-given:md:end --> '
-            'markers; =PATH writes a file. Off when absent.'
+            'markers. Repeat it to write several; the last path of a format '
+            'wins. Off when absent.'
         ),
     )
     group.addoption(
@@ -196,12 +179,13 @@ def pytest_configure(config: pytest.Config) -> None:
         lint = parse_lint_config(
             config.getini('given_lint_rules'), config.getini('given_lint_ignore')
         )
+        paths = _report_paths(config)
         source_link_template = (
             resolve_source_link_template(
                 _cli_over_ini(config, 'given_source_link', str),
                 setting=_setting_spelling(config, 'given_source_link'),
             )
-            if config.getoption('given_html') is not None
+            if paths.html is not None
             else None
         )
         theme = resolve_theme(
@@ -212,11 +196,17 @@ def pytest_configure(config: pytest.Config) -> None:
             _cli_over_ini(config, 'given_report_url', str),
             setting=_setting_spelling(config, 'given_report_url'),
         )
-        sinks = _resolve_sinks(
-            config,
-            source_link_template,
-            theme,
+        sinks = SinkConfig(
+            json_path=paths.json,
+            html_path=paths.html,
+            md_path=paths.md,
+            md_to_stdout=paths.md_to_stdout,
             md_lines=_cli_over_ini(config, 'given_md_lines', bool),
+            md_source=bool(config.getoption('given_md_source')),
+            source_link_template=source_link_template,
+            source_root=config.rootpath,
+            theme=theme,
+            embed_attachments=bool(config.getoption('given_embed_attachments')),
         )
     except PytestGivenError as error:
         raise pytest.UsageError(str(error)) from error
@@ -295,33 +285,34 @@ def _resolve_title(config: pytest.Config) -> str | None:
     return _cli_over_ini(config, 'given_title', str) or None
 
 
-def _resolve_sinks(
-    config: pytest.Config,
-    source_link_template: str | None,
-    theme: Theme,
-    md_lines: bool,
-) -> SinkConfig:
-    """The three sink flags, resolved into the pytest-free shape `report/`
-    reads. CLI-only, so there is no ini precedence to settle here."""
-    md_opt = config.getoption('given_md')
-    json_opt = config.getoption('given_json')
-    html_opt = config.getoption('given_html')
-    try:
-        return SinkConfig(
-            json_path=Path(json_opt) if json_opt is not None else None,
-            html_path=Path(html_opt) if html_opt is not None else None,
-            md_path=Path(md_opt) if md_opt is not None and md_opt != '-' else None,
-            md_to_stdout=md_opt == '-',
-            md_lines=md_lines,
-            md_source=bool(config.getoption('given_md_source')),
-            source_link_template=source_link_template,
-            source_root=config.rootpath,
-            theme=theme,
-            embed_attachments=bool(config.getoption('given_embed_attachments')),
-        )
-    except PytestGivenError as error:
-        raise PytestGivenError(
-            f'{error} A bare --given-json/--given-html/--given-md takes the '
-            'next argument as its path, so write the path with an "=" '
-            '(--given-html=PATH) or put the bare flag last.'
-        ) from error
+class _ReportPaths(NamedTuple):
+    """What the `--given-report` flags ask for."""
+
+    json: Path | None = None
+    html: Path | None = None
+    md: Path | None = None
+    md_to_stdout: bool = False
+
+
+def _report_paths(config: pytest.Config) -> _ReportPaths:
+    """Later paths replace earlier ones of the same format, so that the command
+    line overrides `addopts`, which pytest puts before it."""
+    paths = _ReportPaths()
+    for value in config.getoption('given_report') or ():
+        path = Path(value)
+        suffix = path.suffix.lower()
+        if value == '-':
+            paths = paths._replace(md_to_stdout=True)
+        elif suffix in JSON_SUFFIXES:
+            paths = paths._replace(json=path)
+        elif suffix in HTML_SUFFIXES:
+            paths = paths._replace(html=path)
+        elif suffix in MD_SUFFIXES:
+            paths = paths._replace(md=path)
+        else:
+            *others, last = (*JSON_SUFFIXES, *HTML_SUFFIXES, *MD_SUFFIXES)
+            raise PytestGivenError(
+                f'--given-report takes a path ending in {", ".join(others)} or '
+                f'{last}, or - to print the Markdown report, but got {value!r}.'
+            )
+    return paths

@@ -45,7 +45,7 @@ _OK = pytest.ExitCode.OK.value
 @pytest.mark.parametrize(
     ('args', 'dist'),
     [
-        ('-n 2 --given-json=report.json', 'loadfile'),
+        ('-n 2 --given-report=report.json', 'loadfile'),
         ('-n 2 --dist loadfile --given-lint', 'loadfile'),
         ('-n 2 --no-given-lint', 'load'),
     ],
@@ -74,9 +74,9 @@ def test_a_report_or_lint_under_xdist_runs_on_loadfile(pytester, args, dist):
 @pytest.mark.parametrize(
     'args',
     [
-        '-n 2 --dist load --given-json=report.json',
+        '-n 2 --dist load --given-report=report.json',
         '-n 2 --dist worksteal --given-lint',
-        '-n 2 -d --given-json=report.json',
+        '-n 2 -d --given-report=report.json',
     ],
     ids=['load', 'worksteal', 'distload'],
 )
@@ -98,7 +98,7 @@ def test_a_dist_in_addopts_counts_as_chosen(pytester):
         """
     )
     pytester.makepyfile(_SUITE)
-    result = pytester.runpytest('-n', '2', '--given-json=report.json')
+    result = pytester.runpytest('-n', '2', '--given-report=report.json')
     assert result.ret == _USAGE_ERROR
 
 
@@ -110,7 +110,7 @@ def test_a_dist_without_workers_runs_serially(pytester):
         """
     )
     pytester.makepyfile(_SUITE)
-    result = pytester.runpytest('--given-json=report.json')
+    result = pytester.runpytest('--given-report=report.json')
     assert result.ret == _OK
     assert (pytester.path / 'report.json').exists()
 
@@ -126,7 +126,7 @@ def test_a_plugin_loaded_from_a_conftest_picks_loadfile_for_a_bare_n(
     )
     pytester.makepyfile(_SUITE)
     result = pytester.runpytest(
-        '-p', 'xdist', '-n', '2', '--given-json=report.json', '--collect-only'
+        '-p', 'xdist', '-n', '2', '--given-report=report.json', '--collect-only'
     )
     assert result.ret == _OK
     assert 'dist mode: loadfile' in result.stdout.str()
@@ -134,7 +134,7 @@ def test_a_plugin_loaded_from_a_conftest_picks_loadfile_for_a_bare_n(
 
 def test_the_dist_refusal_names_loadfile(pytester):
     pytester.makepyfile(_SUITE)
-    result = pytester.runpytest('-n', '2', '--dist', 'load', '--given-md=report.md')
+    result = pytester.runpytest('-n', '2', '--dist', 'load', '--given-report=report.md')
     result.stderr.fnmatch_lines(['*not with --dist load*--dist loadfile*'])
     assert not (pytester.path / 'report.md').exists()
 
@@ -246,9 +246,9 @@ def test_an_xdist_run_reports_and_lints_like_a_serial_one(pytester):
     with given('an ignore entry for test_a.py and an empty step in test_b.py'):
         pytester.makeini(_IGNORE_TEST_A_ONLY_THEN)
     with when('the suite runs with --given-lint without -n, and on 2 xdist workers'):
-        serial = pytester.runpytest('--given-lint', '--given-json=serial.json')
+        serial = pytester.runpytest('--given-lint', '--given-report=serial.json')
         distributed = pytester.runpytest(
-            '-n', '2', '-v', '--given-lint', '--given-json=xdist.json'
+            '-n', '2', '-v', '--given-lint', '--given-report=xdist.json'
         )
     with then('each file ran on a worker of its own'):
         # The lint's failure counts as one error.
@@ -311,7 +311,7 @@ class _AsWorker:
 def test_a_worker_sends_its_capture_instead_of_writing(pytester):
     pytester.makepyfile(_SUITE)
     worker = _AsWorker()
-    result = pytester.runpytest('--given-json=report.json', plugins=[worker])
+    result = pytester.runpytest('--given-report=report.json', plugins=[worker])
     assert result.ret == _OK
     assert not (pytester.path / 'report.json').exists()
     output = worker.workeroutput['pytest_given']
@@ -325,7 +325,7 @@ def test_a_worker_sends_its_capture_instead_of_writing(pytester):
 def test_a_worker_sends_its_refusal(pytester):
     pytester.makepyfile(_REFUSED)
     worker = _AsWorker()
-    result = pytester.runpytest('--given-json=report.json', plugins=[worker])
+    result = pytester.runpytest('--given-report=report.json', plugins=[worker])
     assert result.ret == _OK
     output = worker.workeroutput['pytest_given']
     assert output['capture'] is None
@@ -384,7 +384,7 @@ def test_every_workers_test_refusals_are_listed_together(pytester):
         for worker_id in ('gw0', 'gw1')
     ]
     result = pytester.runpytest(
-        '--given-json=report.json', plugins=[_AsController(*workers)]
+        '--given-report=report.json', plugins=[_AsController(*workers)]
     )
     assert result.ret == pytest.ExitCode.TESTS_FAILED
     assert result.stdout.str().count('these tests raised a PytestGivenError') == 1
@@ -409,7 +409,7 @@ def test_every_workers_grouping_refusal_is_listed(pytester):
         for worker_id in ('gw0', 'gw1')
     ]
     result = pytester.runpytest(
-        '--given-json=report.json', plugins=[_AsController(*workers)]
+        '--given-report=report.json', plugins=[_AsController(*workers)]
     )
     assert result.ret == pytest.ExitCode.TESTS_FAILED
     result.stdout.fnmatch_lines(['gw0 refused', 'gw1 refused'])
@@ -476,11 +476,11 @@ def _line_after(lines: list[str], header: str) -> str:
 def test_a_worker_refusal_fails_the_run_like_a_serial_one(pytester):
     pytester.makepyfile(_REFUSED)
     worker = _AsWorker()
-    pytester.runpytest('--given-json=report.json', plugins=[worker])
-    serial = pytester.runpytest('--given-json=report.json')
+    pytester.runpytest('--given-report=report.json', plugins=[worker])
+    serial = pytester.runpytest('--given-report=report.json')
     refused = _Worker('gw0', output=worker.workeroutput['pytest_given'])
     distributed = pytester.runpytest(
-        '--given-json=report.json', plugins=[_AsController(refused)]
+        '--given-report=report.json', plugins=[_AsController(refused)]
     )
     assert distributed.ret == pytest.ExitCode.TESTS_FAILED
     header = 'pytest-given: report not written'
@@ -504,7 +504,7 @@ def test_a_crashed_worker_fails_the_report(pytester, previous_report, workers, m
     pytester.makepyfile(_SUITE)
     crashed = [_Worker(worker, downs=('crashed',)) for worker in workers]
     result = pytester.runpytest(
-        '--given-json=report.json', plugins=[_AsController(*crashed)]
+        '--given-report=report.json', plugins=[_AsController(*crashed)]
     )
     assert result.ret == pytest.ExitCode.TESTS_FAILED
     result.stdout.fnmatch_lines([f'*{message}*'])
@@ -518,7 +518,7 @@ def test_an_interrupted_xdist_run_keeps_the_previous_report(pytester, previous_r
     still_up = _Worker('gw0', downs=())
     finished = _Worker('gw1', output=_empty_capture())
     controller = _AsController(still_up, finished, interrupted=True)
-    result = pytester.runpytest('--given-json=report.json', plugins=[controller])
+    result = pytester.runpytest('--given-report=report.json', plugins=[controller])
     result.stdout.fnmatch_lines(['*interrupted before every pytest-xdist worker*'])
     result.stdout.no_fnmatch_line('*went down before sending*')
     assert previous_report.read_text(encoding='utf-8') == 'previous'
@@ -530,7 +530,7 @@ def test_a_worker_hit_by_ctrl_c_keeps_the_capture_it_sent(pytester, previous_rep
     pytester.makepyfile(_SUITE)
     hit = _Worker('gw0', output=_empty_capture(), downs=(None, 'keyboard-interrupt'))
     controller = _AsController(hit, interrupted=True)
-    pytester.runpytest('--given-json=report.json', plugins=[controller])
+    pytester.runpytest('--given-report=report.json', plugins=[controller])
     report = json.loads(previous_report.read_text(encoding='utf-8'))
     assert report['scenarios'] == []
 
@@ -551,7 +551,7 @@ def test_slugs_are_unique_across_workers(pytester):
     pytester.makepyfile(**{'a/test_x.py': test_file, 'b/test_x.py': test_file})
     for package in ('a', 'b'):
         (pytester.path / package / '__init__.py').write_text('')
-    result = pytester.runpytest('-n', '2', '--given-json=report.json')
+    result = pytester.runpytest('-n', '2', '--given-report=report.json')
     result.assert_outcomes(passed=2)
     data = json.loads((pytester.path / 'report.json').read_text(encoding='utf-8'))
     assert sorted(s['slug'] for s in data['scenarios']) == ['a/x/pay', 'b/x/pay']

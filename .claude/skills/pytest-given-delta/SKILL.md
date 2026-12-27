@@ -21,8 +21,9 @@ Both must come from full runs: a scenario that a partial run left out reads as r
 
     git worktree add <scratch>/before/<project> <BEFORE_SHA>
     cd <scratch>/before/<project>
-    pytest -m pytest_given --given-json=<scratch>/before.json
+    pytest -m pytest_given --given-report=<scratch>/before.json
 
+- Keep the `=`: after a space, pytest can take an existing report for a test path and move its rootdir, which changes every node ID.
 - Name the worktree directory after the project: a report's `project` is its rootdir's name.
 - Unset `GITHUB_SHA`, `CI_COMMIT_SHA` and `BUILDKITE_COMMIT` for that run, or a report built inside CI carries the current commit's SHA.
 - Run `pytest-given delta` from the current checkout, so it reads the current rename log.

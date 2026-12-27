@@ -5,9 +5,7 @@ from pathlib import Path
 
 from ..report import DEFAULT_JSON_PATH
 
-JSON_REPORT_DEFAULT_HELP = (
-    f'(default: {DEFAULT_JSON_PATH.as_posix()}, where a bare --given-json writes it)'
-)
+JSON_REPORT_DEFAULT_HELP = f'(default: {DEFAULT_JSON_PATH.as_posix()})'
 
 
 def add_json_report_argument(parser: argparse.ArgumentParser) -> None:

@@ -47,7 +47,7 @@ Each kind of artifact works on its own; using scenarios only is a perfectly good
 
 Run `pytest` and `pytest-given` through the project's own runner, such as `uv run` or tox.
 
-- Render the scenarios you changed and read the output as a spec. Every step text must describe something its body actually does: `pytest <selection> --given-md`
+- Render the scenarios you changed and read the output as a spec. Every step text must describe something its body actually does: `pytest <selection> --given-report -`
 - If the project uses the narration lint, run it on the whole suite: `pytest --given-lint`. A selection fails on a `given_lint_ignore` entry for a test it skips. The lint catches structural lies, such as empty steps or a `then` that checks nothing. It can't check whether the narration is true; that is the author's job.
 - If Markdown documents cite the report, run `pytest-given citations check` and hand its citation findings to the `pytest-given-citing` skill. A changed step body under the same narration changes no citation, so reread each sentence that `citations check --covering <node ID>` lists.
 - If the project keeps a rename log (`given-renames.toml`), record a renamed test, case or term in it, as the `pytest-given-delta` skill describes.

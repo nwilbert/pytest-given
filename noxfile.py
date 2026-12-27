@@ -276,8 +276,8 @@ def _smoke_test_install(
             *install_args,
             'pytest',
             'test_smoke.py',
-            '--given-md=smoke.md',
-            '--given-html=smoke.html',
+            '--given-report=smoke.md',
+            '--given-report=smoke.html',
             '-q',
         )
         narration = (workdir / 'smoke.md').read_text(encoding='utf-8')
@@ -557,9 +557,9 @@ def _regenerate_examples(session: nox.Session) -> None:
         session.run(
             'pytest',
             test_file,
-            f'--given-json=examples/{slug}/{slug}.json',
-            f'--given-html=examples/{slug}/{slug}.html',
-            f'--given-md=examples/{slug}/{slug}.md',
+            f'--given-report=examples/{slug}/{slug}.json',
+            f'--given-report=examples/{slug}/{slug}.html',
+            f'--given-report=examples/{slug}/{slug}.md',
             f'--given-title={title}',
             '--given-source-link=github',
             f'--given-report-url={_PAGES_EXAMPLES_URL}/{slug}.html',
@@ -636,7 +636,7 @@ def _regenerate_delta_example(session: nox.Session) -> None:
                     'pytest',
                     _DELTA_EXAMPLE_FILE,
                     '--rootdir=.',
-                    f'--given-json={report.as_posix()}',
+                    f'--given-report={report.as_posix()}',
                     '--given-title=Delta Example',
                     # The after version fails a case on purpose.
                     '--tb=no',
@@ -869,9 +869,9 @@ def _regenerate_self_report(session: nox.Session) -> None:
         'tests',
         '-m',
         'pytest_given',
-        '--given-json=examples/self-report/self-report.json',
-        '--given-html=examples/self-report/self-report.html',
-        '--given-md=examples/self-report/self-report.md',
+        '--given-report=examples/self-report/self-report.json',
+        '--given-report=examples/self-report/self-report.html',
+        '--given-report=examples/self-report/self-report.md',
         '--given-title=pytest-given Self-Report',
         '--given-source-link=github',
         f'--given-report-url={_PAGES_EXAMPLES_URL}/self-report.html',
@@ -941,8 +941,8 @@ def benchmark(session: nox.Session) -> None:
     session.run(
         'pytest',
         'benchmarks/test_large_scenarios.py',
-        '--given-json=benchmarks/large-scenarios.json',
-        '--given-html=benchmarks/large-scenarios.html',
+        '--given-report=benchmarks/large-scenarios.json',
+        '--given-report=benchmarks/large-scenarios.html',
         '--given-source-link=github',
         # A report URL turns on the copy buttons and their citation lines.
         '--given-report-url=https://example.invalid/large-scenarios.html',

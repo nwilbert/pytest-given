@@ -4,14 +4,14 @@
 
 Source links add a clickable file:line link to each scenario card, story panel, and expanded glossary term, so you can jump straight to the code.
 
-Source links only exist in the HTML report. A run that writes no HTML ignores the setting completely and doesn't even check it, so a typo in the preset only shows up when you run with `--given-html`.
+Source links only exist in the HTML report. A run that writes no HTML ignores the setting completely and doesn't even check it, so a typo in the preset only shows up when you run with an HTML `--given-report`.
 
 ```toml
 [tool.pytest]
 given_source_link = "vscode"
 ```
 
-Or pass it on the CLI: `pytest --given-html --given-source-link=vscode`.
+Or pass it on the CLI: `pytest --given-report report.html --given-source-link=vscode`.
 
 | Preset    | Opens in     | Template                                                                              |
 |-----------|--------------|----------------------------------------------------------------------------------------|

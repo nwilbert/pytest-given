@@ -48,9 +48,9 @@ def test_an_attached_image_is_stored_beside_each_report_file(pytester):
         pytester.makepyfile(_suite(repr(PNG)))
     with when('the suite writes its JSON, HTML and Markdown reports'):
         result = pytester.runpytest(
-            '--given-json=report.json',
-            '--given-html=report.html',
-            '--given-md=report.md',
+            '--given-report=report.json',
+            '--given-report=report.html',
+            '--given-report=report.md',
         )
     with then('the run passes'):
         assert result.ret == _OK
@@ -83,8 +83,8 @@ def test_embedded_images_leave_the_html_one_file(pytester):
         pytester.makepyfile(_suite(repr(PNG)))
     with when('the suite writes its JSON and HTML with --given-embed-attachments'):
         result = pytester.runpytest(
-            '--given-json=report.json',
-            '--given-html=report.html',
+            '--given-report=report.json',
+            '--given-report=report.html',
             '--given-embed-attachments',
         )
     with then('the run passes'):
@@ -104,8 +104,8 @@ def test_embedded_images_leave_the_html_one_file(pytester):
 def test_markdown_on_stdout_names_an_image(pytester):
     with given(t'a {pg["step"]} that attaches the bytes of a PNG screenshot'):
         pytester.makepyfile(_suite(repr(PNG)))
-    with when('the suite runs with a bare --given-md'):
-        result = pytester.runpytest('--given-md')
+    with when('the suite runs with `--given-report -`'):
+        result = pytester.runpytest('--given-report=-')
     with then('the image shows as `[image: Screenshot, image/png]`'):
         assert '[image: Screenshot, image/png]' in result.stdout.str()
 
@@ -128,8 +128,8 @@ def test_what_is_no_image_fails_the_run(pytester, content, remedy):
     with given(t'a test that calls attach with the label Screenshot and {content}'):
         (pytester.path / 'app.log').write_text('a line', encoding='utf-8')
         pytester.makepyfile(_suite(content))
-    with when('the suite runs with --given-json'):
-        result = pytester.runpytest('--given-json=report.json')
+    with when('the suite runs with a JSON --given-report'):
+        result = pytester.runpytest('--given-report=report.json')
     with then('the run fails and writes no report'):
         assert result.ret == _FAILED
         assert not (pytester.path / 'report.json').exists()
@@ -144,7 +144,7 @@ def test_a_bad_image_fails_a_run_that_writes_no_report(pytester):
     result.stdout.fnmatch_lines(['*its bytes are no PNG*'])
 
 
-@pytest.mark.parametrize('args', [[], ['--given-lint'], ['--given-md']])
+@pytest.mark.parametrize('args', [[], ['--given-lint'], ['--given-report=-']])
 def test_a_run_that_writes_no_file_stages_nothing(pytester, monkeypatch, args):
     made: list[str | None] = []
     mkdtemp = tempfile.mkdtemp
@@ -172,14 +172,14 @@ def test_a_run_that_writes_no_file_stages_nothing(pytester, monkeypatch, args):
 )
 def test_the_staging_folder_goes_with_the_session(pytester, temp_dir, content, args):
     pytester.makepyfile(_suite(content))
-    pytester.runpytest('--given-json=report.json', *args)
+    pytester.runpytest('--given-report=report.json', *args)
     assert list(temp_dir.glob('pytest-given-*')) == []
 
 
 def test_a_path_that_is_not_there_fails_its_test_and_keeps_the_report(pytester):
     """The test failed to take its screenshot, which the report should show."""
     pytester.makepyfile(_suite("Path('missing.png')"))
-    result = pytester.runpytest('--given-json=report.json')
+    result = pytester.runpytest('--given-report=report.json')
     result.assert_outcomes(failed=1)
     result.stdout.fnmatch_lines(['*FileNotFoundError*missing.png*'])
     report = json.loads((pytester.path / 'report.json').read_text('utf-8'))
@@ -196,7 +196,7 @@ def test_a_staged_image_lost_during_the_run_warns(pytester):
             staged.unlink()
     """
     )
-    result = pytester.runpytest('--given-html=report.html')
+    result = pytester.runpytest('--given-report=report.html')
     result.assert_outcomes(passed=2, warnings=1)
     result.stdout.fnmatch_lines(['*PytestGivenWarning*is missing*'])
     assert (pytester.path / 'report.html').exists()
@@ -225,7 +225,7 @@ def test_an_image_attached_under_a_fake_file_system_is_stored(pytester, scope):
             pass
     """
     )
-    result = pytester.runpytest('--given-html=report.html')
+    result = pytester.runpytest('--given-report=report.html')
     result.assert_outcomes(passed=2)
     assert stored_files(pytester.path / 'report.html') == [image_name(PNG)]
 
@@ -240,7 +240,7 @@ def test_a_failing_finalizer_costs_no_image(pytester):
             raise RuntimeError('teardown')
     """)
     pytester.makepyfile(_suite(repr(PNG)))
-    result = pytester.runpytest('--given-html=report.html')
+    result = pytester.runpytest('--given-report=report.html')
     result.assert_outcomes(passed=1, errors=1)
     assert stored_files(pytester.path / 'report.html') == [image_name(PNG)]
 
@@ -251,7 +251,7 @@ def test_xdist_workers_stage_into_one_folder(pytester, temp_dir):
         test_b=_suite(repr(PNG)),
         test_c=_suite(repr(OTHER)),
     )
-    result = pytester.runpytest('-n', '2', '--given-html=report.html')
+    result = pytester.runpytest('-n', '2', '--given-report=report.html')
     result.assert_outcomes(passed=3)
     assert stored_files(pytester.path / 'report.html') == sorted(
         [image_name(PNG), image_name(OTHER)]
@@ -269,7 +269,7 @@ def test_a_worker_on_another_machine_refuses_images(pytester):
             node.workerinput['pytest_given_staging_dir'] = '/on/the/main/machine'
     """)
     pytester.makepyfile(_suite(repr(PNG)))
-    result = pytester.runpytest('-n', '1', '--given-html=report.html')
+    result = pytester.runpytest('-n', '1', '--given-report=report.html')
     assert result.ret == _FAILED
     result.stdout.fnmatch_lines(['*/on/the/main/machine*same machine*'])
     assert not (pytester.path / 'report.html').exists()

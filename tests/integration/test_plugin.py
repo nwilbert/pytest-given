@@ -45,8 +45,10 @@ def test_a_scenario_reaches_the_report_with_its_tags_and_term_refs(pytester, tmp
         pytester.makepyfile(suite)
         attach('suite', textwrap.dedent(suite).strip())
         json_path = tmp_path / 'report.json'
-    with when('the suite runs with --given-json', pins=adopt_pytest_given['write']):
-        result = pytester.runpytest(f'--given-json={json_path}')
+    with when(
+        'the suite runs with a JSON --given-report', pins=adopt_pytest_given['write']
+    ):
+        result = pytester.runpytest(f'--given-report={json_path}')
     with then('the test passes'):
         result.assert_outcomes(passed=1)
     with then(
@@ -79,8 +81,8 @@ def test_the_json_report_records_its_kind_and_schema_version(pytester, tmp_path)
             """
         )
         json_path = tmp_path / 'report.json'
-    with when('the suite runs with --given-json'):
-        result = pytester.runpytest(f'--given-json={json_path}')
+    with when('the suite runs with a JSON --given-report'):
+        result = pytester.runpytest(f'--given-report={json_path}')
     with then(
         t"the {pg['report']}'s `metadata.kind` is `report` and its "
         t"`metadata.schema_version` is this pytest-given's `REPORT_SCHEMA_VERSION`"
@@ -106,7 +108,7 @@ def test_report_metadata_lists_python_pytest_and_pytest_given(pytester, tmp_path
     )
     json_path = tmp_path / 'report.json'
 
-    pytester.runpytest(f'--given-json={json_path}').assert_outcomes(passed=1)
+    pytester.runpytest(f'--given-report={json_path}').assert_outcomes(passed=1)
 
     metadata = json.loads(json_path.read_text(encoding='utf-8'))['metadata']
     assert metadata['tools'] == [
@@ -134,7 +136,7 @@ def test_nested_steps(pytester, tmp_path):
         """
     )
     json_path = tmp_path / 'report.json'
-    result = pytester.runpytest(f'--given-json={json_path}')
+    result = pytester.runpytest(f'--given-report={json_path}')
     result.assert_outcomes(passed=1)
     data = json.loads(json_path.read_text(encoding='utf-8'))
     steps = data['scenarios'][0]['steps']
@@ -157,7 +159,7 @@ def test_failed_scenario(pytester, tmp_path):
         """
     )
     json_path = tmp_path / 'report.json'
-    result = pytester.runpytest(f'--given-json={json_path}')
+    result = pytester.runpytest(f'--given-report={json_path}')
     result.assert_outcomes(failed=1)
     data = json.loads(json_path.read_text(encoding='utf-8'))
     s = data['scenarios'][0]
@@ -186,7 +188,7 @@ def _failing_scenario_error(pytester, tmp_path, *extra):
         """
     )
     json_path = tmp_path / 'report.json'
-    result = pytester.runpytest(f'--given-json={json_path}', *extra)
+    result = pytester.runpytest(f'--given-report={json_path}', *extra)
     result.assert_outcomes(failed=1)
     return json.loads(json_path.read_text(encoding='utf-8'))['scenarios'][0]['error']
 
@@ -237,7 +239,7 @@ def test_chained_failure_keeps_the_frames_of_its_own_error(pytester, tmp_path):
         pytester.makepyfile(_CHAINED_FAILURE)
         json_path = tmp_path / 'report.json'
     with when('the suite fails and the report is written'):
-        result = pytester.runpytest(f'--given-json={json_path}')
+        result = pytester.runpytest(f'--given-report={json_path}')
         result.assert_outcomes(failed=1)
         error = json.loads(json_path.read_text(encoding='utf-8'))['scenarios'][0][
             'error'
@@ -273,7 +275,7 @@ def test_a_causes_internal_frames_follow_the_all_frames_flag(
 ):
     pytester.makepyfile(_FAILURE_CAUSED_INSIDE_PYTEST_GIVEN)
     json_path = tmp_path / 'report.json'
-    pytester.runpytest(f'--given-json={json_path}', *flags).assert_outcomes(failed=1)
+    pytester.runpytest(f'--given-report={json_path}', *flags).assert_outcomes(failed=1)
     [cause] = json.loads(json_path.read_text(encoding='utf-8'))['scenarios'][0][
         'error'
     ]['causes']
@@ -360,7 +362,7 @@ def test_the_report_lists_scenarios_by_file_and_line(pytester, tmp_path):
         pytester.makepyfile(test_a=_CLASS_ABOVE_FUNCTION)
     with when('the suite runs with test_b.py named before test_a.py'):
         json_path = tmp_path / 'report.json'
-        pytester.runpytest('test_b.py', 'test_a.py', f'--given-json={json_path}')
+        pytester.runpytest('test_b.py', 'test_a.py', f'--given-report={json_path}')
         scenarios = json.loads(json_path.read_text(encoding='utf-8'))['scenarios']
     with then("test_a.py's scenarios come first, in the order the file declares them"):
         assert [scenario['id'] for scenario in scenarios] == [
@@ -390,7 +392,7 @@ def test_a_reordering_plugin_leaves_the_order_of_shared_lines(pytester, tmp_path
         """
     )
     json_path = tmp_path / 'report.json'
-    pytester.runpytest(f'--given-json={json_path}').assert_outcomes(passed=3)
+    pytester.runpytest(f'--given-report={json_path}').assert_outcomes(passed=3)
     scenarios = json.loads(json_path.read_text(encoding='utf-8'))['scenarios']
     assert [s['case_identity']['node_id'].split('::')[1] for s in scenarios] == [
         'test_case[1]',
@@ -423,7 +425,7 @@ def test_an_item_a_plugin_adds_after_collection_sorts_last_among_ties(
         """
     )
     json_path = tmp_path / 'report.json'
-    pytester.runpytest(f'--given-json={json_path}').assert_outcomes(passed=2)
+    pytester.runpytest(f'--given-report={json_path}').assert_outcomes(passed=2)
     scenarios = json.loads(json_path.read_text(encoding='utf-8'))['scenarios']
     assert [scenario['id'].split('::')[1] for scenario in scenarios] == [
         'test_case',
@@ -441,8 +443,8 @@ def test_unannotated_test_not_in_report(pytester, tmp_path):
             """
         )
         json_path = tmp_path / 'report.json'
-    with when('the suite runs with --given-json'):
-        result = pytester.runpytest(f'--given-json={json_path}')
+    with when('the suite runs with a JSON --given-report'):
+        result = pytester.runpytest(f'--given-report={json_path}')
     with then('the test itself passes'):
         result.assert_outcomes(passed=1)
     with then(t'the {pg["report"]} holds no {pg["scenario"]}'):
@@ -466,7 +468,7 @@ def test_attachment_in_report(pytester, tmp_path):
         """
     )
     json_path = tmp_path / 'report.json'
-    result = pytester.runpytest(f'--given-json={json_path}')
+    result = pytester.runpytest(f'--given-report={json_path}')
     result.assert_outcomes(passed=1)
     data = json.loads(json_path.read_text(encoding='utf-8'))
     att = data['scenarios'][0]['steps'][0]['attachments']
@@ -492,7 +494,7 @@ def test_attach_outside_a_step_fails_the_test(pytester, tmp_path):
         """
     )
     json_path = tmp_path / 'report.json'
-    result = pytester.runpytest(f'--given-json={json_path}')
+    result = pytester.runpytest(f'--given-report={json_path}')
     result.assert_outcomes(failed=1, errors=1)
     result.stdout.fnmatch_lines(['*no step is open*'])
     assert not json_path.exists()
@@ -524,8 +526,10 @@ def test_step_fixture_appears_as_given_step(pytester, tmp_path):
         pytester.makepyfile(suite)
         attach('suite', textwrap.dedent(suite).strip())
         json_path = tmp_path / 'report.json'
-    with when('the suite runs with --given-json', pins=adopt_pytest_given['graft']):
-        result = pytester.runpytest(f'--given-json={json_path}')
+    with when(
+        'the suite runs with a JSON --given-report', pins=adopt_pytest_given['graft']
+    ):
+        result = pytester.runpytest(f'--given-report={json_path}')
     with then('the test passes'):
         result.assert_outcomes(passed=1)
     with then(t'the {pg["step"]} from the fixture leads the recorded steps'):
@@ -559,8 +563,8 @@ def test_a_scenario_is_timed_from_past_its_step_fixture_setup(pytester, tmp_path
         pytester.makepyfile(suite)
         attach('suite', textwrap.dedent(suite).strip())
         json_path = tmp_path / 'report.json'
-    with when('the suite runs with --given-json'):
-        result = pytester.runpytest(f'--given-json={json_path}')
+    with when('the suite runs with a JSON --given-report'):
+        result = pytester.runpytest(f'--given-report={json_path}')
     with then('the test passes'):
         result.assert_outcomes(passed=1)
     with then('the recorded duration leaves out the half second of setup'):
@@ -594,8 +598,10 @@ def test_parametrized_test_as_table(pytester, tmp_path):
         pytester.makepyfile(suite)
         attach('suite', textwrap.dedent(suite).strip())
         json_path = tmp_path / 'report.json'
-    with when('the suite runs with --given-json', pins=adopt_pytest_given['group']):
-        result = pytester.runpytest(f'--given-json={json_path}')
+    with when(
+        'the suite runs with a JSON --given-report', pins=adopt_pytest_given['group']
+    ):
+        result = pytester.runpytest(f'--given-report={json_path}')
     with then('both cases pass'):
         result.assert_outcomes(passed=2)
     with then(t'the two runs collapse into one {pg["scenario"]}'):
@@ -652,8 +658,8 @@ def test_a_parameter_table_names_its_rows_by_their_case_ids(
             """
         pytester.makepyfile(suite)
         md_path = tmp_path / 'report.md'
-    with when('the suite runs with --given-md'):
-        result = pytester.runpytest(f'--given-md={md_path}')
+    with when('the suite runs with a Markdown --given-report'):
+        result = pytester.runpytest(f'--given-report={md_path}')
         md = md_path.read_text(encoding='utf-8')
     with then('both cases pass'):
         result.assert_outcomes(passed=2)
@@ -702,7 +708,7 @@ def test_parametrized_non_json_values_are_captured_as_str(pytester, tmp_path):
         """
     )
     json_path = tmp_path / 'report.json'
-    result = pytester.runpytest(f'--given-json={json_path}')
+    result = pytester.runpytest(f'--given-report={json_path}')
     result.assert_outcomes(passed=1)
     data = json.loads(json_path.read_text(encoding='utf-8'))
     cases = data['scenarios'][0]['parameters']['cases']
@@ -730,7 +736,7 @@ def test_indirect_parametrize_narrates_the_fixture_value(pytester, tmp_path):
         """
     )
     json_path = tmp_path / 'report.json'
-    result = pytester.runpytest(f'--given-json={json_path}')
+    result = pytester.runpytest(f'--given-report={json_path}')
     result.assert_outcomes(passed=2)
     assert 'report not written' not in result.stdout.str()
     data = json.loads(json_path.read_text(encoding='utf-8'))
@@ -758,7 +764,7 @@ def test_a_mutated_parametrize_value_is_captured_as_it_was_at_setup(pytester, tm
         """
     )
     json_path = tmp_path / 'report.json'
-    result = pytester.runpytest(f'--given-json={json_path}')
+    result = pytester.runpytest(f'--given-report={json_path}')
     result.assert_outcomes(passed=2)
     assert 'report not written' not in result.stdout.str()
     data = json.loads(json_path.read_text(encoding='utf-8'))
@@ -826,7 +832,7 @@ def test_a_grouping_error_discards_the_previous_report(pytester, tmp_path):
         html_path.write_text('<html>stale</html>')
     with when('the suite runs with those output flags'):
         result = pytester.runpytest(
-            f'--given-json={json_path}', f'--given-html={html_path}'
+            f'--given-report={json_path}', f'--given-report={html_path}'
         )
     with then('the run says no report was written, naming the file'):
         assert 'report not written' in result.stdout.str()
@@ -857,8 +863,8 @@ def test_a_refusal_under_xfail_fails_the_run_and_writes_no_report(pytester, tmp_
         pytester.makepyfile(suite)
         attach('suite', textwrap.dedent(suite).strip())
         json_path = tmp_path / 'report.json'
-    with when('the suite runs with --given-json'):
-        result = pytester.runpytest(f'--given-json={json_path}')
+    with when('the suite runs with a JSON --given-report'):
+        result = pytester.runpytest(f'--given-report={json_path}')
     with then('pytest counts the test xfailed, and the run fails all the same'):
         result.assert_outcomes(xfailed=1, errors=1)
         assert result.ret == pytest.ExitCode.TESTS_FAILED
@@ -895,7 +901,7 @@ def test_a_refusal_hidden_by_a_passing_rerun_fails_the_run(pytester, tmp_path):
         """
     )
     json_path = tmp_path / 'report.json'
-    result = pytester.runpytest('--reruns=2', f'--given-json={json_path}')
+    result = pytester.runpytest('--reruns=2', f'--given-report={json_path}')
     assert result.parseoutcomes() == {'passed': 1, 'rerun': 2, 'errors': 1}
     assert not json_path.exists()
     output = result.stdout.str()
@@ -946,8 +952,8 @@ def test_a_step_that_is_never_opened_fails_the_scenario(pytester, tmp_path):
         pytester.makepyfile(suite)
         attach('suite', textwrap.dedent(suite).strip())
         json_path = tmp_path / 'report.json'
-    with when('the suite runs with --given-json'):
-        result = pytester.runpytest(f'--given-json={json_path}')
+    with when('the suite runs with a JSON --given-report'):
+        result = pytester.runpytest(f'--given-report={json_path}')
     with then(t'the test fails, naming the {pg["step"]} and the missing `with`'):
         result.assert_outcomes(failed=1, errors=1)
         result.stdout.fnmatch_lines(
@@ -1081,7 +1087,7 @@ def test_two_test_files_sharing_a_basename_render_fine(pytester, tmp_path):
         '        assert True\n'
     )
     html_path = tmp_path / 'report.html'
-    result = pytester.runpytest(f'--given-html={html_path}')
+    result = pytester.runpytest(f'--given-report={html_path}')
     result.assert_outcomes(passed=2)
     assert html_path.exists()
     assert 'pkg/dup/thing' in html_path.read_text(encoding='utf-8')
@@ -1120,7 +1126,7 @@ def test_a_source_link_that_cannot_work_fails_before_the_suite_runs(
         attach('suite', textwrap.dedent(suite).strip())
     with when(t'the suite runs with --given-source-link={value}'):
         result = pytester.runpytest(
-            '--given-html=report.html', f'--given-source-link={value}'
+            '--given-report=report.html', f'--given-source-link={value}'
         )
     with then(t'the run ends as a usage error, saying {error}'):
         assert result.ret == pytest.ExitCode.USAGE_ERROR
@@ -1149,7 +1155,7 @@ def test_an_unknown_source_link_preset_in_an_ini_names_the_ini(pytester):
         )
         pytester.makepyprojecttoml('[tool.pytest]\ngiven_source_link = "bogus"\n')
     with when('the suite runs with an HTML report'):
-        result = pytester.runpytest('--given-html=report.html')
+        result = pytester.runpytest('--given-report=report.html')
     with then('the error names the ini setting, not a flag the user never typed'):
         assert result.ret == pytest.ExitCode.USAGE_ERROR
         result.stderr.fnmatch_lines(['*Unknown given_source_link preset*'])
@@ -1159,7 +1165,7 @@ def test_an_unknown_source_link_preset_in_an_ini_names_the_ini(pytester):
 def test_a_bad_source_link_template_fails_before_the_tests_run(pytester, template):
     pytester.makepyfile(_SUITE)
     result = pytester.runpytest(
-        '--given-html=report.html', f'--given-source-link={template}'
+        '--given-report=report.html', f'--given-source-link={template}'
     )
     assert result.ret == pytest.ExitCode.USAGE_ERROR
     result.stderr.fnmatch_lines(['*Source-link template*'])
@@ -1199,8 +1205,8 @@ def test_a_render_failure_leaves_no_half_replaced_report(
         # renderer finds no commit to fill in — the last point a sink can raise.
         monkeypatch.setattr(session, 'detect_commit_sha', lambda: None)
         result = pytester.runpytest(
-            f'--given-json={json_path}',
-            f'--given-html={html_path}',
+            f'--given-report={json_path}',
+            f'--given-report={html_path}',
             '--given-source-link=https://x/{sha}/{relpath}',
         )
     with then('the run fails, saying no report was written'):
@@ -1233,8 +1239,8 @@ def test_a_write_failure_leaves_no_half_written_report(pytester, tmp_path):
     blocker = tmp_path / 'blocker'
     blocker.write_text('not a directory')
     result = pytester.runpytest(
-        f'--given-json={json_path}',
-        f'--given-html={blocker / "report.html"}',
+        f'--given-report={json_path}',
+        f'--given-report={blocker / "report.html"}',
         '-ra',
     )
     assert result.ret == pytest.ExitCode.TESTS_FAILED
@@ -1265,7 +1271,7 @@ def test_an_unwritable_report_shows_in_the_summary_line(
     monkeypatch.setattr(session, 'detect_commit_sha', lambda: None)
     result = pytester.runpytest(
         '-ra',
-        f'--given-html={tmp_path / "report.html"}',
+        f'--given-report={tmp_path / "report.html"}',
         '--given-source-link=https://x/{sha}/{relpath}',
     )
     assert result.ret == pytest.ExitCode.TESTS_FAILED
@@ -1287,7 +1293,7 @@ def test_parametrized_with_failure(pytester, tmp_path):
         """
     )
     json_path = tmp_path / 'report.json'
-    result = pytester.runpytest(f'--given-json={json_path}')
+    result = pytester.runpytest(f'--given-report={json_path}')
     result.assert_outcomes(passed=1, failed=1)
     data = json.loads(json_path.read_text(encoding='utf-8'))
     assert len(data['scenarios']) == 1
@@ -1327,8 +1333,8 @@ def test_full_html_report_generation(pytester, tmp_path):
     json_path = tmp_path / 'report.json'
     html_path = tmp_path / 'report.html'
     result = pytester.runpytest(
-        f'--given-json={json_path}',
-        f'--given-html={html_path}',
+        f'--given-report={json_path}',
+        f'--given-report={html_path}',
     )
     result.assert_outcomes(passed=1, failed=1)
     assert json_path.exists()
@@ -1383,8 +1389,8 @@ def test_a_failing_fixture_records_an_error(pytester, tmp_path, phase, passed):
         pytester.makepyfile(suite)
         attach('suite', textwrap.dedent(suite).strip())
         json_path = tmp_path / 'report.json'
-    with when('the suite runs with --given-json'):
-        result = pytester.runpytest(f'--given-json={json_path}')
+    with when('the suite runs with a JSON --given-report'):
+        result = pytester.runpytest(f'--given-report={json_path}')
     with then(t'pytest counts {passed} passed and one error'):
         result.assert_outcomes(passed=passed, errors=1)
     with then(
@@ -1427,7 +1433,7 @@ def test_unannotated_after_setup_failure_is_not_contaminated(pytester, tmp_path)
         """
     )
     json_path = tmp_path / 'report.json'
-    pytester.runpytest(f'--given-json={json_path}')
+    pytester.runpytest(f'--given-report={json_path}')
     data = json.loads(json_path.read_text(encoding='utf-8'))
     failing = [
         s for s in data['scenarios'] if s['narration']['text'] == 'Failing scenario'
@@ -1452,7 +1458,7 @@ def test_given_inside_unannotated_test_warns(pytester, tmp_path):
         """
     )
     json_path = tmp_path / 'report.json'
-    result = pytester.runpytest(f'--given-json={json_path}')
+    result = pytester.runpytest(f'--given-report={json_path}')
     result.assert_outcomes(passed=1)
 
 
@@ -1490,8 +1496,8 @@ def test_shop(shop):
         pytester.makepyfile(suite)
         attach('suite', suite.strip())
         json_path = tmp_path / 'report.json'
-    with when('the suite runs with --given-json'):
-        result = pytester.runpytest(f'--given-json={json_path}')
+    with when('the suite runs with a JSON --given-report'):
+        result = pytester.runpytest(f'--given-report={json_path}')
         result.assert_outcomes(passed=1)
     with then(t'the {pg["scenario"]} starts with the given {pg["step"]} and its child'):
         s = json.loads(json_path.read_text(encoding='utf-8'))['scenarios'][0]
@@ -1553,7 +1559,7 @@ def test_given_above_pytest_fixture_works_on_a_method(pytester):
                     assert isinstance(shop, TestShop)
         """
     )
-    result = pytester.runpytest('--given-md')
+    result = pytester.runpytest('--given-report=-')
     result.assert_outcomes(passed=1)
     result.stdout.fnmatch_lines(['- *given* a shop'])
 
@@ -1579,7 +1585,7 @@ def test_with_given_inside_fixture_body_is_captured(pytester, tmp_path):
         """
     )
     json_path = tmp_path / 'report.json'
-    result = pytester.runpytest(f'--given-json={json_path}')
+    result = pytester.runpytest(f'--given-report={json_path}')
     result.assert_outcomes(passed=1)
     data = json.loads(json_path.read_text(encoding='utf-8'))
     steps = data['scenarios'][0]['steps']
@@ -1715,7 +1721,7 @@ def test_session_scoped_fixture_records_for_each_consumer(pytester, tmp_path):
         """
     )
     json_path = tmp_path / 'report.json'
-    result = pytester.runpytest(f'--given-json={json_path}')
+    result = pytester.runpytest(f'--given-report={json_path}')
     result.assert_outcomes(passed=2)
     data = json.loads(json_path.read_text(encoding='utf-8'))
     scenarios = {s['narration']['text']: s for s in data['scenarios']}
@@ -1751,7 +1757,7 @@ def test_class_scoped_fixture_records_for_each_consumer(pytester, tmp_path):
         """
     )
     json_path = tmp_path / 'report.json'
-    result = pytester.runpytest(f'--given-json={json_path}')
+    result = pytester.runpytest(f'--given-report={json_path}')
     result.assert_outcomes(passed=2)
     data = json.loads(json_path.read_text(encoding='utf-8'))
     for s in data['scenarios']:
@@ -1782,7 +1788,7 @@ def test_module_scoped_fixture_attachment_reaches_every_case(pytester, tmp_path)
         """
     )
     json_path = tmp_path / 'report.json'
-    result = pytester.runpytest(f'--given-json={json_path}')
+    result = pytester.runpytest(f'--given-report={json_path}')
     result.assert_outcomes(passed=2)
     [grouped] = json.loads(json_path.read_text(encoding='utf-8'))['scenarios']
     [loaded] = grouped['steps'][0]['children']
@@ -1819,7 +1825,7 @@ def test_step_fixture_with_unhashable_params_records_each_instance(
         """
     )
     json_path = tmp_path / 'report.json'
-    result = pytester.runpytest(f'--given-json={json_path}')
+    result = pytester.runpytest(f'--given-report={json_path}')
     result.assert_outcomes(passed=2)
     [grouped] = json.loads(json_path.read_text(encoding='utf-8'))['scenarios']
     assert grouped['steps'][0]['narration']['text'] == 'a list'
@@ -1858,7 +1864,7 @@ def test_nested_step_fixtures_appear_as_siblings(pytester, tmp_path):
         """
     )
     json_path = tmp_path / 'report.json'
-    result = pytester.runpytest(f'--given-json={json_path}')
+    result = pytester.runpytest(f'--given-report={json_path}')
     result.assert_outcomes(passed=1)
     data = json.loads(json_path.read_text(encoding='utf-8'))
     steps = data['scenarios'][0]['steps']
@@ -1893,7 +1899,7 @@ def test_tstring_in_non_parametrized_scenario_renders_value_with_no_placeholder(
         """
     )
     json_path = tmp_path / 'report.json'
-    result = pytester.runpytest(f'--given-json={json_path}')
+    result = pytester.runpytest(f'--given-report={json_path}')
     result.assert_outcomes(passed=1)
     data = json.loads(json_path.read_text(encoding='utf-8'))
     step = data['scenarios'][0]['steps'][0]
@@ -1921,7 +1927,7 @@ def test_tstring_expression_not_a_param_but_constant_stays_as_value(pytester, tm
         """
     )
     json_path = tmp_path / 'report.json'
-    result = pytester.runpytest(f'--given-json={json_path}')
+    result = pytester.runpytest(f'--given-report={json_path}')
     result.assert_outcomes(passed=2)
     data = json.loads(json_path.read_text(encoding='utf-8'))
     parts = data['scenarios'][0]['steps'][0]['narration']['parts']
@@ -1947,7 +1953,7 @@ def test_tstring_varying_compound_expression_fails_the_run(pytester, tmp_path):
         """
     )
     json_path = tmp_path / 'report.json'
-    result = pytester.runpytest(f'--given-json={json_path}')
+    result = pytester.runpytest(f'--given-report={json_path}')
     assert result.ret != 0
     result.stdout.fnmatch_lines(['*varies across parametrize cases*'])
     assert not json_path.exists()
@@ -1968,7 +1974,7 @@ def test_tstring_same_value_different_names_disambiguates(pytester, tmp_path):
         """
     )
     json_path = tmp_path / 'report.json'
-    result = pytester.runpytest(f'--given-json={json_path}')
+    result = pytester.runpytest(f'--given-report={json_path}')
     result.assert_outcomes(passed=1)
     data = json.loads(json_path.read_text(encoding='utf-8'))
     parts = data['scenarios'][0]['steps'][0]['narration']['parts']
@@ -1990,7 +1996,7 @@ def test_scenario_with_template_name_groups_and_renders(pytester, tmp_path):
         """
     )
     json_path = tmp_path / 'report.json'
-    result = pytester.runpytest(f'--given-json={json_path}')
+    result = pytester.runpytest(f'--given-report={json_path}')
     result.assert_outcomes(passed=2)
     data = json.loads(json_path.read_text(encoding='utf-8'))
     # All cases share the Template's raw text as grouping key → one scenario
@@ -2059,7 +2065,7 @@ def test_static_str_with_literal_braces_renders_verbatim(pytester, tmp_path):
         """
     )
     json_path = tmp_path / 'report.json'
-    result = pytester.runpytest(f'--given-json={json_path}')
+    result = pytester.runpytest(f'--given-report={json_path}')
     result.assert_outcomes(passed=1)
     data = json.loads(json_path.read_text(encoding='utf-8'))
     step = data['scenarios'][0]['steps'][0]
@@ -2123,7 +2129,7 @@ def test_skipped_scenario_captures_mark_reason(pytester, tmp_path):
         """
     )
     json_path = tmp_path / 'report.json'
-    pytester.runpytest(f'--given-json={json_path}').assert_outcomes(skipped=1)
+    pytester.runpytest(f'--given-report={json_path}').assert_outcomes(skipped=1)
     data = json.loads(json_path.read_text(encoding='utf-8'))
     assert data['scenarios'][0]['status'] == 'skipped'
     assert data['scenarios'][0]['reason'] == 'awaiting fixture'
@@ -2147,7 +2153,7 @@ def test_skipped_scenario_without_reason_has_none(pytester, tmp_path):
         """
     )
     json_path = tmp_path / 'report.json'
-    pytester.runpytest(f'--given-json={json_path}').assert_outcomes(skipped=1)
+    pytester.runpytest(f'--given-report={json_path}').assert_outcomes(skipped=1)
     data = json.loads(json_path.read_text(encoding='utf-8'))
     assert data['scenarios'][0]['reason'] is None
 
@@ -2166,7 +2172,7 @@ def test_call_time_pytest_skip_captures_reason(pytester, tmp_path):
         """
     )
     json_path = tmp_path / 'report.json'
-    pytester.runpytest(f'--given-json={json_path}').assert_outcomes(skipped=1)
+    pytester.runpytest(f'--given-report={json_path}').assert_outcomes(skipped=1)
     data = json.loads(json_path.read_text(encoding='utf-8'))
     assert data['scenarios'][0]['reason'] == 'missing prerequisite'
 
@@ -2195,7 +2201,7 @@ def test_an_outcome_a_hook_made_up_is_reported_as_skipped(pytester, tmp_path, ph
     """)
     json_path = tmp_path / 'report.json'
 
-    pytester.runpytest(f'--given-json={json_path}')
+    pytester.runpytest(f'--given-report={json_path}')
 
     [reported] = json.loads(json_path.read_text(encoding='utf-8'))['scenarios']
     assert reported['status'] == 'skipped'
@@ -2222,7 +2228,7 @@ def test_parametrized_all_cases_skipped_groups_as_skipped(pytester, tmp_path):
         """
     )
     json_path = tmp_path / 'report.json'
-    pytester.runpytest(f'--given-json={json_path}').assert_outcomes(skipped=2)
+    pytester.runpytest(f'--given-report={json_path}').assert_outcomes(skipped=2)
     data = json.loads(json_path.read_text(encoding='utf-8'))
     assert len(data['scenarios']) == 1
     assert data['scenarios'][0]['status'] == 'skipped'
@@ -2252,8 +2258,8 @@ def test_marked_expected_failure_is_xfailed(pytester, tmp_path):
         pytester.makepyfile(suite)
         attach('suite', textwrap.dedent(suite).strip())
         json_path = tmp_path / 'report.json'
-    with when('the suite runs with --given-json'):
-        result = pytester.runpytest(f'--given-json={json_path}')
+    with when('the suite runs with a JSON --given-report'):
+        result = pytester.runpytest(f'--given-report={json_path}')
     with then('pytest counts the test xfailed'):
         result.assert_outcomes(xfailed=1)
     with then(
@@ -2288,7 +2294,7 @@ def _run_one_scenario(
     source = header + textwrap.dedent(fixtures) + textwrap.dedent(body)
     pytester.makepyfile(source)
     json_path = tmp_path / 'report.json'
-    result = pytester.runpytest(f'--given-json={json_path}', *args)
+    result = pytester.runpytest(f'--given-report={json_path}', *args)
     [scenario_json] = json.loads(json_path.read_text(encoding='utf-8'))['scenarios']
     return result, scenario_json
 
@@ -2657,8 +2663,8 @@ def test_a_rerun_scenario_is_reported_as_its_last_attempt(pytester, tmp_path):
         pytester.makepyfile(suite)
         attach('suite', textwrap.dedent(suite).strip())
         json_path = tmp_path / 'report.json'
-    with when('the suite runs with pytest-rerunfailures and --given-json'):
-        result = pytester.runpytest('--reruns=1', f'--given-json={json_path}')
+    with when('the suite runs with pytest-rerunfailures and a JSON --given-report'):
+        result = pytester.runpytest('--reruns=1', f'--given-report={json_path}')
     with then('pytest counts one rerun and one pass'):
         assert result.parseoutcomes() == {'passed': 1, 'rerun': 1}
     with then(
@@ -2742,7 +2748,7 @@ def test_helper_function_decorator_with_template_substitutes_args(pytester, tmp_
         """
     )
     json_path = tmp_path / 'report.json'
-    result = pytester.runpytest(f'--given-json={json_path}', '-v')
+    result = pytester.runpytest(f'--given-report={json_path}', '-v')
     assert result.ret == 0
     data = json.loads(json_path.read_text(encoding='utf-8'))
     [scn] = data['scenarios']
@@ -2828,7 +2834,7 @@ def test_scenario_source_captured_in_json(pytester, tmp_path):
         """
     )
     json_path = tmp_path / 'report.json'
-    result = pytester.runpytest(f'--given-json={json_path}')
+    result = pytester.runpytest(f'--given-report={json_path}')
     result.assert_outcomes(passed=1)
     data = json.loads(json_path.read_text(encoding='utf-8'))
     src = data['scenarios'][0]['source']
@@ -2853,7 +2859,7 @@ def test_parametrized_scenario_source_captured_in_json(pytester, tmp_path):
         """
     )
     json_path = tmp_path / 'report.json'
-    result = pytester.runpytest(f'--given-json={json_path}')
+    result = pytester.runpytest(f'--given-report={json_path}')
     result.assert_outcomes(passed=2)
     data = json.loads(json_path.read_text(encoding='utf-8'))
     assert len(data['scenarios']) == 1
@@ -2883,7 +2889,7 @@ def test_story_source_captured_in_json(pytester, tmp_path):
         """
     )
     json_path = tmp_path / 'report.json'
-    result = pytester.runpytest(f'--given-json={json_path}')
+    result = pytester.runpytest(f'--given-report={json_path}')
     result.assert_outcomes(passed=1)
     data = json.loads(json_path.read_text(encoding='utf-8'))
     assert len(data['stories']) == 1
@@ -2913,7 +2919,7 @@ def test_glossary_term_source_captured_in_json(pytester, tmp_path):
         """
     )
     json_path = tmp_path / 'report.json'
-    result = pytester.runpytest(f'--given-json={json_path}')
+    result = pytester.runpytest(f'--given-report={json_path}')
     result.assert_outcomes(passed=1)
     data = json.loads(json_path.read_text(encoding='utf-8'))
     terms = data['glossary']['terms']
@@ -2959,8 +2965,8 @@ def test_the_report_stores_a_definition_as_written_with_its_refs_as_parts(
             """
         )
         json_path = tmp_path / 'report.json'
-    with when('the suite runs with --given-json'):
-        result = pytester.runpytest(f'--given-json={json_path}')
+    with when('the suite runs with a JSON --given-report'):
+        result = pytester.runpytest(f'--given-report={json_path}')
         result.assert_outcomes(passed=1)
         [guest, _] = json.loads(json_path.read_text(encoding='utf-8'))['glossary'][
             'terms'
@@ -3004,7 +3010,7 @@ def test_glossary_term_source_captured_when_declared_in_conftest(pytester, tmp_p
         """
     )
     json_path = tmp_path / 'report.json'
-    result = pytester.runpytest(f'--given-json={json_path}')
+    result = pytester.runpytest(f'--given-report={json_path}')
     result.assert_outcomes(passed=1)
     data = json.loads(json_path.read_text(encoding='utf-8'))
     terms = data['glossary']['terms']
@@ -3033,7 +3039,7 @@ def test_metadata_commit_sha_captured(pytester, tmp_path, monkeypatch):
         """
     )
     json_path = tmp_path / 'report.json'
-    pytester.runpytest(f'--given-json={json_path}')
+    pytester.runpytest(f'--given-report={json_path}')
     data = json.loads(json_path.read_text(encoding='utf-8'))
     assert data['metadata']['commit_sha'] == 'integration-sha'
 
@@ -3052,8 +3058,8 @@ def test_given_source_link_cli_flag_emits_anchor(pytester, tmp_path):
     json_path = tmp_path / 'report.json'
     html_path = tmp_path / 'report.html'
     result = pytester.runpytest(
-        f'--given-json={json_path}',
-        f'--given-html={html_path}',
+        f'--given-report={json_path}',
+        f'--given-report={html_path}',
         '--given-source-link=vscode',
     )
     result.assert_outcomes(passed=1)
@@ -3086,7 +3092,7 @@ def test_editor_source_link_resolves_against_the_rootdir(
     with when('the HTML report renders with the vscode preset'):
         html_path = tmp_path / 'report.html'
         result = pytester.runpytest(
-            f'--given-html={html_path}', '--given-source-link=vscode'
+            f'--given-report={html_path}', '--given-source-link=vscode'
         )
     with then("the link names the test file's path from the rootdir"):
         result.assert_outcomes(passed=1)
@@ -3114,8 +3120,8 @@ def test_given_source_link_ini_value(pytester, tmp_path):
     json_path = tmp_path / 'report.json'
     html_path = tmp_path / 'report.html'
     pytester.runpytest(
-        f'--given-json={json_path}',
-        f'--given-html={html_path}',
+        f'--given-report={json_path}',
+        f'--given-report={html_path}',
     )
     content = html_path.read_text(encoding='utf-8')
     assert '<a href="zed://file/' in content
@@ -3141,8 +3147,8 @@ def test_given_source_link_cli_overrides_ini(pytester, tmp_path):
     json_path = tmp_path / 'report.json'
     html_path = tmp_path / 'report.html'
     pytester.runpytest(
-        f'--given-json={json_path}',
-        f'--given-html={html_path}',
+        f'--given-report={json_path}',
+        f'--given-report={html_path}',
         '--given-source-link=vscode',
     )
     content = html_path.read_text(encoding='utf-8')
@@ -3163,8 +3169,8 @@ def test_given_source_link_unknown_preset_raises(pytester, tmp_path):
     )
     json_path = tmp_path / 'report.json'
     result = pytester.runpytest(
-        f'--given-json={json_path}',
-        '--given-html',
+        f'--given-report={json_path}',
+        '--given-report=report.html',
         '--given-source-link=emacs',
     )
     assert 'emacs' in (result.stderr.str() + result.stdout.str())
@@ -3190,7 +3196,7 @@ def test_step_pins_propagate_to_report(pytester):
             with when('action', pins=[s[2], s[3]]):
                 pass
     """)
-    result = pytester.runpytest('--given-json=report.json')
+    result = pytester.runpytest('--given-report=report.json')
     result.assert_outcomes(passed=1)
     data = json.loads(pytester.path.joinpath('report.json').read_text(encoding='utf-8'))
     steps = data['scenarios'][0]['steps']
@@ -3221,7 +3227,7 @@ def test_scenario_story_ids_and_pins_appear_in_report(pytester):
             with given('opted out', pins=[]):
                 pass
     """)
-    pytester.runpytest('--given-json=report.json')
+    pytester.runpytest('--given-report=report.json')
     data = json.loads(pytester.path.joinpath('report.json').read_text(encoding='utf-8'))
     scn = data['scenarios'][0]
     # A scenario pin covers its story without naming it in stories=.
@@ -3257,8 +3263,10 @@ def test_scenario_matched_against_two_stories(pytester, tmp_path):
         pytester.makepyfile(suite)
         attach('suite', textwrap.dedent(suite).strip())
         json_path = tmp_path / 'report.json'
-    with when('the suite runs with --given-json', pins=adopt_pytest_given['match']):
-        result = pytester.runpytest(f'--given-json={json_path}')
+    with when(
+        'the suite runs with a JSON --given-report', pins=adopt_pytest_given['match']
+    ):
+        result = pytester.runpytest(f'--given-report={json_path}')
     with then('the test passes'):
         result.assert_outcomes(passed=1)
     with then(
@@ -3329,8 +3337,10 @@ def test_a_declared_story_no_scenario_covers_appears(pytester, tmp_path):
         pytester.makepyfile(suite)
         attach('suite', textwrap.dedent(suite).strip())
         json_path = tmp_path / 'report.json'
-    with when('the suite runs with --given-json', pins=adopt_pytest_given['match']):
-        pytester.runpytest(f'--given-json={json_path}')
+    with when(
+        'the suite runs with a JSON --given-report', pins=adopt_pytest_given['match']
+    ):
+        pytester.runpytest(f'--given-report={json_path}')
     with then(
         t'the report lists the {pg["story"]}, its {pg["sentence"]} covered by nothing'
     ):
@@ -3370,8 +3380,10 @@ def test_a_pinned_scenario_still_counts_its_step_pins(pytester, tmp_path):
         pytester.makepyfile(suite)
         attach('suite', textwrap.dedent(suite).strip())
         json_path = tmp_path / 'report.json'
-    with when('the suite runs with --given-json', pins=adopt_pytest_given['match']):
-        pytester.runpytest(f'--given-json={json_path}')
+    with when(
+        'the suite runs with a JSON --given-report', pins=adopt_pytest_given['match']
+    ):
+        pytester.runpytest(f'--given-report={json_path}')
     with then(
         t'the {pg["scenario"]} covers both pinned {pg["sentence"].s} '
         t'and not the one its narration would match'
@@ -3411,8 +3423,10 @@ def test_a_step_pin_into_a_story_outside_stories_covers_it(pytester, tmp_path):
         pytester.makepyfile(suite)
         attach('suite', textwrap.dedent(suite).strip())
         json_path = tmp_path / 'report.json'
-    with when('the suite runs with --given-json', pins=adopt_pytest_given['match']):
-        result = pytester.runpytest(f'--given-json={json_path}')
+    with when(
+        'the suite runs with a JSON --given-report', pins=adopt_pytest_given['match']
+    ):
+        result = pytester.runpytest(f'--given-report={json_path}')
     with then(
         t'the {pg["scenario"]} passes and covers the pinned '
         t'{pg["sentence"]}, in the {pg["story"]} it did not name'
@@ -3467,8 +3481,10 @@ def test_a_wide_fixture_pin_counts_in_every_scenario_it_reaches(pytester, tmp_pa
         pytester.makepyfile(suite)
         attach('suite', textwrap.dedent(suite).strip())
         json_path = tmp_path / 'report.json'
-    with when('the suite runs with --given-json', pins=adopt_pytest_given['graft']):
-        result = pytester.runpytest(f'--given-json={json_path}')
+    with when(
+        'the suite runs with a JSON --given-report', pins=adopt_pytest_given['graft']
+    ):
+        result = pytester.runpytest(f'--given-report={json_path}')
     with then(
         t'every test passes, and both {pg["scenario"].s} cover the pinned '
         t'{pg["sentence"]}, whichever {pg["story"]} they name'
@@ -3518,7 +3534,7 @@ def test_a_pin_on_a_given_annotation_pins_its_step(pytester):
         pytester.makepyfile(suite)
         attach('suite', textwrap.dedent(suite).strip())
     with when('the suite runs', pins=adopt_pytest_given['graft']):
-        result = pytester.runpytest('--given-json=report.json')
+        result = pytester.runpytest('--given-report=report.json')
     with then(t"the annotation's {pg['step']} carries the {pg['pin']}"):
         result.assert_outcomes(passed=1)
         data = json.loads(
@@ -3578,7 +3594,7 @@ def test_a_given_annotation_retells_the_step_fixture_pins(
         pytester.makepyfile(suite)
         attach('suite', textwrap.dedent(suite).strip())
     with when('the suite runs', pins=adopt_pytest_given['graft']):
-        result = pytester.runpytest('--given-json=report.json')
+        result = pytester.runpytest('--given-report=report.json')
     with then(t'the grafted root pins the sentences {root_sentences} of `a`'):
         result.assert_outcomes(passed=1)
         data = json.loads(
@@ -3616,7 +3632,7 @@ def test_fixture_label_pin_reaches_the_grafted_step_and_coverage(pytester):
         def test_x(arranged):
             pass
     """)
-    result = pytester.runpytest('--given-json=report.json')
+    result = pytester.runpytest('--given-report=report.json')
     result.assert_outcomes(passed=1)
     data = json.loads(pytester.path.joinpath('report.json').read_text(encoding='utf-8'))
     scenario_record = data['scenarios'][0]
@@ -3646,7 +3662,7 @@ def test_session_finish_populates_report_stories_and_glossary(pytester):
         def test_x():
             pass
     """)
-    pytester.runpytest('--given-json=report.json')
+    pytester.runpytest('--given-report=report.json')
     data = json.loads(pytester.path.joinpath('report.json').read_text(encoding='utf-8'))
     assert len(data['stories']) == 1
     assert data['stories'][0]['title'] == 'Book'
@@ -3685,7 +3701,7 @@ def test_session_finish_warns_of_a_story_declared_before_the_session(pytester):
         """,
     )
     pytester.syspathinsert()
-    result = pytester.runpytest('-p', 'early_stories', '--given-json=report.json')
+    result = pytester.runpytest('-p', 'early_stories', '--given-report=report.json')
     result.assert_outcomes(passed=2)
     result.stdout.fnmatch_lines(
         ["*scenarios name stories this run never declared: 'early'*"]
@@ -3712,7 +3728,7 @@ def test_a_conftest_registered_plugin_warns_instead_of_degrading_silently(
         # keeps the registries it finds, and in-process those hold the outer
         # session's glossaries.
         result = pytester.runpytest_subprocess(
-            '--disable-plugin-autoload', f'--given-json={json_path}'
+            '--disable-plugin-autoload', f'--given-report={json_path}'
         )
     with then('the run passes and the report is still written'):
         result.assert_outcomes(passed=1)
@@ -3732,7 +3748,7 @@ def test_a_p_flag_registration_needs_no_late_bootstrap(pytester, tmp_path):
         '-p',
         'given',
         '--disable-plugin-autoload',
-        f'--given-json={tmp_path / "r.json"}',
+        f'--given-report={tmp_path / "r.json"}',
     )
     result.assert_outcomes(passed=1)
     assert 'too late' not in result.stdout.str()
@@ -3758,7 +3774,7 @@ def test_session_finish_with_no_stories_leaves_glossary_none(pytester):
         def test_x():
             pass
     """)
-    pytester.runpytest('--given-json=report.json')
+    pytester.runpytest('--given-report=report.json')
     data = json.loads(pytester.path.joinpath('report.json').read_text(encoding='utf-8'))
     assert data['stories'] == []
     assert data['glossary'] is None
@@ -3779,7 +3795,7 @@ def test_report_json_excludes_underscore_fields(pytester):
         def test_x():
             pass
     """)
-    pytester.runpytest('--given-json=report.json')
+    pytester.runpytest('--given-report=report.json')
     raw = pytester.path.joinpath('report.json').read_text(encoding='utf-8')
     assert '_by_id' not in raw
 
@@ -3812,8 +3828,8 @@ def test_glossary_in_a_test_module_is_discovered_without_a_story(pytester):
     ):
         pytester.makepyfile(GLOSSARY_IN_TEST_MODULE)
         attach('test_module.py', GLOSSARY_IN_TEST_MODULE.strip())
-    with when('the suite runs with --given-json'):
-        pytester.runpytest('--given-json=report.json')
+    with when('the suite runs with a JSON --given-report'):
+        pytester.runpytest('--given-report=report.json')
     with then(t'the {pg["report"]} carries the {pg["glossary"]}'):
         data = json.loads(
             pytester.path.joinpath('report.json').read_text(encoding='utf-8')
@@ -3844,8 +3860,8 @@ def test_a_glossary_constructed_in_a_test_does_not_count(pytester):
     ):
         pytester.makepyfile(GLOSSARY_BUILT_IN_A_TEST)
         attach('test_module.py', GLOSSARY_BUILT_IN_A_TEST.strip())
-    with when('the suite runs with --given-json'):
-        result = pytester.runpytest('--given-json=report.json')
+    with when('the suite runs with a JSON --given-report'):
+        result = pytester.runpytest('--given-report=report.json')
     with then(t"the {pg['report']} carries the module's {pg['glossary']}"):
         assert result.ret == pytest.ExitCode.OK
         data = json.loads(
@@ -3882,8 +3898,8 @@ def test_two_glossaries_raise_naming_where_each_was_constructed(pytester):
         pytester.makepyfile(TWO_GLOSSARIES_TEST_MODULE)
         attach('conftest.py', TWO_GLOSSARIES_CONFTEST.strip())
         attach('test_module.py', TWO_GLOSSARIES_TEST_MODULE.strip())
-    with when('the suite runs with --given-json'):
-        result = pytester.runpytest('--given-json=report.json')
+    with when('the suite runs with a JSON --given-report'):
+        result = pytester.runpytest('--given-report=report.json')
     # Reported through the terminal summary and the exit code, not as a bare
     # traceback out of console_main: the tests themselves all passed, and the
     # run has to say what went wrong with the report instead of dumping a stack.
@@ -3924,7 +3940,7 @@ def test_annotated_given_on_parametrize_value_synthesizes_leaf(pytester, tmp_pat
         """
     )
     json_path = tmp_path / 'out.json'
-    pytester.runpytest(f'--given-json={json_path}')
+    pytester.runpytest(f'--given-report={json_path}')
     data = json.loads(json_path.read_text(encoding='utf-8'))
     (grouped,) = data['scenarios']
     given_step = grouped['steps'][0]
@@ -3959,7 +3975,7 @@ def test_annotated_given_on_multiple_param_columns(pytester, tmp_path):
         """
     )
     json_path = tmp_path / 'out.json'
-    pytester.runpytest(f'--given-json={json_path}')
+    pytester.runpytest(f'--given-report={json_path}')
     data = json.loads(json_path.read_text(encoding='utf-8'))
     (grouped,) = data['scenarios']
     given_texts = [
@@ -3983,7 +3999,7 @@ def test_annotated_given_plain_string_on_param_renders_verbatim(pytester, tmp_pa
         """
     )
     json_path = tmp_path / 'out.json'
-    pytester.runpytest(f'--given-json={json_path}')
+    pytester.runpytest(f'--given-report={json_path}')
     data = json.loads(json_path.read_text(encoding='utf-8'))
     (grouped,) = data['scenarios']
     assert grouped['steps'][0]['narration']['text'] == 'a {cup} ml cup'
@@ -4003,7 +4019,7 @@ def test_annotated_given_on_builtin_fixture_synthesizes_leaf(pytester, tmp_path)
         """
     )
     json_path = tmp_path / 'out.json'
-    result = pytester.runpytest(f'--given-json={json_path}')
+    result = pytester.runpytest(f'--given-report={json_path}')
     result.assert_outcomes(passed=1)
     data = json.loads(json_path.read_text(encoding='utf-8'))
     (s,) = data['scenarios']
@@ -4034,7 +4050,7 @@ def test_annotated_given_overrides_decorated_fixture_label_keeps_body(
         """
     )
     json_path = tmp_path / 'out.json'
-    pytester.runpytest(f'--given-json={json_path}')
+    pytester.runpytest(f'--given-report={json_path}')
     data = json.loads(json_path.read_text(encoding='utf-8'))
     (s,) = data['scenarios']
     root = s['steps'][0]
@@ -4064,7 +4080,7 @@ def test_annotated_given_indirect_parametrize_override_keeps_body(pytester, tmp_
         """
     )
     json_path = tmp_path / 'out.json'
-    pytester.runpytest(f'--given-json={json_path}')
+    pytester.runpytest(f'--given-report={json_path}')
     data = json.loads(json_path.read_text(encoding='utf-8'))
     (s,) = data['scenarios']
     root = s['steps'][0]
@@ -4170,8 +4186,8 @@ def test_a_given_annotation_survives_a_type_only_import(pytester, tmp_path):
         pytester.makepyfile(suite)
         attach('suite', textwrap.dedent(suite).strip())
         json_path = tmp_path / 'report.json'
-    with when('the suite runs with --given-json'):
-        result = pytester.runpytest(f'--given-json={json_path}')
+    with when('the suite runs with a JSON --given-report'):
+        result = pytester.runpytest(f'--given-report={json_path}')
         result.assert_outcomes(passed=1)
     with then(t'both given {pg["step"].s} are in the {pg["report"]}'):
         s = json.loads(json_path.read_text(encoding='utf-8'))['scenarios'][0]
@@ -4211,7 +4227,7 @@ def test_a_template_given_annotation_without_parametrize_fails_the_scenario(
         pytester.makepyfile(_TEMPLATE_LABEL_WITHOUT_PARAMETRIZE)
         attach('suite', textwrap.dedent(_TEMPLATE_LABEL_WITHOUT_PARAMETRIZE).strip())
     with when(t'the suite runs with an HTML {pg["report"]}'):
-        result = pytester.runpytest('--given-html=report.html')
+        result = pytester.runpytest('--given-report=report.html')
     with then('the scenario errors, naming the parameter and the fix'):
         result.assert_outcomes(errors=2)
         result.stdout.fnmatch_lines(
@@ -4298,7 +4314,7 @@ def test_param_without_annotated_stays_table_only(pytester, tmp_path):
         """
     )
     json_path = tmp_path / 'out.json'
-    pytester.runpytest(f'--given-json={json_path}')
+    pytester.runpytest(f'--given-report={json_path}')
     data = json.loads(json_path.read_text(encoding='utf-8'))
     (grouped,) = data['scenarios']
     assert [s['phase'] for s in grouped['steps']] == ['when']
@@ -4329,7 +4345,7 @@ def test_mixed_fixture_and_param_annotated_order(pytester, tmp_path):
         """
     )
     json_path = tmp_path / 'out.json'
-    pytester.runpytest(f'--given-json={json_path}')
+    pytester.runpytest(f'--given-report={json_path}')
     data = json.loads(json_path.read_text(encoding='utf-8'))
     (grouped,) = data['scenarios']
     given_texts = [
@@ -4369,12 +4385,12 @@ def test_no_output_flags_writes_nothing(pytester: pytest.Pytester) -> None:
         assert not (pytester.path / 'given-report').exists()
 
 
-@scenario(t'A bare `--given-md` prints the {pg["narration"]} to stdout')
-def test_given_md_prints_fenced_block(pytester: pytest.Pytester) -> None:
+@scenario(t'`--given-report -` prints the {pg["narration"]} to stdout')
+def test_a_dash_prints_a_fenced_block(pytester: pytest.Pytester) -> None:
     with given(t'a suite with one {pg["scenario"]}'):
         pytester.makepyfile(_SUITE)
-    with when('the suite runs with a bare --given-md'):
-        result = pytester.runpytest('--given-md')
+    with when('the suite runs with `--given-report -`'):
+        result = pytester.runpytest('--given-report', '-')
     with then('the narration is printed between the fence markers'):
         out = result.stdout.str()
         start = out.index('<!-- pytest-given:md:start -->')
@@ -4385,7 +4401,7 @@ def test_given_md_prints_fenced_block(pytester: pytest.Pytester) -> None:
 def test_given_md_path_writes_file_no_stdout(pytester: pytest.Pytester) -> None:
     pytester.makepyfile(_SUITE)
     md_path = pytester.path / 'out.md'
-    result = pytester.runpytest(f'--given-md={md_path}')
+    result = pytester.runpytest(f'--given-report={md_path}')
     md = md_path.read_text(encoding='utf-8')
     assert '## ✓ Buy coffee' in md
     assert '.py:4::test_buy`' in md
@@ -4412,10 +4428,10 @@ def test_a_run_that_runs_no_tests_leaves_the_previous_report_untouched(
     with given(t'a suite with one {pg["scenario"]} and its written {pg["report"]}'):
         pytester.makepyfile(_SUITE)
         json_path = pytester.path / 'report.json'
-        pytester.runpytest(f'--given-json={json_path}')
+        pytester.runpytest(f'--given-report={json_path}')
         written = json_path.read_bytes()
     with when(t'the suite runs again with {mode}'):
-        result = pytester.runpytest(f'--given-json={json_path}', mode)
+        result = pytester.runpytest(f'--given-report={json_path}', mode)
     with then('the run passes'):
         assert result.ret == 0
     with then('the report on disk is still the one the real run wrote'):
@@ -4432,9 +4448,9 @@ def test_a_selection_matching_no_test_leaves_the_previous_report_untouched(
 ) -> None:
     pytester.makepyfile(_SUITE)
     json_path = pytester.path / 'report.json'
-    pytester.runpytest(f'--given-json={json_path}')
+    pytester.runpytest(f'--given-report={json_path}')
     written = json_path.read_bytes()
-    result = pytester.runpytest(f'--given-json={json_path}', '-k', 'nomatch')
+    result = pytester.runpytest(f'--given-report={json_path}', '-k', 'nomatch')
     assert json_path.read_bytes() == written
     assert 'no test was selected to run' in result.stdout.str()
 
@@ -4446,7 +4462,7 @@ def test_a_run_without_the_setup_plugins_still_writes_its_report(
     pytester.makepyfile(_SUITE)
     json_path = pytester.path / 'report.json'
     result = pytester.runpytest(
-        '-p', 'no:setupplan', '-p', 'no:setuponly', f'--given-json={json_path}'
+        '-p', 'no:setupplan', '-p', 'no:setuponly', f'--given-report={json_path}'
     )
     result.assert_outcomes(passed=1)
     assert b'test_buy' in json_path.read_bytes()
@@ -4478,8 +4494,8 @@ def test_given_md_lines_ini_drops_the_anchor_line(pytester: pytest.Pytester) -> 
             """
         )
         md_path = pytester.path / 'out.md'
-    with when('the suite runs with --given-md'):
-        pytester.runpytest(f'--given-md={md_path}')
+    with when('the suite runs with a Markdown --given-report'):
+        pytester.runpytest(f'--given-report={md_path}')
     with then('the anchor is the node ID, without a line number'):
         md = md_path.read_text(encoding='utf-8')
         assert '`test_given_md_lines_ini_drops_the_anchor_line.py::test_buy`' in md
@@ -4497,7 +4513,7 @@ def test_given_md_lines_flag_wins_over_the_ini(
 ) -> None:
     pytester.makepyfile(_SUITE)
     md_path = pytester.path / 'out.md'
-    pytester.runpytest('-o', f'given_md_lines={ini}', f'--given-md={md_path}', flag)
+    pytester.runpytest('-o', f'given_md_lines={ini}', f'--given-report={md_path}', flag)
     assert anchor_end in md_path.read_text(encoding='utf-8')
 
 
@@ -4509,8 +4525,8 @@ def test_given_md_source_shows_the_test_function(pytester: pytest.Pytester) -> N
     with given(t'a suite with one {pg["scenario"]}'):
         pytester.makepyfile(_SUITE)
         md_path = pytester.path / 'out.md'
-    with when('the suite runs with --given-md and --given-md-source'):
-        pytester.runpytest(f'--given-md={md_path}', '--given-md-source')
+    with when('the suite runs with `--given-report -` and `--given-md-source`'):
+        pytester.runpytest(f'--given-report={md_path}', '--given-md-source')
     with then(
         t'the {pg["narration"]} is followed by the test function, decorator '
         t'included, each line numbered as in the file'
@@ -4533,13 +4549,68 @@ def test_given_md_source_shows_the_test_function(pytester: pytest.Pytester) -> N
         )
 
 
-@scenario(t'`--given-html` alone writes no JSON {pg["report"]}')
-def test_given_html_alone_writes_no_json(pytester: pytest.Pytester) -> None:
+@scenario(t'Each `--given-report` path writes the format its suffix names')
+def test_each_report_path_writes_the_format_of_its_suffix(pytester):
+    with given(t'a suite with one {pg["scenario"]}'):
+        pytester.makepyfile(_SUITE)
+    with when('the suite runs with a `.json`, an `.html` and an `.md` path'):
+        result = pytester.runpytest(
+            '--given-report=r.json', '--given-report', 'r.html', '--given-report=r.md'
+        )
+        result.assert_outcomes(passed=1)
+    with then(t'the JSON file holds the {pg["report"]} data'):
+        data = json.loads((pytester.path / 'r.json').read_text(encoding='utf-8'))
+        assert data['scenarios'][0]['narration']['text'] == 'Buy coffee'
+    with then('the HTML file holds a page'):
+        html = (pytester.path / 'r.html').read_text(encoding='utf-8')
+        assert html.startswith('<!DOCTYPE html>')
+    with then('the Markdown file holds the narration'):
+        md = (pytester.path / 'r.md').read_text(encoding='utf-8')
+        assert '## ✓ Buy coffee' in md
+
+
+def test_the_last_report_path_of_a_format_wins(pytester):
+    """So a path on the command line overrides one in `addopts`."""
+    pytester.makepyfile(_SUITE)
+    pytester.makepyprojecttoml(
+        '[tool.pytest]\naddopts = ["--given-report=a.html", "--given-report=a.json"]\n'
+    )
+    pytester.runpytest('--given-report=b.html').assert_outcomes(passed=1)
+    written = sorted(path.name for path in pytester.path.glob('[ab].*'))
+    assert written == ['a.json', 'b.html']
+
+
+def test_markdown_goes_to_a_file_and_to_stdout_at_once(pytester):
+    pytester.makepyfile(_SUITE)
+    result = pytester.runpytest('--given-report=-', '--given-report=r.md')
+    assert '<!-- pytest-given:md:start -->' in result.stdout.str()
+    assert (pytester.path / 'r.md').exists()
+
+
+@pytest.mark.parametrize('path', ['', 'report', 'report.txt', 'out/'])
+def test_a_report_path_of_no_known_format_is_refused(pytester, path):
+    pytester.makepyfile(_SUITE)
+    result = pytester.runpytest(f'--given-report={path}')
+    assert result.ret == pytest.ExitCode.USAGE_ERROR
+    result.stderr.fnmatch_lines(
+        ['*--given-report takes a path ending in .json, .html, .htm, .md or .markdown*']
+    )
+
+
+def test_a_report_flag_without_a_path_is_refused(pytester):
+    pytester.makepyfile(_SUITE)
+    result = pytester.runpytest('--given-report')
+    assert result.ret == pytest.ExitCode.USAGE_ERROR
+    result.stderr.fnmatch_lines(['*--given-report: expected one argument*'])
+
+
+@scenario(t'An HTML path alone writes no JSON {pg["report"]}')
+def test_an_html_path_alone_writes_no_json(pytester: pytest.Pytester) -> None:
     with given(t'a suite with one {pg["scenario"]}'):
         pytester.makepyfile(_SUITE)
         html_path = pytester.path / 'r.html'
-    with when('the suite runs with --given-html alone'):
-        pytester.runpytest(f'--given-html={html_path}')
+    with when('the suite runs with an HTML --given-report alone'):
+        pytester.runpytest(f'--given-report={html_path}')
     with then('the HTML rendering is written'):
         assert html_path.exists()
     with then('no JSON lands in the default location'):
@@ -4549,27 +4620,25 @@ def test_given_html_alone_writes_no_json(pytester: pytest.Pytester) -> None:
 def test_given_json_alone_writes_json(pytester: pytest.Pytester) -> None:
     pytester.makepyfile(_SUITE)
     json_path = pytester.path / 'r.json'
-    pytester.runpytest(f'--given-json={json_path}')
+    pytester.runpytest(f'--given-report={json_path}')
     assert json_path.exists()
 
 
 @scenario(
-    t'An output flag pointed at a source file is refused before the suite runs',
+    t'A `--given-report` path naming a source file is refused before the suite runs',
     tags=['validation'],
 )
 def test_a_sink_path_that_is_not_a_report_file_is_refused(pytester) -> None:
-    """A bare `--given-html` takes the next argument as its path, so the
-    natural mis-ordering aims the renderer at the author's own test file."""
     with given(t'a suite with one {pg["scenario"]}'):
         source = pytester.makepyfile(_SUITE)
         original = source.read_text(encoding='utf-8')
-    with when('a bare --given-html swallows the test path that follows it'):
-        result = pytester.runpytest('--given-html', str(source))
-    with then('the run is refused, naming the path and the flag-order fix'):
+    with when('the suite runs with --given-report naming the test file'):
+        result = pytester.runpytest('--given-report', str(source))
+    with then('the run is refused, naming the path and the suffixes it takes'):
         assert result.ret != 0
         stderr = result.stderr.str()
-        assert 'must end in .html or .htm' in stderr
-        assert '--given-html=PATH' in stderr
+        assert '--given-report takes a path ending in .json, .html' in stderr
+        assert str(source) in stderr
     with then(t'the source file is left exactly as it was, not overwritten'):
         assert source.read_text(encoding='utf-8') == original
 
@@ -4596,9 +4665,9 @@ def test_a_rejected_form_fails_the_run_and_writes_no_sink(pytester):
         attach('suite', _VIOLATING_SUITE)
     with when('the suite runs with all three output flags'):
         result = pytester.runpytest(
-            '--given-json=out/report.json',
-            '--given-html=out/report.html',
-            '--given-md=out/report.md',
+            '--given-report=out/report.json',
+            '--given-report=out/report.html',
+            '--given-report=out/report.md',
         )
     with then('the run fails, naming the offending form'):
         assert result.ret != 0
@@ -4635,8 +4704,8 @@ def test_given_title_cli_flag_names_the_report(pytester, tmp_path):
         md_path = tmp_path / 'report.md'
     with when('the suite runs with --given-title'):
         result = pytester.runpytest(
-            f'--given-json={json_path}',
-            f'--given-md={md_path}',
+            f'--given-report={json_path}',
+            f'--given-report={md_path}',
             '--given-title=Coffee Shop Example',
         )
     with then('the test passes'):
@@ -4662,7 +4731,7 @@ def test_given_title_absent_leaves_the_title_unset(pytester, tmp_path):
         """
     )
     json_path = tmp_path / 'report.json'
-    pytester.runpytest(f'--given-json={json_path}')
+    pytester.runpytest(f'--given-report={json_path}')
     data = json.loads(json_path.read_text(encoding='utf-8'))
     assert data['metadata']['title'] is None
 
@@ -4685,7 +4754,7 @@ def test_given_title_ini_value(pytester, tmp_path):
         """
     )
     json_path = tmp_path / 'report.json'
-    pytester.runpytest(f'--given-json={json_path}')
+    pytester.runpytest(f'--given-report={json_path}')
     data = json.loads(json_path.read_text(encoding='utf-8'))
     assert data['metadata']['title'] == 'Hotel Booking Example'
 
@@ -4709,7 +4778,7 @@ def test_given_title_cli_overrides_ini(pytester, tmp_path):
     )
     json_path = tmp_path / 'report.json'
     pytester.runpytest(
-        f'--given-json={json_path}',
+        f'--given-report={json_path}',
         '--given-title=From CLI',
     )
     data = json.loads(json_path.read_text(encoding='utf-8'))
@@ -4731,7 +4800,7 @@ def test_given_report_url_reaches_the_json_metadata(pytester, tmp_path):
     pytester.makepyfile(_ONE_SCENARIO)
     json_path = tmp_path / 'report.json'
     result = pytester.runpytest(
-        f'--given-report-url={_REPORT_URL}', f'--given-json={json_path}'
+        f'--given-report-url={_REPORT_URL}', f'--given-report={json_path}'
     )
     result.assert_outcomes(passed=1)
     data = json.loads(json_path.read_text(encoding='utf-8'))
@@ -4742,7 +4811,7 @@ def test_given_report_url_ini_value(pytester, tmp_path):
     pytester.makeini(f'[pytest]\ngiven_report_url = {_REPORT_URL}\n')
     pytester.makepyfile(_ONE_SCENARIO)
     json_path = tmp_path / 'report.json'
-    pytester.runpytest(f'--given-json={json_path}').assert_outcomes(passed=1)
+    pytester.runpytest(f'--given-report={json_path}').assert_outcomes(passed=1)
     data = json.loads(json_path.read_text(encoding='utf-8'))
     assert data['metadata']['report_url'] == _REPORT_URL
 
@@ -4763,7 +4832,7 @@ def test_given_theme_cli_flag_sets_the_report_default(pytester, tmp_path):
         pytester.makepyfile(_SUITE)
         html_path = tmp_path / 'report.html'
     with when('the suite runs with --given-theme=dark'):
-        result = pytester.runpytest(f'--given-html={html_path}', '--given-theme=dark')
+        result = pytester.runpytest(f'--given-report={html_path}', '--given-theme=dark')
     with then('the test passes'):
         result.assert_outcomes(passed=1)
     with then('the page declares dark as its default theme'):
@@ -4779,7 +4848,7 @@ def test_given_theme_ini_sets_the_report_default(pytester, tmp_path):
     )
     pytester.makepyfile(_SUITE)
     html_path = tmp_path / 'report.html'
-    pytester.runpytest(f'--given-html={html_path}').assert_outcomes(passed=1)
+    pytester.runpytest(f'--given-report={html_path}').assert_outcomes(passed=1)
     assert 'data-theme-default="light"' in html_path.read_text(encoding='utf-8')
 
 
@@ -4792,14 +4861,14 @@ def test_given_theme_flag_wins_over_the_ini(pytester, tmp_path):
     )
     pytester.makepyfile(_SUITE)
     html_path = tmp_path / 'report.html'
-    pytester.runpytest(f'--given-html={html_path}', '--given-theme=dark')
+    pytester.runpytest(f'--given-report={html_path}', '--given-theme=dark')
     assert 'data-theme-default="dark"' in html_path.read_text(encoding='utf-8')
 
 
 def test_given_theme_absent_follows_the_system(pytester, tmp_path):
     pytester.makepyfile(_SUITE)
     html_path = tmp_path / 'report.html'
-    pytester.runpytest(f'--given-html={html_path}')
+    pytester.runpytest(f'--given-report={html_path}')
     assert 'data-theme-default="auto"' in html_path.read_text(encoding='utf-8')
 
 
@@ -4814,8 +4883,8 @@ def test_md_on_stdout_is_utf8_on_a_codepage_console(pytester, monkeypatch):
         pytester.makepyfile(_SUITE)
     with given('a console whose code page is cp1252, which has no status glyphs'):
         monkeypatch.setenv('PYTHONIOENCODING', 'cp1252')
-    with when('the suite runs with a bare --given-md, in its own process'):
-        result = pytester.runpytest_subprocess('--given-md')
+    with when('the suite runs with `--given-report -`, in its own process'):
+        result = pytester.runpytest_subprocess('--given-report=-')
     with then('the scenario heading carries its ✓ glyph, not an escape'):
         assert '## ✓ ' in result.stdout.str()
 
@@ -4898,8 +4967,10 @@ def test_group_parametrized_false_emits_one_scenario_per_case(pytester, tmp_path
         pytester.makepyfile(suite)
         attach('suite', textwrap.dedent(suite).strip())
         json_path = tmp_path / 'report.json'
-    with when('the suite runs with --given-json', pins=adopt_pytest_given['group']):
-        result = pytester.runpytest(f'--given-json={json_path}')
+    with when(
+        'the suite runs with a JSON --given-report', pins=adopt_pytest_given['group']
+    ):
+        result = pytester.runpytest(f'--given-report={json_path}')
     with then('both cases pass'):
         result.assert_outcomes(passed=2)
     with then(
@@ -4956,7 +5027,7 @@ def test_bare_run_does_no_report_rendering_work(pytester, tmp_path, monkeypatch)
     assert calls == []
 
     json_path = tmp_path / 'report.json'
-    pytester.runpytest(f'--given-json={json_path}').assert_outcomes(passed=1)
+    pytester.runpytest(f'--given-report={json_path}').assert_outcomes(passed=1)
     assert len(calls) == 1
     assert json_path.exists()
 
@@ -5078,8 +5149,8 @@ def test_a_scenario_only_run_writes_the_same_report(
     )
     full_path = tmp_path / 'full.json'
     selected_path = tmp_path / 'selected.json'
-    pytester.runpytest(f'--given-json={full_path}')
-    pytester.runpytest('-m', 'pytest_given', f'--given-json={selected_path}')
+    pytester.runpytest(f'--given-report={full_path}')
+    pytester.runpytest('-m', 'pytest_given', f'--given-report={selected_path}')
 
     def normalized(path):
         data = json.loads(path.read_text(encoding='utf-8'))
@@ -5116,8 +5187,8 @@ def test_a_boolean_column_reads_as_phrases_in_the_step(pytester, tmp_path):
         pytester.makepyfile(suite)
         attach('suite', textwrap.dedent(suite).strip())
         md_path = tmp_path / 'report.md'
-    with when('the suite runs with --given-md'):
-        result = pytester.runpytest(f'--given-md={md_path}')
+    with when('the suite runs with a Markdown --given-report'):
+        result = pytester.runpytest(f'--given-report={md_path}')
         written = md_path.read_text(encoding='utf-8')
         attach('report', written)
     with then(t'both {pg["case"].s} pass'):
@@ -5151,8 +5222,8 @@ def test_a_phrase_spec_on_a_non_boolean_value_fails_the_case(pytester, tmp_path)
         pytester.makepyfile(suite)
         attach('suite', textwrap.dedent(suite).strip())
         md_path = tmp_path / 'report.md'
-    with when('the suite runs with --given-md'):
-        result = pytester.runpytest(f'--given-md={md_path}')
+    with when('the suite runs with a Markdown --given-report'):
+        result = pytester.runpytest(f'--given-report={md_path}')
     with then(t'that {pg["case"]} fails and the other passes'):
         result.assert_outcomes(passed=1, failed=1, errors=1)
     with then('the failure names the spec and the type of the value'):
@@ -5181,7 +5252,7 @@ def test_a_non_boolean_row_that_skips_before_narrating_leaves_the_report_written
         """
     )
     md_path = tmp_path / 'report.md'
-    result = pytester.runpytest(f'--given-md={md_path}')
+    result = pytester.runpytest(f'--given-report={md_path}')
     result.assert_outcomes(passed=1, skipped=1)
     assert '| None |' in md_path.read_text(encoding='utf-8')
 
@@ -5210,8 +5281,8 @@ def test_a_template_phrase_spec_on_a_non_boolean_value_fails_the_run(
         pytester.makepyfile(suite)
         attach('suite', textwrap.dedent(suite).strip())
         md_path = tmp_path / 'report.md'
-    with when('the suite runs with --given-md'):
-        result = pytester.runpytest(f'--given-md={md_path}')
+    with when('the suite runs with a Markdown --given-report'):
+        result = pytester.runpytest(f'--given-report={md_path}')
     with then('the run names the slot, the test and the type of the value'):
         output = result.stdout.str()
         assert '{pinned:pins it|does not pin it}' in output
@@ -5265,7 +5336,7 @@ def test_a_hidden_case_id_keeps_the_identity_unique_and_the_title(pytester, tmp_
     )
     json_path, md_path = tmp_path / 'report.json', tmp_path / 'report.md'
     pytester.runpytest(
-        f'--given-json={json_path}', f'--given-md={md_path}'
+        f'--given-report={json_path}', f'--given-report={md_path}'
     ).assert_outcomes(passed=3)
     scenarios = json.loads(json_path.read_text(encoding='utf-8'))['scenarios']
     assert [s['case_identity']['id'] for s in scenarios] == ['', '', '300']

@@ -18,7 +18,7 @@ A glossary section link (`#view=glossary&section=…`) is neither: the citations
 
 `pytest-given citations check DOCS…` verifies every report link. `citations update` (same arguments) fixes what the first triage row lists, and exits 1 while other citation findings remain. Both commands:
 
-- **read the JSON report of a run of every scenario:** `pytest -m pytest_given --given-json`. They read `given-report/report.json` unless `--report PATH` names another. A target the run left out counts as gone.
+- **read the JSON report of a run of every scenario:** `pytest -m pytest_given --given-report given-report/report.json`. They read `given-report/report.json` unless `--report PATH` names another. A target the run left out counts as gone.
 - **recognize a report link by its URL:** the one the JSON stores (`given_report_url`), or the one `--report-url` names. A relative link counts only with `--report-path`, the HTML report's place in the repository.
 - **exit 2** when they have neither a URL nor a path, or when no document links the report: check the URL and path first.
 
@@ -54,7 +54,7 @@ You cannot click a copy button. Write a placeholder — a typed `?` glyph and em
 Choose the target as in a [repair](references/repair.md), not by its title.
 
 - Narrate a scenario where the document states the behavior it demonstrates: a reader sees its steps, and a diff shows them change. A one-line citation only points at it.
-- To narrate, write a `<details markdown="1">` block after a blank line: on the next line a `<summary>` of the glyph and an `<a href="…#scenario=…">` with no other attribute, `</summary>` ending its line, then a blank line, an empty body, and `</details>` on its own line. `update` fills the body with the scenario's `--given-md` narration, without its images, and rewrites it whole from then on, so write your own prose outside the block. On a Python-Markdown site, keep the block at the top level. Keep formatters off it (Prettier: `<!-- prettier-ignore-start -->` … `<!-- prettier-ignore-end -->`).
+- To narrate, write a `<details markdown="1">` block after a blank line: on the next line a `<summary>` of the glyph and an `<a href="…#scenario=…">` with no other attribute, `</summary>` ending its line, then a blank line, an empty body, and `</details>` on its own line. `update` fills the body with the scenario's narration from the Markdown report, without its images, and rewrites it whole from then on, so write your own prose outside the block. On a Python-Markdown site, keep the block at the top level. Keep formatters off it (Prettier: `<!-- prettier-ignore-start -->` … `<!-- prettier-ignore-end -->`).
 - To fold a term's definition under its citation, write the same block with `<a href="…#view=glossary&term=<id>">`. `update` adds the summary after `</a>`, fills the body with the definition on one line and rewrites it whole, and empties the body of a term with no definition.
 - Write the glyph and link bare: `**✅**` or `*[…](…)*` no longer reads as a citation.
 - On a versioned docs site, link the report relatively (`../examples/report.html#tag=…`), so each version's page opens its own report. A copied citation links `given_report_url`: replace its URL up to the `#`.

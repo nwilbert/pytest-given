@@ -70,10 +70,10 @@ def test_buy_coffee(machine):
 Run it:
 
 ```bash
-pytest --given-html
+pytest --given-report report.html
 ```
 
-This produces `given-report/report.html` — one file you can open directly in a browser.
+This produces `report.html` — one file you can open directly in a browser.
 
 The Coffeeshop example's report shows this same scenario:
 

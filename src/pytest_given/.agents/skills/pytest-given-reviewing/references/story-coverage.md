@@ -1,9 +1,9 @@
 # Story coverage from the JSON report
 
-`--given-md` has no Stories section, and the Stories tab is HTML. So read coverage with `pytest-given coverage`, and don't recompute it from `steps[]`. Its shape and the query for uncovered sentences are in the navigating skill's [report-json.md](../../pytest-given-navigating/references/report-json.md). Review adds two queries:
+The Markdown report has no Stories section, and the Stories tab is HTML. So read coverage with `pytest-given coverage`, and don't recompute it from `steps[]`. Its shape and the query for uncovered sentences are in the navigating skill's [report-json.md](../../pytest-given-navigating/references/report-json.md). Review adds two queries:
 
 ```bash
-pytest <selection> --given-json=report.json
+pytest <selection> --given-report report.json
 # exits 1 when a tracked sentence is uncovered, after writing the file
 pytest-given coverage report.json > coverage.json || true
 

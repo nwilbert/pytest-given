@@ -293,8 +293,10 @@ def test_report_outputs_are_identical_with_and_without_lint(pytester, tmp_path):
     pytester.makepyfile(test_sample=CLEAN)
     off_json, off_md = tmp_path / 'off.json', tmp_path / 'off.md'
     on_json, on_md = tmp_path / 'on.json', tmp_path / 'on.md'
-    pytester.runpytest(f'--given-json={off_json}', f'--given-md={off_md}')
-    pytester.runpytest(f'--given-json={on_json}', f'--given-md={on_md}', '--given-lint')
+    pytester.runpytest(f'--given-report={off_json}', f'--given-report={off_md}')
+    pytester.runpytest(
+        f'--given-report={on_json}', f'--given-report={on_md}', '--given-lint'
+    )
     assert on_md.read_bytes() == off_md.read_bytes()
 
     def normalized(path):
@@ -559,7 +561,7 @@ def test_a_lint_failure_is_reported_and_keeps_the_written_report(pytester):
             """
         )
     with when('the suite runs with an HTML report'):
-        result = pytester.runpytest('--given-html=report.html', '--given-lint')
+        result = pytester.runpytest('--given-report=report.html', '--given-lint')
     with then(
         "the failure is summarized as the lint's, rather than raised as a "
         'traceback or titled as a report that was not written'

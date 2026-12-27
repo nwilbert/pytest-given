@@ -45,7 +45,7 @@ from .md_renderer import render_md
 from .staged_write import write_all_or_none
 from .theme import DEFAULT_THEME, Theme
 
-# Where a bare --given-json / --given-html / `pytest-given report` writes.
+# Where the CLI reads and writes a report unless told otherwise.
 # Report-layout facts, so both entry points read them from here rather than
 # each spelling their own.
 DEFAULT_JSON_PATH = Path('given-report/report.json')
@@ -53,8 +53,10 @@ DEFAULT_HTML_PATH = Path('given-report/report.html')
 DEFAULT_DELTA_JSON_PATH = Path('given-report/delta.json')
 DEFAULT_DELTA_HTML_PATH = Path('given-report/delta.html')
 
-# What a Markdown sink path may end in — also how `pytest-given report` tells
-# a Markdown `-o` from an HTML one.
+# What each sink's path may end in, which is also how `--given-report` and the
+# `-o` of `pytest-given report` tell the format.
+JSON_SUFFIXES = ('.json',)
+HTML_SUFFIXES = ('.html', '.htm')
 MD_SUFFIXES = ('.md', '.markdown')
 
 
@@ -63,7 +65,7 @@ class SinkConfig:
     """Which sinks a run was told to write, and how to render them.
 
     `md_to_stdout` is its own flag rather than a sentinel path, so nothing
-    downstream has to know that a bare `--given-md` means `-`. `source_root`
+    downstream has to know what `-` means. `source_root`
     is the rootdir a live run's source paths are relative to; None for a saved
     report, which does not carry it. `report_url` replaces the report's own in
     the HTML, for a saved report re-rendered to be served elsewhere.
@@ -88,8 +90,8 @@ class SinkConfig:
     embed_attachments: bool = False
 
     def __post_init__(self) -> None:
-        require_sink_path('JSON', self.json_path, ('.json',))
-        require_sink_path('HTML', self.html_path, ('.html', '.htm'))
+        require_sink_path('JSON', self.json_path, JSON_SUFFIXES)
+        require_sink_path('HTML', self.html_path, HTML_SUFFIXES)
         require_sink_path('Markdown', self.md_path, MD_SUFFIXES)
         if self.html_glossary_only and self.html_path is None:
             raise PytestGivenError(
@@ -118,10 +120,8 @@ class SinkConfig:
 def require_sink_path(sink: str, path: Path | None, allowed: tuple[str, ...]) -> None:
     """Refuse a sink path that could not be a report file.
 
-    These paths come from CLIs where a bare flag takes the next argument as its
-    value, so a mis-ordered `--given-html tests/test_x.py` would aim the
-    renderer at the author's own source — and `discard_files` would then unlink
-    it on a run that failed to render.
+    A mistyped path could aim the renderer at the author's own source — and
+    `discard_files` would then unlink it on a run that failed to render.
 
     The file name, and the real file's behind a symlink, also name the folder of
     the report's images, whose paths no reader accepts with a backslash or a

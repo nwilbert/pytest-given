@@ -3,8 +3,7 @@
 The HTML report is one self-contained file: no server, no external assets. Open it locally, keep it as a CI artifact, or publish it on your docs site. Only a report whose scenarios attach [images](guide/attachments.md#images) has more to it: a `report.html.attachments/` folder that has to go where the file goes, unless `--given-embed-attachments` puts the images into the page. The [Coffeeshop report](examples/coffeeshop.html){ target=_blank } shows the core features, and the [Hotel booking report](examples/hotel-booking.html){ target=_blank } adds a glossary and stories.
 
 ```bash
-pytest --given-html              # writes given-report/report.html
-pytest --given-html=report.html  # or a path of your own
+pytest --given-report report.html
 ```
 
 The report has up to three views, switched in the top bar: **Scenarios**, **Stories** if you declare [domain stories](guide/domain-storytelling.md), and **Glossary** if you register a [glossary](guide/glossary.md). A report without scenarios leaves out **Scenarios** and opens on the first view it has. `pytest-given report --glossary-only` renders a report with only the Glossary tab (see [CLI](cli.md)). The top bar also switches the theme (see `--given-theme` under [pytest options](configuration/pytest-options.md#flags)).

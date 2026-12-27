@@ -25,6 +25,7 @@ form `## [x.y.z] - YYYY-MM-DD`.
 - **Breaking.** A handle has no lowercase form `.l` anymore: replace `guest.l` with a lowercase lookup, `g['guest']`, and `guest.l.s` with `g['guest'].s`.
 - **Breaking.** `g.term('foo')` declares a term without a kind, on a glossary or a section, in place of `g('foo')`; on a Markdown glossary, replace `g('foo')` with `g['foo']`.
 - **Breaking.** `@scenario` takes `tags` by keyword only: write `tags=['checkout']`.
+- **Breaking.** `--given-report PATH`, whose suffix names the format and which can be repeated, replaces `--given-json`, `--given-html` and `--given-md`: write `--given-report given-report/report.json` for a bare `--given-json`, `--given-report given-report/report.html` for a bare `--given-html`, and `--given-report -` for a bare `--given-md`.
 - `pytest-given delta` lists a glossary term as changed when only its avoided words differ.
 - A term's card on a delta report counts the unchanged scenarios that use the term beside its links to the listed ones, instead of all of them once per side.
 - The HTML and delta reports are visually tidied: tags and links have nearly square corners, most labels that can't be clicked are plain text instead of a chip, and a delta marks a changed tag or scenario link by a coloured glyph alone.
