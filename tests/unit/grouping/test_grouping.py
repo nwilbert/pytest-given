@@ -62,9 +62,8 @@ from pytest_given.model import (
 from pytest_given.plugin.order import in_report_order
 from pytest_given.report.md_renderer import render_md
 from tests.ubiquitous_language import adopt_pytest_given, pg
-from tests.unit.delta.builders import meta
+from tests.unit.builders import image, meta
 from tests.unit.grouping.cases import captured
-from tests.unit.model.builders import image
 
 
 def _promotion(param_names: list[str]) -> columns.ColumnBuilder:

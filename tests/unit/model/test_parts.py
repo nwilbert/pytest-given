@@ -26,7 +26,7 @@ from pytest_given.plugin.capture_document import (
     session_capture_to_dict,
 )
 from pytest_given.plugin.session_capture import SessionCapture
-from tests.unit.delta.builders import meta
+from tests.unit.builders import meta
 
 RAW_KEYS = {'expression', 'format_spec', 'conversion'}
 

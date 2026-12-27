@@ -22,7 +22,7 @@ from pytest_given.model import (
     report_to_dict,
 )
 from tests.ubiquitous_language import pg
-from tests.unit.delta.builders import booking_glossary, meta, ref
+from tests.unit.builders import booking_glossary, meta, ref
 
 
 def _crossrefs(report: ReportData) -> TermCrossRefs:

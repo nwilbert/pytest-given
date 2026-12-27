@@ -19,7 +19,7 @@ from tests.image_files import (
 )
 from tests.symlinks import symlink_or_skip
 from tests.ubiquitous_language import pg
-from tests.unit.model.builders import report_attaching
+from tests.unit.builders import report_attaching
 from tests.unit.report.app_data import embedded_app_data
 from tests.unit.report.term_refs import term_refs
 

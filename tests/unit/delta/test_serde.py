@@ -29,13 +29,8 @@ from pytest_given.model import (
     is_delta_dict,
     report_to_dict,
 )
-from tests.unit.delta.builders import (
-    meta,
-    report,
-    scn,
-    term,
-)
-from tests.unit.model.builders import full_delta
+from tests.unit.builders import meta, report, scn, term
+from tests.unit.delta.builders import full_delta
 
 
 def _through_json(delta: DeltaData) -> JsonObject:

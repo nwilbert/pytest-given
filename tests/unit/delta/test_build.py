@@ -39,7 +39,7 @@ from pytest_given.model import (
     scenario_identity,
 )
 from tests.ubiquitous_language import pg
-from tests.unit.delta.builders import (
+from tests.unit.builders import (
     lit,
     meta,
     narr,

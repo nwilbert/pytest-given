@@ -12,7 +12,7 @@ from pytest_given.delta.narration import (
 from pytest_given.delta.steps import align_steps, steps_changed
 from pytest_given.model import Attachment, AttachmentLabel, Glossary, Step, TermId
 from tests.ubiquitous_language import pg
-from tests.unit.delta.builders import step
+from tests.unit.builders import step
 
 _READING = Reading(
     glossary=Glossary(terms=[]),

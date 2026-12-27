@@ -33,6 +33,7 @@ from pytest_given.report.citation_index import (
     citation_templates,
 )
 from tests.ubiquitous_language import pg
+from tests.unit.builders import image
 from tests.unit.citation_reports import (
     URL,
     filled,
@@ -42,7 +43,6 @@ from tests.unit.citation_reports import (
     term_,
     using_,
 )
-from tests.unit.model.builders import image
 
 
 def _run(

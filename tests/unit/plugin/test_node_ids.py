@@ -17,7 +17,7 @@ from pytest_given.model import (
 )
 from pytest_given.plugin.node_ids import with_slugs
 from tests.ubiquitous_language import pg
-from tests.unit.delta.builders import meta
+from tests.unit.builders import meta
 
 
 def _scn(node_id: str) -> Scenario:

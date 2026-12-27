@@ -13,7 +13,7 @@ from pytest_given.report.delta.attachments import (
     attachment_rows,
     diff_rows,
 )
-from tests.unit.delta.builders import step
+from tests.unit.builders import step
 
 
 def _text(count: int, edge: str) -> str:

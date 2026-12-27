@@ -28,7 +28,7 @@ from pytest_given.model import (
     narration_text,
 )
 from tests.ubiquitous_language import pg
-from tests.unit.delta.builders import lit, narr, ph, ref, term
+from tests.unit.builders import lit, narr, ph, ref, term
 
 
 def _reading(

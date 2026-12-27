@@ -39,7 +39,7 @@ from pytest_given.model import (
     report_to_dict,
 )
 from tests.ubiquitous_language import pg
-from tests.unit.delta.builders import meta
+from tests.unit.builders import meta
 from tests.unit.model.builders import every_field_populated
 
 

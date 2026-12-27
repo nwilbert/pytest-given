@@ -6,16 +6,7 @@ from pytest_given.delta.renames import RenameEntry, RenameLog
 from pytest_given.delta.terms import align_terms, term_facts
 from pytest_given.model import GlossaryTerm, TermId
 from tests.ubiquitous_language import pg
-from tests.unit.delta.builders import (
-    glossary_of,
-    lit,
-    narr,
-    ref,
-    report,
-    scn,
-    step,
-    term,
-)
+from tests.unit.builders import glossary_of, lit, narr, ref, report, scn, step, term
 
 
 def _log(*moves: tuple[str, str]) -> RenameLog:

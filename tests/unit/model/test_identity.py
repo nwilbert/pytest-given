@@ -24,7 +24,7 @@ from pytest_given.model import (
     shown_title,
     slug_problem,
 )
-from tests.unit.delta.builders import meta
+from tests.unit.builders import meta
 
 
 def _case(case: str, base: str = 't.py::test_y') -> CaseIdentity:

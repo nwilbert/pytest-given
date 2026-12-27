@@ -28,7 +28,7 @@ from pytest_given.model import (
 )
 from pytest_given.plugin.node_ids import with_slugs
 from pytest_given.report.citation_index import CitationTemplate
-from tests.unit.delta.builders import split_node_id, test_slug
+from tests.unit.builders import split_node_id, test_slug
 
 URL = 'https://example.org/report.html'
 

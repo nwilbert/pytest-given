@@ -11,7 +11,7 @@ from pytest_given.delta.renames import RenameEntry, RenameLog
 from pytest_given.delta.schema import Suggestion
 from pytest_given.model import ParameterTable, ReportData, Scenario, Step, Tool
 from tests.ubiquitous_language import pg
-from tests.unit.delta.builders import (
+from tests.unit.builders import (
     glossary_of,
     lit,
     narr,

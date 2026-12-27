@@ -37,7 +37,7 @@ from pytest_given.report.story_view import (
     build_story_rollups,
 )
 from tests.ubiquitous_language import pg
-from tests.unit.delta.builders import booking_glossary, meta, ref
+from tests.unit.builders import booking_glossary, meta, ref
 
 
 def test_tab_visibility_keeps_scenarios_when_nothing_else_shows() -> None:

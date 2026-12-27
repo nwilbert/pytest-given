@@ -24,7 +24,8 @@ from pytest_given.model.documents import Document, ReportDocument, json_schema
 from pytest_given.report import SinkConfig
 from pytest_given.report.delta.sinks import DeltaSinkConfig, emit_delta_sinks
 from pytest_given.report.sinks import load_report, render_sinks
-from tests.unit.model.builders import every_field_populated, full_delta
+from tests.unit.delta.builders import full_delta
+from tests.unit.model.builders import every_field_populated
 
 SCHEMAS = Path(__file__).parents[3] / 'docs' / 'site' / 'schemas'
 

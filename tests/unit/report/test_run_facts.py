@@ -4,7 +4,7 @@ import dataclasses
 
 from pytest_given.model import Tool
 from pytest_given.report.run_facts import RunFact, run_sheet, time_fact, tool_facts
-from tests.unit.delta.builders import meta
+from tests.unit.builders import meta
 
 _RAN = RunFact('Ran', '2026-01-01 00:00 UTC', datetime='2026-01-01T00:00:00+00:00')
 

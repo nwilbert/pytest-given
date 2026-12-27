@@ -30,8 +30,7 @@ from tests.image_files import (
 )
 from tests.symlinks import symlink_or_skip
 from tests.ubiquitous_language import pg
-from tests.unit.delta.builders import scn, step, table, term
-from tests.unit.model.builders import image, report_attaching
+from tests.unit.builders import image, report_attaching, scn, step, table, term
 
 
 def _in_shots(shots: Path, data: bytes, label: str = 'Screenshot') -> FileAttachment:

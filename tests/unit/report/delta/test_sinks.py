@@ -25,18 +25,8 @@ from pytest_given.report.delta.html_renderer import (
 )
 from pytest_given.report.delta.sinks import DeltaSinkConfig, emit_delta_sinks
 from pytest_given.report.run_facts import RunFact, time_fact
-from tests.unit.delta.builders import (
-    built_delta,
-    lit,
-    meta,
-    narr,
-    ph,
-    ref,
-    report,
-    scn,
-    table,
-    term,
-)
+from tests.unit.builders import lit, meta, narr, ph, ref, report, scn, table, term
+from tests.unit.delta.builders import built_delta
 from tests.unit.report.app_data import embedded_app_data
 
 

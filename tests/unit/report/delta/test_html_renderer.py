@@ -47,19 +47,8 @@ from pytest_given.report.delta.scenarios import (
     TableView,
 )
 from tests.ubiquitous_language import pg
-from tests.unit.delta.builders import (
-    built_delta,
-    lit,
-    meta,
-    narr,
-    ph,
-    ref,
-    report,
-    scn,
-    step,
-    table,
-    term,
-)
+from tests.unit.builders import lit, meta, narr, ph, ref, report, scn, step, table, term
+from tests.unit.delta.builders import built_delta
 from tests.unit.report.app_data import embedded_app_data
 
 

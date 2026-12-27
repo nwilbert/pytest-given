@@ -14,8 +14,7 @@ from pytest_given.model import (
     stored_name,
     with_image_paths,
 )
-from tests.unit.delta.builders import scn, step, table
-from tests.unit.model.builders import image, report_attaching
+from tests.unit.builders import image, report_attaching, scn, step, table
 
 
 @pytest.mark.parametrize(

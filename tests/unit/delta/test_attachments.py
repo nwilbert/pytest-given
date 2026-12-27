@@ -13,7 +13,7 @@ from pytest_given.model import (
     ContentType,
 )
 from tests.ubiquitous_language import pg
-from tests.unit.model.builders import image
+from tests.unit.builders import image
 
 
 def _payload(

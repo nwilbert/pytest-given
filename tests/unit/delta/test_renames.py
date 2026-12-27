@@ -16,7 +16,7 @@ from pytest_given.delta.renames import (
 )
 from pytest_given.model import PytestGivenError
 from tests.ubiquitous_language import pg
-from tests.unit.delta.builders import report, scn, table
+from tests.unit.builders import report, scn, table
 
 SOURCE = 'given-renames.toml'
 

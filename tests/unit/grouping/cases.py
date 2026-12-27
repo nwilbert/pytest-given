@@ -3,7 +3,7 @@
 from typing import Any
 
 from pytest_given.model import CapturedScenario, CaseId, CaseIdentity, NodeId
-from tests.unit.delta.builders import split_node_id
+from tests.unit.builders import split_node_id
 
 
 def captured(*, id: NodeId, **fields: Any) -> CapturedScenario:  # noqa: A002

@@ -16,8 +16,7 @@ from pytest_given.model import (
     ParameterTable,
 )
 from tests.ubiquitous_language import pg
-from tests.unit.delta.builders import table
-from tests.unit.model.builders import image
+from tests.unit.builders import image, table
 
 _SCENARIO = 't.py::test_order'
 

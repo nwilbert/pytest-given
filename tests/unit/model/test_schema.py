@@ -40,8 +40,8 @@ from pytest_given.model import (
     rolled_up_status,
     shared_case_reason,
 )
+from tests.unit.builders import meta
 from tests.unit.citation_reports import term_
-from tests.unit.delta.builders import meta
 
 
 def _n(text: str) -> Narration:

@@ -19,7 +19,7 @@ from pytest_given.report.delta.steps import (
     side_runs,
     steps_view,
 )
-from tests.unit.delta.builders import lit, narr, ref, report, scn, step, term
+from tests.unit.builders import lit, narr, ref, report, scn, step, term
 
 
 def _scenario_delta(

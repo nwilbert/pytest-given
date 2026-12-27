@@ -77,10 +77,10 @@ from pytest_given.report.step_layout import (
     repr_columns,
 )
 from tests.ubiquitous_language import adopt_pytest_given, pg
+from tests.unit.builders import booking_glossary, scn
+from tests.unit.builders import report as built_report
 from tests.unit.citation_reports import report_, term_
-from tests.unit.delta.builders import booking_glossary, built_delta
-from tests.unit.delta.builders import report as delta_report
-from tests.unit.delta.builders import scn as delta_scn
+from tests.unit.delta.builders import built_delta
 from tests.unit.grouping.cases import captured
 from tests.unit.report.app_data import embedded_app_data
 from tests.unit.report.term_refs import referenced_ids, term_refs
@@ -790,9 +790,9 @@ def test_suite_renders_as_tree_without_splitting() -> None:
         t'a {pg["Scenario"].l} whose {pg["Suite"].l} names a folder, a file whose '
         t'name holds dots, and a describe block'
     ):
-        report = delta_report(
+        report = built_report(
             dataclasses.replace(
-                delta_scn('cart.test.ts::adds', 'Adds an item'),
+                scn('cart.test.ts::adds', 'Adds an item'),
                 suite=['cart', 'cart.test.ts', 'Cart'],
             )
         )
@@ -2527,11 +2527,11 @@ def test_the_avoid_filter_renders_each_entry_as_written_joined_by_commas() -> No
 def test_per_case_siblings_stay_distinct_in_every_reader() -> None:
     """Two per-case scenarios of one test share an `id`, so a reader keying on
     it would merge them: each reader keys on the scenario identity."""
-    before = delta_report(
-        delta_scn('t.py::test_y[hot]', 'Brew'), delta_scn('t.py::test_y[iced]', 'Brew')
+    before = built_report(
+        scn('t.py::test_y[hot]', 'Brew'), scn('t.py::test_y[iced]', 'Brew')
     )
-    after = delta_report(
-        delta_scn('t.py::test_y[hot]', 'Brew'), delta_scn('t.py::test_y[iced]', 'Brew')
+    after = built_report(
+        scn('t.py::test_y[hot]', 'Brew'), scn('t.py::test_y[iced]', 'Brew')
     )
     identities = ['t.py::test_y[hot]', 't.py::test_y[iced]']
 

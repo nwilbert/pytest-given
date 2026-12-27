@@ -22,15 +22,7 @@ from tests.image_files import (
 )
 from tests.symlinks import symlink_or_skip
 from tests.ubiquitous_language import pg
-from tests.unit.delta.builders import (
-    meta,
-    python_tools,
-    report,
-    scn,
-    step,
-    table,
-    term,
-)
+from tests.unit.builders import meta, python_tools, report, scn, step, table, term
 
 
 def _write_report(path: Path, data: ReportData) -> Path:

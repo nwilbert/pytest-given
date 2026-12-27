@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 from pytest_given.model import FileAttachment
-from tests.unit.model.builders import image
+from tests.unit.builders import image
 
 PNG = b'\x89PNG\r\n\x1a\n one'
 OTHER = b'\x89PNG\r\n\x1a\n two'

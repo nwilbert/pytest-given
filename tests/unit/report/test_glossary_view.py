@@ -24,7 +24,7 @@ from pytest_given.report.glossary_view import (
     TermEntry,
     build_glossary_view,
 )
-from tests.unit.delta.builders import booking_glossary, meta, ref
+from tests.unit.builders import booking_glossary, meta, ref
 
 
 def test_a_term_summary_counts_its_other_forms_whatever_its_kind() -> None:
