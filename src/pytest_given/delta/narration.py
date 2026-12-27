@@ -27,11 +27,9 @@ from ..model import (
     NarrationValue,
     TermId,
     is_own_name,
-    l_form,
     merged_literals,
     name_key,
     parts_in_context,
-    s_form,
 )
 from .lcs import lcs_pairs, marked_items
 from .schema import DiffSegment, Mark
@@ -67,11 +65,20 @@ type TokenBucket = tuple[tuple[TokenKind, str], ...]
 
 
 @dataclass(frozen=True)
+class OwnName:
+    """What a term ref reads as when that is its term's own name, in any
+    spelling, not an instance or an inflection."""
+
+    canonical: str
+    s_form: bool
+
+
+@dataclass(frozen=True)
 class Token:
     kind: TokenKind
     key: str  # word / span source / column key / rewritten term id
-    forms: frozenset[str] = frozenset()  # a term ref's: one shared reads alike
     display: str = ''  # a term ref's, or a placeholder's Boolean phrases
+    own_name: OwnName | None = None
     parts: tuple[NarrationPart, ...] = field(default=(), compare=False)
     # The index of the part a value's word came from, which tells the words
     # of one value from two values written back to back.
@@ -99,7 +106,7 @@ def tokens_equal(a: Token, b: Token) -> bool:
         return True
     if a.key != b.key:
         return False
-    return a.display == b.display or not a.forms.isdisjoint(b.forms)
+    return a.display == b.display or _renamed_alike(a.own_name, b.own_name)
 
 
 def narrations_equal(
@@ -118,7 +125,7 @@ def token_lists_equal(tokens_a: Sequence[Token], tokens_b: Sequence[Token]) -> b
 
 def token_bucket(read: Sequence[Token]) -> TokenBucket:
     """A hashable key that two equal token lists always share; equal keys can
-    still differ in a space's width or a term ref's form."""
+    still differ in a space's width or how a term ref reads."""
     return tuple(
         (token.kind, '' if token.kind == 'space' else token.key) for token in read
     )
@@ -176,26 +183,19 @@ def token_diff(
     )
 
 
-def term_forms(display: str, term: GlossaryTerm | None) -> frozenset[str]:
-    """The forms of `term` that read as `display`, by which a ref to a renamed
-    term compares. A lookup's spelling that is no usual form, `parameter-table`
-    say, is `respelled`. None for an instance, an inflection, or a term the
-    glossary lacks."""
-    if term is None:
-        return frozenset()
+def own_name(display: str, term: GlossaryTerm | None) -> OwnName | None:
+    if term is None or not is_own_name(display, term):
+        return None
     canonical = term.canonical
-    lowered = l_form(canonical)
-    spelled = {
-        'bare': canonical,
-        'l': lowered,
-        'capitalized': lowered[:1].upper() + lowered[1:],
-    }
-    spelled |= {f'{form}.s': s_form(text) for form, text in spelled.items()}
-    forms = frozenset(form for form, text in spelled.items() if text == display)
-    if forms or not is_own_name(display, term):
-        return forms
-    singular = name_key(display) == name_key(canonical)
-    return frozenset({'respelled' if singular else 'respelled.s'})
+    return OwnName(canonical, s_form=name_key(display) != name_key(canonical))
+
+
+def _renamed_alike(a: OwnName | None, b: OwnName | None) -> bool:
+    """A renamed term's spellings don't correspond one to one (`api` for `API`,
+    `interface` for `Interface`), so any two of one number are alike."""
+    if a is None or b is None:
+        return False
+    return a.canonical != b.canonical and a.s_form == b.s_form
 
 
 # A Markdown link, read whole inside plain text.
@@ -229,8 +229,8 @@ def _interpolated_token(
             return Token(
                 'term',
                 reading.term_id(term_id),
-                forms=term_forms(display, term),
                 display=display,
+                own_name=own_name(display, term),
                 parts=(part,),
             )
 

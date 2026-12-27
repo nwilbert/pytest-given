@@ -11,7 +11,6 @@ from pytest_given.delta.narration import (
     narrations_equal,
     reading_words,
     similarity,
-    term_forms,
     tokens,
     tokens_equal,
     word_diff,
@@ -166,35 +165,41 @@ def test_phrases_added_to_a_plain_placeholder_change_how_it_reads() -> None:
 
 
 @scenario(
-    t'A {pg["term ref"]} compares by term and form, not by its display',
+    t'A {pg["term ref"]} compares equal across a rename of its {pg["term"]}, in any '
+    t'spelling of the name',
     tags=['delta', 'spec/delta-report'],
 )
-def test_a_term_ref_compares_by_term_and_form() -> None:
+def test_a_term_ref_compares_equal_across_a_rename_of_its_term() -> None:
     with given(
-        t'a before {pg["term ref"]} to room, lowercased, and a '
-        t'{pg["rename log"]} renaming room to suite'
+        t'a before {pg["term ref"]} reading "room", and a {pg["rename log"]} '
+        t'renaming room to suite'
     ):
         before = narr(lit('book a '), ref('room', 'room'))
         before_reading = _reading(term('room', 'Room'), renames={'room': 'suite'})
         after_reading = _reading(term('suite', 'Suite'))
-    with when(
-        t'it is compared with suite, lowercased, and with suite in its {pg["S-form"]}'
-    ):
-        lowercased = narrations_equal(
+    with when(t'it is compared with "Suite" and with "suites", the {pg["S-form"]}'):
+        respelled = narrations_equal(
             before,
             before_reading,
-            narr(lit('book a '), ref('suite', 'suite')),
+            narr(lit('book a '), ref('suite', 'Suite')),
             after_reading,
         )
         plural = narrations_equal(
             before,
             before_reading,
-            narr(lit('book a '), ref('suite', 'Suites')),
+            narr(lit('book a '), ref('suite', 'suites')),
             after_reading,
         )
-    with then('the same form is equal and the other form differs'):
-        assert lowercased
+    with then(t'"Suite" is equal and the {pg["S-form"]} differs'):
+        assert respelled
         assert not plural
+    with when('"room" is compared with "Room", without a rename'):
+        rooms = _reading(term('room', 'Room'))
+        unrenamed = narrations_equal(
+            before, rooms, narr(lit('book a '), ref('room', 'Room')), rooms
+        )
+    with then('they differ'):
+        assert not unrenamed
     with when(t'two {pg["instance"].s} of guest, Alice and Bob, are compared'):
         guests = _reading(term('guest', 'Guest', kind='actor'))
         instances = narrations_equal(
@@ -252,39 +257,10 @@ def test_a_word_diff_keeps_term_refs_placeholders_and_spans_whole() -> None:
         )
 
 
-def test_a_lowercase_canonical_reads_as_bare_and_lowercased() -> None:
-    assert term_forms('guest', term('guest', 'guest')) == {'bare', 'l'}
-    assert term_forms('Guest', term('guest', 'guest')) == {'capitalized'}
-    assert term_forms('guests', term('guest', 'guest')) == {'bare.s', 'l.s'}
-    assert term_forms('Alice', term('guest', 'guest')) == frozenset()
-    assert term_forms('guest', None) == frozenset()
-
-
-def test_the_lowercased_form_keeps_acronyms_as_the_handle_does() -> None:
-    assert term_forms('API key', term('api-key', 'API Key')) == {'l', 'capitalized'}
-    assert term_forms('API keys', term('api-key', 'API Key')) == {
-        'l.s',
-        'capitalized.s',
-    }
-
-
-@pytest.mark.parametrize(
-    ('canonical', 'display', 'renamed', 'renamed_display'),
-    [
-        ('Room', 'room', 'Suite', 'suite'),
-        ('search', 'Search', 'find', 'Find'),
-        ('search', 'Searches', 'find', 'Finds'),
-        ('Work Object', 'Work object', 'Domain Object', 'Domain object'),
-        ('Work Object', 'Work object', 'Listing', 'Listing'),
-        ('Work Object', 'Work objects', 'Listing', 'Listings'),
-        ('Parameter table', 'parameter-table', 'Case table', 'case-table'),
-        ('Parameter table', 'parameter-tables', 'Case table', 'case-tables'),
-    ],
-)
-def test_a_renamed_term_compares_equal_in_every_spelling_a_lookup_takes(
+def _equal_across_rename(
     canonical: str, display: str, renamed: str, renamed_display: str
-) -> None:
-    assert narrations_equal(
+) -> bool:
+    return narrations_equal(
         narr(ref('old', display)),
         _reading(term('old', canonical), renames={'old': 'new'}),
         narr(ref('new', renamed_display)),
@@ -293,32 +269,49 @@ def test_a_renamed_term_compares_equal_in_every_spelling_a_lookup_takes(
 
 
 @pytest.mark.parametrize(
-    ('canonical', 'before', 'after'),
+    ('canonical', 'display', 'renamed', 'renamed_display'),
     [
-        ('Room', 'Room', 'room'),
-        ('Work Object', 'Work object', 'WORK OBJECT'),
-        ('Work Object', 'Work object', 'Work objects'),
-        ('Parameter table', 'parameter table', 'parameter-table'),
-        ('Parameter table', 'parameter-table', 'parameter-tables'),
+        ('search', 'Searches', 'find', 'Finds'),
+        ('Work Object', 'Work object', 'Listing', 'Listing'),
+        ('Parameter table', 'parameter-table', 'Matrix', 'matrix'),
+        ('API Key', 'api key', 'Access Token', 'access token'),
+        ('API', 'apis', 'Interface', 'interfaces'),
+        ('guest', 'Guest', 'Guest', 'guest'),
     ],
 )
-def test_another_spelling_of_the_same_term_compares_unequal(
+def test_a_renamed_term_compares_equal_in_any_spelling_of_its_name(
+    canonical: str, display: str, renamed: str, renamed_display: str
+) -> None:
+    assert _equal_across_rename(canonical, display, renamed, renamed_display)
+
+
+@pytest.mark.parametrize(
+    ('display', 'renamed_display'),
+    [('rooms', 'suite'), ('Deluxe', 'suite'), ('Deluxe', 'Penthouse')],
+)
+def test_a_renamed_term_compares_unequal_in_another_number_or_an_instance(
+    display: str, renamed_display: str
+) -> None:
+    assert not _equal_across_rename('Room', display, 'Suite', renamed_display)
+
+
+@pytest.mark.parametrize(
+    ('canonical', 'before', 'after'),
+    [
+        ('Work Object', 'Work object', 'Work objects'),
+        ('Parameter table', 'parameter-table', 'Parameter-table'),
+        ('LLM', 'llm', 'Llm'),
+    ],
+)
+def test_another_spelling_of_an_unrenamed_term_compares_unequal(
     canonical: str, before: str, after: str
 ) -> None:
     reading = _reading(term('it', canonical))
     assert not _equal(narr(ref('it', before)), narr(ref('it', after)), reading)
 
 
-@pytest.mark.parametrize('display', ['guest', 'Guest', 'GUEST', 'Guests'])
-def test_a_display_kept_while_the_canonical_was_recapitalized_compares_equal(
-    display: str,
-) -> None:
-    assert narrations_equal(
-        narr(ref('guest', display)),
-        _reading(term('guest', 'guest')),
-        narr(ref('guest', display)),
-        _reading(term('guest', 'Guest')),
-    )
+def test_a_display_kept_while_the_canonical_was_recapitalized_compares_equal() -> None:
+    assert _equal_across_rename('guest', 'guest', 'Guest', 'guest')
 
 
 def test_an_unknown_term_compares_by_display() -> None:

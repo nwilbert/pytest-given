@@ -54,3 +54,7 @@ rev = "a65dcbdf7533cc2e1c92d9578a7a8f24aa66c018"  # v0.7.0
 old = "tests/unit/model/test_term_refs.py::test_build_glossary_aggregations_kindless_term_records_only_story_ref"
 new = "tests/unit/model/test_term_refs.py::test_build_glossary_aggregations_uncategorized_term_records_only_story_ref"
 rev = "a65dcbdf7533cc2e1c92d9578a7a8f24aa66c018"  # v0.7.0
+
+[[scenario]]
+old = "tests/unit/delta/test_narration.py::test_a_term_ref_compares_by_term_and_form"
+new = "tests/unit/delta/test_narration.py::test_a_term_ref_compares_equal_across_a_rename_of_its_term"

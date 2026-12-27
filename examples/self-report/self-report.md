@@ -3956,12 +3956,14 @@
 - **when** the phrases are diffed by word
 - **then** the placeholder reads removed and added whole
 
-## ✓ A «term ref» compares by term and form, not by its display
-`tests/unit/delta/test_narration.py::test_a_term_ref_compares_by_term_and_form` · delta, spec/delta-report
+## ✓ A «term ref» compares equal across a rename of its «term», in any spelling of the name
+`tests/unit/delta/test_narration.py::test_a_term_ref_compares_equal_across_a_rename_of_its_term` · delta, spec/delta-report
 
-- **given** a before «term ref» to room, lowercased, and a «rename log» renaming room to suite
-- **when** it is compared with suite, lowercased, and with suite in its «S-form»
-- **then** the same form is equal and the other form differs
+- **given** a before «term ref» reading "room", and a «rename log» renaming room to suite
+- **when** it is compared with "Suite" and with "suites", the «S-form»
+- **then** "Suite" is equal and the «S-form» differs
+- **when** "room" is compared with "Room", without a rename
+- **then** they differ
 - **when** two «instances» of guest, Alice and Bob, are compared
 - **then** they differ
 

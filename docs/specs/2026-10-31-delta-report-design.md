@@ -354,8 +354,9 @@ Narration compares as it reads:
 - Its placeholders by the column they point at, after column pairing, and by their Boolean
   phrases, which show in the step. A placeholder's column ID and any other format spec don't count.
   That format shows in its column's cells, which compare as rendered.
-- Its term refs by term, after the rename log, and by form (bare, `.l`, `.s`, an instance or an
-  inflection, with the instance's or inflection's own text).
+- Its term refs by term, after the rename log, and by their own text. Where the term's canonical
+  name differs between the sides, two refs that each read as that name, in any spelling, are equal
+  if both or neither are its S-form.
 
 So a display that changed only because its term's canonical name changed doesn't count. A renamed
 term shows on the Glossary tab, not in every scenario that mentions it.
@@ -863,8 +864,7 @@ exist yet at that point, so the step passes `--after-label v<version>`.
 - The step alignment algorithm (an LCS over sibling steps by phase and narration, recursing into
   children, is the obvious start) and when an unequal pair counts as *modified* rather than as one
   removed and one added.
-- How a term ref's form is told from its display text. Forms can coincide (a lowercase canonical
-  name reads the same bare and as `.l`), so a display matching several forms matches any of them.
+- How a term ref that reads as its term's own name is told from an instance or an inflection.
 - The similarity measures and thresholds for suggested matches.
 - How URL fragments and element IDs keep a removed and an added scenario of one node ID apart.
 - The CLI's flag names beyond `--json`, `--html`, `--renames`, `--source-link`, `--theme` and the two
