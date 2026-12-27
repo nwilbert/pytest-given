@@ -65,8 +65,9 @@ def check_same_template(group: Group) -> None:
     Runs first: the other rules index a case by the baseline's path without a
     `.get` and read the part there as the baseline's kind, both of which hold
     only because this ran. A non-passed case is held only to the steps it
-    shares with the baseline; see `_check_shared_steps`. One that lacks given
-    steps is held to none, since its other steps then sit elsewhere.
+    shares with the baseline; see `_check_shared_steps`. One that stopped in
+    setup is held to none: it can lack a step in the middle, so that its later
+    ones stand where the baseline has another.
     """
     baseline = group.baseline
     # `build_group` already walked and keyed every case. A `walk_steps` mapping
@@ -97,7 +98,7 @@ def check_same_template(group: Group) -> None:
     for case in group.cases:
         if case.status == 'passed' or case is baseline:
             continue
-        if case_key(case) not in group.lacking_givens:
+        if case_key(case) not in group.stopped_in_setup:
             _check_shared_steps(case, baseline_steps, baseline_keys, group)
 
 

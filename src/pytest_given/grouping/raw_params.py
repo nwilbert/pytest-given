@@ -19,15 +19,14 @@ class ParamSpec(NamedTuple):
 
     `group` carries `@scenario(group_parametrized=...)`: False declines the
     merge and emits this case as its own scenario. `custom_id` is whether
-    the case's id is custom, written by hand. `lacks_givens` is whether setup
-    stopped before every given annotation could be read, so that the case has
-    fewer steps than its test describes.
+    the case's id is custom, written by hand. `setup_passed` is False for a case
+    whose setup failed or skipped, which may lack steps its test describes.
     """
 
     params: dict[str, RawParamValue]
     group: bool = True
     custom_id: bool = False
-    lacks_givens: bool = False
+    setup_passed: bool = True
 
 
 # Maps node IDs to their parameter specification.

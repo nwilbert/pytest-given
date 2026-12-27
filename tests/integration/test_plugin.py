@@ -4578,6 +4578,49 @@ def test_a_case_whose_setup_stopped_early_does_not_cost_the_report(
     assert len(grouped['parameters']['cases']) == 2
 
 
+@scenario(
+    t'A {pg["case"]} whose setup stopped early does not keep the others from being '
+    t'reported',
+    tags=['parametrization'],
+)
+def test_a_case_that_stopped_before_a_step_fixture_does_not_cost_the_report(
+    pytester, tmp_path
+):
+    """The given annotation then stands where the other case has the fixture."""
+    with given(
+        t'a {pg["parametrized scenario"]} whose second {pg["case"]} fails in a '
+        t'{pg["plain fixture"]}, before its {pg["step fixture"]} runs'
+    ):
+        suite = """
+            from typing import Annotated
+
+            @pytest.fixture
+            def payment(n):
+                if n == 2:
+                    raise ValueError('no')
+
+            @pytest.fixture
+            @given('a till')
+            def till(payment):
+                pass
+
+            @scenario('Paying')
+            @pytest.mark.parametrize('n', [1, 2])
+            def test_it(payment, till, n: Annotated[int, given('some coins')]):
+                with then('it is paid'):
+                    pass
+            """
+        attach('suite', textwrap.dedent(suite).strip())
+    with when('the suite runs with a JSON `--given-report`'):
+        _result, grouped = _run_one_scenario(pytester, tmp_path, suite)
+    with then(t'the {pg["scenario"]} has every {pg["step"]} of the first {pg["case"]}'):
+        texts = [step['narration']['text'] for step in grouped['steps']]
+        assert texts == ['a till', 'some coins', 'it is paid']
+    with then(t'its {pg["parameter table"]} shows the second {pg["case"]} as an error'):
+        statuses = [case['status'] for case in grouped['parameters']['cases']]
+        assert statuses == ['passed', 'error']
+
+
 def test_param_without_annotated_stays_table_only(pytester, tmp_path):
     pytester.makepyfile(
         """

@@ -76,13 +76,15 @@ def _finish_setup(
     group: bool,
     passed: bool,
 ) -> None:
-    _capture_param_spec(item, node_id, group=group)
+    _capture_param_spec(item, node_id, group=group, setup_passed=passed)
     graft_fixture_recordings(item, collector, setup_passed=passed)
     # The clock starts past fixture setup, so a scenario's duration is its own.
     collector.begin_timing()
 
 
-def _capture_param_spec(item: pytest.Item, node_id: NodeId, *, group: bool) -> None:
+def _capture_param_spec(
+    item: pytest.Item, node_id: NodeId, *, group: bool, setup_passed: bool
+) -> None:
     """Snapshot the parametrize arguments as the test is about to see them.
 
     Read from `item.funcargs` rather than `callspec.params`: under
@@ -103,6 +105,7 @@ def _capture_param_spec(item: pytest.Item, node_id: NodeId, *, group: bool) -> N
         group=group,
         # Read only by a group's table, so only worked out for one.
         custom_id=group and is_custom_id(item.config, callspec.id, callspec.params),
+        setup_passed=setup_passed,
     )
 
 

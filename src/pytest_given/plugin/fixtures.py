@@ -21,7 +21,6 @@ from ..capture import (
     signature_of,
     step_descriptor,
 )
-from ..grouping import ParamSpec
 from ..model import (
     CapturedStep,
     NodeId,
@@ -140,15 +139,11 @@ def _bound_annotations(
     A setup that failed or skipped may have left an argument out, or an
     indirect parameter without its fixture's value, so a lambda that cannot be
     read then leaves its annotation out: the setup's own outcome is what the
-    reader needs. Grouping has to know, since the case's steps no longer line up
-    with the other cases'.
+    reader needs.
     """
     if not any(descriptor.deferred for descriptor in written.values()):
         return written
-    node_id = NodeId(item.nodeid)
-    param_info = session_state(item.config).param_info
-    spec = param_info.get(node_id)
-    values = _argument_values(item, spec)
+    values = _argument_values(item)
     out: dict[str, StepDescriptor] = {}
     for parameter, descriptor in written.items():
         try:
@@ -157,16 +152,15 @@ def _bound_annotations(
         except Exception:
             if setup_passed:
                 raise
-            if spec is not None:
-                param_info[node_id] = spec._replace(lacks_givens=True)
     return out
 
 
-def _argument_values(item: pytest.Item, spec: ParamSpec | None) -> dict[str, object]:
+def _argument_values(item: pytest.Item) -> dict[str, object]:
     """The test's arguments by name, as far as its setup got: what a method is
     bound to, the defaults, the fixture values, and the parametrize values as
     the parameter table shows them."""
     assert isinstance(item, pytest.Function)
+    spec = session_state(item.config).param_info.get(NodeId(item.nodeid))
     parameters = signature_of(item.function).parameters
     values: dict[str, object] = {}
     if inspect.ismethod(item.obj):
