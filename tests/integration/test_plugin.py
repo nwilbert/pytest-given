@@ -1938,6 +1938,36 @@ def test_call_time_pytest_skip_captures_reason(pytester, tmp_path):
     assert data['scenarios'][0]['reason'] == 'missing prerequisite'
 
 
+@pytest.mark.parametrize('phase', ['setup', 'call'])
+def test_an_outcome_a_hook_made_up_is_reported_as_skipped(pytester, tmp_path, phase):
+    """An outcome pytest itself never sets is no status the report may hold, so
+    passing it on would cost the whole report."""
+    pytester.makeconftest(f"""
+        import pytest
+
+        @pytest.hookimpl(wrapper=True)
+        def pytest_runtest_makereport(item, call):
+            report = yield
+            if report.when == {phase!r}:
+                report.outcome = 'known-issue'
+            return report
+    """)
+    pytester.makepyfile("""
+        from pytest_given import given, scenario
+
+        @scenario('A known issue')
+        def test_known_issue():
+            with given('a step'):
+                pass
+    """)
+    json_path = tmp_path / 'report.json'
+
+    pytester.runpytest(f'--given-json={json_path}')
+
+    [reported] = json.loads(json_path.read_text(encoding='utf-8'))['scenarios']
+    assert reported['status'] == 'skipped'
+
+
 def test_parametrized_all_cases_skipped_groups_as_skipped(pytester, tmp_path):
     """A parametrize where every case is skipped groups to status='skipped'."""
     pytester.makepyfile(

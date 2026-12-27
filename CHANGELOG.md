@@ -27,6 +27,7 @@ form `## [x.y.z] - YYYY-MM-DD`.
 
 - In a narrow window, the source link on an open Glossary card no longer covers the *Show N scenarios using this term* button.
 - The Glossary search on a delta report also finds a term by its avoided words, as the HTML report's does.
+- A scenario whose setup phase a `pytest_runtest_makereport` hook gives an outcome of its own is in the report, as skipped, instead of missing.
 
 ## [0.8.0] - 2026-12-26
 

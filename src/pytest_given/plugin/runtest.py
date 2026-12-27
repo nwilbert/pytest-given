@@ -190,8 +190,11 @@ def _finish_on_terminal_report(
     if report.skipped and wasxfail is not None:
         collector.finish_scenario(status='xfailed', reason=_xfail_reason(wasxfail))
         return
-    # pytest reports a setup exception as a failed setup phase: an error.
-    status: Status = 'error' if ended_in_setup and report.failed else report.outcome
+    # Not `report.outcome` as it is: a hook may have set one that is no status.
+    status: Status = 'passed' if report.passed else 'skipped'
+    if report.failed:
+        # pytest reports a setup exception as a failed setup phase: an error.
+        status = 'error' if ended_in_setup else 'failed'
     skip_reason = _extract_skip_reason(report.longrepr) if status == 'skipped' else None
     collector.finish_scenario(status=status, reason=skip_reason)
 
