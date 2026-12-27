@@ -8,7 +8,7 @@ from typing import cast
 
 import pytest
 
-from pytest_given import Glossary, Template
+from pytest_given import Glossary
 from pytest_given.capture import FixtureRecording
 from pytest_given.capture.collector import (
     Collector,
@@ -456,8 +456,7 @@ def test_when_then_exported_from_package() -> None:
 
 def test_scenario_with_plain_str_keeps_title() -> None:
     deco = scenario('Brew coffee')
-    assert deco.title == 'Brew coffee'
-    assert isinstance(deco.title, str)
+    assert deco.title == Narration(text='Brew coffee')
 
 
 @scenario(t'`@scenario` marks the test function without wrapping it')
@@ -479,18 +478,12 @@ def test_scenario_marks_the_function_without_wrapping_it() -> None:
         t'it is recognized as a {pg["scenario"]}, with its title; a plain '
         t'function is not'
     ):
-        assert brew._scenario.title == 'Brew coffee'  # type: ignore[attr-defined]
+        assert brew._scenario.title.text == 'Brew coffee'  # type: ignore[attr-defined]
 
         def plain() -> None:
             pass
 
         assert getattr(plain, '_scenario', None) is None
-
-
-def test_scenario_with_template_keeps_template() -> None:
-    tmpl = Template('Brew {cup_size} ml')
-    deco = scenario(tmpl)
-    assert deco.title is tmpl
 
 
 def test_scenario_with_value_tstring_raises() -> None:
@@ -520,10 +513,10 @@ def test_scenario_with_glossary_tstring_preserves_surface_text() -> None:
 
 
 # Parametrized over a *description* rather than the label object itself: the
-# parameter table prints the parameter, and a `Template` renders as its address —
+# parameter table prints the parameter, and a lambda renders as its address —
 # non-deterministic, so the committed report would churn on every regeneration.
 _BAD_LABELS: dict[str, object] = {
-    'deferred-template': Template('{flavor} log'),
+    'lambda': lambda flavor: t'{flavor} log',
     't-string': t'vanilla log',
     'not-a-string': 42,
 }
@@ -569,46 +562,44 @@ def test_step_descriptor_with_tstring_records_rendered_text_and_parts() -> None:
 
 
 @scenario(
-    t'A `Template` {pg["narration"]} is refused in a test body',
-    tags=['parametrization', 'validation'],
+    t'A lambda is refused as the text of a {pg["step"]} in a test body',
+    tags=['spec/lambda-text', 'validation'],
 )
 @pytest.mark.parametrize('phase_name', ['given', 'when', 'then'])
-def test_phase_with_pytest_given_template_as_context_manager_raises(
+def test_a_lambda_is_refused_in_a_test_body(
     phase_name: str,
 ) -> None:
-    """`with given/when/then(Template(...))` is rejected — t-strings handle
-    the body case."""
     session_collector = get_active_collector()
     with given(t'an {pg["active scenario"]} in a local {pg["collector"]}'):
         phase_factory = {'given': given, 'when': when, 'then': then}[phase_name]
         collector = Collector()
         collector.start_scenario('id', 'name', ['mod'], [])
 
-    def open_template_step() -> None:
+    def open_lambda_step() -> None:
         set_active_collector(collector)
         try:
-            with phase_factory(Template('a {cup_size} ml cup')):
+            with phase_factory(lambda cup_size: t'a {cup_size} ml cup'):
                 pass
         finally:
             set_active_collector(session_collector)
 
     with (
         when_then(
-            t'a {phase_name} {pg["step"]} opens on a `Template`',
-            'a PytestGivenError says a template is not supported in a test body',
+            t'a {phase_name} {pg["step"]} opens on a lambda',
+            'a PytestGivenError says to pass the t-string itself',
         ),
         pytest.raises(PytestGivenError, match='not supported in a test body'),
     ):
-        open_template_step()
+        open_lambda_step()
 
 
 @pytest.mark.parametrize('slot', ['when', 'then'])
-def test_when_then_with_pytest_given_template_raises(slot: str) -> None:
-    """`when_then` is a test-body form too, so it rejects a `Template` in either
+def test_when_then_refuses_a_lambda(slot: str) -> None:
+    """`when_then` is a test-body form too, so it rejects a lambda in either
     half — it opens its steps through `_open`, which is the door the guard has
     to sit behind."""
     texts = {'when': 'the machine brews', 'then': 'coffee comes out'}
-    texts[slot] = Template('a {cup_size} ml cup')
+    texts[slot] = lambda cup_size: t'a {cup_size} ml cup'
     collector = Collector()
     collector.start_scenario('id', 'name', ['mod'], [])
     set_active_collector(collector)
@@ -728,56 +719,55 @@ def test_decorator_skips_push_when_active_fixture_descriptor_matches() -> None:
         set_active_collector(None)
 
 
-def test_decorator_with_template_validates_placeholder_in_signature() -> None:
-    """@when(Template('{amount}')) accepts a function with `amount` in its signature."""
+def test_decorator_with_lambda_validates_placeholder_in_signature() -> None:
+    """@when accepts a function whose signature has the lambda's parameter."""
 
-    @when(Template('I insert ${amount}'))
+    @when(lambda amount: t'I insert ${amount}')
     def insert(machine: dict[str, int], amount: int) -> None:
         machine['balance'] += amount
 
     assert hasattr(insert, '_step_descriptor')
-    assert insert._step_descriptor.narration.text == 'I insert ${amount}'
 
 
-def test_decorator_with_template_placeholder_not_in_signature_raises() -> None:
-    """Placeholder name absent from the signature → PytestGivenError at decoration."""
+def test_decorator_with_lambda_placeholder_not_in_signature_raises() -> None:
+    """A lambda parameter absent from the signature → PytestGivenError at decoration."""
     with pytest.raises(PytestGivenError, match='amount'):
 
-        @when(Template('I insert ${amount}'))
+        @when(lambda amount: t'I insert ${amount}')
         def insert(machine: dict[str, int]) -> None: ...
 
 
-def test_decorator_template_error_lists_available_parameters() -> None:
+def test_decorator_lambda_error_lists_available_parameters() -> None:
     with pytest.raises(PytestGivenError, match='machine'):
 
-        @when(Template('I insert ${amount}'))
+        @when(lambda amount: t'I insert ${amount}')
         def insert(machine: dict[str, int]) -> None: ...
 
 
-def test_decorator_template_placeholder_matching_var_positional_raises() -> None:
-    """Placeholder referencing *args is rejected at decoration time."""
+def test_decorator_lambda_placeholder_matching_var_positional_raises() -> None:
+    """A lambda parameter naming *args is rejected at decoration time."""
     with pytest.raises(PytestGivenError, match='not a named parameter'):
 
-        @when(Template('values: ${args}'))
+        @when(lambda args: t'values: ${args}')
         def helper(*args: int) -> None: ...
 
 
-def test_decorator_template_placeholder_matching_var_keyword_raises() -> None:
-    """Placeholder referencing **kwargs is rejected at decoration time."""
+def test_decorator_lambda_placeholder_matching_var_keyword_raises() -> None:
+    """A lambda parameter naming **kwargs is rejected at decoration time."""
     with pytest.raises(PytestGivenError, match='not a named parameter'):
 
-        @when(Template('values: ${kwargs}'))
+        @when(lambda kwargs: t'values: ${kwargs}')
         def helper(**kwargs: int) -> None: ...
 
 
-def test_decorator_template_placeholder_may_name_a_keyword_only_parameter() -> None:
+def test_decorator_lambda_placeholder_may_name_a_keyword_only_parameter() -> None:
     """A keyword-only parameter is a named parameter, so it can be narrated."""
     collector = Collector()
     collector.start_scenario('id', 'name', ['mod'], [])
     set_active_collector(collector)
     try:
 
-        @when(Template('I insert ${amount}'))
+        @when(lambda amount: t'I insert ${amount}')
         def insert(*, amount: int) -> None: ...
 
         insert(amount=3)
@@ -787,14 +777,14 @@ def test_decorator_template_placeholder_may_name_a_keyword_only_parameter() -> N
     assert [s.narration.text for s in scenario.steps] == ['I insert $3']
 
 
-def test_decorator_template_placeholder_may_name_a_positional_only_parameter() -> None:
+def test_decorator_lambda_placeholder_may_name_a_positional_only_parameter() -> None:
     """A positional-only parameter is a named parameter, so it can be narrated."""
     collector = Collector()
     collector.start_scenario('id', 'name', ['mod'], [])
     set_active_collector(collector)
     try:
 
-        @when(Template('I insert ${amount}'))
+        @when(lambda amount: t'I insert ${amount}')
         def insert(amount: int, /) -> None: ...
 
         insert(4)
@@ -804,14 +794,14 @@ def test_decorator_template_placeholder_may_name_a_positional_only_parameter() -
     assert [s.narration.text for s in scenario.steps] == ['I insert $4']
 
 
-def test_decorator_template_records_substituted_narration_per_call() -> None:
+def test_decorator_lambda_records_substituted_narration_per_call() -> None:
     """Each call substitutes its bound arg values into the recorded step."""
     collector = Collector()
     collector.start_scenario('id', 'name', ['mod'], [])
     set_active_collector(collector)
     try:
 
-        @when(Template('I insert ${amount}'))
+        @when(lambda amount: t'I insert ${amount}')
         def insert(amount: int) -> int:
             return amount * 2
 
@@ -824,14 +814,14 @@ def test_decorator_template_records_substituted_narration_per_call() -> None:
     assert texts == ['I insert $2', 'I insert $5']
 
 
-def test_decorator_template_records_structured_value_parts() -> None:
-    """Substituted placeholders surface in `parts` as NarrationValue."""
+def test_decorator_lambda_records_structured_value_parts() -> None:
+    """Interpolated arguments surface in `parts` as NarrationValue."""
     collector = Collector()
     collector.start_scenario('id', 'name', ['mod'], [])
     set_active_collector(collector)
     try:
 
-        @when(Template('I insert ${amount}'))
+        @when(lambda amount: t'I insert ${amount}')
         def insert(amount: int) -> None: ...
 
         insert(7)
@@ -848,14 +838,14 @@ def test_decorator_template_records_structured_value_parts() -> None:
     )
 
 
-def test_decorator_template_uses_default_when_caller_omits_arg() -> None:
+def test_decorator_lambda_uses_default_when_caller_omits_arg() -> None:
     """Defaulted parameter not passed at the call → default substituted."""
     collector = Collector()
     collector.start_scenario('id', 'name', ['mod'], [])
     set_active_collector(collector)
     try:
 
-        @when(Template('I insert ${amount}'))
+        @when(lambda amount: t'I insert ${amount}')
         def insert(amount: int = 1) -> None: ...
 
         insert()
@@ -865,17 +855,17 @@ def test_decorator_template_uses_default_when_caller_omits_arg() -> None:
     assert scenario.steps[0].narration.text == 'I insert $1'
 
 
-def test_decorator_template_preserves_format_spec_and_conversion() -> None:
+def test_decorator_lambda_preserves_format_spec_and_conversion() -> None:
     """Format spec and `!r` conversion flow through to the rendered step."""
     collector = Collector()
     collector.start_scenario('id', 'name', ['mod'], [])
     set_active_collector(collector)
     try:
 
-        @given(Template('a balance of {initial:.2f}'))
+        @given(lambda initial: t'a balance of {initial:.2f}')
         def setup(initial: float) -> None: ...
 
-        @then(Template('the receipt says {message!r}'))
+        @then(lambda message: t'the receipt says {message!r}')
         def assert_receipt(message: str) -> None: ...
 
         setup(3.5)
@@ -1241,11 +1231,11 @@ def test_decorator_leaves_an_async_generator_fixture_body_to_the_hook() -> None:
     assert step_descriptor(session) is desc
 
 
-def test_decorator_template_slot_records_a_term_instance_as_a_term_ref() -> None:
-    """A `Template` label bound to a glossary term instance narrates the
+def test_decorator_lambda_slot_records_a_term_instance_as_a_term_ref() -> None:
+    """A lambda over a glossary term instance narrates the
     instance's display as a real term ref.
 
-    Resolving the slot with `str()` alone would record the whole `Glossary`
+    Rendering it with `str()` alone would record the whole `Glossary`
     dataclass repr — hundreds of characters — as the step's text.
     """
     g = Glossary()
@@ -1255,7 +1245,7 @@ def test_decorator_template_slot_records_a_term_instance_as_a_term_ref() -> None
     set_active_collector(collector)
     try:
 
-        @given(Template('the {who} checks in'))
+        @given(lambda who: t'the {who} checks in')
         def arrive(who: object) -> None: ...
 
         arrive(guest('Alice'))
@@ -1266,3 +1256,10 @@ def test_decorator_template_slot_records_a_term_instance_as_a_term_ref() -> None
     assert step.narration.text == 'the Alice checks in'
     ref = next(p for p in step.narration.parts if isinstance(p, NarrationTermRef))
     assert (ref.term_id, ref.display) == (guest.id, 'Alice')
+
+
+def test_a_lambda_reads_a_helper_whose_types_cannot_be_resolved() -> None:
+    @when(lambda amount: t'I insert {amount}')
+    def insert(amount: OnlyForTypeCheckers) -> None: ...  # type: ignore[name-defined]  # noqa: F821
+
+    assert step_descriptor(insert) is not None

@@ -3,7 +3,7 @@ from typing import Annotated
 
 import pytest
 
-from pytest_given import Template, attach, given, scenario, then, when, when_then
+from pytest_given import attach, given, scenario, then, when, when_then
 from pytest_given.capture.file_glossary import ParagraphGlossary, TableGlossary
 from pytest_given.capture.glossary import TermHandle
 from pytest_given.capture.story import sentence
@@ -320,7 +320,7 @@ _BAD_TABLES = {
 )
 def test_table_errors_name_the_file(
     tmp_path,
-    problem: Annotated[str, given(Template('a glossary file with {problem}'))],
+    problem: Annotated[str, given(lambda problem: t'a glossary file with {problem}')],
     message,
 ):
     with given('that file on disk as bad.md'):

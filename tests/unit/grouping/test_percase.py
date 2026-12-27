@@ -4,8 +4,9 @@ from dataclasses import replace
 
 import pytest
 
-from pytest_given import Glossary, Template, given, scenario, then, when
-from pytest_given.capture.template import narration_from
+from pytest_given import Glossary, given, scenario, then, when
+from pytest_given import case as argument
+from pytest_given.capture.template import TitleText, title_narration
 from pytest_given.grouping import ParamInfo, ParamSpec, group_parametrized
 from pytest_given.model import (
     CapturedTermRef,
@@ -28,7 +29,7 @@ from tests.unit.grouping.cases import captured
 
 
 def _opted_out_group(
-    name: str | Template | Narration,
+    name: TitleText | Narration,
     *,
     values: tuple[object, ...] = (200, 300),
     names: tuple[str, ...] = ('cup_size',),
@@ -39,7 +40,7 @@ def _opted_out_group(
 
     One entry of `values` per case — a tuple where `names` has more than one
     column, matching the node ID pytest would build from it. `name` goes
-    through `narration_from`, so the parts under test are the ones `@scenario`
+    through `title_narration`, so the parts under test are the ones `@scenario`
     actually records rather than a hand-built stand-in.
     """
     cases = [v if isinstance(v, tuple) else (v,) for v in values]
@@ -47,7 +48,7 @@ def _opted_out_group(
     scenarios = [
         captured(
             id=node_id,
-            narration=narration_from(name),
+            narration=title_narration(name),
             suite=['m'],
             status=status,
             steps=steps or [],
@@ -63,7 +64,7 @@ def _opted_out_group(
 
 def test_a_phrased_title_renders_each_cases_own_phrase() -> None:
     scenarios, param_info = _opted_out_group(
-        Template('it {pinned:is pinned|is not}'),
+        t'it {argument.pinned:is pinned|is not}',
         values=(True, False),
         names=('pinned',),
     )
@@ -74,17 +75,11 @@ def test_a_phrased_title_renders_each_cases_own_phrase() -> None:
     ]
 
 
-@pytest.mark.parametrize('position', ['title', 'label'])
-def test_a_phrased_template_refuses_a_non_boolean_case_by_location(
-    position: str,
-) -> None:
-    template = Template('it {pinned:is pinned|is not}')
-    label = Step(phase='given', narration=narration_from(template))
+def test_a_phrased_title_refuses_a_non_boolean_case_by_location() -> None:
     scenarios, param_info = _opted_out_group(
-        template if position == 'title' else 'Pinning',
+        t'it {argument.pinned:is pinned|is not}',
         values=(True, None),
         names=('pinned',),
-        steps=[label] if position == 'label' else [],
     )
     located = [
         replace(case, source=SourceLocation(relpath='tests/t.py', line=12))
@@ -93,7 +88,7 @@ def test_a_phrased_template_refuses_a_non_boolean_case_by_location(
     with pytest.raises(PytestGivenError) as excinfo:
         group_parametrized(located, param_info)
     message = str(excinfo.value)
-    assert '{pinned:is pinned|is not}' in message
+    assert '{case.pinned:is pinned|is not}' in message
     assert "'t::x'" in message
     assert 'case [None] binds it to NoneType' in message
     assert 't.py:12' in message
@@ -118,8 +113,8 @@ def test_str_name_takes_the_parametrize_id() -> None:
     ]
 
 
-def test_template_name_substitutes_this_case_values() -> None:
-    scenarios, param_info = _opted_out_group(Template('Brew {cup_size} ml'))
+def test_a_title_slot_takes_this_cases_value() -> None:
+    scenarios, param_info = _opted_out_group(t'Brew {argument.cup_size} ml')
 
     result = group_parametrized(scenarios, param_info)
 
@@ -134,34 +129,12 @@ def test_template_name_substitutes_this_case_values() -> None:
     )
 
 
-def test_step_placeholders_substitute_this_case_values() -> None:
-    """An `Annotated[..., given(Template(...))]` label reaches grouping
-    unresolved; with no parameter table to fill it, this path renders it."""
-    label = narration_from(Template('a {cup_size} ml cup'))
-    scenarios, param_info = _opted_out_group(
-        'Brew coffee',
-        steps=[
-            Step(
-                phase='given',
-                narration=label,
-                children=[Step(phase='when', narration=label)],
-            )
-        ],
-    )
-
-    result = group_parametrized(scenarios, param_info)
-
-    assert result[0].steps[0].narration.text == 'a 200 ml cup'
-    assert result[0].steps[0].children[0].narration.text == 'a 200 ml cup'
-    assert result[1].steps[0].narration.text == 'a 300 ml cup'
-
-
 def test_every_title_carries_its_parametrize_id() -> None:
-    """A Template naming only some columns renders the same text for cases that
+    """A title naming only some columns renders the same text for cases that
     differ only in the rest; the id is what tells them apart, so every case
     carries it rather than only the ones that would collide."""
     scenarios, param_info = _opted_out_group(
-        Template('Brew {cup_size} ml'),
+        t'Brew {argument.cup_size} ml',
         names=('cup_size', 'milk'),
         values=((200, 'oat'), (200, 'soy')),
     )
@@ -231,7 +204,7 @@ def test_a_per_case_title_is_authored_and_shown_with_its_case_id() -> None:
 
 def test_a_template_title_ends_with_its_case_id_as_a_value() -> None:
     scenarios, param_info = _opted_out_group(
-        Template('Brew {cup_size} ml'), values=(200,), statuses=('passed',)
+        t'Brew {argument.cup_size} ml', values=(200,), statuses=('passed',)
     )
 
     narration = shown_title(group_parametrized(scenarios, param_info)[0])
@@ -248,7 +221,7 @@ def test_substitution_applies_format_spec_and_conversion() -> None:
     """Regression cover: a placeholder renders the way the same interpolation
     would in a t-string."""
     scenarios, param_info = _opted_out_group(
-        Template('Brew {cup_size:03d} ml'), values=(7,), statuses=('passed',)
+        t'Brew {argument.cup_size:03d} ml', values=(7,), statuses=('passed',)
     )
 
     result = group_parametrized(scenarios, param_info)
@@ -268,13 +241,18 @@ def test_failed_and_skipped_cases_are_emitted_with_their_own_outcome() -> None:
     assert [s.status for s in result] == ['failed', 'skipped']
 
 
-@pytest.mark.parametrize('slot', ['{cup_zize}', '{cup_zize:small|large}'])
-def test_a_placeholder_naming_no_parameter_raises(slot: str) -> None:
+@pytest.mark.parametrize(
+    'title',
+    [
+        t'Brew {argument.cup_zize} ml',
+        t'Brew {argument.cup_zize:small|large} ml',
+    ],
+    ids=['plain', 'phrased'],
+)
+def test_a_placeholder_naming_no_parameter_raises(title: TitleText) -> None:
     """The safety net the grouped path has too: a placeholder that matches no
     parametrize column is a typo, not a value."""
-    scenarios, param_info = _opted_out_group(
-        Template(f'Brew {slot} ml'), values=(200,), statuses=('passed',)
-    )
+    scenarios, param_info = _opted_out_group(title, values=(200,), statuses=('passed',))
 
     with pytest.raises(PytestGivenError, match='cup_zize'):
         group_parametrized(scenarios, param_info)
@@ -291,7 +269,7 @@ def test_a_declined_scenario_title_slot_resolves_a_term_instance_to_a_term_ref()
     glossary = Glossary()
     guest = glossary.actor('Guest')
     scenarios, param_info = _opted_out_group(
-        Template('{who} books'),
+        t'{argument.who} books',
         values=(guest('Alice'),),
         names=('who',),
         statuses=('passed',),

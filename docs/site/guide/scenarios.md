@@ -8,7 +8,7 @@ A narrated test uses two things: the `@scenario` decorator, which puts the test 
 
 Only tests with `@scenario` appear in the report. The decorator returns your function unchanged, and marks it with the [`pytest_given` marker](../configuration/pytest-options.md#selecting-scenarios).
 
-- `title` is a plain string, a `Template` for a [parametrized title](parametrized.md#scenario-titles), or a t-string of glossary handles (see [Step text](step-text.md)). It can use [bold, italic and code](step-text.md#formatting).
+- `title` is a plain string, or a t-string of glossary handles and [parametrize arguments](parametrized.md#scenario-titles) (see [Step text](step-text.md)). It can use [bold, italic and code](step-text.md#formatting).
 - `stories=` takes one story or a list of stories, and `pins=` one sentence handle or a list. Both link the scenario to domain stories; see [Domain Storytelling](domain-storytelling.md).
 - `group_parametrized=False` turns off grouping for a parametrized test; see [Parametrized scenarios](parametrized.md#declining-the-merge).
 
@@ -69,7 +69,7 @@ def machine():
 
 The two decorators work in either order. Generator fixtures work too, async ones included, but only the part before `yield` is narrated. The teardown after `yield` isn't recorded, and a step or `attach` there raises `PytestGivenError`.
 
-A fixture's label must be a plain string; `@given(Template(...))` on a fixture raises an error. If the label needs to change, move the step into a helper function.
+A fixture's label is a plain string or a t-string of glossary handles; a lambda raises an error. If the label needs to change, move the step into a helper function.
 
 ### On test parameters
 
@@ -83,12 +83,12 @@ Only `given` is allowed here:
 
 ```python
 from typing import Annotated
-from pytest_given import Template, given, scenario, when_then
+from pytest_given import given, scenario, when_then
 
 @scenario('Underpayment is rejected')
 @pytest.mark.parametrize('cents', [0, 50, 199])
 def test_rejects_underpayment(
-    machine, cents: Annotated[int, given(Template('{cents} cents inserted'))]
+    machine, cents: Annotated[int, given(lambda cents: t'{cents} cents inserted')]
 ):
     with (
         when_then('a customer tries to buy a coffee',
@@ -98,22 +98,22 @@ def test_rejects_underpayment(
         buy_coffee(machine, cents)
 ```
 
-The report shows a `Template` placeholder as `{cents}` in the grouped scenario, and the actual value in each row of the parameter table. `when` and `then` raise an error here, because the action and its check belong in the test body.
+The lambda's parameters name the test's own, parametrized or fixtures, and the t-string can hold any expression over them. The report shows `{cents}` in the grouped scenario, and the actual value in each row of the parameter table. `when` and `then` raise an error here, because the action and its check belong in the test body.
 
 The annotation takes `pins=` like any step. On a fixture with its own `@given(..., pins=...)`, the annotation's pins replace the fixture's pins; `pins=[]` removes them. Pins of steps inside the fixture body stay as they are.
 
 ### On helper functions
 
-`given`, `when` and `then` can all decorate a helper function. The helper then records a step each time it's called. To put argument values into the step text, use `pytest_given.Template` with the helper's parameter names:
+`given`, `when` and `then` can all decorate a helper function. The helper then records a step each time it's called. To put argument values into the step text, write it as a [lambda](step-text.md#lambdas) with the helper's parameter names:
 
 ```python
-from pytest_given import Template, when
+from pytest_given import when
 
 @when('inserting money')
 def insert(amount):
     ...
 
-@when(Template('I insert ${amount}'))
+@when(lambda amount: t'I insert ${amount}')
 def insert(amount):
     ...
 ```

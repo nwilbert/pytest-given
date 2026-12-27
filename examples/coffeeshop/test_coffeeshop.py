@@ -3,7 +3,7 @@ from typing import Annotated
 
 import pytest
 
-from pytest_given import Template, attach, given, scenario, then, when, when_then
+from pytest_given import attach, case, given, scenario, then, when, when_then
 
 TANK_ML = 1000
 
@@ -104,7 +104,9 @@ def test_pricing(machine, euros, expect):
 @pytest.mark.parametrize('cup_size', [200, 350])
 def test_annotated_given_label(
     machine,
-    cup_size: Annotated[int, given(Template('an order for a {cup_size} ml cup'))],
+    cup_size: Annotated[
+        int, given(lambda cup_size: t'an order for a {cup_size} ml cup')
+    ],
 ):
     with when('I brew the cup'):
         machine['coffees'] -= 1
@@ -123,7 +125,7 @@ def test_neutral_highlight(machine):
         assert machine['coffees'] == 9
 
 
-@scenario(Template('Brew {cup_size} ml (templated scenario title)'))
+@scenario(t'Brew {case.cup_size} ml (templated scenario title)')
 @pytest.mark.parametrize('cup_size', [200, 300])
 def test_brew(machine, cup_size):
     with when(t'I brew a {cup_size} ml cup'):
@@ -134,7 +136,7 @@ def test_brew(machine, cup_size):
 
 
 @scenario(
-    Template('Serve a {cup_size} ml cup (one scenario per case)'),
+    t'Serve a {case.cup_size} ml cup (one scenario per case)',
     group_parametrized=False,
 )
 @pytest.mark.parametrize('cup_size', [200, 400])
@@ -152,7 +154,7 @@ def test_serve(machine, cup_size):
 
 
 @scenario(
-    Template('Brew a {flavor} coffee (per-case columns)'),
+    t'Brew a {case.flavor} coffee (per-case columns)',
     tags=['pricing'],
 )
 @pytest.mark.parametrize('flavor', ['vanilla', 'mocha'])
@@ -181,12 +183,12 @@ def test_flavor_columns(machine, flavor):
         assert price >= machine['price']
 
 
-@when(Template('the coin is validated for ${amount}'))
+@when(lambda amount: t'the coin is validated for ${amount}')
 def validate_coin_step(machine, amount):
     return amount >= machine['price']
 
 
-@when(Template('the balance is updated'))
+@when('the balance is updated')
 def update_balance_step(machine, valid):
     if valid:
         machine['coffees'] -= 1

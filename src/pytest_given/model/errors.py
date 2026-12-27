@@ -32,14 +32,13 @@ class PytestGivenLookupError(PytestGivenError, LookupError):
 
 
 def placeholder_mismatch(
-    name: str, param_names: Sequence[str], *, where: str = '', fix: str = ''
+    name: str, param_names: Sequence[str], *, where: str = ''
 ) -> PytestGivenError:
-    """The error for a `Template` placeholder naming no parametrize column,
+    """The error for a title's placeholder naming no parametrize column,
     which collection and grouping both reach. `where` names the site when the
-    caller knows it, and `fix` the remedy when it is specific to that site."""
+    caller knows it."""
     location = f' {where}' if where else ''
-    remedy = f' {fix}' if fix else ''
     return PytestGivenError(
-        f"pytest_given.Template placeholder '{{{name}}}'{location} does not "
-        f'match any parametrize column (have: {sorted(param_names)}).{remedy}'
+        f"'{{{name}}}'{location} does not match any parametrize column "
+        f'(have: {sorted(param_names)}).'
     )

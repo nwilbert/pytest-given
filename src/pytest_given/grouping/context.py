@@ -53,10 +53,12 @@ class Group:
     # is safe by construction. A non-passed case drops out: a skipped one
     # records no steps and a failed one may abort mid-tree.
     comparable: list[CapturedScenario]
-    # Each case's raw parametrize arguments by name. A `Template` slot — in a
-    # step or in the scenario title — records no per-case rendering to compare
-    # against, so what it renders has to be recomputed from these; see
-    # `templatize._reconciled_slot`.
+    # The cases whose setup stopped before every given annotation could be
+    # read: their steps line up with no other case's.
+    lacking_givens: frozenset[NodeId]
+    # Each case's raw parametrize arguments by name. A slot in the scenario
+    # title records no per-case rendering to compare against, so what it renders
+    # has to be recomputed from these; see `templatize._reconciled_slot`.
     case_params: dict[NodeId, dict[str, RawParamValue]]
     # Each case's tree keyed by position, so "the same position in every other
     # case" is a lookup rather than a parallel descent through several trees.
@@ -75,12 +77,16 @@ class Group:
 
 def build_group(cases: list[CapturedScenario], param_info: ParamInfo) -> Group:
     comparable = [case for case in cases if case.status == 'passed']
+    lacking_givens = frozenset(
+        case_key(case) for case in cases if param_info[case_key(case)].lacks_givens
+    )
     return Group(
         cases=cases,
         param_names=list(param_info[case_key(cases[0])].params),
         anchor=cases[0],
-        baseline=_baseline(cases, comparable),
+        baseline=_baseline(cases, comparable, lacking_givens),
         comparable=comparable,
+        lacking_givens=lacking_givens,
         case_params={
             case_key(case): param_info[case_key(case)].params for case in cases
         },
@@ -89,10 +95,13 @@ def build_group(cases: list[CapturedScenario], param_info: ParamInfo) -> Group:
 
 
 def _baseline(
-    cases: list[CapturedScenario], comparable: list[CapturedScenario]
+    cases: list[CapturedScenario],
+    comparable: list[CapturedScenario],
+    lacking_givens: frozenset[NodeId],
 ) -> CapturedScenario:
     """The first passed case; failing that, the first case that recorded a
-    tree; failing that, `cases[0]`.
+    tree, one with all its given annotations before one without; failing that,
+    `cases[0]`.
 
     Which fallback matters: a skipped case has *no* steps, so preferring it
     over a failed one renders the scenario step-less and hides the failure a
@@ -100,4 +109,6 @@ def _baseline(
     """
     if comparable:
         return comparable[0]
-    return next((case for case in cases if case.steps), cases[0])
+    recorded = [case for case in cases if case.steps]
+    whole = [case for case in recorded if case_key(case) not in lacking_givens]
+    return next(iter([*whole, *recorded]), cases[0])

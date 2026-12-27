@@ -1247,7 +1247,7 @@
         ```
         from typing import TYPE_CHECKING, Annotated
         import pytest
-        from pytest_given import Template, given, scenario, then
+        from pytest_given import given, scenario, then
 
         if TYPE_CHECKING:
             from shop import Shop
@@ -1260,7 +1260,7 @@
         @pytest.mark.parametrize('size', [200])
         def test_order(
             shop: Annotated[Shop, given('an open shop')],
-            size: Annotated[int, given(Template('an order for {size} ml'))],
+            size: Annotated[int, given(lambda size: t'an order for {size} ml')],
         ):
             with then('it is taken'):
                 assert shop
@@ -1268,75 +1268,39 @@
 - **when** the suite runs with a JSON --given-report
 - **then** both given «steps» are in the «report»
 
-## ✓ A `Template` «given annotation» on an unparametrized «scenario» fails that «scenario»
-`tests/integration/test_plugin.py::test_a_template_given_annotation_without_parametrize_fails_the_scenario` · parametrization, validation
+## ✓ A «given annotation» written as a lambda reads any argument of the test
+`tests/integration/test_plugin.py::test_a_lambda_given_annotation_reads_any_argument_of_the_test` · spec/lambda-text
 
-- **given** a `Template` «given annotation» on a «plain fixture» parameter
+- **given** a «parametrized scenario» with a «given annotation» on a «plain fixture», whose lambda also takes the parametrized `nights`
     - 📎 suite:
         ```
         from typing import Annotated
         import pytest
-        from pytest_given import scenario, given, when, Template
+        from pytest_given import Glossary, given, scenario, then
+
+        g = Glossary()
+        g.work_object("Room")
 
         @pytest.fixture
         def room():
-            return 101
+            return {"number": 101}
 
-        @scenario('a room is booked')
-        def test_it(room: Annotated[int, given(Template('room {room} is free'))]):
-            with when('it is booked'):
-                pass
+        @scenario("Booking a room")
+        @pytest.mark.parametrize("nights", [1, 2])
+        def test_book(
+            nights,
+            room: Annotated[
+                dict,
+                given(lambda room, nights:
+                    t'{g["room"]} {room["number"]} is free for {nights} nights'),
+            ],
+        ):
+            with then("it is booked"):
+                assert room
         ```
-- **when** the suite runs with an HTML «report»
-- **then** the scenario errors, naming the parameter and the fix
-- **then** no HTML «report» is written
-
-## ✓ A `Template` «given annotation» may only hold a bare parametrize column · 2 cases
-`tests/integration/test_plugin.py::test_a_template_given_annotation_needs_a_bare_parametrize_column` · parametrization, validation
-
-- **given** a «parametrized scenario» over `x`, with a «plain fixture» `room` whose `Template` «given annotation» holds {placeholder}
-    - 📎 suite — *see parameter table*
-- **when** the suite runs
-- **then** the scenario errors, saying {error}
-
-| case ID | placeholder | suite | error |
-|---|---|---|---|
-| plain-fixture | {room} | suite | '{room}' in the given annotation on parameter 'room' does not match any parametrize column (have: \['x'\]). A given annotation reads only parametrize columns, not fixture values. To show a fixture value, narrate it in a t-string in the test body. |
-| attribute | {room.number} | suite | only supports bare identifiers as placeholders; got 'room.number' |
-
-- **plain-fixture** — suite:
-    ```
-    from typing import Annotated
-    import pytest
-    from pytest_given import scenario, given, when, Template
-
-    @pytest.fixture
-    def room():
-        return 101
-
-    @scenario('Booking a room')
-    @pytest.mark.parametrize('x', [1])
-    def test_it(x, room: Annotated[int, given(Template('room {room}'))]):
-        with when('it is booked'):
-            pass
-    ```
-
-- **attribute** — suite:
-    ```
-    from typing import Annotated
-    import pytest
-    from pytest_given import scenario, given, when, Template
-
-    @pytest.fixture
-    def room():
-        return 101
-
-    @scenario('Booking a room')
-    @pytest.mark.parametrize('x', [1])
-    def test_it(x, room: Annotated[int, given(Template('room {room.number}'))]):
-        with when('it is booked'):
-            pass
-    ```
+- **when** the suite runs with a JSON --given-report
+- **then** the given «step» reads the fixture value and points `nights` at its column
+- **then** it holds the «term ref»
 
 ## ✓ A bare run writes no «report» at all
 `tests/integration/test_plugin.py::test_no_output_flags_writes_nothing`
@@ -1504,9 +1468,9 @@
     - 📎 suite:
         ```
         import pytest
-        from pytest_given import scenario, then, Template
+        from pytest_given import scenario, then
 
-        @scenario(Template('Brew {cup_size} ml'), group_parametrized=False)
+        @scenario(lambda cup_size: t'Brew {cup_size} ml', group_parametrized=False)
         @pytest.mark.parametrize('cup_size', [200, 300])
         def test_brew(cup_size):
             with then('it brews'):
@@ -1615,16 +1579,16 @@
 - **then** the failure names the spec and the type of the value
 - **then** no «report» is written
 
-## ✓ A `Template` «boolean phrase» over a value that is not a Boolean fails the run
+## ✓ A «boolean phrase» in a title, over a value that is not a Boolean, fails the run
 `tests/integration/test_plugin.py::test_a_template_phrase_spec_on_a_non_boolean_value_fails_the_run` · spec/boolean-phrases, validation
 
-- **given** a `Template` «scenario title» with phrases, over a passing `None`
+- **given** a «scenario title» with phrases, over a passing `None`
     - 📎 suite:
         ```
         import pytest
-        from pytest_given import Template, given, scenario
+        from pytest_given import given, scenario
 
-        @scenario(Template('A step that {pinned:pins it|does not pin it}'))
+        @scenario(lambda pinned: t'A step that {pinned:pins it|does not pin it}')
         @pytest.mark.parametrize('pinned', [True, None])
         def test_pin(pinned):
             with given('a step'):
@@ -2947,16 +2911,16 @@
 
 | label_kind |
 |---|
-| deferred-template |
+| lambda |
 | t-string |
 | not-a-string |
 
-## ✓ A `Template` «narration» is refused in a test body · 3 cases
-`tests/unit/capture/test_step_descriptor.py::test_phase_with_pytest_given_template_as_context_manager_raises` · parametrization, validation
+## ✓ A lambda is refused as the text of a «step» in a test body · 3 cases
+`tests/unit/capture/test_step_descriptor.py::test_a_lambda_is_refused_in_a_test_body` · spec/lambda-text, validation
 
 - **given** an «active scenario» in a local «collector»
-- **when** a {phase_name} «step» opens on a `Template`
-- **then** a PytestGivenError says a template is not supported in a test body
+- **when** a {phase_name} «step» opens on a lambda
+- **then** a PytestGivenError says to pass the t-string itself
 
 | phase_name |
 |---|
@@ -3217,39 +3181,36 @@
 - **when** an int is passed where an «activity» handle belongs
 - **then** a PytestGivenError names the offending type and the clause
 
-## ✓ A `Template` parses a bare placeholder
-`tests/unit/capture/test_template.py::test_template_parses_single_placeholder` · parametrization
+## ✓ A title written as a lambda can hold a parameter and a «term ref»
+`tests/unit/capture/test_template.py::test_a_title_lambda_holds_a_parameter_and_a_term_ref` · parametrization, spec/lambda-text
 
-- **given** a deferred `Template` with one placeholder
-- **when** the template is parsed
-- **then** it splits into literal and placeholder «narration» parts
+- **given** the «term» Guest of a «glossary»
+- **when** a «scenario» is titled with a lambda over `nights` that also names the «term»
+- **then** the title starts with the «term ref»
+- **then** it keeps a slot for `nights`, to be filled from the parametrize column
 
-## ✓ A `Template` substitutes parametrize values
-`tests/unit/capture/test_template.py::test_template_substitute_basic` · parametrization
+## ✓ A title written as a lambda interpolates its parameters by bare name only · 6 cases
+`tests/unit/capture/test_template.py::test_a_title_lambda_takes_bare_parameters_only` · parametrization, spec/lambda-text, validation
 
-- **given** a `Template` referencing a parametrize column
-- **when** a parametrize value is substituted in
-- **then** the placeholder is filled with that value
+- **given** a title that interpolates {written}
+- **when** a «scenario» is titled with it
+- **then** a PytestGivenError says to parametrize the value as its own column
+
+| case ID | written |
+|---|---|
+| attribute | {room.name} |
+| arithmetic | {nights + 1} |
+| call | {str(nights)} |
+| constant | {LIMIT} |
+| condition | {nights or "no"} |
+| nested-spec | {nights:{room}} |
 
 ## ✓ Identical «boolean phrases» are refused, since the «step» would read the same in every row
-`tests/unit/capture/test_template.py::test_template_refuses_identical_phrases_with_no_value_bound` · spec/boolean-phrases, validation
+`tests/unit/capture/test_template.py::test_a_title_refuses_identical_phrases_with_no_value_bound` · spec/boolean-phrases, validation
 
-- **given** a text with the same phrase on both sides of its format spec
-- **when** a `Template` is created from it, with no value bound
+- **given** a lambda with the same phrase on both sides of its format spec
+- **when** a «scenario» is titled with it, with no value bound
 - **then** a `PytestGivenError` quotes the spec
-
-## ✓ A `Template` accepts bare identifiers only · 3 cases
-`tests/unit/capture/test_template.py::test_a_template_accepts_bare_identifiers_only` · parametrization, validation
-
-- **given** the placeholder {text}
-- **when** a `Template` is built from it
-- **then** a PytestGivenError says bare identifiers only
-
-| case ID | text |
-|---|---|
-| attribute | count={obj.attr} |
-| indexing | {d\[key\]} |
-| expression | {x + 1} |
 
 ## ✓ A t-string interpolation records its rendered value and its expression
 `tests/unit/capture/test_template.py::test_parse_tstring_single_interpolation`
@@ -3299,7 +3260,7 @@
 ## ✓ A span holding a value, a placeholder or a «term ref» is refused
 `tests/unit/capture/test_template.py::test_a_span_holding_a_value_is_refused` · validation
 
-- **given** a code span around a t-string value, bold around a «term ref» and italics around a `Template` placeholder
+- **given** a code span around a t-string value, bold around a «term ref» and italics around the parameter of a title
 - **when** the narration of each is built
 - **then** each is refused, naming the part its span holds
 - **then** each says the span would not render
@@ -4292,7 +4253,7 @@
 ## ✓ A «parameter table» cell reads the way the «scenario title» formats it
 `tests/unit/grouping/test_grouping.py::test_a_scenario_title_format_spec_reaches_its_cell` · parametrization
 
-- **given** a Template scenario title formatting its parameter
+- **given** a scenario title formatting its parameter
 - **when** the «cases» are «grouped»
 - **then** the cells carry the formatting the title declared
 
@@ -4404,13 +4365,13 @@
     when it retries
     ```
 
-## ✓ A «step» narrating a glossary term parameter keeps pointing at its «parameter table» column
-`tests/unit/grouping/test_grouping.py::test_a_step_slot_over_a_term_instance_keeps_pointing_at_its_cell` · parametrization
+## ✓ A «scenario title» over a glossary term parameter points at its «parameter table» column
+`tests/unit/grouping/test_grouping.py::test_a_title_slot_over_a_term_instance_points_at_its_cell` · parametrization
 
-- **given** a step narrating a parameter bound to a glossary term instance
+- **given** a title over a parameter bound to a glossary term instance
 - **when** the «cases» are «grouped»
 - **then** the «parameter table» holds the term displays alone
-- **then** the step still points at that column
+- **then** the title points at that column
 
 ## ✓ «Steps» that word one Boolean with different «boolean phrases» share its «parameter table» column
 `tests/unit/grouping/test_grouping.py::test_slots_with_different_phrases_share_the_param_column` · spec/boolean-phrases

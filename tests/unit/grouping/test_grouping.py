@@ -10,7 +10,6 @@ import pytest
 
 from pytest_given import (
     Glossary,
-    Template,
     attach,
     given,
     scenario,
@@ -18,7 +17,8 @@ from pytest_given import (
     when,
     when_then,
 )
-from pytest_given.capture.template import narration_from
+from pytest_given import case as argument
+from pytest_given.capture.template import title_narration
 from pytest_given.grouping import (
     ParamInfo,
     ParamSpec,
@@ -1273,30 +1273,6 @@ def test_a_skipped_case_gets_blank_derived_cells() -> None:
     ]
 
 
-def test_a_step_placeholder_naming_an_unknown_column_raises() -> None:
-    """Defense in depth for the step-level walk, mirroring
-    test_templatize_scenario_title_rejects_unknown_placeholder for the scenario-title
-    walk: a Template placeholder in a step's own narration that doesn't match
-    any parametrize column must still raise, not silently pass through."""
-    step = Step(
-        phase='given',
-        narration=Narration(
-            text='',
-            parts=(captured_placeholder(name='cup_zize', column_id='cup_zize'),),
-        ),
-    )
-    other = Step(
-        phase='given',
-        narration=Narration(
-            text='',
-            parts=(captured_placeholder(name='cup_zize', column_id='cup_zize'),),
-        ),
-    )
-    scenarios, info = _two_case_group([step], [other])
-    with pytest.raises(PytestGivenError, match='cup_zize'):
-        group_parametrized(scenarios, info)
-
-
 def test_a_same_length_case_with_a_different_part_kind_refuses_the_merge() -> None:
     """Rule 6 compares part *kinds*, not part counts: a case whose parts list
     is as long as the baseline's but carries a literal where the baseline
@@ -1398,7 +1374,7 @@ def _param_value_step(
 def _titled_group(
     title: Narration, steps1: list[Step], steps2: list[Step]
 ) -> tuple[list[Scenario], ParamInfo]:
-    """`_two_case_group` with a `Template`-style scenario title carrying parts."""
+    """`_two_case_group` with a scenario title carrying parts."""
     scenarios, info = _two_case_group(steps1, steps2)
     for case in scenarios:
         case.narration = title
@@ -1420,7 +1396,7 @@ def _price_title(spec: str) -> Narration:
     tags=['parametrization'],
 )
 def test_a_scenario_title_format_spec_reaches_its_cell() -> None:
-    with given('a Template scenario title formatting its parameter'):
+    with given('a scenario title formatting its parameter'):
         scenarios, info = _titled_group(_price_title('.2f'), [], [])
     with when(t'the {pg["case"].s} are {pg["Group"]("grouped")}'):
         grouped = group_parametrized(scenarios, info)
@@ -1460,26 +1436,13 @@ def test_a_scenario_title_disagreeing_with_a_step_gets_its_own_column() -> None:
         assert grouped[0].narration.text == 'charge {cup_size #2} ml'
 
 
-def _placeholder_step(spec: str) -> Step:
-    """A step whose narration is a `Template` slot — what an
-    `Annotated[..., given(Template(...))]` label grafts in."""
-    parts: list[NarrationPart] = [
-        NarrationLiteral(value='a cup of '),
-        captured_placeholder(name='cup_size', column_id='cup_size', format_spec=spec),
-        NarrationLiteral(value=' ml'),
-    ]
-    return Step(
-        phase='given', narration=Narration(text=narration_text(parts), parts=parts)
-    )
-
-
 @scenario(
     t'A {pg["step"]} formatting a parameter unlike the '
     t'{pg["scenario title"]} gets its own column',
     tags=['parametrization'],
 )
 def test_a_step_slot_disagreeing_with_the_title_gets_its_own_column() -> None:
-    """The mirror of the scenario-title case: a `Template` slot in a *step* is a
+    """The mirror of the scenario-title case: a slot in a *step* is a
     hover-substitution slot too, so a cell it cannot serve has to become a
     column of its own rather than leave the slot reading a value no case
     narrated.
@@ -1487,8 +1450,8 @@ def test_a_step_slot_disagreeing_with_the_title_gets_its_own_column() -> None:
     with given('a step formatting the parameter and a title reading it plainly'):
         scenarios, info = _titled_group(
             _price_title(''),
-            [_placeholder_step('.2f')],
-            [_placeholder_step('.2f')],
+            [_param_value_step('200.00', spec='.2f')],
+            [_param_value_step('350.00', spec='.2f')],
         )
     with when(t'the {pg["case"].s} are {pg["Group"]("grouped")}'):
         grouped = group_parametrized(scenarios, info)
@@ -1507,14 +1470,18 @@ def test_a_step_slot_disagreeing_with_the_title_gets_its_own_column() -> None:
         slot = grouped[0].steps[0].narration.parts[1]
         assert isinstance(slot, NarrationPlaceholder)
         assert (slot.name, slot.column_id) == ('cup_size #2', 'derived:0')
-        assert grouped[0].steps[0].narration.text == 'a cup of {cup_size #2} ml'
+        assert grouped[0].steps[0].narration.text == (
+            'the machine brews {cup_size #2} ml'
+        )
 
 
 def test_a_step_slot_agreeing_with_its_cell_keeps_pointing_at_it() -> None:
     """The ordinary case: the column already carries the one formatting every
     slot agreed on, so no second column is made."""
     scenarios, info = _titled_group(
-        _price_title('.2f'), [_placeholder_step('.2f')], [_placeholder_step('.2f')]
+        _price_title('.2f'),
+        [_param_value_step('200.00', spec='.2f')],
+        [_param_value_step('350.00', spec='.2f')],
     )
     grouped = group_parametrized(scenarios, info)[0]
     table = grouped.parameters
@@ -3147,39 +3114,26 @@ def _term_group(
     }
 
 
-def _who_slot(text_before: str) -> list[NarrationPart]:
-    return [
-        NarrationLiteral(value=text_before),
-        captured_placeholder(name='who', column_id='who'),
-        NarrationLiteral(value=' arrives'),
-    ]
-
-
-def _who_step() -> Step:
-    parts = _who_slot('the ')
-    return Step(
-        phase='given', narration=Narration(text=narration_text(parts), parts=parts)
-    )
-
-
-def _who_name() -> Narration:
-    parts = _who_slot('')
-    return Narration(text=narration_text(parts), parts=parts)
+def _who_titled(format_spec: str = '') -> tuple[list[Scenario], ParamInfo]:
+    scenarios, info = _term_group([], [])
+    for case in scenarios:
+        case.narration = title_narration(t'{argument.who:{format_spec}} arrives')
+    return scenarios, info
 
 
 @scenario(
-    t'A {pg["step"]} narrating a glossary term parameter keeps pointing at '
-    t'its {pg["parameter table"]} column',
+    t'A {pg["scenario title"]} over a glossary term parameter points at its '
+    t'{pg["parameter table"]} column',
     tags=['parametrization'],
 )
-def test_a_step_slot_over_a_term_instance_keeps_pointing_at_its_cell() -> None:
+def test_a_title_slot_over_a_term_instance_points_at_its_cell() -> None:
     """The cell unwraps a term instance to its display, so what the slot
     renders has to be built the same way. Compared against a bare
     `format(value, '')` — the whole `Glossary` dataclass repr — it never
     matches, and that repr lands in a `derived` column the report then shows.
     """
-    with given('a step narrating a parameter bound to a glossary term instance'):
-        scenarios, info = _term_group([_who_step()], [_who_step()])
+    with given('a title over a parameter bound to a glossary term instance'):
+        scenarios, info = _who_titled()
     with when(t'the {pg["case"].s} are {pg["Group"]("grouped")}'):
         grouped = group_parametrized(scenarios, info)[0]
     with then(t'the {pg["parameter table"]} holds the term displays alone'):
@@ -3187,47 +3141,24 @@ def test_a_step_slot_over_a_term_instance_keeps_pointing_at_its_cell() -> None:
         assert table is not None
         assert [(c.id, c.kind) for c in table.columns] == [('who', 'param')]
         assert [c.values for c in table.cases] == [['Alice'], ['Bob']]
-    with then('the step still points at that column'):
-        slot = grouped.steps[0].narration.parts[1]
+    with then('the title points at that column'):
+        slot = grouped.narration.parts[0]
         assert isinstance(slot, NarrationPlaceholder)
         assert slot.column_id == 'who'
 
 
-def test_a_scenario_title_slot_over_a_term_instance_keeps_pointing_at_its_cell() -> (
+def test_a_formatted_title_slot_over_a_term_instance_falls_back_to_the_display() -> (
     None
 ):
-    """The name half of the same rule."""
-    scenarios, info = _term_group([], [])
-    for case in scenarios:
-        case.narration = _who_name()
-    grouped = group_parametrized(scenarios, info)[0]
-    table = grouped.parameters
-    assert table is not None
-    assert [(c.id, c.kind) for c in table.columns] == [('who', 'param')]
-    slot = grouped.narration.parts[1]
-    assert isinstance(slot, NarrationPlaceholder)
-    assert slot.column_id == 'who'
-
-
-def test_a_formatted_step_slot_over_a_term_instance_falls_back_to_the_display() -> None:
     """A slot carrying a format spec does not unwrap the term itself — but the
     term instance refuses the spec, so cell and slot both fall back to the
     plain coercion, agree, and the slot keeps the shared column."""
-    parts: list[NarrationPart] = [
-        NarrationLiteral(value='the '),
-        captured_placeholder(name='who', column_id='who', format_spec='>8'),
-        NarrationLiteral(value=' arrives'),
-    ]
-    step = Step(
-        phase='given', narration=Narration(text=narration_text(parts), parts=parts)
-    )
-    scenarios, info = _term_group([step], [dataclasses.replace(step)])
-    grouped = group_parametrized(scenarios, info)[0]
+    grouped = group_parametrized(*_who_titled('>8'))[0]
     table = grouped.parameters
     assert table is not None
     assert [(c.id, c.kind) for c in table.columns] == [('who', 'param')]
     assert [c.values for c in table.cases] == [['Alice'], ['Bob']]
-    slot = grouped.steps[0].narration.parts[1]
+    slot = grouped.narration.parts[0]
     assert isinstance(slot, NarrationPlaceholder)
     assert slot.column_id == 'who'
 
@@ -3587,43 +3518,32 @@ def test_a_constant_boolean_local_stays_inline() -> None:
     assert grouped.steps[0].narration.text == 'the drink costs on euros'
 
 
-def _template_label(template: str) -> Step:
-    return Step(phase='given', narration=narration_from(Template(template)))
+_PIN_TITLE = title_narration(t'a step that {argument.pinned:pins it|does not pin it}')
 
 
 @pytest.mark.parametrize('bad_value', [None, 1])
-@pytest.mark.parametrize('position', ['title', 'label'])
-def test_rule_7_refuses_a_non_boolean_template_slot(
-    position: str, bad_value: object
-) -> None:
-    template = 'a step that {pinned:pins it|does not pin it}'
-    label = _template_label(template)
-    cases = _phrased_cases(
-        [True, bad_value],
-        [[label], [label]] if position == 'label' else [[], []],
-        title=narration_from(Template(template)) if position == 'title' else None,
-    )
+def test_rule_7_refuses_a_non_boolean_title_slot(bad_value: object) -> None:
+    cases = _phrased_cases([True, bad_value], [[], []], title=_PIN_TITLE)
     with pytest.raises(PytestGivenError) as excinfo:
         group_parametrized(*cases)
     message = str(excinfo.value)
-    assert '{pinned:pins it|does not pin it}' in message
+    assert '{case.pinned:pins it|does not pin it}' in message
     assert 'test_pin' in message
     assert type(bad_value).__name__ in message
     assert 't.py:12' in message
 
 
 def test_rule_7_refuses_a_conversion() -> None:
-    label = _template_label('a step that {pinned!r:pins it|does not pin it}')
+    title = title_narration(t'it {argument.pinned!r:pins it|does not pin it}')
     with pytest.raises(PytestGivenError, match='no conversion'):
-        group_parametrized(*_phrased_cases([True, False], [[label], [label]]))
+        group_parametrized(*_phrased_cases([True, False], [[], []], title=title))
 
 
 def test_rule_7_refuses_a_term_instance() -> None:
     guest = Glossary().actor('Guest')
-    label = _template_label('a step that {pinned:pins it|does not pin it}')
     with pytest.raises(PytestGivenError, match='TermInstance'):
         group_parametrized(
-            *_phrased_cases([True, guest('Alice')], [[label], [label]]),
+            *_phrased_cases([True, guest('Alice')], [[], []], title=_PIN_TITLE),
         )
 
 
@@ -3651,7 +3571,7 @@ def test_a_template_title_leaves_a_non_boolean_row_that_did_not_pass_alone(
             [True, None],
             [[], []],
             statuses=['passed', status],
-            title=narration_from(Template('it {pinned:pins it|does not pin it}')),
+            title=title_narration(t'it {argument.pinned:pins it|does not pin it}'),
         )
     )
     assert _cells(grouped) == [[True], ['None']]

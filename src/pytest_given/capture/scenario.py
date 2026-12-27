@@ -2,25 +2,29 @@
 
 import ast
 import inspect
-from annotationlib import Format, ForwardRef
+import types
+from annotationlib import Format, ForwardRef, get_annotations
 from collections.abc import Callable, Sequence
-from string import templatelib
-from typing import cast, get_type_hints
+from typing import TypeIs, cast, get_type_hints
 
 from ..model import (
+    PHASES,
+    CapturedNarration,
     Pin,
     PytestGivenError,
     Story,
     StoryId,
 )
-from .steps import StepDescriptor, given, then, when
-from .story import Pins, argument_text, one_or_sequence, pins_of
-from .template import (
-    ResolvedTitle,
-    StepText,
-    narration_from,
-    reject_baked_values,
+from .steps import (
+    StepDescriptor,
+    check_deferred_names,
+    given,
+    signature_of,
+    then,
+    when,
 )
+from .story import Pins, argument_text, one_or_sequence, pins_of
+from .template import TitleText, title_narration
 
 
 class ScenarioDecorator:
@@ -28,14 +32,14 @@ class ScenarioDecorator:
 
     def __init__(
         self,
-        title: ResolvedTitle,
+        title: CapturedNarration,
         tags: list[str],
         *,
         story_ids: tuple[StoryId, ...] = (),
         pins: tuple[Pin, ...] | None = None,
         group_parametrized: bool = True,
     ) -> None:
-        self.title: ResolvedTitle = title
+        self.title = title
         self.tags = tags
         self.story_ids = story_ids
         self.pins = pins
@@ -55,7 +59,7 @@ def scenario_marker(func: object) -> ScenarioDecorator | None:
 
 
 def scenario(
-    title: StepText,
+    title: TitleText,
     *,
     tags: str | Sequence[str] | None = None,
     stories: Story | Sequence[Story] | None = None,
@@ -63,21 +67,8 @@ def scenario(
     group_parametrized: bool = True,
 ) -> ScenarioDecorator:
     """Mark a test for inclusion in the report."""
-    resolved_title: ResolvedTitle
-    if isinstance(title, templatelib.Template):
-        # Glossary handles are in scope at import time and render eagerly to
-        # term refs; a parametrize value is not, so it would be baked in.
-        resolved_title = narration_from(title)
-        reject_baked_values(
-            resolved_title,
-            '@scenario',
-            'module import',
-            'a plain string for a static title',
-        )
-    else:
-        resolved_title = title
     return ScenarioDecorator(
-        resolved_title,
+        title_narration(title),
         _tags(tags),
         story_ids=_story_ids(stories),
         pins=pins_of(pins),
@@ -117,10 +108,11 @@ def annotated_given_descriptors(func: object) -> dict[str, StepDescriptor]:
     A type that cannot be resolved, such as one imported under
     `TYPE_CHECKING`, is no error and leaves the other annotations readable.
     Rejects the forbidden forms — ``when(...)`` / ``then(...)``, a t-string
-    label, or more than one descriptor on a single parameter — and a
-    descriptor that cannot be evaluated.
+    label, a lambda naming no parameter of the test, or more than one
+    descriptor on a single parameter — and a descriptor that cannot be
+    evaluated.
     """
-    target = inspect.unwrap(cast('Callable[..., object]', func))
+    target = inspect.unwrap(cast('types.FunctionType', func))
     try:
         hints = get_type_hints(target, include_extras=True, format=Format.FORWARDREF)
     except Exception:  # noqa: BLE001 — annotations are arbitrary user code
@@ -156,6 +148,15 @@ def annotated_given_descriptors(func: object) -> dict[str, StepDescriptor]:
             )
         if desc.is_tstring:
             raise _tstring_annotation_error(name)
+        if desc.deferred is not None:
+            if not desc.deferred.knows_its_module:
+                _refuse_broken_annotation(name, target)
+            check_deferred_names(
+                desc.deferred,
+                signature_of(target),
+                f'the given annotation on parameter {name!r}',
+                target.__name__,
+            )
         out[name] = desc
     return out
 
@@ -175,10 +176,11 @@ def _refuse_unevaluated_step(
     except PytestGivenError:
         raise
     except Exception as error:
-        nodes = list(ast.walk(ast.parse(hint.__forward_arg__, mode='eval')))
-        if not any(_calls_a_step(node, target) for node in nodes):
+        annotation = ast.parse(hint.__forward_arg__, mode='eval')
+        steps = [node for node in ast.walk(annotation) if _is_step_call(node, target)]
+        if not steps:
             return
-        if any(isinstance(node, ast.TemplateStr) for node in nodes):
+        if any(isinstance(arg, ast.TemplateStr) for step in steps for arg in step.args):
             raise _tstring_annotation_error(name) from error
         raise PytestGivenError(
             f'the given(...) annotation on parameter {name!r} cannot be '
@@ -187,7 +189,7 @@ def _refuse_unevaluated_step(
         ) from error
 
 
-def _calls_a_step(node: ast.AST, target: Callable[..., object]) -> bool:
+def _is_step_call(node: ast.AST, target: Callable[..., object]) -> TypeIs[ast.Call]:
     """Whether `node` calls given(), when() or then(), under whatever name
     `target`'s module imports it. A name that cannot be looked up counts by its
     spelling."""
@@ -197,8 +199,21 @@ def _calls_a_step(node: ast.AST, target: Callable[..., object]) -> bool:
     try:
         called = ForwardRef(written).evaluate(owner=target)
     except Exception:  # noqa: BLE001 — annotations are arbitrary user code
-        return written.rpartition('.')[2] in ('given', 'when', 'then')
+        return written.rpartition('.')[2] in PHASES
     return any(called is step for step in (given, when, then))
+
+
+def _refuse_broken_annotation(name: str, target: Callable[..., object]) -> None:
+    """Raise the error of the annotation that keeps the lambda on parameter
+    `name` from finding its names."""
+    try:
+        get_annotations(target, format=Format.VALUE)
+    except Exception as error:
+        raise PytestGivenError(
+            f'the lambda on parameter {name!r} cannot be read, because an '
+            f'annotation of {target.__name__} raises {error!r}. Correct that '
+            f'annotation, or put its type in quotes.'
+        ) from error
 
 
 def _tstring_annotation_error(name: str) -> PytestGivenError:
@@ -206,6 +221,6 @@ def _tstring_annotation_error(name: str) -> PytestGivenError:
         f'a given(t"...") annotation on parameter {name!r} is not '
         f'supported: a t-string in an annotation evaluates where the '
         f'parameter value is not in scope. Use '
-        f'given(Template("... {{{name}}} ...")) for a per-case '
-        f'placeholder, or a plain string.'
+        f'given(lambda {name}: t"... {{{name}}} ...") instead, or a plain '
+        f'string.'
     )

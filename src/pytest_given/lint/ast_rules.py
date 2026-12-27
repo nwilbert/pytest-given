@@ -256,8 +256,8 @@ def _unused_interpolation(resolved: _Resolved, scan: _Scan) -> Iterable[RawLintF
     """Rule `unused-interpolation`: a t-string step interpolates a bare
     identifier its body never uses.
 
-    Only `with`-anchored steps are scanned — `Template` placeholders on
-    decorated helpers are tied to parameters by decoration-time validation
+    Only `with`-anchored steps are scanned — a decorated helper's lambda is
+    tied to its parameters by decoration-time validation
     and are out of scope in v1. Term refs are exempt by type; complex
     expressions are skipped entirely. For a `given`, a store (the step
     binding the name) also counts as use.

@@ -255,13 +255,13 @@ def test_chained_failure_keeps_the_frames_of_its_own_error(pytester, tmp_path):
 
 
 _FAILURE_CAUSED_INSIDE_PYTEST_GIVEN = """
-    from pytest_given import PytestGivenError, Template, scenario, then
+    from pytest_given import PytestGivenError, scenario, then
 
     @scenario('Caused inside pytest-given')
     def test_chained():
-        with then('the template reads'):
+        with then('the title reads'):
             try:
-                Template('{cup.size}')
+                scenario(3)
             except PytestGivenError as cause:
                 raise AssertionError('the actual error') from cause
 """
@@ -914,11 +914,11 @@ def test_a_refusal_in_a_plain_test_fails_a_run_with_no_sink(pytester):
     pytester.makepyfile(
         """
         import pytest
-        from pytest_given import Template
+        from pytest_given import scenario
 
         @pytest.mark.xfail
         def test_plain():
-            Template("{cup.size}")
+            scenario(3)
         """
     )
     result = pytester.runpytest()
@@ -1045,11 +1045,11 @@ def test_a_step_opened_later_or_decorating_a_local_helper_is_no_stray(pytester):
         from typing import Annotated
 
         import pytest
-        from pytest_given import Template, given, scenario, then, when
+        from pytest_given import given, scenario, then, when
 
         @scenario("Opened")
         @pytest.mark.parametrize("size", [1])
-        def test_opened(size: Annotated[int, given(Template("a {size} ml cup"))]):
+        def test_opened(size: Annotated[int, given(lambda size: t"a {size} ml cup")]):
             cup = given("a cup")
             with cup:
                 pass
@@ -1513,7 +1513,7 @@ def test_shop(shop):
     ('decorator', 'error'),
     [
         ('@when("a shop")', "*Fixture 'shop' is decorated with @when*"),
-        ('@given(Template("a {shop}"))', '*not a named parameter of shop*'),
+        ('@given(lambda shop: t"a {shop}")', '*not a named parameter of shop*'),
         ('@given(t"a {1 + 1}")', '*interpolates non-glossary value*'),
     ],
     ids=['when', 'template', 'value-tstring'],
@@ -1524,7 +1524,7 @@ def test_a_step_above_pytest_fixture_is_held_to_the_same_rules(
     pytester.makepyfile(
         f"""
         import pytest
-        from pytest_given import Template, given, scenario, when
+        from pytest_given import given, scenario, when
 
         {decorator}
         @pytest.fixture
@@ -1982,13 +1982,13 @@ def test_tstring_same_value_different_names_disambiguates(pytester, tmp_path):
     assert placeholder_names == ['cup_size', 'beans_g']
 
 
-def test_scenario_with_template_name_groups_and_renders(pytester, tmp_path):
+def test_a_title_over_a_parametrize_argument_groups_and_renders(pytester, tmp_path):
     pytester.makepyfile(
         """
         import pytest
-        from pytest_given import scenario, then, Template
+        from pytest_given import case, scenario, then
 
-        @scenario(Template('Brew {cup_size} ml'))
+        @scenario(t'Brew {case.cup_size} ml')
         @pytest.mark.parametrize('cup_size', [200, 300])
         def test_brew(cup_size):
             with then('ok'):
@@ -1999,7 +1999,7 @@ def test_scenario_with_template_name_groups_and_renders(pytester, tmp_path):
     result = pytester.runpytest(f'--given-report={json_path}')
     result.assert_outcomes(passed=2)
     data = json.loads(json_path.read_text(encoding='utf-8'))
-    # All cases share the Template's raw text as grouping key → one scenario
+    # All cases share the title's slotted text as grouping key → one scenario
     assert len(data['scenarios']) == 1
     s = data['scenarios'][0]
     assert s['narration']['text'] == 'Brew {cup_size} ml'
@@ -2040,12 +2040,12 @@ def test_given_with_tstring_on_fixture_works(pytester, tmp_path):
 def test_attach_with_template_raises(pytester, tmp_path):
     pytester.makepyfile(
         """
-        from pytest_given import scenario, then, attach, Template
+        from pytest_given import scenario, then, attach
 
         @scenario('x')
         def test_x():
             with then('ok'):
-                attach(Template('label {x}'), 'content')
+                attach(lambda x: t'label {x}', 'content')
         """
     )
     result = pytester.runpytest('-v')
@@ -2073,14 +2073,12 @@ def test_static_str_with_literal_braces_renders_verbatim(pytester, tmp_path):
     assert step['narration']['parts'] == []
 
 
-def test_template_in_scenario_without_parametrize_raises_at_collection(
-    pytester, tmp_path
-):
+def test_a_case_title_without_parametrize_raises_at_collection(pytester, tmp_path):
     pytester.makepyfile(
         """
-        from pytest_given import scenario, then, Template
+        from pytest_given import case, scenario, then
 
-        @scenario(Template('Brew {cup_size} ml'))
+        @scenario(t'Brew {case.cup_size} ml')
         def test_brew():
             with then('ok'):
                 pass
@@ -2088,17 +2086,17 @@ def test_template_in_scenario_without_parametrize_raises_at_collection(
     )
     result = pytester.runpytest('--collect-only')
     assert result.ret == pytest.ExitCode.USAGE_ERROR
-    result.stderr.fnmatch_lines(['*requires @pytest.mark.parametrize*'])
+    result.stderr.fnmatch_lines(['*title of*takes*cup_size*not parametrized*'])
     assert 'INTERNALERROR' not in result.stdout.str()
 
 
-def test_template_placeholder_typo_raises_helpful_error(pytester, tmp_path):
+def test_a_misspelled_case_argument_in_a_title_raises_helpful_error(pytester, tmp_path):
     pytester.makepyfile(
         """
         import pytest
-        from pytest_given import scenario, then, Template
+        from pytest_given import case, scenario, then
 
-        @scenario(Template('Brew {cup_zize} ml'))
+        @scenario(t'Brew {case.cup_zize} ml')
         @pytest.mark.parametrize('cup_size', [200])
         def test_brew(cup_size):
             with then('ok'):
@@ -2107,7 +2105,7 @@ def test_template_placeholder_typo_raises_helpful_error(pytester, tmp_path):
     )
     result = pytester.runpytest('-v')
     assert result.ret == pytest.ExitCode.USAGE_ERROR
-    result.stderr.fnmatch_lines(['*cup_zize*'])
+    result.stderr.fnmatch_lines(['*{case.cup_zize}*title of*cup_size*'])
     assert 'INTERNALERROR' not in result.stdout.str()
 
 
@@ -2730,13 +2728,13 @@ def test_a_scenario_under_reruns_is_reported(
 
 
 def test_helper_function_decorator_with_template_substitutes_args(pytester, tmp_path):
-    """@when(Template('...${arg}...')) renders per call from bound args."""
+    """@when(lambda arg: t'...${arg}...') renders per call from bound args."""
     pytester.makepyfile(
         """
         import pytest
-        from pytest_given import scenario, when, then, Template
+        from pytest_given import scenario, when, then
 
-        @when(Template('I insert ${amount}'))
+        @when(lambda amount: t'I insert ${amount}')
         def insert(amount):
             return amount
 
@@ -2762,30 +2760,29 @@ def test_helper_function_decorator_with_template_substitutes_args(pytester, tmp_
 def test_helper_function_template_placeholder_not_in_signature_raises(
     pytester, tmp_path
 ):
-    """Placeholder name absent from the helper signature → collection error."""
+    """A lambda parameter absent from the helper signature → collection error."""
     pytester.makepyfile(
         """
-        from pytest_given import when, Template
+        from pytest_given import when
 
-        @when(Template('I insert ${amount}'))
+        @when(lambda amount: t'I insert ${amount}')
         def insert(other):
             return other
         """
     )
     result = pytester.runpytest('-v')
     assert result.ret != 0
-    result.stdout.fnmatch_lines(['*placeholder*amount*'])
+    result.stdout.fnmatch_lines(["*takes 'amount'*not a named parameter of insert*"])
 
 
 def test_helper_function_template_on_fixture_raises(pytester, tmp_path):
-    """@given(Template(...)) on a fixture is rejected with 'not yet supported'."""
     pytester.makepyfile(
         """
         import pytest
-        from pytest_given import scenario, given, then, Template
+        from pytest_given import scenario, given, then
 
         @pytest.fixture
-        @given(Template('a balance of ${initial}'))
+        @given(lambda initial: t'a balance of ${initial}')
         def balance(initial=10):
             return initial
 
@@ -2797,7 +2794,7 @@ def test_helper_function_template_on_fixture_raises(pytester, tmp_path):
     )
     result = pytester.runpytest('-v')
     assert result.ret != 0
-    result.stdout.fnmatch_lines(['*not yet supported*'])
+    result.stdout.fnmatch_lines(['*fixture*balance*is not supported*'])
 
 
 def test_helper_function_decorator_called_outside_scenario_is_silent(pytester):
@@ -3924,17 +3921,17 @@ def test_two_glossaries_raise_naming_where_each_was_constructed(pytester):
 
 
 def test_annotated_given_on_parametrize_value_synthesizes_leaf(pytester, tmp_path):
-    """A parametrize column annotated with given(Template(...)) grows a leaf
+    """A parametrize column annotated with given(lambda ...) grows a leaf
     given step; grouped view carries a placeholder for the column."""
     pytester.makepyfile(
         """
         from typing import Annotated
         import pytest
-        from pytest_given import scenario, given, when, Template
+        from pytest_given import scenario, given, when
 
         @scenario('slug rejects empties')
         @pytest.mark.parametrize('text', ['---', ''])
-        def test_it(text: Annotated[str, given(Template('the name {text}'))]):
+        def test_it(text: Annotated[str, given(lambda text: t'the name {text}')]):
             with when('it is slugified'):
                 pass
         """
@@ -3962,13 +3959,13 @@ def test_annotated_given_on_multiple_param_columns(pytester, tmp_path):
         """
         from typing import Annotated
         import pytest
-        from pytest_given import scenario, given, when, Template
+        from pytest_given import scenario, given, when
 
         @scenario('two inputs')
         @pytest.mark.parametrize('a,b', [(1, 2)])
         def test_it(
-            a: Annotated[int, given(Template('a is {a}'))],
-            b: Annotated[int, given(Template('b is {b}'))],
+            a: Annotated[int, given(lambda a: t'a is {a}')],
+            b: Annotated[int, given(lambda b: t'b is {b}')],
         ):
             with when('added'):
                 pass
@@ -4150,7 +4147,7 @@ def test_a_given_annotation_naming_its_own_parameter_in_a_tstring_is_refused(
     )
     result = pytester.runpytest()
     result.assert_outcomes(errors=2)
-    result.stdout.fnmatch_lines(["*parameter 'size'*t-string*given(Template(*"])
+    result.stdout.fnmatch_lines(["*parameter 'size'*t-string*given(lambda size: *"])
 
 
 @scenario(
@@ -4165,7 +4162,7 @@ def test_a_given_annotation_survives_a_type_only_import(pytester, tmp_path):
         suite = """
             from typing import TYPE_CHECKING, Annotated
             import pytest
-            from pytest_given import Template, given, scenario, then
+            from pytest_given import given, scenario, then
 
             if TYPE_CHECKING:
                 from shop import Shop
@@ -4178,7 +4175,7 @@ def test_a_given_annotation_survives_a_type_only_import(pytester, tmp_path):
             @pytest.mark.parametrize('size', [200])
             def test_order(
                 shop: Annotated[Shop, given('an open shop')],
-                size: Annotated[int, given(Template('an order for {size} ml'))],
+                size: Annotated[int, given(lambda size: t'an order for {size} ml')],
             ):
                 with then('it is taken'):
                     assert shop
@@ -4197,107 +4194,345 @@ def test_a_given_annotation_survives_a_type_only_import(pytester, tmp_path):
         ]
 
 
-_TEMPLATE_LABEL_WITHOUT_PARAMETRIZE = """
-    from typing import Annotated
-    import pytest
-    from pytest_given import scenario, given, when, Template
-
-    @pytest.fixture
-    def room():
-        return 101
-
-    @scenario('a room is booked')
-    def test_it(room: Annotated[int, given(Template('room {room} is free'))]):
-        with when('it is booked'):
-            pass
-"""
-
-
 @scenario(
-    t'A `Template` {pg["given annotation"]} on an unparametrized '
-    t'{pg["scenario"]} fails that {pg["scenario"]}',
-    tags=['parametrization', 'validation'],
+    t'A {pg["given annotation"]} written as a lambda reads any argument of the test',
+    tags=['spec/lambda-text'],
 )
-def test_a_template_given_annotation_without_parametrize_fails_the_scenario(
-    pytester: pytest.Pytester,
-) -> None:
+def test_a_lambda_given_annotation_reads_any_argument_of_the_test(pytester, tmp_path):
     with given(
-        t'a `Template` {pg["given annotation"]} on a {pg["plain fixture"]} parameter'
+        t'a {pg["parametrized scenario"]} with a {pg["given annotation"]} on a '
+        t'{pg["plain fixture"]}, whose lambda also takes the parametrized `nights`'
     ):
-        pytester.makepyfile(_TEMPLATE_LABEL_WITHOUT_PARAMETRIZE)
-        attach('suite', textwrap.dedent(_TEMPLATE_LABEL_WITHOUT_PARAMETRIZE).strip())
-    with when(t'the suite runs with an HTML {pg["report"]}'):
-        result = pytester.runpytest('--given-report=report.html')
-    with then('the scenario errors, naming the parameter and the fix'):
-        result.assert_outcomes(errors=2)
-        result.stdout.fnmatch_lines(
-            ["*annotation on parameter 'room'*needs @pytest.mark.parametrize*"]
-        )
-    with then(t'no HTML {pg["report"]} is written'):
-        assert not (pytester.path / 'report.html').exists()
+        suite = """
+            from typing import Annotated
+            import pytest
+            from pytest_given import Glossary, given, scenario, then
 
+            g = Glossary()
+            g.work_object("Room")
 
-_ANNOTATED_TEMPLATE_SUITE = """
-    from typing import Annotated
-    import pytest
-    from pytest_given import scenario, given, when, Template
+            @pytest.fixture
+            def room():
+                return {"number": 101}
 
-    @pytest.fixture
-    def room():
-        return 101
-
-    @scenario('Booking a room')
-    @pytest.mark.parametrize('x', [1])
-    def test_it(x, room: Annotated[int, given(Template('room PLACEHOLDER'))]):
-        with when('it is booked'):
-            pass
-"""
-
-
-@scenario(
-    t'A `Template` {pg["given annotation"]} may only hold a bare parametrize column',
-    tags=['parametrization', 'validation'],
-)
-@pytest.mark.parametrize(
-    ('placeholder', 'error'),
-    [
-        (
-            '{room}',
-            (
-                "'{room}' in the given annotation on parameter 'room' does not match "
-                "any parametrize column (have: ['x']). A given annotation reads only "
-                'parametrize columns, not fixture values. To show a fixture value, '
-                'narrate it in a t-string in the test body.'
-            ),
-        ),
-        (
-            '{room.number}',
-            "only supports bare identifiers as placeholders; got 'room.number'",
-        ),
-    ],
-    ids=['plain-fixture', 'attribute'],
-)
-def test_a_template_given_annotation_needs_a_bare_parametrize_column(
-    pytester, placeholder, error
-):
-    with given(
-        t'a {pg["parametrized scenario"]} over `x`, with a {pg["plain fixture"]} '
-        t'`room` whose `Template` {pg["given annotation"]} holds {placeholder}'
-    ):
-        suite = _ANNOTATED_TEMPLATE_SUITE.replace('PLACEHOLDER', placeholder)
+            @scenario("Booking a room")
+            @pytest.mark.parametrize("nights", [1, 2])
+            def test_book(
+                nights,
+                room: Annotated[
+                    dict,
+                    given(lambda room, nights:
+                        t'{g["room"]} {room["number"]} is free for {nights} nights'),
+                ],
+            ):
+                with then("it is booked"):
+                    assert room
+            """
         pytester.makepyfile(suite)
         attach('suite', textwrap.dedent(suite).strip())
-    with when('the suite runs'):
-        result = pytester.runpytest()
-    with then(t'the scenario errors, saying {error}'):
-        result.assert_outcomes(errors=2)
-        assert error in result.stdout.str()
+        json_path = tmp_path / 'report.json'
+    with when('the suite runs with a JSON --given-report'):
+        result = pytester.runpytest(f'--given-report={json_path}')
+        result.assert_outcomes(passed=2)
+    with then(
+        t'the given {pg["step"]} reads the fixture value and points `nights` at its '
+        t'column'
+    ):
+        s = json.loads(json_path.read_text(encoding='utf-8'))['scenarios'][0]
+        narration = s['steps'][0]['narration']
+        assert narration['text'] == 'room 101 is free for {nights} nights'
+    with then(t'it holds the {pg["term ref"]}'):
+        assert narration['parts'][0]['term_id'] == 'room'
 
 
-def test_a_template_given_annotation_on_a_plain_fixture_may_hold_a_column(pytester):
-    pytester.makepyfile(_ANNOTATED_TEMPLATE_SUITE.replace('PLACEHOLDER', '{x}'))
-    result = pytester.runpytest()
+@scenario(
+    'A lambda takes the parameters its text needs, by name',
+    tags=['spec/lambda-text'],
+)
+def test_a_lambda_takes_the_parameters_its_text_needs_by_name(pytester, tmp_path):
+    with given('a helper whose lambda leaves out one parameter and swaps the others'):
+        helper = """
+            @when(lambda nights, guest: t'{guest} books {nights} nights')
+            def book(guest, room, nights):
+                return f'{guest}, {room}, {nights}'
+            """
+        attach('helper', textwrap.dedent(helper).strip())
+    with given(
+        t'a test that calls it, whose {pg["given annotation"]} takes one of two '
+        t'parametrized values'
+    ):
+        test = """
+            @scenario('Booking a room')
+            @pytest.mark.parametrize(('room', 'floor'), [('suite', 3)])
+            def test_book(
+                room,
+                floor: Annotated[int, given(lambda floor: t'a room on floor {floor}')],
+            ):
+                booking = book('Ada', room, 2)
+                with then('it is booked'):
+                    assert booking == 'Ada, suite, 2'
+            """
+        attach('test', textwrap.dedent(test).strip())
+    with when('the suite runs with a JSON `--given-report`'):
+        imports = 'from typing import Annotated\nfrom pytest_given import when\n'
+        result, s = _run_one_scenario(
+            pytester, tmp_path, test, fixtures=imports + textwrap.dedent(helper)
+        )
+        result.assert_outcomes(passed=1)
+    with then(t'the {pg["step"]} of the helper reads "Ada books 2 nights"'):
+        given_step, when_step, _ = s['steps']
+        assert when_step['narration']['text'] == 'Ada books 2 nights'
+    with then(t'the {pg["given annotation"]} points at the column it names'):
+        assert given_step['narration']['text'] == 'a room on floor {floor}'
+
+
+_ANNOTATED_SUITE = """
+from typing import Annotated
+import pytest
+from pytest_given import scenario, given, then
+
+@pytest.fixture
+def room(request):
+    OUTCOME
+    return {"number": 101}
+
+@scenario('Booking a room')
+def test_it(room: Annotated[dict, given(LAMBDA)], nights=3):
+    with then('it is booked'):
+        pass
+"""
+
+
+def _run_annotated(pytester, lambda_text, outcome='pass'):
+    pytester.makepyfile(
+        _ANNOTATED_SUITE.replace('LAMBDA', lambda_text).replace('OUTCOME', outcome)
+    )
+    return pytester.runpytest('--given-report=r.json')
+
+
+def _first_step_text(scenario_json):
+    return scenario_json['steps'][0]['narration']['text']
+
+
+def test_a_lambda_given_annotation_works_without_parametrize(pytester):
+    result = _run_annotated(pytester, 'lambda room: t\'room {room["number"]}\'')
     result.assert_outcomes(passed=1)
+    data = json.loads((pytester.path / 'r.json').read_text(encoding='utf-8'))
+    assert _first_step_text(data['scenarios'][0]) == 'room 101'
+
+
+def test_a_lambda_given_annotation_naming_no_argument_is_refused(pytester):
+    result = _run_annotated(pytester, "lambda rom: t'room {rom}'")
+    result.assert_outcomes(errors=2)
+    result.stdout.fnmatch_lines(
+        ["*parameter 'room' takes 'rom'*of test_it*[[]'nights', 'room']*"]
+    )
+
+
+def test_a_lambda_given_annotation_that_raises_is_an_error(pytester):
+    result = _run_annotated(pytester, "lambda room: t'room {room.number}'")
+    assert result.ret == pytest.ExitCode.TESTS_FAILED
+    result.stdout.fnmatch_lines(["*AttributeError: *'number'*"])
+
+
+@pytest.mark.parametrize(
+    ('outcome', 'status'),
+    [('raise ValueError("no room")', 'error'), ('pytest.skip("no room")', 'skipped')],
+)
+def test_a_lambda_given_annotation_is_left_out_when_setup_did_not_pass(
+    pytester, outcome, status
+):
+    """The fixture value it reads does not exist, and the setup's own outcome is
+    the one to show."""
+    result = _run_annotated(pytester, "lambda room: t'room {room}'", outcome)
+    assert 'KeyError' not in result.stdout.str()
+    data = json.loads((pytester.path / 'r.json').read_text(encoding='utf-8'))
+    assert data['scenarios'][0]['status'] == status
+    assert data['scenarios'][0]['steps'] == []
+
+
+def test_a_lambda_given_annotation_reads_a_parameter_with_a_default(pytester):
+    _run_annotated(
+        pytester, 'lambda room, nights: t\'room {room["number"]} for {nights}\''
+    )
+    data = json.loads((pytester.path / 'r.json').read_text(encoding='utf-8'))
+    assert _first_step_text(data['scenarios'][0]) == 'room 101 for 3'
+
+
+@pytest.mark.parametrize(
+    ('decorator', 'receiver', 'text'),
+    [
+        ('', 'self', 'in TestStay'),
+        ('@classmethod', 'cls', 'in type'),
+    ],
+)
+def test_a_lambda_given_annotation_reads_what_a_method_is_bound_to(
+    pytester, tmp_path, decorator, receiver, text
+):
+    result, s = _run_one_scenario(
+        pytester,
+        tmp_path,
+        f"""
+        from typing import Annotated
+
+        class TestStay:
+            {decorator}
+            @scenario('A stay')
+            def test_it(
+                {receiver},
+                tmp_path: Annotated[
+                    object,
+                    given(lambda {receiver}: t'in {{type({receiver}).__name__}}'),
+                ],
+            ):
+                with then('it is over'):
+                    pass
+        """,
+    )
+    result.assert_outcomes(passed=1)
+    assert _first_step_text(s) == text
+
+
+def test_a_lambda_given_annotation_cannot_read_what_the_test_body_is_given(pytester):
+    """A patch passes its argument after setup, so there is no value to read."""
+    pytester.makepyfile(
+        """
+        import os
+        from typing import Annotated
+        from unittest import mock
+        from pytest_given import given, scenario, then
+
+        @scenario('Patched')
+        @mock.patch('os.getcwd')
+        def test_it(
+            getcwd,
+            tmp_path: Annotated[object, given(lambda getcwd: t'{getcwd}')],
+        ):
+            with then('it is patched'):
+                pass
+        """
+    )
+    result = pytester.runpytest()
+    result.assert_outcomes(errors=2)
+    result.stdout.fnmatch_lines(["*parameter 'tmp_path'*'getcwd'*no value*setup*"])
+
+
+_BESIDE_ANOTHER_TYPE = """
+from typing import TYPE_CHECKING, Annotated
+import types
+
+if TYPE_CHECKING:
+    from stubs import TypeOnly
+
+stubs = types.ModuleType('stubs')
+
+@scenario('Paying')
+def test_it(
+    tmp_path: Annotated[object, given(lambda tmp_path: t'{euro(5)}')],
+    request: TYPE,
+):
+    with then('it is paid'):
+        pass
+
+def euro(amount):
+    return f'{amount} euros'
+"""
+
+
+@pytest.mark.parametrize('written', ['TypeOnly', 'list[TypeOnly]', '"stubs.Missing"'])
+def test_a_lambda_given_annotation_sees_its_module_beside_a_type_that_is_missing(
+    pytester, tmp_path, written
+):
+    result, s = _run_one_scenario(
+        pytester, tmp_path, _BESIDE_ANOTHER_TYPE.replace('TYPE,', f'{written},')
+    )
+    result.assert_outcomes(passed=1)
+    assert _first_step_text(s) == '5 euros'
+
+
+@pytest.mark.parametrize(
+    'written', ['stubs.Missing', 'list[stubs.Missing]', 'int[str]']
+)
+def test_a_lambda_given_annotation_beside_a_type_that_raises_is_refused(
+    pytester, written
+):
+    """Python then evaluates every annotation without the module's names, so the
+    lambda would not find `euro`."""
+    pytester.makepyfile(
+        'from pytest_given import given, scenario, then\n'
+        + _BESIDE_ANOTHER_TYPE.replace('TYPE,', f'{written},')
+    )
+    result = pytester.runpytest()
+    result.assert_outcomes(errors=2)
+    result.stdout.fnmatch_lines(
+        ["*lambda on parameter 'tmp_path'*annotation of test_it raises*in quotes*"]
+    )
+
+
+def test_a_lambda_given_annotation_from_a_shared_alias_sees_its_own_module(
+    pytester, tmp_path
+):
+    pytester.makepyfile(
+        shared_types="""
+        from typing import Annotated
+        from pytest_given import given
+
+        def euro(amount):
+            return f'{amount} euros'
+
+        Path = Annotated[object, given(lambda tmp_path: t'{euro(5)}')]
+        """
+    )
+    result, s = _run_one_scenario(
+        pytester,
+        tmp_path,
+        """
+        from shared_types import Path
+
+        @scenario('Paying')
+        def test_it(tmp_path: Path):
+            with then('it is paid'):
+                pass
+        """,
+    )
+    result.assert_outcomes(passed=1)
+    assert _first_step_text(s) == '5 euros'
+
+
+@pytest.mark.parametrize('second', ['pytest.skip("no")', 'raise ValueError("no")'])
+@pytest.mark.parametrize('body', ['pass', 'assert n > 5'])
+@pytest.mark.parametrize('stopped', [1, 2])
+def test_a_case_whose_setup_stopped_early_does_not_cost_the_report(
+    pytester, tmp_path, second, body, stopped
+):
+    """Its given annotations could not all be read, so its steps are no longer
+    in step with the other cases'."""
+    _result, grouped = _run_one_scenario(
+        pytester,
+        tmp_path,
+        f"""
+        from typing import Annotated
+
+        @pytest.fixture
+        @given('an order')
+        def order(n):
+            if n == {stopped}:
+                {second}
+            return n * 10
+
+        @scenario('Paying')
+        @pytest.mark.parametrize('n', [1, 2])
+        def test_it(
+            tmp_path: Annotated[object, given(lambda order: t'a till for {{order}}')],
+            order: Annotated[int, given(lambda order: t'an order worth {{order}}')],
+            n: Annotated[int, given(lambda n: t'{{n}} coins')],
+        ):
+            with then('it is paid'):
+                {body}
+        """,
+    )
+    assert [step['phase'] for step in grouped['steps']] == [*['given'] * 3, 'then']
+    assert len(grouped['parameters']['cases']) == 2
 
 
 def test_param_without_annotated_stays_table_only(pytester, tmp_path):
@@ -4327,7 +4562,7 @@ def test_mixed_fixture_and_param_annotated_order(pytester, tmp_path):
         """
         from typing import Annotated
         import pytest
-        from pytest_given import scenario, given, when, Template
+        from pytest_given import scenario, given, when
 
         @pytest.fixture
         @given('a machine')
@@ -4338,7 +4573,7 @@ def test_mixed_fixture_and_param_annotated_order(pytester, tmp_path):
         @pytest.mark.parametrize('text', ['x'])
         def test_it(
             machine,
-            text: Annotated[str, given(Template('the name {text}'))],
+            text: Annotated[str, given(lambda text: t'the name {text}')],
         ):
             with when('run'):
                 pass
@@ -4956,9 +5191,9 @@ def test_group_parametrized_false_emits_one_scenario_per_case(pytester, tmp_path
     ):
         suite = """
             import pytest
-            from pytest_given import scenario, then, Template
+            from pytest_given import case, scenario, then
 
-            @scenario(Template('Brew {cup_size} ml'), group_parametrized=False)
+            @scenario(t'Brew {case.cup_size} ml', group_parametrized=False)
             @pytest.mark.parametrize('cup_size', [200, 300])
             def test_brew(cup_size):
                 with then('it brews'):
@@ -5258,21 +5493,19 @@ def test_a_non_boolean_row_that_skips_before_narrating_leaves_the_report_written
 
 
 @scenario(
-    t'A `Template` {pg["boolean phrase"]} over a value that is not a Boolean fails '
-    t'the run',
+    t'A {pg["boolean phrase"]} in a title, over a value that is not a Boolean, '
+    t'fails the run',
     tags=['spec/boolean-phrases', 'validation'],
 )
 def test_a_template_phrase_spec_on_a_non_boolean_value_fails_the_run(
     pytester, tmp_path
 ):
-    with given(
-        t'a `Template` {pg["scenario title"]} with phrases, over a passing `None`'
-    ):
+    with given(t'a {pg["scenario title"]} with phrases, over a passing `None`'):
         suite = """
             import pytest
-            from pytest_given import Template, given, scenario
+            from pytest_given import case, given, scenario
 
-            @scenario(Template('A step that {pinned:pins it|does not pin it}'))
+            @scenario(t'A step that {case.pinned:pins it|does not pin it}')
             @pytest.mark.parametrize('pinned', [True, None])
             def test_pin(pinned):
                 with given('a step'):
@@ -5285,7 +5518,7 @@ def test_a_template_phrase_spec_on_a_non_boolean_value_fails_the_run(
         result = pytester.runpytest(f'--given-report={md_path}')
     with then('the run names the slot, the test and the type of the value'):
         output = result.stdout.str()
-        assert '{pinned:pins it|does not pin it}' in output
+        assert '{case.pinned:pins it|does not pin it}' in output
         assert "::test_pin'" in output
         assert 'binds it to NoneType' in output
     with then(t'no {pg["report"]} is written'):

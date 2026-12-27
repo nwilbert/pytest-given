@@ -19,7 +19,6 @@ from ..model import (
     boolean_phrases,
     captured_placeholder,
     param_id,
-    placeholder_mismatch,
 )
 from .attachments import templatize_attachments
 from .checks import (
@@ -73,6 +72,7 @@ def _templatize_part(
     """One baseline part, against the same position in every comparable case. A
     value bound to a parametrize column is compared against its cells instead,
     since the column already holds every case's."""
+    assert not isinstance(part, CapturedPlaceholder), 'only a title holds slots'
     match part:
         case NarrationLiteral():
             return part
@@ -82,14 +82,6 @@ def _templatize_part(
             return _templatize_param_value(part, site, builder)
         case CapturedValue():
             return _templatize_value(part, site, builder)
-        case CapturedPlaceholder(name=name):
-            if name not in builder.group.param_names:
-                raise placeholder_mismatch(name, builder.group.param_names)
-            # A `Template` slot in a step body (an `Annotated[..., given(...)]`
-            # label). It records no per-case rendering, so it reconciles the
-            # way the scenario title's slots do rather than the way a
-            # `CapturedValue` does.
-            return _reconciled_slot(part, builder)
         case CapturedTermRef():
             # Rule 4 requires it to read identically across cases whether a
             # column binds it or not, so it is always compared.
@@ -201,14 +193,12 @@ def _title_part(part: CapturedPart, param_names: list[str]) -> CapturedPart:
 
 
 def _reconciled_slot(part: CapturedPart, builder: ColumnBuilder) -> CapturedPart:
-    """One `Template` slot re-pointed at a column that reads the way it does.
+    """One title slot re-pointed at a column that reads the way it does.
 
-    A `Template` slot records no per-case rendering to compare against, so this
+    A title slot records no per-case rendering to compare against, so this
     recomputes it from each case's raw parameter.
     """
-    # Every placeholder that survives `_title_part` names a known column: both
-    # callers reject a name absent from `param_names`, and a column exists for
-    # each of those.
+    # Every placeholder that survives `_title_part` names a known column.
     if not isinstance(part, CapturedPlaceholder):
         return part
     rendered = _slot_renderings(part, builder.group.case_params)

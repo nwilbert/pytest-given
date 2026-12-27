@@ -12,7 +12,7 @@ from typing import Annotated, Any, cast
 import pytest
 
 import pytest_given
-from pytest_given import Template, given, then, when
+from pytest_given import given, then, when
 from pytest_given import given as arrange
 from pytest_given.capture import FixtureRecording
 from pytest_given.capture.collector import (
@@ -471,7 +471,7 @@ def test_extract_skip_reason_returns_none_for_unrecognized_shapes() -> None:
 
 
 def test_extract_given_descriptor_from_parametrize_param() -> None:
-    def f(text: Annotated[str, given(Template('the name {text}'))]) -> None: ...
+    def f(text: Annotated[str, given(lambda text: t'the name {text}')]) -> None: ...
 
     descs = annotated_given_descriptors(f)
     assert set(descs) == {'text'}
@@ -523,11 +523,13 @@ def test_extract_rejects_multiple_descriptors_on_one_param() -> None:
 
 
 def test_extract_reraises_a_refusal_raised_inside_an_annotation() -> None:
-    # Annotations evaluate lazily, so the Template refuses its placeholder only
-    # when the descriptors are read, not when the test is defined.
-    def f(x: Annotated[int, given(Template('a {x.y} label'))]) -> None: ...
+    # Annotations evaluate lazily, so a wrong label is refused only when the
+    # descriptors are read, not when the test is defined.
+    def f(x: Annotated[int, given(3)]) -> None: ...  # type: ignore[arg-type]
 
-    with pytest.raises(PytestGivenError, match='bare identifiers'):
+    with pytest.raises(
+        PytestGivenError, match='a string or a t-string, or for a step a lambda'
+    ):
         annotated_given_descriptors(f)
 
 
@@ -559,7 +561,7 @@ def test_extract_refuses_a_step_it_cannot_evaluate_under_any_name() -> None:
     def missing_label(x: Annotated[int, arrange(LABELS['typo'])]) -> None: ...
 
     for func in (tstring, through_the_module):
-        with pytest.raises(PytestGivenError, match=r"parameter 'x'.*given\(Template"):
+        with pytest.raises(PytestGivenError, match=r"parameter 'x'.*lambda x: t"):
             annotated_given_descriptors(func)
     with pytest.raises(PytestGivenError, match=r"parameter 'x'.*'typo'"):
         annotated_given_descriptors(missing_label)

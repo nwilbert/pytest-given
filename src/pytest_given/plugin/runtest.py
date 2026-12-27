@@ -21,7 +21,7 @@ from .state import given_config, scenario_marker, session_collector, session_sta
 
 
 @pytest.hookimpl(hookwrapper=True, tryfirst=True)
-def pytest_runtest_setup(item: pytest.Item) -> Generator[None]:
+def pytest_runtest_setup(item: pytest.Item) -> Generator[None, object]:
     collector = session_collector(item.config)
     marker = scenario_marker(item)
     if marker is None:
@@ -58,17 +58,26 @@ def pytest_runtest_setup(item: pytest.Item) -> Generator[None]:
     # still needs the `given` steps its fixtures recorded before the failure.
     # An old-style `hookwrapper` resumes after a raising inner hook anyway; a
     # `wrapper=True` one would not without it.
+    passed = False
     try:
-        yield
+        outcome = yield
+        passed = getattr(outcome, 'excinfo', None) is None
     finally:
-        _finish_setup(item, node_id, collector, group=marker.group_parametrized)
+        _finish_setup(
+            item, node_id, collector, group=marker.group_parametrized, passed=passed
+        )
 
 
 def _finish_setup(
-    item: pytest.Item, node_id: NodeId, collector: Collector, *, group: bool
+    item: pytest.Item,
+    node_id: NodeId,
+    collector: Collector,
+    *,
+    group: bool,
+    passed: bool,
 ) -> None:
     _capture_param_spec(item, node_id, group=group)
-    graft_fixture_recordings(item, collector)
+    graft_fixture_recordings(item, collector, setup_passed=passed)
     # The clock starts past fixture setup, so a scenario's duration is its own.
     collector.begin_timing()
 

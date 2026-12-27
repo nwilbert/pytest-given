@@ -96,9 +96,10 @@ def emit_parametrized(idx: int, rng: random.Random, domain: tuple[str, ...]) -> 
     tags = render_tags(rng)
     params = [(rng.randint(1, 99), rng.choice([True, False])) for _ in range(cases)]
     params_repr = ', '.join(f'({a}, {b})' for a, b in params)
+    title = f'{verb.capitalize()} {{case.amount}} {noun}s (case #{idx})'
     body = [
         '@scenario(',
-        f"    Template('{verb.capitalize()} {{amount}} {noun}s (case #{idx})'){tags},",
+        f"    t'{title}'{tags},",
         ')',
         f"@pytest.mark.parametrize('amount,allowed', [{params_repr}])",
         f'def test_{verb}_{noun}_param_{idx}({noun}_record, amount, allowed):',
@@ -238,7 +239,7 @@ of plain, parametrized, nested, and session-backed shapes.
 
 import pytest
 
-from pytest_given import Template, attach, given, scenario, then, when
+from pytest_given import attach, case, given, scenario, then, when
 
 
 '''

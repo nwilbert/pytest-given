@@ -24,7 +24,6 @@ from ..model import (
     Pin,
     PytestGivenError,
     StepPath,
-    iter_narrations,
     location_suffix,
     phrase_value_mismatch,
     render_interpolation,
@@ -66,7 +65,8 @@ def check_same_template(group: Group) -> None:
     Runs first: the other rules index a case by the baseline's path without a
     `.get` and read the part there as the baseline's kind, both of which hold
     only because this ran. A non-passed case is held only to the steps it
-    shares with the baseline; see `_check_shared_steps`.
+    shares with the baseline; see `_check_shared_steps`. One that lacks given
+    steps is held to none, since its other steps then sit elsewhere.
     """
     baseline = group.baseline
     # `build_group` already walked and keyed every case. A `walk_steps` mapping
@@ -95,7 +95,9 @@ def check_same_template(group: Group) -> None:
             # baseline path exists in it — index, never `.get`.
             _check_narration(case, step, keys, case_steps[path].narration, group)
     for case in group.cases:
-        if case.status != 'passed' and case is not baseline:
+        if case.status == 'passed' or case is baseline:
+            continue
+        if case_key(case) not in group.lacking_givens:
             _check_shared_steps(case, baseline_steps, baseline_keys, group)
 
 
@@ -265,17 +267,13 @@ def _reformat(value: RawParamValue, part: CapturedValue) -> str | None:
 
 
 def check_phrase_values(group: Group) -> None:
-    """Rule 7: a `Template` slot with a phrase spec over anything but a bare
-    `bool`.
+    """Rule 7: a title slot with a phrase spec over anything but a bare `bool`.
 
-    A `Template` in a title or an `Annotated` label renders nothing while the
-    test runs, so its value and its spec first meet here. Passed cases only: a
-    row that did not pass keeps its plain value and costs nobody the report.
-
-    Rule 6 has pinned the comparable cases to the baseline's template, so the
-    baseline's slots are every case's.
+    A title renders nothing while the test runs, so its value and its spec
+    first meet here. Passed cases only: a row that did not pass keeps its plain
+    value and costs nobody the report.
     """
-    slots = _phrase_slots(group.baseline)
+    slots = _phrase_slots(group.anchor)
     for case in group.comparable:
         for slot in slots:
             _check_phrase_value(slot, case, group.case_params[case_key(case)])
@@ -285,7 +283,7 @@ def check_case_phrase_values(
     case: CapturedScenario, params: dict[str, RawParamValue]
 ) -> None:
     """Rule 7 for one case. The per-case path holds every case to it, since each
-    one's title and labels have to render."""
+    one's title has to render."""
     for slot in _phrase_slots(case):
         _check_phrase_value(slot, case, params)
 
@@ -293,8 +291,7 @@ def check_case_phrase_values(
 def _phrase_slots(case: CapturedScenario) -> list[CapturedPlaceholder]:
     return [
         part
-        for narration in iter_narrations(case)
-        for part in narration.parts
+        for part in case.narration.parts
         if isinstance(part, CapturedPlaceholder) and part.phrases is not None
     ]
 
@@ -308,8 +305,8 @@ def _check_phrase_value(
     if got is None:
         return
     raise PytestGivenError(
-        f'{{{part.name}{written_format(part.conversion, part.format_spec)}}} in '
-        f'{case.id!r} is a phrase spec, which words a Boolean, so '
+        f'{{case.{part.name}{written_format(part.conversion, part.format_spec)}}} '
+        f'in {case.id!r} is a phrase spec, which words a Boolean, so '
         f'it takes a bool and no conversion, but case {_case(case)} binds '
         f'it to {got}. Parametrize a Boolean, or drop the phrase spec and let the '
         f'column hold the value.{location_suffix(case.source)}'
@@ -430,6 +427,7 @@ def part_key(part: CapturedPart) -> PartKey:
     """A part reduced to its template: never `rendered`, which grouping
     promotes into a column, and never a term ref's `display`, which rule 4
     refuses with a better message."""
+    assert not isinstance(part, CapturedPlaceholder), 'only a title holds slots'
     match part:
         case NarrationLiteral(value=value):
             return PartKey('literal', value)
@@ -437,10 +435,6 @@ def part_key(part: CapturedPart) -> PartKey:
             expression=expression, conversion=conversion, format_spec=format_spec
         ):
             return PartKey('value', expression, (conversion, format_spec))
-        case CapturedPlaceholder(
-            name=name, conversion=conversion, format_spec=format_spec
-        ):
-            return PartKey('placeholder', name, (conversion, format_spec))
         case CapturedTermRef(expression=expression):
             return PartKey('term', expression or '')
 

@@ -1,32 +1,27 @@
 from collections.abc import Callable
 from pathlib import Path
 from string import templatelib
-from typing import Annotated, Any, cast
 
 import pytest
 
-from pytest_given import Glossary, given, scenario, then, when, when_then
+from pytest_given import Glossary, case, given, scenario, then, when, when_then
 from pytest_given.capture.file_glossary import TableGlossary
 from pytest_given.capture.template import (
-    Template,
+    DeferredText,
+    deferred_text,
     narration_from,
     parse_tstring,
-    resolve_template_parts,
+    title_narration,
 )
-from pytest_given.markdown import CodeSpan, PlainSpan
 from pytest_given.model import (
-    CapturedTermRef,
     CapturedValue,
     Narration,
     NarrationLiteral,
-    NarrationPlaceholder,
     NarrationTermRef,
     NarrationValue,
     PytestGivenError,
-    TermId,
     captured_placeholder,
     narration_text,
-    read_narration,
 )
 from tests.ubiquitous_language import pg
 
@@ -38,103 +33,161 @@ def test_narration_from_passes_through_narration() -> None:
     assert narration_from(narration) is narration
 
 
-def test_template_parses_literal_only() -> None:
-    t = Template('hello world')
-    assert t.template == 'hello world'
-    assert t.parts == (NarrationLiteral(value='hello world'),)
+def _deferred(function: Callable[..., templatelib.Template]) -> DeferredText:
+    deferred = deferred_text(function)
+    assert deferred is not None
+    return deferred
 
 
 @scenario(
-    'A `Template` parses a bare placeholder',
-    tags=['parametrization'],
+    t'A title can hold a parametrize argument and a {pg["term ref"]}',
+    tags=['parametrization', 'spec/lambda-text'],
 )
-def test_template_parses_single_placeholder() -> None:
-    with given('a deferred `Template` with one placeholder'):
-        source = 'Brew {cup_size} ml'
-    with when('the template is parsed'):
-        t = Template(source)
-    with then(t'it splits into literal and placeholder {pg["narration"]} parts'):
-        assert t.parts == (
-            NarrationLiteral(value='Brew '),
-            captured_placeholder(
-                name='cup_size', column_id='cup_size', format_spec='', conversion=None
-            ),
-            NarrationLiteral(value=' ml'),
+def test_a_title_holds_a_parametrize_argument_and_a_term_ref(
+    glossary: Glossary,
+) -> None:
+    with given(t'the {pg["term"]} Guest of a {pg["glossary"]}'):
+        guest = glossary['Guest']
+    with when(
+        t'a {pg["scenario"]} is titled with a t-string over `case.nights` that also '
+        t'names the {pg["term"]}'
+    ):
+        parts = scenario(t'{guest} stays {case.nights:02d} nights').title.parts
+    with then(t'the title starts with the {pg["term ref"]}'):
+        assert isinstance(parts[0], NarrationTermRef)
+        assert parts[0].display == 'Guest'
+    with then('it keeps a slot for `nights`, to be filled from the parametrize column'):
+        assert parts[2] == captured_placeholder(
+            name='nights', column_id='nights', format_spec='02d'
         )
 
 
-def test_template_parses_format_spec_and_conversion() -> None:
-    t = Template('n={n:03d} r={obj!r}')
-    assert t.parts == (
-        NarrationLiteral(value='n='),
-        captured_placeholder(
-            name='n', column_id='n', format_spec='03d', conversion=None
-        ),
-        NarrationLiteral(value=' r='),
-        captured_placeholder(
-            name='obj', column_id='obj', format_spec='', conversion='r'
-        ),
-    )
-
-
-def _rendered(template: Template, mapping: dict[str, object]) -> str:
-    """A Template rendered the way production renders one: its placeholders
-    resolved against a mapping, then the text read off the resulting parts."""
-    return narration_text(resolve_template_parts(template.parts, mapping))
-
-
-def test_template_get_identifiers() -> None:
-    t = Template('a {x} b {y} c {x}')
-    assert t.get_identifiers() == ['x', 'y', 'x']
-
-
 @scenario(
-    'A `Template` substitutes parametrize values',
-    tags=['parametrization'],
+    'A title takes a parametrize argument on its own, not in an expression',
+    tags=['parametrization', 'spec/lambda-text', 'validation'],
 )
-def test_template_substitute_basic() -> None:
-    with given('a `Template` referencing a parametrize column'):
-        template = Template('Brew {cup_size} ml')
-    with when('a parametrize value is substituted in'):
-        rendered = _rendered(template, {'cup_size': 200})
-    with then('the placeholder is filled with that value'):
-        assert rendered == 'Brew 200 ml'
+@pytest.mark.parametrize(
+    'written',
+    [
+        '{case.room.name}',
+        '{case.rooms[0]}',
+        '{case.nights + 1}',
+        '{2 * case.nights}',
+        '{case.nights > 1}',
+        '{str(case.nights)}',
+        '{LIMIT}',
+        '{case.nights or "no"}',
+        '{case.nights:{case.room}}',
+    ],
+    ids=[
+        'attribute',
+        'index',
+        'arithmetic',
+        'reflected',
+        'comparison',
+        'call',
+        'constant',
+        'condition',
+        'nested-spec',
+    ],
+)
+def test_a_title_takes_bare_parametrize_arguments_only(written: str) -> None:
+    with given(t'the title "up to {written}", as a t-string'):
+        names = {'case': case, 'scenario': scenario, 'LIMIT': 3}
+    with (
+        when_then(
+            t'a {pg["scenario"]} is titled with it',
+            'a PytestGivenError says to parametrize the value as its own argument',
+        ),
+        pytest.raises(PytestGivenError, match='as an argument of its own'),
+    ):
+        eval(f"scenario(t'up to {written}')", names)
 
 
-def test_template_substitute_with_format_spec() -> None:
-    assert _rendered(Template('n={n:03d}'), {'n': 7}) == 'n=007'
-
-
-def test_template_substitute_with_conversion() -> None:
-    assert _rendered(Template('r={obj!r}'), {'obj': 'hi'}) == "r='hi'"
-
-
-def test_template_substitute_missing_key_raises() -> None:
-    with pytest.raises(KeyError, match='cup_size'):
-        _rendered(Template('Brew {cup_size} ml'), {})
-
-
-def test_template_escape_braces_round_trip() -> None:
-    assert _rendered(Template('escaped {{name}} literal'), {}) == (
-        'escaped {name} literal'
+def test_a_lambda_binds_the_values_its_parameters_name() -> None:
+    narration = _deferred(lambda x, *, y: t'{x.upper()} and {y!r}').bound(
+        {'x': 'a', 'y': 'b', 'z': 'unused'}
     )
+    assert narration.text == "A and 'b'"
 
 
-def test_template_reads_a_span_across_escaped_braces() -> None:
-    narration = narration_from(Template('use `{{name}}` here'))
-    assert read_narration(narration) == [
-        PlainSpan('use '),
-        CodeSpan('{name}'),
-        PlainSpan(' here'),
-    ]
+def test_a_lambda_returning_no_tstring_is_refused() -> None:
+    """An f-string would have lost which parts are values."""
+    with pytest.raises(
+        PytestGivenError, match=r"returned 'a 3 ml cup'.*lambda size: t"
+    ):
+        _deferred(lambda size: f'a {size} ml cup').bound({'size': 3})  # type: ignore[arg-type,return-value]
 
 
-def test_template_unclosed_brace_refuses_with_a_given_error() -> None:
-    """A brace left open is an authoring mistake like any other `Template`
-    refuses at construction time, and those refusals are `PytestGivenError` —
-    not a stdlib ValueError escaping the format parser."""
-    with pytest.raises(PytestGivenError, match='cannot read'):
-        Template('a {cup_size')
+@pytest.mark.parametrize(
+    'function',
+    [lambda *sizes: t'{sizes}', lambda **sizes: t'{sizes}', lambda x, /: t'{x}'],
+)
+def test_a_lambda_takes_plain_parameters_only(
+    function: Callable[..., templatelib.Template],
+) -> None:
+    with pytest.raises(PytestGivenError, match='names no single value'):
+        deferred_text(function)
+
+
+def test_a_title_cannot_choose_by_a_parametrize_argument() -> None:
+    """Evaluated once, it would give every case the text one of them has."""
+    terms = {0: pg['step'], 1: pg['scenario']}
+    with pytest.raises(PytestGivenError, match=r'case\.n has no value'):
+        scenario(t'{terms[0 if case.n else 1]}')
+    with pytest.raises(PytestGivenError, match=r'case\.n has no value'):
+        scenario(t'{terms[0 if case.n == 1 else 1]}')
+    with pytest.raises(PytestGivenError, match=r'case\.n has no value'):
+        scenario(t'{terms.get(case.n, terms[0])}')  # type: ignore[call-overload]
+    with pytest.raises(PytestGivenError, match=r'case\.n has no value'):
+        scenario(t'{terms[0](f"{case.n}")}')
+
+
+def test_a_lambda_title_is_refused_naming_case() -> None:
+    with pytest.raises(PytestGivenError, match=r't"… \{case\.size\} …".*import case'):
+        scenario(lambda size: t'Brew {size} ml')  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize('phase', [given, when, then])
+def test_case_is_refused_as_the_text_of_a_step(
+    phase: Callable[..., object],
+) -> None:
+    with pytest.raises(
+        PytestGivenError, match=r'case\.size.*only.*title.*lambda size: t'
+    ):
+        phase(t'a {case.size} ml cup')
+    with pytest.raises(PytestGivenError, match=r'case\.size.*only.*title'):
+        _deferred(lambda: t'a {case.size} ml cup').bound({})
+
+
+def test_case_answers_no_question_about_itself() -> None:
+    """Python and pytest ask any module-level object for dunder names."""
+    assert not hasattr(case, '__wrapped__')
+    assert not hasattr(case.size, '__wrapped__')
+    assert repr(case.size) == 'case.size'
+
+
+def test_a_lambda_can_call_a_function_that_writes_the_text() -> None:
+    def cup(size: int) -> templatelib.Template:
+        return t'a {size} ml cup'
+
+    assert _deferred(lambda size: cup(size)).bound({'size': 3}).text == 'a 3 ml cup'
+
+
+def test_a_title_cannot_word_a_term_by_a_parametrize_argument(
+    glossary: Glossary,
+) -> None:
+    with pytest.raises(PytestGivenError, match=r'string, not case\.name'):
+        scenario(t'{glossary["Guest"](case.name)} books')  # type: ignore[arg-type]
+
+
+def test_a_decorator_without_its_call_is_refused_and_calls_nothing() -> None:
+    def test_x() -> None:
+        raise AssertionError('called')
+
+    for decorator in (scenario, given):
+        with pytest.raises(PytestGivenError, match='A decorator needs its text'):
+            decorator(test_x)  # type: ignore[arg-type]
 
 
 @scenario(
@@ -142,45 +195,17 @@ def test_template_unclosed_brace_refuses_with_a_given_error() -> None:
     t'read the same in every row',
     tags=['spec/boolean-phrases', 'validation'],
 )
-def test_template_refuses_identical_phrases_with_no_value_bound() -> None:
-    with given('a text with the same phrase on both sides of its format spec'):
-        text = 'it {flag:a|a}'
+def test_a_title_refuses_identical_phrases_with_no_value_bound() -> None:
+    with given('a title with the same phrase on both sides of its format spec'):
+        title = t'it {case.flag:a|a}'
     with (
         when_then(
-            'a `Template` is created from it, with no value bound',
+            t'a {pg["scenario"]} is titled with it, with no value bound',
             'a `PytestGivenError` quotes the spec',
         ),
         pytest.raises(PytestGivenError, match=r'a\|a'),
     ):
-        Template(text)
-
-
-def test_template_keeps_a_phrase_spec_on_its_placeholder() -> None:
-    part = Template('it {flag:a|b}').parts[1]
-    assert isinstance(part, NarrationPlaceholder)
-    assert (part.name, part.format_spec) == ('flag', 'a|b')
-
-
-@scenario(
-    'A `Template` accepts bare identifiers only',
-    tags=['parametrization', 'validation'],
-)
-@pytest.mark.parametrize(
-    'text',
-    ['count={obj.attr}', '{d[key]}', '{x + 1}'],
-    ids=['attribute', 'indexing', 'expression'],
-)
-def test_a_template_accepts_bare_identifiers_only(
-    text: Annotated[str, given(Template('the placeholder {text}'))],
-) -> None:
-    with (
-        when_then(
-            'a `Template` is built from it',
-            'a PytestGivenError says bare identifiers only',
-        ),
-        pytest.raises(PytestGivenError, match='only supports bare identifiers'),
-    ):
-        Template(text)
+        scenario(title)
 
 
 def test_parse_tstring_literal_only() -> None:
@@ -415,16 +440,6 @@ def test_tstring_with_file_term_instance_emits_term_ref_with_override_display(
     assert term_refs[0].display == 'Alice'
 
 
-def test_resolve_template_parts_rejects_a_part_template_cannot_produce() -> None:
-    # Template parses only literals and placeholders; anything else reaching
-    # here is a bug, and the asserts say so rather than dropping the part.
-    ref = CapturedTermRef(term_id=TermId('guest'), display='Guest', expression='g')
-    with pytest.raises(AssertionError):
-        resolve_template_parts([ref], {})
-    with pytest.raises(AssertionError):
-        resolve_template_parts([cast(Any, object())], {})
-
-
 @scenario(
     t'A span holding a value, a placeholder or a {pg["term ref"]} is refused',
     tags=['validation'],
@@ -432,23 +447,23 @@ def test_resolve_template_parts_rejects_a_part_template_cannot_produce() -> None
 def test_a_span_holding_a_value_is_refused(glossary: Glossary) -> None:
     with given(
         t'a code span around a t-string value, bold around a {pg["term ref"]} '
-        t'and italics around a `Template` placeholder'
+        t'and italics around a parametrize argument in a title'
     ):
         command = 'check'
         guest = glossary.actor('Guest')
         code_span = t'`pytest-given citations {command}` runs'
         bold = t'**{guest}** books'
-        italics = 'a *{size}* cup'
+        italics = t'a *{case.size}* cup'
     with when('the narration of each is built'):
         refusals = [
             _refusal(narration_from, code_span),
             _refusal(narration_from, bold),
-            _refusal(Template, italics),
+            _refusal(title_narration, italics),
         ]
     with then('each is refused, naming the part its span holds'):
         assert '{command} in a code span' in refusals[0]
         assert '{guest} in bold' in refusals[1]
-        assert '{size} in italics' in refusals[2]
+        assert '{case.size} in italics' in refusals[2]
     with then('each says the span would not render'):
         assert all('span would not render' in refusal for refusal in refusals)
 
@@ -469,12 +484,12 @@ def test_a_refusal_names_the_part_as_written() -> None:
     width = 'wide'
     with pytest.raises(PytestGivenError, match=r'\{width!r:>8\} in bold'):
         narration_from(t'**{width!r:>8}** cup')
-    with pytest.raises(PytestGivenError, match=r'\{size:>5\} in italics'):
-        Template('a *{size:>5}* cup')
+    with pytest.raises(PytestGivenError, match=r'\{case\.size:>5\} in italics'):
+        title_narration(t'a *{case.size:>5}* cup')
 
 
-@pytest.mark.parametrize('text', [3, None, lambda: 'a cup'])
+@pytest.mark.parametrize('text', [3, None, len])
 def test_a_text_that_is_no_text_is_refused(text):
     """The schema would refuse the finished report without naming the step."""
-    with pytest.raises(PytestGivenError, match='a string, a t-string or a Template'):
+    with pytest.raises(PytestGivenError, match='a string or a t-string, or for a step'):
         narration_from(text)

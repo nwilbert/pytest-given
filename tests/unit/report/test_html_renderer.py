@@ -7,9 +7,10 @@ from pathlib import Path
 
 import pytest
 
-from pytest_given import Template, attach, given, scenario, then, when
+from pytest_given import attach, given, scenario, then, when
+from pytest_given import case as argument
 from pytest_given.capture.definition_refs import resolve_definition_refs
-from pytest_given.capture.template import narration_from
+from pytest_given.capture.template import title_narration
 from pytest_given.grouping import ParamInfo, ParamSpec, group_parametrized
 from pytest_given.model import (
     REPORT_SCHEMA_VERSION,
@@ -2456,7 +2457,7 @@ def test_a_report_rebuilt_from_json_keeps_its_phrases() -> None:
 
 
 def test_the_search_box_finds_either_phrase_in_a_title() -> None:
-    title = narration_from(Template('it {pinned:pins it|does not pin it}'))
+    title = title_narration(t'it {argument.pinned:pins it|does not pin it}')
     report = report_(
         Scenario(id=NodeId('t.py::test_x'), narration=title, suite=['m']),
         report_url=None,

@@ -38,7 +38,7 @@ This glossary covers pytest-given's own bounded context. The terminology a *user
 |---|---|
 | Step fixture | A pytest fixture that narrates its setup as a `given` **Step**. A fixture cannot narrate `when` or `then`. |
 | Plain fixture | A pytest fixture without a pytest-given decorator. It produces no step in the report unless a **Given annotation** on the test's parameter narrates it. |
-| Given annotation | A `given(...)` in a test parameter's `Annotated[...]` type: `def test(room: Annotated[int, given('a room')])`. On a parametrize value or a **Plain fixture** it adds a childless `given` step; on a **Step fixture** it replaces the fixture's root label and its pins. Only `given` is allowed, and a `Template` in it may only hold a bare parametrize column. |
+| Given annotation | A `given(...)` in a test parameter's `Annotated[...]` type: `def test(room: Annotated[int, given('a room')])`. On a parametrize value or a **Plain fixture** it adds a childless `given` step; on a **Step fixture** it replaces the fixture's root label and its pins. Only `given` is allowed, and a value in its text comes through a lambda whose parameters name the test's own: `given(lambda room: t'room {room}')`. |
 | Fixture recording | The steps and attachments a **step fixture** narrates during setup. A generator fixture's teardown records nothing — it refuses steps and attachments. |
 | Graft | Attaching a **fixture recording** into the **active scenario**'s step tree at the moment its host test starts. |
 

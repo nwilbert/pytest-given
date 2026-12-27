@@ -4,7 +4,6 @@ import pytest
 
 from pytest_given import (
     Glossary,
-    Template,
     clause,
     given,
     scenario,
@@ -417,11 +416,12 @@ def _search_and_book_story():
 )
 def test_narration_matching_runs_only_where_nothing_pins(
     scenario_pins: Annotated[
-        list[int] | None, given(Template('a scenario with pins={scenario_pins}'))
+        list[int] | None,
+        given(lambda scenario_pins: t'a scenario with pins={scenario_pins}'),
     ],
     step_pins: Annotated[
         list[int] | None,
-        given(Template('a step matching sentence 1, with pins={step_pins}')),
+        given(lambda step_pins: t'a step matching sentence 1, with pins={step_pins}'),
     ],
     covered: list[int],
 ):

@@ -8,7 +8,7 @@ are unavoidable, and none is public API.
 
 import functools
 import inspect
-from collections.abc import Callable, Generator
+from collections.abc import Callable, Generator, Mapping
 from typing import cast
 
 import pytest
@@ -18,13 +18,14 @@ from ..capture import (
     FixtureRecording,
     StepDescriptor,
     annotated_given_descriptors,
+    signature_of,
     step_descriptor,
 )
+from ..grouping import ParamSpec
 from ..model import (
     CapturedStep,
-    NarrationPlaceholder,
+    NodeId,
     PytestGivenError,
-    placeholder_mismatch,
 )
 from .state import session_collector, session_state
 
@@ -44,10 +45,10 @@ def pytest_fixture_setup(
             'but only @given is allowed on fixtures (fixtures are setup). '
             'Use @given(...) on the fixture, or move the step into the test body.'
         )
-    if desc.is_deferred_template:
+    if desc.deferred is not None:
         raise PytestGivenError(
-            f'@given(Template(...)) on fixture {fixturedef.argname!r} is not '
-            'yet supported; use a plain string label, or move the step into a '
+            f'@given(lambda ...) on fixture {fixturedef.argname!r} is not '
+            'supported; use a plain string label, or move the step into a '
             'helper function.'
         )
     collector = session_collector(request.config)
@@ -120,48 +121,75 @@ def _ensure_teardown_wrapped(
     fixturedef.func = wrapped  # type: ignore[misc]
 
 
-def graft_fixture_recordings(item: pytest.Item, collector: Collector) -> None:
+def graft_fixture_recordings(
+    item: pytest.Item, collector: Collector, *, setup_passed: bool = True
+) -> None:
     func = getattr(item, 'function', None)
     with collector.reading_annotations():
-        descriptors = annotated_given_descriptors(func) if func is not None else {}
-    _check_template_annotations(item, descriptors)
+        written = annotated_given_descriptors(func) if func is not None else {}
+        descriptors = _bound_annotations(item, written, setup_passed=setup_passed)
     grafted = _graft_recorded_fixtures(item, collector, descriptors)
     _graft_given_annotations(item, collector, descriptors, grafted)
 
 
-def _check_template_annotations(
-    item: pytest.Item, descriptors: dict[str, StepDescriptor]
-) -> None:
-    """Refuse a `Template` given annotation whose placeholder names no
-    parametrize column.
+def _bound_annotations(
+    item: pytest.Item, written: dict[str, StepDescriptor], *, setup_passed: bool
+) -> dict[str, StepDescriptor]:
+    """The given annotations with each lambda read over the test's arguments.
 
-    Nothing downstream can fill such a slot: an unparametrized scenario never
-    reaches grouping, so the placeholder would reach the renderers unresolved.
+    A setup that failed or skipped may have left an argument out, or an
+    indirect parameter without its fixture's value, so a lambda that cannot be
+    read then leaves its annotation out: the setup's own outcome is what the
+    reader needs. Grouping has to know, since the case's steps no longer line up
+    with the other cases'.
     """
-    callspec = getattr(item, 'callspec', None)
-    param_names = list(callspec.params) if callspec is not None else []
-    for parameter, descriptor in descriptors.items():
-        for part in descriptor.narration.parts:
-            if not isinstance(part, NarrationPlaceholder):
-                continue
-            if callspec is None:
-                raise PytestGivenError(
-                    f'the given(Template(...)) annotation on parameter '
-                    f'{parameter!r} of {item.nodeid!r} needs '
-                    f'@pytest.mark.parametrize: its placeholders name '
-                    f'parametrize columns. Use a plain string instead.'
-                )
-            if part.name not in param_names:
-                raise placeholder_mismatch(
-                    part.name,
-                    param_names,
-                    where=f'in the given annotation on parameter {parameter!r}',
-                    fix=(
-                        'A given annotation reads only parametrize columns, not '
-                        'fixture values. To show a fixture value, narrate it in a '
-                        't-string in the test body.'
-                    ),
-                )
+    if not any(descriptor.deferred for descriptor in written.values()):
+        return written
+    node_id = NodeId(item.nodeid)
+    param_info = session_state(item.config).param_info
+    spec = param_info.get(node_id)
+    values = _argument_values(item, spec)
+    out: dict[str, StepDescriptor] = {}
+    for parameter, descriptor in written.items():
+        try:
+            _check_values_exist(parameter, descriptor, values)
+            out[parameter] = descriptor.bound(values)
+        except Exception:
+            if setup_passed:
+                raise
+            if spec is not None:
+                param_info[node_id] = spec._replace(lacks_givens=True)
+    return out
+
+
+def _argument_values(item: pytest.Item, spec: ParamSpec | None) -> dict[str, object]:
+    """The test's arguments by name, as far as its setup got: what a method is
+    bound to, the defaults, the fixture values, and the parametrize values as
+    the parameter table shows them."""
+    assert isinstance(item, pytest.Function)
+    parameters = signature_of(item.function).parameters
+    values: dict[str, object] = {}
+    if inspect.ismethod(item.obj):
+        values[next(iter(parameters))] = item.obj.__self__
+    for name, parameter in parameters.items():
+        if parameter.default is not parameter.empty:
+            values[name] = parameter.default
+    return {**values, **item.funcargs, **(spec.params if spec else {})}
+
+
+def _check_values_exist(
+    parameter: str, descriptor: StepDescriptor, values: Mapping[str, object]
+) -> None:
+    """Refuse a lambda over an argument that only the call of the test fills
+    in, as `mock.patch` does."""
+    names = descriptor.deferred.names if descriptor.deferred is not None else ()
+    for name in names:
+        if name not in values:
+            raise PytestGivenError(
+                f'the given annotation on parameter {parameter!r} takes '
+                f'{name!r}, which has no value once setup is done. Take a '
+                f'fixture or a parametrize value, or narrate it in the test body.'
+            )
 
 
 def _graft_recorded_fixtures(

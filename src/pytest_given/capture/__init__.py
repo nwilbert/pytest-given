@@ -28,6 +28,7 @@ from .steps import (
     StepDescriptor,
     attach,
     given,
+    signature_of,
     step_descriptor,
     then,
     when,
@@ -40,7 +41,7 @@ from .story import (
     story,
 )
 from .template import (
-    Template,
+    case,
     resolved_placeholder_part,
     try_term_ref,
 )
@@ -56,11 +57,11 @@ __all__ = [
     'ScenarioDecorator',
     'StepDescriptor',
     'TableGlossary',
-    'Template',
     'annotated_given_descriptors',
     'attach',
     'begin_capture_session',
     'capture_snapshot',
+    'case',
     'clause',
     'get_active_collector',
     'given',
@@ -76,6 +77,7 @@ __all__ = [
     'sentence',
     'session_glossary',
     'set_active_collector',
+    'signature_of',
     'step_descriptor',
     'story',
     'then',

@@ -22,7 +22,7 @@ Read the guide for the artifact you are about to change, not all of them:
 | A narration lint finding, or an entry for `given_lint_ignore` | `references/lint.md` |
 | Adding, renaming, or reorganizing glossary terms | `references/glossaries.md` |
 | Writing or extending `story(...)` definitions, or modeling questions (actors vs work objects, granularity) | `references/stories.md` |
-| Exact signatures, imports, step-text forms (t-string vs `Template`), parametrize behavior | `references/api.md` |
+| Exact signatures, imports, step-text forms (t-string vs lambda), parametrize behavior | `references/api.md` |
 
 `references/api.md` matches the installed package version, so prefer it to external docs for syntax questions. Setup tasks, like installing pytest-given or turning on report output or the narration lint in CI, are not covered here. For those, see the project documentation at <https://nwilbert.github.io/pytest-given/>.
 

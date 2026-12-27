@@ -30,24 +30,32 @@ def test_pricing(machine, euros, affordable):
 
 ## Scenario titles
 
-To put parameter values into the scenario title, use `pytest_given.Template`. Its placeholders are filled in from the parametrize arguments:
+To show a parametrize argument in the scenario title, write the title as a t-string and name the argument with `case`:
 
 ```python
-from pytest_given import Template, scenario
+from pytest_given import case, scenario
 
-@scenario(Template('Brew {cup_size} ml'))
+@scenario(t'Brew {case.cup_size} ml')
 @pytest.mark.parametrize('cup_size', [200, 300])
 def test_brew(cup_size):
     ...
 ```
 
-A title can't contain both a parameter value and a glossary term ref. A `Template` title has no term refs, and a t-string title (see [Step text](step-text.md)) can only contain glossary handles.
+All cases share one title, so the report shows the argument's name in it, `Brew {cup_size} ml`, and the values in the parameter table.
+
+The title is written before any case runs, so `case.cup_size` has a name but no value:
+
+- **A format is fine:** `{case.cup_size:.1f}`, `{case.cup_size!r}` and [Boolean phrases](step-text.md#boolean-phrases) such as `{case.paid:paid|unpaid}` apply once there are values.
+- **An expression isn't:** `{case.cup_size * 2}` or `{case.cup.name}` raises `PytestGivenError`. If the title needs another value, add a parametrize argument for it.
+- **Glossary handles work too:** `t'{g["Barista"]} brews {case.cup_size} ml'`.
+
+Without `case`, as in `t'Brew {cup_size} ml'`, Python raises a `NameError`, because `cup_size` doesn't exist outside the test. With `case`, a name that isn't a parametrize argument of the test raises `PytestGivenError` at collection.
 
 ## Declining the merge
 
 Grouping only works when all cases have the same steps, with different values. If the steps really differ from case to case, add `group_parametrized=False` to `@scenario`.
 
-Each case then becomes its own scenario, without a parameter table. Its title ends with the parametrize ID, like `Brew 200 ml [200]` for the example above. A `Template` title gets its placeholders filled in first; a plain-string title gets the ID added the same way. Every case gets the ID, even if its title already shows its values. The JSON report records the title without the ID, and the case's ID and node ID in its `case_identity`.
+Each case then becomes its own scenario, without a parameter table. Its title ends with the parametrize ID, like `Brew 200 ml [200]` for the example above. A title with `case` gets its values filled in first; a plain-string title gets the ID added the same way. Every case gets the ID, even if its title already shows its values. The JSON report records the title without the ID, and the case's ID and node ID in its `case_identity`.
 
 `group_parametrized=False` on a test that isn't parametrized raises an error at collection.
 
@@ -63,5 +71,5 @@ Some ways of writing a parametrized test would make the grouped scenario show th
 | 4 | A term ref that names a different term or reads differently between cases, including one that takes its text from a parametrize argument | Keep the term ref and the value apart: `given(t"{pg['Customer']} {name} places an order")` |
 | 5 | A step whose `attach` labels differ between cases | Keep the labels the same and let only the content differ; the parameter table gets a column for it |
 | 6 | Cases whose steps differ in any other way: different steps, different wording, a different t-string expression, or different pins. A case that didn't pass is compared only up to the step where it stopped or took a different path | Add `group_parametrized=False` to `@scenario` so each case becomes its own scenario. For pins that differ, pin the step to one sentence instead |
-| 7 | A `Template` in `@scenario(...)` or `Annotated[..., given(...)]` with [Boolean phrases](step-text.md#boolean-phrases), when a case that passed binds it to anything but a `bool`, or the placeholder has a conversion | Parametrize a Boolean, or drop the phrases and let the column hold the value |
+| 7 | A scenario title with [Boolean phrases](step-text.md#boolean-phrases), when a case that passed binds the argument to anything but a `bool`, or it has a conversion | Parametrize a Boolean, or drop the phrases and let the column hold the value |
 | 8 | A case with `id=pytest.HIDDEN_PARAM` and a case with `id=''` in the same parametrize. Both have the case ID `''`, which the parameter table names a row by | Give one of them an `id`, or add `group_parametrized=False` to `@scenario` |

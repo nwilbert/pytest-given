@@ -1,8 +1,10 @@
-"""Step text: the authoring forms, what they parse to, and the two rules
-that apply to a decorator-time t-string."""
+"""Step text: the authoring forms and what they parse to."""
 
-from collections.abc import Mapping, Sequence
-from string import Formatter, templatelib
+import inspect
+import types
+from collections.abc import Callable, Mapping, Sequence
+from string import templatelib
+from typing import NoReturn
 
 from ..model import (
     CapturedNarration,
@@ -22,13 +24,37 @@ from ..model import (
     written_format,
 )
 from .glossary import TermHandleBase
+from .story import argument_text
 
-_FORMATTER = Formatter()
+# What an author may write as a scenario title, and as step text. The callable
+# is a lambda.
+type TitleText = str | templatelib.Template
+type StepText = TitleText | Callable[..., templatelib.Template]
 
-# What an author may write as step or scenario text.
-type StepText = str | templatelib.Template | Template
-# What `@scenario` hands on once a decorator-time t-string has been rendered.
-type ResolvedTitle = str | Template | CapturedNarration
+
+def title_narration(text: TitleText) -> CapturedNarration:
+    """A scenario title, which is written once for every case: an argument of
+    `case` becomes a placeholder, and no other value may be in it."""
+    deferred = deferred_text(text)
+    if deferred is not None:
+        name = next(iter(deferred.names), 'name')
+        raise PytestGivenError(
+            f'a scenario title takes no lambda. Name a parametrize argument with '
+            f'case, as in t"… {{case.{name}}} …", after from pytest_given import '
+            f'case.'
+        )
+    if not isinstance(text, templatelib.Template):
+        return narration_from(text)
+    narration = _tstring_narration(text)
+    reject_baked_values(
+        narration,
+        '@scenario',
+        'module import',
+        'case.<name> for a parametrize argument (from pytest_given import case), '
+        'so parametrize any other value as an argument of its own; or a plain '
+        'string for a static title',
+    )
+    return narration
 
 
 def reject_baked_values(
@@ -49,9 +75,7 @@ def reject_baked_values(
             f'{{{part.expression}}} (rendered as {part.rendered!r}); '
             f't-strings on a decorator evaluate once at {when}, so the value '
             f'is baked in. Use a glossary handle '
-            f'(g.actor/g.work_object/g.activity) for a term reference; '
-            f"pytest_given.Template('...{{{part.expression}}}...') for a "
-            f'value bound per call; or {remedy}.'
+            f'(g.actor/g.work_object/g.activity) for a term reference; {remedy}.'
         )
 
 
@@ -76,7 +100,7 @@ def _as_written(part: InterpolatedPart) -> str:
         return '{' + (part.expression or part.display) + '}'
     assert isinstance(part, CapturedPlaceholder | CapturedValue), part
     name = (
-        part.name
+        f'case.{part.name}'
         if isinstance(part, CapturedPlaceholder)
         else part.expression or part.rendered
     )
@@ -84,79 +108,137 @@ def _as_written(part: InterpolatedPart) -> str:
 
 
 def narration_from(value: StepText | CapturedNarration) -> CapturedNarration:
-    """Build a Narration from a plain string, a Template, a t-string, or an
-    already-rendered Narration (which passes through unchanged — used for eager
-    glossary-t-string scenario titles)."""
+    """Build a Narration from a plain string, a t-string or an already-rendered
+    Narration, which passes through unchanged. A lambda is the caller's to read
+    first, through `deferred_text`."""
     if isinstance(value, Narration):
         return value
     if isinstance(value, templatelib.Template):
-        # Through `narration_of` like the `Template` branch below, rather than
-        # pairing text and parts by hand: one constructor, one place the
-        # text-renders-its-parts invariant is established.
-        parts = parse_tstring(value)
-        reject_spanned_parts(parts)
-        return narration_of(parts)
-    if isinstance(value, Template):
-        # Text derived from the parts, never the raw template string: a
-        # placeholder renders as its token, so `'{amount:.2f}'` would otherwise
-        # leave a `text` carrying a spec that nothing displays
-        # — and `text` is what the report's search box and a `jq` query read.
-        return narration_of(value.parts)
+        narration = _tstring_narration(value)
+        for part in narration.parts:
+            if isinstance(part, CapturedPlaceholder):
+                raise PytestGivenError(
+                    f'case.{part.name} works only in a scenario title. In a test '
+                    f'body, interpolate the value itself: {{{part.name}}}. On a '
+                    f'helper or in a given annotation, use a lambda: '
+                    f'lambda {part.name}: t"… {{{part.name}}} …".'
+                )
+        return narration
     if not isinstance(value, str):
+        hint = (
+            ' A decorator needs its text, as in @when("…"). To take the text from '
+            'a function, call it in a lambda: @when(lambda size: cup(size)).'
+            if callable(value)
+            else ''
+        )
         raise PytestGivenError(
-            f'a step text or scenario title is a string, a t-string or a '
-            f'Template; got {value!r}.'
+            f'a step text or scenario title is a string or a t-string, or for a '
+            f'step a lambda returning a t-string; got {argument_text(value)}.{hint}'
         )
     return Narration[CapturedPart](text=value)
 
 
-class Template:
-    """Deferred brace-style template. Same `{...}` syntax as f/t-strings.
+def _tstring_narration(tstring: templatelib.Template) -> CapturedNarration:
+    parts = parse_tstring(tstring)
+    reject_spanned_parts(parts)
+    return narration_of(parts)
 
-    Supports bare identifiers only — `{name}`, `{name:spec}`, `{name!conv}`.
-    Attribute access, indexing, arbitrary expressions, and a brace left open
-    raise PytestGivenError at construction time.
+
+class DeferredText:
+    """A lambda returning a t-string: narration whose values are not known
+    where it is written. Its parameters name them."""
+
+    def __init__(self, function: types.FunctionType) -> None:
+        self._function = function
+        parameters = inspect.signature(function).parameters.values()
+        for parameter in parameters:
+            if parameter.kind not in _NAMED_KINDS:
+                raise PytestGivenError(
+                    f'{parameter.name!r} names no single value in a lambda for '
+                    f'a text. Give the lambda plain parameters.'
+                )
+        self.names = tuple(parameter.name for parameter in parameters)
+
+    @property
+    def knows_its_module(self) -> bool:
+        """Whether the lambda finds the names of the module it is written in.
+        Python evaluates a function's annotations without them when one raises
+        anything but a `NameError`."""
+        return '__name__' in self._function.__globals__
+
+    def bound(self, values: Mapping[str, object]) -> CapturedNarration:
+        """The narration over the values its parameters name."""
+        text = self._function(**{name: values[name] for name in self.names})
+        if not isinstance(text, templatelib.Template):
+            raise PytestGivenError(
+                f'a lambda for a text returns a t-string, but this one returned '
+                f'{argument_text(text)}. Write lambda {", ".join(self.names)}: t"…".'
+            )
+        return narration_from(text)
+
+
+_NAMED_KINDS = frozenset(
+    {inspect.Parameter.POSITIONAL_OR_KEYWORD, inspect.Parameter.KEYWORD_ONLY}
+)
+
+
+class CaseArgument:
+    """A parametrize argument named in a scenario title, as `case.nights`. It
+    knows its name and no value, since one title is written for all cases.
+
+    It refuses what every object can do by default: a title that reads its text,
+    truth or equality would say the same wrong thing for every case. Arithmetic
+    and the like would fail anyway, but in words that don't say what to write.
     """
 
-    def __init__(self, template: str) -> None:
-        self.template = template
-        parts: list[CapturedPart] = []
-        # An escaped brace ends a literal of its own, so the text up to each
-        # placeholder is joined back: each literal is read for spans alone.
-        text = ''
-        try:
-            parsed = list(_FORMATTER.parse(template))
-        except ValueError as error:
-            raise PytestGivenError(
-                f'pytest_given.Template cannot read {template!r}: {error}. '
-                'Escape a literal brace as {{ or }}, and close every '
-                "placeholder's brace."
-            ) from error
-        for literal, name, spec, conversion in parsed:
-            text += literal
-            if name is None:
-                continue
-            if not name.isidentifier():
-                raise PytestGivenError(
-                    f'pytest_given.Template only supports bare identifiers '
-                    f'as placeholders; got {name!r}. For attribute access '
-                    f'or expressions, use a t-string in the test body '
-                    f'(where the value is in scope).'
-                )
-            if text:
-                parts.append(NarrationLiteral(value=text))
-                text = ''
-            # Refuses identical phrases here, before any value is bound.
-            parts.append(
-                captured_placeholder(name, param_id(name), spec or '', conversion)
-            )
-        if text:
-            parts.append(NarrationLiteral(value=text))
-        self.parts: tuple[CapturedPart, ...] = tuple(parts)
-        reject_spanned_parts(self.parts)
+    def __init__(self, name: str) -> None:
+        self._name = name
 
-    def get_identifiers(self) -> list[str]:
-        return [p.name for p in self.parts if isinstance(p, CapturedPlaceholder)]
+    def __repr__(self) -> str:
+        return f'case.{self._name}'
+
+    def __getattr__(self, name: str) -> NoReturn:
+        # Python and pytest look dunder names up on any object.
+        if name.startswith('__'):
+            raise AttributeError(name)
+        self._refuse()
+
+    def _refuse(self, *_args: object) -> NoReturn:
+        raise PytestGivenError(
+            f'{self!r} has no value: one title is written for all cases, before '
+            f'any of them runs. Interpolate it on its own, as in {{{self!r}}}, and '
+            f'parametrize any other value as an argument of its own. To word a '
+            f'Boolean, use a phrase spec: {{case.paid:paid|unpaid}}.'
+        )
+
+    __bool__ = __eq__ = __hash__ = __str__ = __format__ = _refuse
+    __add__ = __radd__ = __sub__ = __rsub__ = __mul__ = __rmul__ = _refuse
+    __truediv__ = __rtruediv__ = __floordiv__ = __mod__ = _refuse
+    __lt__ = __le__ = __gt__ = __ge__ = __getitem__ = __call__ = _refuse
+
+
+class _Case:
+    """The parametrize arguments of the test a title belongs to, by name."""
+
+    def __getattr__(self, name: str) -> CaseArgument:
+        # Python and pytest look dunder names up on any object.
+        if name.startswith('__'):
+            raise AttributeError(name)
+        return CaseArgument(name)
+
+
+case = _Case()
+
+
+def deferred_text(value: object) -> DeferredText | None:
+    """`value` as deferred text when it is a lambda, else None.
+
+    Not any function: `@when` without its call would pass the helper itself,
+    which is no text.
+    """
+    if isinstance(value, types.FunctionType) and value.__name__ == '<lambda>':
+        return DeferredText(value)
+    return None
 
 
 def parse_tstring(
@@ -165,7 +247,8 @@ def parse_tstring(
     """Convert a t-string Template into its structured parts.
 
     An interpolation of a glossary handle (or one of its instances) records a
-    `CapturedTermRef`; every other value records a `CapturedValue`.
+    `CapturedTermRef`, one of an argument of `case` a `CapturedPlaceholder`, and
+    every other value a `CapturedValue`.
     """
     parts: list[CapturedPart] = []
     for chunk in tstring:
@@ -183,6 +266,14 @@ def parse_tstring(
                 )
                 if term_ref is not None:
                     parts.append(term_ref)
+                    continue
+                if isinstance(value, CaseArgument):
+                    # Refuses identical phrases here, before any value is bound.
+                    parts.append(
+                        captured_placeholder(
+                            value._name, param_id(value._name), format_spec, conversion
+                        )
+                    )
                     continue
                 rendered = render_interpolation(value, conversion, format_spec)
                 parts.append(
@@ -225,28 +316,8 @@ def try_term_ref(
     return CapturedTermRef(term_id=value.id, display=display, expression=expression)
 
 
-def resolve_template_parts(
-    parts: Sequence[CapturedPart],
-    mapping: Mapping[str, object],
-) -> tuple[CapturedPart, ...]:
-    """Each `Template` part resolved against the value bound to its name."""
-    out: list[CapturedPart] = []
-    for part in parts:
-        match part:
-            case NarrationLiteral():
-                out.append(part)
-            case CapturedPlaceholder(name=name):
-                out.append(resolved_placeholder_part(part, mapping[name]))
-            case _:
-                raise AssertionError(
-                    f'pytest_given.Template yields only literals and '
-                    f'placeholders, not {part!r}'
-                )
-    return tuple(out)
-
-
 def resolved_placeholder_part(part: CapturedPlaceholder, value: object) -> CapturedPart:
-    """One `Template` slot resolved against the value bound to its name. A
+    """One title slot resolved against the value bound to its name. A
     glossary term instance becomes a real term ref, as a t-string interpolation
     of it does.
 

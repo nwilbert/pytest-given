@@ -8,10 +8,9 @@ You can write step text in several forms. Which form to use depends on where the
 |---|---|---|
 | Plain string (including f-strings) | `with given('a cup')` <br> `with given(f'a {cup_size} cup')` | Shown as written. Python fills in an f-string before pytest-given sees it, so its values aren't highlighted. |
 | T-string | `with given(t'a {cup_size} cup')` | pytest-given fills in the values when the step runs. A value gets a color when its expression matches a parametrize argument, and a neutral highlight otherwise. |
-| `Template` in `@scenario(...)` | `@scenario(Template('Brew {cup_size} ml'))` | Placeholders are filled in from the parametrize arguments when the report is built. A placeholder that matches no argument raises `PytestGivenError` at collection. |
-| T-string in `@scenario(...)` | `@scenario(t'A {g["guest"]} checks in')` | Glossary handles become term refs in the title. The t-string is evaluated when the module is imported, so it can only contain glossary handles; any other value raises `PytestGivenError`. |
-| `Template` on a helper-function decorator | `@when(Template('I insert {amount}'))` | Placeholders are filled in from the helper's arguments on each call. Each placeholder must be the name of one of the helper's parameters; `*args` and `**kwargs` don't count. Any other name raises `PytestGivenError` when the helper is decorated. |
-| `Annotated[..., given(...)]` on a test parameter | `def test(text: Annotated[str, given(Template('a {text} cup'))])` | Adds a `given` step for a fixture or parametrize value. A plain string is shown as written; a `Template` is filled in from the parametrize arguments. Only `given` is allowed, and t-strings are not. |
+| T-string in `@scenario(...)` | `@scenario(t'Brew {case.cup_size} ml')` <br> `@scenario(t'A {g["guest"]} checks in')` | `case.cup_size` shows a parametrize argument (see [Scenario titles](parametrized.md#scenario-titles)), and a glossary handle becomes a term ref. Any other value raises `PytestGivenError`. |
+| Lambda on a helper-function decorator | `@when(lambda amount: t'I insert {amount}')` | Called with the helper's arguments on each call. Each of its parameters must have the name of one of the helper's; `*args` and `**kwargs` don't count. Any other name raises `PytestGivenError` when the helper is decorated. |
+| Lambda in a given annotation | `def test(size: Annotated[int, given(lambda size: t'a {size} ml cup')])` | Called with the test's arguments, parametrized or from a fixture, before the test body runs. Each of its parameters must have the name of one of the test's. |
 
 ## Formatting
 
@@ -37,11 +36,65 @@ Spans are read as [CommonMark](https://spec.commonmark.org/0.31.2/#emphasis-and-
 
 Markdown is read only in the text you write, never in a value or a term ref: a value such as `'*'` is always just an asterisk. So a span can't hold a value or a term ref. `t'**{guest}** books'` or ``t'`run {command}`'`` raises `PytestGivenError`, since its markers would show as written. Keep the span within the text beside it, as in ``t'`run` {command}'``.
 
-## Template placeholders
+## Lambdas
 
-`pytest_given.Template` only accepts plain names: `{name}`, `{name:spec}`, `{name!conv}`. Attribute access (`{obj.attr}`), indexing (`{d[key]}`) and other expressions (`{x + 1}`) raise `PytestGivenError` when the `Template` is created.
+A t-string is evaluated right away, so its values must exist at that point. In a test body they do. The text on a helper's decorator or in a given annotation is written before any test runs. Wrap the t-string in a **lambda** there, so that pytest-given can call it later:
 
-Instead, parametrize by the attribute values directly, or move the step into the test body and use a t-string, which allows any expression.
+```python
+@when(lambda amount: t'I insert {amount}')
+def insert(machine, amount):
+    ...
+```
+
+The lambda's parameters must have the same names as the helper's or the test's parameters. List only the ones you need, in any order.
+
+- **On a helper**, pytest-given calls the lambda each time the helper is called, with the helper's arguments.
+- **In a given annotation**, it calls the lambda before the test body runs, with the test's arguments, fixtures included.
+
+The t-string can contain any expression, as in the test body: `lambda room: t'room {room.number}'`.
+
+You can also write the step inside the helper, where the values exist and no lambda is needed:
+
+```python
+def insert(machine, amount):
+    with when(t'I insert {amount}'):
+        ...
+```
+
+Adjacent t-strings join, so a long text can take several lines:
+
+```python
+@when(
+    lambda machine, amount: (
+        t'{amount} coins are inserted into the {machine} that stands '
+        t'in the lobby of the building'
+    )
+)
+def insert(machine, amount):
+    ...
+```
+
+To work something out first, write the text in a function and call it in the lambda:
+
+```python
+def insertion(machine, amount):
+    coins = 'coin' if amount == 1 else 'coins'
+    return t'{amount} {coins} go into the {machine}'
+
+@when(lambda machine, amount: insertion(machine, amount))
+def insert(machine, amount):
+    ...
+```
+
+These raise `PytestGivenError`:
+
+- a lambda in a test-body step, as in `with given(lambda size: ...)`: pass the t-string itself
+- a lambda on a fixture's `@given`
+- a lambda as a scenario title: use [`case`](parametrized.md#scenario-titles)
+- `case` anywhere but in a scenario title
+- a lambda that returns anything but a t-string, such as an f-string
+- a function in place of the lambda, as in `@when(insertion)`: call it in a lambda
+- a t-string with a value on a decorator or in a given annotation. A t-string of glossary handles alone works on every decorator, because the handles exist when the module is imported.
 
 ## Boolean phrases
 
@@ -57,17 +110,9 @@ def test_pin(pinned):
 
 The step shows `a step that {pins it / does not pin it}`, and the parameter table keeps `True` and `False`. Hovering a row in the HTML report puts that row's phrase into the sentence.
 
-This works in a t-string and in a `Template`. The two phrases should complete the same sentence and word what the column's name says.
+This works in every t-string, inside a lambda too. The two phrases should complete the same sentence and word what the column's name says.
 
 - **Phrases are literal.** Spaces around each phrase are removed. A phrase holds no Markdown and no term ref.
 - **An apostrophe needs double quotes.** `t'{pinned:doesn't pin it|pins it}'` is a Python syntax error, so write `t"{pinned:doesn't pin it|pins it}"`.
 - **Only a `bool` can take phrases**, and the two phrases must differ. Anything else, or a conversion such as `!r`, raises `PytestGivenError`.
 - **The shape is reserved.** A spec like `{when:%H|%M}` on a `datetime` reads as phrases and raises. Format the text into a local variable first (`clock = when.strftime('%H|%M')`) and use `{clock}`.
-
-## Template or t-string
-
-A t-string is evaluated right away, so its values must exist at that point. In a test body they do. On a decorator they don't: decorators run when the module is imported, before any test. That's what `Template` is for: it's filled in later, once the values are known.
-
-So using one in the other's place raises `PytestGivenError`. `with given(Template(...))` raises when the step starts, and a t-string on a fixture or helper decorator raises too.
-
-The one exception is a t-string in `@scenario(...)`. It can contain glossary handles, because they already exist when the module is imported.

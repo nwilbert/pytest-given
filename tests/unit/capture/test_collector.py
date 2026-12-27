@@ -3,7 +3,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from pytest_given import Template, given, scenario, then, when, when_then
+from pytest_given import case, given, scenario, then, when, when_then
 from pytest_given.capture import FixtureRecording
 from pytest_given.capture import collector as collector_mod
 from pytest_given.capture.collector import Collector
@@ -417,15 +417,15 @@ def test_push_step_with_plain_narration_has_empty_parts() -> None:
     assert scenario.steps[0].narration.parts == ()
 
 
-def test_start_scenario_with_template_stores_structured_narration() -> None:
+def test_start_scenario_with_a_parametrized_title_stores_structured_narration() -> None:
     collector = Collector()
-    tmpl = Template('Brew {cup_size} ml')
-    collector.start_scenario('id', tmpl, 'mod', [])
+    title = scenario(t'Brew {case.cup_size} ml').title
+    collector.start_scenario('id', title, 'mod', [])
     collector.push_step('given', _n('a step'))
     collector.pop_step()
-    scenario = collector.finish_scenario(status='passed')
-    assert scenario.narration.text == 'Brew {cup_size} ml'  # raw template string
-    assert scenario.narration.parts == tmpl.parts
+    finished = collector.finish_scenario(status='passed')
+    assert finished.narration.text == 'Brew {cup_size} ml'
+    assert finished.narration.parts == title.parts
 
 
 def test_start_scenario_with_plain_str_has_empty_parts() -> None:

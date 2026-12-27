@@ -2,7 +2,7 @@
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json",
   "metadata": {
     "project": "pytest-given",
-    "timestamp": "2026-12-26T12:43:14.823393+00:00",
+    "timestamp": "2026-12-27T18:23:19.086925+00:00",
     "tools": [
       {
         "role": "language",
@@ -20,7 +20,7 @@
         "version": "0.8.0"
       }
     ],
-    "commit_sha": "cbb9888f8112e42d2491e4303a95736928072632",
+    "commit_sha": "6bae9ad7859b66419053ff5fe12b38d06524333c",
     "title": "Coffee Shop Example",
     "report_url": "https://nwilbert.github.io/pytest-given/dev/examples/coffeeshop.html",
     "kind": "report",
@@ -310,7 +310,7 @@
         "pricing"
       ],
       "status": "xfailed",
-      "duration_ms": 55,
+      "duration_ms": 53,
       "steps": [
         {
           "phase": "given",
@@ -737,7 +737,7 @@
       "reason": null,
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 115
+        "line": 117
       },
       "story_ids": [],
       "pins": null
@@ -867,7 +867,7 @@
       "reason": null,
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 126
+        "line": 128
       },
       "story_ids": [],
       "pins": null
@@ -959,7 +959,7 @@
       "reason": null,
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 136
+        "line": 138
       },
       "story_ids": [],
       "pins": null
@@ -1062,7 +1062,7 @@
       "reason": null,
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 136
+        "line": 138
       },
       "story_ids": [],
       "pins": null
@@ -1243,7 +1243,7 @@
       "reason": null,
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 154
+        "line": 156
       },
       "story_ids": [],
       "pins": null
@@ -1307,11 +1307,7 @@
               "phase": "when",
               "narration": {
                 "text": "the balance is updated",
-                "parts": [
-                  {
-                    "value": "the balance is updated"
-                  }
-                ]
+                "parts": []
               },
               "children": [],
               "attachments": [],
@@ -1369,7 +1365,7 @@
       "reason": null,
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 201
+        "line": 203
       },
       "story_ids": [],
       "pins": null
@@ -1548,7 +1544,7 @@
       "reason": null,
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 217
+        "line": 219
       },
       "story_ids": [],
       "pins": null
@@ -1622,7 +1618,7 @@
       "reason": null,
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 254
+        "line": 256
       },
       "story_ids": [],
       "pins": null
@@ -1709,7 +1705,7 @@
       "reason": null,
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 271
+        "line": 273
       },
       "story_ids": [],
       "pins": null
@@ -1727,7 +1723,7 @@
       "slug": "coffeeshop/failing",
       "tags": [],
       "status": "failed",
-      "duration_ms": 37,
+      "duration_ms": 39,
       "steps": [
         {
           "phase": "given",
@@ -1842,7 +1838,7 @@
           },
           {
             "path": "examples/coffeeshop/test_coffeeshop.py",
-            "line": 290,
+            "line": 292,
             "func": "test_failing",
             "code": "    assert machine['coffees'] == 20",
             "is_internal": false
@@ -1855,7 +1851,7 @@
       "reason": null,
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 287
+        "line": 289
       },
       "story_ids": [],
       "pins": null
@@ -1873,7 +1869,7 @@
       "slug": "coffeeshop/setup_error",
       "tags": [],
       "status": "error",
-      "duration_ms": 57,
+      "duration_ms": 55,
       "steps": [
         {
           "phase": "given",
@@ -2058,14 +2054,14 @@
           },
           {
             "path": "src/pytest_given/capture/steps.py",
-            "line": 244,
+            "line": 278,
             "func": "wrapper",
             "code": "    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^",
             "is_internal": true
           },
           {
             "path": "examples/coffeeshop/test_coffeeshop.py",
-            "line": 296,
+            "line": 298,
             "func": "grinder",
             "code": "    raise ConnectionError('the grinder does not respond')",
             "is_internal": false
@@ -2078,7 +2074,7 @@
       "reason": null,
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 299
+        "line": 301
       },
       "story_ids": [],
       "pins": null
@@ -2103,7 +2099,7 @@
       "reason": "demonstrates skipped status",
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 307
+        "line": 309
       },
       "story_ids": [],
       "pins": null
@@ -2123,7 +2119,7 @@
         "loyalty"
       ],
       "status": "xfailed",
-      "duration_ms": 38,
+      "duration_ms": 36,
       "steps": [
         {
           "phase": "given",
@@ -2249,14 +2245,14 @@
           },
           {
             "path": "examples/coffeeshop/test_coffeeshop.py",
-            "line": 324,
+            "line": 326,
             "func": "test_loyalty_card_free_coffee",
             "code": "    price_paid = pay_with_loyalty_card(machine, card)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
             "is_internal": false
           },
           {
             "path": "examples/coffeeshop/test_coffeeshop.py",
-            "line": 315,
+            "line": 317,
             "func": "pay_with_loyalty_card",
             "code": "    raise NotImplementedError('the machine does not read loyalty cards yet')",
             "is_internal": false
@@ -2269,7 +2265,7 @@
       "reason": "loyalty cards not implemented yet",
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 318
+        "line": 320
       },
       "story_ids": [],
       "pins": null
@@ -2326,7 +2322,7 @@
       "reason": null,
       "source": {
         "relpath": "examples/coffeeshop/test_coffeeshop.py",
-        "line": 329
+        "line": 331
       },
       "story_ids": [],
       "pins": null

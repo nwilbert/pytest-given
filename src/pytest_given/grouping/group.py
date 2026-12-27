@@ -54,7 +54,7 @@ def _grouped_scenario(
     check_rebound_params(group)
     check_phrase_values(group)
     anchor, baseline = group.anchor, group.baseline
-    # The scenario title is scanned alongside the steps — a `Template` title's
+    # The scenario title is scanned alongside the steps — a title slot's
     # spec is a slot's spec, and often the only one in play.
     formats = param_cell_formats(
         [anchor.narration, *(s.narration for s in iter_steps(baseline.steps))],

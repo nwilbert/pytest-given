@@ -232,7 +232,7 @@ def param_cell_formats(
     it has to *be* what those slots showed: `t"at {when:%H:%M}"` narrates
     `14:30` while `str(when)` is `2026-08-19 14:30:00`, which no case ever
     narrated. Both slot kinds count — a step's `CapturedValue` and a
-    `Template`'s `CapturedPlaceholder`.
+    title's `CapturedPlaceholder`.
 
     Two slots formatting one parameter differently leave no single text a
     shared cell could hold; the column keeps its plain value and each

@@ -5,8 +5,8 @@ import json
 
 import pytest
 
-from pytest_given import Template
-from pytest_given.capture.template import narration_from
+from pytest_given import case as argument
+from pytest_given.capture.template import TitleText, title_narration
 from pytest_given.model import (
     CapturedPlaceholder,
     CapturedScenario,
@@ -98,18 +98,18 @@ def test_a_session_capture_keeps_the_raw_interpolation_fields() -> None:
 
 
 @pytest.mark.parametrize(
-    ('template', 'literal', 'phrases'),
+    ('title', 'literal', 'phrases'),
     [
-        ('{x!r}', True, None),
-        ('{x!a}', True, None),
-        ('{x!s}', False, None),
-        ('{x:>4}', False, None),
-        ('{x:iced|hot}', False, Phrases(true='iced', false='hot')),
+        (t'{argument.x!r}', True, None),
+        (t'{argument.x!a}', True, None),
+        (t'{argument.x!s}', False, None),
+        (t'{argument.x:>4}', False, None),
+        (t'{argument.x:iced|hot}', False, Phrases(true='iced', false='hot')),
     ],
 )
 def test_a_placeholder_says_whether_it_is_literal_and_its_phrases(
-    template: str, literal: bool, phrases: Phrases | None
+    title: TitleText, literal: bool, phrases: Phrases | None
 ) -> None:
-    [part] = narration_from(Template(template)).parts
+    [part] = title_narration(title).parts
     assert isinstance(part, CapturedPlaceholder)
     assert (part.literal, part.phrases) == (literal, phrases)

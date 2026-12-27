@@ -33,7 +33,7 @@ from ..model import (
 )
 from .images import Image, ImageStaging
 from .source import PACKAGE_ROOT
-from .template import Template, narration_from
+from .template import StepText, narration_from
 
 if TYPE_CHECKING:
     # `steps` imports this module, so the descriptor type can only travel
@@ -195,7 +195,7 @@ class Collector:
     def start_scenario(
         self,
         scenario_id: NodeId,
-        title: str | Template | CapturedNarration,
+        title: StepText | CapturedNarration,
         suite: list[str],
         tags: list[str],
         source: SourceLocation | None = None,
@@ -260,7 +260,7 @@ class Collector:
             return
         step = self.unopened_steps[0]
         raise PytestGivenError(
-            f"'{step.phase}: {step.narration.text}' was never opened, so it "
+            f"'{step.label}' was never opened, so it "
             f'would be missing from the report. A step needs a `with`: '
             f'with {step.phase}(...):'
         )

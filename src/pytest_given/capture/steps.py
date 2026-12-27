@@ -7,6 +7,7 @@ import functools
 import inspect
 import json
 import types
+from annotationlib import Format
 from collections.abc import Callable, Generator, Mapping
 from string import templatelib
 from typing import (
@@ -21,18 +22,17 @@ from ..model import (
     Pin,
     PytestGivenError,
     SourceLocation,
-    narration_of,
 )
 from .collector import get_active_collector, recording_collector
 from .images import IMAGE_SOURCES, read_image
 from .source import capture_caller_source, code_source
 from .story import Pins, pins_of
 from .template import (
+    DeferredText,
     StepText,
-    Template,
+    deferred_text,
     narration_from,
     reject_baked_values,
-    resolve_template_parts,
 )
 
 
@@ -133,19 +133,33 @@ class StepDescriptor:
     def __init__(
         self,
         phase: Phase,
-        text: StepText,
+        text: StepText | CapturedNarration,
         *,
         pins: tuple[Pin, ...] | None = None,
     ) -> None:
         self.phase = phase
-        self._source: StepText = text
-        self.narration: CapturedNarration = narration_from(text)
+        self._source = text
+        self.deferred = deferred_text(text)
+        self._narration = None if self.deferred is not None else narration_from(text)
         self.pins = pins
 
     @property
-    def is_deferred_template(self) -> bool:
-        """Whether the label was written as `pytest_given.Template(...)`."""
-        return isinstance(self._source, Template)
+    def narration(self) -> CapturedNarration:
+        assert self._narration is not None, 'a lambda has no narration until bound'
+        return self._narration
+
+    @property
+    def label(self) -> str:
+        """The step as a message names it."""
+        text = 'a lambda' if self._narration is None else self._narration.text
+        return f'{self.phase}: {text}'
+
+    def bound(self, values: Mapping[str, object]) -> StepDescriptor:
+        """This descriptor with a lambda's text read over `values`."""
+        if self.deferred is None:
+            return self
+        narration = self.deferred.bound(values)
+        return StepDescriptor(self.phase, narration, pins=self.pins)
 
     @property
     def is_tstring(self) -> bool:
@@ -160,17 +174,15 @@ class StepDescriptor:
         `when_then` enters its `then` half from `__exit__`, where the user's
         line has moved on, so it passes the pair's `with` line.
 
-        Every test-body entry lands here, so the deferred-`Template` refusal
-        sits here rather than in `__enter__`.
+        Every test-body entry lands here, so the refusal of a lambda sits here
+        rather than in `__enter__`.
         """
         self._settle()
-        if self.is_deferred_template:
+        if self.deferred is not None:
             raise PytestGivenError(
-                f'{self.phase}(Template(...)) is not supported in a test body; '
-                f'use a t-string for dynamic values, or a plain string for '
-                f'static labels. Template is for @scenario(...) and helper-'
-                f'function decorators, where deferred substitution is the only '
-                f'sensible option.'
+                f'{self.phase}(lambda ...) is not supported in a test body, '
+                f'where the values are already in scope: pass the t-string '
+                f'itself, {self.phase}(t"...").'
             )
         collector = recording_collector(self.phase, self.narration.text)
         if collector is None:
@@ -220,11 +232,15 @@ class StepDescriptor:
 
     def _validated(self, func: Callable[..., object]) -> inspect.Signature | None:
         """Reject the label forms `func` cannot carry, returning the signature
-        a `Template` label binds against (None for every other label)."""
+        a lambda label binds against (None for every other label)."""
         if self.is_tstring:
             self._check_tstring_decorator_safety()
-        if self.is_deferred_template:
-            return self._validate_template_against_signature(func)
+        if self.deferred is not None:
+            sig = signature_of(func)
+            check_deferred_names(
+                self.deferred, sig, f'@{self.phase}(lambda ...)', func.__name__
+            )
+            return sig
         return None
 
     def _wrapped[F: Callable[..., object]](
@@ -308,31 +324,10 @@ class StepDescriptor:
             self.narration,
             f'@{self.phase}',
             'module load',
-            'move the text into the test body (with given/when/then(t"...")) '
-            'where the value is in scope',
+            'a lambda for a value known later, with that value as its parameter '
+            '(lambda name: t"...{name}..."); or move the text into the test body '
+            '(with given/when/then(t"...")) where the value is in scope',
         )
-
-    def _validate_template_against_signature(
-        self, func: Callable[..., object]
-    ) -> inspect.Signature:
-        assert isinstance(self._source, Template)
-        sig = inspect.signature(func)
-        for name in self._source.get_identifiers():
-            param = sig.parameters.get(name)
-            if param is None or param.kind not in _TEMPLATE_PARAM_KINDS:
-                available = sorted(
-                    n
-                    for n, p in sig.parameters.items()
-                    if p.kind in _TEMPLATE_PARAM_KINDS
-                )
-                raise PytestGivenError(
-                    f'@{self.phase}(Template({self._source.template!r})) '
-                    f'references placeholder {{{name}}} which is not a '
-                    f'named parameter of {func.__name__}. '
-                    f'Available parameters: {available}. Rename the '
-                    f'placeholder, or add the parameter.'
-                )
-        return sig
 
     def _narration_for_call(
         self,
@@ -340,11 +335,10 @@ class StepDescriptor:
         args: tuple[object, ...],
         kwargs: Mapping[str, object],
     ) -> CapturedNarration:
-        assert isinstance(self._source, Template)
+        assert self.deferred is not None
         bound = sig.bind(*args, **kwargs)
         bound.apply_defaults()
-        parts = resolve_template_parts(self.narration.parts, bound.arguments)
-        return narration_of(parts)
+        return self.deferred.bound(bound.arguments)
 
 
 class WhenThen:
@@ -399,7 +393,31 @@ class WhenThen:
             self._then.__exit__(None, None, None)
 
 
-_TEMPLATE_PARAM_KINDS = frozenset(
+def signature_of(func: Callable[..., object]) -> inspect.Signature:
+    """`func`'s signature, whatever its annotations name: a type imported under
+    `TYPE_CHECKING` cannot be evaluated, and no caller reads one."""
+    return inspect.signature(func, annotation_format=Format.FORWARDREF)
+
+
+def check_deferred_names(
+    deferred: DeferredText, sig: inspect.Signature, form: str, function: str
+) -> None:
+    """Refuse a lambda parameter that names no named parameter of `function`."""
+    available = sorted(
+        name
+        for name, parameter in sig.parameters.items()
+        if parameter.kind in _NAMED_PARAM_KINDS
+    )
+    for name in deferred.names:
+        if name not in available:
+            raise PytestGivenError(
+                f'{form} takes {name!r}, which is not a named parameter of '
+                f'{function}. Available parameters: {available}. Rename the '
+                f"lambda's parameter, or add it to {function}."
+            )
+
+
+_NAMED_PARAM_KINDS = frozenset(
     {
         inspect.Parameter.POSITIONAL_OR_KEYWORD,
         inspect.Parameter.KEYWORD_ONLY,

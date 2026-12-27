@@ -10,14 +10,11 @@ instead, where the traceback points at the decorator.
 
 import pytest
 
-from ..capture import (
-    Template,
-    registered_glossaries,
-)
+from ..capture import registered_glossaries
 from ..model import (
+    CapturedPlaceholder,
     NodeId,
     PytestGivenError,
-    placeholder_mismatch,
 )
 from .state import scenario_marker, session_state
 
@@ -45,8 +42,8 @@ def pytest_itemcollected(item: pytest.Item) -> None:
 
 @pytest.hookimpl(trylast=True)
 def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
-    """Validate Template-named scenarios eagerly at collection: a mistyped
-    `Template` placeholder would otherwise surface opaquely at session-finish
+    """Validate the columns a scenario title names at collection: a mistyped
+    one would otherwise surface opaquely at session-finish
     grouping, and `group_parametrized=False` on an unparametrized test never,
     since such a scenario does not reach grouping.
 
@@ -81,20 +78,24 @@ def _validate_scenario_marker(item: pytest.Item) -> None:
             f'nothing to opt out of; the test is not parametrized. Drop '
             f'the argument, or add @pytest.mark.parametrize.'
         )
-    if not isinstance(marker.title, Template):
+    placeholders = [
+        part.name
+        for part in marker.title.parts
+        if isinstance(part, CapturedPlaceholder)
+    ]
+    if not placeholders:
         return
     if callspec is None:
         raise PytestGivenError(
-            f'@scenario(Template(...)) on {item.nodeid!r} requires '
-            f'@pytest.mark.parametrize; the substitution source is '
-            f'callspec.params only. Use a plain string for static '
-            f'scenario titles, or add @pytest.mark.parametrize.'
+            f'the title of {item.nodeid!r} takes {placeholders[0]!r} from '
+            f'@pytest.mark.parametrize, but the test is not parametrized. '
+            f'Use a plain string or a t-string of glossary handles, or add '
+            f'@pytest.mark.parametrize.'
         )
     param_names = list(callspec.params.keys())
-    for placeholder in marker.title.get_identifiers():
+    for placeholder in placeholders:
         if placeholder not in param_names:
-            raise placeholder_mismatch(
-                placeholder,
-                param_names,
-                where=f'in @scenario(...) on {item.nodeid!r}',
+            raise PytestGivenError(
+                f"'{{case.{placeholder}}}' in the title of {item.nodeid!r} does not "
+                f'match any parametrize column (have: {sorted(param_names)}).'
             )

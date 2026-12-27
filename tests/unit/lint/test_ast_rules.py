@@ -1273,7 +1273,7 @@ def test_unused_interpolation_skips_template_helper_steps(tmp_path) -> None:
     src = _write(
         tmp_path,
         """\
-        @when(Template('I insert ${amount}'))
+        @when(lambda amount: t'I insert ${amount}')
         def insert(amount):
             return 1
         """,

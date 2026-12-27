@@ -5,7 +5,6 @@ import pytest
 
 from pytest_given import (
     PytestGivenError,
-    Template,
     given,
     scenario,
     then,
@@ -39,7 +38,7 @@ from tests.ubiquitous_language import adopt_pytest_given, pg
     ],
 )
 def test_term_ids_are_derived_as_url_safe_slugs(
-    text: Annotated[str, given(Template('the name {text!r}'))],
+    text: Annotated[str, given(lambda text: t'the name {text!r}')],
     slug,
 ):
     with when(t'it is slugified into a {pg["term"]} id'):
@@ -54,7 +53,7 @@ def test_term_ids_are_derived_as_url_safe_slugs(
 )
 @pytest.mark.parametrize('text', ['---', '   ', '', '###'])
 def test_a_term_name_that_leaves_no_slug_is_refused(
-    text: Annotated[str, given(Template('the name {text!r}'))],
+    text: Annotated[str, given(lambda text: t'the name {text!r}')],
 ):
     with (
         when_then(

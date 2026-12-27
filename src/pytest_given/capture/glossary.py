@@ -193,6 +193,11 @@ class TermHandle(TermHandleBase):
         or an inflection: an actor's `Alice` is its own identity, an activity's
         `books` is the same term in another form.
         """
+        if not isinstance(display, str):
+            raise PytestGivenError(
+                f'a term is called with the text it reads as, a string, '
+                f'not {display!r}.'
+            )
         return self._reading(display)
 
     @property
