@@ -146,8 +146,8 @@ book_a_group_trip = story(
         #    inference runs, and undefined until someone writes a definition.
         sentence(
             organizer('Carol'),
-            g('redeems'),
-            g('loyalty points'),
+            g.term('redeems'),
+            g.term('loyalty points'),
         ),
         # 8. Clauses that start at different actors: each guest checks in on
         #    their own, under one sentence number.

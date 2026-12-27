@@ -16,9 +16,9 @@ Create a `Glossary` and declare each term with a definition:
 from pytest_given import Glossary
 
 g = Glossary()
-guest = g('Guest', definition='Person booking accommodation.')
-room = g('Room', definition='A bookable hotel room.')
-book = g('book', definition='Reserve a **room** for a stay.')
+guest = g.term('Guest', definition='Person booking accommodation.')
+room = g.term('Room', definition='A bookable hotel room.')
+book = g.term('book', definition='Reserve a **room** for a stay.')
 ```
 
 A definition can use [bold, italic, code and line breaks](step-text.md#formatting). Bold marks a reference to another term: in the report, `**room**` shows the Room term's definition on hover and opens its entry in the Glossary tab when clicked. A bold word matches a term's name or its [S-form](#term-refs) in any case, so `**Rooms**` works too. Use italics for emphasis, because the lint flags a bold word that names no term ([`unresolved-definition-ref`](../configuration/narration-lint.md)).
@@ -63,7 +63,7 @@ with when(t'the {g["guest"]} {g["book"].s} a {g["room"]}'):
     ...
 ```
 
-A Markdown glossary is a **closed vocabulary**: you add new terms only in the file. Both `g['foo']` and `g('foo')` only look up a term, and raise an error if it doesn't exist.
+A Markdown glossary is a **closed vocabulary**: you add new terms only in the file. It offers no `g.term(...)`, and `g['foo']` raises an error if the file has no such term.
 
 ### Tables
 
@@ -134,7 +134,7 @@ The paragraph-glossary example reads its [`GLOSSARY.md`](https://github.com/nwil
 
 ## Kinds
 
-A term can have a kind, which sets its color in the report. The kinds come from [Domain Storytelling](domain-storytelling.md): **actor**, **work object**, and **activity**. To declare a kind, use `g.actor(...)`, `g.work_object(...)`, or `g.activity(...)` instead of `g(...)`:
+A term can have a kind, which sets its color in the report. The kinds come from [Domain Storytelling](domain-storytelling.md): **actor**, **work object**, and **activity**. To declare a kind, use `g.actor(...)`, `g.work_object(...)`, or `g.activity(...)` instead of `g.term(...)`:
 
 ```python
 guest = g.actor('Guest', definition='Person booking accommodation.')
@@ -154,7 +154,7 @@ A term without a `definition=` is **undefined**. The Glossary tab marks it with 
 
 A **glossary section** is a named group of terms. The Glossary tab of the [HTML report](../html-report.md#stories-and-glossary) groups terms by section and filters by them.
 
-In code, declare terms through `g.section(name)`. A section offers the glossary's `actor`, `work_object` and `activity` methods and can be called like it, as in `booking('Guest', …)`. Each term declared through it gets that section:
+In code, declare terms through `g.section(name)`. A section offers the glossary's `term`, `actor`, `work_object` and `activity` methods. Each term declared through it gets that section:
 
 ```python
 booking = g.section('Booking')

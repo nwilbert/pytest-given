@@ -66,3 +66,11 @@ new = "tests/unit/capture/test_glossary.py::test_s_form_adds_the_regular_ending"
 [[scenario]]
 old = "tests/unit/capture/test_glossary.py::test_s_form_and_lowercase_form_apply_to_a_called_form"
 new = "tests/unit/capture/test_glossary.py::test_s_form_applies_to_a_called_form"
+
+[[scenario]]
+old = "tests/unit/capture/test_glossary.py::test_call_declares_uncategorized_term"
+new = "tests/unit/capture/test_glossary.py::test_term_declares_uncategorized_term"
+
+[[scenario]]
+old = "tests/unit/capture/test_file_glossary.py::test_file_glossary_call_unknown_name_raises"
+new = "tests/unit/capture/test_file_glossary.py::test_a_markdown_glossary_declares_no_term_in_code"

@@ -2258,25 +2258,8 @@
 - **when** the «markdown glossary» parses it
 - **then** the «term» definition is None, i.e. «undefined»
 
-## ✓ Calling a «markdown glossary» looks up a known «term»
-`tests/unit/capture/test_file_glossary.py::test_file_glossary_call_known_name_returns_handle`
-
-- **given** a «markdown glossary» loaded from a Markdown file
-    - 📎 Glossary file:
-        ```
-        # Glossary
-
-        | Term | Meaning |
-        |------|---------|
-        | Guest  | A person booking. |
-        | Room   | A bookable room. |
-        | search | Look up options. |
-        ```
-- **when** a known «term» is looked up by call
-- **then** a «term» without a declared kind is returned
-
 ## ✓ A «markdown glossary» is a closed vocabulary
-`tests/unit/capture/test_file_glossary.py::test_file_glossary_call_unknown_name_raises` · validation
+`tests/unit/capture/test_file_glossary.py::test_a_markdown_glossary_declares_no_term_in_code` · validation
 
 - **given** a «markdown glossary» loaded from a Markdown file
     - 📎 Glossary file:
@@ -2289,9 +2272,10 @@
         | Room   | A bookable room. |
         | search | Look up options. |
         ```
-- **when** an unknown name is called
+- **when** a name the file lacks is looked up
 - **then** a PytestGivenError is raised
 - **then** no new «term» was created
+- **then** it offers no way to declare one
 
 ## ✓ A «markdown glossary» reads each «term»'s «glossary section» from the heading above it
 `tests/unit/capture/test_file_glossary.py::test_section_from_nearest_heading` · spec/glossary-sections
@@ -2442,11 +2426,11 @@
 - **when** an «actor» is registered
 - **then** the «term» records a «source link» to this file
 
-## ✓ Calling the «glossary» declares an «uncategorized» «term»
-`tests/unit/capture/test_glossary.py::test_call_declares_uncategorized_term`
+## ✓ `g.term` declares an «uncategorized» «term»
+`tests/unit/capture/test_glossary.py::test_term_declares_uncategorized_term`
 
 - **given** an empty glossary
-- **when** a «term» is declared by call, without a kind
+- **when** a «term» is declared without a kind
 - **then** the «term» is registered as «uncategorized»
 
 ## ✓ The «S-form» adds the regular English ending and stays the same «term» · 6 cases

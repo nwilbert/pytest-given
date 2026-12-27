@@ -312,44 +312,44 @@ def test_real_definition_is_kept():
     assert verb.term.definition == Definition.literal('Reserve a room.')
 
 
-# --- Task 3: g(name) declare-or-get and g[name] get-only ---
+# --- g.term(name) declare-or-get and g[name] get-only ---
 
 
 @scenario(
-    t'Calling the {pg["glossary"]} declares an {pg["uncategorized"]} {pg["term"]}',
+    t'`g.term` declares an {pg["uncategorized"]} {pg["term"]}',
     stories=adopt_pytest_given,
 )
-def test_call_declares_uncategorized_term():
+def test_term_declares_uncategorized_term():
     with given('an empty glossary'):
         g = Glossary()
     with when(
-        t'a {pg["term"]} is declared by call, without a kind',
+        t'a {pg["term"]} is declared without a kind',
         pins=adopt_pytest_given['build'],
     ):
-        handle = g('loyalty points')
+        handle = g.term('loyalty points')
     with then(t'the {pg["term"]} is registered as {pg["uncategorized"]}'):
         assert handle.term.kind is None
         assert handle.term.canonical == 'loyalty points'
 
 
-def test_call_is_idempotent():
+def test_term_is_idempotent():
     g = Glossary()
-    first = g('redeems')
-    second = g('redeems')
+    first = g.term('redeems')
+    second = g.term('redeems')
     assert first.term is second.term
 
 
-def test_call_accepts_definition():
+def test_term_accepts_definition():
     g = Glossary()
-    handle = g('redeems', 'Exchange points for a benefit.')
+    handle = g.term('redeems', 'Exchange points for a benefit.')
     assert handle.term.definition == Definition.literal(
         'Exchange points for a benefit.'
     )
 
 
-def test_call_returns_deferred_handle():
+def test_term_returns_deferred_handle():
     g = Glossary()
-    handle = g('loyalty points')
+    handle = g.term('loyalty points')
     assert isinstance(handle, TermHandle)
     assert handle.declared_kind is None
 
@@ -386,7 +386,7 @@ def test_a_lookup_equals_the_registration_of_the_same_term():
 )
 def test_s_form_adds_the_regular_ending(canonical, reading):
     with given(t'a {pg["term"]} named {canonical!r}'):
-        handle = Glossary()(canonical)
+        handle = Glossary().term(canonical)
     with when(t'its {pg["S-form"]} is taken'):
         result = handle.s
     with then(t'it reads {reading!r} and refers to the same {pg["term"]}'):
@@ -399,7 +399,7 @@ def test_s_form_adds_the_regular_ending(canonical, reading):
 )
 def test_s_form_applies_to_a_called_form():
     with given(t'a {pg["term"]} named "Room"'):
-        room = Glossary()('Room')
+        room = Glossary().term('Room')
     with when(t'the {pg["S-form"]} of it called as "suite" is taken'):
         suites = room('suite').s
     with then(t'it reads "suites" and refers to the same {pg["term"]}'):
@@ -413,7 +413,7 @@ def test_s_form_applies_to_a_called_form():
 def test_subscript_get_only_returns_handle():
     with given(t'a glossary with one declared {pg["term"]}'):
         g = Glossary()
-        g('redeems')
+        g.term('redeems')
     with when('the name is looked up by subscript'):
         handle = g['redeems']
     with then(t'the returned {pg["term"]} is the declared one'):
@@ -427,7 +427,7 @@ def test_subscript_get_only_returns_handle():
 def test_subscript_unknown_name_raises_with_hint():
     with given(t'a glossary with one declared {pg["term"]}'):
         g = Glossary()
-        g('redeems')
+        g.term('redeems')
     with (
         when_then(
             'a near-miss name is subscripted',
@@ -500,9 +500,9 @@ def test_section_names_case_sensitive():
     assert (upper.term.section, lower.term.section) == ('Booking', 'booking')
 
 
-def test_section_call_form_and_activity_register_with_section():
+def test_section_term_and_activity_register_with_section():
     section = Glossary().section('Booking')
-    assert section('redeems').term.section == 'Booking'
+    assert section.term('redeems').term.section == 'Booking'
     assert section.activity('book').term.section == 'Booking'
 
 

@@ -389,41 +389,27 @@ def test_blank_definition_cell_normalizes_to_none(tmp_path):
         assert fg.get(TermId('guest')).definition is None
 
 
-# --- Task 3: TableGlossary.__call__ (lookup-only, closed vocabulary) ---
-
-
-@scenario(
-    t'Calling a {pg["markdown glossary"]} looks up a known {pg["term"]}',
-)
-def test_file_glossary_call_known_name_returns_handle(glossary_file):
-    with given(t'a {pg["markdown glossary"]} loaded from a Markdown file'):
-        attach('Glossary file', GLOSSARY_MD)
-        glossary = TableGlossary(glossary_file)
-    with when(t'a known {pg["term"]} is looked up by call'):
-        handle = glossary('Guest')
-    with then(t'a {pg["term"]} without a declared kind is returned'):
-        assert handle.declared_kind is None
-        assert handle.term.canonical == 'Guest'
-
-
 @scenario(
     t'A {pg["markdown glossary"]} is a closed vocabulary',
     tags=['validation'],
 )
-def test_file_glossary_call_unknown_name_raises(glossary_file):
+def test_a_markdown_glossary_declares_no_term_in_code(glossary_file):
     with given(t'a {pg["markdown glossary"]} loaded from a Markdown file'):
         attach('Glossary file', GLOSSARY_MD)
         glossary = TableGlossary(glossary_file)
     with (
         when_then(
-            'an unknown name is called',
+            'a name the file lacks is looked up',
             'a PytestGivenError is raised',
         ),
         pytest.raises(PytestGivenError, match='no glossary term'),
     ):
-        glossary('Unknown Term')
+        glossary['Unknown Term']
     with then(t'no new {pg["term"]} was created'):
         assert len(glossary.terms) == 3
+    with then(t'it offers no way to declare one'):
+        assert not callable(glossary)
+        assert not hasattr(glossary, 'term')
 
 
 def _write(tmp_path, text):
@@ -629,4 +615,4 @@ def test_paragraph_glossary_terms_are_uncategorized_and_closed(tmp_path):
     glossary = ParagraphGlossary(_write(tmp_path, ORDERING))
     assert {term.kind for term in glossary.terms} == {None}
     with pytest.raises(PytestGivenError, match='no glossary term'):
-        glossary('Unknown')
+        glossary['Unknown']

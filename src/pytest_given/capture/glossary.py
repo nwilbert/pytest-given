@@ -74,10 +74,10 @@ class _TermDeclarations(ABC):
         """Register an activity — what an actor does."""
         return self._declare('activity', name, definition, avoid)
 
-    def __call__(
+    def term(
         self, name: str, definition: str | None = None, *, avoid: Sequence[str] = ()
     ) -> TermHandle:
-        """Register a term whose kind inference will settle later."""
+        """Register a term without a kind, which kind inference may settle later."""
         return self._declare(None, name, definition, avoid)
 
     @abstractmethod

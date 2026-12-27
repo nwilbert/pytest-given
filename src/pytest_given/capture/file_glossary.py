@@ -14,7 +14,6 @@ from ..model import (
 )
 from .glossary import (
     LookupGlossary,
-    TermHandle,
     normalize_definition,
     register_glossary,
     register_or_conflict,
@@ -105,11 +104,6 @@ class _MarkdownFileGlossary(LookupGlossary):
                 f"'actor', 'object'/'work object', 'activity'."
             )
         return mapped
-
-    def __call__(self, name: str) -> TermHandle:
-        # A Markdown glossary is a closed vocabulary: the call form looks up only,
-        # never creates. Unknown names raise (same as the subscript).
-        return self[name]
 
 
 class TableGlossary(_MarkdownFileGlossary):

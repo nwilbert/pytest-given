@@ -51,7 +51,7 @@ Hard rules (each raises `PytestGivenError`):
 
 ## Glossary
 
-- `Glossary()` offers `g.actor(name, definition=…, *, avoid=())`, `g.work_object(…)`, `g.activity(…)` and `g('foo')` (uncategorized). `avoid=` lists the term's avoided words. `g.section(name)` returns a `GlossarySection` with the same four declarations, each putting its term in that glossary section.
+- `Glossary()` offers `g.actor(name, definition=…, *, avoid=())`, `g.work_object(…)`, `g.activity(…)` and `g.term('foo')` (uncategorized). `avoid=` lists the term's avoided words. `g.section(name)` returns a `GlossarySection` with the same four declarations, each putting its term in that glossary section.
 - `TableGlossary(path, *, term_column=0, definition_column=1, kind_column=None, avoid_column=None)` loads the pipe tables of a Markdown file. `ParagraphGlossary(path)` loads its term paragraphs (`**Term**:`).
 - `g['guest']` looks a term up, case-insensitive, whatever its section, and reads as you spell it.
 

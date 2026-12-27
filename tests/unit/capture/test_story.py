@@ -754,7 +754,7 @@ def test_misplaced_instances_name_their_canonical_term(g, tmp_path):
     guest = g.actor('Guest')
     room = g.work_object('Room')
     search = g.activity('search')
-    deferred = g('loyalty points')
+    deferred = g.term('loyalty points')
     cases = [
         # Each puts one instance form in a slot its kind cannot fill.
         ((guest, guest('Alice'), room), r"'Guest' is declared an actor"),

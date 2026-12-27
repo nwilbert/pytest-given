@@ -62,7 +62,7 @@ def test_no_registered_glossary_resolves_to_none() -> None:
 @pytest.mark.usefixtures('isolated_story_registry')
 def test_the_session_glossary_has_its_kinds_inferred_and_its_refs_resolved() -> None:
     g = Glossary()
-    guest = g('Guest', 'Books a **Room**.')
+    guest = g.term('Guest', 'Books a **Room**.')
     room = g.work_object('Room')
     told = story('Booking', [sentence(guest, g.activity('book'), room)])
     resolved = session_glossary([told], {g: None})

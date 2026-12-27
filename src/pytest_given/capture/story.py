@@ -329,16 +329,17 @@ def _suggestion_for(role: Slot) -> str:
     if role == 'actor':
         return (
             'Position 0 is the actor node — pass an actor handle '
-            '(g.actor("…") / g("…")) or a bare string, not a work object or activity.'
+            '(g.actor("…") / g.term("…")) or a bare string, not a work object or '
+            'activity.'
         )
     if role == 'verb':
         return (
-            'An edge takes an activity handle (g.activity("…") / g("…")) or a bare '
-            'connective string, not an actor or work object.'
+            'An edge takes an activity handle (g.activity("…") / g.term("…")) or a '
+            'bare connective string, not an actor or work object.'
         )
     return (
         'A node takes an actor or work-object handle (g.work_object("…") / '
-        'g("…")) or a bare string, not an activity.'
+        'g.term("…")) or a bare string, not an activity.'
     )
 
 
