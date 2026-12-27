@@ -38,13 +38,39 @@
     </fieldset>
   {%- endmacro -%}
 
+  {#- A chip as the report's, its change in its glyph alone. -#}
+  {%- macro form_chip(form) -%}
+    <span class="use-chip use-chip--static"{% if form.change %} data-change="{{ form.change }}" title="{{ form.change | capitalize }} form"{% endif %}>{{ change_lead(form.change) }}{{ change_text(form.text, form.change) }}</span>
+  {%- endmacro -%}
+
+  {#- Plain text as the report's, an entry only this side has marked as a
+      definition's changed words are. -#}
+  {%- macro avoid_line(entries) -%}
+    {%- if entries -%}
+    <div class="refs-line">
+      <span class="refs-label">Avoid:</span>
+      <span class="refs-avoid">
+    {%- for entry in entries -%}
+    {%- if entry.change -%}
+    {%- set mark = 'del' if entry.change == 'removed' else 'ins' -%}
+    <{{ mark }} class="delta-words" title="{{ entry.change | capitalize }} avoided word">{{ entry.text | inline_md }}</{{ mark }}>
+    {%- else -%}
+    {{ entry.text | inline_md }}
+    {%- endif -%}
+    {{ ', ' if not loop.last }}
+    {%- endfor -%}
+      </span>
+    </div>
+    {%- endif -%}
+  {%- endmacro -%}
+
   {#- A listed term's card, a row as the report's Glossary entry is: its
       name (a renamed term's old one under it), a changed term's two
       definitions side by side or an added or removed one's own, and its
-      change; its bar its change too. Opening it shows each side's other
-      forms and scenario count, in that side's column, then links the listed
-      scenarios that refer to it, each into the Scenarios tab
-      (`data-goto-scenario`). -#}
+      change; its bar its change too. Opening it shows each side's avoided
+      words, unless they changed and so show already, and other forms in
+      that side's column, then the scenarios that refer to it, the listed
+      ones linked into the Scenarios tab (`data-goto-scenario`). -#}
   {%- macro term_card(card) -%}
         {%- set term = card.shown %}
         {%- set key = card.key %}
@@ -64,31 +90,23 @@
                 {%- for side in card.sides %}
                 {%- set version = card.term(side) %}
                 {%- set words = card.definition(side) %}
+                {%- set avoid = card.avoid(side) %}
                 {%- set forms = card.other_forms(side) %}
-                {%- set count = card.scenario_count(side) %}
                 <div class="delta-term-side" data-side="{{ side }}">
                   <div class="entry-def">
                     {%- if words %}{{ words | definition_diff }}{% else %}{{ version.definition_text | inline_md }}{% endif -%}
                     {%- if version.definition is none %}<span class="entry-def-badge">Undefined</span>{% endif -%}
                   </div>
-                  {%- if forms or count %}
+                  {%- if card.avoid_changed %}{{ avoid_line(avoid) }}{% set avoid = [] %}{% endif %}
+                  {%- if avoid or forms %}
                   <div class="delta-term-more" data-term-id="{{ key }}" :class="{ expanded: expandedTerms[$el.dataset.termId] }">
                     <div class="delta-term-more-inner">
+                      {{- avoid_line(avoid) }}
                       {%- if forms %}
-                      <div class="delta-term-forms">
-                        {%- for form in forms %}
-                        {%- if form.change == 'removed' %}
-                        <del class="use-chip use-chip--static delta-form" data-change="removed" title="Removed form">{{ form.text }}</del>
-                        {%- elif form.change == 'added' %}
-                        <span class="use-chip use-chip--static delta-form" data-change="added" title="Added form">{{ change_glyph['added'] }}{{ form.text }}</span>
-                        {%- else %}
-                        <span class="use-chip use-chip--static">{{ form.text }}</span>
-                        {%- endif %}
-                        {%- endfor %}
+                      <div class="refs-line">
+                        <span class="refs-label">Other forms:</span>
+                        {%- for form in forms %}{{ form_chip(form) }}{% endfor %}
                       </div>
-                      {%- endif %}
-                      {%- if count %}
-                      <div class="entry-summary">{{ count }}</div>
                       {%- endif %}
                     </div>
                   </div>
@@ -107,15 +125,18 @@
           <div class="refs scenario-body" id="term-refs-{{ key }}" data-term-id="{{ key }}" :class="{ expanded: expandedTerms[$el.dataset.termId] }">
             <div class="refs-inner scenario-body-inner">
               <div class="refs-content">
-                {#- Always, so opening the card answers even when none of the
-                    term's scenarios changed: its count includes them. -#}
+                {#- Every scenario that uses the term: a link to each one listed,
+                    and how many others there are, which aren't on the page. -#}
                 <div class="refs-line">
-                  <span class="refs-label">Listed scenarios:</span>
+                  <span class="refs-label">Scenarios:</span>
                   {% for item in card.scenarios %}
-                  <a class="use-chip delta-scenario-chip" href="#{{ item.fragment }}" data-goto-scenario="{{ item.fragment }}" data-change="{{ item.change }}" title="{{ item.change | capitalize }} scenario">{{ change_glyph[item.change] }} {{ item.title_text }}</a>
-                  {% else %}
-                  <span class="delta-refs-none">none</span>
+                  <a class="use-chip" href="#{{ item.fragment }}" data-goto-scenario="{{ item.fragment }}" data-change="{{ item.change }}" title="{{ item.change | capitalize }} scenario">{{ change_lead(item.change) }}{{ item.title_text }}</a>
                   {% endfor %}
+                  {% if card.unchanged_scenarios %}
+                  <span class="delta-refs-note">{{ card.unchanged_scenarios }} unchanged</span>
+                  {% elif not card.scenarios %}
+                  <span class="delta-refs-note">none</span>
+                  {% endif %}
                 </div>
                 {% if term.source %}
                 <div class="scenario-source">{{ source_link(term.source, card.side) }}</div>
@@ -225,28 +246,29 @@
     {{ step_gap(key) }}
     {%- elif att is attachment_ref -%}
     <div data-row="{{ key }}">
-      <span class="attachment-badge attachment-badge--static" data-param="{{ att.column_id }}"{% if change %} data-change="{{ change }}"{% endif %}>{{ badge_lead(change) }}{{ attachment_icon(att.content_type) }}{{ badge_label(att, change) }}</span>
+      <span class="attachment-badge attachment-badge--static" data-param="{{ att.column_id }}"{% if change %} data-change="{{ change }}"{% endif %}>{{ change_lead(change) }}{{ attachment_icon(att.content_type) }}{{ change_text(att.label, change) }}</span>
     </div>
     {%- elif attachment_row.rows -%}
     <div data-row="{{ key }}">
-      {% call expandable_attachment(key, badge_label(att, change), att, change, badge_lead(change)) %}{{ diff_panel(attachment_row.rows, side, key) }}{% endcall %}
+      {% call expandable_attachment(key, change_text(att.label, change), att, change, change_lead(change)) %}{{ diff_panel(attachment_row.rows, side, key) }}{% endcall %}
     </div>
     {%- else -%}
     <div data-row="{{ key }}">
-      {{ expandable_attachment(key, badge_label(att, change), att, change, badge_lead(change)) }}
+      {{ expandable_attachment(key, change_text(att.label, change), att, change, change_lead(change)) }}
     </div>
     {%- endif -%}
     {%- endfor -%}
     </div>
   {%- endmacro -%}
 
-  {#- A changed attachment's glyph, which leads its badge's icon. -#}
-  {%- macro badge_lead(change) -%}
-    {%- if change %}<span class="delta-badge-lead">{{ change_glyph[change] }}</span>{% endif -%}
+  {#- What leads an attachment's badge, a tag or a chip that changed: the
+      glyph in its change's colour, on a badge that stays neutral. -#}
+  {%- macro change_lead(change) -%}
+    {%- if change %}<span class="delta-change-lead">{{ change_glyph[change] }}</span>{% endif -%}
   {%- endmacro -%}
 
-  {%- macro badge_label(att, change) -%}
-    {%- if change == 'removed' %}<del>{{ att.label }}</del>{% else %}{{ att.label }}{% endif -%}
+  {%- macro change_text(text, change) -%}
+    {%- if change == 'removed' %}<del>{{ text }}</del>{% else %}{{ text }}{% endif -%}
   {%- endmacro -%}
 
   {#- A changed payload's line diff on one side: a line per row, unwrapped, a

@@ -39,7 +39,7 @@ body.delta span[data-subst] { color: var(--text-primary); font-weight: 700; }
 .delta :is(.scenario, .entry, .delta-change-pill, .delta-suite-mark, .delta-step, tr, .attachment-badge, .scenario-tag, .use-chip)[data-change="added"] {
   --change-ink: var(--added-ink); --change-line: var(--added-line); --change-tint: var(--added-tint);
 }
-.delta :is(.scenario, .entry, .delta-change-pill, .delta-suite-mark, .attachment-badge)[data-change="changed"],
+.delta :is(.scenario, .entry, .delta-change-pill, .delta-suite-mark, .attachment-badge, .use-chip)[data-change="changed"],
 .delta .delta-step[data-change="modified"] {
   --change-ink: var(--changed-ink); --change-line: var(--changed-line); --change-tint: var(--changed-tint);
 }
@@ -102,8 +102,9 @@ body.delta span[data-subst] { color: var(--text-primary); font-weight: 700; }
   padding: 0 7px;
   white-space: nowrap;
 }
-.delta :is(.scenario-tag, .use-chip)[data-change] { color: var(--change-ink); border-color: var(--change-line); background: var(--change-tint); }
-.delta :is(.scenario-tag, .use-chip)[data-change="removed"] { cursor: default; }
+/* A removed tag filters nothing. */
+.scenario-tag[data-change="removed"],
+.scenario-tag[data-change="removed"]:hover { cursor: default; border-color: var(--border); color: var(--text-secondary); }
 .delta-status { color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .reason-box .delta-was { margin-top: 2px; }
 
@@ -272,13 +273,15 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
    a step's text does. */
 .delta-gaps > .delta-gap { --gap-indent: calc(3em + var(--space-sm)); }
 
-/* A step's attachment's change, by the glyph leading its badge, a removed
-   one's label struck. */
-.delta-badge-lead {
+/* The change of a step's attachment, a tag, another form or a listed
+   scenario, by the glyph leading its badge, which keeps the report's look; a
+   removed one's label is struck. On a filtered tag's fill, in its ink. */
+.delta-change-lead {
   margin-right: 4px;
   font-weight: 700;
   color: var(--change-ink);
 }
+.active-tag .delta-change-lead { color: inherit; }
 
 /* A changed payload's line diff: a line per row, never wrapped, so a line and
    its counterpart, or the hatch where a side lacks it, stay level; too wide,
@@ -376,7 +379,11 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
   margin-top: 2px;
 }
 .delta-term-side { min-width: 0; }
-/* The source link shares the Listed scenarios line when its chips leave room,
+.delta-term-side > .refs-line { margin-top: var(--space-xs); }
+/* Set off from two sides above: the scenarios are the card's, not those of the
+   side they start under. */
+.delta .entry:has(.delta-rule) .refs-content { padding-top: var(--space-sm); }
+/* The source link shares the Scenarios line when its chips leave room,
    and wraps under them when they don't, as after a scenario's steps: the
    chips can run long, where the report's anchored link would cover them. */
 .delta .refs-content:has(> .refs-line + .scenario-source) {
@@ -398,8 +405,6 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
 }
 /* Opened, its top edge parts it from the definition; collapsed, nothing. */
 .delta-term-more-inner > :first-child { margin-top: var(--space-xs); }
-.delta-term-forms { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
-.delta-term-side .entry-summary { margin-top: 0; }
-.delta-refs-none { font-size: var(--font-size-sm); color: var(--text-muted); }
-/* A chip draws no text decoration of its own. */
-.use-chip.delta-form[data-change="removed"] { text-decoration-line: line-through; }
+.delta-refs-note { font-size: var(--font-size-sm); color: var(--text-muted); }
+/* The avoid line's secondary ink is too faint on a changed word's tint. */
+.refs-avoid .delta-words { color: var(--text-narration); }

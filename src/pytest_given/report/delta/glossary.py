@@ -1,6 +1,7 @@
 """The delta page's Glossary tab: a card per listed term, the listed scenarios
 that refer to it, and the terms a ref's tooltip reads."""
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Literal
 
@@ -20,16 +21,16 @@ from ...model import (
     Glossary,
     GlossaryTerm,
     TermId,
+    avoided_word,
     build_term_crossrefs,
-    plural,
     scenario_identity,
 )
-from ..glossary_view import KindGrouping, group_by_kind, plural_if_any
+from ..glossary_view import KindGrouping, group_by_kind
 from ..html_narration import TermRefTarget
 from .scenarios import ListedScenario
 from .steps import MarkedRun, side_runs
 
-type FormChange = Literal['added', 'removed']
+type EntryChange = Literal['added', 'removed']
 
 # Prefixes the tooltip key of a before term reading otherwise than the after
 # term of its ID. A term ID never holds a `:`.
@@ -37,9 +38,12 @@ _BEFORE_TIP = 'before:'
 
 
 @dataclass(frozen=True)
-class OtherForm:
+class SideEntry:
+    """An other form or avoid entry in one side's list, with its change where
+    only that side of a changed term has it."""
+
     text: str
-    change: FormChange | None = None
+    change: EntryChange | None = None
 
 
 @dataclass(frozen=True)
@@ -48,9 +52,10 @@ class ListedTerm:
     was removed."""
 
     delta: TermDelta
-    # The listed scenarios that refer to it, on either side. Its unchanged
-    # ones it only counts: they aren't on the page.
+    # The listed scenarios that refer to it, on either side, and how many
+    # others do: they aren't on the page.
     scenarios: list[ListedScenario]
+    unchanged_scenarios: int
 
     @property
     def change(self) -> Change:
@@ -91,29 +96,41 @@ class ListedTerm:
         empty where the definition reads unmarked."""
         return side_runs(self.delta.definition, side)
 
-    def other_forms(self, side: Side) -> list[OtherForm]:
-        """A changed term's forms only this side has are marked."""
-        forms = self._facts(side).other_forms
-        if self.change != 'changed':
-            return [OtherForm(form) for form in forms]
-        other = self._facts(other_side(side)).other_forms
-        return [
-            OtherForm(form, None if form in other else SIDE_MARK[side])
-            for form in forms
-        ]
+    def other_forms(self, side: Side) -> list[SideEntry]:
+        return self._entries(side, lambda side: self._facts(side).other_forms)
 
-    def scenario_count(self, side: Side) -> str:
-        """A changed term's on both sides, a none included, so they compare."""
-        count = self._facts(side).scenario_count
-        if self.change == 'changed':
-            return plural(count, 'scenario')
-        return plural_if_any(count, 'scenario')
+    def avoid(self, side: Side) -> list[SideEntry]:
+        """Each entry as written, so a changed note marks it too."""
+        return self._entries(side, lambda side: self.term(side).avoid)
+
+    @property
+    def avoid_changed(self) -> bool:
+        """The closed card shows the entries then, as it does all that made
+        the term changed."""
+        return any(entry.change for side in self.sides for entry in self.avoid(side))
 
     @property
     def search_text(self) -> str:
-        sides = (self.delta.before, self.delta.after)
-        names = [side.canonical for side in sides if side is not None]
-        return ' '.join(dict.fromkeys(names)).lower()
+        """Each side's name and avoided words, one per line as `app.js` puts the
+        report's, so a query never matches across two of them."""
+        words = [
+            word
+            for term in (self.delta.before, self.delta.after)
+            if term is not None
+            for word in (term.canonical, *map(avoided_word, term.avoid))
+        ]
+        return '\n'.join(dict.fromkeys(words)).lower()
+
+    def _entries(
+        self, side: Side, listed: Callable[[Side], tuple[str, ...]]
+    ) -> list[SideEntry]:
+        # An added or removed term has no other side to differ from.
+        compared = other_side(side) if self.change == 'changed' else side
+        unmarked = listed(compared)
+        return [
+            SideEntry(text, None if text in unmarked else SIDE_MARK[side])
+            for text in listed(side)
+        ]
 
     def _facts(self, side: Side) -> TermFacts:
         facts = on_side(side, self.delta.before_facts, self.delta.after_facts)
@@ -160,7 +177,11 @@ def delta_glossary_view(
 ) -> DeltaGlossaryView:
     position = {item.fragment: index for index, item in enumerate(listed)}
     cards = [
-        ListedTerm(term_delta, _referring(term_delta, position, reach))
+        ListedTerm(
+            term_delta,
+            _referring(term_delta, position, reach),
+            _unchanged_referring(term_delta, reach),
+        )
         for term_delta in delta.glossary.terms
     ]
     return DeltaGlossaryView(
@@ -248,6 +269,15 @@ def _referring(
         for item in reach[side].get(term.id, [])
     }
     return sorted(found.values(), key=lambda item: position[item.fragment])
+
+
+def _unchanged_referring(term_delta: TermDelta, reach: TermReach) -> int:
+    """Counted on the shown side, as an unchanged scenario refers to the same
+    terms on both. None for a delta JSON that leaves the facts out."""
+    side = term_delta.shown_side
+    facts = on_side(side, term_delta.before_facts, term_delta.after_facts)
+    listed = reach[side].get(term_delta.shown.id, [])
+    return max(0, (facts or TermFacts()).scenario_count - len(listed))
 
 
 def _read_otherwise(delta: DeltaData) -> list[GlossaryTerm]:

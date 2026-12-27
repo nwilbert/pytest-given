@@ -1809,8 +1809,11 @@ span.param-highlight {
   font-weight: 500;
   white-space: nowrap;
 }
-/* Rejected synonyms recede to the weight of the chips beside them. */
+/* Rejected synonyms recede to the weight of the chips beside them. A long list
+   wraps beside its label, not under it. */
+.refs-line:has(> .refs-avoid) { align-items: baseline; }
 .refs-avoid {
+  flex: 1 1 0;
   font-size: var(--font-size-sm);
   color: var(--text-secondary);
 }

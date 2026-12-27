@@ -116,7 +116,6 @@
   --space-md: 12px;
   --space-lg: 16px;
   --space-xl: 20px;
-  --space-2xl: 32px;
 
   --radius-sm: 4px;
   --radius-md: 6px;
@@ -171,6 +170,14 @@
 
 
 button, input { font-family: inherit; }
+
+
+.passed { --status-ink: var(--color-passed); --status-tint: var(--color-passed-tint); }
+.failed { --status-ink: var(--color-failed); --status-tint: var(--color-failed-tint); }
+.skipped { --status-ink: var(--color-skipped); --status-tint: var(--color-skipped-tint); }
+.error { --status-ink: var(--color-error); --status-tint: var(--color-error-tint); }
+.xfailed { --status-ink: var(--color-xfailed); --status-tint: var(--color-xfailed-tint); }
+
 
 
 
@@ -395,11 +402,7 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   color: var(--text-muted);
   user-select: none;
 }
-.status-pill.active-passed { background: var(--color-passed-tint); color: var(--color-passed); border-color: var(--color-passed); }
-.status-pill.active-failed { background: var(--color-failed-tint); color: var(--color-failed); border-color: var(--color-failed); }
-.status-pill.active-skipped { background: var(--color-skipped-tint); color: var(--color-skipped); border-color: var(--color-skipped); }
-.status-pill.active-error { background: var(--color-error-tint); color: var(--color-error); border-color: var(--color-error); }
-.status-pill.active-xfailed { background: var(--color-xfailed-tint); color: var(--color-xfailed); border-color: var(--color-xfailed); }
+.status-pill.active-status { background: var(--status-tint); color: var(--status-ink); border-color: var(--status-ink); }
 
 .status-pill:not([class*="active-"]) { text-decoration: line-through; }
 
@@ -433,7 +436,6 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   color: var(--text-muted);
   user-select: none;
 }
-.seg-btn { border-top: 0; border-right: 0; border-bottom: 0; }
 .seg-btn:first-child { border-left: none; }
 .seg-btn:hover { color: var(--color-accent); }
 .seg-btn.active {
@@ -558,7 +560,6 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   text-align: left;
 }
 .nav-group-select:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
-.nav-status-icon { font-size: 0.625rem; }
 
 
 
@@ -659,12 +660,8 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   bottom: 10px;
   width: 4px;
   border-radius: 2px;
-  background: var(--color-passed);
+  background: var(--status-ink);
 }
-.scenario.failed::before { background: var(--color-failed); }
-.scenario.skipped::before { background: var(--color-skipped); }
-.scenario.error::before { background: var(--color-error); }
-.scenario.xfailed::before { background: var(--color-xfailed); }
 
 
 
@@ -679,12 +676,8 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   bottom: 2px;
   width: 2px;
   border-radius: 1px;
-  background: var(--color-passed);
+  background: var(--status-ink);
 }
-.scenario.multi-case.failed > .scenario-header::before { background: var(--color-failed); }
-.scenario.multi-case.skipped > .scenario-header::before { background: var(--color-skipped); }
-.scenario.multi-case.error > .scenario-header::before { background: var(--color-error); }
-.scenario.multi-case.xfailed > .scenario-header::before { background: var(--color-xfailed); }
 .scenario-header {
   display: flex;
   justify-content: space-between;
@@ -762,13 +755,8 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   flex-wrap: wrap;
   justify-content: flex-end;
 }
-.scenario-status { font-size: var(--font-size-sm); font-weight: 500; }
+.scenario-status { font-size: var(--font-size-sm); font-weight: 500; color: var(--status-ink); }
 .scenario-duration { font-size: var(--font-size-sm); color: var(--text-muted); font-variant-numeric: tabular-nums; }
-.scenario-status.passed { color: var(--color-passed); }
-.scenario-status.failed { color: var(--color-failed); }
-.scenario-status.skipped { color: var(--color-skipped); }
-.scenario-status.error { color: var(--color-error); }
-.scenario-status.xfailed { color: var(--color-xfailed); }
 
 
 
@@ -1021,19 +1009,17 @@ span.param-highlight {
 [x-cloak] { display: none !important; }
 
 
-.reason-box.skipped { --reason-ink: var(--color-skipped); --reason-tint: var(--color-skipped-tint); }
-.reason-box.xfailed { --reason-ink: var(--color-xfailed); --reason-tint: var(--color-xfailed-tint); }
 .reason-box {
   margin-top: var(--space-sm);
-  background: var(--reason-tint);
-  border-left: 3px solid var(--reason-ink);
+  background: var(--status-tint);
+  border-left: 3px solid var(--status-ink);
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
   padding: var(--space-md);
   font-size: var(--font-size-sm);
   color: var(--text-secondary);
 }
 .reason-box-label {
-  color: var(--reason-ink);
+  color: var(--status-ink);
   font-weight: 600;
   margin-right: var(--space-xs);
 }
@@ -1177,11 +1163,7 @@ span.param-highlight {
 .image-viewer-stage--full img { max-width: none; max-height: none; }
 
 
-.dot-passed { color: var(--color-passed); }
-.dot-failed { color: var(--color-failed); }
-.dot-skipped { color: var(--color-skipped); }
-.dot-error { color: var(--color-error); }
-.dot-xfailed { color: var(--color-xfailed); }
+.status-dot { color: var(--status-ink); }
 
 
 
@@ -1661,6 +1643,7 @@ span.param-highlight {
 
 
 .kind-filter-row {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--space-sm);
@@ -1673,7 +1656,6 @@ span.param-highlight {
 
 
 
-.kind-filter-row { position: relative; }
 .kind-filter-row input[type="checkbox"] {
   position: absolute;
   width: 1px;
@@ -1860,7 +1842,10 @@ span.param-highlight {
   white-space: nowrap;
 }
 
+
+.refs-line:has(> .refs-avoid) { align-items: baseline; }
 .refs-avoid {
+  flex: 1 1 0;
   font-size: var(--font-size-sm);
   color: var(--text-secondary);
 }
@@ -2027,8 +2012,7 @@ span.param-highlight {
       <symbol id="icon-citation" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18V6l5 5.5L12 6v12"/><path d="M18.5 6v12"/><path d="m14.5 14 4 4 4-4"/></g></symbol>
       <symbol id="icon-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="13" height="13" x="9" y="9" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></g></symbol>
       <symbol id="icon-narrated" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12V3l5 5 5-5v9"/><path d="M18.5 3v9"/><path d="m15 9 3.5 3.5L22 9"/><path d="M2 17h20"/><path d="M2 21.5h12"/></g></symbol>
-    </svg>
-  <header class="topbar"><div class="topbar-title" title="Hotel Booking Example">Hotel Booking Example</div>
+    </svg><header class="topbar"><div class="topbar-title" title="Hotel Booking Example">Hotel Booking Example</div>
     <nav class="frame-nav" role="tablist" aria-label="Report views">
       <button class="nav-tab" role="tab" id="tab-scenarios" aria-controls="view-scenarios"
               :class="{ 'nav-tab-active': mainView === 'scenarios' }"
@@ -2045,10 +2029,10 @@ span.param-highlight {
     </nav>
     
     <div class="topbar-meta"><span class="run-trigger" tabindex="0" aria-describedby="run-tip">
-        <time datetime="2026-12-26T12:43:15.890178+00:00" data-local-time>2026-12-26 12:43 UTC</time><span class="run-tip" id="run-tip" role="tooltip">
+        <time datetime="2026-12-27T10:54:23.314543+00:00" data-local-time>2026-12-27 10:54 UTC</time><span class="run-tip" id="run-tip" role="tooltip">
       <span class="run-tip-row"> <span>Project</span> <span>pytest-given</span></span>
-      <span class="run-tip-row"> <span>Commit</span> <span class="run-tip-code">cbb9888f8112e42d2491e4303a95736928072632</span></span>
-      <span class="run-tip-row"> <span>Ran</span> <span><time datetime="2026-12-26T12:43:15.890178+00:00" data-local-time="zoned">2026-12-26 12:43 UTC</time></span></span><span class="run-tip-rule"></span>
+      <span class="run-tip-row"> <span>Commit</span> <span class="run-tip-code">e102acd41afd8c12a4c9071d94558bac83291702</span></span>
+      <span class="run-tip-row"> <span>Ran</span> <span><time datetime="2026-12-27T10:54:23.314543+00:00" data-local-time="zoned">2026-12-27 10:54 UTC</time></span></span><span class="run-tip-rule"></span>
       <span class="run-tip-row"> <span>Language</span> <span>Python 3.14.11</span></span>
       <span class="run-tip-row"> <span>Runner</span> <span>pytest 9.2.0</span></span>
       <span class="run-tip-row"> <span>Recorder</span> <span>pytest-given 0.8.0</span></span><span class="run-tip-rule"></span>
@@ -2076,11 +2060,11 @@ span.param-highlight {
     <div class="sidebar-section">
       <div class="sidebar-label">Status</div>
       <div class="status-pills">
-        <button type="button" class="btn-reset status-pill" :class="{ 'active-passed': shownStatuses.passed }" :aria-pressed="shownStatuses.passed" @click="shownStatuses.passed = !shownStatuses.passed" :disabled="counts.passed === 0">✓ Passed <span x-text="counts.passed"></span></button>
-        <button type="button" class="btn-reset status-pill" :class="{ 'active-failed': shownStatuses.failed }" :aria-pressed="shownStatuses.failed" @click="shownStatuses.failed = !shownStatuses.failed" :disabled="counts.failed === 0">✗ Failed <span x-text="counts.failed"></span></button>
-        <button type="button" class="btn-reset status-pill" :class="{ 'active-error': shownStatuses.error }" :aria-pressed="shownStatuses.error" @click="shownStatuses.error = !shownStatuses.error" x-show="counts.error > 0">⚠ Error <span x-text="counts.error"></span></button>
-        <button type="button" class="btn-reset status-pill" :class="{ 'active-skipped': shownStatuses.skipped }" :aria-pressed="shownStatuses.skipped" @click="shownStatuses.skipped = !shownStatuses.skipped" x-show="counts.skipped > 0">○ Skipped <span x-text="counts.skipped"></span></button>
-        <button type="button" class="btn-reset status-pill" :class="{ 'active-xfailed': shownStatuses.xfailed }" :aria-pressed="shownStatuses.xfailed" @click="shownStatuses.xfailed = !shownStatuses.xfailed" x-show="counts.xfailed > 0">⊗ Expected failure <span x-text="counts.xfailed"></span></button>
+        <button type="button" class="btn-reset status-pill passed" :class="{ 'active-status': shownStatuses.passed }" :aria-pressed="shownStatuses.passed" @click="shownStatuses.passed = !shownStatuses.passed" :disabled="counts.passed === 0">✓ Passed <span x-text="counts.passed"></span></button>
+        <button type="button" class="btn-reset status-pill failed" :class="{ 'active-status': shownStatuses.failed }" :aria-pressed="shownStatuses.failed" @click="shownStatuses.failed = !shownStatuses.failed" :disabled="counts.failed === 0">✗ Failed <span x-text="counts.failed"></span></button>
+        <button type="button" class="btn-reset status-pill error" :class="{ 'active-status': shownStatuses.error }" :aria-pressed="shownStatuses.error" @click="shownStatuses.error = !shownStatuses.error" x-show="counts.error > 0">⚠ Error <span x-text="counts.error"></span></button>
+        <button type="button" class="btn-reset status-pill skipped" :class="{ 'active-status': shownStatuses.skipped }" :aria-pressed="shownStatuses.skipped" @click="shownStatuses.skipped = !shownStatuses.skipped" x-show="counts.skipped > 0">○ Skipped <span x-text="counts.skipped"></span></button>
+        <button type="button" class="btn-reset status-pill xfailed" :class="{ 'active-status': shownStatuses.xfailed }" :aria-pressed="shownStatuses.xfailed" @click="shownStatuses.xfailed = !shownStatuses.xfailed" x-show="counts.xfailed > 0">⊗ Expected failure <span x-text="counts.xfailed"></span></button>
       </div>
     </div>
 
@@ -2214,7 +2198,7 @@ span.param-highlight {
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/cbb9888f8112e42d2491e4303a95736928072632/examples/hotel-booking/test_hotel_booking.py#L217">examples/hotel-booking/test_hotel_booking.py:217</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/e102acd41afd8c12a4c9071d94558bac83291702/examples/hotel-booking/test_hotel_booking.py#L217">examples/hotel-booking/test_hotel_booking.py:217</a></div>
       
     </div>
     </div>
@@ -2273,7 +2257,7 @@ span.param-highlight {
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/cbb9888f8112e42d2491e4303a95736928072632/examples/hotel-booking/test_hotel_booking.py#L239">examples/hotel-booking/test_hotel_booking.py:239</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/e102acd41afd8c12a4c9071d94558bac83291702/examples/hotel-booking/test_hotel_booking.py#L239">examples/hotel-booking/test_hotel_booking.py:239</a></div>
       
     </div>
     </div>
@@ -2346,7 +2330,7 @@ span.param-highlight {
             
             <td data-param="decline_reason" data-block="2" data-subst="decline_reason">insufficient funds</td>
             
-            <td class="param-status" data-block="frame"><span class="dot-passed">✓</span></td>
+            <td class="param-status" data-block="frame"><span class="status-dot passed">✓</span></td>
           </tr>
           
           <tr data-case-row class="">
@@ -2356,7 +2340,7 @@ span.param-highlight {
             
             <td data-param="decline_reason" data-block="2" data-subst="decline_reason">expired card</td>
             
-            <td class="param-status" data-block="frame"><span class="dot-passed">✓</span></td>
+            <td class="param-status" data-block="frame"><span class="status-dot passed">✓</span></td>
           </tr>
           
           <tr data-case-row class="">
@@ -2366,7 +2350,7 @@ span.param-highlight {
             
             <td data-param="decline_reason" data-block="2" data-subst="decline_reason">fraud check failed</td>
             
-            <td class="param-status" data-block="frame"><span class="dot-passed">✓</span></td>
+            <td class="param-status" data-block="frame"><span class="status-dot passed">✓</span></td>
           </tr>
           
           <tr data-case-row class="failed-row">
@@ -2376,7 +2360,7 @@ span.param-highlight {
             
             <td data-param="decline_reason" data-block="2" data-subst="decline_reason">partial balance</td>
             
-            <td class="param-status" data-block="frame"><span class="dot-failed">✗</span></td>
+            <td class="param-status" data-block="frame"><span class="status-dot failed">✗</span></td>
           </tr>
           
           <tr>
@@ -2409,7 +2393,7 @@ E     + unsupported payment method</pre>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/cbb9888f8112e42d2491e4303a95736928072632/examples/hotel-booking/test_hotel_booking.py#L278">examples/hotel-booking/test_hotel_booking.py:278</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/e102acd41afd8c12a4c9071d94558bac83291702/examples/hotel-booking/test_hotel_booking.py#L278">examples/hotel-booking/test_hotel_booking.py:278</a></div>
       
     </div>
     </div>
@@ -2456,7 +2440,7 @@ E     + unsupported payment method</pre>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/cbb9888f8112e42d2491e4303a95736928072632/examples/hotel-booking/test_hotel_booking.py#L332">examples/hotel-booking/test_hotel_booking.py:332</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/e102acd41afd8c12a4c9071d94558bac83291702/examples/hotel-booking/test_hotel_booking.py#L332">examples/hotel-booking/test_hotel_booking.py:332</a></div>
       
     </div>
     </div>
@@ -2475,7 +2459,7 @@ E     + unsupported payment method</pre>
         
         
         <span class="scenario-status xfailed">⊗ expected failure</span>
-        <span class="scenario-duration">3ms</span>
+        <span class="scenario-duration">2ms</span>
       </span>
     </div>
 
@@ -2511,7 +2495,7 @@ E     + unsupported payment method</pre>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/cbb9888f8112e42d2491e4303a95736928072632/examples/hotel-booking/test_hotel_booking.py#L351">examples/hotel-booking/test_hotel_booking.py:351</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/e102acd41afd8c12a4c9071d94558bac83291702/examples/hotel-booking/test_hotel_booking.py#L351">examples/hotel-booking/test_hotel_booking.py:351</a></div>
       
     </div>
     </div>
@@ -2570,7 +2554,7 @@ E     + unsupported payment method</pre>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/cbb9888f8112e42d2491e4303a95736928072632/examples/hotel-booking/test_hotel_booking.py#L371">examples/hotel-booking/test_hotel_booking.py:371</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/e102acd41afd8c12a4c9071d94558bac83291702/examples/hotel-booking/test_hotel_booking.py#L371">examples/hotel-booking/test_hotel_booking.py:371</a></div>
       
     </div>
     </div>
@@ -2963,7 +2947,7 @@ E     + unsupported payment method</pre>
           </div>
         </div>
         
-        <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/cbb9888f8112e42d2491e4303a95736928072632/examples/hotel-booking/test_hotel_booking.py#L122">examples/hotel-booking/test_hotel_booking.py:122</a></div>
+        <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/e102acd41afd8c12a4c9071d94558bac83291702/examples/hotel-booking/test_hotel_booking.py#L122">examples/hotel-booking/test_hotel_booking.py:122</a></div>
         
       </div>
       <div data-story-id="cancel-a-booking" x-show="selectedStory === $el.dataset.storyId"
@@ -3159,7 +3143,7 @@ E     + unsupported payment method</pre>
           </div>
         </div>
         
-        <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/cbb9888f8112e42d2491e4303a95736928072632/examples/hotel-booking/test_hotel_booking.py#L165">examples/hotel-booking/test_hotel_booking.py:165</a></div>
+        <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/e102acd41afd8c12a4c9071d94558bac83291702/examples/hotel-booking/test_hotel_booking.py#L165">examples/hotel-booking/test_hotel_booking.py:165</a></div>
         
       </div>
       
@@ -3325,7 +3309,7 @@ E     + unsupported payment method</pre>
               <span class="term-name">Booking<button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="view=glossary&amp;term=booking" data-citation-kind="term" data-citation-key="booking" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button></span>
             </span>
             <div class="entry-body">
-              <div class="entry-def">A claim on one or more <span class="term-ref-object term-ref--link has-term-tip" data-term-id="room">rooms</span> for given dates.<span class="entry-def-badge" style="display:none">Undefined</span></div>
+              <div class="entry-def">A claim on one or more <span class="term-ref-object term-ref--link has-term-tip" data-term-id="room">rooms</span> for given dates.</div>
               <div class="entry-summary meta-list"><span>2 stories</span><span>5 scenarios</span></div>
             </div>
           </div>
@@ -3351,7 +3335,6 @@ E     + unsupported payment method</pre>
                 
                 
                 
-                
                 <div class="refs-line refs-scenarios">
                   <a class="use-chip" href="#" data-term-id="booking"
                      @click.prevent="filterScenariosByTerm($el.dataset.termId)">
@@ -3360,7 +3343,7 @@ E     + unsupported payment method</pre>
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/cbb9888f8112e42d2491e4303a95736928072632/examples/hotel-booking/test_hotel_booking.py#L93">examples/hotel-booking/test_hotel_booking.py:93</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/e102acd41afd8c12a4c9071d94558bac83291702/examples/hotel-booking/test_hotel_booking.py#L93">examples/hotel-booking/test_hotel_booking.py:93</a></div>
                 
               </div>
             </div>
@@ -3385,7 +3368,7 @@ E     + unsupported payment method</pre>
               <span class="term-name">Confirmation<button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="view=glossary&amp;term=confirmation" data-citation-kind="term" data-citation-key="confirmation" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button></span>
             </span>
             <div class="entry-body">
-              <div class="entry-def">Notification of a successful <span class="term-ref-object term-ref--link has-term-tip" data-term-id="booking">booking</span>.<span class="entry-def-badge" style="display:none">Undefined</span></div>
+              <div class="entry-def">Notification of a successful <span class="term-ref-object term-ref--link has-term-tip" data-term-id="booking">booking</span>.</div>
               <div class="entry-summary meta-list"><span>2 stories</span><span>3 scenarios</span></div>
             </div>
           </div>
@@ -3411,7 +3394,6 @@ E     + unsupported payment method</pre>
                 
                 
                 
-                
                 <div class="refs-line refs-scenarios">
                   <a class="use-chip" href="#" data-term-id="confirmation"
                      @click.prevent="filterScenariosByTerm($el.dataset.termId)">
@@ -3420,7 +3402,7 @@ E     + unsupported payment method</pre>
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/cbb9888f8112e42d2491e4303a95736928072632/examples/hotel-booking/test_hotel_booking.py#L98">examples/hotel-booking/test_hotel_booking.py:98</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/e102acd41afd8c12a4c9071d94558bac83291702/examples/hotel-booking/test_hotel_booking.py#L98">examples/hotel-booking/test_hotel_booking.py:98</a></div>
                 
               </div>
             </div>
@@ -3445,7 +3427,7 @@ E     + unsupported payment method</pre>
               <span class="term-name">confirm<button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="view=glossary&amp;term=confirm" data-citation-kind="term" data-citation-key="confirm" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button></span>
             </span>
             <div class="entry-body">
-              <div class="entry-def">Guarantee a paid <span class="term-ref-object term-ref--link has-term-tip" data-term-id="booking">booking</span> so its <span class="term-ref-object term-ref--link has-term-tip" data-term-id="room">rooms</span> are held for arrival.<span class="entry-def-badge" style="display:none">Undefined</span></div>
+              <div class="entry-def">Guarantee a paid <span class="term-ref-object term-ref--link has-term-tip" data-term-id="booking">booking</span> so its <span class="term-ref-object term-ref--link has-term-tip" data-term-id="room">rooms</span> are held for arrival.</div>
               <div class="entry-summary meta-list"><span>1 story</span><span>1 scenario</span></div>
             </div>
           </div>
@@ -3464,7 +3446,6 @@ E     + unsupported payment method</pre>
                 
                 
                 
-                
                 <div class="refs-line refs-scenarios">
                   <a class="use-chip" href="#" data-term-id="confirm"
                      @click.prevent="filterScenariosByTerm($el.dataset.termId)">
@@ -3473,7 +3454,7 @@ E     + unsupported payment method</pre>
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/cbb9888f8112e42d2491e4303a95736928072632/examples/hotel-booking/test_hotel_booking.py#L101">examples/hotel-booking/test_hotel_booking.py:101</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/e102acd41afd8c12a4c9071d94558bac83291702/examples/hotel-booking/test_hotel_booking.py#L101">examples/hotel-booking/test_hotel_booking.py:101</a></div>
                 
               </div>
             </div>
@@ -3498,7 +3479,7 @@ E     + unsupported payment method</pre>
               <span class="term-name">cancel<button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="view=glossary&amp;term=cancel" data-citation-kind="term" data-citation-key="cancel" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button></span>
             </span>
             <div class="entry-body">
-              <div class="entry-def">Withdraw a <span class="term-ref-object term-ref--link has-term-tip" data-term-id="booking">booking</span> before arrival.<span class="entry-def-badge" style="display:none">Undefined</span></div>
+              <div class="entry-def">Withdraw a <span class="term-ref-object term-ref--link has-term-tip" data-term-id="booking">booking</span> before arrival.</div>
               <div class="entry-summary meta-list"><span>1 story</span><span>2 scenarios</span></div>
             </div>
           </div>
@@ -3517,7 +3498,6 @@ E     + unsupported payment method</pre>
                 
                 
                 
-                
                 <div class="refs-line refs-scenarios">
                   <a class="use-chip" href="#" data-term-id="cancel"
                      @click.prevent="filterScenariosByTerm($el.dataset.termId)">
@@ -3526,7 +3506,7 @@ E     + unsupported payment method</pre>
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/cbb9888f8112e42d2491e4303a95736928072632/examples/hotel-booking/test_hotel_booking.py#L105">examples/hotel-booking/test_hotel_booking.py:105</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/e102acd41afd8c12a4c9071d94558bac83291702/examples/hotel-booking/test_hotel_booking.py#L105">examples/hotel-booking/test_hotel_booking.py:105</a></div>
                 
               </div>
             </div>
@@ -3551,7 +3531,7 @@ E     + unsupported payment method</pre>
               <span class="term-name">rebook<button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="view=glossary&amp;term=rebook" data-citation-kind="term" data-citation-key="rebook" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button></span>
             </span>
             <div class="entry-body">
-              <div class="entry-def">Restore a cancelled <span class="term-ref-object term-ref--link has-term-tip" data-term-id="booking">booking</span> for the same <span class="term-ref-object term-ref--link has-term-tip" data-term-id="room">rooms</span> and dates.<span class="entry-def-badge" style="display:none">Undefined</span></div>
+              <div class="entry-def">Restore a cancelled <span class="term-ref-object term-ref--link has-term-tip" data-term-id="booking">booking</span> for the same <span class="term-ref-object term-ref--link has-term-tip" data-term-id="room">rooms</span> and dates.</div>
               <div class="entry-summary meta-list"><span>1 other form</span><span>1 story</span><span>1 scenario</span></div>
             </div>
           </div>
@@ -3567,7 +3547,6 @@ E     + unsupported payment method</pre>
                   <a class="use-chip" href="#" data-story-id="cancel-a-booking" @click.prevent="mainView = 'stories'; selectStory($el.dataset.storyId)">cancel-a-booking</a>
                   
                 </div>
-                
                 
                 
                 <div class="refs-line">
@@ -3586,7 +3565,7 @@ E     + unsupported payment method</pre>
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/cbb9888f8112e42d2491e4303a95736928072632/examples/hotel-booking/test_hotel_booking.py#L106">examples/hotel-booking/test_hotel_booking.py:106</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/e102acd41afd8c12a4c9071d94558bac83291702/examples/hotel-booking/test_hotel_booking.py#L106">examples/hotel-booking/test_hotel_booking.py:106</a></div>
                 
               </div>
             </div>
@@ -3622,7 +3601,7 @@ E     + unsupported payment method</pre>
               <span class="term-name">Payment<button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="view=glossary&amp;term=payment" data-citation-kind="term" data-citation-key="payment" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button></span>
             </span>
             <div class="entry-body">
-              <div class="entry-def">Money transferred for a <span class="term-ref-object term-ref--link has-term-tip" data-term-id="booking">booking</span>.<span class="entry-def-badge" style="display:none">Undefined</span></div>
+              <div class="entry-def">Money transferred for a <span class="term-ref-object term-ref--link has-term-tip" data-term-id="booking">booking</span>.</div>
               <div class="entry-summary meta-list"><span>2 stories</span><span>3 scenarios</span></div>
             </div>
           </div>
@@ -3643,7 +3622,6 @@ E     + unsupported payment method</pre>
                 
                 
                 
-                
                 <div class="refs-line refs-scenarios">
                   <a class="use-chip" href="#" data-term-id="payment"
                      @click.prevent="filterScenariosByTerm($el.dataset.termId)">
@@ -3652,7 +3630,7 @@ E     + unsupported payment method</pre>
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/cbb9888f8112e42d2491e4303a95736928072632/examples/hotel-booking/test_hotel_booking.py#L111">examples/hotel-booking/test_hotel_booking.py:111</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/e102acd41afd8c12a4c9071d94558bac83291702/examples/hotel-booking/test_hotel_booking.py#L111">examples/hotel-booking/test_hotel_booking.py:111</a></div>
                 
               </div>
             </div>
@@ -3677,7 +3655,7 @@ E     + unsupported payment method</pre>
               <span class="term-name">decline<button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="view=glossary&amp;term=decline" data-citation-kind="term" data-citation-key="decline" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button></span>
             </span>
             <div class="entry-body">
-              <div class="entry-def">Refuse a <span class="term-ref-object term-ref--link has-term-tip" data-term-id="payment">payment</span>, leaving its <span class="term-ref-object term-ref--link has-term-tip" data-term-id="booking">booking</span> pending.<span class="entry-def-badge" style="display:none">Undefined</span></div>
+              <div class="entry-def">Refuse a <span class="term-ref-object term-ref--link has-term-tip" data-term-id="payment">payment</span>, leaving its <span class="term-ref-object term-ref--link has-term-tip" data-term-id="booking">booking</span> pending.</div>
               <div class="entry-summary meta-list"><span>1 scenario</span></div>
             </div>
           </div>
@@ -3685,7 +3663,6 @@ E     + unsupported payment method</pre>
           <div class="refs scenario-body" id="term-refs-decline" data-term-id="decline" :class="{ expanded: expandedTerms[$el.dataset.termId] }">
             <div class="refs-inner scenario-body-inner">
               <div class="refs-content">
-                
                 
                 
                 
@@ -3698,7 +3675,7 @@ E     + unsupported payment method</pre>
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/cbb9888f8112e42d2491e4303a95736928072632/examples/hotel-booking/test_hotel_booking.py#L114">examples/hotel-booking/test_hotel_booking.py:114</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/e102acd41afd8c12a4c9071d94558bac83291702/examples/hotel-booking/test_hotel_booking.py#L114">examples/hotel-booking/test_hotel_booking.py:114</a></div>
                 
               </div>
             </div>
@@ -3723,7 +3700,7 @@ E     + unsupported payment method</pre>
               <span class="term-name">refund<button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="view=glossary&amp;term=refund" data-citation-kind="term" data-citation-key="refund" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button></span>
             </span>
             <div class="entry-body">
-              <div class="entry-def">Return the <span class="term-ref-object term-ref--link has-term-tip" data-term-id="payment">payment</span> for a cancelled <span class="term-ref-object term-ref--link has-term-tip" data-term-id="booking">booking</span>.<span class="entry-def-badge" style="display:none">Undefined</span></div>
+              <div class="entry-def">Return the <span class="term-ref-object term-ref--link has-term-tip" data-term-id="payment">payment</span> for a cancelled <span class="term-ref-object term-ref--link has-term-tip" data-term-id="booking">booking</span>.</div>
               <div class="entry-summary meta-list"><span>1 story</span><span>1 scenario</span></div>
             </div>
           </div>
@@ -3742,7 +3719,6 @@ E     + unsupported payment method</pre>
                 
                 
                 
-                
                 <div class="refs-line refs-scenarios">
                   <a class="use-chip" href="#" data-term-id="refund"
                      @click.prevent="filterScenariosByTerm($el.dataset.termId)">
@@ -3751,7 +3727,7 @@ E     + unsupported payment method</pre>
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/cbb9888f8112e42d2491e4303a95736928072632/examples/hotel-booking/test_hotel_booking.py#L117">examples/hotel-booking/test_hotel_booking.py:117</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/e102acd41afd8c12a4c9071d94558bac83291702/examples/hotel-booking/test_hotel_booking.py#L117">examples/hotel-booking/test_hotel_booking.py:117</a></div>
                 
               </div>
             </div>
@@ -3787,7 +3763,7 @@ E     + unsupported payment method</pre>
               <span class="term-name">Organizer<button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="view=glossary&amp;term=organizer" data-citation-kind="term" data-citation-key="organizer" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button></span>
             </span>
             <div class="entry-body">
-              <div class="entry-def">Person booking accommodation on behalf of a group.<span class="entry-def-badge" style="display:none">Undefined</span></div>
+              <div class="entry-def">Person booking accommodation on behalf of a group.</div>
               <div class="entry-summary meta-list"><span>1 other form</span><span>1 story</span><span>3 scenarios</span></div>
             </div>
           </div>
@@ -3813,7 +3789,6 @@ E     + unsupported payment method</pre>
                 </div>
                 
                 
-                
                 <div class="refs-line refs-scenarios">
                   <a class="use-chip" href="#" data-term-id="organizer"
                      @click.prevent="filterScenariosByTerm($el.dataset.termId)">
@@ -3822,7 +3797,7 @@ E     + unsupported payment method</pre>
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/cbb9888f8112e42d2491e4303a95736928072632/examples/hotel-booking/test_hotel_booking.py#L84">examples/hotel-booking/test_hotel_booking.py:84</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/e102acd41afd8c12a4c9071d94558bac83291702/examples/hotel-booking/test_hotel_booking.py#L84">examples/hotel-booking/test_hotel_booking.py:84</a></div>
                 
               </div>
             </div>
@@ -3847,7 +3822,7 @@ E     + unsupported payment method</pre>
               <span class="term-name">Guest<button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="view=glossary&amp;term=guest" data-citation-kind="term" data-citation-key="guest" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button></span>
             </span>
             <div class="entry-body">
-              <div class="entry-def">Individual traveler in the group.<span class="entry-def-badge" style="display:none">Undefined</span></div>
+              <div class="entry-def">Individual traveler in the group.</div>
               <div class="entry-summary meta-list"><span>2 other forms</span><span>2 stories</span><span>5 scenarios</span></div>
             </div>
           </div>
@@ -3882,7 +3857,6 @@ E     + unsupported payment method</pre>
                 </div>
                 
                 
-                
                 <div class="refs-line refs-scenarios">
                   <a class="use-chip" href="#" data-term-id="guest"
                      @click.prevent="filterScenariosByTerm($el.dataset.termId)">
@@ -3891,7 +3865,7 @@ E     + unsupported payment method</pre>
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/cbb9888f8112e42d2491e4303a95736928072632/examples/hotel-booking/test_hotel_booking.py#L85">examples/hotel-booking/test_hotel_booking.py:85</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/e102acd41afd8c12a4c9071d94558bac83291702/examples/hotel-booking/test_hotel_booking.py#L85">examples/hotel-booking/test_hotel_booking.py:85</a></div>
                 
               </div>
             </div>
@@ -3916,7 +3890,7 @@ E     + unsupported payment method</pre>
               <span class="term-name">Booking System<button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="view=glossary&amp;term=booking-system" data-citation-kind="term" data-citation-key="booking-system" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button></span>
             </span>
             <div class="entry-body">
-              <div class="entry-def">Automated back-end for stays.<span class="entry-def-badge" style="display:none">Undefined</span></div>
+              <div class="entry-def">Automated back-end for stays.</div>
               <div class="entry-summary meta-list"><span>2 stories</span><span>3 scenarios</span></div>
             </div>
           </div>
@@ -3937,7 +3911,6 @@ E     + unsupported payment method</pre>
                 
                 
                 
-                
                 <div class="refs-line refs-scenarios">
                   <a class="use-chip" href="#" data-term-id="booking-system"
                      @click.prevent="filterScenariosByTerm($el.dataset.termId)">
@@ -3946,7 +3919,7 @@ E     + unsupported payment method</pre>
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/cbb9888f8112e42d2491e4303a95736928072632/examples/hotel-booking/test_hotel_booking.py#L88">examples/hotel-booking/test_hotel_booking.py:88</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/e102acd41afd8c12a4c9071d94558bac83291702/examples/hotel-booking/test_hotel_booking.py#L88">examples/hotel-booking/test_hotel_booking.py:88</a></div>
                 
               </div>
             </div>
@@ -3971,7 +3944,7 @@ E     + unsupported payment method</pre>
               <span class="term-name">Room<button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="view=glossary&amp;term=room" data-citation-kind="term" data-citation-key="room" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button></span>
             </span>
             <div class="entry-body">
-              <div class="entry-def">A bookable hotel room.<span class="entry-def-badge" style="display:none">Undefined</span></div>
+              <div class="entry-def">A bookable hotel room.</div>
               <div class="entry-summary meta-list"><span>1 other form</span><span>1 story</span><span>3 scenarios</span></div>
             </div>
           </div>
@@ -3997,7 +3970,6 @@ E     + unsupported payment method</pre>
                 </div>
                 
                 
-                
                 <div class="refs-line refs-scenarios">
                   <a class="use-chip" href="#" data-term-id="room"
                      @click.prevent="filterScenariosByTerm($el.dataset.termId)">
@@ -4006,7 +3978,7 @@ E     + unsupported payment method</pre>
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/cbb9888f8112e42d2491e4303a95736928072632/examples/hotel-booking/test_hotel_booking.py#L90">examples/hotel-booking/test_hotel_booking.py:90</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/e102acd41afd8c12a4c9071d94558bac83291702/examples/hotel-booking/test_hotel_booking.py#L90">examples/hotel-booking/test_hotel_booking.py:90</a></div>
                 
               </div>
             </div>
@@ -4031,7 +4003,7 @@ E     + unsupported payment method</pre>
               <span class="term-name">redeems<button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="view=glossary&amp;term=redeems" data-citation-kind="term" data-citation-key="redeems" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button></span>
             </span>
             <div class="entry-body">
-              <div class="entry-def"><span class="entry-def-badge" >Undefined</span></div>
+              <div class="entry-def"><span class="entry-def-badge">Undefined</span></div>
               <div class="entry-summary meta-list"><span>1 story</span></div>
             </div>
           </div>
@@ -4050,11 +4022,10 @@ E     + unsupported payment method</pre>
                 
                 
                 
-                
                 <div class="refs-line refs-scenarios refs-none">No scenario uses this term.</div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/cbb9888f8112e42d2491e4303a95736928072632/examples/hotel-booking/test_hotel_booking.py#L149">examples/hotel-booking/test_hotel_booking.py:149</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/e102acd41afd8c12a4c9071d94558bac83291702/examples/hotel-booking/test_hotel_booking.py#L149">examples/hotel-booking/test_hotel_booking.py:149</a></div>
                 
               </div>
             </div>
@@ -4079,7 +4050,7 @@ E     + unsupported payment method</pre>
               <span class="term-name">loyalty points<button type="button" class="anchor-link copy-menu-trigger" title="Copy link or citation" aria-label="Copy link or citation" aria-haspopup="menu" aria-expanded="false" data-anchor="view=glossary&amp;term=loyalty-points" data-citation-kind="term" data-citation-key="loyalty-points" @click.stop="toggleCopyMenu($el)"><svg width="14" height="14" aria-hidden="true"><use href="#icon-copy"/></svg></button></span>
             </span>
             <div class="entry-body">
-              <div class="entry-def"><span class="entry-def-badge" >Undefined</span></div>
+              <div class="entry-def"><span class="entry-def-badge">Undefined</span></div>
               <div class="entry-summary meta-list"><span>1 story</span></div>
             </div>
           </div>
@@ -4098,11 +4069,10 @@ E     + unsupported payment method</pre>
                 
                 
                 
-                
                 <div class="refs-line refs-scenarios refs-none">No scenario uses this term.</div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/cbb9888f8112e42d2491e4303a95736928072632/examples/hotel-booking/test_hotel_booking.py#L150">examples/hotel-booking/test_hotel_booking.py:150</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/e102acd41afd8c12a4c9071d94558bac83291702/examples/hotel-booking/test_hotel_booking.py#L150">examples/hotel-booking/test_hotel_booking.py:150</a></div>
                 
               </div>
             </div>
@@ -4396,6 +4366,9 @@ function scenarioFromParam(value) {
 const NO_TERMS = '!no-terms';
 const NO_TAGS = '!untagged';
 
+const TERM_KINDS = ['actor', 'object', 'activity', 'uncategorized'];
+const allKindsShown = () => Object.fromEntries(TERM_KINDS.map(kind => [kind, true]));
+
 
 
 
@@ -4555,7 +4528,7 @@ function reportApp() {
     themeChoice: theme.choice,
     selectedStory: storyIds[0] || null,
     glossarySearch: '',
-    glossaryKindFilter: { actor: true, object: true, activity: true, uncategorized: true },
+    glossaryKindFilter: allKindsShown(),
     glossaryDefinitionFilter: 'all',
 
 
@@ -4704,8 +4677,7 @@ function reportApp() {
       if (this.glossaryGrouping === 'section') {
         return [...counts.section.keys()].some(key => this.sectionShown(key));
       }
-      return ['actor', 'object', 'activity', 'uncategorized']
-        .some(k => this.glossaryKindFilter[k] && counts.kind[k] > 0);
+      return TERM_KINDS.some(k => this.glossaryKindFilter[k] && counts.kind[k] > 0);
     },
     sectionShown(key) {
       return !this.sectionFilters.length || this.sectionFilters.includes(key);
@@ -5060,7 +5032,7 @@ function reportApp() {
     _resetTermFilters() {
       this.glossarySearch = '';
       this.glossaryDefinitionFilter = 'all';
-      this.glossaryKindFilter = { actor: true, object: true, activity: true, uncategorized: true };
+      this.glossaryKindFilter = allKindsShown();
       this.sectionFilters = [];
     },
     filterScenariosByTerm(id) {
@@ -5142,8 +5114,7 @@ function reportApp() {
       }
     },
     toggleAttachment(key) {
-      if (this.expandedAttachments[key]) delete this.expandedAttachments[key];
-      else this.expandedAttachments[key] = true;
+      this._toggle(this.expandedAttachments, key);
     },
     openImage(button) {
       const { src, alt } = button.querySelector('img');
@@ -5408,13 +5379,13 @@ function reportApp() {
 
 
 
-      this.$watch('search', () => { if (!this._suppressHashWrite) this._writeHash('replace'); });
+      this.$watch('search', () => this._writeHash('replace'));
       ['tagFilters', 'termFilters', 'suiteFilter', 'sentenceFilter', 'shownStatuses', 'sectionFilters'].forEach(key => {
-        this.$watch(key, () => { if (!this._suppressHashWrite) this._writeHash('push'); });
+        this.$watch(key, () => this._writeHash('push'));
       });
       ['mainView', 'selectedStory'].forEach(key => {
         this.$watch(key, () => {
-          if (!this._suppressHashWrite) this._writeHash('push');
+          this._writeHash('push');
           this.fillStoryCards();
         });
       });
@@ -5638,8 +5609,7 @@ function reportApp() {
       this._readFacets(params, keep);
       keep('view', first('view'), v => v === deserializeView(params));
       keep('story', first('story'), s => storyIds.includes(s));
-      if (params.has('q')) this.search = params.get('q');
-      else this.search = '';
+      this.search = params.get('q') ?? '';
       this.mainView = deserializeView(params);
       this.selectedStory = deserializeStory(params);
 
@@ -5688,6 +5658,7 @@ function reportApp() {
       this.$nextTick(() => { this.staleLink = stale; });
     },
     _writeHash(mode = 'push') {
+      if (this._suppressHashWrite) return;
       serializeHash(this._hashParams(), mode);
     },
     _hashParams() {

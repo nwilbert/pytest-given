@@ -2,7 +2,7 @@
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json",
   "metadata": {
     "project": "pytest-given",
-    "timestamp": "2026-12-26T12:43:21.978232+00:00",
+    "timestamp": "2026-12-27T10:54:33.396228+00:00",
     "tools": [
       {
         "role": "language",
@@ -20,7 +20,7 @@
         "version": "0.8.0"
       }
     ],
-    "commit_sha": "cbb9888f8112e42d2491e4303a95736928072632",
+    "commit_sha": "e102acd41afd8c12a4c9071d94558bac83291702",
     "title": "pytest-given Self-Report",
     "report_url": "https://nwilbert.github.io/pytest-given/dev/examples/self-report.html",
     "kind": "report",
@@ -55,7 +55,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 66,
+      "duration_ms": 64,
       "steps": [
         {
           "phase": "given",
@@ -540,7 +540,7 @@
       "slug": "cli/cli_glossary_only_renders_just_the_glossary",
       "tags": [],
       "status": "passed",
-      "duration_ms": 52,
+      "duration_ms": 50,
       "steps": [
         {
           "phase": "given",
@@ -684,7 +684,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 53,
+      "duration_ms": 51,
       "steps": [
         {
           "phase": "given",
@@ -970,7 +970,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 7,
+      "duration_ms": 8,
       "steps": [
         {
           "phase": "given",
@@ -1679,7 +1679,7 @@
         "spec/citations-list"
       ],
       "status": "passed",
-      "duration_ms": 2,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -1965,7 +1965,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 159,
+      "duration_ms": 165,
       "steps": [
         {
           "phase": "given",
@@ -2145,7 +2145,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 71,
+      "duration_ms": 75,
       "steps": [
         {
           "phase": "given",
@@ -2239,7 +2239,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 142,
+      "duration_ms": 147,
       "steps": [
         {
           "phase": "given",
@@ -2358,7 +2358,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 72,
+      "duration_ms": 71,
       "steps": [
         {
           "phase": "given",
@@ -2477,7 +2477,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 99,
+      "duration_ms": 101,
       "steps": [
         {
           "phase": "given",
@@ -2607,7 +2607,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 173,
+      "duration_ms": 168,
       "steps": [
         {
           "phase": "given",
@@ -2770,7 +2770,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 147,
+      "duration_ms": 143,
       "steps": [
         {
           "phase": "given",
@@ -3058,7 +3058,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 73,
+      "duration_ms": 71,
       "steps": [
         {
           "phase": "given",
@@ -3224,7 +3224,7 @@
       "slug": "cli_skills/install_removes_a_link_where_a_skill_directory_goes",
       "tags": [],
       "status": "passed",
-      "duration_ms": 5,
+      "duration_ms": 4,
       "steps": [
         {
           "phase": "given",
@@ -3336,7 +3336,7 @@
       "slug": "plugin/a_scenario_reaches_the_report_with_its_tags_and_term_refs",
       "tags": [],
       "status": "passed",
-      "duration_ms": 30,
+      "duration_ms": 31,
       "steps": [
         {
           "phase": "given",
@@ -3518,7 +3518,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 27,
+      "duration_ms": 28,
       "steps": [
         {
           "phase": "given",
@@ -3604,7 +3604,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 50,
+      "duration_ms": 44,
       "steps": [
         {
           "phase": "given",
@@ -3700,7 +3700,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 23,
+      "duration_ms": 19,
       "steps": [
         {
           "phase": "given",
@@ -3798,7 +3798,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 31,
+      "duration_ms": 28,
       "steps": [
         {
           "phase": "given",
@@ -3878,7 +3878,7 @@
       "slug": "plugin/unannotated_test_not_in_report",
       "tags": [],
       "status": "passed",
-      "duration_ms": 27,
+      "duration_ms": 26,
       "steps": [
         {
           "phase": "given",
@@ -3987,7 +3987,7 @@
       "slug": "plugin/step_fixture_appears_as_given_step",
       "tags": [],
       "status": "passed",
-      "duration_ms": 28,
+      "duration_ms": 27,
       "steps": [
         {
           "phase": "given",
@@ -4116,7 +4116,7 @@
       "slug": "plugin/a_scenario_is_timed_from_past_its_step_fixture_setup",
       "tags": [],
       "status": "passed",
-      "duration_ms": 532,
+      "duration_ms": 553,
       "steps": [
         {
           "phase": "given",
@@ -4243,7 +4243,7 @@
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 34,
+      "duration_ms": 44,
       "steps": [
         {
           "phase": "given",
@@ -4617,7 +4617,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 20,
+      "duration_ms": 18,
       "steps": [
         {
           "phase": "given",
@@ -4688,7 +4688,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 21,
+      "duration_ms": 19,
       "steps": [
         {
           "phase": "given",
@@ -4801,7 +4801,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 27,
+      "duration_ms": 25,
       "steps": [
         {
           "phase": "given",
@@ -5142,7 +5142,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 21,
+      "duration_ms": 17,
       "steps": [
         {
           "phase": "given",
@@ -5265,7 +5265,7 @@
         "spec/language-neutral-schema"
       ],
       "status": "passed",
-      "duration_ms": 60,
+      "duration_ms": 63,
       "steps": [
         {
           "phase": "given",
@@ -5472,7 +5472,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 52,
+      "duration_ms": 51,
       "steps": [
         {
           "phase": "given",
@@ -5608,7 +5608,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 43,
+      "duration_ms": 41,
       "steps": [
         {
           "phase": "given",
@@ -5743,7 +5743,7 @@
       "slug": "plugin/marked_expected_failure_is_xfailed",
       "tags": [],
       "status": "passed",
-      "duration_ms": 29,
+      "duration_ms": 28,
       "steps": [
         {
           "phase": "given",
@@ -5861,7 +5861,7 @@
       "slug": "plugin/a_rerun_scenario_is_reported_as_its_last_attempt",
       "tags": [],
       "status": "passed",
-      "duration_ms": 31,
+      "duration_ms": 29,
       "steps": [
         {
           "phase": "given",
@@ -5995,7 +5995,7 @@
         "spec/definition-refs"
       ],
       "status": "passed",
-      "duration_ms": 34,
+      "duration_ms": 29,
       "steps": [
         {
           "phase": "given",
@@ -6126,7 +6126,7 @@
       "slug": "plugin/editor_source_link_resolves_against_the_rootdir",
       "tags": [],
       "status": "passed",
-      "duration_ms": 84,
+      "duration_ms": 78,
       "steps": [
         {
           "phase": "given",
@@ -6202,7 +6202,7 @@
       "slug": "plugin/scenario_matched_against_two_stories",
       "tags": [],
       "status": "passed",
-      "duration_ms": 30,
+      "duration_ms": 29,
       "steps": [
         {
           "phase": "given",
@@ -6362,7 +6362,7 @@
       "slug": "plugin/a_declared_story_no_scenario_covers_appears",
       "tags": [],
       "status": "passed",
-      "duration_ms": 28,
+      "duration_ms": 26,
       "steps": [
         {
           "phase": "given",
@@ -6498,7 +6498,7 @@
       "slug": "plugin/a_pinned_scenario_still_counts_its_step_pins",
       "tags": [],
       "status": "passed",
-      "duration_ms": 33,
+      "duration_ms": 31,
       "steps": [
         {
           "phase": "given",
@@ -6789,7 +6789,7 @@
       "slug": "plugin/a_wide_fixture_pin_counts_in_every_scenario_it_reaches",
       "tags": [],
       "status": "passed",
-      "duration_ms": 28,
+      "duration_ms": 30,
       "steps": [
         {
           "phase": "given",
@@ -7074,7 +7074,7 @@
       "slug": "plugin/a_given_annotation_retells_the_step_fixture_pins",
       "tags": [],
       "status": "passed",
-      "duration_ms": 87,
+      "duration_ms": 85,
       "steps": [
         {
           "phase": "given",
@@ -7301,7 +7301,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 289,
+      "duration_ms": 303,
       "steps": [
         {
           "phase": "given",
@@ -7428,7 +7428,7 @@
       "slug": "plugin/glossary_in_a_test_module_is_discovered_without_a_story",
       "tags": [],
       "status": "passed",
-      "duration_ms": 28,
+      "duration_ms": 29,
       "steps": [
         {
           "phase": "given",
@@ -7543,7 +7543,7 @@
       "slug": "plugin/a_glossary_constructed_in_a_test_does_not_count",
       "tags": [],
       "status": "passed",
-      "duration_ms": 25,
+      "duration_ms": 27,
       "steps": [
         {
           "phase": "given",
@@ -7646,7 +7646,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 21,
+      "duration_ms": 18,
       "steps": [
         {
           "phase": "given",
@@ -7769,7 +7769,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 57,
+      "duration_ms": 63,
       "steps": [
         {
           "phase": "given",
@@ -7898,7 +7898,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 72,
+      "duration_ms": 74,
       "steps": [
         {
           "phase": "given",
@@ -8168,7 +8168,7 @@
       "slug": "plugin/given_md_prints_fenced_block",
       "tags": [],
       "status": "passed",
-      "duration_ms": 25,
+      "duration_ms": 27,
       "steps": [
         {
           "phase": "given",
@@ -8250,7 +8250,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 124,
+      "duration_ms": 128,
       "steps": [
         {
           "phase": "given",
@@ -8437,7 +8437,7 @@
       "slug": "plugin/given_md_lines_ini_drops_the_anchor_line",
       "tags": [],
       "status": "passed",
-      "duration_ms": 24,
+      "duration_ms": 25,
       "steps": [
         {
           "phase": "given",
@@ -8527,7 +8527,7 @@
       "slug": "plugin/given_md_source_shows_the_test_function",
       "tags": [],
       "status": "passed",
-      "duration_ms": 26,
+      "duration_ms": 28,
       "steps": [
         {
           "phase": "given",
@@ -8621,7 +8621,7 @@
       "slug": "plugin/given_html_alone_writes_no_json",
       "tags": [],
       "status": "passed",
-      "duration_ms": 81,
+      "duration_ms": 77,
       "steps": [
         {
           "phase": "given",
@@ -8707,7 +8707,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 8,
+      "duration_ms": 13,
       "steps": [
         {
           "phase": "given",
@@ -8891,7 +8891,7 @@
       "slug": "plugin/given_title_cli_flag_names_the_report",
       "tags": [],
       "status": "passed",
-      "duration_ms": 26,
+      "duration_ms": 29,
       "steps": [
         {
           "phase": "given",
@@ -8993,7 +8993,7 @@
       "slug": "plugin/given_theme_cli_flag_sets_the_report_default",
       "tags": [],
       "status": "passed",
-      "duration_ms": 78,
+      "duration_ms": 83,
       "steps": [
         {
           "phase": "given",
@@ -9084,7 +9084,7 @@
       "slug": "plugin/md_on_stdout_is_utf8_on_a_codepage_console",
       "tags": [],
       "status": "passed",
-      "duration_ms": 322,
+      "duration_ms": 334,
       "steps": [
         {
           "phase": "given",
@@ -9158,7 +9158,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 9,
+      "duration_ms": 10,
       "steps": [
         {
           "phase": "given",
@@ -9261,7 +9261,7 @@
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 27,
+      "duration_ms": 29,
       "steps": [
         {
           "phase": "given",
@@ -9641,7 +9641,7 @@
         "spec/boolean-phrases"
       ],
       "status": "passed",
-      "duration_ms": 26,
+      "duration_ms": 28,
       "steps": [
         {
           "phase": "given",
@@ -9808,7 +9808,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 29,
+      "duration_ms": 30,
       "steps": [
         {
           "phase": "given",
@@ -9951,7 +9951,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 16,
+      "duration_ms": 17,
       "steps": [
         {
           "phase": "given",
@@ -10079,7 +10079,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 16,
+      "duration_ms": 17,
       "steps": [
         {
           "phase": "given",
@@ -10208,7 +10208,7 @@
       "slug": "plugin_file_glossary/file_glossary_kinds_resolved_in_report",
       "tags": [],
       "status": "passed",
-      "duration_ms": 324,
+      "duration_ms": 339,
       "steps": [
         {
           "phase": "given",
@@ -10386,7 +10386,7 @@
         "spec/glossary-sections"
       ],
       "status": "passed",
-      "duration_ms": 379,
+      "duration_ms": 388,
       "steps": [
         {
           "phase": "given",
@@ -10590,7 +10590,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 83,
+      "duration_ms": 84,
       "steps": [
         {
           "phase": "given",
@@ -10697,7 +10697,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 80,
+      "duration_ms": 82,
       "steps": [
         {
           "phase": "given",
@@ -10793,7 +10793,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 26,
+      "duration_ms": 27,
       "steps": [
         {
           "phase": "given",
@@ -10872,7 +10872,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 71,
+      "duration_ms": 72,
       "steps": [
         {
           "phase": "given",
@@ -11023,7 +11023,7 @@
       "slug": "plugin_lint/disabled_by_default_records_no_sources_and_reports_nothing",
       "tags": [],
       "status": "passed",
-      "duration_ms": 15,
+      "duration_ms": 16,
       "steps": [
         {
           "phase": "given",
@@ -11127,7 +11127,7 @@
       "slug": "plugin_lint/enabled_error_finding_fails_the_run",
       "tags": [],
       "status": "passed",
-      "duration_ms": 16,
+      "duration_ms": 17,
       "steps": [
         {
           "phase": "given",
@@ -11356,7 +11356,7 @@
       "slug": "plugin_lint/warn_override_prints_but_does_not_fail",
       "tags": [],
       "status": "passed",
-      "duration_ms": 16,
+      "duration_ms": 17,
       "steps": [
         {
           "phase": "given",
@@ -11728,7 +11728,7 @@
       "slug": "plugin_lint/the_flag_overrides_the_ini_in_both_directions",
       "tags": [],
       "status": "passed",
-      "duration_ms": 30,
+      "duration_ms": 32,
       "steps": [
         {
           "phase": "given",
@@ -11843,7 +11843,7 @@
       "slug": "plugin_lint/lint_error_does_not_mask_a_more_specific_exit_code",
       "tags": [],
       "status": "passed",
-      "duration_ms": 14,
+      "duration_ms": 15,
       "steps": [
         {
           "phase": "given",
@@ -11942,7 +11942,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 79,
+      "duration_ms": 81,
       "steps": [
         {
           "phase": "given",
@@ -12034,7 +12034,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 50,
+      "duration_ms": 47,
       "steps": [
         {
           "phase": "given",
@@ -12187,7 +12187,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 22,
+      "duration_ms": 28,
       "steps": [
         {
           "phase": "given",
@@ -12342,7 +12342,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 496,
+      "duration_ms": 490,
       "steps": [
         {
           "phase": "given",
@@ -26232,7 +26232,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -27371,7 +27371,7 @@
         "spec/citations-list"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 3,
       "steps": [
         {
           "phase": "given",
@@ -28767,7 +28767,7 @@
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 3,
       "steps": [
         {
           "phase": "given",
@@ -29649,7 +29649,7 @@
         "spec/term-citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -33737,7 +33737,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/delta/test_terms.py",
-        "line": 44
+        "line": 46
       },
       "story_ids": [],
       "pins": null
@@ -33842,7 +33842,101 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/delta/test_terms.py",
-        "line": 75
+        "line": 77
+      },
+      "story_ids": [],
+      "pins": null
+    },
+    {
+      "id": "tests/unit/delta/test_terms.py::test_a_term_whose_avoided_words_alone_changed_is_changed",
+      "narration": {
+        "text": "A term whose avoided words alone changed is listed as changed",
+        "parts": [
+          {
+            "value": "A "
+          },
+          {
+            "term_id": "term",
+            "display": "term"
+          },
+          {
+            "value": " whose "
+          },
+          {
+            "term_id": "avoided-word",
+            "display": "avoided words"
+          },
+          {
+            "value": " alone changed is listed as changed"
+          }
+        ]
+      },
+      "suite": [
+        "tests",
+        "unit",
+        "delta",
+        "test_terms"
+      ],
+      "case_identity": null,
+      "slug": "terms/a_term_whose_avoided_words_alone_changed_is_changed",
+      "tags": [
+        "delta",
+        "spec/delta-report"
+      ],
+      "status": "passed",
+      "duration_ms": 0,
+      "steps": [
+        {
+          "phase": "given",
+          "narration": {
+            "text": "a glossary whose Guest avoids \"Customer\", and one that also avoids \"Client\"",
+            "parts": [
+              {
+                "value": "a "
+              },
+              {
+                "term_id": "glossary",
+                "display": "glossary"
+              },
+              {
+                "value": " whose Guest avoids \"Customer\", and one that also avoids \"Client\""
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "when",
+          "narration": {
+            "text": "the terms are aligned",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "Guest is listed as changed",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        }
+      ],
+      "parameters": null,
+      "error": null,
+      "reason": null,
+      "source": {
+        "relpath": "tests/unit/delta/test_terms.py",
+        "line": 159
       },
       "story_ids": [],
       "pins": null
@@ -35040,7 +35134,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 576
+        "line": 573
       },
       "story_ids": [],
       "pins": null
@@ -35182,7 +35276,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 796
+        "line": 793
       },
       "story_ids": [],
       "pins": null
@@ -35313,7 +35407,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 917
+        "line": 914
       },
       "story_ids": [],
       "pins": null
@@ -35452,7 +35546,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1018
+        "line": 1015
       },
       "story_ids": [],
       "pins": null
@@ -35559,7 +35653,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1037
+        "line": 1034
       },
       "story_ids": [],
       "pins": null
@@ -35666,7 +35760,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1104
+        "line": 1101
       },
       "story_ids": [],
       "pins": null
@@ -35763,7 +35857,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1425
+        "line": 1422
       },
       "story_ids": [],
       "pins": null
@@ -35871,7 +35965,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1441
+        "line": 1438
       },
       "story_ids": [],
       "pins": null
@@ -35979,7 +36073,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1484
+        "line": 1481
       },
       "story_ids": [],
       "pins": null
@@ -36092,7 +36186,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1566
+        "line": 1563
       },
       "story_ids": [],
       "pins": null
@@ -36230,7 +36324,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1913
+        "line": 1904
       },
       "story_ids": [],
       "pins": null
@@ -36361,7 +36455,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1970
+        "line": 1961
       },
       "story_ids": [],
       "pins": null
@@ -36499,7 +36593,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 2123
+        "line": 2114
       },
       "story_ids": [],
       "pins": null
@@ -36637,7 +36731,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 2155
+        "line": 2146
       },
       "story_ids": [],
       "pins": null
@@ -36686,7 +36780,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 0,
       "steps": [
         {
           "phase": "given",
@@ -36771,7 +36865,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 2211
+        "line": 2202
       },
       "story_ids": [],
       "pins": null
@@ -36892,7 +36986,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 2762
+        "line": 2753
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -37022,7 +37116,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 2922
+        "line": 2913
       },
       "story_ids": [],
       "pins": null
@@ -37149,7 +37243,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 3039
+        "line": 3030
       },
       "story_ids": [],
       "pins": null
@@ -37339,7 +37433,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 3069
+        "line": 3060
       },
       "story_ids": [],
       "pins": null
@@ -37458,7 +37552,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 3188
+        "line": 3179
       },
       "story_ids": [],
       "pins": null
@@ -37589,7 +37683,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 3436
+        "line": 3427
       },
       "story_ids": [],
       "pins": null
@@ -37720,7 +37814,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 3503
+        "line": 3494
       },
       "story_ids": [],
       "pins": null
@@ -37844,7 +37938,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 3527
+        "line": 3518
       },
       "story_ids": [],
       "pins": null
@@ -39876,7 +39970,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/model/test_serde.py",
-        "line": 548
+        "line": 537
       },
       "story_ids": [],
       "pins": null
@@ -40012,7 +40106,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/model/test_serde.py",
-        "line": 1002
+        "line": 991
       },
       "story_ids": [],
       "pins": null
@@ -40106,7 +40200,7 @@
           "attachments": [
             {
               "label": "Report data",
-              "content": "{\n  \"$schema\": \"https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json\",\n  \"metadata\": {\n    \"project\": \"p\",\n    \"timestamp\": \"t\",\n    \"tools\": [\n      {\n        \"role\": \"language\",\n        \"name\": \"Python\",\n        \"version\": \"3.14.0\"\n      },\n      {\n        \"role\": \"runner\",\n        \"name\": \"pytest\",\n        \"version\": \"8\"\n      },\n      {\n        \"role\": \"recorder\",\n        \"name\": \"pytest-given\",\n        \"version\": \"0\"\n      }\n    ],\n    \"commit_sha\": null,\n    \"title\": null,\n    \"report_url\": null,\n    \"kind\": \"report\",\n    \"schema_version\": 1\n  },\n  \"scenarios\": [\n    {\n      \"id\": \"t\",\n      \"narration\": {\n        \"text\": \"s\",\n        \"parts\": []\n      },\n      \"suite\": [\n        \"m\"\n      ],\n      \"case_identity\": null,\n      \"slug\": \"t\",\n      \"tags\": [],\n      \"status\": \"passed\",\n      \"duration_ms\": 0,\n      \"steps\": [\n        {\n          \"phase\": \"when\",\n          \"narration\": {\n            \"text\": \"x\",\n            \"parts\": [\n              {\n                \"term_id\": \"guest\",\n                \"display\": \"Alice\"\n              },\n              {\n                \"term_id\": \"search\",\n                \"display\": \"searches\"\n              },\n              {\n                \"term_id\": \"room\",\n                \"display\": \"Deluxe Suite\"\n              }\n            ]\n          },\n          \"children\": [],\n          \"attachments\": [],\n          \"pins\": null,\n          \"fixture_name\": null\n        }\n      ],\n      \"parameters\": null,\n      \"error\": null,\n      \"reason\": null,\n      \"source\": null,\n      \"story_ids\": [\n        \"book\"\n      ],\n      \"pins\": null\n    }\n  ],\n  \"glossary\": {\n    \"terms\": [\n      {\n        \"id\": \"guest\",\n        \"kind\": \"actor\",\n        \"canonical\": \"Guest\",\n        \"definition\": null,\n        \"source\": null,\n        \"section\": null,\n        \"avoid\": []\n      },\n      {\n        \"id\": \"room\",\n        \"kind\": \"object\",\n        \"canonical\": \"Room\",\n        \"definition\": null,\n        \"source\": null,\n        \"section\": null,\n        \"avoid\": []\n      },\n      {\n        \"id\": \"search\",\n        \"kind\": \"activity\",\n        \"canonical\": \"search\",\n        \"definition\": null,\n        \"source\": null,\n        \"section\": null,\n        \"avoid\": []\n      }\n    ]\n  },\n  \"stories\": [\n    {\n      \"id\": \"book\",\n      \"title\": \"Book\",\n      \"sentences\": [\n        {\n          \"id\": 1,\n          \"clauses\": [\n            {\n              \"parts\": [\n                {\n                  \"term_id\": \"guest\",\n                  \"display\": \"Alice\"\n                },\n                {\n                  \"term_id\": \"search\",\n                  \"display\": \"searches for\"\n                },\n                {\n                  \"term_id\": \"room\",\n                  \"display\": \"Deluxe Suite\"\n                }\n              ]\n            }\n          ],\n          \"name\": null\n        }\n      ],\n      \"source\": null\n    }\n  ]\n}",
+              "content": "{\n  \"$schema\": \"https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json\",\n  \"metadata\": {\n    \"project\": \"project\",\n    \"timestamp\": \"2026-01-01T00:00:00+00:00\",\n    \"tools\": [\n      {\n        \"role\": \"language\",\n        \"name\": \"Python\",\n        \"version\": \"3.14.0\"\n      },\n      {\n        \"role\": \"runner\",\n        \"name\": \"pytest\",\n        \"version\": \"9.0.0\"\n      },\n      {\n        \"role\": \"recorder\",\n        \"name\": \"pytest-given\",\n        \"version\": \"0.1.0\"\n      }\n    ],\n    \"commit_sha\": null,\n    \"title\": null,\n    \"report_url\": null,\n    \"kind\": \"report\",\n    \"schema_version\": 1\n  },\n  \"scenarios\": [\n    {\n      \"id\": \"t\",\n      \"narration\": {\n        \"text\": \"s\",\n        \"parts\": []\n      },\n      \"suite\": [\n        \"m\"\n      ],\n      \"case_identity\": null,\n      \"slug\": \"t\",\n      \"tags\": [],\n      \"status\": \"passed\",\n      \"duration_ms\": 0,\n      \"steps\": [\n        {\n          \"phase\": \"when\",\n          \"narration\": {\n            \"text\": \"x\",\n            \"parts\": [\n              {\n                \"term_id\": \"guest\",\n                \"display\": \"Alice\"\n              },\n              {\n                \"term_id\": \"search\",\n                \"display\": \"searches\"\n              },\n              {\n                \"term_id\": \"room\",\n                \"display\": \"Deluxe Suite\"\n              }\n            ]\n          },\n          \"children\": [],\n          \"attachments\": [],\n          \"pins\": null,\n          \"fixture_name\": null\n        }\n      ],\n      \"parameters\": null,\n      \"error\": null,\n      \"reason\": null,\n      \"source\": null,\n      \"story_ids\": [\n        \"book\"\n      ],\n      \"pins\": null\n    }\n  ],\n  \"glossary\": {\n    \"terms\": [\n      {\n        \"id\": \"guest\",\n        \"kind\": \"actor\",\n        \"canonical\": \"Guest\",\n        \"definition\": null,\n        \"source\": null,\n        \"section\": null,\n        \"avoid\": []\n      },\n      {\n        \"id\": \"room\",\n        \"kind\": \"object\",\n        \"canonical\": \"Room\",\n        \"definition\": null,\n        \"source\": null,\n        \"section\": null,\n        \"avoid\": []\n      },\n      {\n        \"id\": \"search\",\n        \"kind\": \"activity\",\n        \"canonical\": \"search\",\n        \"definition\": null,\n        \"source\": null,\n        \"section\": null,\n        \"avoid\": []\n      }\n    ]\n  },\n  \"stories\": [\n    {\n      \"id\": \"book\",\n      \"title\": \"Book\",\n      \"sentences\": [\n        {\n          \"id\": 1,\n          \"clauses\": [\n            {\n              \"parts\": [\n                {\n                  \"term_id\": \"guest\",\n                  \"display\": \"Alice\"\n                },\n                {\n                  \"term_id\": \"search\",\n                  \"display\": \"searches for\"\n                },\n                {\n                  \"term_id\": \"room\",\n                  \"display\": \"Deluxe Suite\"\n                }\n              ]\n            }\n          ],\n          \"name\": null\n        }\n      ],\n      \"source\": null\n    }\n  ]\n}",
               "content_type": "json"
             }
           ],
@@ -40182,7 +40276,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/model/test_term_refs.py",
-        "line": 66
+        "line": 37
       },
       "story_ids": [],
       "pins": null
@@ -40300,7 +40394,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/model/test_term_refs.py",
-        "line": 171
+        "line": 142
       },
       "story_ids": [],
       "pins": null
@@ -40438,7 +40532,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/model/test_term_refs.py",
-        "line": 201
+        "line": 172
       },
       "story_ids": [],
       "pins": null
@@ -40548,7 +40642,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/model/test_term_refs.py",
-        "line": 256
+        "line": 227
       },
       "story_ids": [],
       "pins": null
@@ -40690,7 +40784,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/model/test_term_refs.py",
-        "line": 304
+        "line": 275
       },
       "story_ids": [],
       "pins": null
@@ -40842,131 +40936,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/model/test_term_refs.py",
-        "line": 390
-      },
-      "story_ids": [],
-      "pins": null
-    },
-    {
-      "id": "tests/unit/model/test_term_refs.py::test_glossary_aggregations_annotates_fixture_provenance",
-      "narration": {
-        "text": "An instance seen in a fixture step records its fixture provenance",
-        "parts": [
-          {
-            "value": "An "
-          },
-          {
-            "term_id": "instance",
-            "display": "instance"
-          },
-          {
-            "value": " seen in a fixture "
-          },
-          {
-            "term_id": "step",
-            "display": "step"
-          },
-          {
-            "value": " records its fixture provenance"
-          }
-        ]
-      },
-      "suite": [
-        "tests",
-        "unit",
-        "model",
-        "test_term_refs"
-      ],
-      "case_identity": null,
-      "slug": "term_refs/glossary_aggregations_annotates_fixture_provenance",
-      "tags": [],
-      "status": "passed",
-      "duration_ms": 0,
-      "steps": [
-        {
-          "phase": "given",
-          "narration": {
-            "text": "a scenario whose fixture-sourced step names an instance",
-            "parts": [
-              {
-                "value": "a "
-              },
-              {
-                "term_id": "scenario",
-                "display": "scenario"
-              },
-              {
-                "value": " whose fixture-sourced "
-              },
-              {
-                "term_id": "step",
-                "display": "step"
-              },
-              {
-                "value": " names an "
-              },
-              {
-                "term_id": "instance",
-                "display": "instance"
-              }
-            ]
-          },
-          "children": [],
-          "attachments": [],
-          "pins": null,
-          "fixture_name": null
-        },
-        {
-          "phase": "when",
-          "narration": {
-            "text": "the glossary aggregations are built",
-            "parts": [
-              {
-                "value": "the "
-              },
-              {
-                "term_id": "glossary",
-                "display": "glossary"
-              },
-              {
-                "value": " aggregations are built"
-              }
-            ]
-          },
-          "children": [],
-          "attachments": [],
-          "pins": null,
-          "fixture_name": null
-        },
-        {
-          "phase": "then",
-          "narration": {
-            "text": "the instance carries the fixture name",
-            "parts": [
-              {
-                "value": "the "
-              },
-              {
-                "term_id": "instance",
-                "display": "instance"
-              },
-              {
-                "value": " carries the fixture name"
-              }
-            ]
-          },
-          "children": [],
-          "attachments": [],
-          "pins": null,
-          "fixture_name": null
-        }
-      ],
-      "parameters": null,
-      "error": null,
-      "reason": null,
-      "source": {
-        "relpath": "tests/unit/model/test_term_refs.py",
-        "line": 430
+        "line": 361
       },
       "story_ids": [],
       "pins": null
@@ -41082,7 +41052,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/model/test_term_refs.py",
-        "line": 519
+        "line": 432
       },
       "story_ids": [],
       "pins": null
@@ -41216,7 +41186,267 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/plugin/test_node_ids.py",
-        "line": 72
+        "line": 59
+      },
+      "story_ids": [],
+      "pins": null
+    },
+    {
+      "id": "tests/unit/report/delta/test_html_renderer.py::test_a_changed_term_marks_the_avoided_words_only_one_side_has",
+      "narration": {
+        "text": "A term listed on a delta report shows how its avoided words changed",
+        "parts": [
+          {
+            "value": "A "
+          },
+          {
+            "term_id": "term",
+            "display": "term"
+          },
+          {
+            "value": " listed on a "
+          },
+          {
+            "term_id": "delta-report",
+            "display": "delta report"
+          },
+          {
+            "value": " shows how its "
+          },
+          {
+            "term_id": "avoided-word",
+            "display": "avoided words"
+          },
+          {
+            "value": " changed"
+          }
+        ]
+      },
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "delta",
+        "test_html_renderer"
+      ],
+      "case_identity": null,
+      "slug": "html_renderer/a_changed_term_marks_the_avoided_words_only_one_side_has",
+      "tags": [
+        "delta",
+        "spec/delta-report"
+      ],
+      "status": "passed",
+      "duration_ms": 1,
+      "steps": [
+        {
+          "phase": "given",
+          "narration": {
+            "text": "a before glossary whose Invoice avoids \"Folio\" and \"Statement\"",
+            "parts": [
+              {
+                "value": "a before "
+              },
+              {
+                "term_id": "glossary",
+                "display": "glossary"
+              },
+              {
+                "value": " whose Invoice avoids \"Folio\" and \"Statement\""
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "given",
+          "narration": {
+            "text": "an after one that defines it otherwise and avoids \"Folio\" and \"Slip\"",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "when",
+          "narration": {
+            "text": "the delta report lists the term",
+            "parts": [
+              {
+                "value": "the "
+              },
+              {
+                "term_id": "delta-report",
+                "display": "delta report"
+              },
+              {
+                "value": " lists the "
+              },
+              {
+                "term_id": "term",
+                "display": "term"
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "the before side marks \"Statement\" removed, and \"Folio\" not at all",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "the after side marks \"Slip\" added, and \"Folio\" not at all",
+            "parts": []
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        }
+      ],
+      "parameters": null,
+      "error": null,
+      "reason": null,
+      "source": {
+        "relpath": "tests/unit/report/delta/test_html_renderer.py",
+        "line": 426
+      },
+      "story_ids": [],
+      "pins": null
+    },
+    {
+      "id": "tests/unit/report/delta/test_html_renderer.py::test_the_glossary_search_matches_names_and_avoided_words_of_both_sides",
+      "narration": {
+        "text": "The Glossary search on a delta report finds a term by its name and its avoided words",
+        "parts": [
+          {
+            "value": "The Glossary search on a "
+          },
+          {
+            "term_id": "delta-report",
+            "display": "delta report"
+          },
+          {
+            "value": " finds a "
+          },
+          {
+            "term_id": "term",
+            "display": "term"
+          },
+          {
+            "value": " by its name and its "
+          },
+          {
+            "term_id": "avoided-word",
+            "display": "avoided words"
+          }
+        ]
+      },
+      "suite": [
+        "tests",
+        "unit",
+        "report",
+        "delta",
+        "test_html_renderer"
+      ],
+      "case_identity": null,
+      "slug": "html_renderer/the_glossary_search_matches_names_and_avoided_words_of_both_sides",
+      "tags": [
+        "delta",
+        "spec/delta-report"
+      ],
+      "status": "passed",
+      "duration_ms": 69,
+      "steps": [
+        {
+          "phase": "given",
+          "narration": {
+            "text": "a before glossary whose Guest avoids \"Customer (too broad)\", and an after one that defines it otherwise and avoids \"Client\"",
+            "parts": [
+              {
+                "value": "a before "
+              },
+              {
+                "term_id": "glossary",
+                "display": "glossary"
+              },
+              {
+                "value": " whose Guest avoids \"Customer (too broad)\", and an after one that defines it otherwise and avoids \"Client\""
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "when",
+          "narration": {
+            "text": "the delta report is rendered",
+            "parts": [
+              {
+                "value": "the "
+              },
+              {
+                "term_id": "delta-report",
+                "display": "delta report"
+              },
+              {
+                "value": " is rendered"
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "the search text of its card is the name and the avoided words of both sides, one per line and without the note",
+            "parts": [
+              {
+                "value": "the search text of its card is the name and the "
+              },
+              {
+                "term_id": "avoided-word",
+                "display": "avoided words"
+              },
+              {
+                "value": " of both sides, one per line and without the note"
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        }
+      ],
+      "parameters": null,
+      "error": null,
+      "reason": null,
+      "source": {
+        "relpath": "tests/unit/report/delta/test_html_renderer.py",
+        "line": 475
       },
       "story_ids": [],
       "pins": null
@@ -46148,7 +46378,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/report/test_story_view.py",
-        "line": 247
+        "line": 217
       },
       "story_ids": [],
       "pins": null
@@ -46187,7 +46417,7 @@
       "slug": "story_view/build_story_rollups_lists_a_scenario_under_each_bound_story",
       "tags": [],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -46287,7 +46517,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/report/test_story_view.py",
-        "line": 423
+        "line": 398
       },
       "story_ids": [],
       "pins": null
@@ -46408,7 +46638,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/report/test_story_view.py",
-        "line": 472
+        "line": 447
       },
       "story_ids": [],
       "pins": null

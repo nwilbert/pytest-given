@@ -4034,6 +4034,13 @@
 - **then** it is removed under its old kind and added under its new one
 - **then** narration refs to it still compare as the same term
 
+## ✓ A «term» whose «avoided words» alone changed is listed as changed
+`tests/unit/delta/test_terms.py::test_a_term_whose_avoided_words_alone_changed_is_changed` · delta, spec/delta-report
+
+- **given** a «glossary» whose Guest avoids "Customer", and one that also avoids "Client"
+- **when** the terms are aligned
+- **then** Guest is listed as changed
+
 ## ✓ A «parametrized scenario» takes the «status» of its worst «case»: failed, then error, then xfailed, then passed, then skipped · 8 cases
 `tests/unit/grouping/test_grouping.py::test_a_parametrized_scenario_takes_its_worst_cases_status` · parametrization
 
@@ -4500,8 +4507,8 @@
         {
           "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json",
           "metadata": {
-            "project": "p",
-            "timestamp": "t",
+            "project": "project",
+            "timestamp": "2026-01-01T00:00:00+00:00",
             "tools": [
               {
                 "role": "language",
@@ -4511,12 +4518,12 @@
               {
                 "role": "runner",
                 "name": "pytest",
-                "version": "8"
+                "version": "9.0.0"
               },
               {
                 "role": "recorder",
                 "name": "pytest-given",
-                "version": "0"
+                "version": "0.1.0"
               }
             ],
             "commit_sha": null,
@@ -4679,13 +4686,6 @@
 - **when** the «glossary» aggregations are built
 - **then** the «term» lists the «story» but no «instance» and no «inflection»
 
-## ✓ An «instance» seen in a fixture «step» records its fixture provenance
-`tests/unit/model/test_term_refs.py::test_glossary_aggregations_annotates_fixture_provenance`
-
-- **given** a «scenario» whose fixture-sourced «step» names an «instance»
-- **when** the «glossary» aggregations are built
-- **then** the «instance» carries the fixture name
-
 ## ✓ The «term» index maps each «term» to its «scenarios» once
 `tests/unit/model/test_term_refs.py::test_build_term_scenario_index_dedups_and_includes_scenario_narration`
 
@@ -4701,6 +4701,22 @@
 - **then** the test beside them is its file and test name, without test\_ and .py
 - **then** each «per-case scenario» adds its «case ID»
 - **then** the tests named alike each add their directory
+
+## ✓ A «term» listed on a «delta report» shows how its «avoided words» changed
+`tests/unit/report/delta/test_html_renderer.py::test_a_changed_term_marks_the_avoided_words_only_one_side_has` · delta, spec/delta-report
+
+- **given** a before «glossary» whose Invoice avoids "Folio" and "Statement"
+- **given** an after one that defines it otherwise and avoids "Folio" and "Slip"
+- **when** the «delta report» lists the «term»
+- **then** the before side marks "Statement" removed, and "Folio" not at all
+- **then** the after side marks "Slip" added, and "Folio" not at all
+
+## ✓ The Glossary search on a «delta report» finds a «term» by its name and its «avoided words»
+`tests/unit/report/delta/test_html_renderer.py::test_the_glossary_search_matches_names_and_avoided_words_of_both_sides` · delta, spec/delta-report
+
+- **given** a before «glossary» whose Guest avoids "Customer (too broad)", and an after one that defines it otherwise and avoids "Client"
+- **when** the «delta report» is rendered
+- **then** the search text of its card is the name and the «avoided words» of both sides, one per line and without the note
 
 ## ✓ A «sentence» references its «terms», whatever surface form they take
 `tests/unit/report/test_coverage.py::test_sentence_term_refs_collects_term_ids_whatever_the_display`

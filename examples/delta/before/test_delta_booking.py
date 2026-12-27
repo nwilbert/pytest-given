@@ -27,7 +27,7 @@ receptionist = g.actor('Receptionist', 'Staff member who works the front desk.')
 
 room = g.work_object('Room', 'A bookable hotel room.')
 booking = g.work_object('Booking', 'A reservation for one room.')
-invoice = g.work_object('Invoice', 'A bill for a stay.')
+invoice = g.work_object('Invoice', 'A bill for a stay.', avoid=['Folio', 'Statement'])
 payment = g.work_object('Payment', 'Money transferred for a booking.')
 upgrade = g.work_object('Upgrade', 'A better room offered at the same rate.')
 

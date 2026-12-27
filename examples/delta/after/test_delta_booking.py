@@ -27,7 +27,11 @@ concierge = g.actor('Concierge', 'Staff member who arranges extras for guests.')
 
 suite = g.work_object('Suite', 'A bookable hotel room.')
 booking = g.work_object('Booking', 'A reservation for one room.')
-invoice = g.work_object('Invoice', 'The itemised bill of a stay, settled at check-out.')
+invoice = g.work_object(
+    'Invoice',
+    'The itemised bill of a stay, settled at check-out.',
+    avoid=['Folio', 'Charge sheet (accounting only)'],
+)
 payment = g.work_object('Payment', 'Money transferred for a booking.')
 upgrade = g.activity('upgrade', 'Move a guest to a better room at the same rate.')
 

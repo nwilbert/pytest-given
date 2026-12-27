@@ -7,6 +7,7 @@ import re
 import typing
 from collections.abc import Iterator
 
+from pytest_given import given, scenario, then, when
 from pytest_given.delta import DeltaData, DeltaSide, ScenarioDelta, Side, TextSegment
 from pytest_given.delta.build import DeltaInputs, build_delta
 from pytest_given.delta.renames import parse_rename_log
@@ -31,7 +32,7 @@ from pytest_given.report.delta.attachments import LineRow
 from pytest_given.report.delta.glossary import (
     DeltaGlossaryView,
     ListedTerm,
-    OtherForm,
+    SideEntry,
     term_ref_targets,
 )
 from pytest_given.report.delta.html_renderer import (
@@ -45,6 +46,7 @@ from pytest_given.report.delta.scenarios import (
     TableSide,
     TableView,
 )
+from tests.ubiquitous_language import pg
 from tests.unit.delta.builders import (
     built_delta,
     lit,
@@ -335,10 +337,7 @@ def test_a_term_card_links_only_the_listed_scenarios_that_refer_to_it() -> None:
         'scenario=t/stay',
     ]
     assert card.renamed_from is None
-    assert [card.scenario_count(side) for side in card.sides] == [
-        '3 scenarios',
-        '2 scenarios',
-    ]
+    assert card.unchanged_scenarios == 1
     # The Terms axis takes each scenario's terms from the side it is shown from.
     data = embedded_app_data(render_delta_html(delta, None))
     assert sorted(data['term_scenarios']['bill']) == [
@@ -348,7 +347,7 @@ def test_a_term_card_links_only_the_listed_scenarios_that_refer_to_it() -> None:
 
 
 def test_a_changed_term_reads_each_side_with_only_its_own_changes_marked():
-    """Its name, its definition's words, its other forms and its count."""
+    """Its name, its definition's words and its other forms."""
     before = report(
         scn('t.py::test_a', narr(lit('Book '), ref('room', 'Room 101'))),
         scn('t.py::test_b', narr(lit('Clean '), ref('room', 'Room 102'))),
@@ -381,21 +380,18 @@ def test_a_changed_term_reads_each_side_with_only_its_own_changes_marked():
             card.term(side).canonical,
             [(run.mark, narration_text(run.parts)) for run in card.definition(side)],
             card.other_forms(side),
-            card.scenario_count(side),
         )
         for side in card.sides
     } == {
         'before': (
             'Room',
             [('equal', 'A '), ('removed', 'bookable'), ('equal', ' hotel room.')],
-            [OtherForm('Room 101', 'removed'), OtherForm('Room 102')],
-            '2 scenarios',
+            [SideEntry('Room 101', 'removed'), SideEntry('Room 102')],
         ),
         'after': (
             'Suite',
             [('equal', 'A '), ('added', 'rentable'), ('equal', ' hotel room.')],
-            [OtherForm('Suite 101', 'added'), OtherForm('Room 102')],
-            '2 scenarios',
+            [SideEntry('Suite 101', 'added'), SideEntry('Room 102')],
         ),
     }
     # A ref to it on either side opens its card, which lists it changed.
@@ -425,6 +421,83 @@ def test_a_term_whose_kind_changed_is_listed_under_each_kind() -> None:
         'removed:upgrade': ('before',),
         'upgrade': ('after',),
     }
+
+
+@scenario(
+    t'A {pg["Term"].l} listed on a {pg["Delta report"].l} shows how its '
+    t'{pg["Avoided word"].l.s} changed',
+    tags=['delta', 'spec/delta-report'],
+)
+def test_a_changed_term_marks_the_avoided_words_only_one_side_has() -> None:
+    with given(
+        t'a before {pg["Glossary"].l} whose Invoice avoids "Folio" and "Statement"'
+    ):
+        invoice = term('invoice', 'Invoice', definition='A bill for a stay.')
+        before = dataclasses.replace(invoice, avoid=('Folio', 'Statement'))
+    with given('an after one that defines it otherwise and avoids "Folio" and "Slip"'):
+        redefined = term('invoice', 'Invoice', definition='The bill of a stay.')
+        after = dataclasses.replace(redefined, avoid=('Folio', 'Slip'))
+    with when(t'the {pg["Delta report"].l} lists the {pg["Term"].l}'):
+        delta = built_delta(
+            report(glossary=Glossary(terms=[before])),
+            report(glossary=Glossary(terms=[after])),
+        )
+        card = _card(_glossary(delta), 'invoice')
+    with then('the before side marks "Statement" removed, and "Folio" not at all'):
+        assert card.avoid('before') == [
+            SideEntry('Folio'),
+            SideEntry('Statement', 'removed'),
+        ]
+    with then('the after side marks "Slip" added, and "Folio" not at all'):
+        assert card.avoid('after') == [SideEntry('Folio'), SideEntry('Slip', 'added')]
+        assert card.avoid_changed
+
+
+def test_a_changed_term_with_the_same_avoided_words_says_they_did_not_change() -> None:
+    guest = dataclasses.replace(term('guest', 'Guest'), avoid=('Customer',))
+    renamed = dataclasses.replace(guest, canonical='Visitor')
+    delta = built_delta(
+        report(glossary=Glossary(terms=[guest])),
+        report(glossary=Glossary(terms=[renamed])),
+    )
+    assert not _card(_glossary(delta), 'guest').avoid_changed
+
+
+def test_an_added_or_removed_term_s_avoided_words_read_unmarked() -> None:
+    guest = dataclasses.replace(term('guest', 'Guest'), avoid=('Customer (too broad)',))
+    with_guest = report(glossary=Glossary(terms=[guest]))
+    without = report(glossary=Glossary())
+    for delta in (built_delta(with_guest, without), built_delta(without, with_guest)):
+        [card] = _glossary(delta).listed
+        assert card.avoid(card.side) == [SideEntry('Customer (too broad)')]
+
+
+@scenario(
+    t'The Glossary search on a {pg["Delta report"].l} finds a {pg["Term"].l} by its '
+    t'name and its {pg["Avoided word"].l.s}',
+    tags=['delta', 'spec/delta-report'],
+)
+def test_the_glossary_search_matches_names_and_avoided_words_of_both_sides() -> None:
+    with given(
+        t'a before {pg["Glossary"].l} whose Guest avoids "Customer (too broad)", and '
+        t'an after one that defines it otherwise and avoids "Client"'
+    ):
+        guest = term('guest', 'Guest', definition='A person.')
+        redefined = term('guest', 'Guest', definition='A person staying over.')
+        before = dataclasses.replace(guest, avoid=('Customer (too broad)',))
+        after = dataclasses.replace(redefined, avoid=('Client',))
+        delta = built_delta(
+            report(glossary=Glossary(terms=[before])),
+            report(glossary=Glossary(terms=[after])),
+        )
+    with when(t'the {pg["Delta report"].l} is rendered'):
+        data = embedded_app_data(render_delta_html(delta, None))
+    with then(
+        t'the search text of its card is the name and the {pg["Avoided word"].l.s} '
+        t'of both sides, one per line and without the note'
+    ):
+        [card] = data['term_rows']
+        assert card['search'].splitlines() == ['guest', 'customer', 'client']
 
 
 def test_a_removed_term_s_card_key_is_no_other_term_s_id() -> None:

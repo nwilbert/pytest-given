@@ -13,6 +13,20 @@ form `## [x.y.z] - YYYY-MM-DD`.
 
 ## [Unreleased]
 
+### Added
+
+- A term's card on a delta report lists its avoided words, marking the ones only one side has.
+
+### Changed
+
+- `pytest-given delta` lists a glossary term as changed when only its avoided words differ.
+- A term's card on a delta report links the listed scenarios that use the term and counts the unchanged ones in one row, instead of a count per side.
+- The tags, other forms and listed scenarios on a delta report look as they do in the HTML report, led by a coloured glyph where they changed.
+
+### Fixed
+
+- The Glossary search on a delta report also finds a term by its avoided words, as the HTML report's does.
+
 ## [0.8.0] - 2026-12-26
 
 The [self-report delta](https://nwilbert.github.io/pytest-given/latest/deltas/0.8.0.html) lists the scenarios and glossary terms this release added, removed or changed.

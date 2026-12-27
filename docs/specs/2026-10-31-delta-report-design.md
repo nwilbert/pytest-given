@@ -1,6 +1,6 @@
 # Delta Report — Design Spec
 
-✅ [spec/delta-report](https://nwilbert.github.io/pytest-given/dev/examples/self-report.html#tag=spec/delta-report) (38 ✅)
+✅ [spec/delta-report](https://nwilbert.github.io/pytest-given/dev/examples/self-report.html#tag=spec/delta-report) (41 ✅)
 
 ## Goal
 
@@ -369,9 +369,10 @@ any two normal reports. Attachment content holds them most often, since it is of
 dumped object. The skills have the agent fix them at their source. Until then, a reader can
 uncheck *Attachments* in the Changed in filter.
 
-A paired term is *changed* when its canonical name or definition differs (a changed kind unpairs it,
-see [Terms](#terms)). Derived facts, such as its other forms and how many scenarios refer to it, are
-shown for a listed term but never make one changed on their own.
+A paired term is *changed* when its canonical name, its definition or its avoid entries differ, in
+whatever order the entries come (a changed kind unpairs it, see [Terms](#terms)). Derived facts,
+such as its other forms and how many scenarios refer to it, are shown for a listed term but never
+make one changed on their own.
 
 ## The delta JSON
 
@@ -518,8 +519,8 @@ the git tag pointing at that SHA (the highest by version order when several do),
   A removed scenario's title is struck through.
 - **Rename log pairing.** A scenario paired by the rename log carries a small `mapped by hand`
   badge.
-- **Tags.** All of a scenario's tags are shown. An added tag is marked `+` in green, and a removed
-  one is struck through in red.
+- **Tags.** All of a scenario's tags are shown. A tag keeps the report's look: an added one is
+  led by a green `+`, and a removed one by a red `−`, struck through.
 - **Status.** Shown by its glyph and word in muted ink, never in its status colour. A changed status
   shows both: `✗ failed → ✓ passed`. A removed scenario shows `was <status>`. A changed skip or
   xfail reason shows where the normal report shows it, with `was <old reason>` struck through
@@ -633,29 +634,32 @@ Opening it shows the rest:
 
  v Suite     A [bookable] room in the hotel.  │  A [rentable] room in the hotel.   changed  mapped by hand
    was Room  rooms                            │  suites
-             5 scenarios                      │  7 scenarios
-             Listed scenarios: A walk-in guest is offered the next free suite
+             Scenarios: A walk-in guest is offered the next free suite  6 unchanged
 ```
 
 - The left bar shows the kind of change, as on the Scenarios tab. The term's kind comes from the
   section it sits in.
 - The sidebar gets the same *Change* filter and unchanged count. Show kinds and the definitions
-  filter stay.
+  filter stay. The search matches a term's name and avoided words on either side.
 - The card's row shows the term's name, its change and, when the rename log paired it,
   `mapped by hand`. A renamed term shows its new name, its old one under it, as a scenario with a
   new title is.
-- Each column shows its side's definition. Opening the card shows each side's other forms and
-  scenario count under its definition.
+- Each column shows its side's definition. Opening the card shows each side's avoided
+  words and other forms under its definition.
 - A changed definition marks its removed words on the *before* side, struck through on red, and its
   added words on the *after* side, on green, as a modified step does.
-- A removed other form is struck through on the *before* side, and an added one is marked `+` on the
-  *after* side. Other forms and scenario counts don't make a term changed by themselves. Story
-  counts are left out with stories.
+- Avoided words read as in the report, in one line of text, the ones only one side has marked as a
+  definition's changed words are. Other forms and listed scenarios keep the report's chips, a
+  changed one led by its glyph, `+`, `−` or `~`, in its change's colour, and a removed form struck
+  through. Avoided words that changed show on the closed card, as a changed name or definition does.
+  Other forms and the scenarios that use a term don't make it changed by themselves. Story counts are
+  left out with stories.
 - Added and removed terms show their one side alone, in one column from the left, as an added or
   removed scenario does. A removed term's name is struck through, as a removed scenario's title is.
-- An opened card links only the listed scenarios that refer to it, in one row under its columns, or
-  says there are none. The unchanged ones it counts but doesn't link, since they aren't on the
-  page.
+- An opened card ends in one row under its columns, *Scenarios*, for every scenario that refers to
+  the term on either side. It links the listed ones and counts the others, `6 unchanged`, since they
+  aren't on the page. A count per side would repeat what the row says: an unchanged scenario refers to
+  the term on both sides, and a listed one's glyph says how it changed.
 - A term whose kind changed is listed twice: removed under its old kind, added under its new one.
 
 ### Colour

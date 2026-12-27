@@ -96,7 +96,7 @@ def align_terms(
                 )
             )
         elif before_term is not None and after_term is not None:
-            if terms_read_the_same(before_term, after_term):
+            if _unchanged(before_term, after_term):
                 unchanged.append(
                     IdentityPair(before=before_term.id, after=after_term.id)
                 )
@@ -126,6 +126,11 @@ def align_terms(
         term_id=rewritten,
         warnings=tuple(warnings),
     )
+
+
+def _unchanged(before: GlossaryTerm, after: GlossaryTerm) -> bool:
+    """The avoid entries' order says nothing, so moving one is no change."""
+    return terms_read_the_same(before, after) and set(before.avoid) == set(after.avoid)
 
 
 def kinds_pair(before: TermKind | None, after: TermKind | None) -> bool:

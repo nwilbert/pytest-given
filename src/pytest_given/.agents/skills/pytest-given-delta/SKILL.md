@@ -37,7 +37,7 @@ The command prints a one-line summary (`delta: 1 added, 4 changed, 1 removed sce
 jq -r '.scenarios[] | [.change, (.changed_in | join(",")), (.after // .before).narration.text] | @tsv' given-report/delta.json
 ```
 
-A scenario changes in its title, steps, tags, status or reason, parameters or attachments, never in its node ID, source location, duration, error or stories.
+A scenario changes in its title, steps, tags, status or reason, parameters or attachments, never in its node ID, source location, duration, error or stories. A term changes in its name, definition or avoided words.
 
 ## Triage
 

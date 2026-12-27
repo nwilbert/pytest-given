@@ -53,7 +53,7 @@ A scenario found on both sides is *changed* when one of these parts differs. The
 
 Steps compare by their text, with each value as the report shows it. A term ref compares by its term, so renaming a term does not change the scenarios that use it. A case ID that pytest generates from the values does not count, only the values do. A custom case ID counts. Nothing else counts, such as the node ID, the source location, the duration, the error or the stories.
 
-A term is *changed* when its name or definition differs.
+A term is *changed* when its name, its definition or its [avoided words](guide/glossary.md#avoided-words) differ. The order of the avoided words does not count.
 
 A value that differs on every run makes its scenario changed in every delta. Examples are a timestamp, a generated ID, or a default `str()` with a memory address. Fix it at its source, with a fixed clock, a seeded ID generator or a stable `__str__`, or replace it with a fixed placeholder before attaching. Until then, the HTML's *Changed in* filter can hide the scenarios that changed only in their attachments.
 

@@ -1,5 +1,7 @@
 """Pairing two glossaries' terms: the rename log, kinds, changes, derived facts."""
 
+from dataclasses import replace
+
 from pytest_given import given, scenario, then, when
 from pytest_given.delta import TermFacts
 from pytest_given.delta.renames import RenameEntry, RenameLog
@@ -152,6 +154,45 @@ def test_a_changed_canonical_name_alone_is_changed_without_a_definition_diff() -
     (delta,) = alignment.delta.terms
     assert delta.change == 'changed'
     assert delta.definition == ()
+
+
+@scenario(
+    t'A {pg["Term"].l} whose {pg["Avoided word"].l.s} alone changed is listed as '
+    t'changed',
+    tags=['delta', 'spec/delta-report'],
+)
+def test_a_term_whose_avoided_words_alone_changed_is_changed() -> None:
+    with given(
+        t'a {pg["Glossary"].l} whose Guest avoids "Customer", and one that also '
+        t'avoids "Client"'
+    ):
+        guest = term('guest', 'Guest')
+        before = replace(guest, avoid=('Customer',))
+        after = replace(guest, avoid=('Customer', 'Client'))
+    with when('the terms are aligned'):
+        alignment = align_terms(
+            report(glossary=glossary_of(before)),
+            report(glossary=glossary_of(after)),
+            RenameLog(),
+            set(),
+        )
+    with then('Guest is listed as changed'):
+        assert [delta.change for delta in alignment.delta.terms] == ['changed']
+
+
+def test_reordered_avoided_words_leave_the_term_unchanged() -> None:
+    guest = term('guest', 'Guest')
+    before = replace(guest, avoid=('Customer', 'Client'))
+    after = replace(guest, avoid=('Client', 'Customer'))
+
+    alignment = align_terms(
+        report(glossary=glossary_of(before)),
+        report(glossary=glossary_of(after)),
+        RenameLog(),
+        set(),
+    )
+
+    assert alignment.delta.terms == ()
 
 
 def test_a_missing_definition_reads_as_empty() -> None:
