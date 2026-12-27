@@ -1456,6 +1456,108 @@ def test_given_inside_unannotated_test_warns(pytester, tmp_path):
     result.assert_outcomes(passed=1)
 
 
+_FIXTURE_ORDERS = {
+    'fixture first': '@pytest.fixture\n@given("a shop")',
+    'given first': '@given("a shop")\n@pytest.fixture',
+}
+
+
+@scenario(
+    t'`@given` and `@pytest.fixture` make a {pg["step fixture"]} in either order',
+)
+@pytest.mark.parametrize('order', _FIXTURE_ORDERS)
+@pytest.mark.parametrize('body', ['return 3', 'yield 3'])
+def test_given_and_pytest_fixture_stack_in_either_order(
+    pytester, tmp_path, order, body
+):
+    with given(t'a fixture decorated {order}, whose body ends in {body}'):
+        decorators = _FIXTURE_ORDERS[order]
+        suite = f"""
+import pytest
+from pytest_given import given, scenario, then
+
+{decorators}
+def shop():
+    with given("3 items on the shelf"):
+        pass
+    {body}
+
+@scenario("Shopping")
+def test_shop(shop):
+    with then("there are 3 items"):
+        assert shop == 3
+"""
+        pytester.makepyfile(suite)
+        attach('suite', suite.strip())
+        json_path = tmp_path / 'report.json'
+    with when('the suite runs with --given-json'):
+        result = pytester.runpytest(f'--given-json={json_path}')
+        result.assert_outcomes(passed=1)
+    with then(t'the {pg["scenario"]} starts with the given {pg["step"]} and its child'):
+        s = json.loads(json_path.read_text(encoding='utf-8'))['scenarios'][0]
+        first, second = s['steps']
+        assert first['narration']['text'] == 'a shop'
+        assert [c['narration']['text'] for c in first['children']] == [
+            '3 items on the shelf'
+        ]
+        assert second['phase'] == 'then'
+
+
+@pytest.mark.parametrize(
+    ('decorator', 'error'),
+    [
+        ('@when("a shop")', "*Fixture 'shop' is decorated with @when*"),
+        ('@given(Template("a {shop}"))', '*not a named parameter of shop*'),
+        ('@given(t"a {1 + 1}")', '*interpolates non-glossary value*'),
+    ],
+    ids=['when', 'template', 'value-tstring'],
+)
+def test_a_step_above_pytest_fixture_is_held_to_the_same_rules(
+    pytester, decorator, error
+):
+    pytester.makepyfile(
+        f"""
+        import pytest
+        from pytest_given import Template, given, scenario, when
+
+        {decorator}
+        @pytest.fixture
+        def shop():
+            return 3
+
+        @scenario("Shopping")
+        def test_shop(shop):
+            pass
+        """
+    )
+    result = pytester.runpytest()
+    result.assert_outcomes(errors=2 if 'when' in decorator else 1)
+    result.stdout.fnmatch_lines([error])
+
+
+def test_given_above_pytest_fixture_works_on_a_method(pytester):
+    pytester.makepyfile(
+        """
+        import pytest
+        from pytest_given import given, scenario, then
+
+        class TestShop:
+            @given("a shop")
+            @pytest.fixture
+            def shop(self):
+                return self
+
+            @scenario("Shopping")
+            def test_shop(self, shop):
+                with then("it is this class's"):
+                    assert isinstance(shop, TestShop)
+        """
+    )
+    result = pytester.runpytest('--given-md')
+    result.assert_outcomes(passed=1)
+    result.stdout.fnmatch_lines(['- *given* a shop'])
+
+
 def test_with_given_inside_fixture_body_is_captured(pytester, tmp_path):
     """Nested `with given(...)` in a step fixture body lands under its step."""
     pytester.makepyfile(

@@ -636,6 +636,93 @@
             assert value == 1
     ```
 
+## ✓ `@given` and `@pytest.fixture` make a «step fixture» in either order · 4 cases
+`tests/integration/test_plugin.py::test_given_and_pytest_fixture_stack_in_either_order`
+
+- **given** a fixture decorated {order}, whose body ends in {body}
+    - 📎 suite — *see parameter table*
+- **when** the suite runs with --given-json
+- **then** the «scenario» starts with the given «step» and its child
+
+| order | body | suite |
+|---|---|---|
+| fixture first | return 3 | suite |
+| given first | return 3 | suite |
+| fixture first | yield 3 | suite |
+| given first | yield 3 | suite |
+
+- **fixture first, return 3** — suite:
+    ```
+    import pytest
+    from pytest_given import given, scenario, then
+
+    @pytest.fixture
+    @given("a shop")
+    def shop():
+        with given("3 items on the shelf"):
+            pass
+        return 3
+
+    @scenario("Shopping")
+    def test_shop(shop):
+        with then("there are 3 items"):
+            assert shop == 3
+    ```
+
+- **given first, return 3** — suite:
+    ```
+    import pytest
+    from pytest_given import given, scenario, then
+
+    @given("a shop")
+    @pytest.fixture
+    def shop():
+        with given("3 items on the shelf"):
+            pass
+        return 3
+
+    @scenario("Shopping")
+    def test_shop(shop):
+        with then("there are 3 items"):
+            assert shop == 3
+    ```
+
+- **fixture first, yield 3** — suite:
+    ```
+    import pytest
+    from pytest_given import given, scenario, then
+
+    @pytest.fixture
+    @given("a shop")
+    def shop():
+        with given("3 items on the shelf"):
+            pass
+        yield 3
+
+    @scenario("Shopping")
+    def test_shop(shop):
+        with then("there are 3 items"):
+            assert shop == 3
+    ```
+
+- **given first, yield 3** — suite:
+    ```
+    import pytest
+    from pytest_given import given, scenario, then
+
+    @given("a shop")
+    @pytest.fixture
+    def shop():
+        with given("3 items on the shelf"):
+            pass
+        yield 3
+
+    @scenario("Shopping")
+    def test_shop(shop):
+        with then("there are 3 items"):
+            assert shop == 3
+    ```
+
 ## ✓ A «step fixture» refuses «steps» and «attachments» in its teardown · 2 cases
 `tests/integration/test_plugin.py::test_step_fixture_teardown_refuses_steps_and_attachments` · validation
 

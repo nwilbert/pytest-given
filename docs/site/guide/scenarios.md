@@ -67,7 +67,7 @@ def machine():
     return {'coffees': 10, 'price': 2}
 ```
 
-Generator fixtures work too, async ones included, but only the part before `yield` is narrated. The teardown after `yield` isn't recorded, and a step or `attach` there raises `PytestGivenError`.
+The two decorators work in either order. Generator fixtures work too, async ones included, but only the part before `yield` is narrated. The teardown after `yield` isn't recorded, and a step or `attach` there raises `PytestGivenError`.
 
 A fixture's label must be a plain string; `@given(Template(...))` on a fixture raises an error. If the label needs to change, move the step into a helper function.
 

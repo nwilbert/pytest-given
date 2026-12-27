@@ -17,6 +17,7 @@ form `## [x.y.z] - YYYY-MM-DD`.
 
 - A term's card on a delta report lists its avoided words, marking the ones only one side has.
 - `@scenario(tags=...)` takes a single string as well as a list.
+- `@given` works above `@pytest.fixture` as well as below it.
 
 ### Changed
 

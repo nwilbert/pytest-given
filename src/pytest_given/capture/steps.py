@@ -200,6 +200,15 @@ class StepDescriptor:
         would not catch.
         """
         self._settle()
+        # `@pytest.fixture` below this decorator: pytest reads the function its
+        # definition object wraps, so the descriptor belongs on that one, and
+        # the definition goes back as it is. pytest>=9 is the floor, so
+        # `_fixture_function_marker` is the only spelling.
+        if getattr(func, '_fixture_function_marker', None) is not None:
+            body: Callable[..., object] = func.__wrapped__  # type: ignore[attr-defined]
+            self._validated(body)
+            self._marked(body)
+            return func
         return self._wrapped(func, self._validated(func))
 
     def _settle(self) -> None:
@@ -212,18 +221,6 @@ class StepDescriptor:
     def _validated(self, func: Callable[..., object]) -> inspect.Signature | None:
         """Reject the label forms `func` cannot carry, returning the signature
         a `Template` label binds against (None for every other label)."""
-        # pytest>=9 is the floor, so `_fixture_function_marker` is the only
-        # spelling; the pre-8.4 `_pytestfixturefunction` cannot appear.
-        if getattr(func, '_fixture_function_marker', None) is not None:
-            raise PytestGivenError(
-                f'@{self.phase}(...) is above @pytest.fixture on '
-                f'{func.__name__!r}, which leaves pytest with a plain '
-                f'function and no fixture by that name. Put @pytest.fixture '
-                f'outermost:\n\n'
-                f'    @pytest.fixture\n'
-                f'    @{self.phase}(...)\n'
-                f'    def {func.__name__}(): ...'
-            )
         if self.is_tstring:
             self._check_tstring_decorator_safety()
         if self.is_deferred_template:

@@ -887,21 +887,6 @@ def test_decorator_template_preserves_format_spec_and_conversion() -> None:
     assert texts == ['a balance of 3.50', "the receipt says 'paid'"]
 
 
-@pytest.mark.parametrize('label', ['a plain label', Template('value ${x}')])
-def test_decorator_above_pytest_fixture_raises(label: str | Template) -> None:
-    """Decorating an already-made fixture means the decorators are the wrong
-    way round, whatever the label form. Unrefused, pytest reports the fixture
-    as missing, naming neither pytest-given nor the decorator order."""
-
-    @pytest.fixture
-    def fixture_body() -> int:
-        return 1
-
-    desc = StepDescriptor('given', label)
-    with pytest.raises(PytestGivenError, match=re.escape('above @pytest.fixture')):
-        desc(fixture_body)
-
-
 def test_decorator_records_when_called_from_inside_fixture_body() -> None:
     """A *different* @given helper called from inside a fixture body records
     into that fixture's recording (active descriptor doesn't match)."""
