@@ -922,6 +922,142 @@ def test_a_refusal_in_a_plain_test_fails_a_run_with_no_sink(pytester):
     )
 
 
+@scenario(
+    t'A {pg["step"]} written without its `with` fails the {pg["scenario"]}',
+    tags=['validation'],
+)
+def test_a_step_that_is_never_opened_fails_the_scenario(pytester, tmp_path):
+    with given(
+        t'a {pg["scenario"]} whose body calls `given(...)` without a `with`, '
+        t'and whose assertions hold'
+    ):
+        suite = """
+            from pytest_given import given, scenario, then, when
+
+            @scenario("Buying a coffee")
+            def test_buy():
+                given("a machine with 10 coffees")
+                coffees = 10
+                with when("I buy a coffee"):
+                    coffees -= 1
+                with then("9 coffees are left"):
+                    assert coffees == 9
+            """
+        pytester.makepyfile(suite)
+        attach('suite', textwrap.dedent(suite).strip())
+        json_path = tmp_path / 'report.json'
+    with when('the suite runs with --given-json'):
+        result = pytester.runpytest(f'--given-json={json_path}')
+    with then(t'the test fails, naming the {pg["step"]} and the missing `with`'):
+        result.assert_outcomes(failed=1, errors=1)
+        result.stdout.fnmatch_lines(
+            ["*'given: a machine with 10 coffees' was never opened*with given(*"]
+        )
+    with then(t'no {pg["report"]} is written'):
+        assert not json_path.exists()
+
+
+@pytest.mark.parametrize(
+    ('body', 'named'),
+    [
+        ('when_then("I buy one", "it is sold")', 'when: I buy one'),
+        ('given("first"); then("second")', 'given: first'),
+        ('pour()', 'given: a cup'),
+    ],
+    ids=['when-then', 'first-of-two', 'in-a-fixture-body'],
+)
+def test_every_unopened_step_is_refused(pytester, body, named):
+    pytester.makepyfile(
+        f"""
+        import pytest
+        from pytest_given import given, scenario, then, when_then
+
+        @pytest.fixture
+        def pour(request):
+            return lambda: request.getfixturevalue('cup')
+
+        @pytest.fixture
+        @given("a tray")
+        def cup():
+            given("a cup")
+
+        @scenario("Stray")
+        def test_stray(pour):
+            {body}
+        """
+    )
+    result = pytester.runpytest()
+    result.assert_outcomes(failed=1, errors=1)
+    result.stdout.fnmatch_lines([f"*'{named}' was never opened*"])
+
+
+def test_an_unopened_step_in_a_fixture_set_up_before_the_test_is_refused(pytester):
+    pytester.makepyfile(
+        """
+        import pytest
+        from pytest_given import given, scenario, then
+
+        @pytest.fixture
+        @given("a tray")
+        def tray():
+            given("a cup")
+
+        @scenario("Stray")
+        def test_stray(tray):
+            with then("it holds"):
+                pass
+        """
+    )
+    result = pytester.runpytest()
+    result.assert_outcomes(failed=1, errors=1)
+    result.stdout.fnmatch_lines(["*'given: a cup' was never opened*"])
+
+
+def test_an_unopened_step_does_not_hide_the_error_that_failed_the_test(pytester):
+    pytester.makepyfile(
+        """
+        from pytest_given import given, scenario
+
+        @scenario("Stray")
+        def test_stray():
+            given("a cup")
+            raise ValueError("the real problem")
+
+        def test_plain():
+            pass
+        """
+    )
+    result = pytester.runpytest()
+    result.assert_outcomes(failed=1, passed=1)
+    result.stdout.fnmatch_lines(['*ValueError: the real problem*'])
+    result.stdout.no_fnmatch_line('*never opened*')
+
+
+def test_a_step_opened_later_or_decorating_a_local_helper_is_no_stray(pytester):
+    pytester.makepyfile(
+        """
+        from typing import Annotated
+
+        import pytest
+        from pytest_given import Template, given, scenario, then, when
+
+        @scenario("Opened")
+        @pytest.mark.parametrize("size", [1])
+        def test_opened(size: Annotated[int, given(Template("a {size} ml cup"))]):
+            cup = given("a cup")
+            with cup:
+                pass
+
+            @when("it is filled")
+            def fill(): ...
+
+            with then("it holds"):
+                pass
+        """
+    )
+    pytester.runpytest().assert_outcomes(passed=1)
+
+
 def test_two_test_files_sharing_a_basename_render_fine(pytester, tmp_path):
     """`tests/unit/test_x.py` beside `tests/integration/test_x.py` is an
     ordinary layout, and their slugs must not collide."""
@@ -3870,6 +4006,77 @@ def test_annotated_given_tstring_on_param_fails_scenario(pytester, tmp_path):
     result = pytester.runpytest()
     result.assert_outcomes(errors=2)
     result.stdout.fnmatch_lines(['*t-string*'])
+
+
+@pytest.mark.parametrize(
+    'label',
+    ["t'a {size} ml cup'", "t'a {size.unit} cup'", "t'a {size} cup for {guest}'"],
+)
+@pytest.mark.parametrize('kind', ['int', 'Missing'])
+def test_a_given_annotation_naming_its_own_parameter_in_a_tstring_is_refused(
+    pytester, label, kind
+):
+    """The parameter is no name the annotation can see, so evaluating it fails
+    before the t-string reaches `given`."""
+    pytester.makepyfile(
+        f"""
+        from typing import Annotated
+        import pytest
+        from pytest_given import scenario, given
+
+        @scenario('bad')
+        @pytest.mark.parametrize('size', [1])
+        def test_it(size: Annotated[{kind}, given({label})]):
+            pass
+        """
+    )
+    result = pytester.runpytest()
+    result.assert_outcomes(errors=2)
+    result.stdout.fnmatch_lines(["*parameter 'size'*t-string*given(Template(*"])
+
+
+@scenario(
+    t'A {pg["given annotation"]} is narrated even when a type in the '
+    t'signature cannot be resolved',
+)
+def test_a_given_annotation_survives_a_type_only_import(pytester, tmp_path):
+    with given(
+        t'a {pg["scenario"]} with a {pg["given annotation"]} on two parameters, '
+        t'one of them typed with a class imported under `TYPE_CHECKING`'
+    ):
+        suite = """
+            from typing import TYPE_CHECKING, Annotated
+            import pytest
+            from pytest_given import Template, given, scenario, then
+
+            if TYPE_CHECKING:
+                from shop import Shop
+
+            @pytest.fixture
+            def shop():
+                return 'shop'
+
+            @scenario('Ordering a cup')
+            @pytest.mark.parametrize('size', [200])
+            def test_order(
+                shop: Annotated[Shop, given('an open shop')],
+                size: Annotated[int, given(Template('an order for {size} ml'))],
+            ):
+                with then('it is taken'):
+                    assert shop
+            """
+        pytester.makepyfile(suite)
+        attach('suite', textwrap.dedent(suite).strip())
+        json_path = tmp_path / 'report.json'
+    with when('the suite runs with --given-json'):
+        result = pytester.runpytest(f'--given-json={json_path}')
+        result.assert_outcomes(passed=1)
+    with then(t'both given {pg["step"].s} are in the {pg["report"]}'):
+        s = json.loads(json_path.read_text(encoding='utf-8'))['scenarios'][0]
+        assert [step['narration']['text'] for step in s['steps'][:2]] == [
+            'an open shop',
+            'an order for {size} ml',
+        ]
 
 
 _TEMPLATE_LABEL_WITHOUT_PARAMETRIZE = """

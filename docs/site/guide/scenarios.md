@@ -12,7 +12,7 @@ Only tests with `@scenario` appear in the report. The decorator returns your fun
 - `stories=` takes one story or a list of stories, and `pins=` one sentence handle or a list. Both link the scenario to domain stories; see [Domain Storytelling](domain-storytelling.md).
 - `group_parametrized=False` turns off grouping for a parametrized test; see [Parametrized scenarios](parametrized.md#declining-the-merge).
 
-`tags=` takes any strings. Use `/` to nest tags in the report's Tags sidebar: `ticket/ABC-123` appears under a `ticket` heading, and selecting the heading shows all tags below it. Tags only affect the report; they are not pytest marks.
+`tags=` takes one string or a list of them. Use `/` to nest tags in the report's Tags sidebar: `ticket/ABC-123` appears under a `ticket` heading, and selecting the heading shows all tags below it. Tags only affect the report; they are not pytest marks.
 
 ## `given` / `when` / `then`
 
@@ -39,6 +39,8 @@ with when('I add an item'):
 with then('the cart has one item'):
     assert len(cart) == 1
 ```
+
+A step written without its `with`, a bare `given('an empty cart')`, raises `PytestGivenError` when the test ends.
 
 ### Choosing the phase
 

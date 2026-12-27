@@ -38,17 +38,17 @@ from .template import (
 
 def given(text: StepText, *, pins: Pins | None = None) -> StepDescriptor:
     """Create a Given step (context manager or decorator)."""
-    return StepDescriptor('given', text, pins=pins_of(pins))
+    return _awaiting_opening(StepDescriptor('given', text, pins=pins_of(pins)))
 
 
 def when(text: StepText, *, pins: Pins | None = None) -> StepDescriptor:
     """Create a When step (context manager or decorator)."""
-    return StepDescriptor('when', text, pins=pins_of(pins))
+    return _awaiting_opening(StepDescriptor('when', text, pins=pins_of(pins)))
 
 
 def then(text: StepText, *, pins: Pins | None = None) -> StepDescriptor:
     """Create a Then step (context manager or decorator)."""
-    return StepDescriptor('then', text, pins=pins_of(pins))
+    return _awaiting_opening(StepDescriptor('then', text, pins=pins_of(pins)))
 
 
 def when_then(
@@ -56,7 +56,19 @@ def when_then(
     then_text: StepText,
 ) -> WhenThen:
     """Pair a When action with its Then outcome as two sibling steps."""
-    return WhenThen(when_text, then_text)
+    pair = WhenThen(when_text, then_text)
+    # Entering the pair opens its `when`, so that half stands for both.
+    _awaiting_opening(pair._when)
+    return pair
+
+
+def _awaiting_opening(step: StepDescriptor) -> StepDescriptor:
+    """`step`, noted as unopened when a scenario is recording: a call without
+    its `with` would otherwise leave no trace."""
+    collector = get_active_collector()
+    if collector is not None and collector.recording:
+        collector.unopened_steps.append(step)
+    return step
 
 
 def attach(
@@ -151,6 +163,7 @@ class StepDescriptor:
         Every test-body entry lands here, so the deferred-`Template` refusal
         sits here rather than in `__enter__`.
         """
+        self._settle()
         if self.is_deferred_template:
             raise PytestGivenError(
                 f'{self.phase}(Template(...)) is not supported in a test body; '
@@ -186,7 +199,15 @@ class StepDescriptor:
         type checker — a loss the in-repo mypy run, which checks no tests,
         would not catch.
         """
+        self._settle()
         return self._wrapped(func, self._validated(func))
+
+    def _settle(self) -> None:
+        """Take this step off the unopened ones: it was opened, or decorates a
+        helper that opens it per call."""
+        collector = get_active_collector()
+        if collector is not None and self in collector.unopened_steps:
+            collector.unopened_steps.remove(self)
 
     def _validated(self, func: Callable[..., object]) -> inspect.Signature | None:
         """Reject the label forms `func` cannot carry, returning the signature

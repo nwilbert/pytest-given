@@ -527,6 +527,27 @@
 - **then** pytest counts the test xfailed, and the run fails all the same
 - **then** no «report» is written, and the summary names the test and what pytest-given refused
 
+## ✓ A «step» written without its `with` fails the «scenario»
+`tests/integration/test_plugin.py::test_a_step_that_is_never_opened_fails_the_scenario` · validation
+
+- **given** a «scenario» whose body calls `given(...)` without a `with`, and whose assertions hold
+    - 📎 suite:
+        ```
+        from pytest_given import given, scenario, then, when
+
+        @scenario("Buying a coffee")
+        def test_buy():
+            given("a machine with 10 coffees")
+            coffees = 10
+            with when("I buy a coffee"):
+                coffees -= 1
+            with then("9 coffees are left"):
+                assert coffees == 9
+        ```
+- **when** the suite runs with --given-json
+- **then** the test fails, naming the «step» and the missing `with`
+- **then** no «report» is written
+
 ## ✓ A «source link» value that cannot work stops the run before it collects · 2 cases
 `tests/integration/test_plugin.py::test_a_source_link_that_cannot_work_fails_before_the_suite_runs` · validation
 
@@ -1130,6 +1151,35 @@
         ```
 - **when** the suite runs with --given-json
 - **then** the run fails without a «report», naming where each «glossary» was constructed
+
+## ✓ A «given annotation» is narrated even when a type in the signature cannot be resolved
+`tests/integration/test_plugin.py::test_a_given_annotation_survives_a_type_only_import`
+
+- **given** a «scenario» with a «given annotation» on two parameters, one of them typed with a class imported under `TYPE_CHECKING`
+    - 📎 suite:
+        ```
+        from typing import TYPE_CHECKING, Annotated
+        import pytest
+        from pytest_given import Template, given, scenario, then
+
+        if TYPE_CHECKING:
+            from shop import Shop
+
+        @pytest.fixture
+        def shop():
+            return 'shop'
+
+        @scenario('Ordering a cup')
+        @pytest.mark.parametrize('size', [200])
+        def test_order(
+            shop: Annotated[Shop, given('an open shop')],
+            size: Annotated[int, given(Template('an order for {size} ml'))],
+        ):
+            with then('it is taken'):
+                assert shop
+        ```
+- **when** the suite runs with --given-json
+- **then** both given «steps» are in the «report»
 
 ## ✓ A `Template` «given annotation» on an unparametrized «scenario» fails that «scenario»
 `tests/integration/test_plugin.py::test_a_template_given_annotation_without_parametrize_fails_the_scenario` · parametrization, validation

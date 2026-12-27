@@ -471,3 +471,10 @@ def test_a_refusal_names_the_part_as_written() -> None:
         narration_from(t'**{width!r:>8}** cup')
     with pytest.raises(PytestGivenError, match=r'\{size:>5\} in italics'):
         Template('a *{size:>5}* cup')
+
+
+@pytest.mark.parametrize('text', [3, None, lambda: 'a cup'])
+def test_a_text_that_is_no_text_is_refused(text):
+    """The schema would refuse the finished report without naming the step."""
+    with pytest.raises(PytestGivenError, match='a string, a t-string or a Template'):
+        narration_from(text)

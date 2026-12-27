@@ -985,6 +985,28 @@ def test_scenario_matches_only_its_stories_and_keeps_its_pins_apart():
     assert scenario('y', stories=matched, pins=matched[1]).story_ids == (matched.id,)
 
 
+@pytest.mark.parametrize(
+    ('tags', 'expected'),
+    [
+        (None, []),
+        ([], []),
+        ('pricing', ['pricing']),
+        (['pricing', 'ticket/HB-17'], ['pricing', 'ticket/HB-17']),
+        (('pricing',), ['pricing']),
+    ],
+)
+def test_scenario_takes_one_tag_or_a_sequence_of_them(tags, expected):
+    assert scenario('x', tags=tags).tags == expected
+
+
+@pytest.mark.parametrize('tags', [3, ['pricing', 3], {'pricing'}])
+def test_scenario_refuses_tags_that_are_no_strings(tags):
+    """Caught here, where the traceback shows the scenario; the schema would
+    refuse the finished report without naming it."""
+    with pytest.raises(PytestGivenError, match=r'@scenario\(tags=\.\.\.\)'):
+        scenario('x', tags=tags)
+
+
 def test_scenario_takes_a_sequence_of_stories():
     first, second = _two_sentence_story('First'), _two_sentence_story('Second')
     assert scenario('x', stories=[first, second, first]).story_ids == (

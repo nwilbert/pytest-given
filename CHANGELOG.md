@@ -16,6 +16,7 @@ form `## [x.y.z] - YYYY-MM-DD`.
 ### Added
 
 - A term's card on a delta report lists its avoided words, marking the ones only one side has.
+- `@scenario(tags=...)` takes a single string as well as a list.
 
 ### Changed
 
@@ -26,6 +27,10 @@ form `## [x.y.z] - YYYY-MM-DD`.
 
 ### Fixed
 
+- A step written without its `with`, as a bare `given('…')` line, raises `PytestGivenError` instead of missing from the report.
+- A given annotation is in the report also when a type in the test's signature cannot be resolved, such as one imported under `TYPE_CHECKING`.
+- A given annotation whose t-string names its own parameter, or whose `given` is imported only under `TYPE_CHECKING`, raises `PytestGivenError` instead of missing from the report.
+- A step text, scenario title or `tags=` of the wrong type raises `PytestGivenError` where it is written, instead of an error at the end of the run that names no test.
 - In a narrow window, the source link on an open Glossary card no longer covers the *Show N scenarios using this term* button.
 - The Glossary search on a delta report also finds a term by its avoided words, as the HTML report's does.
 - A scenario whose setup phase a `pytest_runtest_makereport` hook gives an outcome of its own is in the report, as skipped, instead of missing.

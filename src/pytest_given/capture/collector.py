@@ -152,6 +152,8 @@ class Collector:
         self._state: RecordingState = 'idle'
         self._active_recording: FixtureRecording | None = None
         self._active_fixture_descriptor: StepDescriptor | None = None
+        # Steps created while recording that nothing has opened yet.
+        self.unopened_steps: list[StepDescriptor] = []
 
     @property
     def state(self) -> RecordingState:
@@ -214,6 +216,7 @@ class Collector:
         )
         self._step_stack = []
         self._started_at = None
+        self.unopened_steps = []
         self._state = 'test'
 
     def begin_timing(self) -> None:
@@ -240,6 +243,27 @@ class Collector:
         self._started_at = None
         self._state = 'idle'
         return scenario
+
+    @contextlib.contextmanager
+    def reading_annotations(self) -> Generator[None]:
+        """Keep the steps created in the block off the unopened ones: a given
+        annotation evaluates lazily, and is grafted rather than opened."""
+        unopened = list(self.unopened_steps)
+        try:
+            yield
+        finally:
+            self.unopened_steps = unopened
+
+    def refuse_unopened_steps(self) -> None:
+        """Raise when the active scenario created a step without opening it."""
+        if self._current_scenario is None or not self.unopened_steps:
+            return
+        step = self.unopened_steps[0]
+        raise PytestGivenError(
+            f"'{step.phase}: {step.narration.text}' was never opened, so it "
+            f'would be missing from the report. A step needs a `with`: '
+            f'with {step.phase}(...):'
+        )
 
     def _elapsed_ms(self) -> int:
         """Milliseconds since `begin_timing`, or 0 when it was never called."""

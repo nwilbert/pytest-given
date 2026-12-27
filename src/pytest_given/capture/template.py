@@ -102,6 +102,11 @@ def narration_from(value: StepText | CapturedNarration) -> CapturedNarration:
         # leave a `text` carrying a spec that nothing displays
         # — and `text` is what the report's search box and a `jq` query read.
         return narration_of(value.parts)
+    if not isinstance(value, str):
+        raise PytestGivenError(
+            f'a step text or scenario title is a string, a t-string or a '
+            f'Template; got {value!r}.'
+        )
     return Narration[CapturedPart](text=value)
 
 

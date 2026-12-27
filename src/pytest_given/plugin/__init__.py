@@ -13,6 +13,7 @@ from .collection import (
 from .fixtures import pytest_fixture_setup
 from .options import pytest_addoption, pytest_configure
 from .runtest import (
+    pytest_runtest_call,
     pytest_runtest_makereport,
     pytest_runtest_setup,
     pytest_runtest_teardown,
@@ -38,6 +39,7 @@ __all__ = [
     'pytest_fixture_setup',
     'pytest_itemcollected',
     'pytest_load_initial_conftests',
+    'pytest_runtest_call',
     'pytest_runtest_makereport',
     'pytest_runtest_setup',
     'pytest_runtest_teardown',

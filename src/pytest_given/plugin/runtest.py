@@ -98,6 +98,14 @@ def _capture_param_spec(item: pytest.Item, node_id: NodeId, *, group: bool) -> N
 
 
 @pytest.hookimpl(trylast=True)
+def pytest_runtest_call(item: pytest.Item) -> None:
+    """Runs after pytest's own implementation has run the test, and not at all
+    when that raised, so a test's own error is never hidden. Not a wrapper,
+    whose frame would join the traceback of every failing test."""
+    session_collector(item.config).refuse_unopened_steps()
+
+
+@pytest.hookimpl(trylast=True)
 def pytest_runtest_teardown(item: pytest.Item) -> None:
     """Stage the item's images, and undo what `pytest_runtest_setup` published
     for it.

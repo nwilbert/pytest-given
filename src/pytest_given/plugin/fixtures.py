@@ -122,7 +122,8 @@ def _ensure_teardown_wrapped(
 
 def graft_fixture_recordings(item: pytest.Item, collector: Collector) -> None:
     func = getattr(item, 'function', None)
-    descriptors = annotated_given_descriptors(func) if func is not None else {}
+    with collector.reading_annotations():
+        descriptors = annotated_given_descriptors(func) if func is not None else {}
     _check_template_annotations(item, descriptors)
     grafted = _graft_recorded_fixtures(item, collector, descriptors)
     _graft_given_annotations(item, collector, descriptors, grafted)
