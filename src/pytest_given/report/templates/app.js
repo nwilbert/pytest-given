@@ -193,9 +193,13 @@ function reportApp() {
   // than carried on every ref: a term used N times would otherwise repeat its
   // whole definition N times in the markup.
   const termsById = new Map(glossaryTerms.map((t) => [t.id, t]));
+  // One row per Glossary card, from `app_data.term_row`: what the filters, the
+  // search and the group counts read, and what a `#term=` link may open.
+  const termRows = data.term_rows || [];
+  const termRowsByKey = new Map(termRows.map(row => [row.key, row]));
   // The section keys a `section=` link may select, none unless the glossary
   // is sectioned.
-  const knownSections = new Set(glossaryTerms.map(t => t.section_key).filter(Boolean));
+  const knownSections = new Set(termRows.map(row => row.section).filter(Boolean));
   const sectioned = knownSections.size > 0;
   const termScenarios = data.term_scenarios || {};
   // termScenarios is term -> scenarios; the sidebar needs the inverse.
@@ -255,18 +259,6 @@ function reportApp() {
   // that also reads it would re-trigger that effect.
   let visibleCache = null;
   let termCountCache = null;
-  // One row per Glossary card, keyed by its term: what the filters and the
-  // group counts read, and what a `#term=` link may open. The search matches
-  // the name and the avoided words, one per line, so a query never matches
-  // across two of them. The delta page ships its own, a row per card.
-  const termRows = data.term_rows || glossaryTerms.map(t => ({
-    key: t.id,
-    kind: t.kind || 'uncategorized',
-    section: t.section_key,
-    defined: t.definition !== null && t.definition !== undefined,
-    search: [t.canonical, ...t.avoid].join('\n').toLowerCase(),
-  }));
-  const termRowsByKey = new Map(termRows.map(row => [row.key, row]));
   // The shared copy menu, and the button it is open for, or null.
   let copyMenu = null;
   let copyMenuTrigger = null;
@@ -956,7 +948,7 @@ function reportApp() {
       copyMenu.querySelector('[data-copy-citations]').hidden = !cited;
       copyMenu.querySelector('[data-copy-entry="citation"]').hidden = !cited;
       copyMenu.querySelector('[data-copy-entry="narrated"]').hidden = !cited || kind !== 'scenario';
-      copyMenu.querySelector('[data-copy-entry="defining"]').hidden = !cited || kind !== 'term' || !termsById.get(key)?.definition;
+      copyMenu.querySelector('[data-copy-entry="defining"]').hidden = !cited || kind !== 'term' || !termRowsByKey.get(key)?.defined;
       copyMenu.hidden = false;
       copyMenuTrigger = trigger;
       trigger.setAttribute('aria-expanded', 'true');

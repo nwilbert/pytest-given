@@ -21,7 +21,6 @@ from ...model import (
     Glossary,
     GlossaryTerm,
     TermId,
-    avoided_word,
     build_term_crossrefs,
     scenario_identity,
 )
@@ -108,18 +107,6 @@ class ListedTerm:
         """The closed card shows the entries then, as it does all that made
         the term changed."""
         return any(entry.change for side in self.sides for entry in self.avoid(side))
-
-    @property
-    def search_text(self) -> str:
-        """Each side's name and avoided words, one per line as `app.js` puts the
-        report's, so a query never matches across two of them."""
-        words = [
-            word
-            for term in (self.delta.before, self.delta.after)
-            if term is not None
-            for word in (term.canonical, *map(avoided_word, term.avoid))
-        ]
-        return '\n'.join(dict.fromkeys(words)).lower()
 
     def _entries(
         self, side: Side, listed: Callable[[Side], tuple[str, ...]]

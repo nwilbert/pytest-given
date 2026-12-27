@@ -162,8 +162,8 @@ def test_saved_json_rerenders_sections_and_avoid(pytester):
         [guest] = view.section_groups[0].entries
         assert guest.term.avoid == ('Customer (too broad)', '**Client**')
     with then(t'the page data carries each {pg["Avoided word"].l} as a plain word'):
-        data = app_data(report)['glossary']
-        assert isinstance(data, dict)
-        terms = {term['id']: term for term in data['terms']}
-        assert terms['guest']['avoid'] == ['Customer', 'Client']
-        assert terms['guest']['section_key'] == 'People'
+        rows = app_data(report)['term_rows']
+        assert isinstance(rows, list)
+        [guest_row] = [row for row in rows if row['key'] == 'guest']
+        assert guest_row['search'].splitlines() == ['guest', 'customer', 'client']
+        assert guest_row['section'] == 'People'

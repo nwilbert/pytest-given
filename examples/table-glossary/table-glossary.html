@@ -1194,7 +1194,6 @@ span.param-highlight {
 
 
 
-
 .scenario-body-inner:has(> .steps + .scenario-source) {
   display: flex;
   flex-wrap: wrap;
@@ -1209,11 +1208,15 @@ span.param-highlight {
 .scenario-body-inner > .steps + .scenario-source { flex: 0 0 auto; margin-left: auto; }
 
 
-.refs-content > .refs-scenarios + .scenario-source {
-  position: absolute;
-  right: 0;
-  bottom: var(--space-md);
-  padding-block: 0;
+.refs-content:has(> .refs-line + .scenario-source) {
+  flex-flow: row wrap;
+  align-items: last baseline;
+}
+.refs-content:has(> .refs-line + .scenario-source) > .refs-line:not(:has(+ .scenario-source)) { flex: 1 0 100%; }
+.refs-content > .refs-line + .scenario-source {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 0;
 }
 
 
@@ -1819,7 +1822,6 @@ span.param-highlight {
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
-  position: relative;
 }
 .refs-line {
   display: flex;
@@ -2011,10 +2013,10 @@ span.param-highlight {
     </nav>
     
     <div class="topbar-meta"><span class="run-trigger" tabindex="0" aria-describedby="run-tip">
-        <time datetime="2026-12-27T11:11:57.209032+00:00" data-local-time>2026-12-27 11:11 UTC</time><span class="run-tip" id="run-tip" role="tooltip">
+        <time datetime="2026-12-27T11:18:06.686769+00:00" data-local-time>2026-12-27 11:18 UTC</time><span class="run-tip" id="run-tip" role="tooltip">
       <span class="run-tip-row"> <span>Project</span> <span>pytest-given</span></span>
-      <span class="run-tip-row"> <span>Commit</span> <span class="run-tip-code">dc0a2d12495dc77430a6914772adb2998e242364</span></span>
-      <span class="run-tip-row"> <span>Ran</span> <span><time datetime="2026-12-27T11:11:57.209032+00:00" data-local-time="zoned">2026-12-27 11:11 UTC</time></span></span><span class="run-tip-rule"></span>
+      <span class="run-tip-row"> <span>Commit</span> <span class="run-tip-code">474bdb43683c0dea527650e9551ab4205728d45c</span></span>
+      <span class="run-tip-row"> <span>Ran</span> <span><time datetime="2026-12-27T11:18:06.686769+00:00" data-local-time="zoned">2026-12-27 11:18 UTC</time></span></span><span class="run-tip-rule"></span>
       <span class="run-tip-row"> <span>Language</span> <span>Python 3.14.11</span></span>
       <span class="run-tip-row"> <span>Runner</span> <span>pytest 9.2.0</span></span>
       <span class="run-tip-row"> <span>Recorder</span> <span>pytest-given 0.8.0</span></span><span class="run-tip-rule"></span>
@@ -2174,7 +2176,7 @@ span.param-highlight {
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/dc0a2d12495dc77430a6914772adb2998e242364/examples/table-glossary/test_table_glossary.py#L62">examples/table-glossary/test_table_glossary.py:62</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/474bdb43683c0dea527650e9551ab4205728d45c/examples/table-glossary/test_table_glossary.py#L62">examples/table-glossary/test_table_glossary.py:62</a></div>
       
     </div>
     </div>
@@ -2217,7 +2219,7 @@ span.param-highlight {
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/dc0a2d12495dc77430a6914772adb2998e242364/examples/table-glossary/test_table_glossary.py#L79">examples/table-glossary/test_table_glossary.py:79</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/474bdb43683c0dea527650e9551ab4205728d45c/examples/table-glossary/test_table_glossary.py#L79">examples/table-glossary/test_table_glossary.py:79</a></div>
       
     </div>
     </div>
@@ -2394,7 +2396,7 @@ span.param-highlight {
           </div>
         </div>
         
-        <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/dc0a2d12495dc77430a6914772adb2998e242364/examples/table-glossary/test_table_glossary.py#L44">examples/table-glossary/test_table_glossary.py:44</a></div>
+        <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/474bdb43683c0dea527650e9551ab4205728d45c/examples/table-glossary/test_table_glossary.py#L44">examples/table-glossary/test_table_glossary.py:44</a></div>
         
       </div>
       
@@ -2551,7 +2553,7 @@ span.param-highlight {
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/dc0a2d12495dc77430a6914772adb2998e242364/examples/table-glossary/GLOSSARY.md#L7">examples/table-glossary/GLOSSARY.md:7</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/474bdb43683c0dea527650e9551ab4205728d45c/examples/table-glossary/GLOSSARY.md#L7">examples/table-glossary/GLOSSARY.md:7</a></div>
                 
               </div>
             </div>
@@ -2619,7 +2621,7 @@ span.param-highlight {
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/dc0a2d12495dc77430a6914772adb2998e242364/examples/table-glossary/GLOSSARY.md#L8">examples/table-glossary/GLOSSARY.md:8</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/474bdb43683c0dea527650e9551ab4205728d45c/examples/table-glossary/GLOSSARY.md#L8">examples/table-glossary/GLOSSARY.md:8</a></div>
                 
               </div>
             </div>
@@ -2678,7 +2680,7 @@ span.param-highlight {
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/dc0a2d12495dc77430a6914772adb2998e242364/examples/table-glossary/GLOSSARY.md#L10">examples/table-glossary/GLOSSARY.md:10</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/474bdb43683c0dea527650e9551ab4205728d45c/examples/table-glossary/GLOSSARY.md#L10">examples/table-glossary/GLOSSARY.md:10</a></div>
                 
               </div>
             </div>
@@ -2746,7 +2748,7 @@ span.param-highlight {
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/dc0a2d12495dc77430a6914772adb2998e242364/examples/table-glossary/GLOSSARY.md#L9">examples/table-glossary/GLOSSARY.md:9</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/474bdb43683c0dea527650e9551ab4205728d45c/examples/table-glossary/GLOSSARY.md#L9">examples/table-glossary/GLOSSARY.md:9</a></div>
                 
               </div>
             </div>
@@ -2812,7 +2814,7 @@ span.param-highlight {
                 </div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/dc0a2d12495dc77430a6914772adb2998e242364/examples/table-glossary/GLOSSARY.md#L11">examples/table-glossary/GLOSSARY.md:11</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/474bdb43683c0dea527650e9551ab4205728d45c/examples/table-glossary/GLOSSARY.md#L11">examples/table-glossary/GLOSSARY.md:11</a></div>
                 
               </div>
             </div>
@@ -2854,7 +2856,7 @@ span.param-highlight {
                 <div class="refs-line refs-scenarios refs-none">No scenario uses this term.</div>
                 
                 
-                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/dc0a2d12495dc77430a6914772adb2998e242364/examples/table-glossary/GLOSSARY.md#L12">examples/table-glossary/GLOSSARY.md:12</a></div>
+                <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/474bdb43683c0dea527650e9551ab4205728d45c/examples/table-glossary/GLOSSARY.md#L12">examples/table-glossary/GLOSSARY.md:12</a></div>
                 
               </div>
             </div>
@@ -2934,7 +2936,7 @@ span.param-highlight {
 </div>
 
 <script>
-window.__REPORT_DATA__ = JSON.parse("{\"status_labels\":{\"passed\":\"passed\",\"failed\":\"failed\",\"error\":\"error\",\"skipped\":\"skipped\",\"xfailed\":\"expected failure\"},\"suite_sep\":\" \\u203a \",\"glossary\":{\"terms\":[{\"id\":\"guest\",\"canonical\":\"Guest\",\"kind\":\"actor\",\"definition\":\"A person making a **room** reservation.\",\"definition_html\":\"A person making a <strong>room<\/strong> reservation.\",\"section_key\":null,\"avoid\":[\"Customer\",\"Client\"]},{\"id\":\"room\",\"canonical\":\"Room\",\"kind\":\"object\",\"definition\":\"A bookable hotel room.\",\"definition_html\":\"A bookable hotel room.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"book\",\"canonical\":\"book\",\"kind\":\"activity\",\"definition\":\"Reserve a **Room** for a given stay.\",\"definition_html\":\"Reserve a <strong>Room<\/strong> for a given stay.\",\"section_key\":null,\"avoid\":[]},{\"id\":\"confirmation\",\"canonical\":\"Confirmation\",\"kind\":\"object\",\"definition\":\"A notification acknowledging a successful reservation.\",\"definition_html\":\"A notification acknowledging a successful reservation.\",\"section_key\":null,\"avoid\":[\"Receipt\"]},{\"id\":\"cancellation-policy\",\"canonical\":\"Cancellation Policy\",\"kind\":null,\"definition\":\"The rules governing *how* and *when* a booking may be cancelled.<br>Applies to every **Room** rate, such as `flexible` or `non-refundable`.\",\"definition_html\":\"The rules governing <em>how<\/em> and <em>when<\/em> a booking may be cancelled.<br>Applies to every <strong>Room<\/strong> rate, such as <code>flexible<\/code> or <code>non-refundable<\/code>.\",\"section_key\":null,\"avoid\":[\"Refund Rules\"]},{\"id\":\"overbooking\",\"canonical\":\"Overbooking\",\"kind\":null,\"definition\":\"Accepting more reservations than there are **rooms** available.\",\"definition_html\":\"Accepting more reservations than there are <strong>rooms<\/strong> available.\",\"section_key\":null,\"avoid\":[]}]},\"scenarios\":[{\"id\":\"examples/table-glossary/test_table_glossary.py::test_book_available_room\",\"suite\":[\"test_table_glossary\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"A Guest booking an available room receives a Confirmation\"},{\"id\":\"examples/table-glossary/test_table_glossary.py::test_book_unavailable_room\",\"suite\":[\"test_table_glossary\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"A Guest cannot book an unavailable room\"}],\"views\":[\"scenarios\",\"stories\",\"glossary\"],\"story_ids\":[\"book-a-room\"],\"expandable_term_ids\":[\"guest\",\"room\",\"book\",\"confirmation\",\"cancellation-policy\",\"overbooking\"],\"term_scenarios\":{\"room\":[\"examples/table-glossary/test_table_glossary.py::test_book_available_room\",\"examples/table-glossary/test_table_glossary.py::test_book_unavailable_room\"],\"guest\":[\"examples/table-glossary/test_table_glossary.py::test_book_available_room\",\"examples/table-glossary/test_table_glossary.py::test_book_unavailable_room\"],\"book\":[\"examples/table-glossary/test_table_glossary.py::test_book_available_room\",\"examples/table-glossary/test_table_glossary.py::test_book_unavailable_room\"],\"confirmation\":[\"examples/table-glossary/test_table_glossary.py::test_book_available_room\",\"examples/table-glossary/test_table_glossary.py::test_book_unavailable_room\"],\"cancellation-policy\":[\"examples/table-glossary/test_table_glossary.py::test_book_available_room\"]},\"scenario_sentences\":{\"examples/table-glossary/test_table_glossary.py::test_book_available_room\":{\"book-a-room\":[2,3]},\"examples/table-glossary/test_table_glossary.py::test_book_unavailable_room\":{\"book-a-room\":[2]}},\"sentence_labels\":{\"book-a-room:1\":\"Sentence 1: Guest browses listings\",\"book-a-room:2\":\"Sentence 2: Guest books Room\",\"book-a-room:3\":\"Sentence 3: Guest receives Confirmation\"},\"scenario_names\":{\"table_glossary/book_available_room\":\"examples/table-glossary/test_table_glossary.py::test_book_available_room\",\"table_glossary/book_unavailable_room\":\"examples/table-glossary/test_table_glossary.py::test_book_unavailable_room\",\"examples/table-glossary/test_table_glossary.py::test_book_available_room\":\"examples/table-glossary/test_table_glossary.py::test_book_available_room\",\"examples/table-glossary/test_table_glossary.py::test_book_unavailable_room\":\"examples/table-glossary/test_table_glossary.py::test_book_unavailable_room\"},\"citations\":{\"templates\":{\"citation\":[\"\",\"glyph\",\" [\",\"title\",\"](https://nwilbert.github.io/pytest-given/dev/examples/table-glossary.html#\",\"fragment\",\")\",\"summary\",\"\"],\"narrated\":[\"<details markdown=\\\"1\\\">\\n<summary>\",\"glyph\",\" <a href=\\\"https://nwilbert.github.io/pytest-given/dev/examples/table-glossary.html#\",\"fragment\",\"\\\">\",\"html_title\",\"<\/a><\/summary>\\n\\n<\/details>\"],\"defining\":[\"<details markdown=\\\"1\\\">\\n<summary>\",\"glyph\",\" <a href=\\\"https://nwilbert.github.io/pytest-given/dev/examples/table-glossary.html#\",\"fragment\",\"\\\">\",\"html_title\",\"<\/a>\",\"summary\",\"<\/summary>\\n\\n<\/details>\"]},\"scenario\":[[\"\\u2705\",\"scenario=examples/table-glossary/test_table_glossary.py::test_book_available_room\",\"A Guest booking an available room receives a Confirmation\"],[\"\\u2705\",\"scenario=examples/table-glossary/test_table_glossary.py::test_book_unavailable_room\",\"A Guest cannot book an unavailable room\"]],\"tag\":{},\"story\":{\"book-a-room\":[\"\\u2705\",\"view=stories&story=book-a-room\",\"Book a Room\",\" (2 \\u2705)\"]},\"term\":{\"guest\":[\"\\u2705\",\"view=glossary&term=guest\",\"Guest\",\" (2 \\u2705)\"],\"room\":[\"\\u2705\",\"view=glossary&term=room\",\"Room\",\" (2 \\u2705)\"],\"book\":[\"\\u2705\",\"view=glossary&term=book\",\"book\",\" (2 \\u2705)\"],\"confirmation\":[\"\\u2705\",\"view=glossary&term=confirmation\",\"Confirmation\",\" (2 \\u2705)\"],\"cancellation-policy\":[\"\\u2705\",\"view=glossary&term=cancellation-policy\",\"Cancellation Policy\",\" (1 \\u2705)\"],\"overbooking\":[\"\\ud83d\\udfe0\",\"view=glossary&term=overbooking\",\"Overbooking\",\" (no scenarios)\"]}}}");
+window.__REPORT_DATA__ = JSON.parse("{\"status_labels\":{\"passed\":\"passed\",\"failed\":\"failed\",\"error\":\"error\",\"skipped\":\"skipped\",\"xfailed\":\"expected failure\"},\"suite_sep\":\" \\u203a \",\"glossary\":{\"terms\":[{\"id\":\"guest\",\"canonical\":\"Guest\",\"definition_html\":\"A person making a <strong>room<\/strong> reservation.\"},{\"id\":\"room\",\"canonical\":\"Room\",\"definition_html\":\"A bookable hotel room.\"},{\"id\":\"book\",\"canonical\":\"book\",\"definition_html\":\"Reserve a <strong>Room<\/strong> for a given stay.\"},{\"id\":\"confirmation\",\"canonical\":\"Confirmation\",\"definition_html\":\"A notification acknowledging a successful reservation.\"},{\"id\":\"cancellation-policy\",\"canonical\":\"Cancellation Policy\",\"definition_html\":\"The rules governing <em>how<\/em> and <em>when<\/em> a booking may be cancelled.<br>Applies to every <strong>Room<\/strong> rate, such as <code>flexible<\/code> or <code>non-refundable<\/code>.\"},{\"id\":\"overbooking\",\"canonical\":\"Overbooking\",\"definition_html\":\"Accepting more reservations than there are <strong>rooms<\/strong> available.\"}]},\"term_rows\":[{\"key\":\"guest\",\"kind\":\"actor\",\"defined\":true,\"search\":\"guest\\ncustomer\\nclient\",\"section\":null},{\"key\":\"room\",\"kind\":\"object\",\"defined\":true,\"search\":\"room\",\"section\":null},{\"key\":\"book\",\"kind\":\"activity\",\"defined\":true,\"search\":\"book\",\"section\":null},{\"key\":\"confirmation\",\"kind\":\"object\",\"defined\":true,\"search\":\"confirmation\\nreceipt\",\"section\":null},{\"key\":\"cancellation-policy\",\"kind\":\"uncategorized\",\"defined\":true,\"search\":\"cancellation policy\\nrefund rules\",\"section\":null},{\"key\":\"overbooking\",\"kind\":\"uncategorized\",\"defined\":true,\"search\":\"overbooking\",\"section\":null}],\"scenarios\":[{\"id\":\"examples/table-glossary/test_table_glossary.py::test_book_available_room\",\"suite\":[\"test_table_glossary\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"A Guest booking an available room receives a Confirmation\"},{\"id\":\"examples/table-glossary/test_table_glossary.py::test_book_unavailable_room\",\"suite\":[\"test_table_glossary\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"A Guest cannot book an unavailable room\"}],\"views\":[\"scenarios\",\"stories\",\"glossary\"],\"story_ids\":[\"book-a-room\"],\"expandable_term_ids\":[\"guest\",\"room\",\"book\",\"confirmation\",\"cancellation-policy\",\"overbooking\"],\"term_scenarios\":{\"room\":[\"examples/table-glossary/test_table_glossary.py::test_book_available_room\",\"examples/table-glossary/test_table_glossary.py::test_book_unavailable_room\"],\"guest\":[\"examples/table-glossary/test_table_glossary.py::test_book_available_room\",\"examples/table-glossary/test_table_glossary.py::test_book_unavailable_room\"],\"book\":[\"examples/table-glossary/test_table_glossary.py::test_book_available_room\",\"examples/table-glossary/test_table_glossary.py::test_book_unavailable_room\"],\"confirmation\":[\"examples/table-glossary/test_table_glossary.py::test_book_available_room\",\"examples/table-glossary/test_table_glossary.py::test_book_unavailable_room\"],\"cancellation-policy\":[\"examples/table-glossary/test_table_glossary.py::test_book_available_room\"]},\"scenario_sentences\":{\"examples/table-glossary/test_table_glossary.py::test_book_available_room\":{\"book-a-room\":[2,3]},\"examples/table-glossary/test_table_glossary.py::test_book_unavailable_room\":{\"book-a-room\":[2]}},\"sentence_labels\":{\"book-a-room:1\":\"Sentence 1: Guest browses listings\",\"book-a-room:2\":\"Sentence 2: Guest books Room\",\"book-a-room:3\":\"Sentence 3: Guest receives Confirmation\"},\"scenario_names\":{\"table_glossary/book_available_room\":\"examples/table-glossary/test_table_glossary.py::test_book_available_room\",\"table_glossary/book_unavailable_room\":\"examples/table-glossary/test_table_glossary.py::test_book_unavailable_room\",\"examples/table-glossary/test_table_glossary.py::test_book_available_room\":\"examples/table-glossary/test_table_glossary.py::test_book_available_room\",\"examples/table-glossary/test_table_glossary.py::test_book_unavailable_room\":\"examples/table-glossary/test_table_glossary.py::test_book_unavailable_room\"},\"citations\":{\"templates\":{\"citation\":[\"\",\"glyph\",\" [\",\"title\",\"](https://nwilbert.github.io/pytest-given/dev/examples/table-glossary.html#\",\"fragment\",\")\",\"summary\",\"\"],\"narrated\":[\"<details markdown=\\\"1\\\">\\n<summary>\",\"glyph\",\" <a href=\\\"https://nwilbert.github.io/pytest-given/dev/examples/table-glossary.html#\",\"fragment\",\"\\\">\",\"html_title\",\"<\/a><\/summary>\\n\\n<\/details>\"],\"defining\":[\"<details markdown=\\\"1\\\">\\n<summary>\",\"glyph\",\" <a href=\\\"https://nwilbert.github.io/pytest-given/dev/examples/table-glossary.html#\",\"fragment\",\"\\\">\",\"html_title\",\"<\/a>\",\"summary\",\"<\/summary>\\n\\n<\/details>\"]},\"scenario\":[[\"\\u2705\",\"scenario=examples/table-glossary/test_table_glossary.py::test_book_available_room\",\"A Guest booking an available room receives a Confirmation\"],[\"\\u2705\",\"scenario=examples/table-glossary/test_table_glossary.py::test_book_unavailable_room\",\"A Guest cannot book an unavailable room\"]],\"tag\":{},\"story\":{\"book-a-room\":[\"\\u2705\",\"view=stories&story=book-a-room\",\"Book a Room\",\" (2 \\u2705)\"]},\"term\":{\"guest\":[\"\\u2705\",\"view=glossary&term=guest\",\"Guest\",\" (2 \\u2705)\"],\"room\":[\"\\u2705\",\"view=glossary&term=room\",\"Room\",\" (2 \\u2705)\"],\"book\":[\"\\u2705\",\"view=glossary&term=book\",\"book\",\" (2 \\u2705)\"],\"confirmation\":[\"\\u2705\",\"view=glossary&term=confirmation\",\"Confirmation\",\" (2 \\u2705)\"],\"cancellation-policy\":[\"\\u2705\",\"view=glossary&term=cancellation-policy\",\"Cancellation Policy\",\" (1 \\u2705)\"],\"overbooking\":[\"\\ud83d\\udfe0\",\"view=glossary&term=overbooking\",\"Overbooking\",\" (no scenarios)\"]}}}");
 
 function parseHash() {
   return new URLSearchParams(window.location.hash.slice(1));
@@ -3132,7 +3134,11 @@ function reportApp() {
   const termsById = new Map(glossaryTerms.map((t) => [t.id, t]));
 
 
-  const knownSections = new Set(glossaryTerms.map(t => t.section_key).filter(Boolean));
+  const termRows = data.term_rows || [];
+  const termRowsByKey = new Map(termRows.map(row => [row.key, row]));
+
+
+  const knownSections = new Set(termRows.map(row => row.section).filter(Boolean));
   const sectioned = knownSections.size > 0;
   const termScenarios = data.term_scenarios || {};
 
@@ -3192,18 +3198,6 @@ function reportApp() {
 
   let visibleCache = null;
   let termCountCache = null;
-
-
-
-
-  const termRows = data.term_rows || glossaryTerms.map(t => ({
-    key: t.id,
-    kind: t.kind || 'uncategorized',
-    section: t.section_key,
-    defined: t.definition !== null && t.definition !== undefined,
-    search: [t.canonical, ...t.avoid].join('\n').toLowerCase(),
-  }));
-  const termRowsByKey = new Map(termRows.map(row => [row.key, row]));
 
   let copyMenu = null;
   let copyMenuTrigger = null;
@@ -3893,7 +3887,7 @@ function reportApp() {
       copyMenu.querySelector('[data-copy-citations]').hidden = !cited;
       copyMenu.querySelector('[data-copy-entry="citation"]').hidden = !cited;
       copyMenu.querySelector('[data-copy-entry="narrated"]').hidden = !cited || kind !== 'scenario';
-      copyMenu.querySelector('[data-copy-entry="defining"]').hidden = !cited || kind !== 'term' || !termsById.get(key)?.definition;
+      copyMenu.querySelector('[data-copy-entry="defining"]').hidden = !cited || kind !== 'term' || !termRowsByKey.get(key)?.defined;
       copyMenu.hidden = false;
       copyMenuTrigger = trigger;
       trigger.setAttribute('aria-expanded', 'true');

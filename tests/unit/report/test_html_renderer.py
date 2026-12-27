@@ -891,10 +891,16 @@ def test_render_includes_terms_browse_segment(tmp_path: Path) -> None:
         ],
     )
     assert '>Terms<' in content
-    [term] = embedded_app_data(content)['glossary']['terms']
-    assert term['canonical'] == 'Guest'
-    assert term['kind'] == 'actor'
-    assert term['definition'] == 'A person staying over.'
+    data = embedded_app_data(content)
+    assert data['glossary']['terms'] == [
+        {
+            'id': 'guest',
+            'canonical': 'Guest',
+            'definition_html': 'A person staying over.',
+        }
+    ]
+    [row] = data['term_rows']
+    assert (row['kind'], row['defined']) == ('actor', True)
 
 
 def test_render_omits_terms_segment_without_a_glossary(tmp_path: Path) -> None:
@@ -2489,27 +2495,26 @@ def test_the_search_box_matches_a_title_as_it_shows() -> None:
     assert scenarios[0]['search_text'] == 'a paid pay for Guest in {room}'
 
 
-def test_app_data_carries_each_terms_section_key_and_plain_avoided_words() -> None:
+def test_app_data_has_a_row_per_term_with_its_section_and_plain_avoided_words() -> None:
     sectioned = (
         replace(term_('Guest'), section='People', avoid=('Customer (too broad)',)),
         replace(term_('Room'), section='other', avoid=('**Unit**', 'Flat')),
         replace(term_('Bill')),
     )
-    data = app_data(report_(terms=sectioned))
-    assert data['glossary'] is not None
-    terms = {term['id']: term for term in data['glossary']['terms']}
-    assert terms['guest']['section_key'] == 'People'
-    assert terms['guest']['avoid'] == ['Customer']
-    assert terms['room']['section_key'] == 'Other'
-    assert terms['room']['avoid'] == ['Unit', 'Flat']
-    assert terms['bill']['section_key'] == 'Other'
-    assert terms['bill']['avoid'] == []
+    rows = app_data(report_(terms=sectioned))['term_rows']
+    assert isinstance(rows, list)
+    assert [(row['key'], row['section'], row['search']) for row in rows] == [
+        ('guest', 'People', 'guest\ncustomer'),
+        ('room', 'Other', 'room\nunit\nflat'),
+        ('bill', 'Other', 'bill'),
+    ]
 
 
-def test_app_data_has_no_section_key_in_an_unsectioned_glossary() -> None:
+def test_app_data_has_no_section_in_an_unsectioned_glossary() -> None:
     data = app_data(report_(terms=(replace(term_('Guest'), section='Terms'),)))
-    assert data['glossary'] is not None
-    assert [term['section_key'] for term in data['glossary']['terms']] == [None]
+    rows = data['term_rows']
+    assert isinstance(rows, list)
+    assert [row['section'] for row in rows] == [None]
 
 
 def test_the_avoid_filter_renders_each_entry_as_written_joined_by_commas() -> None:

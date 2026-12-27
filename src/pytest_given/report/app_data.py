@@ -1,6 +1,7 @@
 """The JSON `app.js` seeds the report page's state from: the report's
 projection, and what each citation copy button copies."""
 
+from collections.abc import Sequence
 from typing import TypedDict
 
 from ..markdown import definition_html
@@ -29,19 +30,19 @@ def app_data(report: ReportData) -> dict[str, object]:
 
     Not the whole report: everything the page displays is already rendered into
     the markup, and a second copy would dominate a large report's size."""
-    keys = section_keys(report.glossary.terms) if report.glossary else {}
+    terms = report.glossary.terms if report.glossary else []
+    sections = section_keys(terms)
     return {
         'status_labels': STATUS_LABEL,
         'suite_sep': SUITE_SEP,
         'glossary': (
-            {
-                'terms': [
-                    term_app_data(term, keys[term.id]) for term in report.glossary.terms
-                ]
-            }
+            {'terms': [term_app_data(term) for term in terms]}
             if report.glossary is not None
             else None
         ),
+        'term_rows': [
+            term_row(term.id, [term]) | {'section': sections[term.id]} for term in terms
+        ],
         'scenarios': [
             {
                 'id': scenario_identity(scenario),
@@ -55,20 +56,34 @@ def app_data(report: ReportData) -> dict[str, object]:
     }
 
 
-def term_app_data(
-    term: GlossaryTerm, section_key: str | None = None
-) -> dict[str, object]:
+def term_app_data(term: GlossaryTerm) -> dict[str, object]:
     return {
         'id': term.id,
         'canonical': term.canonical,
-        'kind': term.kind,
-        'definition': term.definition_text,
         # Pre-rendered once per term, for the hover tooltip. `definition_html`
         # escapes the text and re-admits only <br>/<code>/<strong>/<em>, which
         # is what lets app.js assign it as innerHTML.
         'definition_html': definition_html(term.definition_text or ''),
-        'section_key': section_key,
-        'avoid': [avoided_word(entry) for entry in term.avoid],
+    }
+
+
+def term_row(key: str, versions: Sequence[GlossaryTerm]) -> dict[str, object]:
+    """What the Glossary tab filters and searches a card by. `versions` holds a
+    delta card's sides, the one it is shown from last.
+
+    The search matches each version's name and avoided words, one per line, so
+    a query never matches across two of them."""
+    shown = versions[-1]
+    words = [
+        word
+        for term in versions
+        for word in (term.canonical, *map(avoided_word, term.avoid))
+    ]
+    return {
+        'key': key,
+        'kind': shown.kind or 'uncategorized',
+        'defined': shown.definition is not None,
+        'search': '\n'.join(dict.fromkeys(words)).lower(),
     }
 
 

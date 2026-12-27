@@ -216,14 +216,14 @@ def test_a_before_side_ref_finds_its_term_where_the_after_one_reads_otherwise() 
     # A before term reading otherwise than the after one of its ID follows,
     # keyed apart.
     assert [
-        (entry['id'], entry['canonical'], entry['definition'])
+        (entry['id'], entry['canonical'], entry['definition_html'])
         for entry in data['glossary']['terms']
     ] == [
-        ('guest', 'Visitor', None),
+        ('guest', 'Visitor', ''),
         ('desk', 'Desk', 'Front desk.'),
         ('bill', 'Bill', 'New.'),
-        ('room', 'Room', None),
-        ('before:guest', 'Guest', None),
+        ('room', 'Room', ''),
+        ('before:guest', 'Guest', ''),
         ('before:bill', 'Bill', 'Old.'),
     ]
     targets = term_ref_targets(delta)

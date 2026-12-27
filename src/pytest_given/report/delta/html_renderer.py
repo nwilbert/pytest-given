@@ -38,7 +38,7 @@ from ...model import (
     suite_text,
     texts_in_context,
 )
-from ..app_data import term_app_data
+from ..app_data import term_app_data, term_row
 from ..glyphs import STATUS_LABEL
 from ..html_assets import bundled_assets, bundled_script, script_json_parse
 from ..html_narration import make_narration_filter, make_source_url_filter, shown_text
@@ -210,13 +210,8 @@ def _app_data(
         },
         'expandable_term_ids': [card.key for card in glossary_view.listed],
         'term_rows': [
-            {
-                'key': card.key,
-                'kind': card.shown.kind or 'uncategorized',
-                'change': card.change,
-                'defined': card.shown.definition is not None,
-                'search': card.search_text,
-            }
+            term_row(card.key, [card.term(side) for side in card.sides])
+            | {'change': card.change}
             for card in glossary_view.listed
         ],
         'term_scenarios': shown_term_scenarios(reach),
