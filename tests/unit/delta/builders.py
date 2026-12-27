@@ -143,12 +143,14 @@ def term(
     canonical: str,
     kind: TermKind | None = 'object',
     definition: str | None = None,
+    avoid: tuple[str, ...] = (),
 ) -> GlossaryTerm:
     return GlossaryTerm(
         id=TermId(term_id),
         kind=kind,
         canonical=canonical,
         definition=None if definition is None else Definition.literal(definition),
+        avoid=avoid,
     )
 
 

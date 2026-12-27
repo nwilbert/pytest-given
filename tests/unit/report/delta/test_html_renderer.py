@@ -432,11 +432,19 @@ def test_a_changed_term_marks_the_avoided_words_only_one_side_has() -> None:
     with given(
         t'a before {pg["Glossary"].l} whose Invoice avoids "Folio" and "Statement"'
     ):
-        invoice = term('invoice', 'Invoice', definition='A bill for a stay.')
-        before = dataclasses.replace(invoice, avoid=('Folio', 'Statement'))
+        before = term(
+            'invoice',
+            'Invoice',
+            definition='A bill for a stay.',
+            avoid=('Folio', 'Statement'),
+        )
     with given('an after one that defines it otherwise and avoids "Folio" and "Slip"'):
-        redefined = term('invoice', 'Invoice', definition='The bill of a stay.')
-        after = dataclasses.replace(redefined, avoid=('Folio', 'Slip'))
+        after = term(
+            'invoice',
+            'Invoice',
+            definition='The bill of a stay.',
+            avoid=('Folio', 'Slip'),
+        )
     with when(t'the {pg["Delta report"].l} lists the {pg["Term"].l}'):
         delta = built_delta(
             report(glossary=Glossary(terms=[before])),
@@ -454,7 +462,7 @@ def test_a_changed_term_marks_the_avoided_words_only_one_side_has() -> None:
 
 
 def test_a_changed_term_with_the_same_avoided_words_says_they_did_not_change() -> None:
-    guest = dataclasses.replace(term('guest', 'Guest'), avoid=('Customer',))
+    guest = term('guest', 'Guest', avoid=('Customer',))
     renamed = dataclasses.replace(guest, canonical='Visitor')
     delta = built_delta(
         report(glossary=Glossary(terms=[guest])),
@@ -464,7 +472,7 @@ def test_a_changed_term_with_the_same_avoided_words_says_they_did_not_change() -
 
 
 def test_an_added_or_removed_term_s_avoided_words_read_unmarked() -> None:
-    guest = dataclasses.replace(term('guest', 'Guest'), avoid=('Customer (too broad)',))
+    guest = term('guest', 'Guest', avoid=('Customer (too broad)',))
     with_guest = report(glossary=Glossary(terms=[guest]))
     without = report(glossary=Glossary())
     for delta in (built_delta(with_guest, without), built_delta(without, with_guest)):
@@ -482,10 +490,12 @@ def test_the_glossary_search_matches_names_and_avoided_words_of_both_sides() -> 
         t'a before {pg["Glossary"].l} whose Guest avoids "Customer (too broad)", and '
         t'an after one that defines it otherwise and avoids "Client"'
     ):
-        guest = term('guest', 'Guest', definition='A person.')
-        redefined = term('guest', 'Guest', definition='A person staying over.')
-        before = dataclasses.replace(guest, avoid=('Customer (too broad)',))
-        after = dataclasses.replace(redefined, avoid=('Client',))
+        before = term(
+            'guest', 'Guest', definition='A person.', avoid=('Customer (too broad)',)
+        )
+        after = term(
+            'guest', 'Guest', definition='A person staying over.', avoid=('Client',)
+        )
         delta = built_delta(
             report(glossary=Glossary(terms=[before])),
             report(glossary=Glossary(terms=[after])),

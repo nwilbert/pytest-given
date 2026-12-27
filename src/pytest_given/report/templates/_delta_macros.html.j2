@@ -80,7 +80,7 @@
           <div class="entry-head" data-term-id="{{ key }}" @click="toggleTerm($el.dataset.termId)">
             {{ term_disclosure(key) }}
             <span class="entry-name delta-title">
-              <span class="term-name">{% if card.change == 'removed' %}<del>{{ term.canonical }}</del>{% else %}{{ term.canonical }}{% endif %}{{ anchor_link('view=glossary&term=' ~ key) }}</span>
+              <span class="term-name">{{ change_text(term.canonical, card.change) }}{{ anchor_link('view=glossary&term=' ~ key) }}</span>
               {%- if card.renamed_from %}
               <span class="delta-was">was <del>{{ card.renamed_from }}</del></span>
               {%- endif %}
@@ -111,10 +111,7 @@
                 {%- endfor %}
               </div>
               <span class="delta-term-meta">
-                <span class="delta-change-label" data-change="{{ card.change }}">{{ card.change }}</span>
-                {%- if card.delta.paired_by == 'rename-log' %}
-                <span class="delta-by-hand" title="Paired by the rename log">mapped by hand</span>
-                {%- endif %}
+                {{ change_label(card) }}
               </span>
             </div>
           </div>
@@ -129,9 +126,9 @@
                   <a class="use-chip" href="#{{ item.fragment }}" data-goto-scenario="{{ item.fragment }}" data-change="{{ item.change }}" title="{{ item.change | capitalize }} scenario">{{ change_lead(item.change) }}{{ item.title_text }}</a>
                   {% endfor %}
                   {% if card.unchanged_scenarios %}
-                  <span class="delta-refs-note">{{ card.unchanged_scenarios }} unchanged</span>
+                  <span class="refs-note">{{ card.unchanged_scenarios }} unchanged</span>
                   {% elif not card.scenarios %}
-                  <span class="delta-refs-note">none</span>
+                  <span class="refs-note">none</span>
                   {% endif %}
                 </div>
                 {% if term.source %}
@@ -141,6 +138,14 @@
             </div>
           </div>
         </div>
+  {%- endmacro -%}
+
+  {#- What happened to a listed scenario or term, at its row's end. -#}
+  {%- macro change_label(listed) -%}
+    <span class="delta-change-label" data-change="{{ listed.change }}">{{ listed.change }}</span>
+    {%- if listed.delta.paired_by == 'rename-log' %}
+    <span class="delta-by-hand" title="Paired by the rename log">mapped by hand</span>
+    {%- endif %}
   {%- endmacro -%}
 
   {#- The hairline between the two columns, in a track of its own. -#}

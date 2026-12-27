@@ -743,7 +743,8 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   white-space: nowrap;
   flex-shrink: 0;
 }
-.scenario-tag:hover { border-color: var(--color-accent); color: var(--color-accent); }
+
+.scenario-tag:where(button):hover { border-color: var(--color-accent); color: var(--color-accent); }
 .scenario-tag.active-tag { background: var(--color-accent); color: var(--on-accent); border-color: var(--color-accent); font-weight: 600; }
 .scenario-tag-more { background: transparent; border-style: dashed; }
 .scenario-tag-more:hover { background: var(--color-accent-tint); border-style: solid; }
@@ -937,17 +938,15 @@ span.param-highlight {
 
 
 .error-block {
-  --error-ink: var(--color-failed);
   --error-ground: var(--bg-traceback);
   margin-top: var(--space-sm);
   background: var(--error-ground);
-  border-left: 3px solid var(--error-ink);
+  border-left: 3px solid var(--status-ink);
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
   padding: var(--space-md);
 }
-.error-block.error { --error-ink: var(--color-error); }
-.error-block.xfailed { --error-ink: var(--color-xfailed); --error-ground: var(--bg-page); }
-.error-message { color: var(--error-ink); font-family: var(--font-mono); font-weight: 600; font-size: var(--font-size-sm); margin-bottom: var(--space-xs); white-space: pre-wrap; }
+.error-block.xfailed { --error-ground: var(--bg-page); }
+.error-message { color: var(--status-ink); font-family: var(--font-mono); font-weight: 600; font-size: var(--font-size-sm); margin-bottom: var(--space-xs); white-space: pre-wrap; }
 .error-toggle {
   margin-top: var(--space-xs);
   background: transparent;
@@ -997,7 +996,7 @@ span.param-highlight {
   font-family: var(--font-mono);
   font-size: var(--font-size-sm);
   white-space: pre-wrap;
-  color: var(--error-ink);
+  color: var(--status-ink);
 }
 .error-connector {
   margin-top: var(--space-sm);
@@ -1190,10 +1189,6 @@ span.param-highlight {
 
 
 
-
-
-
-
 .scenario-body-inner:has(> .steps + .scenario-source) {
   display: flex;
   flex-wrap: wrap;
@@ -1206,18 +1201,6 @@ span.param-highlight {
   padding-bottom: calc(var(--space-sm) / 2);
 }
 .scenario-body-inner > .steps + .scenario-source { flex: 0 0 auto; margin-left: auto; }
-
-
-.refs-content:has(> .refs-line + .scenario-source) {
-  flex-flow: row wrap;
-  align-items: last baseline;
-}
-.refs-content:has(> .refs-line + .scenario-source) > .refs-line:not(:has(+ .scenario-source)) { flex: 1 0 100%; }
-.refs-content > .refs-line + .scenario-source {
-  flex: 0 0 auto;
-  margin-left: auto;
-  padding: 0;
-}
 
 
 
@@ -1820,9 +1803,15 @@ span.param-highlight {
 .refs-content {
   padding: 0 var(--space-lg) var(--space-md) 0;
   display: flex;
-  flex-direction: column;
+  flex-flow: row wrap;
+  align-items: last baseline;
   gap: var(--space-sm);
 }
+
+
+.refs-content > .refs-line { flex: 1 0 100%; }
+.refs-content > .refs-line:has(+ .scenario-source) { flex: 0 1 auto; }
+.refs-content > .scenario-source { flex: 0 0 auto; margin-left: auto; padding: 0; }
 .refs-line {
   display: flex;
   align-items: center;
@@ -1843,7 +1832,7 @@ span.param-highlight {
   font-size: var(--font-size-md);
   color: var(--text-narration);
 }
-.refs-none {
+.refs-note {
   font-size: var(--font-size-sm);
   color: var(--text-muted);
 }
@@ -2018,16 +2007,13 @@ body.delta span[data-subst] { color: var(--text-primary); font-weight: 700; }
 
 
 
-
-
-.delta :is(.scenario, .entry, .delta-change-pill, .delta-suite-mark, .delta-step, tr, .attachment-badge, .scenario-tag, .use-chip)[data-change="added"] {
+.delta [data-change="added"]:not(td, th) {
   --change-ink: var(--added-ink); --change-line: var(--added-line); --change-tint: var(--added-tint);
 }
-.delta :is(.scenario, .entry, .delta-change-pill, .delta-suite-mark, .attachment-badge, .use-chip)[data-change="changed"],
-.delta .delta-step[data-change="modified"] {
+.delta :is([data-change="changed"], [data-change="modified"]):not(td, th) {
   --change-ink: var(--changed-ink); --change-line: var(--changed-line); --change-tint: var(--changed-tint);
 }
-.delta :is(.scenario, .entry, .delta-change-pill, .delta-suite-mark, .delta-step, tr, .attachment-badge, .scenario-tag, .use-chip)[data-change="removed"] {
+.delta [data-change="removed"]:not(td, th) {
   --change-ink: var(--removed-ink); --change-line: var(--removed-line); --change-tint: var(--removed-tint);
 }
 
@@ -2084,8 +2070,7 @@ body.delta span[data-subst] { color: var(--text-primary); font-weight: 700; }
   white-space: nowrap;
 }
 
-.scenario-tag[data-change="removed"],
-.scenario-tag[data-change="removed"]:hover { cursor: default; border-color: var(--border); color: var(--text-secondary); }
+.scenario-tag[data-change="removed"] { cursor: default; }
 .delta-status { color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .reason-box .delta-was { margin-top: 2px; }
 
@@ -2373,7 +2358,6 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
 }
 
 .delta-term-more-inner > :first-child { margin-top: var(--space-xs); }
-.delta-refs-note { font-size: var(--font-size-sm); color: var(--text-muted); }
 
 
 </style>
@@ -6520,7 +6504,7 @@ when it retries</pre></div>
                   <span class="refs-label">Scenarios:</span>
                   
                   
-                  <span class="delta-refs-note">9 unchanged</span>
+                  <span class="refs-note">9 unchanged</span>
                   
                 </div>
                 
@@ -6575,7 +6559,7 @@ when it retries</pre></div>
                   <a class="use-chip" href="#scenario=runtime_rules/plain_text_finding" data-goto-scenario="scenario=runtime_rules/plain_text_finding" data-change="added" title="Added scenario"><span class="delta-change-lead">+</span>The narration lint flags an avoided word in step text</a>
                   
                   
-                  <span class="delta-refs-note">13 unchanged</span>
+                  <span class="refs-note">13 unchanged</span>
                   
                 </div>
                 
@@ -6618,7 +6602,7 @@ when it retries</pre></div>
                   <span class="refs-label">Scenarios:</span>
                   
                   
-                  <span class="delta-refs-note">none</span>
+                  <span class="refs-note">none</span>
                   
                 </div>
                 
@@ -6661,7 +6645,7 @@ when it retries</pre></div>
                   <span class="refs-label">Scenarios:</span>
                   
                   
-                  <span class="delta-refs-note">none</span>
+                  <span class="refs-note">none</span>
                   
                 </div>
                 
@@ -6734,7 +6718,7 @@ when it retries</pre></div>
                   <a class="use-chip" href="#scenario=story_view/an_under_anchored_sentence_reads_as_untracked_until_pinned" data-goto-scenario="scenario=story_view/an_under_anchored_sentence_reads_as_untracked_until_pinned" data-change="changed" title="Changed scenario"><span class="delta-change-lead">~</span>An under-anchored sentence reads as untracked until a pin covers it</a>
                   
                   
-                  <span class="delta-refs-note">58 unchanged</span>
+                  <span class="refs-note">58 unchanged</span>
                   
                 </div>
                 
@@ -6781,7 +6765,7 @@ when it retries</pre></div>
                   <a class="use-chip" href="#scenario=grouping/group_parametrized_keeps_source_order" data-goto-scenario="scenario=grouping/group_parametrized_keeps_source_order" data-change="changed" title="Changed scenario"><span class="delta-change-lead">~</span>A parametrized scenario keeps its place among the scenarios around it</a>
                   
                   
-                  <span class="delta-refs-note">11 unchanged</span>
+                  <span class="refs-note">11 unchanged</span>
                   
                 </div>
                 
@@ -6830,7 +6814,7 @@ when it retries</pre></div>
                   <a class="use-chip" href="#scenario=html_renderer/a_column_narrated_with_r_or_a_is_a_repr_column" data-goto-scenario="scenario=html_renderer/a_column_narrated_with_r_or_a_is_a_repr_column" data-change="changed" title="Changed scenario"><span class="delta-change-lead">~</span>The renderer treats a parameter table column narrated with !r or !a as a repr column</a>
                   
                   
-                  <span class="delta-refs-note">15 unchanged</span>
+                  <span class="refs-note">15 unchanged</span>
                   
                 </div>
                 
@@ -6873,7 +6857,7 @@ when it retries</pre></div>
                   <span class="refs-label">Scenarios:</span>
                   
                   
-                  <span class="delta-refs-note">5 unchanged</span>
+                  <span class="refs-note">5 unchanged</span>
                   
                 </div>
                 
@@ -6916,7 +6900,7 @@ when it retries</pre></div>
                   <span class="refs-label">Scenarios:</span>
                   
                   
-                  <span class="delta-refs-note">6 unchanged</span>
+                  <span class="refs-note">6 unchanged</span>
                   
                 </div>
                 
@@ -6963,7 +6947,7 @@ when it retries</pre></div>
                   <a class="use-chip" href="#scenario=runtime_rules/plain_text_finding" data-goto-scenario="scenario=runtime_rules/plain_text_finding" data-change="added" title="Added scenario"><span class="delta-change-lead">+</span>The narration lint flags an avoided word in step text</a>
                   
                   
-                  <span class="delta-refs-note">12 unchanged</span>
+                  <span class="refs-note">12 unchanged</span>
                   
                 </div>
                 
@@ -7020,7 +7004,7 @@ when it retries</pre></div>
                   <a class="use-chip" href="#scenario=story_view/an_under_anchored_sentence_reads_as_untracked_until_pinned" data-goto-scenario="scenario=story_view/an_under_anchored_sentence_reads_as_untracked_until_pinned" data-change="changed" title="Changed scenario"><span class="delta-change-lead">~</span>An under-anchored sentence reads as untracked until a pin covers it</a>
                   
                   
-                  <span class="delta-refs-note">35 unchanged</span>
+                  <span class="refs-note">35 unchanged</span>
                   
                 </div>
                 
@@ -7069,7 +7053,7 @@ when it retries</pre></div>
                   <a class="use-chip" href="#scenario=story_view/an_under_anchored_sentence_reads_as_untracked_until_pinned" data-goto-scenario="scenario=story_view/an_under_anchored_sentence_reads_as_untracked_until_pinned" data-change="changed" title="Changed scenario"><span class="delta-change-lead">~</span>An under-anchored sentence reads as untracked until a pin covers it</a>
                   
                   
-                  <span class="delta-refs-note">32 unchanged</span>
+                  <span class="refs-note">32 unchanged</span>
                   
                 </div>
                 
@@ -7130,7 +7114,7 @@ when it retries</pre></div>
                   <a class="use-chip" href="#scenario=grouping/a_failed_case_is_not_held_to_steps_it_does_not_share" data-goto-scenario="scenario=grouping/a_failed_case_is_not_held_to_steps_it_does_not_share" data-change="changed" title="Changed scenario"><span class="delta-change-lead">~</span>A failed case that stops early or takes another path still groups</a>
                   
                   
-                  <span class="delta-refs-note">21 unchanged</span>
+                  <span class="refs-note">21 unchanged</span>
                   
                 </div>
                 
@@ -7173,7 +7157,7 @@ when it retries</pre></div>
                   <span class="refs-label">Scenarios:</span>
                   
                   
-                  <span class="delta-refs-note">5 unchanged</span>
+                  <span class="refs-note">5 unchanged</span>
                   
                 </div>
                 
@@ -7236,7 +7220,7 @@ when it retries</pre></div>
                   <a class="use-chip" href="#scenario=title_spans/a_span_crossed_by_a_term_ref_stays_literal" data-goto-scenario="scenario=title_spans/a_span_crossed_by_a_term_ref_stays_literal" data-change="changed" title="Changed scenario"><span class="delta-change-lead">~</span>A span crossed by a term ref stays literal in every output</a>
                   
                   
-                  <span class="delta-refs-note">10 unchanged</span>
+                  <span class="refs-note">10 unchanged</span>
                   
                 </div>
                 
@@ -7279,7 +7263,7 @@ when it retries</pre></div>
                   <span class="refs-label">Scenarios:</span>
                   
                   
-                  <span class="delta-refs-note">11 unchanged</span>
+                  <span class="refs-note">11 unchanged</span>
                   
                 </div>
                 
@@ -7322,7 +7306,7 @@ when it retries</pre></div>
                   <span class="refs-label">Scenarios:</span>
                   
                   
-                  <span class="delta-refs-note">2 unchanged</span>
+                  <span class="refs-note">2 unchanged</span>
                   
                 </div>
                 
@@ -7423,7 +7407,7 @@ when it retries</pre></div>
                   <a class="use-chip" href="#scenario=grouping/slots_wording_one_varying_local_share_its_derived_column" data-goto-scenario="scenario=grouping/slots_wording_one_varying_local_share_its_derived_column" data-change="added" title="Added scenario"><span class="delta-change-lead">+</span>Steps that word one varying local with different boolean phrases share its derived column</a>
                   
                   
-                  <span class="delta-refs-note">4 unchanged</span>
+                  <span class="refs-note">4 unchanged</span>
                   
                 </div>
                 
@@ -7466,7 +7450,7 @@ when it retries</pre></div>
                   <span class="refs-label">Scenarios:</span>
                   
                   
-                  <span class="delta-refs-note">3 unchanged</span>
+                  <span class="refs-note">3 unchanged</span>
                   
                 </div>
                 
@@ -7509,7 +7493,7 @@ when it retries</pre></div>
                   <span class="refs-label">Scenarios:</span>
                   
                   
-                  <span class="delta-refs-note">6 unchanged</span>
+                  <span class="refs-note">6 unchanged</span>
                   
                 </div>
                 
@@ -7552,7 +7536,7 @@ when it retries</pre></div>
                   <span class="refs-label">Scenarios:</span>
                   
                   
-                  <span class="delta-refs-note">1 unchanged</span>
+                  <span class="refs-note">1 unchanged</span>
                   
                 </div>
                 
@@ -7595,7 +7579,7 @@ when it retries</pre></div>
                   <span class="refs-label">Scenarios:</span>
                   
                   
-                  <span class="delta-refs-note">5 unchanged</span>
+                  <span class="refs-note">5 unchanged</span>
                   
                 </div>
                 
@@ -7642,7 +7626,7 @@ when it retries</pre></div>
                   <a class="use-chip" href="#scenario=check/a_term_missing_from_the_report_is_a_finding" data-goto-scenario="scenario=check/a_term_missing_from_the_report_is_a_finding" data-change="added" title="Added scenario"><span class="delta-change-lead">+</span>A term missing from the report is a citation finding, for a citation and a plain report link alike</a>
                   
                   
-                  <span class="delta-refs-note">4 unchanged</span>
+                  <span class="refs-note">4 unchanged</span>
                   
                 </div>
                 
@@ -7701,7 +7685,7 @@ when it retries</pre></div>
                   <a class="use-chip" href="#scenario=title_spans/a_span_crossed_by_a_term_ref_stays_literal" data-goto-scenario="scenario=title_spans/a_span_crossed_by_a_term_ref_stays_literal" data-change="changed" title="Changed scenario"><span class="delta-change-lead">~</span>A span crossed by a term ref stays literal in every output</a>
                   
                   
-                  <span class="delta-refs-note">12 unchanged</span>
+                  <span class="refs-note">12 unchanged</span>
                   
                 </div>
                 
@@ -7744,7 +7728,7 @@ when it retries</pre></div>
                   <span class="refs-label">Scenarios:</span>
                   
                   
-                  <span class="delta-refs-note">8 unchanged</span>
+                  <span class="refs-note">8 unchanged</span>
                   
                 </div>
                 
@@ -7839,7 +7823,7 @@ when it retries</pre></div>
                   <a class="use-chip" href="#scenario=check/a_failed_scenario_using_a_term_fails_its_citation" data-goto-scenario="scenario=check/a_failed_scenario_using_a_term_fails_its_citation" data-change="added" title="Added scenario"><span class="delta-change-lead">+</span>A failed scenario holding a term ref fails the citation of its term</a>
                   
                   
-                  <span class="delta-refs-note">6 unchanged</span>
+                  <span class="refs-note">6 unchanged</span>
                   
                 </div>
                 
@@ -7886,7 +7870,7 @@ when it retries</pre></div>
                   <a class="use-chip" href="#scenario=runtime_rules/plain_text_finding" data-goto-scenario="scenario=runtime_rules/plain_text_finding" data-change="added" title="Added scenario"><span class="delta-change-lead">+</span>The narration lint flags an avoided word in step text</a>
                   
                   
-                  <span class="delta-refs-note">13 unchanged</span>
+                  <span class="refs-note">13 unchanged</span>
                   
                 </div>
                 
@@ -7933,7 +7917,7 @@ when it retries</pre></div>
                   <a class="use-chip" href="#scenario=runtime_rules/plain_text_finding" data-goto-scenario="scenario=runtime_rules/plain_text_finding" data-change="added" title="Added scenario"><span class="delta-change-lead">+</span>The narration lint flags an avoided word in step text</a>
                   
                   
-                  <span class="delta-refs-note">5 unchanged</span>
+                  <span class="refs-note">5 unchanged</span>
                   
                 </div>
                 
@@ -7968,7 +7952,7 @@ when it retries</pre></div>
               </div>
               <span class="delta-term-meta">
                 <span class="delta-change-label" data-change="changed">changed</span>
-                <span class="delta-by-hand" title="Paired by the rename log">mapped by hand</span>
+    <span class="delta-by-hand" title="Paired by the rename log">mapped by hand</span>
               </span>
             </div>
           </div>
@@ -7986,7 +7970,7 @@ when it retries</pre></div>
                   <a class="use-chip" href="#scenario=file_glossary/paragraph_glossary_reads_term_paragraphs" data-goto-scenario="scenario=file_glossary/paragraph_glossary_reads_term_paragraphs" data-change="added" title="Added scenario"><span class="delta-change-lead">+</span>A markdown glossary reads term paragraphs</a>
                   
                   
-                  <span class="delta-refs-note">22 unchanged</span>
+                  <span class="refs-note">22 unchanged</span>
                   
                 </div>
                 
@@ -8157,7 +8141,7 @@ when it retries</pre></div>
                   <span class="refs-label">Scenarios:</span>
                   
                   
-                  <span class="delta-refs-note">2 unchanged</span>
+                  <span class="refs-note">2 unchanged</span>
                   
                 </div>
                 
@@ -8246,7 +8230,7 @@ when it retries</pre></div>
                   <a class="use-chip" href="#scenario=story_view/an_under_anchored_sentence_reads_as_untracked_until_pinned" data-goto-scenario="scenario=story_view/an_under_anchored_sentence_reads_as_untracked_until_pinned" data-change="changed" title="Changed scenario"><span class="delta-change-lead">~</span>An under-anchored sentence reads as untracked until a pin covers it</a>
                   
                   
-                  <span class="delta-refs-note">45 unchanged</span>
+                  <span class="refs-note">45 unchanged</span>
                   
                 </div>
                 
@@ -8289,7 +8273,7 @@ when it retries</pre></div>
                   <span class="refs-label">Scenarios:</span>
                   
                   
-                  <span class="delta-refs-note">5 unchanged</span>
+                  <span class="refs-note">5 unchanged</span>
                   
                 </div>
                 
@@ -8334,7 +8318,7 @@ when it retries</pre></div>
                   <a class="use-chip" href="#scenario=definition_refs/a_definition_ref_names_its_term_by_canonical_name_or_s_form" data-goto-scenario="scenario=definition_refs/a_definition_ref_names_its_term_by_canonical_name_or_s_form" data-change="added" title="Added scenario"><span class="delta-change-lead">+</span>A definition ref names its term by canonical name or S-form, in any case</a>
                   
                   
-                  <span class="delta-refs-note">3 unchanged</span>
+                  <span class="refs-note">3 unchanged</span>
                   
                 </div>
                 
@@ -8379,7 +8363,7 @@ when it retries</pre></div>
                   <a class="use-chip" href="#scenario=glossary_view/build_glossary_aggregations_collects_instances_and_forms" data-goto-scenario="scenario=glossary_view/build_glossary_aggregations_collects_instances_and_forms" data-change="changed" title="Changed scenario"><span class="delta-change-lead">~</span>The glossary view aggregates instances and activity forms</a>
                   
                   
-                  <span class="delta-refs-note">9 unchanged</span>
+                  <span class="refs-note">9 unchanged</span>
                   
                 </div>
                 
@@ -8434,7 +8418,7 @@ when it retries</pre></div>
                   <a class="use-chip" href="#scenario=title_spans/a_span_crossed_by_a_term_ref_stays_literal" data-goto-scenario="scenario=title_spans/a_span_crossed_by_a_term_ref_stays_literal" data-change="changed" title="Changed scenario"><span class="delta-change-lead">~</span>A span crossed by a term ref stays literal in every output</a>
                   
                   
-                  <span class="delta-refs-note">17 unchanged</span>
+                  <span class="refs-note">17 unchanged</span>
                   
                 </div>
                 
@@ -8523,7 +8507,7 @@ when it retries</pre></div>
                   <a class="use-chip" href="#scenario=glossary_view/build_glossary_aggregations_collects_instances_and_forms" data-goto-scenario="scenario=glossary_view/build_glossary_aggregations_collects_instances_and_forms" data-change="changed" title="Changed scenario"><span class="delta-change-lead">~</span>The glossary view aggregates instances and activity forms</a>
                   
                   
-                  <span class="delta-refs-note">9 unchanged</span>
+                  <span class="refs-note">9 unchanged</span>
                   
                 </div>
                 
@@ -8568,7 +8552,7 @@ when it retries</pre></div>
                   <a class="use-chip" href="#scenario=glossary_view/build_glossary_aggregations_collects_instances_and_forms" data-goto-scenario="scenario=glossary_view/build_glossary_aggregations_collects_instances_and_forms" data-change="changed" title="Changed scenario"><span class="delta-change-lead">~</span>The glossary view aggregates instances and activity forms</a>
                   
                   
-                  <span class="delta-refs-note">7 unchanged</span>
+                  <span class="refs-note">7 unchanged</span>
                   
                 </div>
                 
@@ -8611,7 +8595,7 @@ when it retries</pre></div>
                   <span class="refs-label">Scenarios:</span>
                   
                   
-                  <span class="delta-refs-note">4 unchanged</span>
+                  <span class="refs-note">4 unchanged</span>
                   
                 </div>
                 
@@ -8654,7 +8638,7 @@ when it retries</pre></div>
                   <span class="refs-label">Scenarios:</span>
                   
                   
-                  <span class="delta-refs-note">19 unchanged</span>
+                  <span class="refs-note">19 unchanged</span>
                   
                 </div>
                 
@@ -8697,7 +8681,7 @@ when it retries</pre></div>
                   <span class="refs-label">Scenarios:</span>
                   
                   
-                  <span class="delta-refs-note">11 unchanged</span>
+                  <span class="refs-note">11 unchanged</span>
                   
                 </div>
                 
@@ -8740,7 +8724,7 @@ when it retries</pre></div>
                   <span class="refs-label">Scenarios:</span>
                   
                   
-                  <span class="delta-refs-note">1 unchanged</span>
+                  <span class="refs-note">1 unchanged</span>
                   
                 </div>
                 
@@ -8785,7 +8769,7 @@ when it retries</pre></div>
                   <a class="use-chip" href="#scenario=story_view/an_under_anchored_sentence_reads_as_untracked_until_pinned" data-goto-scenario="scenario=story_view/an_under_anchored_sentence_reads_as_untracked_until_pinned" data-change="changed" title="Changed scenario"><span class="delta-change-lead">~</span>An under-anchored sentence reads as untracked until a pin covers it</a>
                   
                   
-                  <span class="delta-refs-note">8 unchanged</span>
+                  <span class="refs-note">8 unchanged</span>
                   
                 </div>
                 
@@ -8832,7 +8816,7 @@ when it retries</pre></div>
                   <a class="use-chip" href="#scenario=coverage/coverage_eligibility_needs_two_distinct_terms" data-goto-scenario="scenario=coverage/coverage_eligibility_needs_two_distinct_terms" data-change="changed" title="Changed scenario"><span class="delta-change-lead">~</span>A sentence is coverage-eligible only with two distinct terms</a>
                   
                   
-                  <span class="delta-refs-note">9 unchanged</span>
+                  <span class="refs-note">9 unchanged</span>
                   
                 </div>
                 
@@ -8875,7 +8859,7 @@ when it retries</pre></div>
                   <span class="refs-label">Scenarios:</span>
                   
                   
-                  <span class="delta-refs-note">8 unchanged</span>
+                  <span class="refs-note">8 unchanged</span>
                   
                 </div>
                 
@@ -8918,7 +8902,7 @@ when it retries</pre></div>
                   <span class="refs-label">Scenarios:</span>
                   
                   
-                  <span class="delta-refs-note">8 unchanged</span>
+                  <span class="refs-note">8 unchanged</span>
                   
                 </div>
                 
@@ -8961,7 +8945,7 @@ when it retries</pre></div>
                   <span class="refs-label">Scenarios:</span>
                   
                   
-                  <span class="delta-refs-note">1 unchanged</span>
+                  <span class="refs-note">1 unchanged</span>
                   
                 </div>
                 
@@ -9206,7 +9190,7 @@ function reportApp() {
   const data = window.__REPORT_DATA__;
   const SUITE_SEP = data.suite_sep;
   const storyIds = data.story_ids || [];
-  const glossaryTerms = (data.glossary && data.glossary.terms) || [];
+  const glossaryTerms = data.glossary.terms;
 
 
   const scenarioSentences = data.scenario_sentences || {};

@@ -711,7 +711,8 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   white-space: nowrap;
   flex-shrink: 0;
 }
-.scenario-tag:hover { border-color: var(--color-accent); color: var(--color-accent); }
+/* `:where`, so an active tag keeps its own ink hovered. */
+.scenario-tag:where(button):hover { border-color: var(--color-accent); color: var(--color-accent); }
 .scenario-tag.active-tag { background: var(--color-accent); color: var(--on-accent); border-color: var(--color-accent); font-weight: 600; }
 .scenario-tag-more { background: transparent; border-style: dashed; }
 .scenario-tag-more:hover { background: var(--color-accent-tint); border-style: solid; }
@@ -905,17 +906,15 @@ span.param-highlight {
    ink, on a neutral ground since the dark theme's traceback ground is the
    failed tint. */
 .error-block {
-  --error-ink: var(--color-failed);
   --error-ground: var(--bg-traceback);
   margin-top: var(--space-sm);
   background: var(--error-ground);
-  border-left: 3px solid var(--error-ink);
+  border-left: 3px solid var(--status-ink);
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
   padding: var(--space-md);
 }
-.error-block.error { --error-ink: var(--color-error); }
-.error-block.xfailed { --error-ink: var(--color-xfailed); --error-ground: var(--bg-page); }
-.error-message { color: var(--error-ink); font-family: var(--font-mono); font-weight: 600; font-size: var(--font-size-sm); margin-bottom: var(--space-xs); white-space: pre-wrap; }
+.error-block.xfailed { --error-ground: var(--bg-page); }
+.error-message { color: var(--status-ink); font-family: var(--font-mono); font-weight: 600; font-size: var(--font-size-sm); margin-bottom: var(--space-xs); white-space: pre-wrap; }
 .error-toggle {
   margin-top: var(--space-xs);
   background: transparent;
@@ -965,7 +964,7 @@ span.param-highlight {
   font-family: var(--font-mono);
   font-size: var(--font-size-sm);
   white-space: pre-wrap;
-  color: var(--error-ink);
+  color: var(--status-ink);
 }
 .error-connector {
   margin-top: var(--space-sm);
@@ -1155,10 +1154,6 @@ span.param-highlight {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-/* In a scenario card the link stays in flow: anchored to the corner it
-   fought every full-width last element,
-   covering a parameter table's rightmost cells and needing its own chip to
-   stay legible over an error box. */
 /* After narration the link shares the last line when the steps leave room for
    it, and wraps under them only when they don't. A flex line breaks on the
    steps' widest line, collapsed sub-steps included, so a fit never overlaps. */
@@ -1174,18 +1169,6 @@ span.param-highlight {
   padding-bottom: calc(var(--space-sm) / 2);
 }
 .scenario-body-inner > .steps + .scenario-source { flex: 0 0 auto; margin-left: auto; }
-/* A term's panel likewise: the link shares its last line, whose chips can run
-   long. Its end is the card's text edge, level with the row's counts. */
-.refs-content:has(> .refs-line + .scenario-source) {
-  flex-flow: row wrap;
-  align-items: last baseline;
-}
-.refs-content:has(> .refs-line + .scenario-source) > .refs-line:not(:has(+ .scenario-source)) { flex: 1 0 100%; }
-.refs-content > .refs-line + .scenario-source {
-  flex: 0 0 auto;
-  margin-left: auto;
-  padding: 0;
-}
 
 /* === Term refs in narration (actor / object / activity / no kind) ===
    The surrounding text's own ink, with an underline in the kind's color: the
@@ -1788,9 +1771,15 @@ span.param-highlight {
 .refs-content {
   padding: 0 var(--space-lg) var(--space-md) 0;
   display: flex;
-  flex-direction: column;
+  flex-flow: row wrap;
+  align-items: last baseline;
   gap: var(--space-sm);
 }
+/* A line each, but the source link shares the last one when that leaves room.
+   The link ends at the card's text edge, level with the row's counts. */
+.refs-content > .refs-line { flex: 1 0 100%; }
+.refs-content > .refs-line:has(+ .scenario-source) { flex: 0 1 auto; }
+.refs-content > .scenario-source { flex: 0 0 auto; margin-left: auto; padding: 0; }
 .refs-line {
   display: flex;
   align-items: center;
@@ -1811,7 +1800,7 @@ span.param-highlight {
   font-size: var(--font-size-md);
   color: var(--text-narration);
 }
-.refs-none {
+.refs-note {
   font-size: var(--font-size-sm);
   color: var(--text-muted);
 }

@@ -13,7 +13,7 @@
 <div class="main">
 
   {%- from '_macros.html.j2' import source_link, anchor_link, icon_sprite, nav_tab, reason_box, render_error, sidebar_resizer, theme_toggle, search_box, status_filter, browse_by, filter_chips, kind_filter, definition_filter, kind_group, stale_link_snackbar, scenario_disclosure, toggle_all_terms_button, image_viewer, term_tip, run_tip with context -%}
-  {%- from '_delta_macros.html.j2' import change_filter, changed_in_filter, term_card, delta_sides, change_lead, change_text with context -%}
+  {%- from '_delta_macros.html.j2' import change_filter, changed_in_filter, term_card, delta_sides, change_label, change_lead, change_text with context -%}
   {{ icon_sprite() }}
 
   {#- The Glossary tab only when a term is listed; no Stories tab. -#}
@@ -109,10 +109,7 @@
         </span>
       </div>
       <span class="scenario-meta">
-        <span class="delta-change-label" data-change="{{ item.change }}">{{ item.change }}</span>
-        {%- if item.delta.paired_by == 'rename-log' %}
-        <span class="delta-by-hand" title="Paired by the rename log">mapped by hand</span>
-        {%- endif %}
+        {{ change_label(item) }}
         {%- for tag in scenario.tags %}
         {%- set added = tag in item.delta.tags_added %}
         <button type="button" class="btn-reset scenario-tag" data-tag="{{ tag }}"{% if added %} data-change="added" title="Added tag"{% endif %} :class="{ 'active-tag': tagFilters.includes($el.dataset.tag) }" :aria-pressed="tagFilters.includes($el.dataset.tag)" @click.stop="filterByTag($el.dataset.tag)">{{ change_lead('added' if added else none) }}{{ tag }}</button>

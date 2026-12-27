@@ -479,9 +479,9 @@ def _always_checks(stmt: ast.stmt) -> bool:
     """
     match stmt:
         case ast.With() | ast.AsyncWith():
-            return any(
-                _is_check(sub) for item in stmt.items for sub in ast.walk(item)
-            ) or _checks_unconditionally(stmt.body)
+            return any(map(_contains_check, stmt.items)) or _checks_unconditionally(
+                stmt.body
+            )
         case ast.Try() | ast.TryStar():
             return any(
                 _checks_unconditionally(block)

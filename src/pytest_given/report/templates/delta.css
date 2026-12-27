@@ -31,19 +31,16 @@ body.delta span[data-subst] { color: var(--text-primary); font-weight: 700; }
 /* Whatever is struck as removed is struck in the removed line's red. */
 .delta del { text-decoration-color: var(--removed-line); }
 
-/* A change's colours, for what is marked with one to paint from: a row, a
-   term card, a Change pill, a suite's mark, a step, a case, a tag or a term
-   form. Not a changed
-   cell, whose mark is its tint alone: a changed case's ID keeps the row's
+/* A change's colours, for whatever is marked with one to paint from. Not a
+   table cell, whose mark is its tint alone: a changed case's ID keeps the row's
    colour for its glyph. A modified step is changed. */
-.delta :is(.scenario, .entry, .delta-change-pill, .delta-suite-mark, .delta-step, tr, .attachment-badge, .scenario-tag, .use-chip)[data-change="added"] {
+.delta [data-change="added"]:not(td, th) {
   --change-ink: var(--added-ink); --change-line: var(--added-line); --change-tint: var(--added-tint);
 }
-.delta :is(.scenario, .entry, .delta-change-pill, .delta-suite-mark, .attachment-badge, .use-chip)[data-change="changed"],
-.delta .delta-step[data-change="modified"] {
+.delta :is([data-change="changed"], [data-change="modified"]):not(td, th) {
   --change-ink: var(--changed-ink); --change-line: var(--changed-line); --change-tint: var(--changed-tint);
 }
-.delta :is(.scenario, .entry, .delta-change-pill, .delta-suite-mark, .delta-step, tr, .attachment-badge, .scenario-tag, .use-chip)[data-change="removed"] {
+.delta [data-change="removed"]:not(td, th) {
   --change-ink: var(--removed-ink); --change-line: var(--removed-line); --change-tint: var(--removed-tint);
 }
 
@@ -100,8 +97,7 @@ body.delta span[data-subst] { color: var(--text-primary); font-weight: 700; }
   white-space: nowrap;
 }
 /* A removed tag filters nothing. */
-.scenario-tag[data-change="removed"],
-.scenario-tag[data-change="removed"]:hover { cursor: default; border-color: var(--border); color: var(--text-secondary); }
+.scenario-tag[data-change="removed"] { cursor: default; }
 .delta-status { color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .reason-box .delta-was { margin-top: 2px; }
 
@@ -363,8 +359,8 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
 
 /* The Glossary tab: a card is a row as the report's entry is, in the same
    columns: disclosure, name, then the definitions, side by side, and the
-   change at the row's end. Each side's other forms and count open under its
-   definition, with the card's references. */
+   change at the row's end. Each side's avoided words and other forms open
+   under its definition, with the card's references. */
 .delta .glossary-entries { margin-bottom: 0; }
 .delta .entry-head .delta-sides { margin-top: 0; flex: 0 1 auto; }
 .delta-term-meta {
@@ -389,4 +385,3 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
 }
 /* Opened, its top edge parts it from the definition; collapsed, nothing. */
 .delta-term-more-inner > :first-child { margin-top: var(--space-xs); }
-.delta-refs-note { font-size: var(--font-size-sm); color: var(--text-muted); }

@@ -743,7 +743,8 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   white-space: nowrap;
   flex-shrink: 0;
 }
-.scenario-tag:hover { border-color: var(--color-accent); color: var(--color-accent); }
+
+.scenario-tag:where(button):hover { border-color: var(--color-accent); color: var(--color-accent); }
 .scenario-tag.active-tag { background: var(--color-accent); color: var(--on-accent); border-color: var(--color-accent); font-weight: 600; }
 .scenario-tag-more { background: transparent; border-style: dashed; }
 .scenario-tag-more:hover { background: var(--color-accent-tint); border-style: solid; }
@@ -937,17 +938,15 @@ span.param-highlight {
 
 
 .error-block {
-  --error-ink: var(--color-failed);
   --error-ground: var(--bg-traceback);
   margin-top: var(--space-sm);
   background: var(--error-ground);
-  border-left: 3px solid var(--error-ink);
+  border-left: 3px solid var(--status-ink);
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
   padding: var(--space-md);
 }
-.error-block.error { --error-ink: var(--color-error); }
-.error-block.xfailed { --error-ink: var(--color-xfailed); --error-ground: var(--bg-page); }
-.error-message { color: var(--error-ink); font-family: var(--font-mono); font-weight: 600; font-size: var(--font-size-sm); margin-bottom: var(--space-xs); white-space: pre-wrap; }
+.error-block.xfailed { --error-ground: var(--bg-page); }
+.error-message { color: var(--status-ink); font-family: var(--font-mono); font-weight: 600; font-size: var(--font-size-sm); margin-bottom: var(--space-xs); white-space: pre-wrap; }
 .error-toggle {
   margin-top: var(--space-xs);
   background: transparent;
@@ -997,7 +996,7 @@ span.param-highlight {
   font-family: var(--font-mono);
   font-size: var(--font-size-sm);
   white-space: pre-wrap;
-  color: var(--error-ink);
+  color: var(--status-ink);
 }
 .error-connector {
   margin-top: var(--space-sm);
@@ -1190,10 +1189,6 @@ span.param-highlight {
 
 
 
-
-
-
-
 .scenario-body-inner:has(> .steps + .scenario-source) {
   display: flex;
   flex-wrap: wrap;
@@ -1206,18 +1201,6 @@ span.param-highlight {
   padding-bottom: calc(var(--space-sm) / 2);
 }
 .scenario-body-inner > .steps + .scenario-source { flex: 0 0 auto; margin-left: auto; }
-
-
-.refs-content:has(> .refs-line + .scenario-source) {
-  flex-flow: row wrap;
-  align-items: last baseline;
-}
-.refs-content:has(> .refs-line + .scenario-source) > .refs-line:not(:has(+ .scenario-source)) { flex: 1 0 100%; }
-.refs-content > .refs-line + .scenario-source {
-  flex: 0 0 auto;
-  margin-left: auto;
-  padding: 0;
-}
 
 
 
@@ -1820,9 +1803,15 @@ span.param-highlight {
 .refs-content {
   padding: 0 var(--space-lg) var(--space-md) 0;
   display: flex;
-  flex-direction: column;
+  flex-flow: row wrap;
+  align-items: last baseline;
   gap: var(--space-sm);
 }
+
+
+.refs-content > .refs-line { flex: 1 0 100%; }
+.refs-content > .refs-line:has(+ .scenario-source) { flex: 0 1 auto; }
+.refs-content > .scenario-source { flex: 0 0 auto; margin-left: auto; padding: 0; }
 .refs-line {
   display: flex;
   align-items: center;
@@ -1843,7 +1832,7 @@ span.param-highlight {
   font-size: var(--font-size-md);
   color: var(--text-narration);
 }
-.refs-none {
+.refs-note {
   font-size: var(--font-size-sm);
   color: var(--text-muted);
 }
@@ -2018,16 +2007,13 @@ body.delta span[data-subst] { color: var(--text-primary); font-weight: 700; }
 
 
 
-
-
-.delta :is(.scenario, .entry, .delta-change-pill, .delta-suite-mark, .delta-step, tr, .attachment-badge, .scenario-tag, .use-chip)[data-change="added"] {
+.delta [data-change="added"]:not(td, th) {
   --change-ink: var(--added-ink); --change-line: var(--added-line); --change-tint: var(--added-tint);
 }
-.delta :is(.scenario, .entry, .delta-change-pill, .delta-suite-mark, .attachment-badge, .use-chip)[data-change="changed"],
-.delta .delta-step[data-change="modified"] {
+.delta :is([data-change="changed"], [data-change="modified"]):not(td, th) {
   --change-ink: var(--changed-ink); --change-line: var(--changed-line); --change-tint: var(--changed-tint);
 }
-.delta :is(.scenario, .entry, .delta-change-pill, .delta-suite-mark, .delta-step, tr, .attachment-badge, .scenario-tag, .use-chip)[data-change="removed"] {
+.delta [data-change="removed"]:not(td, th) {
   --change-ink: var(--removed-ink); --change-line: var(--removed-line); --change-tint: var(--removed-tint);
 }
 
@@ -2084,8 +2070,7 @@ body.delta span[data-subst] { color: var(--text-primary); font-weight: 700; }
   white-space: nowrap;
 }
 
-.scenario-tag[data-change="removed"],
-.scenario-tag[data-change="removed"]:hover { cursor: default; border-color: var(--border); color: var(--text-secondary); }
+.scenario-tag[data-change="removed"] { cursor: default; }
 .delta-status { color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .reason-box .delta-was { margin-top: 2px; }
 
@@ -2373,7 +2358,6 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
 }
 
 .delta-term-more-inner > :first-child { margin-top: var(--space-xs); }
-.delta-refs-note { font-size: var(--font-size-sm); color: var(--text-muted); }
 
 
 </style>
@@ -4134,7 +4118,7 @@ citations: 1 finding, 1 of them left out by --covering; `citations update` fixes
       </div>
       <span class="scenario-meta">
         <span class="delta-change-label" data-change="changed">changed</span>
-        <span class="delta-by-hand" title="Paired by the rename log">mapped by hand</span>
+    <span class="delta-by-hand" title="Paired by the rename log">mapped by hand</span>
         <button type="button" class="btn-reset scenario-tag" data-tag="spec/language-neutral-schema" data-change="added" title="Added tag" :class="{ 'active-tag': tagFilters.includes($el.dataset.tag) }" :aria-pressed="tagFilters.includes($el.dataset.tag)" @click.stop="filterByTag($el.dataset.tag)"><span class="delta-change-lead">+</span>spec/language-neutral-schema</button>
         <span class="scenario-status delta-status">✓ passed</span>
         <span class="scenario-duration">105ms</span>
@@ -5256,7 +5240,7 @@ def test_clean():
       </div>
       <span class="scenario-meta">
         <span class="delta-change-label" data-change="changed">changed</span>
-        <span class="delta-by-hand" title="Paired by the rename log">mapped by hand</span>
+    <span class="delta-by-hand" title="Paired by the rename log">mapped by hand</span>
         <span class="scenario-status delta-status">✓ passed</span>
         <span class="scenario-duration">0ms</span>
       </span>
@@ -5661,7 +5645,7 @@ def test_clean():
       </div>
       <span class="scenario-meta">
         <span class="delta-change-label" data-change="changed">changed</span>
-        <span class="delta-by-hand" title="Paired by the rename log">mapped by hand</span>
+    <span class="delta-by-hand" title="Paired by the rename log">mapped by hand</span>
         <button type="button" class="btn-reset scenario-tag" data-tag="diagnostics" :class="{ 'active-tag': tagFilters.includes($el.dataset.tag) }" :aria-pressed="tagFilters.includes($el.dataset.tag)" @click.stop="filterByTag($el.dataset.tag)">diagnostics</button>
         <span class="scenario-status delta-status">✓ passed</span>
         <span class="scenario-duration">0ms</span>
@@ -5770,7 +5754,7 @@ def test_clean():
       </div>
       <span class="scenario-meta">
         <span class="delta-change-label" data-change="changed">changed</span>
-        <span class="delta-by-hand" title="Paired by the rename log">mapped by hand</span>
+    <span class="delta-by-hand" title="Paired by the rename log">mapped by hand</span>
         <button type="button" class="btn-reset scenario-tag" data-tag="diagnostics" :class="{ 'active-tag': tagFilters.includes($el.dataset.tag) }" :aria-pressed="tagFilters.includes($el.dataset.tag)" @click.stop="filterByTag($el.dataset.tag)">diagnostics</button>
         <button type="button" class="btn-reset scenario-tag" data-tag="validation" :class="{ 'active-tag': tagFilters.includes($el.dataset.tag) }" :aria-pressed="tagFilters.includes($el.dataset.tag)" @click.stop="filterByTag($el.dataset.tag)">validation</button>
         <span class="scenario-status delta-status">✓ passed</span>
@@ -10190,7 +10174,7 @@ After.
       </div>
       <span class="scenario-meta">
         <span class="delta-change-label" data-change="changed">changed</span>
-        <span class="delta-by-hand" title="Paired by the rename log">mapped by hand</span>
+    <span class="delta-by-hand" title="Paired by the rename log">mapped by hand</span>
         <button type="button" class="btn-reset scenario-tag" data-tag="parametrization" :class="{ 'active-tag': tagFilters.includes($el.dataset.tag) }" :aria-pressed="tagFilters.includes($el.dataset.tag)" @click.stop="filterByTag($el.dataset.tag)">parametrization</button>
         <span class="scenario-status delta-status">✓ passed</span>
         <span class="scenario-duration">0ms</span>
@@ -10462,7 +10446,7 @@ After.
       </div>
       <span class="scenario-meta">
         <span class="delta-change-label" data-change="changed">changed</span>
-        <span class="delta-by-hand" title="Paired by the rename log">mapped by hand</span>
+    <span class="delta-by-hand" title="Paired by the rename log">mapped by hand</span>
         <button type="button" class="btn-reset scenario-tag" data-tag="parametrization" :class="{ 'active-tag': tagFilters.includes($el.dataset.tag) }" :aria-pressed="tagFilters.includes($el.dataset.tag)" @click.stop="filterByTag($el.dataset.tag)">parametrization</button>
         <button type="button" class="btn-reset scenario-tag" data-tag="spec/language-neutral-schema" data-change="added" title="Added tag" :class="{ 'active-tag': tagFilters.includes($el.dataset.tag) }" :aria-pressed="tagFilters.includes($el.dataset.tag)" @click.stop="filterByTag($el.dataset.tag)"><span class="delta-change-lead">+</span>spec/language-neutral-schema</button>
         <span class="scenario-tag" data-change="removed" title="Removed tag"><span class="delta-change-lead">−</span><del>versions/0.5.0</del></span>
@@ -10806,7 +10790,7 @@ After.
       </div>
       <span class="scenario-meta">
         <span class="delta-change-label" data-change="changed">changed</span>
-        <span class="delta-by-hand" title="Paired by the rename log">mapped by hand</span>
+    <span class="delta-by-hand" title="Paired by the rename log">mapped by hand</span>
         <span class="scenario-status delta-status">✓ passed</span>
         <span class="scenario-duration">0ms</span>
       </span>
@@ -12732,7 +12716,7 @@ After.
                   <span class="refs-label">Scenarios:</span>
                   
                   
-                  <span class="delta-refs-note">3 unchanged</span>
+                  <span class="refs-note">3 unchanged</span>
                   
                 </div>
                 
@@ -12779,7 +12763,7 @@ After.
                   <a class="use-chip" href="#scenario=ast_rules/conditional_check_fires_on_assert_only_under_an_if" data-goto-scenario="scenario=ast_rules/conditional_check_fires_on_assert_only_under_an_if" data-change="changed" title="Changed scenario"><span class="delta-change-lead">~</span>Narration lint flags a then step that checks only on some runs</a>
                   
                   
-                  <span class="delta-refs-note">16 unchanged</span>
+                  <span class="refs-note">16 unchanged</span>
                   
                 </div>
                 
@@ -12822,7 +12806,7 @@ After.
                   <span class="refs-label">Scenarios:</span>
                   
                   
-                  <span class="delta-refs-note">none</span>
+                  <span class="refs-note">none</span>
                   
                 </div>
                 
@@ -12905,7 +12889,7 @@ After.
                   <a class="use-chip" href="#scenario=story_view/an_under_anchored_sentence_reads_as_untracked_until_pinned" data-goto-scenario="scenario=story_view/an_under_anchored_sentence_reads_as_untracked_until_pinned" data-change="changed" title="Changed scenario"><span class="delta-change-lead">~</span>A sentence with fewer than two terms reads as untracked until a pin covers it</a>
                   
                   
-                  <span class="delta-refs-note">55 unchanged</span>
+                  <span class="refs-note">55 unchanged</span>
                   
                 </div>
                 
@@ -12948,7 +12932,7 @@ After.
                   <span class="refs-label">Scenarios:</span>
                   
                   
-                  <span class="delta-refs-note">3 unchanged</span>
+                  <span class="refs-note">3 unchanged</span>
                   
                 </div>
                 
@@ -13135,7 +13119,7 @@ After.
                   <a class="use-chip" href="#scenario=title_spans/a_span_crossed_by_a_term_ref_stays_literal" data-goto-scenario="scenario=title_spans/a_span_crossed_by_a_term_ref_stays_literal" data-change="changed" title="Changed scenario"><span class="delta-change-lead">~</span>A span crossed by a term ref stays literal in every output</a>
                   
                   
-                  <span class="delta-refs-note">39 unchanged</span>
+                  <span class="refs-note">39 unchanged</span>
                   
                 </div>
                 
@@ -13178,7 +13162,7 @@ After.
                   <span class="refs-label">Scenarios:</span>
                   
                   
-                  <span class="delta-refs-note">1 unchanged</span>
+                  <span class="refs-note">1 unchanged</span>
                   
                 </div>
                 
@@ -13223,7 +13207,7 @@ After.
                   <a class="use-chip" href="#scenario=ast_rules/conditional_check_fires_on_assert_only_under_an_if" data-goto-scenario="scenario=ast_rules/conditional_check_fires_on_assert_only_under_an_if" data-change="changed" title="Changed scenario"><span class="delta-change-lead">~</span>Narration lint flags a then step that checks only on some runs</a>
                   
                   
-                  <span class="delta-refs-note">13 unchanged</span>
+                  <span class="refs-note">13 unchanged</span>
                   
                 </div>
                 
@@ -13296,7 +13280,7 @@ After.
                   <a class="use-chip" href="#scenario=percase/a_per_case_title_is_authored_and_shown_with_its_case_id" data-goto-scenario="scenario=percase/a_per_case_title_is_authored_and_shown_with_its_case_id" data-change="changed" title="Changed scenario"><span class="delta-change-lead">~</span>A per-case scenario title is recorded as authored and shown with its case ID</a>
                   
                   
-                  <span class="delta-refs-note">18 unchanged</span>
+                  <span class="refs-note">18 unchanged</span>
                   
                 </div>
                 
@@ -13401,7 +13385,7 @@ After.
                   <a class="use-chip" href="#scenario=md_renderer/narration_parts_resolve_terms_and_values" data-goto-scenario="scenario=md_renderer/narration_parts_resolve_terms_and_values" data-change="changed" title="Changed scenario"><span class="delta-change-lead">~</span>Structured narration renders terms, values and placeholders</a>
                   
                   
-                  <span class="delta-refs-note">8 unchanged</span>
+                  <span class="refs-note">8 unchanged</span>
                   
                 </div>
                 
@@ -13484,7 +13468,7 @@ After.
                   <a class="use-chip" href="#scenario=md_renderer/notes_sharing_a_key_add_their_row" data-goto-scenario="scenario=md_renderer/notes_sharing_a_key_add_their_row" data-change="changed" title="Changed scenario"><span class="delta-change-lead">~</span>Failure notes below a parameter table that would share a key add their row number</a>
                   
                   
-                  <span class="delta-refs-note">25 unchanged</span>
+                  <span class="refs-note">25 unchanged</span>
                   
                 </div>
                 
@@ -13590,7 +13574,7 @@ After.
                   <a class="use-chip" href="#scenario=narration/a_placeholder_with_boolean_phrases_compares_by_its_phrases" data-goto-scenario="scenario=narration/a_placeholder_with_boolean_phrases_compares_by_its_phrases" data-change="added" title="Added scenario"><span class="delta-change-lead">+</span>A placeholder with boolean phrases also compares by its phrases, which show in the step</a>
                   
                   
-                  <span class="delta-refs-note">6 unchanged</span>
+                  <span class="refs-note">6 unchanged</span>
                   
                 </div>
                 
@@ -13633,7 +13617,7 @@ After.
                   <span class="refs-label">Scenarios:</span>
                   
                   
-                  <span class="delta-refs-note">7 unchanged</span>
+                  <span class="refs-note">7 unchanged</span>
                   
                 </div>
                 
@@ -13684,7 +13668,7 @@ After.
                   <a class="use-chip" href="#scenario=grouping/a_grouped_scenarios_id_has_no_case" data-goto-scenario="scenario=grouping/a_grouped_scenarios_id_has_no_case" data-change="added" title="Added scenario"><span class="delta-change-lead">+</span>A grouped scenario names its test, and each case its case ID and node ID</a>
                   
                   
-                  <span class="delta-refs-note">2 unchanged</span>
+                  <span class="refs-note">2 unchanged</span>
                   
                 </div>
                 
@@ -13851,7 +13835,7 @@ After.
                   <a class="use-chip" href="#scenario=ast_rules/conditional_check_fires_on_assert_only_under_an_if" data-goto-scenario="scenario=ast_rules/conditional_check_fires_on_assert_only_under_an_if" data-change="changed" title="Changed scenario"><span class="delta-change-lead">~</span>Narration lint flags a then step that checks only on some runs</a>
                   
                   
-                  <span class="delta-refs-note">14 unchanged</span>
+                  <span class="refs-note">14 unchanged</span>
                   
                 </div>
                 
@@ -13896,7 +13880,7 @@ After.
                   <a class="use-chip" href="#scenario=ast_rules/conditional_check_fires_on_assert_only_under_an_if" data-goto-scenario="scenario=ast_rules/conditional_check_fires_on_assert_only_under_an_if" data-change="changed" title="Changed scenario"><span class="delta-change-lead">~</span>Narration lint flags a then step that checks only on some runs</a>
                   
                   
-                  <span class="delta-refs-note">6 unchanged</span>
+                  <span class="refs-note">6 unchanged</span>
                   
                 </div>
                 
@@ -14285,7 +14269,7 @@ After.
                   <span class="refs-label">Scenarios:</span>
                   
                   
-                  <span class="delta-refs-note">1 unchanged</span>
+                  <span class="refs-note">1 unchanged</span>
                   
                 </div>
                 
@@ -14328,7 +14312,7 @@ After.
                   <span class="refs-label">Scenarios:</span>
                   
                   
-                  <span class="delta-refs-note">4 unchanged</span>
+                  <span class="refs-note">4 unchanged</span>
                   
                 </div>
                 
@@ -14445,7 +14429,7 @@ After.
                   <a class="use-chip" href="#scenario=story_view/an_under_anchored_sentence_reads_as_untracked_until_pinned" data-goto-scenario="scenario=story_view/an_under_anchored_sentence_reads_as_untracked_until_pinned" data-change="changed" title="Changed scenario"><span class="delta-change-lead">~</span>A sentence with fewer than two terms reads as untracked until a pin covers it</a>
                   
                   
-                  <span class="delta-refs-note">55 unchanged</span>
+                  <span class="refs-note">55 unchanged</span>
                   
                 </div>
                 
@@ -14494,7 +14478,7 @@ After.
                   <a class="use-chip" href="#scenario=glossary/s_form_and_lowercase_form_apply_to_a_called_form" data-goto-scenario="scenario=glossary/s_form_and_lowercase_form_apply_to_a_called_form" data-change="changed" title="Changed scenario"><span class="delta-change-lead">~</span>The S-form and lowercase handle forms also apply to a called form</a>
                   
                   
-                  <span class="delta-refs-note">2 unchanged</span>
+                  <span class="refs-note">2 unchanged</span>
                   
                 </div>
                 
@@ -14551,7 +14535,7 @@ After.
                   <a class="use-chip" href="#scenario=title_spans/a_span_crossed_by_a_term_ref_stays_literal" data-goto-scenario="scenario=title_spans/a_span_crossed_by_a_term_ref_stays_literal" data-change="changed" title="Changed scenario"><span class="delta-change-lead">~</span>A span crossed by a term ref stays literal in every output</a>
                   
                   
-                  <span class="delta-refs-note">18 unchanged</span>
+                  <span class="refs-note">18 unchanged</span>
                   
                 </div>
                 
@@ -14594,7 +14578,7 @@ After.
                   <span class="refs-label">Scenarios:</span>
                   
                   
-                  <span class="delta-refs-note">4 unchanged</span>
+                  <span class="refs-note">4 unchanged</span>
                   
                 </div>
                 
@@ -14679,7 +14663,7 @@ After.
                   <a class="use-chip" href="#scenario=story_view/an_under_anchored_sentence_reads_as_untracked_until_pinned" data-goto-scenario="scenario=story_view/an_under_anchored_sentence_reads_as_untracked_until_pinned" data-change="changed" title="Changed scenario"><span class="delta-change-lead">~</span>A sentence with fewer than two terms reads as untracked until a pin covers it</a>
                   
                   
-                  <span class="delta-refs-note">8 unchanged</span>
+                  <span class="refs-note">8 unchanged</span>
                   
                 </div>
                 
@@ -14726,7 +14710,7 @@ After.
                   <a class="use-chip" href="#removed=sinks/json_sink_carries_per_sentence_coverage" data-goto-scenario="removed=sinks/json_sink_carries_per_sentence_coverage" data-change="removed" title="Removed scenario"><span class="delta-change-lead">−</span>The JSON report carries each sentence&#39;s coverage</a>
                   
                   
-                  <span class="delta-refs-note">10 unchanged</span>
+                  <span class="refs-note">10 unchanged</span>
                   
                 </div>
                 
@@ -14775,7 +14759,7 @@ After.
                   <a class="use-chip" href="#scenario=kind_inference/inferred_conflict_where_excludes_unrelated_slot_stories" data-goto-scenario="scenario=kind_inference/inferred_conflict_where_excludes_unrelated_slot_stories" data-change="changed" title="Changed scenario"><span class="delta-change-lead">~</span>An inferred kind&#39;s conflict names only the stories whose slots disagree</a>
                   
                   
-                  <span class="delta-refs-note">5 unchanged</span>
+                  <span class="refs-note">5 unchanged</span>
                   
                 </div>
                 
@@ -14810,7 +14794,7 @@ After.
               </div>
               <span class="delta-term-meta">
                 <span class="delta-change-label" data-change="changed">changed</span>
-                <span class="delta-by-hand" title="Paired by the rename log">mapped by hand</span>
+    <span class="delta-by-hand" title="Paired by the rename log">mapped by hand</span>
               </span>
             </div>
           </div>
@@ -14830,7 +14814,7 @@ After.
                   <a class="use-chip" href="#scenario=term_refs/build_glossary_aggregations_uncategorized_term_records_only_story_ref" data-goto-scenario="scenario=term_refs/build_glossary_aggregations_uncategorized_term_records_only_story_ref" data-change="changed" title="Changed scenario"><span class="delta-change-lead">~</span>An uncategorized term records only its story ref</a>
                   
                   
-                  <span class="delta-refs-note">3 unchanged</span>
+                  <span class="refs-note">3 unchanged</span>
                   
                 </div>
                 
@@ -14873,7 +14857,7 @@ After.
                   <span class="refs-label">Scenarios:</span>
                   
                   
-                  <span class="delta-refs-note">1 unchanged</span>
+                  <span class="refs-note">1 unchanged</span>
                   
                 </div>
                 
@@ -15118,7 +15102,7 @@ function reportApp() {
   const data = window.__REPORT_DATA__;
   const SUITE_SEP = data.suite_sep;
   const storyIds = data.story_ids || [];
-  const glossaryTerms = (data.glossary && data.glossary.terms) || [];
+  const glossaryTerms = data.glossary.terms;
 
 
   const scenarioSentences = data.scenario_sentences || {};

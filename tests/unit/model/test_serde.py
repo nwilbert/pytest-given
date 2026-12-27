@@ -51,19 +51,6 @@ def _restored(scenario: Scenario) -> Scenario:
     return _round_trip(ReportData(metadata=meta(), scenarios=[scenario])).scenarios[0]
 
 
-def _dummy_metadata() -> Metadata:
-    return Metadata(
-        project='p',
-        timestamp='2026-06-18T00:00:00+00:00',
-        tools=(
-            Tool(role='language', name='Python', version='3.14.0'),
-            Tool(role='runner', name='pytest', version='8.0'),
-            Tool(role='recorder', name='pytest-given', version='0.1.0'),
-        ),
-        commit_sha=None,
-    )
-
-
 def test_clause_term_ref_round_trips():
     story = Story(
         id=StoryId('s'),
@@ -81,9 +68,7 @@ def test_clause_term_ref_round_trips():
             ),
         ),
     )
-    report = ReportData(
-        metadata=_dummy_metadata(), scenarios=[], stories=[story], glossary=None
-    )
+    report = ReportData(metadata=meta(), scenarios=[], stories=[story], glossary=None)
     round_tripped = report_from_dict(report_to_dict(report))
     part = round_tripped.stories[0].sentences[0].clauses[0].parts[0]
     assert part == NarrationTermRef(term_id=TermId('guest'), display='Guest')
@@ -93,9 +78,7 @@ def test_glossary_term_kind_can_be_none():
     glossary = Glossary(
         terms=[GlossaryTerm(id=TermId('guest'), kind=None, canonical='Guest')]
     )
-    report = ReportData(
-        metadata=_dummy_metadata(), scenarios=[], stories=[], glossary=glossary
-    )
+    report = ReportData(metadata=meta(), scenarios=[], stories=[], glossary=glossary)
     round_tripped = report_from_dict(report_to_dict(report))
     assert round_tripped.glossary is not None
     assert round_tripped.glossary.terms[0].kind is None

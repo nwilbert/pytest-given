@@ -1,7 +1,5 @@
 """Pairing two glossaries' terms: the rename log, kinds, changes, derived facts."""
 
-from dataclasses import replace
-
 from pytest_given import given, scenario, then, when
 from pytest_given.delta import TermFacts
 from pytest_given.delta.renames import RenameEntry, RenameLog
@@ -166,9 +164,8 @@ def test_a_term_whose_avoided_words_alone_changed_is_changed() -> None:
         t'a {pg["Glossary"].l} whose Guest avoids "Customer", and one that also '
         t'avoids "Client"'
     ):
-        guest = term('guest', 'Guest')
-        before = replace(guest, avoid=('Customer',))
-        after = replace(guest, avoid=('Customer', 'Client'))
+        before = term('guest', 'Guest', avoid=('Customer',))
+        after = term('guest', 'Guest', avoid=('Customer', 'Client'))
     with when('the terms are aligned'):
         alignment = align_terms(
             report(glossary=glossary_of(before)),
@@ -181,9 +178,8 @@ def test_a_term_whose_avoided_words_alone_changed_is_changed() -> None:
 
 
 def test_reordered_avoided_words_leave_the_term_unchanged() -> None:
-    guest = term('guest', 'Guest')
-    before = replace(guest, avoid=('Customer', 'Client'))
-    after = replace(guest, avoid=('Client', 'Customer'))
+    before = term('guest', 'Guest', avoid=('Customer', 'Client'))
+    after = term('guest', 'Guest', avoid=('Client', 'Customer'))
 
     alignment = align_terms(
         report(glossary=glossary_of(before)),

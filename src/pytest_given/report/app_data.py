@@ -35,11 +35,7 @@ def app_data(report: ReportData) -> dict[str, object]:
     return {
         'status_labels': STATUS_LABEL,
         'suite_sep': SUITE_SEP,
-        'glossary': (
-            {'terms': [term_app_data(term) for term in terms]}
-            if report.glossary is not None
-            else None
-        ),
+        'glossary': {'terms': [term_app_data(term) for term in terms]},
         'term_rows': [
             term_row(term.id, [term]) | {'section': sections[term.id]} for term in terms
         ],

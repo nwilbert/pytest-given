@@ -96,7 +96,7 @@ class ListedTerm:
         return side_runs(self.delta.definition, side)
 
     def other_forms(self, side: Side) -> list[SideEntry]:
-        return self._entries(side, lambda side: self._facts(side).other_forms)
+        return self._entries(side, lambda side: _facts(self.delta, side).other_forms)
 
     def avoid(self, side: Side) -> list[SideEntry]:
         """Each entry as written, so a changed note marks it too."""
@@ -118,10 +118,6 @@ class ListedTerm:
             SideEntry(text, None if text in unmarked else SIDE_MARK[side])
             for text in listed(side)
         ]
-
-    def _facts(self, side: Side) -> TermFacts:
-        facts = on_side(side, self.delta.before_facts, self.delta.after_facts)
-        return facts or TermFacts()
 
 
 @dataclass(frozen=True)
@@ -260,11 +256,16 @@ def _referring(
 
 def _unchanged_referring(term_delta: TermDelta, reach: TermReach) -> int:
     """Counted on the shown side, as an unchanged scenario refers to the same
-    terms on both. None for a delta JSON that leaves the facts out."""
+    terms on both."""
     side = term_delta.shown_side
-    facts = on_side(side, term_delta.before_facts, term_delta.after_facts)
     listed = reach[side].get(term_delta.shown.id, [])
-    return max(0, (facts or TermFacts()).scenario_count - len(listed))
+    return max(0, _facts(term_delta, side).scenario_count - len(listed))
+
+
+def _facts(term_delta: TermDelta, side: Side) -> TermFacts:
+    """Empty for a delta JSON that leaves them out."""
+    facts = on_side(side, term_delta.before_facts, term_delta.after_facts)
+    return facts or TermFacts()
 
 
 def _read_otherwise(delta: DeltaData) -> list[GlossaryTerm]:

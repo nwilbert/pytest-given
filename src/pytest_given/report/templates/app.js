@@ -177,7 +177,7 @@ function reportApp() {
   const data = window.__REPORT_DATA__;
   const SUITE_SEP = data.suite_sep;
   const storyIds = data.story_ids || [];
-  const glossaryTerms = (data.glossary && data.glossary.terms) || [];
+  const glossaryTerms = data.glossary.terms;
   // Scenario -> story -> covered sentence ids, and sentence key -> its label.
   // The story markup paints the prose as pills, unreadable as a filter label.
   const scenarioSentences = data.scenario_sentences || {};

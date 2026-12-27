@@ -70,7 +70,7 @@ def other_side(side: Side) -> Side:
 
 
 def terms_read_the_same(before: GlossaryTerm, after: GlossaryTerm) -> bool:
-    """The same name and definition, which a card and a tooltip show."""
+    """The same name and definition, all a tooltip shows."""
     return (before.canonical, before.definition_text or '') == (
         after.canonical,
         after.definition_text or '',

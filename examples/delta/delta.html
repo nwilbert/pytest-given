@@ -743,7 +743,8 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   white-space: nowrap;
   flex-shrink: 0;
 }
-.scenario-tag:hover { border-color: var(--color-accent); color: var(--color-accent); }
+
+.scenario-tag:where(button):hover { border-color: var(--color-accent); color: var(--color-accent); }
 .scenario-tag.active-tag { background: var(--color-accent); color: var(--on-accent); border-color: var(--color-accent); font-weight: 600; }
 .scenario-tag-more { background: transparent; border-style: dashed; }
 .scenario-tag-more:hover { background: var(--color-accent-tint); border-style: solid; }
@@ -937,17 +938,15 @@ span.param-highlight {
 
 
 .error-block {
-  --error-ink: var(--color-failed);
   --error-ground: var(--bg-traceback);
   margin-top: var(--space-sm);
   background: var(--error-ground);
-  border-left: 3px solid var(--error-ink);
+  border-left: 3px solid var(--status-ink);
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
   padding: var(--space-md);
 }
-.error-block.error { --error-ink: var(--color-error); }
-.error-block.xfailed { --error-ink: var(--color-xfailed); --error-ground: var(--bg-page); }
-.error-message { color: var(--error-ink); font-family: var(--font-mono); font-weight: 600; font-size: var(--font-size-sm); margin-bottom: var(--space-xs); white-space: pre-wrap; }
+.error-block.xfailed { --error-ground: var(--bg-page); }
+.error-message { color: var(--status-ink); font-family: var(--font-mono); font-weight: 600; font-size: var(--font-size-sm); margin-bottom: var(--space-xs); white-space: pre-wrap; }
 .error-toggle {
   margin-top: var(--space-xs);
   background: transparent;
@@ -997,7 +996,7 @@ span.param-highlight {
   font-family: var(--font-mono);
   font-size: var(--font-size-sm);
   white-space: pre-wrap;
-  color: var(--error-ink);
+  color: var(--status-ink);
 }
 .error-connector {
   margin-top: var(--space-sm);
@@ -1190,10 +1189,6 @@ span.param-highlight {
 
 
 
-
-
-
-
 .scenario-body-inner:has(> .steps + .scenario-source) {
   display: flex;
   flex-wrap: wrap;
@@ -1206,18 +1201,6 @@ span.param-highlight {
   padding-bottom: calc(var(--space-sm) / 2);
 }
 .scenario-body-inner > .steps + .scenario-source { flex: 0 0 auto; margin-left: auto; }
-
-
-.refs-content:has(> .refs-line + .scenario-source) {
-  flex-flow: row wrap;
-  align-items: last baseline;
-}
-.refs-content:has(> .refs-line + .scenario-source) > .refs-line:not(:has(+ .scenario-source)) { flex: 1 0 100%; }
-.refs-content > .refs-line + .scenario-source {
-  flex: 0 0 auto;
-  margin-left: auto;
-  padding: 0;
-}
 
 
 
@@ -1820,9 +1803,15 @@ span.param-highlight {
 .refs-content {
   padding: 0 var(--space-lg) var(--space-md) 0;
   display: flex;
-  flex-direction: column;
+  flex-flow: row wrap;
+  align-items: last baseline;
   gap: var(--space-sm);
 }
+
+
+.refs-content > .refs-line { flex: 1 0 100%; }
+.refs-content > .refs-line:has(+ .scenario-source) { flex: 0 1 auto; }
+.refs-content > .scenario-source { flex: 0 0 auto; margin-left: auto; padding: 0; }
 .refs-line {
   display: flex;
   align-items: center;
@@ -1843,7 +1832,7 @@ span.param-highlight {
   font-size: var(--font-size-md);
   color: var(--text-narration);
 }
-.refs-none {
+.refs-note {
   font-size: var(--font-size-sm);
   color: var(--text-muted);
 }
@@ -2018,16 +2007,13 @@ body.delta span[data-subst] { color: var(--text-primary); font-weight: 700; }
 
 
 
-
-
-.delta :is(.scenario, .entry, .delta-change-pill, .delta-suite-mark, .delta-step, tr, .attachment-badge, .scenario-tag, .use-chip)[data-change="added"] {
+.delta [data-change="added"]:not(td, th) {
   --change-ink: var(--added-ink); --change-line: var(--added-line); --change-tint: var(--added-tint);
 }
-.delta :is(.scenario, .entry, .delta-change-pill, .delta-suite-mark, .attachment-badge, .use-chip)[data-change="changed"],
-.delta .delta-step[data-change="modified"] {
+.delta :is([data-change="changed"], [data-change="modified"]):not(td, th) {
   --change-ink: var(--changed-ink); --change-line: var(--changed-line); --change-tint: var(--changed-tint);
 }
-.delta :is(.scenario, .entry, .delta-change-pill, .delta-suite-mark, .delta-step, tr, .attachment-badge, .scenario-tag, .use-chip)[data-change="removed"] {
+.delta [data-change="removed"]:not(td, th) {
   --change-ink: var(--removed-ink); --change-line: var(--removed-line); --change-tint: var(--removed-tint);
 }
 
@@ -2084,8 +2070,7 @@ body.delta span[data-subst] { color: var(--text-primary); font-weight: 700; }
   white-space: nowrap;
 }
 
-.scenario-tag[data-change="removed"],
-.scenario-tag[data-change="removed"]:hover { cursor: default; border-color: var(--border); color: var(--text-secondary); }
+.scenario-tag[data-change="removed"] { cursor: default; }
 .delta-status { color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .reason-box .delta-was { margin-top: 2px; }
 
@@ -2373,7 +2358,6 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
 }
 
 .delta-term-more-inner > :first-child { margin-top: var(--space-xs); }
-.delta-refs-note { font-size: var(--font-size-sm); color: var(--text-muted); }
 
 
 </style>
@@ -2405,7 +2389,7 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
       <span class="run-tip-row"> <span>Report</span> <span>Delta Example, 6 scenarios</span></span>
       <span class="run-tip-row"> <span>Project</span> <span>delta-example</span></span>
       <span class="run-tip-row"> <span>Commit</span> <span class="run-tip-code">e13e037f15df9e15ad79727d874f8457819b872c</span></span>
-      <span class="run-tip-row"> <span>Ran</span> <span><time datetime="2026-12-27T11:18:07.535414+00:00" data-local-time="zoned">2026-12-27 11:18 UTC</time></span></span>
+      <span class="run-tip-row"> <span>Ran</span> <span><time datetime="2026-12-27T11:26:24.074322+00:00" data-local-time="zoned">2026-12-27 11:26 UTC</time></span></span>
       <span class="run-tip-row"> <span>File</span> <span>before.json</span></span><span class="run-tip-rule"></span>
       <span class="run-tip-row"> <span>Language</span> <span>Python 3.14.11</span></span>
       <span class="run-tip-row"> <span>Runner</span> <span>pytest 9.2.0</span></span>
@@ -2414,14 +2398,14 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
       <span class="run-tip-row"> <span>Report</span> <span>Delta Example, 6 scenarios</span></span>
       <span class="run-tip-row"> <span>Project</span> <span>delta-example</span></span>
       <span class="run-tip-row"> <span>Commit</span> <span class="run-tip-code">f801e68a529717ed6f9f00492be6753acc62e9c0</span></span>
-      <span class="run-tip-row"> <span>Ran</span> <span><time datetime="2026-12-27T11:18:07.860170+00:00" data-local-time="zoned">2026-12-27 11:18 UTC</time></span></span>
+      <span class="run-tip-row"> <span>Ran</span> <span><time datetime="2026-12-27T11:26:24.398281+00:00" data-local-time="zoned">2026-12-27 11:26 UTC</time></span></span>
       <span class="run-tip-row"> <span>File</span> <span>after.json</span></span><span class="run-tip-rule"></span>
       <span class="run-tip-row"> <span>Language</span> <span>Python 3.14.11</span></span>
       <span class="run-tip-row"> <span>Runner</span> <span>pytest 9.2.0</span></span>
       <span class="run-tip-row"> <span>Recorder</span> <span>pytest-given 0.8.0</span></span></span></span>
       </p>
       <span class="run-trigger topbar-version" tabindex="0" aria-describedby="built-tip">pytest-given 0.8.0<span class="run-tip" id="built-tip" role="tooltip">
-      <span class="run-tip-row"> <span>Built</span> <span><time datetime="2026-12-27T11:18:08.085401+00:00" data-local-time="zoned">2026-12-27 11:18 UTC</time></span></span>
+      <span class="run-tip-row"> <span>Built</span> <span><time datetime="2026-12-27T11:26:24.618188+00:00" data-local-time="zoned">2026-12-27 11:26 UTC</time></span></span>
       <span class="run-tip-row"> <span>Builder</span> <span>pytest-given 0.8.0</span></span></span></span>
       <div class="seg-toggle" role="group" aria-label="Theme">
         <button type="button" class="btn-reset seg-btn" :class="{ active: themeChoice === 'light' }" :aria-pressed="themeChoice === 'light'" @click="setTheme('light')">Light</button>
@@ -2730,7 +2714,7 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
       </div>
       <span class="scenario-meta">
         <span class="delta-change-label" data-change="changed">changed</span>
-        <span class="delta-by-hand" title="Paired by the rename log">mapped by hand</span>
+    <span class="delta-by-hand" title="Paired by the rename log">mapped by hand</span>
         <button type="button" class="btn-reset scenario-tag" data-tag="front-desk" :class="{ 'active-tag': tagFilters.includes($el.dataset.tag) }" :aria-pressed="tagFilters.includes($el.dataset.tag)" @click.stop="filterByTag($el.dataset.tag)">front-desk</button>
         <span class="scenario-status delta-status">✓ passed</span>
         <span class="scenario-duration">0ms</span>
@@ -3525,7 +3509,7 @@ Status: pending</pre></div>
               </div>
               <span class="delta-term-meta">
                 <span class="delta-change-label" data-change="changed">changed</span>
-                <span class="delta-by-hand" title="Paired by the rename log">mapped by hand</span>
+    <span class="delta-by-hand" title="Paired by the rename log">mapped by hand</span>
               </span>
             </div>
           </div>
@@ -3537,7 +3521,7 @@ Status: pending</pre></div>
                   <a class="use-chip" href="#scenario=delta_booking/walk_in_booking" data-goto-scenario="scenario=delta_booking/walk_in_booking" data-change="changed" title="Changed scenario"><span class="delta-change-lead">~</span>A walk-in guest is offered the next free suite</a>
                   
                   
-                  <span class="delta-refs-note">1 unchanged</span>
+                  <span class="refs-note">1 unchanged</span>
                   
                 </div>
                 
@@ -3628,7 +3612,7 @@ Status: pending</pre></div>
                   <span class="refs-label">Scenarios:</span>
                   
                   
-                  <span class="delta-refs-note">1 unchanged</span>
+                  <span class="refs-note">1 unchanged</span>
                   
                 </div>
                 
@@ -3682,7 +3666,7 @@ Status: pending</pre></div>
                   <span class="refs-label">Scenarios:</span>
                   
                   
-                  <span class="delta-refs-note">1 unchanged</span>
+                  <span class="refs-note">1 unchanged</span>
                   
                 </div>
                 
@@ -3927,7 +3911,7 @@ function reportApp() {
   const data = window.__REPORT_DATA__;
   const SUITE_SEP = data.suite_sep;
   const storyIds = data.story_ids || [];
-  const glossaryTerms = (data.glossary && data.glossary.terms) || [];
+  const glossaryTerms = data.glossary.terms;
 
 
   const scenarioSentences = data.scenario_sentences || {};

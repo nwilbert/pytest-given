@@ -2,7 +2,7 @@
 source access needed."""
 
 import re
-from collections.abc import Callable, Container, Iterator
+from collections.abc import Callable, Container, Iterable, Iterator
 from dataclasses import dataclass, field
 
 from ..markdown import unwrapped_text
@@ -248,9 +248,7 @@ def _avoided_word_findings(context: _Context) -> list[RawLintFinding]:
         for scenario in context.grouped
     ] + [(story.id, list(_story_texts(story))) for story in context.stories]
     # Most texts use no avoided word, which one search can tell.
-    any_word = re.compile(
-        '|'.join(word.pattern.pattern for word in words), re.IGNORECASE
-    )
+    any_word = _word_pattern(word.spelling for word in words)
     return [
         _avoided_word_finding(word, first_use, subject)
         for subject, texts in subjects
@@ -291,17 +289,21 @@ def _avoided_words(glossary: Glossary) -> list[_AvoidedWord]:
     return [
         _AvoidedWord(
             spelling=spelling,
-            pattern=_word_pattern(spelling),
+            pattern=_word_pattern([spelling]),
             preferred=tuple(preferred[key]),
         )
         for key, spelling in spellings.items()
     ]
 
 
-def _word_pattern(spelling: str) -> re.Pattern[str]:
-    """Each spelling `name_keys` counts, as a whole word in any case."""
-    spellings = '|'.join(_spaced(key) for key in sorted(name_keys(spelling)))
-    return re.compile(rf'(?<!\w)(?:{spellings})(?!\w)', re.IGNORECASE)
+def _word_pattern(spellings: Iterable[str]) -> re.Pattern[str]:
+    """Any spelling `name_keys` counts for one of these, as a whole word in any
+    case. The word boundaries stand once around them all: repeated in each
+    alternative, they make a search over many spellings several times slower."""
+    alternatives = '|'.join(
+        _spaced(key) for spelling in spellings for key in sorted(name_keys(spelling))
+    )
+    return re.compile(rf'(?<!\w)(?:{alternatives})(?!\w)', re.IGNORECASE)
 
 
 def _spaced(key: str) -> str:

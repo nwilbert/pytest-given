@@ -743,7 +743,8 @@ body.resizing-sidebar { cursor: col-resize; user-select: none; }
   white-space: nowrap;
   flex-shrink: 0;
 }
-.scenario-tag:hover { border-color: var(--color-accent); color: var(--color-accent); }
+
+.scenario-tag:where(button):hover { border-color: var(--color-accent); color: var(--color-accent); }
 .scenario-tag.active-tag { background: var(--color-accent); color: var(--on-accent); border-color: var(--color-accent); font-weight: 600; }
 .scenario-tag-more { background: transparent; border-style: dashed; }
 .scenario-tag-more:hover { background: var(--color-accent-tint); border-style: solid; }
@@ -937,17 +938,15 @@ span.param-highlight {
 
 
 .error-block {
-  --error-ink: var(--color-failed);
   --error-ground: var(--bg-traceback);
   margin-top: var(--space-sm);
   background: var(--error-ground);
-  border-left: 3px solid var(--error-ink);
+  border-left: 3px solid var(--status-ink);
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
   padding: var(--space-md);
 }
-.error-block.error { --error-ink: var(--color-error); }
-.error-block.xfailed { --error-ink: var(--color-xfailed); --error-ground: var(--bg-page); }
-.error-message { color: var(--error-ink); font-family: var(--font-mono); font-weight: 600; font-size: var(--font-size-sm); margin-bottom: var(--space-xs); white-space: pre-wrap; }
+.error-block.xfailed { --error-ground: var(--bg-page); }
+.error-message { color: var(--status-ink); font-family: var(--font-mono); font-weight: 600; font-size: var(--font-size-sm); margin-bottom: var(--space-xs); white-space: pre-wrap; }
 .error-toggle {
   margin-top: var(--space-xs);
   background: transparent;
@@ -997,7 +996,7 @@ span.param-highlight {
   font-family: var(--font-mono);
   font-size: var(--font-size-sm);
   white-space: pre-wrap;
-  color: var(--error-ink);
+  color: var(--status-ink);
 }
 .error-connector {
   margin-top: var(--space-sm);
@@ -1190,10 +1189,6 @@ span.param-highlight {
 
 
 
-
-
-
-
 .scenario-body-inner:has(> .steps + .scenario-source) {
   display: flex;
   flex-wrap: wrap;
@@ -1206,18 +1201,6 @@ span.param-highlight {
   padding-bottom: calc(var(--space-sm) / 2);
 }
 .scenario-body-inner > .steps + .scenario-source { flex: 0 0 auto; margin-left: auto; }
-
-
-.refs-content:has(> .refs-line + .scenario-source) {
-  flex-flow: row wrap;
-  align-items: last baseline;
-}
-.refs-content:has(> .refs-line + .scenario-source) > .refs-line:not(:has(+ .scenario-source)) { flex: 1 0 100%; }
-.refs-content > .refs-line + .scenario-source {
-  flex: 0 0 auto;
-  margin-left: auto;
-  padding: 0;
-}
 
 
 
@@ -1820,9 +1803,15 @@ span.param-highlight {
 .refs-content {
   padding: 0 var(--space-lg) var(--space-md) 0;
   display: flex;
-  flex-direction: column;
+  flex-flow: row wrap;
+  align-items: last baseline;
   gap: var(--space-sm);
 }
+
+
+.refs-content > .refs-line { flex: 1 0 100%; }
+.refs-content > .refs-line:has(+ .scenario-source) { flex: 0 1 auto; }
+.refs-content > .scenario-source { flex: 0 0 auto; margin-left: auto; padding: 0; }
 .refs-line {
   display: flex;
   align-items: center;
@@ -1843,7 +1832,7 @@ span.param-highlight {
   font-size: var(--font-size-md);
   color: var(--text-narration);
 }
-.refs-none {
+.refs-note {
   font-size: var(--font-size-sm);
   color: var(--text-muted);
 }
@@ -2017,10 +2006,10 @@ span.param-highlight {
     </svg><header class="topbar"><div class="topbar-title" title="Coffee Shop Example">Coffee Shop Example</div>
     
     <div class="topbar-meta"><span class="run-trigger" tabindex="0" aria-describedby="run-tip">
-        <time datetime="2026-12-27T11:18:05.130102+00:00" data-local-time>2026-12-27 11:18 UTC</time><span class="run-tip" id="run-tip" role="tooltip">
+        <time datetime="2026-12-27T11:26:21.697218+00:00" data-local-time>2026-12-27 11:26 UTC</time><span class="run-tip" id="run-tip" role="tooltip">
       <span class="run-tip-row"> <span>Project</span> <span>pytest-given</span></span>
-      <span class="run-tip-row"> <span>Commit</span> <span class="run-tip-code">474bdb43683c0dea527650e9551ab4205728d45c</span></span>
-      <span class="run-tip-row"> <span>Ran</span> <span><time datetime="2026-12-27T11:18:05.130102+00:00" data-local-time="zoned">2026-12-27 11:18 UTC</time></span></span><span class="run-tip-rule"></span>
+      <span class="run-tip-row"> <span>Commit</span> <span class="run-tip-code">1c876b9e6292d14e4b7a790df7b6b1c53afdc747</span></span>
+      <span class="run-tip-row"> <span>Ran</span> <span><time datetime="2026-12-27T11:26:21.697218+00:00" data-local-time="zoned">2026-12-27 11:26 UTC</time></span></span><span class="run-tip-rule"></span>
       <span class="run-tip-row"> <span>Language</span> <span>Python 3.14.11</span></span>
       <span class="run-tip-row"> <span>Runner</span> <span>pytest 9.2.0</span></span>
       <span class="run-tip-row"> <span>Recorder</span> <span>pytest-given 0.8.0</span></span><span class="run-tip-rule"></span>
@@ -2191,7 +2180,7 @@ span.param-highlight {
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/474bdb43683c0dea527650e9551ab4205728d45c/examples/coffeeshop/test_coffeeshop.py#L33">examples/coffeeshop/test_coffeeshop.py:33</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/1c876b9e6292d14e4b7a790df7b6b1c53afdc747/examples/coffeeshop/test_coffeeshop.py#L33">examples/coffeeshop/test_coffeeshop.py:33</a></div>
       
     </div>
     </div>
@@ -2247,7 +2236,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/474bdb43683c0dea527650e9551ab4205728d45c/examples/coffeeshop/test_coffeeshop.py#L42">examples/coffeeshop/test_coffeeshop.py:42</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/1c876b9e6292d14e4b7a790df7b6b1c53afdc747/examples/coffeeshop/test_coffeeshop.py#L42">examples/coffeeshop/test_coffeeshop.py:42</a></div>
       
     </div>
     </div>
@@ -2299,7 +2288,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/474bdb43683c0dea527650e9551ab4205728d45c/examples/coffeeshop/test_coffeeshop.py#L53">examples/coffeeshop/test_coffeeshop.py:53</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/1c876b9e6292d14e4b7a790df7b6b1c53afdc747/examples/coffeeshop/test_coffeeshop.py#L53">examples/coffeeshop/test_coffeeshop.py:53</a></div>
       
     </div>
     </div>
@@ -2342,7 +2331,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/474bdb43683c0dea527650e9551ab4205728d45c/examples/coffeeshop/test_coffeeshop.py#L65">examples/coffeeshop/test_coffeeshop.py:65</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/1c876b9e6292d14e4b7a790df7b6b1c53afdc747/examples/coffeeshop/test_coffeeshop.py#L65">examples/coffeeshop/test_coffeeshop.py:65</a></div>
       
     </div>
     </div>
@@ -2363,7 +2352,7 @@ Total:        $2.00</pre></div>
         
         
         <span class="scenario-status xfailed">⊗ expected failure</span>
-        <span class="scenario-duration">53ms</span>
+        <span class="scenario-duration">50ms</span>
       </span>
     </div>
 
@@ -2511,7 +2500,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/474bdb43683c0dea527650e9551ab4205728d45c/examples/coffeeshop/test_coffeeshop.py#L74">examples/coffeeshop/test_coffeeshop.py:74</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/1c876b9e6292d14e4b7a790df7b6b1c53afdc747/examples/coffeeshop/test_coffeeshop.py#L74">examples/coffeeshop/test_coffeeshop.py:74</a></div>
       
     </div>
     </div>
@@ -2590,7 +2579,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/474bdb43683c0dea527650e9551ab4205728d45c/examples/coffeeshop/test_coffeeshop.py#L103">examples/coffeeshop/test_coffeeshop.py:103</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/1c876b9e6292d14e4b7a790df7b6b1c53afdc747/examples/coffeeshop/test_coffeeshop.py#L103">examples/coffeeshop/test_coffeeshop.py:103</a></div>
       
     </div>
     </div>
@@ -2635,7 +2624,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/474bdb43683c0dea527650e9551ab4205728d45c/examples/coffeeshop/test_coffeeshop.py#L115">examples/coffeeshop/test_coffeeshop.py:115</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/1c876b9e6292d14e4b7a790df7b6b1c53afdc747/examples/coffeeshop/test_coffeeshop.py#L115">examples/coffeeshop/test_coffeeshop.py:115</a></div>
       
     </div>
     </div>
@@ -2712,7 +2701,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/474bdb43683c0dea527650e9551ab4205728d45c/examples/coffeeshop/test_coffeeshop.py#L126">examples/coffeeshop/test_coffeeshop.py:126</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/1c876b9e6292d14e4b7a790df7b6b1c53afdc747/examples/coffeeshop/test_coffeeshop.py#L126">examples/coffeeshop/test_coffeeshop.py:126</a></div>
       
     </div>
     </div>
@@ -2755,7 +2744,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/474bdb43683c0dea527650e9551ab4205728d45c/examples/coffeeshop/test_coffeeshop.py#L136">examples/coffeeshop/test_coffeeshop.py:136</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/1c876b9e6292d14e4b7a790df7b6b1c53afdc747/examples/coffeeshop/test_coffeeshop.py#L136">examples/coffeeshop/test_coffeeshop.py:136</a></div>
       
     </div>
     </div>
@@ -2800,7 +2789,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/474bdb43683c0dea527650e9551ab4205728d45c/examples/coffeeshop/test_coffeeshop.py#L136">examples/coffeeshop/test_coffeeshop.py:136</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/1c876b9e6292d14e4b7a790df7b6b1c53afdc747/examples/coffeeshop/test_coffeeshop.py#L136">examples/coffeeshop/test_coffeeshop.py:136</a></div>
       
     </div>
     </div>
@@ -2957,7 +2946,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/474bdb43683c0dea527650e9551ab4205728d45c/examples/coffeeshop/test_coffeeshop.py#L154">examples/coffeeshop/test_coffeeshop.py:154</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/1c876b9e6292d14e4b7a790df7b6b1c53afdc747/examples/coffeeshop/test_coffeeshop.py#L154">examples/coffeeshop/test_coffeeshop.py:154</a></div>
       
     </div>
     </div>
@@ -3037,7 +3026,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/474bdb43683c0dea527650e9551ab4205728d45c/examples/coffeeshop/test_coffeeshop.py#L201">examples/coffeeshop/test_coffeeshop.py:201</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/1c876b9e6292d14e4b7a790df7b6b1c53afdc747/examples/coffeeshop/test_coffeeshop.py#L201">examples/coffeeshop/test_coffeeshop.py:201</a></div>
       
     </div>
     </div>
@@ -3148,7 +3137,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/474bdb43683c0dea527650e9551ab4205728d45c/examples/coffeeshop/test_coffeeshop.py#L217">examples/coffeeshop/test_coffeeshop.py:217</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/1c876b9e6292d14e4b7a790df7b6b1c53afdc747/examples/coffeeshop/test_coffeeshop.py#L217">examples/coffeeshop/test_coffeeshop.py:217</a></div>
       
     </div>
     </div>
@@ -3199,7 +3188,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/474bdb43683c0dea527650e9551ab4205728d45c/examples/coffeeshop/test_coffeeshop.py#L254">examples/coffeeshop/test_coffeeshop.py:254</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/1c876b9e6292d14e4b7a790df7b6b1c53afdc747/examples/coffeeshop/test_coffeeshop.py#L254">examples/coffeeshop/test_coffeeshop.py:254</a></div>
       
     </div>
     </div>
@@ -3258,7 +3247,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/474bdb43683c0dea527650e9551ab4205728d45c/examples/coffeeshop/test_coffeeshop.py#L271">examples/coffeeshop/test_coffeeshop.py:271</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/1c876b9e6292d14e4b7a790df7b6b1c53afdc747/examples/coffeeshop/test_coffeeshop.py#L271">examples/coffeeshop/test_coffeeshop.py:271</a></div>
       
     </div>
     </div>
@@ -3351,7 +3340,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/474bdb43683c0dea527650e9551ab4205728d45c/examples/coffeeshop/test_coffeeshop.py#L287">examples/coffeeshop/test_coffeeshop.py:287</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/1c876b9e6292d14e4b7a790df7b6b1c53afdc747/examples/coffeeshop/test_coffeeshop.py#L287">examples/coffeeshop/test_coffeeshop.py:287</a></div>
       
     </div>
     </div>
@@ -3370,7 +3359,7 @@ Total:        $2.00</pre></div>
         
         
         <span class="scenario-status error">⚠ error</span>
-        <span class="scenario-duration">55ms</span>
+        <span class="scenario-duration">53ms</span>
       </span>
     </div>
 
@@ -3484,7 +3473,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/474bdb43683c0dea527650e9551ab4205728d45c/examples/coffeeshop/test_coffeeshop.py#L299">examples/coffeeshop/test_coffeeshop.py:299</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/1c876b9e6292d14e4b7a790df7b6b1c53afdc747/examples/coffeeshop/test_coffeeshop.py#L299">examples/coffeeshop/test_coffeeshop.py:299</a></div>
       
     </div>
     </div>
@@ -3521,7 +3510,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/474bdb43683c0dea527650e9551ab4205728d45c/examples/coffeeshop/test_coffeeshop.py#L307">examples/coffeeshop/test_coffeeshop.py:307</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/1c876b9e6292d14e4b7a790df7b6b1c53afdc747/examples/coffeeshop/test_coffeeshop.py#L307">examples/coffeeshop/test_coffeeshop.py:307</a></div>
       
     </div>
     </div>
@@ -3542,7 +3531,7 @@ Total:        $2.00</pre></div>
         
         
         <span class="scenario-status xfailed">⊗ expected failure</span>
-        <span class="scenario-duration">37ms</span>
+        <span class="scenario-duration">36ms</span>
       </span>
     </div>
 
@@ -3625,7 +3614,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/474bdb43683c0dea527650e9551ab4205728d45c/examples/coffeeshop/test_coffeeshop.py#L318">examples/coffeeshop/test_coffeeshop.py:318</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/1c876b9e6292d14e4b7a790df7b6b1c53afdc747/examples/coffeeshop/test_coffeeshop.py#L318">examples/coffeeshop/test_coffeeshop.py:318</a></div>
       
     </div>
     </div>
@@ -3696,7 +3685,7 @@ Total:        $2.00</pre></div>
       
 
       
-      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/474bdb43683c0dea527650e9551ab4205728d45c/examples/coffeeshop/test_coffeeshop.py#L329">examples/coffeeshop/test_coffeeshop.py:329</a></div>
+      <div class="scenario-source"><a href="https://github.com/nwilbert/pytest-given/blob/1c876b9e6292d14e4b7a790df7b6b1c53afdc747/examples/coffeeshop/test_coffeeshop.py#L329">examples/coffeeshop/test_coffeeshop.py:329</a></div>
       
     </div>
     </div>
@@ -3774,7 +3763,7 @@ Total:        $2.00</pre></div>
 </div>
 
 <script>
-window.__REPORT_DATA__ = JSON.parse("{\"status_labels\":{\"passed\":\"passed\",\"failed\":\"failed\",\"error\":\"error\",\"skipped\":\"skipped\",\"xfailed\":\"expected failure\"},\"suite_sep\":\" \\u203a \",\"glossary\":null,\"term_rows\":[],\"scenarios\":[{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"checkout\"],\"status\":\"passed\",\"search_text\":\"Buying a coffee takes one from the machine\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_text_attachment\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Plain text attachment\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_image_attachment\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Image attachment\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Generator fixture with yield and teardown\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"pricing\"],\"status\":\"xfailed\",\"search_text\":\"Parametrized test (renders as a parameter table)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Parametrize value surfaced as a given (Annotated)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"T-string with a non-parametrize value (neutral highlight)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_brew\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Brew {cup_size} ml (templated scenario title)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[200]\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Serve a 200 ml cup (one scenario per case) [200]\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[400]\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Serve a 400 ml cup (one scenario per case) [400]\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"pricing\"],\"status\":\"passed\",\"search_text\":\"Brew a {flavor} coffee (per-case columns)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"checkout\",\"validation\",\"ticket/CS-42\"],\"status\":\"passed\",\"search_text\":\"Helper functions can record their own steps\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_complex_order\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"checkout\",\"loyalty\",\"discounts\",\"ticket/CS-7\"],\"status\":\"passed\",\"search_text\":\"Top-level given block and deeply nested steps\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"checkout\",\"validation\",\"ticket/CS-42\"],\"status\":\"passed\",\"search_text\":\"An expected error, narrated as when + then (when_then)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"checkout\",\"loyalty\",\"discounts\",\"pricing\",\"inventory\"],\"status\":\"passed\",\"search_text\":\"Many tags (the report collapses them behind a +N pill)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_failing\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"failed\",\"search_text\":\"Failure rendering (intentionally failing)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_setup_error\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"error\",\"search_text\":\"Error rendering (fixture setup raises)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_skipped\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"skipped\",\"search_text\":\"Skipped scenario rendering\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"loyalty\"],\"status\":\"xfailed\",\"search_text\":\"Loyalty card earns a free coffee (planned feature)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"skipped\",\"search_text\":\"All cases skipped\"}],\"views\":[\"scenarios\"],\"story_ids\":[],\"expandable_term_ids\":[],\"term_scenarios\":{},\"scenario_sentences\":{\"examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\":{},\"examples/coffeeshop/test_coffeeshop.py::test_text_attachment\":{},\"examples/coffeeshop/test_coffeeshop.py::test_image_attachment\":{},\"examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\":{},\"examples/coffeeshop/test_coffeeshop.py::test_pricing\":{},\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\":{},\"examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\":{},\"examples/coffeeshop/test_coffeeshop.py::test_brew\":{},\"examples/coffeeshop/test_coffeeshop.py::test_serve[200]\":{},\"examples/coffeeshop/test_coffeeshop.py::test_serve[400]\":{},\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\":{},\"examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\":{},\"examples/coffeeshop/test_coffeeshop.py::test_complex_order\":{},\"examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\":{},\"examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\":{},\"examples/coffeeshop/test_coffeeshop.py::test_failing\":{},\"examples/coffeeshop/test_coffeeshop.py::test_setup_error\":{},\"examples/coffeeshop/test_coffeeshop.py::test_skipped\":{},\"examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\":{},\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\":{}},\"sentence_labels\":{},\"scenario_names\":{\"examples/coffeeshop/test_coffeeshop.py::test_pricing[a-euro-short]\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"examples/coffeeshop/test_coffeeshop.py::test_pricing[2-True]\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"examples/coffeeshop/test_coffeeshop.py::test_pricing[3-True]\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"examples/coffeeshop/test_coffeeshop.py::test_pricing[happy-hour]\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label[200]\":\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label[350]\":\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"examples/coffeeshop/test_coffeeshop.py::test_brew[200]\":\"examples/coffeeshop/test_coffeeshop.py::test_brew\",\"examples/coffeeshop/test_coffeeshop.py::test_brew[300]\":\"examples/coffeeshop/test_coffeeshop.py::test_brew\",\"examples/coffeeshop/test_coffeeshop.py::test_serve[200]\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[200]\",\"examples/coffeeshop/test_coffeeshop.py::test_serve[400]\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[400]\",\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns[vanilla]\":\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns[mocha]\":\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped[1]\":\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\",\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped[2]\":\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\",\"coffeeshop/buy_coffee\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\",\"coffeeshop/text_attachment\":\"examples/coffeeshop/test_coffeeshop.py::test_text_attachment\",\"coffeeshop/image_attachment\":\"examples/coffeeshop/test_coffeeshop.py::test_image_attachment\",\"coffeeshop/generator_fixture\":\"examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\",\"coffeeshop/pricing\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"coffeeshop/annotated_given_label\":\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"coffeeshop/neutral_highlight\":\"examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\",\"coffeeshop/brew\":\"examples/coffeeshop/test_coffeeshop.py::test_brew\",\"coffeeshop/serve[200]\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[200]\",\"coffeeshop/serve[400]\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[400]\",\"coffeeshop/flavor_columns\":\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"coffeeshop/buy_with_validation\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\",\"coffeeshop/complex_order\":\"examples/coffeeshop/test_coffeeshop.py::test_complex_order\",\"coffeeshop/sold_out_is_rejected\":\"examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\",\"coffeeshop/discounted_purchase\":\"examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\",\"coffeeshop/failing\":\"examples/coffeeshop/test_coffeeshop.py::test_failing\",\"coffeeshop/setup_error\":\"examples/coffeeshop/test_coffeeshop.py::test_setup_error\",\"coffeeshop/skipped\":\"examples/coffeeshop/test_coffeeshop.py::test_skipped\",\"coffeeshop/loyalty_card_free_coffee\":\"examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\",\"coffeeshop/parametrized_all_skipped\":\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\",\"examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\",\"examples/coffeeshop/test_coffeeshop.py::test_text_attachment\":\"examples/coffeeshop/test_coffeeshop.py::test_text_attachment\",\"examples/coffeeshop/test_coffeeshop.py::test_image_attachment\":\"examples/coffeeshop/test_coffeeshop.py::test_image_attachment\",\"examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\":\"examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\",\"examples/coffeeshop/test_coffeeshop.py::test_pricing\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\":\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\":\"examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\",\"examples/coffeeshop/test_coffeeshop.py::test_brew\":\"examples/coffeeshop/test_coffeeshop.py::test_brew\",\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\":\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\",\"examples/coffeeshop/test_coffeeshop.py::test_complex_order\":\"examples/coffeeshop/test_coffeeshop.py::test_complex_order\",\"examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\":\"examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\",\"examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\":\"examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\",\"examples/coffeeshop/test_coffeeshop.py::test_failing\":\"examples/coffeeshop/test_coffeeshop.py::test_failing\",\"examples/coffeeshop/test_coffeeshop.py::test_setup_error\":\"examples/coffeeshop/test_coffeeshop.py::test_setup_error\",\"examples/coffeeshop/test_coffeeshop.py::test_skipped\":\"examples/coffeeshop/test_coffeeshop.py::test_skipped\",\"examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\":\"examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\",\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\":\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\"},\"citations\":{\"templates\":{\"citation\":[\"\",\"glyph\",\" [\",\"title\",\"](https://nwilbert.github.io/pytest-given/dev/examples/coffeeshop.html#\",\"fragment\",\")\",\"summary\",\"\"],\"narrated\":[\"<details markdown=\\\"1\\\">\\n<summary>\",\"glyph\",\" <a href=\\\"https://nwilbert.github.io/pytest-given/dev/examples/coffeeshop.html#\",\"fragment\",\"\\\">\",\"html_title\",\"<\/a><\/summary>\\n\\n<\/details>\"],\"defining\":[\"<details markdown=\\\"1\\\">\\n<summary>\",\"glyph\",\" <a href=\\\"https://nwilbert.github.io/pytest-given/dev/examples/coffeeshop.html#\",\"fragment\",\"\\\">\",\"html_title\",\"<\/a>\",\"summary\",\"<\/summary>\\n\\n<\/details>\"]},\"scenario\":[[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\",\"Buying a coffee takes one from the machine\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_text_attachment\",\"Plain text attachment\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_image_attachment\",\"Image attachment\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\",\"Generator fixture with `yield` and *teardown*\",\"\",\"Generator fixture with <code>yield<\/code> and <em>teardown<\/em>\"],[\"\\ud83d\\udd35\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"Parametrized test (renders as a parameter table)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"Parametrize value surfaced as a given (Annotated)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\",\"T-string with a non-parametrize value (neutral highlight)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_brew\",\"Brew {cup_size} ml (templated scenario title)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_serve%5B200%5D\",\"Serve a 200 ml cup (one scenario per case) \\\\[200\\\\]\",\"\",\"Serve a 200 ml cup (one scenario per case) [200]\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_serve%5B400%5D\",\"Serve a 400 ml cup (one scenario per case) \\\\[400\\\\]\",\"\",\"Serve a 400 ml cup (one scenario per case) [400]\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"Brew a {flavor} coffee (per-case columns)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\",\"Helper functions can record their own steps\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_complex_order\",\"Top-level `given` block and deeply nested steps\",\"\",\"Top-level <code>given<\/code> block and deeply nested steps\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\",\"An expected error, narrated as when + then (when_then)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\",\"Many tags (the report collapses them behind a +N pill)\"],[\"\\u274c\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_failing\",\"Failure rendering (intentionally failing)\"],[\"\\u26a0\\ufe0f\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_setup_error\",\"Error rendering (fixture setup raises)\"],[\"\\ud83d\\udfe0\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_skipped\",\"Skipped scenario rendering\"],[\"\\ud83d\\udd35\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\",\"Loyalty card earns a free coffee (planned feature)\"],[\"\\ud83d\\udfe0\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\",\"All cases skipped\"]],\"tag\":{\"checkout\":[\"\\u2705\",\"tag=checkout\",\"checkout\",\" (5 \\u2705)\"],\"discounts\":[\"\\u2705\",\"tag=discounts\",\"discounts\",\" (2 \\u2705)\"],\"inventory\":[\"\\u2705\",\"tag=inventory\",\"inventory\",\" (1 \\u2705)\"],\"loyalty\":[\"\\ud83d\\udd35\",\"tag=loyalty\",\"loyalty\",\" (2 \\u2705 \\u00b7 1 \\ud83d\\udd35)\"],\"pricing\":[\"\\ud83d\\udd35\",\"tag=pricing\",\"pricing\",\" (2 \\u2705 \\u00b7 1 \\ud83d\\udd35)\"],\"ticket\":[\"\\u2705\",\"tag=ticket\",\"ticket\",\" (3 \\u2705)\"],\"ticket/CS-42\":[\"\\u2705\",\"tag=ticket/CS-42\",\"ticket/CS-42\",\" (2 \\u2705)\"],\"ticket/CS-7\":[\"\\u2705\",\"tag=ticket/CS-7\",\"ticket/CS-7\",\" (1 \\u2705)\"],\"validation\":[\"\\u2705\",\"tag=validation\",\"validation\",\" (2 \\u2705)\"]},\"story\":{},\"term\":{}}}");
+window.__REPORT_DATA__ = JSON.parse("{\"status_labels\":{\"passed\":\"passed\",\"failed\":\"failed\",\"error\":\"error\",\"skipped\":\"skipped\",\"xfailed\":\"expected failure\"},\"suite_sep\":\" \\u203a \",\"glossary\":{\"terms\":[]},\"term_rows\":[],\"scenarios\":[{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"checkout\"],\"status\":\"passed\",\"search_text\":\"Buying a coffee takes one from the machine\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_text_attachment\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Plain text attachment\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_image_attachment\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Image attachment\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Generator fixture with yield and teardown\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"pricing\"],\"status\":\"xfailed\",\"search_text\":\"Parametrized test (renders as a parameter table)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Parametrize value surfaced as a given (Annotated)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"T-string with a non-parametrize value (neutral highlight)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_brew\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Brew {cup_size} ml (templated scenario title)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[200]\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Serve a 200 ml cup (one scenario per case) [200]\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[400]\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"passed\",\"search_text\":\"Serve a 400 ml cup (one scenario per case) [400]\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"pricing\"],\"status\":\"passed\",\"search_text\":\"Brew a {flavor} coffee (per-case columns)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"checkout\",\"validation\",\"ticket/CS-42\"],\"status\":\"passed\",\"search_text\":\"Helper functions can record their own steps\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_complex_order\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"checkout\",\"loyalty\",\"discounts\",\"ticket/CS-7\"],\"status\":\"passed\",\"search_text\":\"Top-level given block and deeply nested steps\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"checkout\",\"validation\",\"ticket/CS-42\"],\"status\":\"passed\",\"search_text\":\"An expected error, narrated as when + then (when_then)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"checkout\",\"loyalty\",\"discounts\",\"pricing\",\"inventory\"],\"status\":\"passed\",\"search_text\":\"Many tags (the report collapses them behind a +N pill)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_failing\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"failed\",\"search_text\":\"Failure rendering (intentionally failing)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_setup_error\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"error\",\"search_text\":\"Error rendering (fixture setup raises)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_skipped\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"skipped\",\"search_text\":\"Skipped scenario rendering\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\",\"suite\":[\"test_coffeeshop\"],\"tags\":[\"loyalty\"],\"status\":\"xfailed\",\"search_text\":\"Loyalty card earns a free coffee (planned feature)\"},{\"id\":\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\",\"suite\":[\"test_coffeeshop\"],\"tags\":[],\"status\":\"skipped\",\"search_text\":\"All cases skipped\"}],\"views\":[\"scenarios\"],\"story_ids\":[],\"expandable_term_ids\":[],\"term_scenarios\":{},\"scenario_sentences\":{\"examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\":{},\"examples/coffeeshop/test_coffeeshop.py::test_text_attachment\":{},\"examples/coffeeshop/test_coffeeshop.py::test_image_attachment\":{},\"examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\":{},\"examples/coffeeshop/test_coffeeshop.py::test_pricing\":{},\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\":{},\"examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\":{},\"examples/coffeeshop/test_coffeeshop.py::test_brew\":{},\"examples/coffeeshop/test_coffeeshop.py::test_serve[200]\":{},\"examples/coffeeshop/test_coffeeshop.py::test_serve[400]\":{},\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\":{},\"examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\":{},\"examples/coffeeshop/test_coffeeshop.py::test_complex_order\":{},\"examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\":{},\"examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\":{},\"examples/coffeeshop/test_coffeeshop.py::test_failing\":{},\"examples/coffeeshop/test_coffeeshop.py::test_setup_error\":{},\"examples/coffeeshop/test_coffeeshop.py::test_skipped\":{},\"examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\":{},\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\":{}},\"sentence_labels\":{},\"scenario_names\":{\"examples/coffeeshop/test_coffeeshop.py::test_pricing[a-euro-short]\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"examples/coffeeshop/test_coffeeshop.py::test_pricing[2-True]\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"examples/coffeeshop/test_coffeeshop.py::test_pricing[3-True]\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"examples/coffeeshop/test_coffeeshop.py::test_pricing[happy-hour]\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label[200]\":\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label[350]\":\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"examples/coffeeshop/test_coffeeshop.py::test_brew[200]\":\"examples/coffeeshop/test_coffeeshop.py::test_brew\",\"examples/coffeeshop/test_coffeeshop.py::test_brew[300]\":\"examples/coffeeshop/test_coffeeshop.py::test_brew\",\"examples/coffeeshop/test_coffeeshop.py::test_serve[200]\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[200]\",\"examples/coffeeshop/test_coffeeshop.py::test_serve[400]\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[400]\",\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns[vanilla]\":\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns[mocha]\":\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped[1]\":\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\",\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped[2]\":\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\",\"coffeeshop/buy_coffee\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\",\"coffeeshop/text_attachment\":\"examples/coffeeshop/test_coffeeshop.py::test_text_attachment\",\"coffeeshop/image_attachment\":\"examples/coffeeshop/test_coffeeshop.py::test_image_attachment\",\"coffeeshop/generator_fixture\":\"examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\",\"coffeeshop/pricing\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"coffeeshop/annotated_given_label\":\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"coffeeshop/neutral_highlight\":\"examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\",\"coffeeshop/brew\":\"examples/coffeeshop/test_coffeeshop.py::test_brew\",\"coffeeshop/serve[200]\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[200]\",\"coffeeshop/serve[400]\":\"examples/coffeeshop/test_coffeeshop.py::test_serve[400]\",\"coffeeshop/flavor_columns\":\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"coffeeshop/buy_with_validation\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\",\"coffeeshop/complex_order\":\"examples/coffeeshop/test_coffeeshop.py::test_complex_order\",\"coffeeshop/sold_out_is_rejected\":\"examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\",\"coffeeshop/discounted_purchase\":\"examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\",\"coffeeshop/failing\":\"examples/coffeeshop/test_coffeeshop.py::test_failing\",\"coffeeshop/setup_error\":\"examples/coffeeshop/test_coffeeshop.py::test_setup_error\",\"coffeeshop/skipped\":\"examples/coffeeshop/test_coffeeshop.py::test_skipped\",\"coffeeshop/loyalty_card_free_coffee\":\"examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\",\"coffeeshop/parametrized_all_skipped\":\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\",\"examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\",\"examples/coffeeshop/test_coffeeshop.py::test_text_attachment\":\"examples/coffeeshop/test_coffeeshop.py::test_text_attachment\",\"examples/coffeeshop/test_coffeeshop.py::test_image_attachment\":\"examples/coffeeshop/test_coffeeshop.py::test_image_attachment\",\"examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\":\"examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\",\"examples/coffeeshop/test_coffeeshop.py::test_pricing\":\"examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\":\"examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\":\"examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\",\"examples/coffeeshop/test_coffeeshop.py::test_brew\":\"examples/coffeeshop/test_coffeeshop.py::test_brew\",\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\":\"examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\":\"examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\",\"examples/coffeeshop/test_coffeeshop.py::test_complex_order\":\"examples/coffeeshop/test_coffeeshop.py::test_complex_order\",\"examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\":\"examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\",\"examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\":\"examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\",\"examples/coffeeshop/test_coffeeshop.py::test_failing\":\"examples/coffeeshop/test_coffeeshop.py::test_failing\",\"examples/coffeeshop/test_coffeeshop.py::test_setup_error\":\"examples/coffeeshop/test_coffeeshop.py::test_setup_error\",\"examples/coffeeshop/test_coffeeshop.py::test_skipped\":\"examples/coffeeshop/test_coffeeshop.py::test_skipped\",\"examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\":\"examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\",\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\":\"examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\"},\"citations\":{\"templates\":{\"citation\":[\"\",\"glyph\",\" [\",\"title\",\"](https://nwilbert.github.io/pytest-given/dev/examples/coffeeshop.html#\",\"fragment\",\")\",\"summary\",\"\"],\"narrated\":[\"<details markdown=\\\"1\\\">\\n<summary>\",\"glyph\",\" <a href=\\\"https://nwilbert.github.io/pytest-given/dev/examples/coffeeshop.html#\",\"fragment\",\"\\\">\",\"html_title\",\"<\/a><\/summary>\\n\\n<\/details>\"],\"defining\":[\"<details markdown=\\\"1\\\">\\n<summary>\",\"glyph\",\" <a href=\\\"https://nwilbert.github.io/pytest-given/dev/examples/coffeeshop.html#\",\"fragment\",\"\\\">\",\"html_title\",\"<\/a>\",\"summary\",\"<\/summary>\\n\\n<\/details>\"]},\"scenario\":[[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_buy_coffee\",\"Buying a coffee takes one from the machine\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_text_attachment\",\"Plain text attachment\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_image_attachment\",\"Image attachment\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_generator_fixture\",\"Generator fixture with `yield` and *teardown*\",\"\",\"Generator fixture with <code>yield<\/code> and <em>teardown<\/em>\"],[\"\\ud83d\\udd35\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_pricing\",\"Parametrized test (renders as a parameter table)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_annotated_given_label\",\"Parametrize value surfaced as a given (Annotated)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_neutral_highlight\",\"T-string with a non-parametrize value (neutral highlight)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_brew\",\"Brew {cup_size} ml (templated scenario title)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_serve%5B200%5D\",\"Serve a 200 ml cup (one scenario per case) \\\\[200\\\\]\",\"\",\"Serve a 200 ml cup (one scenario per case) [200]\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_serve%5B400%5D\",\"Serve a 400 ml cup (one scenario per case) \\\\[400\\\\]\",\"\",\"Serve a 400 ml cup (one scenario per case) [400]\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_flavor_columns\",\"Brew a {flavor} coffee (per-case columns)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_buy_with_validation\",\"Helper functions can record their own steps\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_complex_order\",\"Top-level `given` block and deeply nested steps\",\"\",\"Top-level <code>given<\/code> block and deeply nested steps\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_sold_out_is_rejected\",\"An expected error, narrated as when + then (when_then)\"],[\"\\u2705\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_discounted_purchase\",\"Many tags (the report collapses them behind a +N pill)\"],[\"\\u274c\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_failing\",\"Failure rendering (intentionally failing)\"],[\"\\u26a0\\ufe0f\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_setup_error\",\"Error rendering (fixture setup raises)\"],[\"\\ud83d\\udfe0\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_skipped\",\"Skipped scenario rendering\"],[\"\\ud83d\\udd35\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_loyalty_card_free_coffee\",\"Loyalty card earns a free coffee (planned feature)\"],[\"\\ud83d\\udfe0\",\"scenario=examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped\",\"All cases skipped\"]],\"tag\":{\"checkout\":[\"\\u2705\",\"tag=checkout\",\"checkout\",\" (5 \\u2705)\"],\"discounts\":[\"\\u2705\",\"tag=discounts\",\"discounts\",\" (2 \\u2705)\"],\"inventory\":[\"\\u2705\",\"tag=inventory\",\"inventory\",\" (1 \\u2705)\"],\"loyalty\":[\"\\ud83d\\udd35\",\"tag=loyalty\",\"loyalty\",\" (2 \\u2705 \\u00b7 1 \\ud83d\\udd35)\"],\"pricing\":[\"\\ud83d\\udd35\",\"tag=pricing\",\"pricing\",\" (2 \\u2705 \\u00b7 1 \\ud83d\\udd35)\"],\"ticket\":[\"\\u2705\",\"tag=ticket\",\"ticket\",\" (3 \\u2705)\"],\"ticket/CS-42\":[\"\\u2705\",\"tag=ticket/CS-42\",\"ticket/CS-42\",\" (2 \\u2705)\"],\"ticket/CS-7\":[\"\\u2705\",\"tag=ticket/CS-7\",\"ticket/CS-7\",\" (1 \\u2705)\"],\"validation\":[\"\\u2705\",\"tag=validation\",\"validation\",\" (2 \\u2705)\"]},\"story\":{},\"term\":{}}}");
 
 function parseHash() {
   return new URLSearchParams(window.location.hash.slice(1));
@@ -3954,7 +3943,7 @@ function reportApp() {
   const data = window.__REPORT_DATA__;
   const SUITE_SEP = data.suite_sep;
   const storyIds = data.story_ids || [];
-  const glossaryTerms = (data.glossary && data.glossary.terms) || [];
+  const glossaryTerms = data.glossary.terms;
 
 
   const scenarioSentences = data.scenario_sentences || {};

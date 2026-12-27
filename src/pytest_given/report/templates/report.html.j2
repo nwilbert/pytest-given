@@ -302,14 +302,14 @@
                 </div>
                 {% endif %}
                 {% if entry.show_scenario_link %}
-                <div class="refs-line refs-scenarios">
+                <div class="refs-line">
                   <a class="use-chip" href="#" data-term-id="{{ term.id }}"
                      @click.prevent="filterScenariosByTerm($el.dataset.termId)">
                     Show {{ scn_ids | length | plural('scenario') }} using this term
                   </a>
                 </div>
                 {% elif entry.show_no_scenario_note %}
-                <div class="refs-line refs-scenarios refs-none">No scenario uses this term.</div>
+                <div class="refs-line refs-note">No scenario uses this term.</div>
                 {% endif %}
                 {% if entry.show_source %}
                 <div class="scenario-source">{{ source_link(term.source) }}</div>
