@@ -20,9 +20,8 @@ form `## [x.y.z] - YYYY-MM-DD`.
 ### Changed
 
 - `pytest-given delta` lists a glossary term as changed when only its avoided words differ.
-- A term's card on a delta report links the listed scenarios that use the term and counts the unchanged ones in one row, instead of a count per side.
-- The tags and listed scenarios on a delta report look as they do in the HTML report, led by a coloured glyph where they changed.
-- The HTML and delta reports draw tags and links with nearly square corners, and show a term's other forms, a sentence's name and `mapped by hand` as plain text instead of a chip.
+- A term's card on a delta report counts the unchanged scenarios that use the term beside its links to the listed ones, instead of all of them once per side.
+- The HTML and delta reports are visually tidied: tags and links have nearly square corners, most labels that can't be clicked are plain text instead of a chip, and a delta marks a changed tag or scenario link by a coloured glyph alone.
 
 ### Fixed
 
