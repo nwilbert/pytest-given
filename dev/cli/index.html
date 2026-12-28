@@ -1297,7 +1297,7 @@
 <tr>
 <td><code>JSON_FILE</code></td>
 <td><code>given-report/report.json</code></td>
-<td>The JSON report to render. The default is where a bare <code>--given-json</code> writes it.</td>
+<td>The JSON report to render.</td>
 </tr>
 <tr>
 <td><code>-o PATH</code></td>
@@ -1357,7 +1357,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>pytest-given<span class="w"> </span>citations<span class="w"> </span>check<span class="w"> </span>docs/specs/<span class="w"> </span>README.md
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>pytest-given<span class="w"> </span>citations<span class="w"> </span>update<span class="w"> </span>docs/specs/<span class="w"> </span>README.md
 </code></pre></div>
-<p>Neither command runs tests. Both read the JSON report of an earlier run, which must hold every scenario a document may cite (<code>pytest -m pytest_given --given-json</code>).</p>
+<p>Neither command runs tests. Both read the JSON report of an earlier run, which must hold every scenario a document may cite (<code>pytest -m pytest_given --given-report given-report/report.json</code>).</p>
 <table>
 <thead>
 <tr>
@@ -1375,7 +1375,7 @@
 <tr>
 <td><code>--report PATH</code></td>
 <td><code>given-report/report.json</code></td>
-<td>The JSON report. The default is where a bare <code>--given-json</code> writes it.</td>
+<td>The JSON report.</td>
 </tr>
 <tr>
 <td><code>--report-url URL</code></td>
@@ -1499,7 +1499,7 @@
 <tr>
 <td><code>JSON_FILE</code></td>
 <td><code>given-report/report.json</code></td>
-<td>The JSON report. The default is where a bare <code>--given-json</code> writes it.</td>
+<td>The JSON report.</td>
 </tr>
 </tbody>
 </table>

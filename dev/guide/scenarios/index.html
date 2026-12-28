@@ -1266,14 +1266,14 @@
 <h1 id="scenarios-steps">Scenarios &amp; steps<a class="headerlink" href="#scenarios-steps" title="Permanent link">&para;</a></h1>
 <p>A narrated test uses two things: the <code>@scenario</code> decorator, which puts the test in the report, and the steps <code>given</code>, <code>when</code> and <code>then</code>, which describe what it does.</p>
 <h2 id="scenario"><code>@scenario</code><a class="headerlink" href="#scenario" title="Permanent link">&para;</a></h2>
-<p><code>@scenario(title, tags=None, *, stories=None, pins=None, group_parametrized=True)</code></p>
+<p><code>@scenario(title, *, tags=None, stories=None, pins=None, group_parametrized=True)</code></p>
 <p>Only tests with <code>@scenario</code> appear in the report. The decorator returns your function unchanged, and marks it with the <a href="../../configuration/pytest-options/#selecting-scenarios"><code>pytest_given</code> marker</a>.</p>
 <ul>
-<li><code>title</code> is a plain string, a <code>Template</code> for a <a href="../parametrized/#scenario-titles">parametrized title</a>, or a t-string of glossary handles (see <a href="../step-text/">Step text</a>). It can use <a href="../step-text/#formatting">bold, italic and code</a>.</li>
+<li><code>title</code> is a plain string, or a t-string of glossary handles and <a href="../parametrized/#scenario-titles">parametrize arguments</a> (see <a href="../step-text/">Step text</a>). It can use <a href="../step-text/#formatting">bold, italic and code</a>.</li>
 <li><code>stories=</code> takes one story or a list of stories, and <code>pins=</code> one sentence handle or a list. Both link the scenario to domain stories; see <a href="../domain-storytelling/">Domain Storytelling</a>.</li>
 <li><code>group_parametrized=False</code> turns off grouping for a parametrized test; see <a href="../parametrized/#declining-the-merge">Parametrized scenarios</a>.</li>
 </ul>
-<p><code>tags=</code> takes any strings. Use <code>/</code> to nest tags in the report's Tags sidebar: <code>ticket/ABC-123</code> appears under a <code>ticket</code> heading, and selecting the heading shows all tags below it. Tags only affect the report; they are not pytest marks.</p>
+<p><code>tags=</code> takes one string or a list of them. Use <code>/</code> to nest tags in the report's Tags sidebar: <code>ticket/ABC-123</code> appears under a <code>ticket</code> heading, and selecting the heading shows all tags below it. Tags only affect the report; they are not pytest marks.</p>
 <h2 id="given-when-then"><code>given</code> / <code>when</code> / <code>then</code><a class="headerlink" href="#given-when-then" title="Permanent link">&para;</a></h2>
 <p><code>given(text, *, pins=None)</code>, <code>when(text, *, pins=None)</code>, <code>then(text, *, pins=None)</code></p>
 <p>You can use a step in four places:</p>
@@ -1293,6 +1293,7 @@
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">with</span> <span class="n">then</span><span class="p">(</span><span class="s1">'the cart has one item'</span><span class="p">):</span>
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">cart</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
 </code></pre></div>
+<p>A step written without its <code>with</code>, a bare <code>given('an empty cart')</code>, raises <code>PytestGivenError</code> when the test ends.</p>
 <h3 id="choosing-the-phase">Choosing the phase<a class="headerlink" href="#choosing-the-phase" title="Permanent link">&para;</a></h3>
 <p>Choose the phase by what the code does:</p>
 <ul>
@@ -1310,8 +1311,8 @@
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">machine</span><span class="p">():</span>
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="k">return</span> <span class="p">{</span><span class="s1">'coffees'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'price'</span><span class="p">:</span> <span class="mi">2</span><span class="p">}</span>
 </code></pre></div>
-<p>Generator fixtures work too, async ones included, but only the part before <code>yield</code> is narrated. The teardown after <code>yield</code> isn't recorded, and a step or <code>attach</code> there raises <code>PytestGivenError</code>.</p>
-<p>A fixture's label must be a plain string; <code>@given(Template(...))</code> on a fixture raises an error. If the label needs to change, move the step into a helper function.</p>
+<p>The two decorators work in either order. Generator fixtures work too, async ones included, but only the part before <code>yield</code> is narrated. The teardown after <code>yield</code> isn't recorded, and a step or <code>attach</code> there raises <code>PytestGivenError</code>.</p>
+<p>A fixture's label is a plain string or a t-string of glossary handles; a lambda raises an error. If the label needs to change, move the step into a helper function.</p>
 <h3 id="on-test-parameters">On test parameters<a class="headerlink" href="#on-test-parameters" title="Permanent link">&para;</a></h3>
 <p>With a <strong>given annotation</strong>, <code>Annotated[..., given(...)]</code>, you can add a <code>given</code> step to a test parameter: a fixture or a <code>@pytest.mark.parametrize</code> value. Use it to:</p>
 <ul>
@@ -1321,12 +1322,12 @@
 </ul>
 <p>Only <code>given</code> is allowed here:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Annotated</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pytest_given</span><span class="w"> </span><span class="kn">import</span> <span class="n">Template</span><span class="p">,</span> <span class="n">given</span><span class="p">,</span> <span class="n">scenario</span><span class="p">,</span> <span class="n">when_then</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pytest_given</span><span class="w"> </span><span class="kn">import</span> <span class="n">given</span><span class="p">,</span> <span class="n">scenario</span><span class="p">,</span> <span class="n">when_then</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nd">@scenario</span><span class="p">(</span><span class="s1">'Underpayment is rejected'</span><span class="p">)</span>
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span><span class="s1">'cents'</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">199</span><span class="p">])</span>
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_rejects_underpayment</span><span class="p">(</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">machine</span><span class="p">,</span> <span class="n">cents</span><span class="p">:</span> <span class="n">Annotated</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">given</span><span class="p">(</span><span class="n">Template</span><span class="p">(</span><span class="s1">'</span><span class="si">{cents}</span><span class="s1"> cents inserted'</span><span class="p">))]</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">machine</span><span class="p">,</span> <span class="n">cents</span><span class="p">:</span> <span class="n">Annotated</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">given</span><span class="p">(</span><span class="k">lambda</span> <span class="n">cents</span><span class="p">:</span> <span class="sa">t</span><span class="s1">'</span><span class="si">{</span><span class="n">cents</span><span class="si">}</span><span class="s1"> cents inserted'</span><span class="p">)]</span>
 <a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="p">):</span>
 <a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="k">with</span> <span class="p">(</span>
 <a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        <span class="n">when_then</span><span class="p">(</span><span class="s1">'a customer tries to buy a coffee'</span><span class="p">,</span>
@@ -1335,17 +1336,17 @@
 <a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="p">):</span>
 <a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>        <span class="n">buy_coffee</span><span class="p">(</span><span class="n">machine</span><span class="p">,</span> <span class="n">cents</span><span class="p">)</span>
 </code></pre></div>
-<p>The report shows a <code>Template</code> placeholder as <code>{cents}</code> in the grouped scenario, and the actual value in each row of the parameter table. <code>when</code> and <code>then</code> raise an error here, because the action and its check belong in the test body.</p>
+<p>The lambda's parameters name the test's own, parametrized or fixtures, and the t-string can hold expressions over them, except where their value <a href="../step-text/#lambdas">changes between cases</a>. The report shows <code>{cents}</code> in the grouped scenario, and the actual value in each row of the parameter table. <code>when</code> and <code>then</code> raise an error here, because the action and its check belong in the test body.</p>
 <p>The annotation takes <code>pins=</code> like any step. On a fixture with its own <code>@given(..., pins=...)</code>, the annotation's pins replace the fixture's pins; <code>pins=[]</code> removes them. Pins of steps inside the fixture body stay as they are.</p>
 <h3 id="on-helper-functions">On helper functions<a class="headerlink" href="#on-helper-functions" title="Permanent link">&para;</a></h3>
-<p><code>given</code>, <code>when</code> and <code>then</code> can all decorate a helper function. The helper then records a step each time it's called. To put argument values into the step text, use <code>pytest_given.Template</code> with the helper's parameter names:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pytest_given</span><span class="w"> </span><span class="kn">import</span> <span class="n">Template</span><span class="p">,</span> <span class="n">when</span>
+<p><code>given</code>, <code>when</code> and <code>then</code> can all decorate a helper function. The helper then records a step each time it's called. To put argument values into the step text, write it as a <a href="../step-text/#lambdas">lambda</a> with the helper's parameter names:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pytest_given</span><span class="w"> </span><span class="kn">import</span> <span class="n">when</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nd">@when</span><span class="p">(</span><span class="s1">'inserting money'</span><span class="p">)</span>
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">insert</span><span class="p">(</span><span class="n">amount</span><span class="p">):</span>
 <a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="o">...</span>
 <a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="nd">@when</span><span class="p">(</span><span class="n">Template</span><span class="p">(</span><span class="s1">'I insert $</span><span class="si">{amount}</span><span class="s1">'</span><span class="p">))</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="nd">@when</span><span class="p">(</span><span class="k">lambda</span> <span class="n">amount</span><span class="p">:</span> <span class="sa">t</span><span class="s1">'I insert $</span><span class="si">{</span><span class="n">amount</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 <a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="k">def</span><span class="w"> </span><span class="nf">insert</span><span class="p">(</span><span class="n">amount</span><span class="p">):</span>
 <a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    <span class="o">...</span>
 </code></pre></div>

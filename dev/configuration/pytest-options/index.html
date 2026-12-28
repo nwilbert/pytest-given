@@ -1079,17 +1079,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#flag-order" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Flag order
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#selecting-scenarios" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1264,7 +1253,11 @@
 
 
 <h1 id="pytest-options">pytest options<a class="headerlink" href="#pytest-options" title="Permanent link">&para;</a></h1>
-<p>A plain <code>pytest</code> run writes no report. Each <code>--given-*</code> output flag turns on one report format, and you can combine them. For example, pass both <code>--given-json</code> and <code>--given-html</code> to get both files from one run.</p>
+<p>A plain <code>pytest</code> run writes no report. <code>--given-report</code> writes one, and you can repeat it to write several formats from one run:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pytest<span class="w"> </span>--given-report<span class="w"> </span>report.json<span class="w"> </span>--given-report<span class="w"> </span>report.html
+</code></pre></div>
+<p>For a report outside the project, write <code>--given-report=PATH</code>. After a space, pytest takes a path that already exists for a test path when it works out its rootdir, which can change the node IDs in the report.</p>
+<p>Of two paths with the same format, the last one wins, so a path on the command line overrides one in <code>addopts</code>. The <a href="../../cli/">standalone CLI</a> renders HTML or Markdown from a JSON report later, without running the tests.</p>
 <p>The checks, however, always run. Every run builds the report, even if it doesn't write it. So a step that can't be reported correctly, like one that breaks the <a href="../../guide/parametrized/#rejected-authoring-forms">parametrize rules</a>, fails every run, not just the first run that writes a report.</p>
 <h2 id="flags">Flags<a class="headerlink" href="#flags" title="Permanent link">&para;</a></h2>
 <table>
@@ -1277,19 +1270,9 @@
 </thead>
 <tbody>
 <tr>
-<td><code>--given-json[=PATH]</code></td>
+<td><code>--given-report PATH</code></td>
 <td>off</td>
-<td>Write the JSON report data. Without a path: <code>given-report/report.json</code>. It follows a published <a href="../../json-schemas/">JSON schema</a>. The <a href="../../cli/">standalone CLI</a> renders HTML or Markdown from it later, without running the tests.</td>
-</tr>
-<tr>
-<td><code>--given-html[=PATH]</code></td>
-<td>off</td>
-<td>Write the HTML report. Without a path: <code>given-report/report.html</code>.</td>
-</tr>
-<tr>
-<td><code>--given-md[=PATH]</code></td>
-<td>off</td>
-<td>Write the <a href="../../markdown-report/">Markdown report</a>. <strong>Without a path, it prints to stdout</strong>, between <code>&lt;!-- pytest-given:md:start --&gt;</code> and <code>&lt;!-- pytest-given:md:end --&gt;</code> markers.</td>
+<td>Write a report in the format the path's suffix names: <code>.json</code> for the <a href="../../json-schemas/">JSON report</a>, <code>.html</code> for the <a href="../../html-report/">HTML report</a>, <code>.md</code> for the <a href="../../markdown-report/">Markdown report</a>. <strong><code>--given-report -</code> prints the Markdown report to stdout</strong>, between <code>&lt;!-- pytest-given:md:start --&gt;</code> and <code>&lt;!-- pytest-given:md:end --&gt;</code> markers. Repeat the flag to write several.</td>
 </tr>
 <tr>
 <td><code>--given-md-lines</code> / <code>--no-given-md-lines</code></td>
@@ -1392,26 +1375,19 @@
 </tbody>
 </table>
 <p>Each setting takes the values its flag does and has the same default. A flag overrides its setting for one run.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[tool.pytest]</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">given_title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Coffeeshop"</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">given_source_link</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"vscode"</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">given_lint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[tool.pytest]</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">given_title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Coffeeshop"</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">given_source_link</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"vscode"</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">given_lint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 </code></pre></div>
 <p>The other flags have no setting. To pass one on every run, add it to pytest's <code>addopts</code> setting, which adds its flags to every run's command line:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[tool.pytest]</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">addopts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"--given-html"</span><span class="p">]</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">[tool.pytest]</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">addopts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"--given-report=report.html"</span><span class="p">]</span>
 </code></pre></div>
-<h2 id="flag-order">Flag order<a class="headerlink" href="#flag-order" title="Permanent link">&para;</a></h2>
-<p>If an output flag has no <code>=PATH</code>, pytest reads the next word on the command line as its path, not as a test to run. To avoid this, either:</p>
-<ul>
-<li>put <code>--given-json</code>, <code>--given-html</code> or <code>--given-md</code> <strong>last</strong> on the command line, or</li>
-<li>use the <code>=PATH</code> form: <code>--given-html=out.html</code>, not <code>--given-html out.html</code>.</li>
-</ul>
-<p>If that path can't be a report file, like a <code>.py</code> test file, pytest-given stops before running the tests, so it never overwrites your test.</p>
 <h2 id="selecting-scenarios">Selecting scenarios<a class="headerlink" href="#selecting-scenarios" title="Permanent link">&para;</a></h2>
 <p>pytest-given marks every <code>@scenario</code> test, each case of a parametrized one included, with the <code>pytest_given</code> marker. You don't apply it yourself: a hand-written <code>@pytest.mark.pytest_given</code> on a plain test makes it selectable, but records nothing. The marker is registered, so <code>--strict-markers</code> accepts it. Select with pytest's own <code>-m</code>:</p>
 <ul>
-<li><strong>A report without running the plain tests.</strong> The report holds only scenarios, so <code>pytest -m pytest_given --given-html</code> writes the same report as a full run, faster.</li>
+<li><strong>A report without running the plain tests.</strong> The report holds only scenarios, so <code>pytest -m pytest_given --given-report report.html</code> writes the same report as a full run, faster.</li>
 <li><strong>Code coverage of the scenarios.</strong> <code>pytest -m pytest_given --cov=mypkg</code> (with pytest-cov), or <code>coverage run -m pytest -m pytest_given</code>. It counts the lines the scenarios <em>run</em>, not the lines a step <em>describes</em>, so it is an upper bound on what the report documents. Compare it with a full run's coverage: lines the suite covers but the scenarios don't are behavior only plain tests reach, and the report doesn't show.</li>
 <li><strong>The plain tests alone</strong>, with <code>pytest -m "not pytest_given"</code>.</li>
 </ul>
@@ -1419,7 +1395,7 @@
 <p>Mind <code>-k</code>: <code>-k given</code> and <code>-k scenario</code> select every scenario too, because a scenario's keywords include those words.</p>
 <h2 id="pytest-xdist">pytest-xdist<a class="headerlink" href="#pytest-xdist" title="Permanent link">&para;</a></h2>
 <p><strong>pytest-given writes reports and runs the narration lint under <code>pytest-xdist</code> with <code>--dist loadfile</code>.</strong> Grouping a parametrized scenario needs all its cases on one worker, and <code>loadfile</code> sends each file to one worker.</p>
-<p>When a <code>-n</code> run asks for a report (<code>--given-json</code>, <code>--given-html</code>, <code>--given-md</code>) or the narration lint:</p>
+<p>When a <code>-n</code> run asks for a report (<code>--given-report</code>) or the narration lint:</p>
 <ul>
 <li>a bare <code>-n</code> becomes <code>--dist loadfile</code>.</li>
 <li>any other <code>--dist</code> or <code>-d</code>, including one in <code>addopts</code>, stops the run with a usage error.</li>

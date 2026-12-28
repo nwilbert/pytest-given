@@ -1233,11 +1233,11 @@
 <h1 id="source-links-tracebacks">Source links &amp; tracebacks<a class="headerlink" href="#source-links-tracebacks" title="Permanent link">&para;</a></h1>
 <h2 id="source-links">Source links<a class="headerlink" href="#source-links" title="Permanent link">&para;</a></h2>
 <p>Source links add a clickable file:line link to each scenario card, story panel, and expanded glossary term, so you can jump straight to the code.</p>
-<p>Source links only exist in the HTML report. A run that writes no HTML ignores the setting completely and doesn't even check it, so a typo in the preset only shows up when you run with <code>--given-html</code>.</p>
+<p>Source links only exist in the HTML report. A run that writes no HTML ignores the setting completely and doesn't even check it, so a typo in the preset only shows up when you run with an HTML <code>--given-report</code>.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[tool.pytest]</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">given_source_link</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"vscode"</span>
 </code></pre></div>
-<p>Or pass it on the CLI: <code>pytest --given-html --given-source-link=vscode</code>.</p>
+<p>Or pass it on the CLI: <code>pytest --given-report report.html --given-source-link=vscode</code>.</p>
 <table>
 <thead>
 <tr>

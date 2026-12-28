@@ -1266,8 +1266,8 @@
 <h1 id="markdown-report">Markdown report<a class="headerlink" href="#markdown-report" title="Permanent link">&para;</a></h1>
 <p>The Markdown report is a run's scenarios as plain Markdown: one section per scenario, with its steps, attachments, parameter table and error. It reads well in a terminal, shows up as a readable diff in a pull request, and costs an AI agent a fraction of the tokens of the test code it narrates. The <a href="#example">full example</a> at the end of this page shows one.</p>
 <h2 id="writing-it">Writing it<a class="headerlink" href="#writing-it" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pytest<span class="w"> </span>--given-md<span class="w">              </span><span class="c1"># print it to stdout</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>pytest<span class="w"> </span>--given-md<span class="o">=</span>report.md<span class="w">    </span><span class="c1"># write it to a file</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pytest<span class="w"> </span>--given-report<span class="w"> </span>-<span class="w">            </span><span class="c1"># print it to stdout</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>pytest<span class="w"> </span>--given-report<span class="w"> </span>report.md<span class="w">    </span><span class="c1"># write it to a file</span>
 </code></pre></div>
 <p>Printed to stdout, the report sits between <code>&lt;!-- pytest-given:md:start --&gt;</code> and <code>&lt;!-- pytest-given:md:end --&gt;</code> markers, which separate it from pytest's own output. The report covers whatever the run selected, so pytest's <code>-k</code>, <code>--lf</code> and node IDs narrow it as usual. It lists the scenarios by file, then by where each test is defined in its file, whatever order the tests ran in.</p>
 <p>To render it from a saved JSON report instead, without running the tests, use the <a href="../cli/">standalone CLI</a>: <code>pytest-given report report.json --format md</code>.</p>
@@ -1509,7 +1509,7 @@
 <a id="__codelineno-1-217" name="__codelineno-1-217" href="#__codelineno-1-217"></a><span class="k">-</span><span class="w"> </span><span class="gs">**then**</span> the machine has 20 coffees
 <a id="__codelineno-1-218" name="__codelineno-1-218" href="#__codelineno-1-218"></a>
 <a id="__codelineno-1-219" name="__codelineno-1-219" href="#__codelineno-1-219"></a><span class="k">&gt; </span><span class="ge">assert 10 == 20</span>
-<a id="__codelineno-1-220" name="__codelineno-1-220" href="#__codelineno-1-220"></a><span class="k">&gt; </span><span class="ge">test_coffeeshop.py:290 in test_failing</span>
+<a id="__codelineno-1-220" name="__codelineno-1-220" href="#__codelineno-1-220"></a><span class="k">&gt; </span><span class="ge">test_coffeeshop.py:292 in test_failing</span>
 <a id="__codelineno-1-221" name="__codelineno-1-221" href="#__codelineno-1-221"></a>
 <a id="__codelineno-1-222" name="__codelineno-1-222" href="#__codelineno-1-222"></a><span class="gu">## ⚠ Error rendering (fixture setup raises) · error</span>
 <a id="__codelineno-1-223" name="__codelineno-1-223" href="#__codelineno-1-223"></a><span class="sb">`examples/coffeeshop/test_coffeeshop.py::test_setup_error`</span>
@@ -1518,7 +1518,7 @@
 <a id="__codelineno-1-226" name="__codelineno-1-226" href="#__codelineno-1-226"></a><span class="k">-</span><span class="w"> </span><span class="gs">**given**</span> a grinder connected to the machine
 <a id="__codelineno-1-227" name="__codelineno-1-227" href="#__codelineno-1-227"></a>
 <a id="__codelineno-1-228" name="__codelineno-1-228" href="#__codelineno-1-228"></a><span class="k">&gt; </span><span class="ge">the grinder does not respond</span>
-<a id="__codelineno-1-229" name="__codelineno-1-229" href="#__codelineno-1-229"></a><span class="k">&gt; </span><span class="ge">test_coffeeshop.py:296 in grinder</span>
+<a id="__codelineno-1-229" name="__codelineno-1-229" href="#__codelineno-1-229"></a><span class="k">&gt; </span><span class="ge">test_coffeeshop.py:298 in grinder</span>
 <a id="__codelineno-1-230" name="__codelineno-1-230" href="#__codelineno-1-230"></a>
 <a id="__codelineno-1-231" name="__codelineno-1-231" href="#__codelineno-1-231"></a><span class="gu">## ○ Skipped scenario rendering · skipped</span>
 <a id="__codelineno-1-232" name="__codelineno-1-232" href="#__codelineno-1-232"></a><span class="sb">`examples/coffeeshop/test_coffeeshop.py::test_skipped`</span> — reason: demonstrates skipped status
@@ -1532,7 +1532,7 @@
 <a id="__codelineno-1-240" name="__codelineno-1-240" href="#__codelineno-1-240"></a><span class="k">-</span><span class="w"> </span><span class="gs">**when**</span> I buy a coffee with the card
 <a id="__codelineno-1-241" name="__codelineno-1-241" href="#__codelineno-1-241"></a>
 <a id="__codelineno-1-242" name="__codelineno-1-242" href="#__codelineno-1-242"></a><span class="k">&gt; </span><span class="ge">the machine does not read loyalty cards yet</span>
-<a id="__codelineno-1-243" name="__codelineno-1-243" href="#__codelineno-1-243"></a><span class="k">&gt; </span><span class="ge">test_coffeeshop.py:315 in pay_with_loyalty_card</span>
+<a id="__codelineno-1-243" name="__codelineno-1-243" href="#__codelineno-1-243"></a><span class="k">&gt; </span><span class="ge">test_coffeeshop.py:317 in pay_with_loyalty_card</span>
 <a id="__codelineno-1-244" name="__codelineno-1-244" href="#__codelineno-1-244"></a>
 <a id="__codelineno-1-245" name="__codelineno-1-245" href="#__codelineno-1-245"></a><span class="gu">## ○ All cases skipped · skipped</span>
 <a id="__codelineno-1-246" name="__codelineno-1-246" href="#__codelineno-1-246"></a><span class="sb">`examples/coffeeshop/test_coffeeshop.py::test_parametrized_all_skipped`</span> — reason: awaiting fixture

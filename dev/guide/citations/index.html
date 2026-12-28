@@ -1358,7 +1358,7 @@
 </li>
 <li>
 <p><strong>Run</strong> the scenarios, writing both reports under <code>given-report/</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>pytest<span class="w"> </span>--given-json<span class="w"> </span>--given-html
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>pytest<span class="w"> </span>--given-report<span class="w"> </span>given-report/report.json<span class="w"> </span>--given-report<span class="w"> </span>given-report/report.html
 </code></pre></div>
 </li>
 <li>
@@ -1374,7 +1374,7 @@
 <p><strong>Update</strong> your documents after the report changes. Pass the Markdown files that cite the report, or directories to search for them — here everything under <code>docs/</code> and the project's <code>README.md</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>pytest-given<span class="w"> </span>citations<span class="w"> </span>update<span class="w"> </span>docs/<span class="w"> </span>README.md
 </code></pre></div>
-<p>It reads the JSON report at <code>given-report/report.json</code>, where a bare <code>--given-json</code> writes it. Pass <code>--report PATH</code> for one written elsewhere.</p>
+<p>It reads the JSON report at <code>given-report/report.json</code>. Pass <code>--report PATH</code> for one written elsewhere.</p>
 </li>
 <li>
 <p><strong>Check</strong> in CI that the documents match the report:</p>
@@ -1550,7 +1550,7 @@
 <p>The bundled <a href="../../ai-agents/#agent-skills"><code>pytest-given-citing</code> skill</a> walks an agent through these.</p>
 <h2 id="checking-in-ci">Checking in CI<a class="headerlink" href="#checking-in-ci" title="Permanent link">&para;</a></h2>
 <p><code>pytest-given citations check</code> writes nothing and exits 1 on any citation finding, including what <code>pytest-given citations update</code> would rewrite. A CI job runs:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>pytest<span class="w"> </span>--given-json<span class="w"> </span>--given-html
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>pytest<span class="w"> </span>--given-report<span class="w"> </span>given-report/report.json<span class="w"> </span>--given-report<span class="w"> </span>given-report/report.html
 <a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>pytest-given<span class="w"> </span>citations<span class="w"> </span>check<span class="w"> </span>docs/<span class="w"> </span>README.md
 <a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="c1"># then publish given-report/report.html, with its images, at given_report_url</span>
 </code></pre></div>
