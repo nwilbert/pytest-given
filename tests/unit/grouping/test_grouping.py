@@ -1376,7 +1376,7 @@ def _price_title(spec: str) -> Narration:
     tags=['parametrization'],
 )
 def test_a_scenario_title_format_spec_reaches_its_cell() -> None:
-    with given('a scenario title formatting its parameter'):
+    with given(t'a {pg["scenario title"]} formatting its parameter'):
         scenarios, info = _titled_group(_price_title('.2f'), [], [])
     with when(t'the {pg["case"].s} are {pg["Group"]("grouped")}'):
         grouped = group_parametrized(scenarios, info)
@@ -3112,7 +3112,9 @@ def test_a_title_slot_over_a_term_instance_points_at_its_cell() -> None:
     `format(value, '')` — the whole `Glossary` dataclass repr — it never
     matches, and that repr lands in a `derived` column the report then shows.
     """
-    with given('a title over a parameter bound to a glossary term instance'):
+    with given(
+        t'a {pg["scenario title"]} over a parameter bound to a glossary term instance'
+    ):
         scenarios, info = _who_titled()
     with when(t'the {pg["case"].s} are {pg["Group"]("grouped")}'):
         grouped = group_parametrized(scenarios, info)[0]

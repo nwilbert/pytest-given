@@ -40,7 +40,7 @@ def _deferred(function: Callable[..., templatelib.Template]) -> DeferredText:
 
 
 @scenario(
-    t'A title can hold a parametrize argument and a {pg["term ref"]}',
+    t'A {pg["scenario title"]} can hold a parametrize argument and a {pg["term ref"]}',
     tags=['parametrization', 'spec/lambda-text'],
 )
 def test_a_title_holds_a_parametrize_argument_and_a_term_ref(
@@ -63,7 +63,8 @@ def test_a_title_holds_a_parametrize_argument_and_a_term_ref(
 
 
 @scenario(
-    'A title takes a parametrize argument on its own, not in an expression',
+    t'A {pg["scenario title"]} takes a parametrize argument on its own, not in an '
+    t'expression',
     tags=['parametrization', 'spec/lambda-text', 'validation'],
 )
 @pytest.mark.parametrize(
@@ -92,7 +93,7 @@ def test_a_title_holds_a_parametrize_argument_and_a_term_ref(
     ],
 )
 def test_a_title_takes_bare_parametrize_arguments_only(written: str) -> None:
-    with given(t'the title "up to {written}", as a t-string'):
+    with given(t'the {pg["scenario title"]} "up to {written}", as a t-string'):
         names = {'case': case, 'scenario': scenario, 'LIMIT': 3}
         titled = f"scenario(t'up to {written}')"
     with (
@@ -208,12 +209,15 @@ def test_a_decorator_without_its_call_is_refused_and_calls_nothing() -> None:
 
 
 @scenario(
-    t'Identical {pg["boolean phrase"].s} in a title are refused, since it would read '
-    t'the same in every row',
+    t'Identical {pg["boolean phrase"].s} in a {pg["scenario title"]} are refused, '
+    t'since it would read the same in every row',
     tags=['spec/boolean-phrases', 'validation'],
 )
 def test_a_title_refuses_identical_phrases_with_no_value_bound() -> None:
-    with given('a title with the same phrase on both sides of its format spec'):
+    with given(
+        t'a {pg["scenario title"]} with the same phrase on both sides of its format '
+        t'spec'
+    ):
         title = t'it {case.flag:a|a}'
     with (
         when_then(
@@ -464,7 +468,7 @@ def test_tstring_with_file_term_instance_emits_term_ref_with_override_display(
 def test_a_span_holding_a_value_is_refused(glossary: Glossary) -> None:
     with given(
         t'a code span around a t-string value, bold around a {pg["term ref"]} '
-        t'and italics around a parametrize argument in a title'
+        t'and italics around a parametrize argument in a {pg["scenario title"]}'
     ):
         command = 'check'
         guest = glossary.actor('Guest')

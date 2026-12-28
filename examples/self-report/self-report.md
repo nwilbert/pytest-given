@@ -137,7 +137,7 @@
 ## ✓ Without `--report`, `citations` reads the JSON «report» at `given-report/report.json`
 `tests/integration/test_cli_citations.py::test_citations_without_report_reads_the_default_json_report`
 
-- **given** a JSON «report» at that path
+- **given** a JSON «report» at `given-report/report.json`
 - **given** a document with a stale «citation»
     - 📎 document:
         ```
@@ -939,6 +939,49 @@
 - **then** the «scenario» has a when «step» for each call
 - **then** each step reads the sum of the coins of its call, recorded as a value
 
+## ✓ A lambda parameter that is not one of its helper or test is refused · 2 cases
+`tests/integration/test_plugin.py::test_a_lambda_parameter_naming_nothing_is_refused` · spec/lambda-text, validation
+
+- **given** a lambda in {place}, whose parameter misspells `guest` as `gest`
+    - 📎 suite — *see parameter table*
+- **when** the suite runs with a JSON `--given-report`
+- **then** the error names `gest`, and `guest` as the parameter {function} does have
+- **then** no test passes
+- **then** no «report» is written
+
+| place | suite | function |
+|---|---|---|
+| a helper's decorator | suite | book |
+| a given annotation | suite | test_book |
+
+- **a helper's decorator, book** — suite:
+    ```
+    from pytest_given import scenario, then, when
+
+    @when(lambda gest: t'{gest} books a room')
+    def book(guest):
+        return guest
+
+    @scenario('Booking a room')
+    def test_book():
+        booked = book('Ada')
+        with then('it is booked'):
+            assert booked
+    ```
+
+- **a given annotation, test_book** — suite:
+    ```
+    from typing import Annotated
+    import pytest
+    from pytest_given import given, scenario, then
+
+    @scenario('Booking a room')
+    @pytest.mark.parametrize('guest', ['Ada'])
+    def test_book(guest: Annotated[str, given(lambda gest: t'a guest {gest}')]):
+        with then('it is booked'):
+            assert guest
+    ```
+
 ## ✓ The «report» stores a definition as written, each «definition ref» a «term ref» part
 `tests/integration/test_plugin.py::test_the_report_stores_a_definition_as_written_with_its_refs_as_parts` · spec/definition-refs
 
@@ -1735,7 +1778,7 @@
 - **then** the failure names the spec and the type of the value
 - **then** no «report» is written
 
-## ✓ A «boolean phrase» in a title, over a value that is not a Boolean, fails the run
+## ✓ A «boolean phrase» in a «scenario title», over a value that is not a Boolean, fails the run
 `tests/integration/test_plugin.py::test_a_title_phrase_spec_on_a_non_boolean_value_fails_the_run` · spec/boolean-phrases, validation
 
 - **given** a «scenario title» with phrases, over a passing `None`
@@ -3117,6 +3160,27 @@
 | cancel |
 | \[1, 2\] |
 
+## ✓ A «scenario» takes one «tag» as a string, or a list of them
+`tests/unit/capture/test_step_descriptor.py::test_scenario_takes_one_tag_or_a_list_of_them`
+
+- **given** the «tags» `pricing` and `ticket/HB-17`
+- **when** one «scenario» is declared with `pricing` as a string, another with both in a list
+- **then** the first has the one «tag», not one per letter
+- **then** the second has both, in order
+
+## ✓ «Tags» that are neither a string nor a sequence of strings are refused where they are written · 3 cases
+`tests/unit/capture/test_step_descriptor.py::test_scenario_refuses_tags_that_are_no_strings` · validation
+
+- **given** the argument tags={written}
+- **when** a «scenario» is declared with it
+- **then** a PytestGivenError says what `tags=` takes
+
+| written |
+|---|
+| 3 |
+| \['pricing', 3\] |
+| {'pricing'} |
+
 ## ✓ An «actor» handle in a «clause» becomes a «term ref»
 `tests/unit/capture/test_story.py::test_clause_dispatches_actor_to_clause_term_ref`
 
@@ -3357,7 +3421,7 @@
 - **when** an int is passed where an «activity» handle belongs
 - **then** a PytestGivenError names the offending type and the clause
 
-## ✓ A title can hold a parametrize argument and a «term ref»
+## ✓ A «scenario title» can hold a parametrize argument and a «term ref»
 `tests/unit/capture/test_template.py::test_a_title_holds_a_parametrize_argument_and_a_term_ref` · parametrization, spec/lambda-text
 
 - **given** the «term» Guest of a «glossary»
@@ -3365,10 +3429,10 @@
 - **then** the title starts with the «term ref»
 - **then** it keeps a slot for `nights`, to be filled from the parametrize column
 
-## ✓ A title takes a parametrize argument on its own, not in an expression · 9 cases
+## ✓ A «scenario title» takes a parametrize argument on its own, not in an expression · 9 cases
 `tests/unit/capture/test_template.py::test_a_title_takes_bare_parametrize_arguments_only` · parametrization, spec/lambda-text, validation
 
-- **given** the title "up to {written}", as a t-string
+- **given** the «scenario title» "up to {written}", as a t-string
 - **when** a «scenario» is titled with it
 - **then** a PytestGivenError says to parametrize the value as its own argument
 
@@ -3394,10 +3458,10 @@
 - **then** `@given` says to call a function that writes the text in a lambda
 - **then** the function was not called
 
-## ✓ Identical «boolean phrases» in a title are refused, since it would read the same in every row
+## ✓ Identical «boolean phrases» in a «scenario title» are refused, since it would read the same in every row
 `tests/unit/capture/test_template.py::test_a_title_refuses_identical_phrases_with_no_value_bound` · spec/boolean-phrases, validation
 
-- **given** a title with the same phrase on both sides of its format spec
+- **given** a «scenario title» with the same phrase on both sides of its format spec
 - **when** a «scenario» is titled with it
 - **then** a `PytestGivenError` quotes the spec
 
@@ -3449,7 +3513,7 @@
 ## ✓ A span holding a value, a placeholder or a «term ref» is refused
 `tests/unit/capture/test_template.py::test_a_span_holding_a_value_is_refused` · validation
 
-- **given** a code span around a t-string value, bold around a «term ref» and italics around a parametrize argument in a title
+- **given** a code span around a t-string value, bold around a «term ref» and italics around a parametrize argument in a «scenario title»
 - **when** the narration of each is built
 - **then** each is refused, naming the part its span holds
 - **then** each says the span would not render
@@ -4454,7 +4518,7 @@
 ## ✓ A «parameter table» cell reads the way the «scenario title» formats it
 `tests/unit/grouping/test_grouping.py::test_a_scenario_title_format_spec_reaches_its_cell` · parametrization
 
-- **given** a scenario title formatting its parameter
+- **given** a «scenario title» formatting its parameter
 - **when** the «cases» are «grouped»
 - **then** the cells carry the formatting the title declared
 
@@ -4569,7 +4633,7 @@
 ## ✓ A «scenario title» over a glossary term parameter points at its «parameter table» column
 `tests/unit/grouping/test_grouping.py::test_a_title_slot_over_a_term_instance_points_at_its_cell` · parametrization
 
-- **given** a title over a parameter bound to a glossary term instance
+- **given** a «scenario title» over a parameter bound to a glossary term instance
 - **when** the «cases» are «grouped»
 - **then** the «parameter table» holds the term displays alone
 - **then** the title points at that column

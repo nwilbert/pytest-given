@@ -1,3 +1,4 @@
+import ast
 import asyncio
 import inspect
 import re
@@ -964,17 +965,26 @@ def test_scenario_matches_only_its_stories_and_keeps_its_pins_apart():
     assert scenario('y', stories=matched, pins=matched[1]).story_ids == (matched.id,)
 
 
+@scenario(t'A {pg["scenario"]} takes one {pg["tag"]} as a string, or a list of them')
+def test_scenario_takes_one_tag_or_a_list_of_them():
+    with given(t'the {pg["tag"].s} `pricing` and `ticket/HB-17`'):
+        pricing, ticket = 'pricing', 'ticket/HB-17'
+    with when(
+        t'one {pg["scenario"]} is declared with `pricing` as a string, another with '
+        t'both in a list'
+    ):
+        single = scenario('x', tags=pricing)
+        several = scenario('x', tags=[pricing, ticket])
+    with then(t'the first has the one {pg["tag"]}, not one per letter'):
+        assert single.tags == ['pricing']
+    with then('the second has both, in order'):
+        assert several.tags == ['pricing', 'ticket/HB-17']
+
+
 @pytest.mark.parametrize(
-    ('tags', 'expected'),
-    [
-        (None, []),
-        ([], []),
-        ('pricing', ['pricing']),
-        (['pricing', 'ticket/HB-17'], ['pricing', 'ticket/HB-17']),
-        (('pricing',), ['pricing']),
-    ],
+    ('tags', 'expected'), [(None, []), ([], []), (('pricing',), ['pricing'])]
 )
-def test_scenario_takes_one_tag_or_a_sequence_of_them(tags, expected):
+def test_scenario_takes_no_tags_or_a_tuple_of_them(tags, expected):
     assert scenario('x', tags=tags).tags == expected
 
 
@@ -983,11 +993,27 @@ def test_scenario_takes_its_tags_by_keyword_only():
         scenario('x', ['pricing'])  # type: ignore[misc]
 
 
-@pytest.mark.parametrize('tags', [3, ['pricing', 3], {'pricing'}])
-def test_scenario_refuses_tags_that_are_no_strings(tags):
+@scenario(
+    t'{pg["Tag"].s} that are neither a string nor a sequence of strings are refused '
+    t'where they are written',
+    tags=['validation'],
+)
+@pytest.mark.parametrize('written', ['3', "['pricing', 3]", "{'pricing'}"])
+def test_scenario_refuses_tags_that_are_no_strings(written):
     """Caught here, where the traceback shows the scenario; the schema would
     refuse the finished report without naming it."""
-    with pytest.raises(PytestGivenError, match=r'@scenario\(tags=\.\.\.\)'):
+    with given(t'the argument tags={written}'):
+        tags = ast.literal_eval(written)
+    with (
+        when_then(
+            t'a {pg["scenario"]} is declared with it',
+            'a PytestGivenError says what `tags=` takes',
+        ),
+        pytest.raises(
+            PytestGivenError,
+            match=r'@scenario\(tags=\.\.\.\) takes a string or a sequence of them',
+        ),
+    ):
         scenario('x', tags=tags)
 
 

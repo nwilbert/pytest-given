@@ -2819,20 +2819,64 @@ def test_a_helper_decorated_with_a_lambda_words_each_call(pytester, tmp_path):
         ]
 
 
-def test_helper_lambda_parameter_not_in_signature_raises(pytester, tmp_path):
-    """A lambda parameter absent from the helper signature → collection error."""
-    pytester.makepyfile(
-        """
-        from pytest_given import when
+_MISNAMED_LAMBDAS = {
+    "a helper's decorator": """
+        from pytest_given import scenario, then, when
 
-        @when(lambda amount: t'I insert ${amount}')
-        def insert(other):
-            return other
-        """
-    )
-    result = pytester.runpytest('-v')
-    assert result.ret != 0
-    result.stdout.fnmatch_lines(["*takes 'amount'*not a named parameter of insert*"])
+        @when(lambda gest: t'{gest} books a room')
+        def book(guest):
+            return guest
+
+        @scenario('Booking a room')
+        def test_book():
+            booked = book('Ada')
+            with then('it is booked'):
+                assert booked
+        """,
+    'a given annotation': """
+        from typing import Annotated
+        import pytest
+        from pytest_given import given, scenario, then
+
+        @scenario('Booking a room')
+        @pytest.mark.parametrize('guest', ['Ada'])
+        def test_book(guest: Annotated[str, given(lambda gest: t'a guest {gest}')]):
+            with then('it is booked'):
+                assert guest
+        """,
+}
+
+
+@scenario(
+    'A lambda parameter that is not one of its helper or test is refused',
+    tags=['spec/lambda-text', 'validation'],
+)
+@pytest.mark.parametrize(
+    ('place', 'function'),
+    [("a helper's decorator", 'book'), ('a given annotation', 'test_book')],
+)
+def test_a_lambda_parameter_naming_nothing_is_refused(
+    pytester, tmp_path, place, function
+):
+    with given(t'a lambda in {place}, whose parameter misspells `guest` as `gest`'):
+        suite = textwrap.dedent(_MISNAMED_LAMBDAS[place]).strip()
+        pytester.makepyfile(suite)
+        attach('suite', suite)
+        json_path = tmp_path / 'report.json'
+    with when('the suite runs with a JSON `--given-report`'):
+        result = pytester.runpytest(f'--given-report={json_path}')
+    with then(
+        t'the error names `gest`, and `guest` as the parameter {function} does have'
+    ):
+        assert (
+            f"takes 'gest', which is not a named parameter of {function}. "
+            f"Available parameters: ['guest']"
+        ) in result.stdout.str()
+    with then('no test passes'):
+        assert 'passed' not in result.outlines[-1]
+        assert result.ret not in (pytest.ExitCode.OK, pytest.ExitCode.INTERNAL_ERROR)
+    with then(t'no {pg["report"]} is written'):
+        assert not json_path.exists()
 
 
 def test_lambda_on_fixture_raises(pytester, tmp_path):
@@ -4414,14 +4458,6 @@ def test_a_lambda_given_annotation_works_without_parametrize(pytester):
     assert _first_step_text(data['scenarios'][0]) == 'room 101'
 
 
-def test_a_lambda_given_annotation_naming_no_argument_is_refused(pytester):
-    result = _run_annotated(pytester, "lambda rom: t'room {rom}'")
-    result.assert_outcomes(errors=2)
-    result.stdout.fnmatch_lines(
-        ["*parameter 'room' takes 'rom'*of test_it*[[]'nights', 'room']*"]
-    )
-
-
 def test_a_lambda_given_annotation_that_raises_is_an_error(pytester):
     result = _run_annotated(pytester, "lambda room: t'room {room.number}'")
     assert result.ret == pytest.ExitCode.TESTS_FAILED
@@ -5703,8 +5739,8 @@ def test_a_non_boolean_row_that_skips_before_narrating_leaves_the_report_written
 
 
 @scenario(
-    t'A {pg["boolean phrase"]} in a title, over a value that is not a Boolean, '
-    t'fails the run',
+    t'A {pg["boolean phrase"]} in a {pg["scenario title"]}, over a value that is '
+    t'not a Boolean, fails the run',
     tags=['spec/boolean-phrases', 'validation'],
 )
 def test_a_title_phrase_spec_on_a_non_boolean_value_fails_the_run(pytester, tmp_path):
