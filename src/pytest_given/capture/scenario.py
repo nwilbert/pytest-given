@@ -102,12 +102,17 @@ def _story_ids(stories: Story | Sequence[Story] | None) -> tuple[StoryId, ...]:
     )
 
 
-def annotated_given_descriptors(func: object) -> dict[str, StepDescriptor]:
+def annotated_given_descriptors(
+    func: object, *, leave_out_unreadable: bool = False
+) -> dict[str, StepDescriptor]:
     """Map each parameter carrying ``Annotated[..., given(...)]`` to its
     descriptor.
 
     A type that cannot be resolved, such as one imported under
     `TYPE_CHECKING`, is no error and leaves the other annotations readable.
+
+    A step that cannot be evaluated raises, unless *leave_out_unreadable*: a
+    test may be skipped for want of the very name an annotation needs.
     """
     target = inspect.unwrap(cast('types.FunctionType', func))
     try:
@@ -119,14 +124,15 @@ def annotated_given_descriptors(func: object) -> dict[str, StepDescriptor]:
         if name in ('self', 'cls', 'return'):
             continue
         if isinstance(hint, ForwardRef):
-            _refuse_unevaluated_step(name, hint, target)
+            if not leave_out_unreadable:
+                _refuse_unevaluated_step(name, hint, target)
             continue
         metadata = getattr(hint, '__metadata__', None)
         if metadata is None:
             continue
         for item in metadata:
             # As `given` itself is when only a type checker imports it.
-            if isinstance(item, ForwardRef):
+            if isinstance(item, ForwardRef) and not leave_out_unreadable:
                 _refuse_unevaluated_step(name, item, target)
         descriptors = [m for m in metadata if isinstance(m, StepDescriptor)]
         if not descriptors:
@@ -147,6 +153,8 @@ def annotated_given_descriptors(func: object) -> dict[str, StepDescriptor]:
             raise _tstring_annotation_error(name)
         if desc.deferred is not None:
             if not desc.deferred.knows_its_module:
+                if leave_out_unreadable:
+                    continue
                 _refuse_broken_annotation(name, target)
             check_deferred_names(
                 desc.deferred,

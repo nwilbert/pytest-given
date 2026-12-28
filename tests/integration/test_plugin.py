@@ -4629,6 +4629,70 @@ def test_a_lambda_given_annotation_works_without_parametrize(pytester, tmp_path)
     assert _first_step_text(s) == 'room 101'
 
 
+@pytest.mark.parametrize(
+    'fixture', ['@pytest.fixture', '@pytest.fixture(autouse=True)']
+)
+def test_a_given_annotation_shows_the_default_a_fixture_does_not_replace(
+    pytester, tmp_path, fixture
+):
+    """pytest passes no fixture to a parameter with a default."""
+    result, s = _run_one_scenario(
+        pytester,
+        tmp_path,
+        f"""
+        from typing import Annotated
+
+        {fixture}
+        def size():
+            return 7
+
+        @scenario('Brewing')
+        @pytest.mark.usefixtures('size')
+        def test_it(size: Annotated[int, given(lambda size: t'{{size}} ml')] = 5):
+            with then('it is the default'):
+                assert size == 5
+        """,
+    )
+    result.assert_outcomes(passed=1)
+    assert _first_step_text(s) == '5 ml'
+
+
+@pytest.mark.parametrize(
+    'parameters',
+    [
+        "tmp_path: Annotated[numpy.ndarray, given('an array')]",
+        (
+            "tmp_path: Annotated[object, given(lambda tmp_path: t'in {tmp_path}')], "
+            'capsys: numpy.ndarray'
+        ),
+    ],
+    ids=['in-the-annotation', 'beside-a-lambda'],
+)
+def test_a_skipped_test_may_lack_what_its_annotations_need(
+    pytester, tmp_path, parameters
+):
+    result, s = _run_one_scenario(
+        pytester,
+        tmp_path,
+        f"""
+        from typing import Annotated
+
+        numpy = None  # as after a failed import
+
+        @scenario('Summing')
+        @pytest.mark.skipif(numpy is None, reason='no numpy')
+        def test_it(
+            {parameters},
+            monkeypatch: Annotated[object, given('a patch')],
+        ):
+            pass
+        """,
+    )
+    result.assert_outcomes(skipped=1)
+    assert s['status'] == 'skipped'
+    assert [step['narration']['text'] for step in s['steps']] == ['a patch']
+
+
 def test_a_lambda_given_annotation_that_raises_is_an_error(pytester, tmp_path):
     result, _s = _run_annotated(
         pytester, tmp_path, "lambda room: t'room {room.number}'"

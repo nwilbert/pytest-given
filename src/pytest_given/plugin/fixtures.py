@@ -124,7 +124,11 @@ def graft_fixture_recordings(
 ) -> None:
     func = getattr(item, 'function', None)
     with collector.reading_annotations():
-        written = annotated_given_descriptors(func) if func is not None else {}
+        written = (
+            annotated_given_descriptors(func, leave_out_unreadable=not setup_passed)
+            if func is not None
+            else {}
+        )
         descriptors = _bound_annotations(item, written, setup_passed=setup_passed)
     grafted = _graft_recorded_fixtures(item, collector, descriptors)
     _graft_given_annotations(item, collector, descriptors, grafted)
@@ -156,7 +160,8 @@ def _bound_annotations(
 
 def _argument_values(item: pytest.Item) -> dict[str, object]:
     """The test's arguments by name, as far as its setup got: what a method is
-    bound to, the defaults, the fixture values and the parametrize values.
+    bound to, the defaults, the fixture values and the parametrize values. A
+    fixture that shares its name with a defaulted parameter is not passed to it.
 
     A fixture that returned nothing has no value here, although the parameter
     table then shows the param it was called with."""
@@ -174,7 +179,9 @@ def _argument_values(item: pytest.Item) -> dict[str, object]:
     for name, parameter in parameters.items():
         if parameter.default is not parameter.empty:
             values[name] = parameter.default
-    return {**values, **item.funcargs, **params}
+    available = {**item.funcargs, **params}
+    passed = item._fixtureinfo.argnames
+    return values | {name: available[name] for name in passed if name in available}
 
 
 def _comes_from_fixture(item: pytest.Function, name: str) -> bool:
