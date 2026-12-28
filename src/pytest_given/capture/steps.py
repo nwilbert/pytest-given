@@ -3,7 +3,6 @@ They share `collector.recording_collector`, which decides whether a call
 records, no-ops with a warning, or refuses."""
 
 import contextlib
-import copy
 import functools
 import inspect
 import json
@@ -24,7 +23,11 @@ from ..model import (
     PytestGivenError,
     SourceLocation,
 )
-from .collector import get_active_collector, recording_collector
+from .collector import (
+    get_active_collector,
+    no_active_collector,
+    recording_collector,
+)
 from .images import IMAGE_SOURCES, read_image
 from .source import capture_caller_source, code_source
 from .story import Pins, pins_of
@@ -156,14 +159,6 @@ class StepDescriptor:
         """The step as a message names it."""
         text = 'a lambda' if self._narration is None else self._narration.text
         return f'{self.phase}: {text}'
-
-    def in_module(self, module: dict[str, object]) -> StepDescriptor:
-        """This descriptor with a lambda read over the names of `module`."""
-        if self.deferred is None:
-            return self
-        descriptor = copy.copy(self)
-        descriptor.deferred = self.deferred.in_module(module)
-        return descriptor
 
     def bound(self, values: Mapping[str, object]) -> StepDescriptor:
         """This descriptor with a lambda's text read over `values`."""
@@ -399,6 +394,7 @@ class WhenThen:
             self._then.__exit__(None, None, None)
 
 
+@no_active_collector()
 def signature_of(func: Callable[..., object]) -> inspect.Signature:
     """`func`'s signature, whatever its annotations name: a type imported under
     `TYPE_CHECKING` cannot be evaluated, and no caller reads one."""

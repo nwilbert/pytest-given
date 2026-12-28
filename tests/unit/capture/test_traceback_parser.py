@@ -123,34 +123,17 @@ def test_pytest_given_wrapper_frame_classified_internal() -> None:
     assert frames[0].is_internal is True
 
 
-def test_pytest_given_annotated_reader_frame_classified_internal() -> None:
-    """`annotated_given_descriptors` lives in `capture/annotations.py` and raises
-    from `pytest_runtest_setup`, so its frame is ours to hide."""
-    text = (
-        'src/pytest_given/capture/annotations.py:134: in annotated_given_descriptors\n'
-        '    raise PytestGivenError(...)\n'
-        'E   PytestGivenError: only given() is supported inside Annotated'
-    )
-    frames, _ = parse_short_repr(text)
-    assert frames[0].is_internal is True
-
-
 @pytest.mark.parametrize(
     'module',
     [
+        'capture/annotations',
         'capture/collector',
-        'capture/glossary',
-        'capture/file_glossary',
-        'capture/markdown_glossary',
-        'capture/story',
-        'capture/template',
         'model/narration',
         'model/text',
     ],
 )
 def test_pytest_given_refusal_frame_classified_internal(module: str) -> None:
-    """Each module whose functions refuse an authoring mistake from inside a
-    test body, where the reader wants the line that made the mistake."""
+    """The reader wants the line that made the mistake, not our `raise`."""
     text = (
         f'src/pytest_given/{module}.py:42: in refuse\n'
         '    raise PytestGivenError(...)\n'

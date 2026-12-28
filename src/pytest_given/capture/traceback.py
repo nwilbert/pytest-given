@@ -5,9 +5,9 @@ Each frame block opens with a header line of the form
 caret-highlight row). After the last frame, lines starting with `E   ` carry
 the exception summary.
 
-`_INTERNAL_SUFFIXES` names whole modules: every module whose functions a test
-body calls, and that can refuse the call, belongs there — otherwise a failure's
-innermost frame is our `raise` rather than the line that made the mistake.
+All of `capture/` is internal, and so is each `model` module whose functions can
+refuse a call from a test body — otherwise a failure's innermost frame is our
+`raise` rather than the line that made the mistake.
 """
 
 import re
@@ -15,17 +15,6 @@ from dataclasses import dataclass, field
 
 from .. import model
 from ..model import TracebackFrame
-from . import (
-    annotations,
-    collector,
-    file_glossary,
-    glossary,
-    markdown_glossary,
-    scenario,
-    steps,
-    story,
-    template,
-)
 from .source import to_relpath
 
 # `\S` anchors the path, so an indented source line inside a frame body
@@ -39,27 +28,13 @@ _FRAME_HEADER_RE = re.compile(r'^(?P<path>\S.*?):(?P<line>\d+): in (?P<func>.+)$
 _INTERNAL_SUBSTRINGS = (
     '/site-packages/_pytest/',
     '/site-packages/pluggy/',
+    f'/{__package__.replace(".", "/")}/',
 )
-# Derived from the modules themselves, so moving or renaming one is an import
-# error here rather than a suffix that silently stops matching and puts our
-# own frames back into every user traceback. A `model` module is named, since
-# a sibling package is imported only through its root; a test holds each name
-# to a module that exists.
-_INTERNAL_MODEL_MODULES = ('narration', 'text')
+# Named, since a sibling package is imported only through its root; a test holds
+# each name to a module that exists.
 _INTERNAL_SUFFIXES = tuple(
-    f'/{module.replace(".", "/")}.py'
-    for module in (
-        annotations.__name__,
-        collector.__name__,
-        file_glossary.__name__,
-        glossary.__name__,
-        markdown_glossary.__name__,
-        scenario.__name__,
-        steps.__name__,
-        story.__name__,
-        template.__name__,
-        *(f'{model.__name__}.{name}' for name in _INTERNAL_MODEL_MODULES),
-    )
+    f'/{model.__name__.replace(".", "/")}/{module}.py'
+    for module in ('narration', 'text')
 )
 
 _SITE_PACKAGES_MARKER = '/site-packages/'

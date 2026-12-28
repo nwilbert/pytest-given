@@ -6,6 +6,7 @@ The plugin's coupling to pytest internals concentrates here: `fixturedef.func`,
 `item._fixtureinfo` are unavoidable, and none is public API.
 """
 
+import contextlib
 import functools
 import inspect
 from collections.abc import Callable, Generator, Mapping
@@ -123,40 +124,36 @@ def graft_fixture_recordings(
     item: pytest.Item, collector: Collector, *, setup_passed: bool = True
 ) -> None:
     func = getattr(item, 'function', None)
-    with collector.reading_annotations():
-        try:
-            written = annotated_given_descriptors(func) if func is not None else {}
-        except PytestGivenError:
-            # The test may be skipped for want of the name an annotation needs.
-            if setup_passed:
-                raise
-            written = {}
-        descriptors = _bound_annotations(item, written, setup_passed=setup_passed)
+    descriptors = (
+        _given_annotations(item, func, setup_passed=setup_passed)
+        if func is not None
+        else {}
+    )
     grafted = _graft_recorded_fixtures(item, collector, descriptors)
     _graft_given_annotations(item, collector, descriptors, grafted)
 
 
-def _bound_annotations(
-    item: pytest.Item, written: dict[str, StepDescriptor], *, setup_passed: bool
+def _given_annotations(
+    item: pytest.Item, func: object, *, setup_passed: bool
 ) -> dict[str, StepDescriptor]:
     """The given annotations with each lambda read over the test's arguments.
 
-    A setup that failed or skipped may have left an argument out, or an
-    indirect parameter without its fixture's value, so a lambda that cannot be
-    read then leaves its annotation out: the setup's own outcome is what the
-    reader needs.
+    After a setup that failed or skipped, an annotation that cannot be read is
+    left out: an argument may be missing, or the name whose absence skipped the
+    test, and the setup's own outcome is what the reader needs.
     """
+    excused = () if setup_passed else (Exception,)
+    written: dict[str, StepDescriptor] = {}
+    with contextlib.suppress(*excused):
+        written = annotated_given_descriptors(func)
     if not any(descriptor.deferred for descriptor in written.values()):
         return written
     values = _argument_values(item)
     out: dict[str, StepDescriptor] = {}
     for parameter, descriptor in written.items():
-        try:
+        with contextlib.suppress(*excused):
             _check_values_exist(parameter, descriptor, values)
             out[parameter] = descriptor.bound(values)
-        except Exception:
-            if setup_passed:
-                raise
     return out
 
 

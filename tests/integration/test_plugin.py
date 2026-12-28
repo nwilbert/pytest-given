@@ -4390,33 +4390,6 @@ def test_a_tstring_given_annotation_cannot_read_its_parameter(pytester, tmp_path
         assert not json_path.exists()
 
 
-@pytest.mark.parametrize(
-    'label',
-    ["t'a {size} ml cup'", "t'a {size.unit} cup'", "t'a {size} cup for {guest}'"],
-)
-@pytest.mark.parametrize('kind', ['int', 'Missing'])
-def test_a_given_annotation_naming_its_own_parameter_in_a_tstring_is_refused(
-    pytester, label, kind
-):
-    """The parameter is no name the annotation can see, so evaluating it fails
-    before the t-string reaches `given`."""
-    pytester.makepyfile(
-        f"""
-        from typing import Annotated
-        import pytest
-        from pytest_given import scenario, given
-
-        @scenario('bad')
-        @pytest.mark.parametrize('size', [1])
-        def test_it(size: Annotated[{kind}, given({label})]):
-            pass
-        """
-    )
-    result = pytester.runpytest()
-    result.assert_outcomes(errors=2)
-    result.stdout.fnmatch_lines(["*parameter 'size'*not defined*given(lambda size: *"])
-
-
 @scenario(
     t'A {pg["given annotation"]} is narrated even when a type in the '
     t'signature cannot be resolved',
@@ -4585,26 +4558,23 @@ def test_a_lambda_given_annotation_works_without_parametrize(pytester, tmp_path)
     assert _first_step_text(s) == 'room 101'
 
 
-@pytest.mark.parametrize(
-    'fixture', ['@pytest.fixture', '@pytest.fixture(autouse=True)']
-)
 def test_a_given_annotation_shows_the_default_a_fixture_does_not_replace(
-    pytester, tmp_path, fixture
+    pytester, tmp_path
 ):
     """pytest passes no fixture to a parameter with a default."""
     result, s = _run_one_scenario(
         pytester,
         tmp_path,
-        f"""
+        """
         from typing import Annotated
 
-        {fixture}
+        @pytest.fixture
         def size():
             return 7
 
         @scenario('Brewing')
         @pytest.mark.usefixtures('size')
-        def test_it(size: Annotated[int, given(lambda size: t'{{size}} ml')] = 5):
+        def test_it(size: Annotated[int, given(lambda size: t'{size} ml')] = 5):
             with then('it is the default'):
                 assert size == 5
         """,

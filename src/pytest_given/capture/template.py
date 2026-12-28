@@ -162,9 +162,11 @@ class DeferredText:
         """This lambda over the names of `module`, where it is written.
 
         Beside a type that cannot be resolved, Python evaluates a function's
-        annotations over globals that invent every missing name, so a misspelled
-        one would be narrated instead of raising. A lambda from a shared alias
-        already has the globals of its own module, a plain `dict`.
+        annotations over globals that invent every missing name, and beside one
+        that raises, all of the module's names are missing. The lambda would
+        narrate an invented name instead of its value or a `NameError`. A lambda
+        from a shared alias already has the globals of its own module, a plain
+        `dict`.
         """
         function = self._function
         if type(function.__globals__) is dict:

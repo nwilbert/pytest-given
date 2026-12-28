@@ -81,6 +81,17 @@ def get_active_collector() -> Collector | None:
     return _collector_var.get()
 
 
+@contextlib.contextmanager
+def no_active_collector() -> Generator[None]:
+    """Keep the steps created in the block off the unopened ones: a given
+    annotation evaluates lazily, and is grafted rather than opened."""
+    token = _collector_var.set(None)
+    try:
+        yield
+    finally:
+        _collector_var.reset(token)
+
+
 def _no_scenario_error(action: str) -> PytestGivenError:
     """An idle collector and no collector at all are the same situation to the
     author, so both say this sentence."""
@@ -257,16 +268,6 @@ class Collector:
 
     def note_opened_step(self, step: StepDescriptor) -> None:
         self._unopened_steps.pop(weakref.ref(step), None)
-
-    @contextlib.contextmanager
-    def reading_annotations(self) -> Generator[None]:
-        """Keep the steps created in the block off the unopened ones: a given
-        annotation evaluates lazily, and is grafted rather than opened."""
-        unopened = self._unopened_steps.copy()
-        try:
-            yield
-        finally:
-            self._unopened_steps = unopened
 
     def refuse_unopened_steps(self) -> None:
         """Raise when the active scenario created a step that nothing opened
