@@ -1148,6 +1148,62 @@ def test_an_unopened_step_kept_in_a_local_variable_is_refused(pytester):
     result.stdout.fnmatch_lines(["*'given: a coffee' was never opened*"])
 
 
+@pytest.mark.parametrize('first', ['', '@scenario("First")'], ids=['plain', 'scenario'])
+def test_an_unopened_step_in_a_shared_fixture_is_refused_in_any_order(pytester, first):
+    """The fixture is set up once, for the first test, which may be no scenario."""
+    pytester.makepyfile(
+        f"""
+        import pytest
+        from pytest_given import given, scenario, then
+
+        @pytest.fixture(scope="module")
+        @given("a tray")
+        def tray():
+            given("a cup")
+
+        {first}
+        def test_first(tray):
+            pass
+
+        @scenario("Second")
+        def test_second(tray):
+            with then("it holds"):
+                pass
+        """
+    )
+    result = pytester.runpytest()
+    result.stdout.fnmatch_lines(["*::test_second: 'given: a cup' was never opened*"])
+
+
+def test_a_step_from_a_shared_fixture_may_be_opened_by_another_fixture(pytester):
+    pytester.makepyfile(
+        """
+        import pytest
+        from pytest_given import given, scenario, then
+
+        @pytest.fixture(scope="module")
+        @given("a tray")
+        def tray():
+            return [given("a cup")]
+
+        @pytest.fixture
+        @given("a table")
+        def table(tray):
+            with tray.pop():
+                pass
+
+        @scenario("First")
+        def test_first(table):
+            pass
+
+        @scenario("Second")
+        def test_second(tray):
+            pass
+        """
+    )
+    pytester.runpytest().assert_outcomes(passed=2)
+
+
 def test_two_test_files_sharing_a_basename_render_fine(pytester, tmp_path):
     """`tests/unit/test_x.py` beside `tests/integration/test_x.py` is an
     ordinary layout, and their slugs must not collide."""

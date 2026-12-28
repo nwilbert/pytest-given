@@ -220,6 +220,7 @@ def _graft_recorded_fixtures(
         name = recording.root.fixture_name
         annotation = descriptors.get(name) if name is not None else None
         collector.graft_recording(recording.root, annotation=annotation)
+        collector.note_unopened_steps(recording)
         grafted.add(name)
         if fixturedef.scope == 'function':
             # Never re-consumed; dropped so the store doesn't grow
