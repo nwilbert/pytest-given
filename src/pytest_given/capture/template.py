@@ -166,6 +166,21 @@ class DeferredText:
         anything but a `NameError`."""
         return '__name__' in self._function.__globals__
 
+    def in_module(self, module: dict[str, object]) -> DeferredText:
+        """This lambda over the names of `module`, where it is written.
+
+        Beside a type that cannot be resolved, Python evaluates a function's
+        annotations over globals that invent every missing name, so a misspelled
+        one would be narrated instead of raising. A lambda from a shared alias
+        already has the globals of its own module, a plain `dict`.
+        """
+        function = self._function
+        if type(function.__globals__) is dict:
+            return self
+        return DeferredText(
+            types.FunctionType(function.__code__, module, closure=function.__closure__)
+        )
+
     def bound(self, values: Mapping[str, object]) -> CapturedNarration:
         """The narration over the values its parameters name."""
         text = self._function(**{name: values[name] for name in self.names})

@@ -3,6 +3,7 @@ They share `collector.recording_collector`, which decides whether a call
 records, no-ops with a warning, or refuses."""
 
 import contextlib
+import copy
 import functools
 import inspect
 import json
@@ -155,6 +156,14 @@ class StepDescriptor:
         """The step as a message names it."""
         text = 'a lambda' if self._narration is None else self._narration.text
         return f'{self.phase}: {text}'
+
+    def in_module(self, module: dict[str, object]) -> StepDescriptor:
+        """This descriptor with a lambda read over the names of `module`."""
+        if self.deferred is None:
+            return self
+        descriptor = copy.copy(self)
+        descriptor.deferred = self.deferred.in_module(module)
+        return descriptor
 
     def bound(self, values: Mapping[str, object]) -> StepDescriptor:
         """This descriptor with a lambda's text read over `values`."""

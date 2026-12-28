@@ -4529,6 +4529,26 @@ def test_a_lambda_given_annotation_sees_its_module_beside_a_type_that_is_missing
     assert _first_step_text(s) == '5 euros'
 
 
+@pytest.mark.parametrize('written', ['object', 'TypeOnly'])
+@pytest.mark.parametrize(
+    'text', ['{euros(5)}', '{"big" if LIMIT else "small"}'], ids=['shown', 'tested']
+)
+def test_a_lambda_given_annotation_naming_nothing_in_its_module_is_an_error(
+    pytester, written, text
+):
+    """Beside a type that is missing, Python hands the lambda globals in which
+    every name exists, and an invented one is truthy."""
+    pytester.makepyfile(
+        'from pytest_given import given, scenario, then\n'
+        + _BESIDE_ANOTHER_TYPE.replace('TYPE,', f'{written},').replace(
+            '{euro(5)}', text
+        )
+    )
+    result = pytester.runpytest()
+    assert result.ret == pytest.ExitCode.TESTS_FAILED
+    result.stdout.fnmatch_lines(["*NameError: name '*' is not defined*"])
+
+
 @pytest.mark.parametrize(
     'written', ['stubs.Missing', 'list[stubs.Missing]', 'int[str]']
 )

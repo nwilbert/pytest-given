@@ -157,7 +157,7 @@ def annotated_given_descriptors(func: object) -> dict[str, StepDescriptor]:
                 f'the given annotation on parameter {name!r}',
                 target.__name__,
             )
-        out[name] = desc
+        out[name] = desc.in_module(target.__globals__)
     return out
 
 
