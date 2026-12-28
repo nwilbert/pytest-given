@@ -156,21 +156,7 @@ class DeferredText:
 
     def __init__(self, function: types.FunctionType) -> None:
         self._function = function
-        parameters = inspect.signature(function).parameters.values()
-        for parameter in parameters:
-            if parameter.kind not in _NAMED_KINDS:
-                raise PytestGivenError(
-                    f'{parameter.name!r} names no single value in a lambda for '
-                    f'a text. Give the lambda plain parameters.'
-                )
-        self.names = tuple(parameter.name for parameter in parameters)
-
-    @property
-    def knows_its_module(self) -> bool:
-        """Whether the lambda finds the names of the module it is written in.
-        Python evaluates a function's annotations without them when one raises
-        anything but a `NameError`."""
-        return '__name__' in self._function.__globals__
+        self.names = tuple(inspect.signature(function).parameters)
 
     def in_module(self, module: dict[str, object]) -> DeferredText:
         """This lambda over the names of `module`, where it is written.
@@ -196,11 +182,6 @@ class DeferredText:
                 f'{argument_text(text)}. Write lambda {", ".join(self.names)}: t"…".'
             )
         return narration_from(text)
-
-
-_NAMED_KINDS = frozenset(
-    {inspect.Parameter.POSITIONAL_OR_KEYWORD, inspect.Parameter.KEYWORD_ONLY}
-)
 
 
 class CaseArgument:

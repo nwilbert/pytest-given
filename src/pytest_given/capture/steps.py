@@ -225,13 +225,6 @@ class StepDescriptor:
         if getattr(func, '_fixture_function_marker', None) is not None:
             body: Callable[..., object] = func.__wrapped__  # type: ignore[attr-defined]
             self._validated(body)
-            marked = step_descriptor(body)
-            if marked is not None:
-                raise PytestGivenError(
-                    f'{self.label!r} cannot label {body.__name__}, which is '
-                    f'already {marked.label!r}, and a fixture shows the label of '
-                    f'its function. Write a function for each fixture.'
-                )
             self._marked(body)
             return func
         return self._wrapped(func, self._validated(func))

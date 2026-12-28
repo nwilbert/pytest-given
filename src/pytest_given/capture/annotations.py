@@ -1,35 +1,30 @@
 """Reading the given annotations of a test: `Annotated[..., given(...)]` on its
 parameters."""
 
-import ast
 import inspect
+import re
 import types
-from annotationlib import Format, ForwardRef, get_annotations
+from annotationlib import Format, ForwardRef
 from collections.abc import Callable
-from typing import TypeIs, cast, get_type_hints
+from typing import cast, get_type_hints
 
-from ..model import PHASES, PytestGivenError
+from ..model import PytestGivenError
 from .steps import (
     StepDescriptor,
     check_deferred_names,
-    given,
     signature_of,
-    then,
-    when,
 )
 
+# By its spelling, since a call that cannot be evaluated has no other identity.
+_GIVEN_CALL_RE = re.compile(r'\bgiven\(')
 
-def annotated_given_descriptors(
-    func: object, *, leave_out_unreadable: bool = False
-) -> dict[str, StepDescriptor]:
+
+def annotated_given_descriptors(func: object) -> dict[str, StepDescriptor]:
     """Map each parameter carrying ``Annotated[..., given(...)]`` to its
     descriptor.
 
     A type that cannot be resolved, such as one imported under
     `TYPE_CHECKING`, is no error and leaves the other annotations readable.
-
-    A step that cannot be evaluated raises, unless *leave_out_unreadable*: a
-    test may be skipped for want of the very name an annotation needs.
     """
     target = inspect.unwrap(cast('types.FunctionType', func))
     try:
@@ -41,15 +36,14 @@ def annotated_given_descriptors(
         if name in ('self', 'cls', 'return'):
             continue
         if isinstance(hint, ForwardRef):
-            if not leave_out_unreadable:
-                _refuse_unevaluated_step(name, hint, target)
+            _refuse_unevaluated_step(name, hint, target)
             continue
         metadata = getattr(hint, '__metadata__', None)
         if metadata is None:
             continue
         for item in metadata:
             # As `given` itself is when only a type checker imports it.
-            if isinstance(item, ForwardRef) and not leave_out_unreadable:
+            if isinstance(item, ForwardRef):
                 _refuse_unevaluated_step(name, item, target)
         descriptors = [m for m in metadata if isinstance(m, StepDescriptor)]
         if not descriptors:
@@ -69,10 +63,6 @@ def annotated_given_descriptors(
         if desc.is_tstring:
             raise _tstring_annotation_error(name)
         if desc.deferred is not None:
-            if not desc.deferred.knows_its_module:
-                if leave_out_unreadable:
-                    continue
-                _refuse_broken_annotation(name, target)
             check_deferred_names(
                 desc.deferred,
                 signature_of(target),
@@ -98,43 +88,13 @@ def _refuse_unevaluated_step(
     except PytestGivenError:
         raise
     except Exception as error:
-        annotation = ast.parse(hint.__forward_arg__, mode='eval')
-        steps = [node for node in ast.walk(annotation) if _is_step_call(node, target)]
-        if not steps:
+        if _GIVEN_CALL_RE.search(hint.__forward_arg__) is None:
             return
-        if any(isinstance(arg, ast.TemplateStr) for step in steps for arg in step.args):
-            raise _tstring_annotation_error(name) from error
         raise PytestGivenError(
             f'the given(...) annotation on parameter {name!r} cannot be '
             f'evaluated: {error}. Every name in it must exist when the test '
-            f'runs.'
-        ) from error
-
-
-def _is_step_call(node: ast.AST, target: Callable[..., object]) -> TypeIs[ast.Call]:
-    """Whether `node` calls given(), when() or then(), under whatever name
-    `target`'s module imports it. A name that cannot be looked up counts by its
-    spelling."""
-    if not isinstance(node, ast.Call):
-        return False
-    written = ast.unparse(node.func)
-    try:
-        called = ForwardRef(written).evaluate(owner=target)
-    except Exception:  # noqa: BLE001 — annotations are arbitrary user code
-        return written.rpartition('.')[2] in PHASES
-    return any(called is step for step in (given, when, then))
-
-
-def _refuse_broken_annotation(name: str, target: Callable[..., object]) -> None:
-    """Raise the error of the annotation that keeps the lambda on parameter
-    `name` from finding its names."""
-    try:
-        get_annotations(target, format=Format.VALUE)
-    except Exception as error:
-        raise PytestGivenError(
-            f'the lambda on parameter {name!r} cannot be read, because an '
-            f'annotation of {target.__name__} raises {error!r}. Correct that '
-            f'annotation, or put its type in quotes.'
+            f'runs. To show an argument of the test, use a lambda: '
+            f'given(lambda {name}: t"... {{{name}}} ...").'
         ) from error
 
 

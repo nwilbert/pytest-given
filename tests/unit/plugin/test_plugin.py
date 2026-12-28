@@ -12,9 +12,7 @@ from typing import Annotated, Any, cast
 
 import pytest
 
-import pytest_given
 from pytest_given import given, then, when
-from pytest_given import given as arrange
 from pytest_given.capture import FixtureRecording
 from pytest_given.capture.annotations import (
     annotated_given_descriptors,
@@ -552,22 +550,6 @@ def test_extract_refuses_a_given_it_cannot_evaluate() -> None:
         annotated_given_descriptors(f)
 
 
-def test_extract_refuses_a_step_it_cannot_evaluate_under_any_name() -> None:
-    """`from pytest_given import given as arrange` spells the call as it likes."""
-
-    def tstring(x: Annotated[int, arrange(t'the {x}')]) -> None: ...  # noqa: F821
-
-    def through_the_module(x: Annotated[int, pytest_given.given(t'the {x}')]): ...  # noqa: F821
-
-    def missing_label(x: Annotated[int, arrange(LABELS['typo'])]) -> None: ...
-
-    for func in (tstring, through_the_module):
-        with pytest.raises(PytestGivenError, match=r"parameter 'x'.*lambda x: t"):
-            annotated_given_descriptors(func)
-    with pytest.raises(PytestGivenError, match=r"parameter 'x'.*'typo'"):
-        annotated_given_descriptors(missing_label)
-
-
 def test_extract_refuses_a_given_that_only_type_checkers_import() -> None:
     """The type beside it resolves, so only the call is left unevaluated, inside
     the metadata."""
@@ -582,12 +564,6 @@ def test_extract_ignores_foreign_metadata_that_only_type_checkers_import() -> No
     def f(x: Annotated[int, Missing('a'), given('a name')]) -> None: ...  # type: ignore[name-defined]  # noqa: F821
 
     assert set(annotated_given_descriptors(f)) == {'x'}
-
-
-def test_extract_ignores_another_librarys_given_it_cannot_evaluate() -> None:
-    def f(x: Annotated[int, foreign.given(len(MISSING))]) -> None: ...  # type: ignore[name-defined]  # noqa: F821
-
-    assert annotated_given_descriptors(f) == {}
 
 
 def test_extract_ignores_a_foreign_annotation_it_cannot_evaluate() -> None:

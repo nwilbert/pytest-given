@@ -121,17 +121,6 @@ def test_a_lambda_returning_no_tstring_is_refused() -> None:
         _deferred(lambda size: f'a {size} ml cup').bound({'size': 3})  # type: ignore[arg-type,return-value]
 
 
-@pytest.mark.parametrize(
-    'function',
-    [lambda *sizes: t'{sizes}', lambda **sizes: t'{sizes}', lambda x, /: t'{x}'],
-)
-def test_a_lambda_takes_plain_parameters_only(
-    function: Callable[..., templatelib.Template],
-) -> None:
-    with pytest.raises(PytestGivenError, match='names no single value'):
-        deferred_text(function)
-
-
 def test_a_title_cannot_choose_by_a_parametrize_argument() -> None:
     """Evaluated once, it would give every case the text one of them has."""
     terms = {0: pg['step'], 1: pg['scenario']}

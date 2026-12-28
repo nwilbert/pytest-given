@@ -64,7 +64,3 @@ steps with the other cases'.
 - **A lambda that returns anything but a t-string.** An f-string would lose the values.
 - **A named function.** `@scenario` or `@when` without its call would otherwise take the test or the
   helper itself as its text. A lambda can call one.
-- **A lambda beside an annotation that raises anything but a `NameError`**, such as `module.Missing`.
-  Python then evaluates all of the test's annotations without the module's names, and the lambda would
-  not find its own. A type imported only under `TYPE_CHECKING` is no problem.
-- **`*args`, `**kwargs` and positional-only parameters**, which name no single value.

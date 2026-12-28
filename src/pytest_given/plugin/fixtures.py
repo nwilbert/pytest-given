@@ -124,11 +124,13 @@ def graft_fixture_recordings(
 ) -> None:
     func = getattr(item, 'function', None)
     with collector.reading_annotations():
-        written = (
-            annotated_given_descriptors(func, leave_out_unreadable=not setup_passed)
-            if func is not None
-            else {}
-        )
+        try:
+            written = annotated_given_descriptors(func) if func is not None else {}
+        except PytestGivenError:
+            # The test may be skipped for want of the name an annotation needs.
+            if setup_passed:
+                raise
+            written = {}
         descriptors = _bound_annotations(item, written, setup_passed=setup_passed)
     grafted = _graft_recorded_fixtures(item, collector, descriptors)
     _graft_given_annotations(item, collector, descriptors, grafted)
@@ -160,18 +162,12 @@ def _bound_annotations(
 
 def _argument_values(item: pytest.Item) -> dict[str, object]:
     """The test's arguments by name, as far as its setup got: what a method is
-    bound to, the defaults, the fixture values and the parametrize values. A
-    fixture that shares its name with a defaulted parameter is not passed to it.
-
-    A fixture that returned nothing has no value here, although the parameter
-    table then shows the param it was called with."""
+    bound to, the defaults and what pytest passes. A fixture that shares its
+    name with a defaulted parameter is not passed to it. For a fixture that
+    failed, its param stands in, as in the parameter table."""
     assert isinstance(item, pytest.Function)
     callspec = getattr(item, 'callspec', None)
-    params = {
-        name: value
-        for name, value in (callspec.params if callspec else {}).items()
-        if name not in item.funcargs and not _comes_from_fixture(item, name)
-    }
+    available = {**(callspec.params if callspec else {}), **item.funcargs}
     parameters = signature_of(item.function).parameters
     values: dict[str, object] = {}
     if inspect.ismethod(item.obj):
@@ -179,19 +175,8 @@ def _argument_values(item: pytest.Item) -> dict[str, object]:
     for name, parameter in parameters.items():
         if parameter.default is not parameter.empty:
             values[name] = parameter.default
-    available = {**item.funcargs, **params}
     passed = item._fixtureinfo.argnames
     return values | {name: available[name] for name in passed if name in available}
-
-
-def _comes_from_fixture(item: pytest.Function, name: str) -> bool:
-    """Whether the parametrized `name` is a fixture's param, rather than the
-    test's own argument. For the latter pytest puts a fixturedef of its own in
-    the item's table, which its fixture manager does not know, even where a
-    fixture of that name exists."""
-    used = item._fixtureinfo.name2fixturedefs[name][-1]
-    known = item.session._fixturemanager.getfixturedefs(name, item)
-    return used in (known or ())
 
 
 def _check_values_exist(
@@ -227,7 +212,6 @@ def _graft_recorded_fixtures(
         name = recording.root.fixture_name
         annotation = descriptors.get(name) if name is not None else None
         collector.graft_recording(recording.root, annotation=annotation)
-        collector.note_unopened_steps(recording)
         grafted.add(name)
         if fixturedef.scope == 'function':
             # Never re-consumed; dropped so the store doesn't grow

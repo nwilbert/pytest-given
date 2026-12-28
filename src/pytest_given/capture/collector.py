@@ -52,11 +52,6 @@ type RecordingState = Literal[
 ]
 
 
-# Steps created while recording that nothing has opened yet, each with its
-# refusal. Held weakly: once nothing else holds one, nothing can open it.
-type UnopenedSteps = dict[weakref.ref[StepDescriptor], str]
-
-
 @dataclass
 class FixtureRecording:
     """A captured subtree of steps/attachments for one fixture instance.
@@ -64,13 +59,11 @@ class FixtureRecording:
     `root` is the labeled step from @given/@when/@then on the fixture; its
     `children` accumulate as the fixture body runs. `stack` mirrors the
     collector's step stack while the recording is active, so nested
-    `with given(...)` inside the body works. `unopened` holds the steps its body
-    left behind, which every scenario it is grafted into lacks.
+    `with given(...)` inside the body works.
     """
 
     root: CapturedStep
     stack: list[CapturedStep] = field(default_factory=list)
-    unopened: UnopenedSteps = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         if not self.stack:
@@ -160,7 +153,10 @@ class Collector:
         self._state: RecordingState = 'idle'
         self._active_recording: FixtureRecording | None = None
         self._active_fixture_descriptor: StepDescriptor | None = None
-        self._unopened_steps: UnopenedSteps = {}
+        # Steps created while recording that nothing has opened yet, each with
+        # its refusal. Held weakly: once nothing else holds one, nothing can
+        # open it.
+        self._unopened_steps: dict[weakref.ref[StepDescriptor], str] = {}
 
     @property
     def state(self) -> RecordingState:
@@ -293,19 +289,8 @@ class Collector:
         self, recording: FixtureRecording, descriptor: StepDescriptor
     ) -> Generator[None]:
         """Route recording into `recording` for the duration of the block."""
-        noted_before = set(self._unopened_steps)
         with self._routing('fixture_setup', recording, descriptor):
             yield
-        recording.unopened = {
-            step: refusal
-            for step, refusal in self._unopened_steps.items()
-            if step not in noted_before and step() is None
-        }
-
-    def note_unopened_steps(self, recording: FixtureRecording) -> None:
-        """Hold the active scenario to the steps a fixture it uses left behind,
-        also when that was set up for an earlier test."""
-        self._unopened_steps |= recording.unopened
 
     @contextlib.contextmanager
     def fixture_teardown(self) -> Generator[None]:

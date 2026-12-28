@@ -1148,33 +1148,6 @@ def test_an_unopened_step_kept_in_a_local_variable_is_refused(pytester):
     result.stdout.fnmatch_lines(["*'given: a coffee' was never opened*"])
 
 
-@pytest.mark.parametrize('first', ['', '@scenario("First")'], ids=['plain', 'scenario'])
-def test_an_unopened_step_in_a_shared_fixture_is_refused_in_any_order(pytester, first):
-    """The fixture is set up once, for the first test, which may be no scenario."""
-    pytester.makepyfile(
-        f"""
-        import pytest
-        from pytest_given import given, scenario, then
-
-        @pytest.fixture(scope="module")
-        @given("a tray")
-        def tray():
-            given("a cup")
-
-        {first}
-        def test_first(tray):
-            pass
-
-        @scenario("Second")
-        def test_second(tray):
-            with then("it holds"):
-                pass
-        """
-    )
-    result = pytester.runpytest()
-    result.stdout.fnmatch_lines(["*::test_second: 'given: a cup' was never opened*"])
-
-
 def test_a_step_from_a_shared_fixture_may_be_opened_by_another_fixture(pytester):
     pytester.makepyfile(
         """
@@ -1679,25 +1652,6 @@ def test_a_step_above_pytest_fixture_is_held_to_the_same_rules(
     result = pytester.runpytest()
     result.assert_outcomes(errors=2 if 'when' in decorator else 1)
     result.stdout.fnmatch_lines([error])
-
-
-def test_a_function_labelled_twice_above_pytest_fixture_is_refused(pytester):
-    """Both fixtures share the function that carries the label."""
-    pytester.makepyfile(
-        """
-        import pytest
-        from pytest_given import given
-
-        def make():
-            return 1
-
-        cup = given("a cup")(pytest.fixture(name="cup")(make))
-        mug = given("a mug")(pytest.fixture(name="mug")(make))
-        """
-    )
-    result = pytester.runpytest()
-    result.assert_outcomes(errors=1)
-    result.stdout.fnmatch_lines(["*'given: a mug'*make*already*'given: a cup'*"])
 
 
 def test_given_above_pytest_fixture_works_on_a_method(pytester):
@@ -4429,7 +4383,9 @@ def test_a_tstring_given_annotation_cannot_read_its_parameter(pytester, tmp_path
         result = pytester.runpytest(f'--given-report={json_path}')
     with then('the test errors, naming the parameter and the lambda to write'):
         result.assert_outcomes(errors=2)
-        result.stdout.fnmatch_lines(["*parameter 'size'*t-string*given(lambda size: *"])
+        result.stdout.fnmatch_lines(
+            ["*parameter 'size'*'size' is not defined*given(lambda size: *"]
+        )
     with then(t'no {pg["report"]} is written'):
         assert not json_path.exists()
 
@@ -4458,7 +4414,7 @@ def test_a_given_annotation_naming_its_own_parameter_in_a_tstring_is_refused(
     )
     result = pytester.runpytest()
     result.assert_outcomes(errors=2)
-    result.stdout.fnmatch_lines(["*parameter 'size'*t-string*given(lambda size: *"])
+    result.stdout.fnmatch_lines(["*parameter 'size'*not defined*given(lambda size: *"])
 
 
 @scenario(
@@ -4657,40 +4613,23 @@ def test_a_given_annotation_shows_the_default_a_fixture_does_not_replace(
     assert _first_step_text(s) == '5 ml'
 
 
-@pytest.mark.parametrize(
-    'parameters',
-    [
-        "tmp_path: Annotated[numpy.ndarray, given('an array')]",
-        (
-            "tmp_path: Annotated[object, given(lambda tmp_path: t'in {tmp_path}')], "
-            'capsys: numpy.ndarray'
-        ),
-    ],
-    ids=['in-the-annotation', 'beside-a-lambda'],
-)
-def test_a_skipped_test_may_lack_what_its_annotations_need(
-    pytester, tmp_path, parameters
-):
+def test_a_skipped_test_may_lack_what_its_annotations_need(pytester, tmp_path):
     result, s = _run_one_scenario(
         pytester,
         tmp_path,
-        f"""
+        """
         from typing import Annotated
 
         numpy = None  # as after a failed import
 
         @scenario('Summing')
         @pytest.mark.skipif(numpy is None, reason='no numpy')
-        def test_it(
-            {parameters},
-            monkeypatch: Annotated[object, given('a patch')],
-        ):
+        def test_it(tmp_path: Annotated[numpy.ndarray, given('an array')]):
             pass
         """,
     )
     result.assert_outcomes(skipped=1)
     assert s['status'] == 'skipped'
-    assert [step['narration']['text'] for step in s['steps']] == ['a patch']
 
 
 def test_a_lambda_given_annotation_that_raises_is_an_error(pytester, tmp_path):
@@ -4718,35 +4657,24 @@ def test_a_lambda_given_annotation_is_left_out_when_setup_did_not_pass(
     assert s['steps'] == []
 
 
-@pytest.mark.parametrize(
-    ('mark', 'params'),
-    [
-        ("@pytest.mark.parametrize('room', [101], indirect=True)", ''),
-        ('', '(params=[101])'),
-    ],
-    ids=['indirect', 'fixture-params'],
-)
-def test_a_lambda_given_annotation_does_not_read_the_param_of_a_failed_fixture(
-    pytester, tmp_path, mark, params
+def test_a_lambda_given_annotation_reads_a_parametrize_value_beside_a_failed_fixture(
+    pytester, tmp_path
 ):
-    """The test would have seen what the fixture makes of it, never the param
-    itself. A directly parametrized value is the test's own, reached or not."""
     _result, s = _run_one_scenario(
         pytester,
         tmp_path,
-        f"""
+        """
         from typing import Annotated
 
-        @pytest.fixture{params}
-        def room(request):
+        @pytest.fixture
+        def room():
             raise ValueError('no room')
 
         @scenario('Booking a room')
-        {mark}
         @pytest.mark.parametrize('nights', [3])
         def test_it(
-            room: Annotated[int, given(lambda room: t'room {{room}}')],
-            nights: Annotated[int, given(lambda nights: t'{{nights}} nights')],
+            room: Annotated[int, given(lambda room: t'room {room}')],
+            nights: Annotated[int, given(lambda nights: t'{nights} nights')],
         ):
             with then('it is booked'):
                 pass
@@ -4845,7 +4773,7 @@ def euro(amount):
 """
 
 
-@pytest.mark.parametrize('written', ['TypeOnly', 'list[TypeOnly]', '"stubs.Missing"'])
+@pytest.mark.parametrize('written', ['TypeOnly', 'stubs.Missing', '"stubs.Missing"'])
 def test_a_lambda_given_annotation_sees_its_module_beside_a_type_that_is_missing(
     pytester, tmp_path, written
 ):
@@ -4874,25 +4802,6 @@ def test_a_lambda_given_annotation_naming_nothing_in_its_module_is_an_error(
     result = pytester.runpytest()
     assert result.ret == pytest.ExitCode.TESTS_FAILED
     result.stdout.fnmatch_lines(["*NameError: name '*' is not defined*"])
-
-
-@pytest.mark.parametrize(
-    'written', ['stubs.Missing', 'list[stubs.Missing]', 'int[str]']
-)
-def test_a_lambda_given_annotation_beside_a_type_that_raises_is_refused(
-    pytester, written
-):
-    """Python then evaluates every annotation without the module's names, so the
-    lambda would not find `euro`."""
-    pytester.makepyfile(
-        'from pytest_given import given, scenario, then\n'
-        + _BESIDE_ANOTHER_TYPE.replace('TYPE,', f'{written},')
-    )
-    result = pytester.runpytest()
-    result.assert_outcomes(errors=2)
-    result.stdout.fnmatch_lines(
-        ["*lambda on parameter 'tmp_path'*annotation of test_it raises*in quotes*"]
-    )
 
 
 def test_a_lambda_given_annotation_from_a_shared_alias_sees_its_own_module(
