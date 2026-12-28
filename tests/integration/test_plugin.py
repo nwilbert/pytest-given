@@ -5168,7 +5168,7 @@ def test_a_sink_path_that_is_not_a_report_file_is_refused(pytester) -> None:
             'takes a path ending in .json, .html, .htm, .md or .markdown, '
             'or - to print the Markdown report'
         ) in stderr
-        assert str(source) in stderr
+        assert repr(str(source)) in stderr
     with then('no test ran'):
         assert 'passed' not in result.stdout.str()
     with then(t'the source file is left exactly as it was, not overwritten'):
