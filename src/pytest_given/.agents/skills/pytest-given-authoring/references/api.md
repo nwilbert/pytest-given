@@ -33,7 +33,7 @@ Setup (installation, report flags, source links, lint configuration) is in the p
 |---|---|---|
 | Plain string / f-string | anywhere | Rendered as written, braces included, so a handle in a plain string is no term ref. f-string values are not highlighted. In a parametrized scenario, text that varies between cases fails the run, so use a t-string. |
 | T-string `t'a {cup_size} cup'` | test-body steps only | Interpolated at runtime. A value is color-coded when its expression matches a parametrize column. Any expression is allowed. |
-| T-string `t'{g["guest"]} books {case.nights} nights'` | `@scenario(...)` title | Evaluated at import. Each handle renders as a term ref. `case.nights` (`from pytest_given import case`) names a parametrize argument: the title shows `{nights}`, the parameter table its values. Any other value or expression is rejected, because values aren't available at import. |
+| T-string `t'{g["Guest"]} books {case.nights} nights'` | `@scenario(...)` title | Evaluated at import. Each handle renders as a term ref. `case.nights` (`from pytest_given import case`) names a parametrize argument: the title shows `{nights}`, the parameter table its values. Any other value or expression is rejected, because values aren't available at import. |
 | Lambda `lambda amount: t'… {amount} …'` | helper decorators, `Annotated[..., given(...)]` | Called later, with the helper's arguments (decorators) or the test's (`Annotated`). |
 
 Hard rules (each raises `PytestGivenError`):
