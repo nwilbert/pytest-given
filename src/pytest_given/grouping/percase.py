@@ -33,8 +33,7 @@ def _substituted(
     scenario: CapturedScenario, params: dict[str, RawParamValue]
 ) -> CapturedScenario:
     """The case with its title's placeholders filled from its own parameters."""
-    if scenario.status == 'passed':
-        check_case_phrase_values(scenario, params)
+    check_case_phrase_values(scenario, params)
     return replace(
         scenario,
         narration=rebuilt(

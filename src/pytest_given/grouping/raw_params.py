@@ -70,13 +70,8 @@ def snapshot_param_value(value: RawParamValue) -> RawParamValue:
     A copy that fails or renders differently is no use: an object inheriting
     the default `__repr__`, or a `MagicMock`, renders its own address, so the
     copy would put a value in the cell that no case narrated.
-
-    A type with a `__del__` may release a resource there, which a copy shares:
-    discarding the copy would release it under the test.
     """
-    if hasattr(type(value), '__del__'):
-        return value
-    for copied in (_copied_plain_data, copy.copy):
+    for copied in (_copied_plain_data, _shallow_copied):
         with contextlib.suppress(Exception):
             candidate = copied(value)
             if candidate is not value and _renderings(candidate) == _renderings(value):
@@ -87,24 +82,28 @@ def snapshot_param_value(value: RawParamValue) -> RawParamValue:
 def _copied_plain_data(value: RawParamValue) -> RawParamValue:
     """`value` with the plain data it is made of copied at every depth, and any
     other object in it shared: that may be a live one, such as a connection."""
-    if isinstance(value, dict) and type(value) is dict:
+    if type(value) is dict:
         return {key: _copied_plain_data(member) for key, member in value.items()}
-    if isinstance(value, list | tuple) and type(value) in (list, tuple):
+    if type(value) is list or type(value) is tuple:
         return type(value)(_copied_plain_data(member) for member in value)
-    if isinstance(value, set) and type(value) is set:
+    if type(value) is set:
         return set(value)
-    if (
-        is_dataclass(value)
-        and not isinstance(value, type)
-        and not hasattr(type(value), '__del__')
-    ):
-        copied = copy.copy(value)
+    if is_dataclass(value) and not isinstance(value, type):
+        copied = _shallow_copied(value)
+        if copied is value:
+            return value
         for field in fields(value):
             # Past the `__setattr__` of a frozen one.
             member = _copied_plain_data(getattr(value, field.name))
             object.__setattr__(copied, field.name, member)
         return copied
     return value
+
+
+def _shallow_copied(value: RawParamValue) -> RawParamValue:
+    """`value` itself if its type has a `__del__`. That may release a resource
+    a copy shares, so discarding the copy would release it under the test."""
+    return value if hasattr(type(value), '__del__') else copy.copy(value)
 
 
 def _renderings(value: RawParamValue) -> tuple[str, str]:

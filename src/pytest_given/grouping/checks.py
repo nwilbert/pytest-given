@@ -274,17 +274,19 @@ def check_phrase_values(group: Group) -> None:
     """Rule 7: a title slot with a phrase spec over anything but a bare `bool`.
 
     A title renders nothing while the test runs, so its value and its spec
-    first meet here. Passed cases only: a row that did not pass keeps its plain
-    value and costs nobody the report.
+    first meet here.
     """
-    for case in group.comparable:
+    for case in group.cases:
         check_case_phrase_values(case, group.case_params[case_key(case)])
 
 
 def check_case_phrase_values(
     case: CapturedScenario, params: dict[str, RawParamValue]
 ) -> None:
-    """Rule 7 for one case."""
+    """Rule 7 for one case. One that did not pass keeps its plain value and
+    costs nobody the report."""
+    if case.status != 'passed':
+        return
     for part in case.narration.parts:
         if isinstance(part, CapturedPlaceholder) and part.phrases is not None:
             _check_phrase_value(part, case, params)

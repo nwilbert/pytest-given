@@ -261,21 +261,22 @@ def param_cell(value: RawParamValue, fmt: Format | None) -> ParamValue:
     """
     if fmt is None or _leaves_cell_plain(fmt):
         return _param_value(value)
+    return _formatted(value, fmt)
+
+
+def slot_text(value: RawParamValue, fmt: Format) -> str:
+    """What a title slot reads for one value. Not the text of its `param_cell`,
+    which holds the Boolean where this reads as its phrase."""
+    return cell_text(_formatted(value, fmt))
+
+
+def _formatted(value: RawParamValue, fmt: Format) -> ParamValue:
     try:
         return render_interpolation(value, *fmt)
     except Exception:  # noqa: BLE001 — a value whose own rendering raises
         # The step cannot have narrated it either, so there is nothing to
         # agree with; the plain coercion is the honest fallback.
         return _param_value(value)
-
-
-def slot_text(value: RawParamValue, fmt: Format) -> str:
-    """What a title slot reads for one value: the value plainly where it refuses
-    the slot's format, as `param_cell` has it."""
-    try:
-        return render_interpolation(value, *fmt)
-    except Exception:  # noqa: BLE001 — a value whose own rendering raises
-        return cell_text(_param_value(value))
 
 
 def cell_text(cell: CellValue) -> str:

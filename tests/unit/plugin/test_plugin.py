@@ -703,24 +703,29 @@ def test_a_dataclass_is_snapshotted_with_the_plain_data_it_holds() -> None:
     assert snapshot == (_Order(['latte']), {'mocha'})
 
 
-class _Connection:
-    def __init__(self) -> None:
-        self.closed: list[bool] = []
-
-    def __copy__(self) -> _Connection:
-        raise AssertionError('copied')
-
-    def __deepcopy__(self, memo: object) -> _Connection:
-        raise AssertionError('copied')
-
-
 def test_a_live_object_in_plain_data_is_shared_with_its_snapshot() -> None:
     """Only the data around it is copied: a copy of a live object may act on
     what it shares with the original."""
-    value: dict[str, Any] = {'connection': _Connection(), 'names': ['a']}
+    value: dict[str, Any] = {'connection': _Uncopyable(), 'names': ['a']}
     snapshot = snapshot_param_value(value)
     value['names'] += ['b']
     assert snapshot == {'connection': value['connection'], 'names': ['a']}
+
+
+@dataclass
+class _Session:
+    name: str
+
+    def __del__(self) -> None: ...
+
+
+def test_a_dataclass_owning_a_resource_is_shared_with_its_snapshot() -> None:
+    """Its `__del__` may release what a copy would share with it."""
+    value = [_Session('shop')]
+    snapshot = snapshot_param_value(value)
+    assert isinstance(snapshot, list)
+    assert snapshot is not value
+    assert snapshot[0] is value[0]
 
 
 class _IdentityRepr:
