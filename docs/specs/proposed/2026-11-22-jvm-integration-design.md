@@ -5,6 +5,10 @@
 > `pytest-given ingest` and repository layout no longer hold. See
 > [Other languages](../2026-11-22-language-neutral-schema-design.md#other-languages).
 >
+> The [.NET spec](2026-11-10-dotnet-integration-design.md) has been rewritten that way. Where this
+> spec refers to its capture file, `ingest` or renderings, it means
+> [the version before](https://github.com/nwilbert/pytest-given/blob/f25ed3b6/docs/specs/proposed/2026-11-10-dotnet-integration-design.md).
+>
 > For how the recorder runs pytest-given, replace the `uvx` default under [Running it](#running-it)
 > with what Given.js does: see *Running it* in
 > [its spec](https://github.com/nwilbert/given-js/blob/main/docs/specs/2026-11-22-typescript-integration-design.md#running-it)
@@ -671,7 +675,7 @@ unique ID. So the listener keeps its results across test plans, a later result r
 one, and rewrites the JVM's capture file at the end of each plan. Gradle's test-retry plugin reruns
 a failed test in a later round, usually in another fork, so the retry lands in another capture file
 under the same node ID. `ingest` keeps, for each node ID, the case from the latest capture, by the
-.NET spec's [`pytest-given ingest`](2026-11-10-dotnet-integration-design.md#pytest-given-ingest).
+.NET spec's [`pytest-given ingest`](https://github.com/nwilbert/pytest-given/blob/f25ed3b6/docs/specs/proposed/2026-11-10-dotnet-integration-design.md#pytest-given-ingest).
 
 ### Tracebacks
 
