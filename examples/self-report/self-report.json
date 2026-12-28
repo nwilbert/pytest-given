@@ -2,7 +2,7 @@
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json",
   "metadata": {
     "project": "pytest-given",
-    "timestamp": "2026-12-28T08:15:07.832825+00:00",
+    "timestamp": "2026-12-28T08:24:16.688172+00:00",
     "tools": [
       {
         "role": "language",
@@ -20,7 +20,7 @@
         "version": "0.8.0"
       }
     ],
-    "commit_sha": "720b469eb7381bed70d96f40f2cf26152873189b",
+    "commit_sha": "14a1a9fa447af94ff3f45c860a3f70220510cd0e",
     "title": "pytest-given Self-Report",
     "report_url": "https://nwilbert.github.io/pytest-given/dev/examples/self-report.html",
     "kind": "report",
@@ -55,7 +55,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 63,
+      "duration_ms": 65,
       "steps": [
         {
           "phase": "given",
@@ -540,7 +540,7 @@
       "slug": "cli/cli_glossary_only_renders_just_the_glossary",
       "tags": [],
       "status": "passed",
-      "duration_ms": 53,
+      "duration_ms": 52,
       "steps": [
         {
           "phase": "given",
@@ -784,7 +784,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 55,
+      "duration_ms": 52,
       "steps": [
         {
           "phase": "given",
@@ -874,7 +874,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 2,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -970,7 +970,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 6,
+      "duration_ms": 7,
       "steps": [
         {
           "phase": "given",
@@ -2145,7 +2145,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 71,
+      "duration_ms": 70,
       "steps": [
         {
           "phase": "given",
@@ -2239,7 +2239,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 143,
+      "duration_ms": 142,
       "steps": [
         {
           "phase": "given",
@@ -2477,7 +2477,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 97,
+      "duration_ms": 96,
       "steps": [
         {
           "phase": "given",
@@ -2607,7 +2607,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 177,
+      "duration_ms": 164,
       "steps": [
         {
           "phase": "given",
@@ -2770,7 +2770,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 159,
+      "duration_ms": 144,
       "steps": [
         {
           "phase": "given",
@@ -2925,7 +2925,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 80,
+      "duration_ms": 73,
       "steps": [
         {
           "phase": "given",
@@ -3058,7 +3058,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 78,
+      "duration_ms": 73,
       "steps": [
         {
           "phase": "given",
@@ -3141,7 +3141,7 @@
       "slug": "cli_skills/install_prunes_directories_emptied_by_stale_file_removal",
       "tags": [],
       "status": "passed",
-      "duration_ms": 10,
+      "duration_ms": 8,
       "steps": [
         {
           "phase": "given",
@@ -3224,7 +3224,7 @@
       "slug": "cli_skills/install_removes_a_link_where_a_skill_directory_goes",
       "tags": [],
       "status": "passed",
-      "duration_ms": 5,
+      "duration_ms": 4,
       "steps": [
         {
           "phase": "given",
@@ -3336,7 +3336,7 @@
       "slug": "plugin/a_scenario_reaches_the_report_with_its_tags_and_term_refs",
       "tags": [],
       "status": "passed",
-      "duration_ms": 34,
+      "duration_ms": 29,
       "steps": [
         {
           "phase": "given",
@@ -3518,7 +3518,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 36,
+      "duration_ms": 26,
       "steps": [
         {
           "phase": "given",
@@ -3604,7 +3604,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 50,
+      "duration_ms": 43,
       "steps": [
         {
           "phase": "given",
@@ -3700,7 +3700,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 22,
+      "duration_ms": 19,
       "steps": [
         {
           "phase": "given",
@@ -3798,7 +3798,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 35,
+      "duration_ms": 27,
       "steps": [
         {
           "phase": "given",
@@ -3878,7 +3878,7 @@
       "slug": "plugin/unannotated_test_not_in_report",
       "tags": [],
       "status": "passed",
-      "duration_ms": 30,
+      "duration_ms": 26,
       "steps": [
         {
           "phase": "given",
@@ -3987,7 +3987,7 @@
       "slug": "plugin/step_fixture_appears_as_given_step",
       "tags": [],
       "status": "passed",
-      "duration_ms": 30,
+      "duration_ms": 26,
       "steps": [
         {
           "phase": "given",
@@ -4116,7 +4116,7 @@
       "slug": "plugin/a_scenario_is_timed_from_past_its_step_fixture_setup",
       "tags": [],
       "status": "passed",
-      "duration_ms": 537,
+      "duration_ms": 539,
       "steps": [
         {
           "phase": "given",
@@ -4243,7 +4243,7 @@
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 31,
+      "duration_ms": 43,
       "steps": [
         {
           "phase": "given",
@@ -4808,7 +4808,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 20,
+      "duration_ms": 17,
       "steps": [
         {
           "phase": "given",
@@ -4921,7 +4921,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 58,
+      "duration_ms": 25,
       "steps": [
         {
           "phase": "given",
@@ -5042,7 +5042,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 23,
+      "duration_ms": 26,
       "steps": [
         {
           "phase": "given",
@@ -5393,7 +5393,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 18,
+      "duration_ms": 17,
       "steps": [
         {
           "phase": "given",
@@ -5516,7 +5516,7 @@
         "spec/language-neutral-schema"
       ],
       "status": "passed",
-      "duration_ms": 58,
+      "duration_ms": 56,
       "steps": [
         {
           "phase": "given",
@@ -5707,7 +5707,7 @@
       "slug": "plugin/given_and_pytest_fixture_stack_in_either_order",
       "tags": [],
       "status": "passed",
-      "duration_ms": 105,
+      "duration_ms": 113,
       "steps": [
         {
           "phase": "given",
@@ -5926,7 +5926,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 53,
+      "duration_ms": 52,
       "steps": [
         {
           "phase": "given",
@@ -6062,7 +6062,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 41,
+      "duration_ms": 42,
       "steps": [
         {
           "phase": "given",
@@ -6435,7 +6435,7 @@
         "spec/lambda-text"
       ],
       "status": "passed",
-      "duration_ms": 29,
+      "duration_ms": 27,
       "steps": [
         {
           "phase": "given",
@@ -6569,7 +6569,7 @@
         "spec/definition-refs"
       ],
       "status": "passed",
-      "duration_ms": 30,
+      "duration_ms": 27,
       "steps": [
         {
           "phase": "given",
@@ -6776,7 +6776,7 @@
       "slug": "plugin/scenario_matched_against_two_stories",
       "tags": [],
       "status": "passed",
-      "duration_ms": 28,
+      "duration_ms": 27,
       "steps": [
         {
           "phase": "given",
@@ -6936,7 +6936,7 @@
       "slug": "plugin/a_declared_story_no_scenario_covers_appears",
       "tags": [],
       "status": "passed",
-      "duration_ms": 27,
+      "duration_ms": 26,
       "steps": [
         {
           "phase": "given",
@@ -7072,7 +7072,7 @@
       "slug": "plugin/a_pinned_scenario_still_counts_its_step_pins",
       "tags": [],
       "status": "passed",
-      "duration_ms": 29,
+      "duration_ms": 30,
       "steps": [
         {
           "phase": "given",
@@ -7214,7 +7214,7 @@
       "slug": "plugin/a_step_pin_into_a_story_outside_stories_covers_it",
       "tags": [],
       "status": "passed",
-      "duration_ms": 27,
+      "duration_ms": 63,
       "steps": [
         {
           "phase": "given",
@@ -7363,7 +7363,7 @@
       "slug": "plugin/a_wide_fixture_pin_counts_in_every_scenario_it_reaches",
       "tags": [],
       "status": "passed",
-      "duration_ms": 28,
+      "duration_ms": 29,
       "steps": [
         {
           "phase": "given",
@@ -7648,7 +7648,7 @@
       "slug": "plugin/a_given_annotation_retells_the_step_fixture_pins",
       "tags": [],
       "status": "passed",
-      "duration_ms": 84,
+      "duration_ms": 81,
       "steps": [
         {
           "phase": "given",
@@ -7875,7 +7875,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 301,
+      "duration_ms": 298,
       "steps": [
         {
           "phase": "given",
@@ -8002,7 +8002,7 @@
       "slug": "plugin/glossary_in_a_test_module_is_discovered_without_a_story",
       "tags": [],
       "status": "passed",
-      "duration_ms": 28,
+      "duration_ms": 31,
       "steps": [
         {
           "phase": "given",
@@ -8117,7 +8117,7 @@
       "slug": "plugin/a_glossary_constructed_in_a_test_does_not_count",
       "tags": [],
       "status": "passed",
-      "duration_ms": 26,
+      "duration_ms": 28,
       "steps": [
         {
           "phase": "given",
@@ -8220,7 +8220,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 18,
+      "duration_ms": 26,
       "steps": [
         {
           "phase": "given",
@@ -8450,7 +8450,7 @@
       "slug": "plugin/a_given_annotation_survives_a_type_only_import",
       "tags": [],
       "status": "passed",
-      "duration_ms": 28,
+      "duration_ms": 29,
       "steps": [
         {
           "phase": "given",
@@ -8563,7 +8563,7 @@
         "spec/lambda-text"
       ],
       "status": "passed",
-      "duration_ms": 28,
+      "duration_ms": 29,
       "steps": [
         {
           "phase": "given",
@@ -8687,7 +8687,7 @@
         "spec/lambda-text"
       ],
       "status": "passed",
-      "duration_ms": 28,
+      "duration_ms": 30,
       "steps": [
         {
           "phase": "given",
@@ -8828,7 +8828,7 @@
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 30,
+      "duration_ms": 31,
       "steps": [
         {
           "phase": "given",
@@ -8989,7 +8989,7 @@
       "slug": "plugin/no_output_flags_writes_nothing",
       "tags": [],
       "status": "passed",
-      "duration_ms": 16,
+      "duration_ms": 17,
       "steps": [
         {
           "phase": "given",
@@ -9086,7 +9086,7 @@
       "slug": "plugin/a_dash_prints_a_fenced_block",
       "tags": [],
       "status": "passed",
-      "duration_ms": 25,
+      "duration_ms": 26,
       "steps": [
         {
           "phase": "given",
@@ -9168,7 +9168,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 131,
+      "duration_ms": 127,
       "steps": [
         {
           "phase": "given",
@@ -9355,7 +9355,7 @@
       "slug": "plugin/given_md_lines_ini_drops_the_anchor_line",
       "tags": [],
       "status": "passed",
-      "duration_ms": 26,
+      "duration_ms": 29,
       "steps": [
         {
           "phase": "given",
@@ -9445,7 +9445,7 @@
       "slug": "plugin/given_md_source_shows_the_test_function",
       "tags": [],
       "status": "passed",
-      "duration_ms": 26,
+      "duration_ms": 27,
       "steps": [
         {
           "phase": "given",
@@ -9535,7 +9535,7 @@
       "slug": "plugin/each_report_path_writes_the_format_of_its_suffix",
       "tags": [],
       "status": "passed",
-      "duration_ms": 80,
+      "duration_ms": 86,
       "steps": [
         {
           "phase": "given",
@@ -9645,7 +9645,7 @@
       "slug": "plugin/an_html_path_alone_writes_no_json",
       "tags": [],
       "status": "passed",
-      "duration_ms": 79,
+      "duration_ms": 81,
       "steps": [
         {
           "phase": "given",
@@ -9826,7 +9826,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 20,
+      "duration_ms": 18,
       "steps": [
         {
           "phase": "given",
@@ -10017,7 +10017,7 @@
       "slug": "plugin/given_theme_cli_flag_sets_the_report_default",
       "tags": [],
       "status": "passed",
-      "duration_ms": 81,
+      "duration_ms": 80,
       "steps": [
         {
           "phase": "given",
@@ -10108,7 +10108,7 @@
       "slug": "plugin/md_on_stdout_is_utf8_on_a_codepage_console",
       "tags": [],
       "status": "passed",
-      "duration_ms": 335,
+      "duration_ms": 338,
       "steps": [
         {
           "phase": "given",
@@ -10182,7 +10182,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 9,
+      "duration_ms": 10,
       "steps": [
         {
           "phase": "given",
@@ -10285,7 +10285,7 @@
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 28,
+      "duration_ms": 29,
       "steps": [
         {
           "phase": "given",
@@ -10449,7 +10449,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 17,
+      "duration_ms": 18,
       "steps": [
         {
           "phase": "given",
@@ -10527,7 +10527,7 @@
       "slug": "plugin/the_marker_selects_the_scenarios_alone",
       "tags": [],
       "status": "passed",
-      "duration_ms": 18,
+      "duration_ms": 17,
       "steps": [
         {
           "phase": "given",
@@ -10665,7 +10665,7 @@
         "spec/boolean-phrases"
       ],
       "status": "passed",
-      "duration_ms": 28,
+      "duration_ms": 27,
       "steps": [
         {
           "phase": "given",
@@ -10832,7 +10832,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 31,
+      "duration_ms": 27,
       "steps": [
         {
           "phase": "given",
@@ -10975,7 +10975,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 17,
+      "duration_ms": 18,
       "steps": [
         {
           "phase": "given",
@@ -11232,7 +11232,7 @@
       "slug": "plugin_file_glossary/file_glossary_kinds_resolved_in_report",
       "tags": [],
       "status": "passed",
-      "duration_ms": 334,
+      "duration_ms": 340,
       "steps": [
         {
           "phase": "given",
@@ -11410,7 +11410,7 @@
         "spec/glossary-sections"
       ],
       "status": "passed",
-      "duration_ms": 390,
+      "duration_ms": 397,
       "steps": [
         {
           "phase": "given",
@@ -11614,7 +11614,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 84,
+      "duration_ms": 85,
       "steps": [
         {
           "phase": "given",
@@ -11721,7 +11721,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 81,
+      "duration_ms": 82,
       "steps": [
         {
           "phase": "given",
@@ -11896,7 +11896,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 74,
+      "duration_ms": 75,
       "steps": [
         {
           "phase": "given",
@@ -12047,7 +12047,7 @@
       "slug": "plugin_lint/disabled_by_default_records_no_sources_and_reports_nothing",
       "tags": [],
       "status": "passed",
-      "duration_ms": 17,
+      "duration_ms": 16,
       "steps": [
         {
           "phase": "given",
@@ -12511,7 +12511,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 68,
+      "duration_ms": 65,
       "steps": [
         {
           "phase": "given",
@@ -12752,7 +12752,7 @@
       "slug": "plugin_lint/the_flag_overrides_the_ini_in_both_directions",
       "tags": [],
       "status": "passed",
-      "duration_ms": 31,
+      "duration_ms": 37,
       "steps": [
         {
           "phase": "given",
@@ -12867,7 +12867,7 @@
       "slug": "plugin_lint/lint_error_does_not_mask_a_more_specific_exit_code",
       "tags": [],
       "status": "passed",
-      "duration_ms": 14,
+      "duration_ms": 15,
       "steps": [
         {
           "phase": "given",
@@ -13058,7 +13058,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 48,
+      "duration_ms": 49,
       "steps": [
         {
           "phase": "given",
@@ -13211,7 +13211,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 68,
+      "duration_ms": 24,
       "steps": [
         {
           "phase": "given",
@@ -13366,7 +13366,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 477,
+      "duration_ms": 480,
       "steps": [
         {
           "phase": "given",
@@ -15297,7 +15297,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 86
+        "line": 87
       },
       "story_ids": [],
       "pins": null
@@ -15416,7 +15416,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 99
+        "line": 100
       },
       "story_ids": [],
       "pins": null
@@ -15520,7 +15520,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 115
+        "line": 116
       },
       "story_ids": [],
       "pins": null
@@ -15623,7 +15623,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 133
+        "line": 134
       },
       "story_ids": [],
       "pins": null
@@ -15721,7 +15721,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 149
+        "line": 150
       },
       "story_ids": [],
       "pins": null
@@ -15823,7 +15823,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 168
+        "line": 169
       },
       "story_ids": [],
       "pins": null
@@ -15902,7 +15902,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 189
+        "line": 190
       },
       "story_ids": [],
       "pins": null
@@ -16007,7 +16007,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 208
+        "line": 209
       },
       "story_ids": [],
       "pins": null
@@ -16089,7 +16089,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 223
+        "line": 224
       },
       "story_ids": [],
       "pins": null
@@ -16175,7 +16175,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 243
+        "line": 244
       },
       "story_ids": [],
       "pins": null
@@ -16279,7 +16279,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 280
+        "line": 281
       },
       "story_ids": [],
       "pins": null
@@ -16474,7 +16474,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 307
+        "line": 308
       },
       "story_ids": [],
       "pins": null
@@ -16661,7 +16661,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 342
+        "line": 343
       },
       "story_ids": [],
       "pins": null
@@ -16767,7 +16767,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 378
+        "line": 379
       },
       "story_ids": [],
       "pins": null
@@ -16896,7 +16896,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 393
+        "line": 394
       },
       "story_ids": [],
       "pins": null
@@ -17013,7 +17013,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 440
+        "line": 441
       },
       "story_ids": [],
       "pins": null
@@ -17112,7 +17112,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 499
+        "line": 500
       },
       "story_ids": [],
       "pins": null
@@ -17271,7 +17271,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_file_glossary.py",
-        "line": 550
+        "line": 551
       },
       "story_ids": [],
       "pins": null
@@ -17486,7 +17486,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_glossary.py",
-        "line": 26
+        "line": 27
       },
       "story_ids": [],
       "pins": null
@@ -17636,7 +17636,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_glossary.py",
-        "line": 50
+        "line": 51
       },
       "story_ids": [],
       "pins": null
@@ -17746,7 +17746,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_glossary.py",
-        "line": 80
+        "line": 81
       },
       "story_ids": [],
       "pins": null
@@ -17863,7 +17863,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_glossary.py",
-        "line": 104
+        "line": 105
       },
       "story_ids": [],
       "pins": null
@@ -17963,7 +17963,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_glossary.py",
-        "line": 123
+        "line": 124
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -18129,7 +18129,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_glossary.py",
-        "line": 158
+        "line": 159
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -18211,7 +18211,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_glossary.py",
-        "line": 192
+        "line": 193
       },
       "story_ids": [],
       "pins": null
@@ -18313,7 +18313,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_glossary.py",
-        "line": 216
+        "line": 217
       },
       "story_ids": [],
       "pins": null
@@ -18421,7 +18421,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_glossary.py",
-        "line": 317
+        "line": 318
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -18429,23 +18429,19 @@
       "pins": null
     },
     {
-      "id": "tests/unit/capture/test_glossary.py::test_s_form_adds_the_regular_ending",
+      "id": "tests/unit/capture/test_glossary.py::test_lowercase_form_keeps_acronyms_and_mixed_case_words",
       "narration": {
-        "text": "The S-form adds the regular English ending and stays the same term",
+        "text": "The lowercase handle form lowercases only capitalized words",
         "parts": [
           {
-            "value": "The "
+            "value": "The lowercase "
           },
           {
-            "term_id": "s-form",
-            "display": "S-form"
+            "term_id": "handle",
+            "display": "handle"
           },
           {
-            "value": " adds the regular English ending and stays the same "
-          },
-          {
-            "term_id": "term",
-            "display": "term"
+            "value": " form lowercases only capitalized words"
           }
         ]
       },
@@ -18456,7 +18452,7 @@
         "test_glossary"
       ],
       "case_identity": null,
-      "slug": "glossary/s_form_adds_the_regular_ending",
+      "slug": "glossary/lowercase_form_keeps_acronyms_and_mixed_case_words",
       "tags": [],
       "status": "passed",
       "duration_ms": 0,
@@ -18492,17 +18488,259 @@
         {
           "phase": "when",
           "narration": {
-            "text": "its S-form is taken",
+            "text": "its lowercase handle form is taken",
             "parts": [
               {
-                "value": "its "
+                "value": "its lowercase "
               },
               {
-                "term_id": "s-form",
-                "display": "S-form"
+                "term_id": "handle",
+                "display": "handle"
               },
               {
-                "value": " is taken"
+                "value": " form is taken"
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "it reads {lowered}",
+            "parts": [
+              {
+                "value": "it reads "
+              },
+              {
+                "name": "lowered",
+                "column_id": "lowered",
+                "literal": true,
+                "phrases": null
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        }
+      ],
+      "parameters": {
+        "columns": [
+          {
+            "id": "canonical",
+            "name": "canonical",
+            "kind": "param"
+          },
+          {
+            "id": "lowered",
+            "name": "lowered",
+            "kind": "param"
+          }
+        ],
+        "cases": [
+          {
+            "id": "Booking Request-booking request",
+            "node_id": "tests/unit/capture/test_glossary.py::test_lowercase_form_keeps_acronyms_and_mixed_case_words[Booking Request-booking request]",
+            "values": [
+              "'Booking Request'",
+              "'booking request'"
+            ],
+            "status": "passed",
+            "error": null,
+            "custom_id": false,
+            "reason": null
+          },
+          {
+            "id": "LLM Call-LLM call",
+            "node_id": "tests/unit/capture/test_glossary.py::test_lowercase_form_keeps_acronyms_and_mixed_case_words[LLM Call-LLM call]",
+            "values": [
+              "'LLM Call'",
+              "'LLM call'"
+            ],
+            "status": "passed",
+            "error": null,
+            "custom_id": false,
+            "reason": null
+          },
+          {
+            "id": "Check-In-check-in",
+            "node_id": "tests/unit/capture/test_glossary.py::test_lowercase_form_keeps_acronyms_and_mixed_case_words[Check-In-check-in]",
+            "values": [
+              "'Check-In'",
+              "'check-in'"
+            ],
+            "status": "passed",
+            "error": null,
+            "custom_id": false,
+            "reason": null
+          },
+          {
+            "id": "Plan B-plan B",
+            "node_id": "tests/unit/capture/test_glossary.py::test_lowercase_form_keeps_acronyms_and_mixed_case_words[Plan B-plan B]",
+            "values": [
+              "'Plan B'",
+              "'plan B'"
+            ],
+            "status": "passed",
+            "error": null,
+            "custom_id": false,
+            "reason": null
+          },
+          {
+            "id": "E-Mail-e-mail",
+            "node_id": "tests/unit/capture/test_glossary.py::test_lowercase_form_keeps_acronyms_and_mixed_case_words[E-Mail-e-mail]",
+            "values": [
+              "'E-Mail'",
+              "'e-mail'"
+            ],
+            "status": "passed",
+            "error": null,
+            "custom_id": false,
+            "reason": null
+          },
+          {
+            "id": "LLM-Based Search-LLM-based search",
+            "node_id": "tests/unit/capture/test_glossary.py::test_lowercase_form_keeps_acronyms_and_mixed_case_words[LLM-Based Search-LLM-based search]",
+            "values": [
+              "'LLM-Based Search'",
+              "'LLM-based search'"
+            ],
+            "status": "passed",
+            "error": null,
+            "custom_id": false,
+            "reason": null
+          },
+          {
+            "id": "iPhone-iPhone",
+            "node_id": "tests/unit/capture/test_glossary.py::test_lowercase_form_keeps_acronyms_and_mixed_case_words[iPhone-iPhone]",
+            "values": [
+              "'iPhone'",
+              "'iPhone'"
+            ],
+            "status": "passed",
+            "error": null,
+            "custom_id": false,
+            "reason": null
+          },
+          {
+            "id": "McDonald-McDonald",
+            "node_id": "tests/unit/capture/test_glossary.py::test_lowercase_form_keeps_acronyms_and_mixed_case_words[McDonald-McDonald]",
+            "values": [
+              "'McDonald'",
+              "'McDonald'"
+            ],
+            "status": "passed",
+            "error": null,
+            "custom_id": false,
+            "reason": null
+          }
+        ]
+      },
+      "error": null,
+      "reason": null,
+      "source": {
+        "relpath": "tests/unit/capture/test_glossary.py",
+        "line": 372
+      },
+      "story_ids": [],
+      "pins": null
+    },
+    {
+      "id": "tests/unit/capture/test_glossary.py::test_s_form_chains_with_lowercase_form",
+      "narration": {
+        "text": "The S-form and lowercase handle forms chain, and every reading stays the same term",
+        "parts": [
+          {
+            "value": "The "
+          },
+          {
+            "term_id": "s-form",
+            "display": "S-form"
+          },
+          {
+            "value": " and lowercase "
+          },
+          {
+            "term_id": "handle",
+            "display": "handle"
+          },
+          {
+            "value": " forms chain, and every reading stays the same "
+          },
+          {
+            "term_id": "term",
+            "display": "term"
+          }
+        ]
+      },
+      "suite": [
+        "tests",
+        "unit",
+        "capture",
+        "test_glossary"
+      ],
+      "case_identity": null,
+      "slug": "glossary/s_form_chains_with_lowercase_form",
+      "tags": [],
+      "status": "passed",
+      "duration_ms": 0,
+      "steps": [
+        {
+          "phase": "given",
+          "narration": {
+            "text": "a term named {canonical}",
+            "parts": [
+              {
+                "value": "a "
+              },
+              {
+                "term_id": "term",
+                "display": "term"
+              },
+              {
+                "value": " named "
+              },
+              {
+                "name": "canonical",
+                "column_id": "canonical",
+                "literal": true,
+                "phrases": null
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "when",
+          "narration": {
+            "text": "the handle forms {forms} are applied in order",
+            "parts": [
+              {
+                "value": "the "
+              },
+              {
+                "term_id": "handle",
+                "display": "handle"
+              },
+              {
+                "value": " forms "
+              },
+              {
+                "name": "forms",
+                "column_id": "forms",
+                "literal": true,
+                "phrases": null
+              },
+              {
+                "value": " are applied in order"
               }
             ]
           },
@@ -18548,6 +18786,11 @@
             "kind": "param"
           },
           {
+            "id": "forms",
+            "name": "forms",
+            "kind": "param"
+          },
+          {
             "id": "reading",
             "name": "reading",
             "kind": "param"
@@ -18555,10 +18798,11 @@
         ],
         "cases": [
           {
-            "id": "Room-Rooms",
-            "node_id": "tests/unit/capture/test_glossary.py::test_s_form_adds_the_regular_ending[Room-Rooms]",
+            "id": "Room-s-Rooms",
+            "node_id": "tests/unit/capture/test_glossary.py::test_s_form_chains_with_lowercase_form[Room-s-Rooms]",
             "values": [
               "'Room'",
+              "'s'",
               "'Rooms'"
             ],
             "status": "passed",
@@ -18567,11 +18811,38 @@
             "reason": null
           },
           {
-            "id": "Box-Boxes",
-            "node_id": "tests/unit/capture/test_glossary.py::test_s_form_adds_the_regular_ending[Box-Boxes]",
+            "id": "Room-l.s-rooms",
+            "node_id": "tests/unit/capture/test_glossary.py::test_s_form_chains_with_lowercase_form[Room-l.s-rooms]",
+            "values": [
+              "'Room'",
+              "'l.s'",
+              "'rooms'"
+            ],
+            "status": "passed",
+            "error": null,
+            "custom_id": false,
+            "reason": null
+          },
+          {
+            "id": "Room-s.l-rooms",
+            "node_id": "tests/unit/capture/test_glossary.py::test_s_form_chains_with_lowercase_form[Room-s.l-rooms]",
+            "values": [
+              "'Room'",
+              "'s.l'",
+              "'rooms'"
+            ],
+            "status": "passed",
+            "error": null,
+            "custom_id": false,
+            "reason": null
+          },
+          {
+            "id": "Box-l.s-boxes",
+            "node_id": "tests/unit/capture/test_glossary.py::test_s_form_chains_with_lowercase_form[Box-l.s-boxes]",
             "values": [
               "'Box'",
-              "'Boxes'"
+              "'l.s'",
+              "'boxes'"
             ],
             "status": "passed",
             "error": null,
@@ -18579,11 +18850,12 @@
             "reason": null
           },
           {
-            "id": "Category-Categories",
-            "node_id": "tests/unit/capture/test_glossary.py::test_s_form_adds_the_regular_ending[Category-Categories]",
+            "id": "Category-l.s-categories",
+            "node_id": "tests/unit/capture/test_glossary.py::test_s_form_chains_with_lowercase_form[Category-l.s-categories]",
             "values": [
               "'Category'",
-              "'Categories'"
+              "'l.s'",
+              "'categories'"
             ],
             "status": "passed",
             "error": null,
@@ -18591,10 +18863,11 @@
             "reason": null
           },
           {
-            "id": "API key-API keys",
-            "node_id": "tests/unit/capture/test_glossary.py::test_s_form_adds_the_regular_ending[API key-API keys]",
+            "id": "API Key-l.s-API keys",
+            "node_id": "tests/unit/capture/test_glossary.py::test_s_form_chains_with_lowercase_form[API Key-l.s-API keys]",
             "values": [
-              "'API key'",
+              "'API Key'",
+              "'l.s'",
               "'API keys'"
             ],
             "status": "passed",
@@ -18603,10 +18876,11 @@
             "reason": null
           },
           {
-            "id": "API-APIs",
-            "node_id": "tests/unit/capture/test_glossary.py::test_s_form_adds_the_regular_ending[API-APIs]",
+            "id": "API-s-APIs",
+            "node_id": "tests/unit/capture/test_glossary.py::test_s_form_chains_with_lowercase_form[API-s-APIs]",
             "values": [
               "'API'",
+              "'s'",
               "'APIs'"
             ],
             "status": "passed",
@@ -18615,10 +18889,11 @@
             "reason": null
           },
           {
-            "id": "book-books",
-            "node_id": "tests/unit/capture/test_glossary.py::test_s_form_adds_the_regular_ending[book-books]",
+            "id": "book-s-books",
+            "node_id": "tests/unit/capture/test_glossary.py::test_s_form_chains_with_lowercase_form[book-s-books]",
             "values": [
               "'book'",
+              "'s'",
               "'books'"
             ],
             "status": "passed",
@@ -18632,15 +18907,15 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_glossary.py",
-        "line": 371
+        "line": 397
       },
       "story_ids": [],
       "pins": null
     },
     {
-      "id": "tests/unit/capture/test_glossary.py::test_s_form_applies_to_a_called_form",
+      "id": "tests/unit/capture/test_glossary.py::test_s_form_and_lowercase_form_apply_to_a_called_form",
       "narration": {
-        "text": "The S-form also applies to a called form",
+        "text": "The S-form and lowercase handle forms also apply to a called form",
         "parts": [
           {
             "value": "The "
@@ -18650,7 +18925,14 @@
             "display": "S-form"
           },
           {
-            "value": " also applies to a called form"
+            "value": " and lowercase "
+          },
+          {
+            "term_id": "handle",
+            "display": "handle"
+          },
+          {
+            "value": " forms also apply to a called form"
           }
         ]
       },
@@ -18661,7 +18943,7 @@
         "test_glossary"
       ],
       "case_identity": null,
-      "slug": "glossary/s_form_applies_to_a_called_form",
+      "slug": "glossary/s_form_and_lowercase_form_apply_to_a_called_form",
       "tags": [],
       "status": "passed",
       "duration_ms": 0,
@@ -18691,17 +18973,10 @@
         {
           "phase": "when",
           "narration": {
-            "text": "the S-form of it called as \"suite\" is taken",
+            "text": "it is called as \"Deluxe Suite\" and both forms are applied",
             "parts": [
               {
-                "value": "the "
-              },
-              {
-                "term_id": "s-form",
-                "display": "S-form"
-              },
-              {
-                "value": " of it called as \"suite\" is taken"
+                "value": "it is called as \"Deluxe Suite\" and both forms are applied"
               }
             ]
           },
@@ -18713,10 +18988,10 @@
         {
           "phase": "then",
           "narration": {
-            "text": "it reads \"suites\" and refers to the same term",
+            "text": "it reads \"deluxe suites\" and refers to the same term",
             "parts": [
               {
-                "value": "it reads \"suites\" and refers to the same "
+                "value": "it reads \"deluxe suites\" and refers to the same "
               },
               {
                 "term_id": "term",
@@ -18735,7 +19010,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_glossary.py",
-        "line": 396
+        "line": 424
       },
       "story_ids": [],
       "pins": null
@@ -18824,7 +19099,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_glossary.py",
-        "line": 409
+        "line": 438
       },
       "story_ids": [],
       "pins": null
@@ -18897,7 +19172,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_glossary.py",
-        "line": 422
+        "line": 451
       },
       "story_ids": [],
       "pins": null
@@ -19031,7 +19306,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/capture/test_glossary.py",
-        "line": 447
+        "line": 476
       },
       "story_ids": [],
       "pins": null
@@ -27489,7 +27764,7 @@
       "slug": "check/update_refuses_a_document_that_changed_while_it_ran",
       "tags": [],
       "status": "passed",
-      "duration_ms": 3,
+      "duration_ms": 0,
       "steps": [
         {
           "phase": "given",
@@ -28189,7 +28464,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 0,
       "steps": [
         {
           "phase": "given",
@@ -29909,7 +30184,7 @@
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 2,
+      "duration_ms": 3,
       "steps": [
         {
           "phase": "given",
@@ -30310,7 +30585,7 @@
         "spec/term-citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -30933,7 +31208,7 @@
         "spec/term-citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -36627,7 +36902,7 @@
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 2,
       "steps": [
         {
           "phase": "given",
@@ -44524,7 +44799,7 @@
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 76,
+      "duration_ms": 77,
       "steps": [
         {
           "phase": "given",
@@ -45042,7 +45317,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 105,
+      "duration_ms": 104,
       "steps": [
         {
           "phase": "given",
@@ -49744,7 +50019,7 @@
         "kind": null,
         "canonical": "Handle",
         "definition": {
-          "text": "What a glossary hands back for a **term**, from every accessor (`g.actor(...)`, `g.term('foo')`, `g['Guest']`). Steps, scenario titles and sentences interpolate it in one of three surface forms, each rendered as a **term ref**: *bare* (the canonical name, or a lookup's own spelling of it: `g['guest']` reads *guest*), `.s` (the **S-form**), or *called* (`room('Deluxe Suite')`: an **instance** or an **inflection**). A story hands out a *sentence handle* the same way, by name or by number, which `pins=` takes.",
+          "text": "What a glossary hands back for a **term**, from every accessor (`g.actor(...)`, `g.term('foo')`, `g['Guest']`). Steps, scenario titles and sentences interpolate it in one of four surface forms, each rendered as a **term ref**: *bare* (the canonical name, or a lookup's own spelling of it: `g['guest']` reads *guest*), `.l` (lowercased, acronyms kept), `.s` (the **S-form**), or *called* (`room('Deluxe Suite')`: an **instance** or an **inflection**). A story hands out a *sentence handle* the same way, by name or by number, which `pins=` takes.",
           "parts": [
             {
               "value": "What a glossary hands back for a "
@@ -49754,14 +50029,14 @@
               "display": "term"
             },
             {
-              "value": ", from every accessor (`g.actor(...)`, `g.term('foo')`, `g['Guest']`). Steps, scenario titles and sentences interpolate it in one of three surface forms, each rendered as a "
+              "value": ", from every accessor (`g.actor(...)`, `g.term('foo')`, `g['Guest']`). Steps, scenario titles and sentences interpolate it in one of four surface forms, each rendered as a "
             },
             {
               "term_id": "term-ref",
               "display": "term ref"
             },
             {
-              "value": ": *bare* (the canonical name, or a lookup's own spelling of it: `g['guest']` reads *guest*), `.s` (the "
+              "value": ": *bare* (the canonical name, or a lookup's own spelling of it: `g['guest']` reads *guest*), `.l` (lowercased, acronyms kept), `.s` (the "
             },
             {
               "term_id": "s-form",

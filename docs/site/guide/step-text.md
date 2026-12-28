@@ -8,7 +8,7 @@ You can write step text in several forms. Which form to use depends on where the
 |---|---|---|
 | Plain string (including f-strings) | `with given('a cup')` <br> `with given(f'a {cup_size} cup')` | Shown as written. Python fills in an f-string before pytest-given sees it, so its values aren't highlighted. |
 | T-string | `with given(t'a {cup_size} cup')` | pytest-given fills in the values when the step runs. A value gets a color when its expression matches a parametrize argument, and a neutral highlight otherwise. |
-| T-string in `@scenario(...)` | `@scenario(t'Brew {case.cup_size} ml')` <br> `@scenario(t'A {g["guest"]} checks in')` | `case.cup_size` shows a parametrize argument (see [Scenario titles](parametrized.md#scenario-titles)), and a glossary handle becomes a term ref. Any other value raises `PytestGivenError`. |
+| T-string in `@scenario(...)` | `@scenario(t'Brew {case.cup_size} ml')` <br> `@scenario(t'A {guest.l} checks in')` | `case.cup_size` shows a parametrize argument (see [Scenario titles](parametrized.md#scenario-titles)), and a glossary handle becomes a term ref. Any other value raises `PytestGivenError`. |
 | Lambda on a helper-function decorator | `@when(lambda amount: t'I insert {amount}')` | Called with the helper's arguments on each call. Each of its parameters must have the name of one of the helper's; `*args` and `**kwargs` don't count. Any other name raises `PytestGivenError` when the helper is decorated. |
 | Lambda in a given annotation | `def test(size: Annotated[int, given(lambda size: t'a {size} ml cup')])` | Called with the test's arguments, parametrized or from a fixture, before the test body runs. Each of its parameters must have the name of one of the test's. |
 

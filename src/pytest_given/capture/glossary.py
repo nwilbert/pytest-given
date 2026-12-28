@@ -16,6 +16,7 @@ from ..model import (
     TermKind,
     avoided_word,
     id_derive,
+    l_form,
     name_key,
     name_keys,
     s_form,
@@ -172,10 +173,18 @@ class TermHandleBase:
         settles it."""
         return self.term.kind
 
+    # Named for brevity inside a t-string (`{guest.l.s}`), at the cost of E743's
+    # l-versus-1 ambiguity.
+    @property
+    def l(self) -> TermInstance:  # noqa: E743
+        """This reading lowercased — the common mid-sentence form
+        (``guest.l`` instead of ``guest('guest')``)."""
+        return self._reading(l_form(self.display))
+
     @property
     def s(self) -> TermInstance:
         """This reading's S-form — a plural, or a verb's third person singular
-        (``room.s``, ``book.s``)."""
+        (``room.s``, ``room.l.s``)."""
         return self._reading(s_form(self.display))
 
     def _reading(self, display: str) -> TermInstance:

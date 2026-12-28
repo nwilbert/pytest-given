@@ -31,17 +31,18 @@ Every declared term appears in the report, whether a test uses it or not.
 
 A **term ref** is a glossary term used in a step or a scenario title. To create one, put a handle into a [t-string](step-text.md), like `t'a {guest} {book.s} a {room}'`. The report shows each term ref as a highlighted word with the term's definition on hover.
 
-A term ref has three forms. Use the simplest one that fits your sentence:
+A term ref has four forms. Use the simplest one that fits your sentence:
 
-- **`{guest}`** shows the term as declared: *Guest*. In the middle of a sentence, [look the term up](#looking-up-a-term) in lowercase instead: `{g['guest']}` reads *guest*.
+- **`{guest}`** shows the term as declared: *Guest*.
+- **`{guest.l}`** shows the term in lowercase: *guest*. This is the usual form in the middle of a sentence. Only capitalized words are lowercased, so acronyms keep their case: `LLM Call` reads *LLM call*.
 - **`{room.s}`** shows the term's **S-form**: the plural of a noun (*Rooms*), or the third person singular of a verb (`book.s` reads *books*). It adds -s to the last word, -es after s, x, z, ch or sh, and turns a consonant + y into -ies. An irregular form, such as *people* or *checks in*, needs the called form below.
-- **`guest('Alice')`** shows any other text: an irregular form (`person('people')`), another verb form (`search('searches for')`), or a specific instance (`guest('Alice')`). Don't write `guest('Guest')`, `guest('guest')` or `room('rooms')`; use `{guest}`, `{g['guest']}` or `{g['room'].s}` instead. The Glossary tab lists every called form of a term under *Other forms*, whether it names an instance or is another form of the word.
+- **`guest('Alice')`** shows any other text: an irregular form (`person('people')`), another verb form (`search('searches for')`), or a specific instance (`guest('Alice')`). Don't write `guest('Guest')`, `guest('guest')` or `room('rooms')`; use `{guest}`, `{guest.l}` or `{room.l.s}` instead. The Glossary tab lists every called form of a term under *Other forms*, whether it names an instance or is another form of the word.
 
-`.s` also applies to the called form: `{room('suite').s}` reads *suites*. All forms work on every handle, including handles you look up by name.
+`.l` and `.s` chain and also apply to the called form: `{room.l.s}` reads *rooms*, `{room('suite').s}` reads *suites*. All forms work on every handle, including handles you look up by name.
 
 ### Looking up a term
 
-`g['Guest']` looks a term up by name, in any case, and reads the way you spell it. It works on every glossary, also for a term you have a variable for:
+`g['Guest']` looks a term up by name, in any case, and reads the way you spell it, so a lookup doesn't need `.l`:
 
 | Lookup | Reads |
 |--------|-------|

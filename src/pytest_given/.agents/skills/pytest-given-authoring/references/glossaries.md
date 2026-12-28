@@ -53,13 +53,14 @@ with when(t'a {g["guest"]} {g["book"].s} a {g["room"]}'):
     ...
 ```
 
-**A looked-up handle reads as you spell it.** The lookup ignores case, so `g['room']` and `g['Room']` name the same term and read *room* and *Room*. Write the lowercase spelling in the middle of a sentence and the capitalized one at the start of a title. Keep an acronym's capitals (`g['LLM call']`). A hyphen for a space reads as written too (`g['parameter-table']`). Any other spelling the lookup accepts reads as the glossary spells the term. So write `g['room']`, not `g['Room']('room')`, and prefer it to a variable declared as `Room` in the middle of a sentence.
+**A looked-up handle reads as you spell it.** The lookup ignores case, so `g['room']` and `g['Room']` name the same term and read *room* and *Room*. Write the lowercase spelling in the middle of a sentence and the capitalized one at the start of a title. Keep an acronym's capitals (`g['LLM call']`). A hyphen for a space reads as written too (`g['parameter-table']`). Any other spelling the lookup accepts reads as the glossary spells the term. So write `g['room']`, not `g['Room'].l` or `g['Room']('room')`. For a term you have a variable for, use the variable's `.l` instead of a lookup, so that the term has one name in your code.
 
-Every handle offers the same three forms, whether you captured it (`guest = g.actor(...)`) or looked it up (`g['guest']`). Pick the simplest form that gives the word you need:
+Every handle offers the same four forms, whether you captured it (`guest = g.actor(...)`) or looked it up (`g['guest']`). Pick the simplest form that gives the word you need:
 
 - **Bare handle:** renders a lookup's spelling, or a variable's canonical text.
-- **`.s`:** the S-form. `room.s` renders *Rooms* and `book.s` renders *books*. `g['room'].s` renders *rooms*. Prefer it to `room('rooms')`. It only adds -s, -es or -ies to the last word; anything else (*people*, *checks in*) needs the called form.
-- **Called:** `g['search']('searches for')` supplies any *other* wording: an irregular plural (`person('people')`), another inflection, or a concrete instance (`organizer('Carol')`). The Glossary tab lists them all under *Other forms*. `.s` works on it too.
+- **`.l`:** `guest.l` renders a variable's text in lowercase, the usual form in the middle of a sentence. Acronyms keep their case (`LLM Call` becomes *LLM call*). Prefer it to `guest('guest')`.
+- **`.s`:** the S-form. `room.s` renders *Rooms* and `book.s` renders *books*. It chains with `.l` (`room.l.s` and `g['room'].s` both render *rooms*). Prefer it to `room('rooms')`. It only adds -s, -es or -ies to the last word; anything else (*people*, *checks in*) needs the called form.
+- **Called:** `g['search']('searches for')` supplies any *other* wording: an irregular plural (`person('people')`), another inflection, or a concrete instance (`organizer('Carol')`). The Glossary tab lists them all under *Other forms*. `.l` and `.s` work on it too.
 
 ## Naming terms
 

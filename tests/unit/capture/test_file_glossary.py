@@ -77,6 +77,7 @@ def test_forms_build_on_the_spelling_looked_up(glossary_file):
     glossary = TableGlossary(glossary_file)
     assert glossary['room'].s.display == 'rooms'
     assert glossary['Room'].s.display == 'Rooms'
+    assert glossary['ROOM'].l.display == 'ROOM'
 
 
 def test_whitespace_around_a_looked_up_name_is_not_read(glossary_file):

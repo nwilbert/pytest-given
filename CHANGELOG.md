@@ -22,7 +22,6 @@ form `## [x.y.z] - YYYY-MM-DD`.
 ### Changed
 
 - **Breaking.** A term looked up by name reads as the lookup spells it (`g['guest']` reads *guest*): to keep the glossary's spelling in the report, write the name as the glossary does.
-- **Breaking.** A handle has no lowercase form `.l` anymore: replace `guest.l` with a lowercase lookup, `g['guest']`, and `guest.l.s` with `g['guest'].s`.
 - **Breaking.** `g.term('foo')` declares a term without a kind, on a glossary or a section, in place of `g('foo')`; on a Markdown glossary, replace `g('foo')` with `g['foo']`.
 - **Breaking.** `@scenario` takes `tags` by keyword only: write `tags=['checkout']`.
 - **Breaking.** `--given-report PATH`, whose suffix names the format and which can be repeated, replaces `--given-json`, `--given-html` and `--given-md`: write `--given-report given-report/report.json` for a bare `--given-json`, `--given-report given-report/report.html` for a bare `--given-html`, and `--given-report -` for a bare `--given-md`.
