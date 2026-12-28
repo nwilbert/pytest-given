@@ -4430,6 +4430,44 @@ def test_a_lambda_given_annotation_is_left_out_when_setup_did_not_pass(
     assert data['scenarios'][0]['steps'] == []
 
 
+@pytest.mark.parametrize(
+    ('mark', 'params'),
+    [
+        ("@pytest.mark.parametrize('room', [101], indirect=True)", ''),
+        ('', '(params=[101])'),
+    ],
+    ids=['indirect', 'fixture-params'],
+)
+def test_a_lambda_given_annotation_does_not_read_the_param_of_a_failed_fixture(
+    pytester, tmp_path, mark, params
+):
+    """The test would have seen what the fixture makes of it, never the param
+    itself. A directly parametrized value is the test's own, reached or not."""
+    _result, s = _run_one_scenario(
+        pytester,
+        tmp_path,
+        f"""
+        from typing import Annotated
+
+        @pytest.fixture{params}
+        def room(request):
+            raise ValueError('no room')
+
+        @scenario('Booking a room')
+        {mark}
+        @pytest.mark.parametrize('nights', [3])
+        def test_it(
+            room: Annotated[int, given(lambda room: t'room {{room}}')],
+            nights: Annotated[int, given(lambda nights: t'{{nights}} nights')],
+        ):
+            with then('it is booked'):
+                pass
+        """,
+    )
+    assert s['status'] == 'error'
+    assert [step['narration']['text'] for step in s['steps']] == ['{nights} nights']
+
+
 def test_a_lambda_given_annotation_reads_a_parameter_with_a_default(pytester):
     _run_annotated(
         pytester, 'lambda room, nights: t\'room {room["number"]} for {nights}\''

@@ -2,8 +2,8 @@
 recorded onto the test that requested it.
 
 The plugin's coupling to pytest internals concentrates here: `fixturedef.func`,
-`fixturedef.cached_result` and `item.session._fixturemanager.getfixturedefs`
-are unavoidable, and none is public API.
+`fixturedef.cached_result`, `item.session._fixturemanager.getfixturedefs` and
+`item._fixtureinfo` are unavoidable, and none is public API.
 """
 
 import functools
@@ -158,9 +158,17 @@ def _bound_annotations(
 def _argument_values(item: pytest.Item) -> dict[str, object]:
     """The test's arguments by name, as far as its setup got: what a method is
     bound to, the defaults, the fixture values, and the parametrize values as
-    the parameter table shows them."""
+    the parameter table shows them.
+
+    A fixture that returned nothing has no value here, although the parameter
+    table then shows the param it was called with."""
     assert isinstance(item, pytest.Function)
     spec = session_state(item.config).param_info.get(NodeId(item.nodeid))
+    params = {
+        name: value
+        for name, value in (spec.params if spec else {}).items()
+        if name in item.funcargs or not _comes_from_fixture(item, name)
+    }
     parameters = signature_of(item.function).parameters
     values: dict[str, object] = {}
     if inspect.ismethod(item.obj):
@@ -168,7 +176,17 @@ def _argument_values(item: pytest.Item) -> dict[str, object]:
     for name, parameter in parameters.items():
         if parameter.default is not parameter.empty:
             values[name] = parameter.default
-    return {**values, **item.funcargs, **(spec.params if spec else {})}
+    return {**values, **item.funcargs, **params}
+
+
+def _comes_from_fixture(item: pytest.Function, name: str) -> bool:
+    """Whether the parametrized `name` is a fixture's param, rather than the
+    test's own argument. For the latter pytest puts a fixturedef of its own in
+    the item's table, which its fixture manager does not know, even where a
+    fixture of that name exists."""
+    used = item._fixtureinfo.name2fixturedefs[name][-1]
+    known = item.session._fixturemanager.getfixturedefs(name, item)
+    return used in (known or ())
 
 
 def _check_values_exist(
