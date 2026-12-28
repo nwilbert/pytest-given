@@ -1100,6 +1100,54 @@ def test_a_step_opened_later_or_decorating_a_local_helper_is_no_stray(pytester):
     pytester.runpytest().assert_outcomes(passed=1)
 
 
+@pytest.mark.parametrize('scope', ['function', 'module'])
+def test_an_unopened_step_that_a_fixture_returned_is_no_stray(pytester, scope):
+    """Which tests open it is theirs to choose, and with a wider scope the
+    first one to request it would answer for the others."""
+    pytester.makepyfile(
+        f"""
+        import pytest
+        from pytest_given import given, scenario, then, when_then
+
+        @pytest.fixture(scope={scope!r})
+        def cup():
+            return given("a cup")
+
+        @pytest.fixture(scope={scope!r})
+        def sale():
+            return when_then("I buy one", "it is sold")
+
+        @scenario("Not opened")
+        def test_not_opened(cup, sale):
+            with then("it holds"):
+                pass
+
+        @scenario("Opened")
+        def test_opened(cup, sale):
+            with cup:
+                pass
+        """
+    )
+    pytester.runpytest().assert_outcomes(passed=2)
+
+
+def test_an_unopened_step_kept_in_a_local_variable_is_refused(pytester):
+    pytester.makepyfile(
+        """
+        from pytest_given import given, scenario
+
+        @scenario("Picking")
+        def test_picking():
+            steps = {"tea": given("a tea"), "coffee": given("a coffee")}
+            with steps["tea"]:
+                pass
+        """
+    )
+    result = pytester.runpytest()
+    result.assert_outcomes(failed=1, errors=1)
+    result.stdout.fnmatch_lines(["*'given: a coffee' was never opened*"])
+
+
 def test_two_test_files_sharing_a_basename_render_fine(pytester, tmp_path):
     """`tests/unit/test_x.py` beside `tests/integration/test_x.py` is an
     ordinary layout, and their slugs must not collide."""

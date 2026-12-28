@@ -5,10 +5,11 @@ import contextlib
 import copy
 import time
 import warnings
+import weakref
 from collections.abc import Generator
 from contextvars import ContextVar
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Literal, NoReturn
+from typing import TYPE_CHECKING, Literal, NamedTuple, NoReturn
 
 from ..model import (
     FAILING_STATUSES,
@@ -67,6 +68,16 @@ class FixtureRecording:
     def __post_init__(self) -> None:
         if not self.stack:
             self.stack.append(self.root)
+
+
+class _UnopenedStep(NamedTuple):
+    """A step nothing has opened yet, with what its refusal says of it. The
+    step itself is held weakly: once nothing else holds it, nothing can open it.
+    """
+
+    step: weakref.ref[StepDescriptor]
+    label: str
+    phase: Phase
 
 
 _collector_var: ContextVar[Collector | None] = ContextVar('collector', default=None)
@@ -153,7 +164,7 @@ class Collector:
         self._active_recording: FixtureRecording | None = None
         self._active_fixture_descriptor: StepDescriptor | None = None
         # Steps created while recording that nothing has opened yet.
-        self.unopened_steps: list[StepDescriptor] = []
+        self._unopened_steps: list[_UnopenedStep] = []
 
     @property
     def state(self) -> RecordingState:
@@ -216,7 +227,7 @@ class Collector:
         )
         self._step_stack = []
         self._started_at = None
-        self.unopened_steps = []
+        self._unopened_steps = []
         self._state = 'test'
 
     def begin_timing(self) -> None:
@@ -241,30 +252,43 @@ class Collector:
         self._current_scenario = None
         self._step_stack = []
         self._started_at = None
-        self.unopened_steps = []
+        self._unopened_steps = []
         self._state = 'idle'
         return scenario
+
+    def note_created_step(self, step: StepDescriptor) -> None:
+        self._unopened_steps.append(
+            _UnopenedStep(weakref.ref(step), step.label, step.phase)
+        )
+
+    def note_opened_step(self, step: StepDescriptor) -> None:
+        self._unopened_steps = [
+            unopened for unopened in self._unopened_steps if unopened.step() is not step
+        ]
 
     @contextlib.contextmanager
     def reading_annotations(self) -> Generator[None]:
         """Keep the steps created in the block off the unopened ones: a given
         annotation evaluates lazily, and is grafted rather than opened."""
-        unopened = list(self.unopened_steps)
+        unopened = self._unopened_steps.copy()
         try:
             yield
         finally:
-            self.unopened_steps = unopened
+            self._unopened_steps = unopened
 
     def refuse_unopened_steps(self) -> None:
-        """Raise when the active scenario created a step without opening it."""
-        if self._current_scenario is None or not self.unopened_steps:
+        """Raise when the active scenario created a step that nothing opened
+        and nothing holds any more. One that a fixture returned is still held,
+        and another test may open it."""
+        if self._current_scenario is None:
             return
-        step = self.unopened_steps[0]
-        raise PytestGivenError(
-            f"'{step.label}' was never opened, so it "
-            f'would be missing from the report. A step needs a `with`: '
-            f'with {step.phase}(...):'
-        )
+        for step, label, phase in self._unopened_steps:
+            if step() is None:
+                raise PytestGivenError(
+                    f"'{label}' was never opened, so it "
+                    f'would be missing from the report. A step needs a `with`: '
+                    f'with {phase}(...):'
+                )
 
     def _elapsed_ms(self) -> int:
         """Milliseconds since `begin_timing`, or 0 when it was never called."""

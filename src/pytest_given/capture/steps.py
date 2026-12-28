@@ -68,7 +68,7 @@ def _awaiting_opening(step: StepDescriptor) -> StepDescriptor:
     its `with` would otherwise leave no trace."""
     collector = get_active_collector()
     if collector is not None and collector.recording:
-        collector.unopened_steps.append(step)
+        collector.note_created_step(step)
     return step
 
 
@@ -233,8 +233,8 @@ class StepDescriptor:
         """Take this step off the unopened ones: it was opened, or decorates a
         helper that opens it per call."""
         collector = get_active_collector()
-        if collector is not None and self in collector.unopened_steps:
-            collector.unopened_steps.remove(self)
+        if collector is not None:
+            collector.note_opened_step(self)
 
     def _validated(self, func: Callable[..., object]) -> inspect.Signature | None:
         """Reject the label forms `func` cannot carry, returning the signature
