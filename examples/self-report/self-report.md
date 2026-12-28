@@ -874,6 +874,71 @@
             pass
     ```
 
+## ✓ A parametrized value that closes a resource when it is deleted is not copied, so the test can still use it · 2 cases
+`tests/integration/test_plugin.py::test_a_value_owning_a_resource_is_not_copied` · parametrization
+
+- **given** a test over a fixture value with a connection {place}, which closes its descriptor when deleted
+    - 📎 suite — *see parameter table*
+- **when** the suite runs
+- **then** the test passes, its connection still open
+
+| place | suite |
+|---|---|
+| the value itself | suite |
+| inside a dict | suite |
+
+- **the value itself** — suite:
+    ```
+    import os
+    import pytest
+    from pytest_given import scenario, then
+
+    class Connection:
+        def __init__(self):
+            self.descriptor = os.open(os.devnull, os.O_RDONLY)
+
+        def __del__(self):
+            os.close(self.descriptor)
+
+    @pytest.fixture
+    def shop(request):
+        connection = Connection()
+        return connection
+
+    @scenario('Reading from the shop')
+    @pytest.mark.parametrize('shop', ['a'], indirect=True)
+    def test_read(shop):
+        connection = shop['connection'] if isinstance(shop, dict) else shop
+        with then('its connection is open'):
+            assert os.fstat(connection.descriptor)
+    ```
+
+- **inside a dict** — suite:
+    ```
+    import os
+    import pytest
+    from pytest_given import scenario, then
+
+    class Connection:
+        def __init__(self):
+            self.descriptor = os.open(os.devnull, os.O_RDONLY)
+
+        def __del__(self):
+            os.close(self.descriptor)
+
+    @pytest.fixture
+    def shop(request):
+        connection = Connection()
+        return {'name': 'shop', 'connection': connection}
+
+    @scenario('Reading from the shop')
+    @pytest.mark.parametrize('shop', ['a'], indirect=True)
+    def test_read(shop):
+        connection = shop['connection'] if isinstance(shop, dict) else shop
+        with then('its connection is open'):
+            assert os.fstat(connection.descriptor)
+    ```
+
 ## ✓ A «scenario» that fails as expected keeps its steps, error and reason under its own status
 `tests/integration/test_plugin.py::test_marked_expected_failure_is_xfailed`
 

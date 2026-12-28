@@ -2159,6 +2159,57 @@ def test_brew({'' if parametrized == 'nothing' else parametrized}):
         assert 'INTERNALERROR' not in result.stdout.str()
 
 
+_CONNECTION_VALUES = {
+    'the value itself': 'connection',
+    'inside a dict': "{'name': 'shop', 'connection': connection}",
+}
+
+
+@scenario(
+    'A parametrized value that closes a resource when it is deleted is not copied, '
+    'so the test can still use it',
+    tags=['parametrization'],
+)
+@pytest.mark.parametrize('place', _CONNECTION_VALUES)
+def test_a_value_owning_a_resource_is_not_copied(pytester, place):
+    """A copy made for the parameter table would share the descriptor, and
+    close it on being discarded."""
+    with given(
+        t'a test over a fixture value with a connection {place}, which closes its '
+        t'descriptor when deleted'
+    ):
+        suite = f"""
+import os
+import pytest
+from pytest_given import scenario, then
+
+class Connection:
+    def __init__(self):
+        self.descriptor = os.open(os.devnull, os.O_RDONLY)
+
+    def __del__(self):
+        os.close(self.descriptor)
+
+@pytest.fixture
+def shop(request):
+    connection = Connection()
+    return {_CONNECTION_VALUES[place]}
+
+@scenario('Reading from the shop')
+@pytest.mark.parametrize('shop', ['a'], indirect=True)
+def test_read(shop):
+    connection = shop['connection'] if isinstance(shop, dict) else shop
+    with then('its connection is open'):
+        assert os.fstat(connection.descriptor)
+"""
+        pytester.makepyfile(suite)
+        attach('suite', suite.strip())
+    with when('the suite runs'):
+        result = pytester.runpytest()
+    with then('the test passes, its connection still open'):
+        result.assert_outcomes(passed=1)
+
+
 # --- Skips and their reasons ---
 
 

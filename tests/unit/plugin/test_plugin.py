@@ -4,6 +4,7 @@ in integration tests; tested here directly so coverage hits 100%."""
 import inspect
 import textwrap
 import tomllib
+from dataclasses import dataclass
 from importlib.metadata import version
 from pathlib import Path
 from types import SimpleNamespace
@@ -687,6 +688,39 @@ def test_a_value_with_an_uncopyable_member_is_still_copied_itself() -> None:
     value.append(_Uncopyable())
     assert isinstance(snapshot, list)
     assert len(snapshot) == 1
+
+
+@dataclass
+class _Order:
+    items: list[str]
+
+
+def test_a_dataclass_is_snapshotted_with_the_plain_data_it_holds() -> None:
+    value = (_Order(['latte']), {'mocha'})
+    snapshot = snapshot_param_value(value)
+    value[0].items.append('cup')
+    value[1].add('cup')
+    assert snapshot == (_Order(['latte']), {'mocha'})
+
+
+class _Connection:
+    def __init__(self) -> None:
+        self.closed: list[bool] = []
+
+    def __copy__(self) -> _Connection:
+        raise AssertionError('copied')
+
+    def __deepcopy__(self, memo: object) -> _Connection:
+        raise AssertionError('copied')
+
+
+def test_a_live_object_in_plain_data_is_shared_with_its_snapshot() -> None:
+    """Only the data around it is copied: a copy of a live object may act on
+    what it shares with the original."""
+    value: dict[str, Any] = {'connection': _Connection(), 'names': ['a']}
+    snapshot = snapshot_param_value(value)
+    value['names'] += ['b']
+    assert snapshot == {'connection': value['connection'], 'names': ['a']}
 
 
 class _IdentityRepr:
