@@ -2,6 +2,7 @@
 the rest is public only because `plugin/` may import solely from a subpackage
 root."""
 
+from .annotations import annotated_given_descriptors
 from .collector import (
     Collector,
     FixtureRecording,
@@ -19,7 +20,6 @@ from .process_state import (
 )
 from .scenario import (
     ScenarioDecorator,
-    annotated_given_descriptors,
     scenario,
     scenario_marker,
 )

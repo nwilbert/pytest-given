@@ -124,10 +124,10 @@ def test_pytest_given_wrapper_frame_classified_internal() -> None:
 
 
 def test_pytest_given_annotated_reader_frame_classified_internal() -> None:
-    """`annotated_given_descriptors` lives in `capture/scenario.py` and raises
+    """`annotated_given_descriptors` lives in `capture/annotations.py` and raises
     from `pytest_runtest_setup`, so its frame is ours to hide."""
     text = (
-        'src/pytest_given/capture/scenario.py:134: in annotated_given_descriptors\n'
+        'src/pytest_given/capture/annotations.py:134: in annotated_given_descriptors\n'
         '    raise PytestGivenError(...)\n'
         'E   PytestGivenError: only given() is supported inside Annotated'
     )

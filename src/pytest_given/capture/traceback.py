@@ -16,6 +16,7 @@ from dataclasses import dataclass, field
 from .. import model
 from ..model import TracebackFrame
 from . import (
+    annotations,
     collector,
     file_glossary,
     glossary,
@@ -48,6 +49,7 @@ _INTERNAL_MODEL_MODULES = ('narration', 'text')
 _INTERNAL_SUFFIXES = tuple(
     f'/{module.replace(".", "/")}.py'
     for module in (
+        annotations.__name__,
         collector.__name__,
         file_glossary.__name__,
         glossary.__name__,

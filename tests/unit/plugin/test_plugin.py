@@ -16,13 +16,13 @@ import pytest_given
 from pytest_given import given, then, when
 from pytest_given import given as arrange
 from pytest_given.capture import FixtureRecording
+from pytest_given.capture.annotations import (
+    annotated_given_descriptors,
+)
 from pytest_given.capture.collector import (
     Collector,
     get_active_collector,
     set_active_collector,
-)
-from pytest_given.capture.scenario import (
-    annotated_given_descriptors,
 )
 from pytest_given.capture.source import file_source
 from pytest_given.capture.steps import StepDescriptor
