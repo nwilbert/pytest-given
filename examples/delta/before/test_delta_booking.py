@@ -99,6 +99,36 @@ def test_late_checkout():
         assert not allowed
 
 
+def floor_plan(booked):
+    """Drawn by hand, where a UI test would attach a screenshot, so that the
+    image is the same on every run."""
+    rooms = [
+        f'<g id="room-{number}" class="{"booked" if number in booked else "free"}" '
+        f'transform="translate({20 + 110 * index} 20)">'
+        f'<rect width="100" height="80" stroke="#444" '
+        f'fill="{"#ccc" if number in booked else "#fff"}"/>'
+        f'<text x="50" y="46">{number}</text></g>'
+        for index, number in enumerate(('101', '102', '103'))
+    ]
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="120" '
+        'font-family="sans-serif" font-size="16" text-anchor="middle">'
+        f'<rect width="360" height="120" fill="#fff"/>{"".join(rooms)}</svg>'
+    )
+
+
+@scenario('The floor plan marks what is booked', tags=['front-desk'])
+def test_floor_plan():
+    with given(t'three {room.s}, of which 102 is booked'):
+        booked = {'102'}
+    with when('the front desk opens the floor plan'):
+        plan = floor_plan(booked)
+        attach('Floor plan', plan, content_type='image/svg+xml')
+    with then('102 is marked as booked, and nothing else is'):
+        assert '<g id="room-102" class="booked"' in plan
+        assert plan.count('class="booked"') == 1
+
+
 @scenario('A quote names the nightly rate of a room')
 def test_quote_rate():
     with given(t'a free {room}'):
