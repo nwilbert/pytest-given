@@ -18,33 +18,36 @@ form `## [x.y.z] - YYYY-MM-DD`.
 - A term's card on a delta report lists its avoided words, marking the ones only one side has.
 - `@scenario(tags=...)` takes a single string as well as a list.
 - `@given` works above `@pytest.fixture` as well as below it.
+- A scenario title can show a parametrize argument and a glossary term together: `@scenario(t'{g["Barista"]} brews {case.size} ml')`.
+- A helper's step text can use any expression over the helper's arguments: `@when(lambda room: t'I book room {room.number}')`.
+- A given annotation can show fixture values too, and any expression over the test's arguments.
 
 ### Changed
 
 - **Breaking.** A term looked up by name appears in the report with the capitalization you write, not the glossary's: `g['guest']` now shows *guest* where it showed *Guest*, so write `g['Guest']` to keep the capital.
 - **Breaking.** `g.term('foo')` declares a term without a kind, on a glossary or a section, in place of `g('foo')`; on a Markdown glossary, replace `g('foo')` with `g['foo']`.
 - **Breaking.** `@scenario` takes `tags` by keyword only: write `tags=['checkout']`.
-- **Breaking.** `--given-report PATH`, whose suffix names the format and which can be repeated, replaces `--given-json`, `--given-html` and `--given-md`: write `--given-report given-report/report.json` for a bare `--given-json`, `--given-report given-report/report.html` for a bare `--given-html`, and `--given-report -` for a bare `--given-md`.
-- **Breaking.** `Template` is gone: in a scenario title, name a parametrize argument with `case` in a t-string, `@scenario(t'Brew {case.size} ml')` for `@scenario(Template('Brew {size} ml'))`; on helper decorators and in `Annotated[..., given(...)]`, write a lambda returning a t-string, `@when(lambda size: t'I brew {size} ml')`; a parametrized glossary handle that varies between cases is now refused in a given annotation, as in a test-body step.
-- A scenario title can combine a parametrized value with a term ref, a helper's step text can hold any expression over its arguments, and a given annotation any over the test's arguments, fixtures included.
+- **Breaking.** `--given-report PATH` replaces `--given-json`, `--given-html` and `--given-md`, and can be repeated: write `--given-report report.html` for `--given-html=report.html`. For the bare flags, write `given-report/report.json`, `given-report/report.html` or `-` (prints the Markdown) as the path.
+- **Breaking.** `Template` is removed. In a scenario title, write `@scenario(t'Brew {case.size} ml')` for `@scenario(Template('Brew {size} ml'))`. On a helper or in a given annotation, write `@when(lambda size: t'I brew {size} ml')` for `@when(Template('I brew {size} ml'))`.
+- **Breaking.** A given annotation that shows a different glossary term in each case now fails the run, as a test-body step does: parametrize the term's name as a string, or add `group_parametrized=False`.
 - `pytest-given delta` lists a glossary term as changed when only its avoided words differ.
-- A term's card on a delta report counts the unchanged scenarios that use the term beside its links to the listed ones, instead of all of them once per side.
-- The HTML and delta reports are visually tidied: tags and links have nearly square corners, most labels that can't be clicked are plain text instead of a chip, and a delta marks a changed tag or scenario link by a coloured glyph alone.
+- On a delta report, a term's card links the added, removed and changed scenarios that use the term, and only counts the unchanged ones.
+- The HTML and delta reports are visually tidied, and most labels that can't be clicked no longer look clickable.
 
 ### Fixed
 
 - A step written without its `with`, as a bare `given('…')` line, raises `PytestGivenError` instead of missing from the report.
-- A given annotation is in the report also when a type in the test's signature cannot be resolved, such as one imported under `TYPE_CHECKING`.
+- A given annotation no longer goes missing from the report when a type in the test's signature cannot be resolved, such as one imported under `TYPE_CHECKING`.
 - A given annotation whose t-string names its own parameter, or whose `given` is imported only under `TYPE_CHECKING`, raises `PytestGivenError` instead of missing from the report.
-- A parametrized case whose setup stops before a later step fixture no longer keeps the whole report from being written.
-- A test that changes something inside a parametrize value, such as a list in a dict, no longer keeps the report from being written or puts the changed value in the parameter table.
-- A test whose parametrize value or fixture closes a resource when it is deleted, such as a connection, no longer finds it closed.
-- With `group_parametrized=False`, a title whose format a value refuses, such as `:.2f` on a string, shows the value plainly instead of ending the run in a traceback.
+- A parametrized case that fails or skips in setup, before all its step fixtures have run, can no longer keep the report from being written.
+- A test that changes a parametrize value, such as by appending to a list in a dict, no longer keeps the report from being written, and the parameter table shows the original value.
+- A parametrize value or parametrized fixture that closes a resource when deleted, such as a connection, is no longer closed before the test uses it.
+- With `group_parametrized=False`, a title whose format doesn't fit a value, such as `:.2f` for a string, shows the value unformatted instead of crashing the run.
 - A step text, scenario title or `tags=` of the wrong type raises `PytestGivenError` where it is written, instead of an error at the end of the run that names no test.
 - In a narrow window, the source link on an open Glossary card no longer covers the *Show N scenarios using this term* button.
 - The Glossary search on a delta report also finds a term by its avoided words, as the HTML report's does.
-- A scenario whose setup phase a `pytest_runtest_makereport` hook gives an outcome of its own is in the report, as skipped, instead of missing.
-- A delta report no longer lists a scenario as changed because a renamed term reads there with a capital first letter or in another spelling of its name.
+- A scenario whose setup gets a custom outcome from a `pytest_runtest_makereport` hook appears in the report as skipped instead of missing.
+- A delta report no longer lists a scenario as changed when only a renamed term's capitalization or spelling differs from its glossary name.
 
 ## [0.8.0] - 2026-12-26
 
