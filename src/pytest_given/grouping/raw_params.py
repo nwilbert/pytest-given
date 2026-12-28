@@ -33,6 +33,32 @@ class ParamSpec(NamedTuple):
 type ParamInfo = dict[NodeId, ParamSpec]
 
 
+class ParamSnapshots:
+    """Snapshots a session's parametrize values, taking the last one of a name
+    again while its value is the same object and unchanged: a session-scoped
+    fixture hands one object to every test, and it may be a large dataset."""
+
+    def __init__(self) -> None:
+        self._last: dict[str, tuple[RawParamValue, RawParamValue]] = {}
+
+    def take(self, name: str, value: RawParamValue) -> RawParamValue:
+        if name in self._last:
+            taken_of, snapshot = self._last[name]
+            if taken_of is value and _unchanged(value, snapshot):
+                return snapshot
+        snapshot = snapshot_param_value(value)
+        self._last[name] = (value, snapshot)
+        return snapshot
+
+
+def _unchanged(value: RawParamValue, snapshot: RawParamValue) -> bool:
+    """Equal as well as rendering alike: a format spec may show what neither
+    `str` nor `repr` does, and `==` may ignore what they show."""
+    with contextlib.suppress(Exception):
+        return bool(value == snapshot) and _renderings(value) == _renderings(snapshot)
+    return False
+
+
 def snapshot_param_value(value: RawParamValue) -> RawParamValue:
     """The deepest copy of a parametrize value that can stand for it. It is
     read again at session finish, so a body that mutates one in place, or
@@ -48,16 +74,20 @@ def snapshot_param_value(value: RawParamValue) -> RawParamValue:
     """
     snapshot = value
     with contextlib.suppress(Exception):
-        # Both renderings, since an interpolation may ask for either: `!r`
-        # takes `repr` and a bare `{x}` takes `str`, and a type can define one
-        # by value and inherit the other from `object`.
-        rendered = (str(value), repr(value))
+        rendered = _renderings(value)
         for copied in (copy.copy, copy.deepcopy):
             candidate = copied(value)
-            if (str(candidate), repr(candidate)) != rendered:
+            if _renderings(candidate) != rendered:
                 break
             snapshot = candidate
     return snapshot
+
+
+def _renderings(value: RawParamValue) -> tuple[str, str]:
+    """Both, since an interpolation may ask for either: `!r` takes `repr` and a
+    bare `{x}` takes `str`, and a type can define one by value and inherit the
+    other from `object`."""
+    return str(value), repr(value)
 
 
 def case_key[S: Step](case: Scenario[S]) -> NodeId:

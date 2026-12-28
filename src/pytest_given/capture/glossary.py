@@ -24,7 +24,7 @@ from ..model import (
 from ..model import (
     Glossary as BaseGlossary,
 )
-from .source import capture_caller_source
+from .source import argument_text, capture_caller_source
 
 
 class LookupGlossary(BaseGlossary):
@@ -205,7 +205,7 @@ class TermHandle(TermHandleBase):
         if not isinstance(display, str):
             raise PytestGivenError(
                 f'a term is called with the text it reads as, a string, '
-                f'not {display!r}.'
+                f'not {argument_text(display)}.'
             )
         return self._reading(display)
 

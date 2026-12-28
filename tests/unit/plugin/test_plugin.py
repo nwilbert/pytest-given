@@ -28,7 +28,7 @@ from pytest_given.capture.steps import StepDescriptor
 from pytest_given.capture.story import (
     story as story_fn,
 )
-from pytest_given.grouping import snapshot_param_value
+from pytest_given.grouping import ParamSnapshots, snapshot_param_value
 from pytest_given.lint import LintConfig
 from pytest_given.model import Narration, NodeId, PytestGivenError, Step
 from pytest_given.plugin import case_ids, collection, fixtures, runtest, session, state
@@ -715,6 +715,64 @@ def test_a_value_rendering_by_identity_under_repr_only_is_kept_as_it_is() -> Non
     """Both renderings are checked: an interpolation may ask for either."""
     value = _StrByValueReprByIdentity()
     assert snapshot_param_value(value) is value
+
+
+def test_cases_sharing_one_value_share_its_snapshot() -> None:
+    """A session-scoped fixture hands every test the same object, and a copy
+    of a large one per case costs time and memory."""
+    snapshots = ParamSnapshots()
+    value = {'items': ['latte']}
+    first = snapshots.take('order', value)
+    assert first is not value
+    assert snapshots.take('order', value) is first
+
+
+def test_a_shared_value_a_test_changed_gets_a_new_snapshot() -> None:
+    snapshots = ParamSnapshots()
+    value = {'items': ['latte']}
+    first = snapshots.take('order', value)
+    value['items'].append('cup')
+    assert snapshots.take('order', value) == {'items': ['latte', 'cup']}
+    assert first == {'items': ['latte']}
+
+
+def test_an_equal_value_that_is_another_object_gets_its_own_snapshot() -> None:
+    snapshots = ParamSnapshots()
+    first = snapshots.take('order', ['latte'])
+    assert snapshots.take('order', ['latte']) is not first
+
+
+class _Tab:
+    """Shows its total only through a format spec."""
+
+    total = 0
+
+    def __repr__(self) -> str:
+        return 'a tab'
+
+    def __format__(self, spec: str) -> str:
+        return str(self.total)
+
+
+def test_a_shared_value_changed_where_it_does_not_render_gets_a_new_snapshot() -> None:
+    snapshots = ParamSnapshots()
+    tab = _Tab()
+    first = snapshots.take('tab', tab)
+    tab.total = 5
+    assert f'{snapshots.take("tab", tab)}' == '5'
+    assert f'{first}' == '0'
+
+
+class _Unrenderable:
+    def __repr__(self) -> str:
+        raise RuntimeError('not ready')
+
+
+def test_a_shared_value_that_cannot_be_rendered_stands_for_itself() -> None:
+    snapshots = ParamSnapshots()
+    value = _Unrenderable()
+    assert snapshots.take('client', value) is value
+    assert snapshots.take('client', value) is value
 
 
 # --- Whether a case's id is custom ---

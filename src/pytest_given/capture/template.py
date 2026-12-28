@@ -24,7 +24,7 @@ from ..model import (
     written_format,
 )
 from .glossary import TermHandleBase
-from .story import argument_text
+from .source import argument_text
 
 # What an author may write as a scenario title, and as step text. The callable
 # is a lambda.

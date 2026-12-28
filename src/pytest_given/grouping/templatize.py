@@ -183,13 +183,6 @@ def _title_part(part: CapturedPart, builder: ColumnBuilder) -> CapturedPart:
     """
     if not isinstance(part, CapturedPlaceholder):
         return part
-    # Collection already validated a scenario title's placeholders against this
-    # same list, and reported them with a locator this far-downstream raise
-    # could not produce.
-    param_names = builder.group.param_names
-    assert part.name in param_names, (
-        f'scenario-title placeholder {part.name!r} is not one of {param_names}'
-    )
     rendered = _slot_renderings(part, builder.group.case_params)
     if builder.reads_as(part.column_id, rendered):
         return part

@@ -23,7 +23,6 @@ from ..capture import (
 )
 from ..model import (
     CapturedStep,
-    NodeId,
     PytestGivenError,
 )
 from .state import session_collector, session_state
@@ -157,17 +156,16 @@ def _bound_annotations(
 
 def _argument_values(item: pytest.Item) -> dict[str, object]:
     """The test's arguments by name, as far as its setup got: what a method is
-    bound to, the defaults, the fixture values, and the parametrize values as
-    the parameter table shows them.
+    bound to, the defaults, the fixture values and the parametrize values.
 
     A fixture that returned nothing has no value here, although the parameter
     table then shows the param it was called with."""
     assert isinstance(item, pytest.Function)
-    spec = session_state(item.config).param_info.get(NodeId(item.nodeid))
+    callspec = getattr(item, 'callspec', None)
     params = {
         name: value
-        for name, value in (spec.params if spec else {}).items()
-        if name in item.funcargs or not _comes_from_fixture(item, name)
+        for name, value in (callspec.params if callspec else {}).items()
+        if name not in item.funcargs and not _comes_from_fixture(item, name)
     }
     parameters = signature_of(item.function).parameters
     values: dict[str, object] = {}

@@ -96,10 +96,13 @@ def check_same_template(group: Group) -> None:
             # baseline path exists in it — index, never `.get`.
             _check_narration(case, step, keys, case_steps[path].narration, group)
     for case in group.cases:
-        if case.status == 'passed' or case is baseline:
+        if (
+            case.status == 'passed'
+            or case is baseline
+            or case_key(case) in group.stopped_in_setup
+        ):
             continue
-        if case_key(case) not in group.stopped_in_setup:
-            _check_shared_steps(case, baseline_steps, baseline_keys, group)
+        _check_shared_steps(case, baseline_steps, baseline_keys, group)
 
 
 def _check_shared_steps(

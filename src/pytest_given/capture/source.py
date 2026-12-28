@@ -1,5 +1,5 @@
 """Source locations — of caller frames, code objects and pytest items —
-made rootdir-relative.
+made rootdir-relative — and how an error names a site or a wrong argument.
 
 `Story` and `GlossaryTerm` are constructed at user-code import time, not inside
 a pytest hook, so their source location must be reconstructed from the call
@@ -14,7 +14,7 @@ import sys
 import types
 from pathlib import Path
 
-from ..model import SourceLocation
+from ..model import SourceLocation, Story
 
 _WINDOWS_PATH_RE = re.compile(r'^([A-Za-z]):[\\/]')
 _MNT_PATH_RE = re.compile(r'^[\\/]mnt[\\/]([A-Za-z])(?=[\\/]|$)')
@@ -95,6 +95,16 @@ def site_text(source: SourceLocation | None) -> str:
     if source is None:
         return 'an unknown location'
     return f'{source.relpath}:{source.line}'
+
+
+def argument_text(value: object) -> str:
+    """A wrong argument as an error names it: a story by its title, anything
+    else by its repr while that stays short. A story's or glossary's full repr
+    runs to pages."""
+    if isinstance(value, Story):
+        return f'the story {value.title!r}'
+    text = repr(value)
+    return text if len(text) <= 60 else f'a {type(value).__name__}'
 
 
 def code_source(code: types.CodeType) -> SourceLocation | None:

@@ -10,7 +10,7 @@ import pytest
 from pytest_given import attach, given, scenario, then, when
 from pytest_given.model import REPORT_SCHEMA_VERSION, JsonObject, report_from_dict
 from pytest_given.plugin import session
-from pytest_given.report import build_coverage_records
+from pytest_given.report import build_coverage_records, sink_format
 from pytest_given.report.story_view import CoverageRecord
 from tests.ubiquitous_language import adopt_pytest_given, pg
 
@@ -4425,8 +4425,6 @@ def test_a_lambda_takes_the_parameters_its_text_needs_by_name(pytester, tmp_path
 
 _ANNOTATED_SUITE = """
 from typing import Annotated
-import pytest
-from pytest_given import scenario, given, then
 
 @pytest.fixture
 def room(request):
@@ -4440,26 +4438,27 @@ def test_it(room: Annotated[dict, given(LAMBDA)], nights=3):
 """
 
 
-def _run_annotated(pytester, lambda_text, outcome='pass'):
-    pytester.makepyfile(
-        _ANNOTATED_SUITE.replace('LAMBDA', lambda_text).replace('OUTCOME', outcome)
-    )
-    return pytester.runpytest('--given-report=r.json')
+def _run_annotated(pytester, tmp_path, lambda_text, outcome='pass'):
+    suite = _ANNOTATED_SUITE.replace('LAMBDA', lambda_text).replace('OUTCOME', outcome)
+    return _run_one_scenario(pytester, tmp_path, suite)
 
 
 def _first_step_text(scenario_json):
     return scenario_json['steps'][0]['narration']['text']
 
 
-def test_a_lambda_given_annotation_works_without_parametrize(pytester):
-    result = _run_annotated(pytester, 'lambda room: t\'room {room["number"]}\'')
+def test_a_lambda_given_annotation_works_without_parametrize(pytester, tmp_path):
+    result, s = _run_annotated(
+        pytester, tmp_path, 'lambda room: t\'room {room["number"]}\''
+    )
     result.assert_outcomes(passed=1)
-    data = json.loads((pytester.path / 'r.json').read_text(encoding='utf-8'))
-    assert _first_step_text(data['scenarios'][0]) == 'room 101'
+    assert _first_step_text(s) == 'room 101'
 
 
-def test_a_lambda_given_annotation_that_raises_is_an_error(pytester):
-    result = _run_annotated(pytester, "lambda room: t'room {room.number}'")
+def test_a_lambda_given_annotation_that_raises_is_an_error(pytester, tmp_path):
+    result, _s = _run_annotated(
+        pytester, tmp_path, "lambda room: t'room {room.number}'"
+    )
     assert result.ret == pytest.ExitCode.TESTS_FAILED
     result.stdout.fnmatch_lines(["*AttributeError: *'number'*"])
 
@@ -4469,15 +4468,16 @@ def test_a_lambda_given_annotation_that_raises_is_an_error(pytester):
     [('raise ValueError("no room")', 'error'), ('pytest.skip("no room")', 'skipped')],
 )
 def test_a_lambda_given_annotation_is_left_out_when_setup_did_not_pass(
-    pytester, outcome, status
+    pytester, tmp_path, outcome, status
 ):
     """The fixture value it reads does not exist, and the setup's own outcome is
     the one to show."""
-    result = _run_annotated(pytester, "lambda room: t'room {room}'", outcome)
+    result, s = _run_annotated(
+        pytester, tmp_path, "lambda room: t'room {room}'", outcome
+    )
     assert 'KeyError' not in result.stdout.str()
-    data = json.loads((pytester.path / 'r.json').read_text(encoding='utf-8'))
-    assert data['scenarios'][0]['status'] == status
-    assert data['scenarios'][0]['steps'] == []
+    assert s['status'] == status
+    assert s['steps'] == []
 
 
 @pytest.mark.parametrize(
@@ -4518,12 +4518,13 @@ def test_a_lambda_given_annotation_does_not_read_the_param_of_a_failed_fixture(
     assert [step['narration']['text'] for step in s['steps']] == ['{nights} nights']
 
 
-def test_a_lambda_given_annotation_reads_a_parameter_with_a_default(pytester):
-    _run_annotated(
-        pytester, 'lambda room, nights: t\'room {room["number"]} for {nights}\''
+def test_a_lambda_given_annotation_reads_a_parameter_with_a_default(pytester, tmp_path):
+    _result, s = _run_annotated(
+        pytester,
+        tmp_path,
+        'lambda room, nights: t\'room {room["number"]} for {nights}\'',
     )
-    data = json.loads((pytester.path / 'r.json').read_text(encoding='utf-8'))
-    assert _first_step_text(data['scenarios'][0]) == 'room 101 for 3'
+    assert _first_step_text(s) == 'room 101 for 3'
 
 
 @pytest.mark.parametrize(
@@ -4857,8 +4858,7 @@ def _report_files(directory: Path) -> list[str]:
     return sorted(
         path.relative_to(directory).as_posix()
         for path in directory.rglob('*')
-        if path.suffix in {'.json', '.html', '.htm', '.md', '.markdown'}
-        and '.pytest_cache' not in path.parts
+        if sink_format(path) is not None and '.pytest_cache' not in path.parts
     )
 
 

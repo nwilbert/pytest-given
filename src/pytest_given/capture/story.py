@@ -21,7 +21,7 @@ from ..model import (
 from ..model import Story as BaseStory
 from .glossary import TermHandleBase
 from .kind_inference import ROLE_ACCEPTS, Slot, slot_for
-from .source import capture_caller_source, site_text
+from .source import argument_text, capture_caller_source, site_text
 
 # What every slot accepts structurally: a glossary reference of some sort, or a
 # bare connective. Which *kind* fits a given position is `_check_position`'s.
@@ -124,16 +124,6 @@ def one_or_sequence[T](value: object, kind: type[T]) -> tuple[T, ...] | None:
     items = _items(value, kind)
     typed = tuple(item for item in items if isinstance(item, kind))
     return typed if len(typed) == len(items) else None
-
-
-def argument_text(value: object) -> str:
-    """A wrong argument as an error names it: a story by its title, anything
-    else by its repr while that stays short. A story's or glossary's full repr
-    runs to pages."""
-    if isinstance(value, BaseStory):
-        return f'the story {value.title!r}'
-    text = repr(value)
-    return text if len(text) <= 60 else f'a {type(value).__name__}'
 
 
 def _items(value: object, kind: type) -> tuple[object, ...]:

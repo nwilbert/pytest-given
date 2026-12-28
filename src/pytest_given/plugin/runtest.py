@@ -12,7 +12,7 @@ from ..capture import (
     parse_short_repr,
     set_active_collector,
 )
-from ..grouping import ParamSpec, snapshot_param_value
+from ..grouping import ParamSpec
 from ..model import ErrorCause, ErrorInfo, NodeId, PytestGivenError, Status
 from .case_ids import is_custom_id
 from .fixtures import graft_fixture_recordings
@@ -97,9 +97,10 @@ def _capture_param_spec(
     if callspec is None:
         return
     funcargs = getattr(item, 'funcargs', {})
-    session_state(item.config).param_info[node_id] = ParamSpec(
+    state = session_state(item.config)
+    state.param_info[node_id] = ParamSpec(
         params={
-            name: snapshot_param_value(funcargs.get(name, value))
+            name: state.param_snapshots.take(name, funcargs.get(name, value))
             for name, value in callspec.params.items()
         },
         group=group,

@@ -18,7 +18,7 @@ from ..capture import (
 from ..capture import (
     scenario_marker as capture_scenario_marker,
 )
-from ..grouping import ParamInfo
+from ..grouping import ParamInfo, ParamSnapshots
 from ..lint import LintConfig, LintFinding
 from ..model import Glossary, NodeId, ReportUrl, SourceLocation
 from ..report import SinkConfig
@@ -81,6 +81,7 @@ class SessionState:
     """
 
     param_info: ParamInfo = field(default_factory=dict)
+    param_snapshots: ParamSnapshots = field(default_factory=ParamSnapshots)
     published_for: NodeId | None = None
     fixture_recordings: dict[pytest.FixtureDef[object], FixtureRecording] = field(
         default_factory=dict

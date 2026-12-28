@@ -15,6 +15,7 @@ from ..model import (
     Story,
     StoryId,
 )
+from .source import argument_text
 from .steps import (
     StepDescriptor,
     check_deferred_names,
@@ -23,7 +24,7 @@ from .steps import (
     then,
     when,
 )
-from .story import Pins, argument_text, one_or_sequence, pins_of
+from .story import Pins, one_or_sequence, pins_of
 from .template import TitleText, title_narration
 
 
@@ -107,10 +108,6 @@ def annotated_given_descriptors(func: object) -> dict[str, StepDescriptor]:
 
     A type that cannot be resolved, such as one imported under
     `TYPE_CHECKING`, is no error and leaves the other annotations readable.
-    Rejects the forbidden forms — ``when(...)`` / ``then(...)``, a t-string
-    label, a lambda naming no parameter of the test, or more than one
-    descriptor on a single parameter — and a descriptor that cannot be
-    evaluated.
     """
     target = inspect.unwrap(cast('types.FunctionType', func))
     try:

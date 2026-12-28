@@ -19,7 +19,6 @@ from pytest_given.model import (
     PytestGivenError,
     Scenario,
     SourceLocation,
-    Step,
     TermId,
     narration_text,
     shown_title,
@@ -33,7 +32,6 @@ def _opted_out_group(
     *,
     values: tuple[object, ...] = (200, 300),
     names: tuple[str, ...] = ('cup_size',),
-    steps: list[Step] | None = None,
     statuses: tuple[str, ...] = ('passed', 'passed'),
 ) -> tuple[list[Scenario], ParamInfo]:
     """A group of cases whose scenario declined the merge.
@@ -51,7 +49,7 @@ def _opted_out_group(
             narration=title_narration(name),
             suite=['m'],
             status=status,
-            steps=steps or [],
+            steps=[],
         )
         for node_id, status in zip(ids, statuses, strict=True)
     ]
