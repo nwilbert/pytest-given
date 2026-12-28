@@ -2072,6 +2072,27 @@ def test_tstring_varying_compound_expression_fails_the_run(pytester, tmp_path):
     assert not json_path.exists()
 
 
+def test_a_lambda_with_a_varying_expression_is_pointed_to_the_body(pytester):
+    """A lambda has no local to bind the value to."""
+    pytester.makepyfile(
+        """
+        from typing import Annotated
+        import pytest
+        from pytest_given import given, scenario
+
+        @scenario('Cost')
+        @pytest.mark.parametrize('price', [10, 20])
+        def test_cost(price: Annotated[int, given(lambda price: t'{price * 2} euros')]):
+            pass
+        """
+    )
+    result = pytester.runpytest('--given-report=report.json')
+    assert result.ret != 0
+    result.stdout.fnmatch_lines(
+        ["*'price * 2'*varies*In place of a lambda, *in the body of the helper*"]
+    )
+
+
 def test_tstring_same_value_different_names_disambiguates(pytester, tmp_path):
     """Two params with the same value get distinguished — str.replace couldn't."""
     pytester.makepyfile(

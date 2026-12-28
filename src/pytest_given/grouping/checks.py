@@ -207,7 +207,8 @@ def check_promotable_expression(
         group,
         f'{part.expression!r} in {group.anchor.id!r} varies across '
         f'parametrize cases — {fix}: '
-        f'value = {part.expression}; {phase}(t"… {{value{slot_format}}} …").',
+        f'value = {part.expression}; {phase}(t"… {{value{slot_format}}} …"). '
+        f'In place of a lambda, write that step in the body of the helper or test.',
     )
 
 

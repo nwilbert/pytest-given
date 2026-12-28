@@ -98,7 +98,7 @@ def test_rejects_underpayment(
         buy_coffee(machine, cents)
 ```
 
-The lambda's parameters name the test's own, parametrized or fixtures, and the t-string can hold any expression over them. The report shows `{cents}` in the grouped scenario, and the actual value in each row of the parameter table. `when` and `then` raise an error here, because the action and its check belong in the test body.
+The lambda's parameters name the test's own, parametrized or fixtures, and the t-string can hold expressions over them, except where their value [changes between cases](step-text.md#lambdas). The report shows `{cents}` in the grouped scenario, and the actual value in each row of the parameter table. `when` and `then` raise an error here, because the action and its check belong in the test body.
 
 The annotation takes `pins=` like any step. On a fixture with its own `@given(..., pins=...)`, the annotation's pins replace the fixture's pins; `pins=[]` removes them. Pins of steps inside the fixture body stay as they are.
 

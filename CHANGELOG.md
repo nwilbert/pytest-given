@@ -19,8 +19,8 @@ form `## [x.y.z] - YYYY-MM-DD`.
 - `@scenario(tags=...)` takes a single string as well as a list.
 - `@given` works above `@pytest.fixture` as well as below it.
 - A scenario title can show a parametrize argument and a glossary term together: `@scenario(t'{g["Barista"]} brews {case.size} ml')`.
-- A helper's step text can use any expression over the helper's arguments: `@when(lambda room: t'I book room {room.number}')`.
-- A given annotation can show fixture values too, and any expression over the test's arguments.
+- A helper's step text can use expressions over the helper's arguments: `@when(lambda room: t'I book room {room.number}')`.
+- A given annotation can show fixture values too, and expressions over the test's arguments.
 
 ### Changed
 

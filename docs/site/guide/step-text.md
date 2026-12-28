@@ -51,9 +51,9 @@ The lambda's parameters must have the same names as the helper's or the test's p
 - **On a helper**, pytest-given calls the lambda each time the helper is called, with the helper's arguments.
 - **In a given annotation**, it calls the lambda before the test body runs, with the test's arguments, fixtures included.
 
-The t-string can contain any expression, as in the test body: `lambda room: t'room {room.number}'`.
+The t-string can contain expressions, as in the test body: `lambda room: t'room {room.number}'`. The same limit applies too: in a [parametrized scenario](parametrized.md#rejected-authoring-forms), a value that changes between cases must be a plain name. A lambda has no local variables to assign it to, so write that step in the body of the helper or test instead.
 
-You can also write the step inside the helper, where the values exist and no lambda is needed:
+Inside the helper, the values exist and no lambda is needed:
 
 ```python
 def insert(machine, amount):
