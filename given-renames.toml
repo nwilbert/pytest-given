@@ -58,43 +58,54 @@ rev = "a65dcbdf7533cc2e1c92d9578a7a8f24aa66c018"  # v0.7.0
 [[scenario]]
 old = "tests/unit/delta/test_narration.py::test_a_term_ref_compares_by_term_and_form"
 new = "tests/unit/delta/test_narration.py::test_a_term_ref_compares_equal_across_a_rename_of_its_term"
+rev = "844124499ffdb642de57d40d1dc8b9690a0854a1"  # v0.9.0
 
 [[scenario]]
 old = "tests/unit/capture/test_glossary.py::test_call_declares_uncategorized_term"
 new = "tests/unit/capture/test_glossary.py::test_term_declares_uncategorized_term"
+rev = "153d72ec3df5da7918381639f4ccaecc93f9cf76"  # v0.9.0
 
 [[scenario]]
 old = "tests/unit/capture/test_file_glossary.py::test_file_glossary_call_unknown_name_raises"
 new = "tests/unit/capture/test_file_glossary.py::test_a_markdown_glossary_declares_no_term_in_code"
+rev = "153d72ec3df5da7918381639f4ccaecc93f9cf76"  # v0.9.0
 
 [[scenario]]
 old = "tests/integration/test_plugin.py::test_given_md_prints_fenced_block"
 new = "tests/integration/test_plugin.py::test_a_dash_prints_a_fenced_block"
+rev = "a654ac69582eff7e3bf36af81ac218d0949aa1a2"  # v0.9.0
 
 [[scenario]]
 old = "tests/integration/test_plugin.py::test_given_html_alone_writes_no_json"
 new = "tests/integration/test_plugin.py::test_an_html_path_alone_writes_no_json"
+rev = "a654ac69582eff7e3bf36af81ac218d0949aa1a2"  # v0.9.0
 
 [[scenario]]
 old = "tests/unit/capture/test_template.py::test_template_refuses_identical_phrases_with_no_value_bound"
 new = "tests/unit/capture/test_template.py::test_a_title_refuses_identical_phrases_with_no_value_bound"
+rev = "9d42a2c6598657f1df5ce48e7aeac076ca0b76ce"  # v0.9.0
 
 [[scenario]]
 old = "tests/unit/capture/test_template.py::test_a_template_accepts_bare_identifiers_only"
 new = "tests/unit/capture/test_template.py::test_a_title_takes_bare_parametrize_arguments_only"
+rev = "9d42a2c6598657f1df5ce48e7aeac076ca0b76ce"  # v0.9.0
 
 [[scenario]]
 old = "tests/unit/capture/test_step_descriptor.py::test_phase_with_pytest_given_template_as_context_manager_raises"
 new = "tests/unit/capture/test_step_descriptor.py::test_a_lambda_is_refused_in_a_test_body"
+rev = "9d42a2c6598657f1df5ce48e7aeac076ca0b76ce"  # v0.9.0
 
 [[scenario]]
 old = "tests/unit/grouping/test_grouping.py::test_a_step_slot_over_a_term_instance_keeps_pointing_at_its_cell"
 new = "tests/unit/grouping/test_grouping.py::test_a_title_slot_over_a_term_instance_points_at_its_cell"
+rev = "9d42a2c6598657f1df5ce48e7aeac076ca0b76ce"  # v0.9.0
 
 [[scenario]]
 old = "tests/integration/test_plugin.py::test_a_template_phrase_spec_on_a_non_boolean_value_fails_the_run"
 new = "tests/integration/test_plugin.py::test_a_title_phrase_spec_on_a_non_boolean_value_fails_the_run"
+rev = "ee93ace17a9f841baeda4320f93a1a55c3454433"  # v0.9.0
 
 [[scenario]]
 old = "tests/unit/capture/test_step_descriptor.py::test_attach_rejects_a_non_str_label"
 cases = { "deferred-template" = "lambda" }
+rev = "3b4912e388db8d98f67793013271180e96177930"  # v0.9.0
