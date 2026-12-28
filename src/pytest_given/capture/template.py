@@ -43,6 +43,12 @@ def title_narration(text: TitleText) -> CapturedNarration:
             f'case, as in t"… {{case.{name}}} …", after from pytest_given import '
             f'case.'
         )
+    if callable(text):
+        raise PytestGivenError(
+            f'a scenario title is a string or a t-string; got {argument_text(text)}. '
+            f'A decorator needs its text, as in @scenario("…"). To show a parametrize '
+            f'argument, name it with case, as in @scenario(t"… {{case.size}} …").'
+        )
     if not isinstance(text, templatelib.Template):
         return narration_from(text)
     narration = _tstring_narration(text)

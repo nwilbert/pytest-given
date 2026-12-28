@@ -2109,40 +2109,54 @@ def test_static_str_with_literal_braces_renders_verbatim(pytester, tmp_path):
     assert step['narration']['parts'] == []
 
 
-def test_a_case_title_without_parametrize_raises_at_collection(pytester, tmp_path):
-    pytester.makepyfile(
-        """
-        from pytest_given import case, scenario, then
-
-        @scenario(t'Brew {case.cup_size} ml')
-        def test_brew():
-            with then('ok'):
-                pass
-        """
-    )
-    result = pytester.runpytest('--collect-only')
-    assert result.ret == pytest.ExitCode.USAGE_ERROR
-    result.stderr.fnmatch_lines(['*title of*takes*cup_size*not parametrized*'])
-    assert 'INTERNALERROR' not in result.stdout.str()
+_PARAMETRIZE_LINES = {
+    'nothing': '',
+    'cup': "@pytest.mark.parametrize('cup', [200])",
+}
 
 
-def test_a_misspelled_case_argument_in_a_title_raises_helpful_error(pytester, tmp_path):
-    pytester.makepyfile(
-        """
-        import pytest
-        from pytest_given import case, scenario, then
+@scenario(
+    t'A {pg["scenario title"]} naming an argument the test does not parametrize '
+    t'stops the run before any test',
+    tags=['parametrization', 'spec/lambda-text', 'validation'],
+)
+@pytest.mark.parametrize(
+    ('parametrized', 'error'),
+    [
+        ('nothing', 'the test is not parametrized'),
+        ('cup', "does not match any parametrize column (have: ['cup'])"),
+    ],
+)
+def test_a_title_naming_no_parametrize_argument_stops_the_run(
+    pytester, parametrized, error
+):
+    with given(
+        t'a {pg["scenario title"]} that names `case.cup_size`, on a test that '
+        t'parametrizes {parametrized}'
+    ):
+        suite = f"""
+import pytest
+from pytest_given import case, scenario, then
 
-        @scenario(t'Brew {case.cup_zize} ml')
-        @pytest.mark.parametrize('cup_size', [200])
-        def test_brew(cup_size):
-            with then('ok'):
-                pass
-        """
-    )
-    result = pytester.runpytest('-v')
-    assert result.ret == pytest.ExitCode.USAGE_ERROR
-    result.stderr.fnmatch_lines(['*{case.cup_zize}*title of*cup_size*'])
-    assert 'INTERNALERROR' not in result.stdout.str()
+@scenario(t'Brew {{case.cup_size}} ml')
+{_PARAMETRIZE_LINES[parametrized]}
+def test_brew({'' if parametrized == 'nothing' else parametrized}):
+    with then('it brews'):
+        pass
+"""
+        pytester.makepyfile(suite)
+        attach('suite', suite.strip())
+    with when('the suite runs'):
+        result = pytester.runpytest()
+    with then(t'the run ends as a usage error, saying {error}'):
+        assert result.ret == pytest.ExitCode.USAGE_ERROR
+        assert error in result.stderr.str()
+    with then('the error names the argument and the test'):
+        assert 'cup_size' in result.stderr.str()
+        assert '::test_brew' in result.stderr.str()
+    with then('no test ran'):
+        assert 'passed' not in result.stdout.str()
+        assert 'INTERNALERROR' not in result.stdout.str()
 
 
 # --- Skips and their reasons ---
@@ -4796,8 +4810,20 @@ def test_no_output_flags_writes_nothing(pytester: pytest.Pytester) -> None:
         result = pytester.runpytest()
     with then('the run passes'):
         assert result.ret == 0
-    with then('no report directory appears in the default location'):
-        assert not (pytester.path / 'given-report').exists()
+    with then('no report file is written, and no narration is printed'):
+        assert _report_files(pytester.path) == []
+        assert 'pytest-given:md:start' not in result.stdout.str()
+
+
+def _report_files(directory: Path) -> list[str]:
+    """Every file below `directory` with a report's suffix, wherever a run put
+    it. pytest's own cache holds a README.md."""
+    return sorted(
+        path.relative_to(directory).as_posix()
+        for path in directory.rglob('*')
+        if path.suffix in {'.json', '.html', '.htm', '.md', '.markdown'}
+        and '.pytest_cache' not in path.parts
+    )
 
 
 @scenario(t'`--given-report -` prints the {pg["narration"]} to stdout')
@@ -5025,13 +5051,10 @@ def test_a_report_flag_without_a_path_is_refused(pytester):
 def test_an_html_path_alone_writes_no_json(pytester: pytest.Pytester) -> None:
     with given(t'a suite with one {pg["scenario"]}'):
         pytester.makepyfile(_SUITE)
-        html_path = pytester.path / 'r.html'
     with when('the suite runs with an HTML `--given-report` alone'):
-        pytester.runpytest(f'--given-report={html_path}')
-    with then('the HTML rendering is written'):
-        assert html_path.exists()
-    with then('no JSON lands in the default location'):
-        assert not (pytester.path / 'given-report' / 'report.json').exists()
+        pytester.runpytest('--given-report=r.html')
+    with then('the HTML rendering is the only report file written'):
+        assert _report_files(pytester.path) == ['r.html']
 
 
 def test_a_json_path_alone_writes_json(pytester: pytest.Pytester) -> None:
@@ -5052,13 +5075,15 @@ def test_a_sink_path_that_is_not_a_report_file_is_refused(pytester) -> None:
     with when('the suite runs with `--given-report` naming the test file'):
         result = pytester.runpytest('--given-report', str(source))
     with then('the run is refused, naming the path and the suffixes it takes'):
-        assert result.ret != 0
+        assert result.ret == pytest.ExitCode.USAGE_ERROR
         stderr = result.stderr.str()
         assert (
             'takes a path ending in .json, .html, .htm, .md or .markdown, '
             'or - to print the Markdown report'
         ) in stderr
         assert str(source) in stderr
+    with then('no test ran'):
+        assert 'passed' not in result.stdout.str()
     with then(t'the source file is left exactly as it was, not overwritten'):
         assert source.read_text(encoding='utf-8') == original
 

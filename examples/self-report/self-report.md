@@ -835,6 +835,45 @@
             assert coin == 2
     ```
 
+## ✓ A «scenario title» naming an argument the test does not parametrize stops the run before any test · 2 cases
+`tests/integration/test_plugin.py::test_a_title_naming_no_parametrize_argument_stops_the_run` · parametrization, spec/lambda-text, validation
+
+- **given** a «scenario title» that names `case.cup_size`, on a test that parametrizes {parametrized}
+    - 📎 suite — *see parameter table*
+- **when** the suite runs
+- **then** the run ends as a usage error, saying {error}
+- **then** the error names the argument and the test
+- **then** no test ran
+
+| parametrized | suite | error |
+|---|---|---|
+| nothing | suite | the test is not parametrized |
+| cup | suite | does not match any parametrize column (have: \['cup'\]) |
+
+- **nothing, the test is not parametrized** — suite:
+    ```
+    import pytest
+    from pytest_given import case, scenario, then
+
+    @scenario(t'Brew {case.cup_size} ml')
+
+    def test_brew():
+        with then('it brews'):
+            pass
+    ```
+
+- **cup, does not match any parametrize column (have: \['cup'\])** — suite:
+    ```
+    import pytest
+    from pytest_given import case, scenario, then
+
+    @scenario(t'Brew {case.cup_size} ml')
+    @pytest.mark.parametrize('cup', [200])
+    def test_brew(cup):
+        with then('it brews'):
+            pass
+    ```
+
 ## ✓ A «scenario» that fails as expected keeps its steps, error and reason under its own status
 `tests/integration/test_plugin.py::test_marked_expected_failure_is_xfailed`
 
@@ -1440,7 +1479,7 @@
         ```
 - **when** the suite runs with no output flag
 - **then** the run passes
-- **then** no report directory appears in the default location
+- **then** no report file is written, and no narration is printed
 
 ## ✓ `--given-report -` prints the «narration» to stdout
 `tests/integration/test_plugin.py::test_a_dash_prints_a_fenced_block`
@@ -1514,8 +1553,7 @@
 
 - **given** a suite with one «scenario»
 - **when** the suite runs with an HTML `--given-report` alone
-- **then** the HTML rendering is written
-- **then** no JSON lands in the default location
+- **then** the HTML rendering is the only report file written
 
 ## ✓ A `--given-report` path naming a source file is refused before the suite runs
 `tests/integration/test_plugin.py::test_a_sink_path_that_is_not_a_report_file_is_refused` · validation
@@ -1523,6 +1561,7 @@
 - **given** a suite with one «scenario»
 - **when** the suite runs with `--given-report` naming the test file
 - **then** the run is refused, naming the path and the suffixes it takes
+- **then** no test ran
 - **then** the source file is left exactly as it was, not overwritten
 
 ## ✓ A rejected authoring form fails the run and writes no «report»
@@ -3351,7 +3390,8 @@
 - **given** a test function
 - **when** a bare `@scenario` and a bare `@given` are put on it
 - **then** each is refused, saying that a decorator needs its text
-- **then** each says that a function writing the text is called from a lambda
+- **then** `@scenario` says to name a parametrize argument with `case`
+- **then** `@given` says to call a function that writes the text in a lambda
 - **then** the function was not called
 
 ## ✓ Identical «boolean phrases» in a title are refused, since it would read the same in every row

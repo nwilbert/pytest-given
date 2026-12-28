@@ -94,6 +94,7 @@ def test_a_title_holds_a_parametrize_argument_and_a_term_ref(
 def test_a_title_takes_bare_parametrize_arguments_only(written: str) -> None:
     with given(t'the title "up to {written}", as a t-string'):
         names = {'case': case, 'scenario': scenario, 'LIMIT': 3}
+        titled = f"scenario(t'up to {written}')"
     with (
         when_then(
             t'a {pg["scenario"]} is titled with it',
@@ -101,7 +102,7 @@ def test_a_title_takes_bare_parametrize_arguments_only(written: str) -> None:
         ),
         pytest.raises(PytestGivenError, match='as an argument of its own'),
     ):
-        eval(f"scenario(t'up to {written}')", names)
+        eval(titled, names)
 
 
 def test_a_lambda_binds_the_values_its_parameters_name() -> None:
@@ -197,8 +198,11 @@ def test_a_decorator_without_its_call_is_refused_and_calls_nothing() -> None:
         refusals = [_refusal(scenario, test_x), _refusal(given, test_x)]
     with then('each is refused, saying that a decorator needs its text'):
         assert all('A decorator needs its text' in refusal for refusal in refusals)
-    with then('each says that a function writing the text is called from a lambda'):
-        assert all('lambda size: cup(size)' in refusal for refusal in refusals)
+    with then('`@scenario` says to name a parametrize argument with `case`'):
+        assert '{case.size}' in refusals[0]
+        assert 'lambda' not in refusals[0]
+    with then('`@given` says to call a function that writes the text in a lambda'):
+        assert 'lambda size: cup(size)' in refusals[1]
     with then('the function was not called'):
         assert calls == []
 

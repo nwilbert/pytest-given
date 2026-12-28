@@ -94,3 +94,7 @@ new = "tests/unit/grouping/test_grouping.py::test_a_title_slot_over_a_term_insta
 [[scenario]]
 old = "tests/integration/test_plugin.py::test_a_template_phrase_spec_on_a_non_boolean_value_fails_the_run"
 new = "tests/integration/test_plugin.py::test_a_title_phrase_spec_on_a_non_boolean_value_fails_the_run"
+
+[[scenario]]
+old = "tests/unit/capture/test_step_descriptor.py::test_attach_rejects_a_non_str_label"
+cases = { "deferred-template" = "lambda" }
