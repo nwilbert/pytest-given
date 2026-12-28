@@ -1625,6 +1625,25 @@ def test_a_step_above_pytest_fixture_is_held_to_the_same_rules(
     result.stdout.fnmatch_lines([error])
 
 
+def test_a_function_labelled_twice_above_pytest_fixture_is_refused(pytester):
+    """Both fixtures share the function that carries the label."""
+    pytester.makepyfile(
+        """
+        import pytest
+        from pytest_given import given
+
+        def make():
+            return 1
+
+        cup = given("a cup")(pytest.fixture(name="cup")(make))
+        mug = given("a mug")(pytest.fixture(name="mug")(make))
+        """
+    )
+    result = pytester.runpytest()
+    result.assert_outcomes(errors=1)
+    result.stdout.fnmatch_lines(["*'given: a mug'*make*already*'given: a cup'*"])
+
+
 def test_given_above_pytest_fixture_works_on_a_method(pytester):
     pytester.makepyfile(
         """
