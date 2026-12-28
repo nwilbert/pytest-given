@@ -772,6 +772,42 @@ def test_a_mutated_parametrize_value_is_captured_as_it_was_at_setup(pytester, tm
     assert [c['values'] for c in cases] == [["['latte']"], ["['mocha']"]]
 
 
+@scenario(
+    t'A {pg["parameter table"]} shows a value as it was before the test changed '
+    t'something inside it',
+    tags=['parametrization'],
+)
+def test_a_value_changed_in_its_nested_contents_is_shown_as_it_was_at_setup(
+    pytester, tmp_path
+):
+    """The given annotation has rendered the value before the test body runs, so
+    a later state in the cell would also read as a rebound name."""
+    with given(
+        t'a {pg["parametrized scenario"]} whose {pg["given annotation"]} shows an '
+        t'order, and whose body adds an item to the list in that order'
+    ):
+        suite = """
+            from typing import Annotated
+
+            @scenario('Ordering')
+            @pytest.mark.parametrize('order', [{'items': []}, {'items': ['mocha']}])
+            def test_order(
+                order: Annotated[dict, given(lambda order: t'the order {order}')],
+            ):
+                with then('it takes another item'):
+                    order['items'].append('latte')
+            """
+        attach('suite', textwrap.dedent(suite).strip())
+    with when('the suite runs with a JSON `--given-report`'):
+        result, grouped = _run_one_scenario(pytester, tmp_path, suite)
+        result.assert_outcomes(passed=2)
+    with then('the table shows the orders without the added item'):
+        rows = [case['values'] for case in grouped['parameters']['cases']]
+        assert rows == [["{'items': []}"], ["{'items': ['mocha']}"]]
+    with then(t'the given {pg["step"]} points at their column'):
+        assert _first_step_text(grouped) == 'the order {order}'
+
+
 # --- Report writing is all-or-nothing ---
 
 

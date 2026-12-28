@@ -482,6 +482,26 @@
 | pytest.param(20, False, id="touching-edges") | shown |
 | (20, False) | omitted |
 
+## ✓ A «parameter table» shows a value as it was before the test changed something inside it
+`tests/integration/test_plugin.py::test_a_value_changed_in_its_nested_contents_is_shown_as_it_was_at_setup` · parametrization
+
+- **given** a «parametrized scenario» whose «given annotation» shows an order, and whose body adds an item to the list in that order
+    - 📎 suite:
+        ```
+        from typing import Annotated
+
+        @scenario('Ordering')
+        @pytest.mark.parametrize('order', [{'items': []}, {'items': ['mocha']}])
+        def test_order(
+            order: Annotated[dict, given(lambda order: t'the order {order}')],
+        ):
+            with then('it takes another item'):
+                order['items'].append('latte')
+        ```
+- **when** the suite runs with a JSON `--given-report`
+- **then** the table shows the orders without the added item
+- **then** the given «step» points at their column
+
 ## ✓ A refusal on a run that writes no «report» does not claim one was skipped
 `tests/integration/test_plugin.py::test_a_grouping_error_without_sinks_does_not_say_report_not_written` · validation
 

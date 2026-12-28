@@ -674,6 +674,21 @@ def test_a_copyable_parametrize_value_is_snapshotted() -> None:
     assert snapshot == ['latte']
 
 
+def test_a_parametrize_value_is_snapshotted_with_its_nested_contents() -> None:
+    value = {'items': ['latte']}
+    snapshot = snapshot_param_value(value)
+    value['items'].append('cup')
+    assert snapshot == {'items': ['latte']}
+
+
+def test_a_value_with_an_uncopyable_member_is_still_copied_itself() -> None:
+    value = [_Uncopyable()]
+    snapshot = snapshot_param_value(value)
+    value.append(_Uncopyable())
+    assert isinstance(snapshot, list)
+    assert len(snapshot) == 1
+
+
 class _IdentityRepr:
     """A parametrize value inheriting `object.__repr__`, which renders the
     object's own address — the shape a `MagicMock` shares."""

@@ -38,6 +38,7 @@ form `## [x.y.z] - YYYY-MM-DD`.
 - A given annotation is in the report also when a type in the test's signature cannot be resolved, such as one imported under `TYPE_CHECKING`.
 - A given annotation whose t-string names its own parameter, or whose `given` is imported only under `TYPE_CHECKING`, raises `PytestGivenError` instead of missing from the report.
 - A parametrized case whose setup stops before a later step fixture no longer keeps the whole report from being written.
+- A test that changes something inside a parametrize value, such as a list in a dict, no longer keeps the report from being written or puts the changed value in the parameter table.
 - A step text, scenario title or `tags=` of the wrong type raises `PytestGivenError` where it is written, instead of an error at the end of the run that names no test.
 - In a narrow window, the source link on an open Glossary card no longer covers the *Show N scenarios using this term* button.
 - The Glossary search on a delta report also finds a term by its avoided words, as the HTML report's does.

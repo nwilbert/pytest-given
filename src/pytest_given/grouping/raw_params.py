@@ -34,24 +34,30 @@ type ParamInfo = dict[NodeId, ParamSpec]
 
 
 def snapshot_param_value(value: RawParamValue) -> RawParamValue:
-    """A shallow copy of a parametrize value. It is read again at session
-    finish, so a body that mutates one in place would otherwise put the
-    post-test state in the parameter table and make rule 3 compare the
-    narration against a value it never rendered.
+    """The deepest copy of a parametrize value that can stand for it. It is
+    read again at session finish, so a body that mutates one in place, or
+    anything it holds, would otherwise put the post-test state in the parameter
+    table and make rule 3 compare the narration against a value it never
+    rendered.
 
-    The value itself when its type refuses to be copied or the copy renders
-    differently: an object inheriting the default `__repr__`, or a `MagicMock`,
-    renders its own address, so the copy would put a value in the cell that no
-    case narrated.
+    A copy that fails or renders differently is no use: an object inheriting
+    the default `__repr__`, or a `MagicMock`, renders its own address, so the
+    copy would put a value in the cell that no case narrated. The shallow copy
+    goes first because such an object is often a live one, such as a
+    connection, which a deep copy would walk through.
     """
+    snapshot = value
     with contextlib.suppress(Exception):
-        snapshot = copy.copy(value)
         # Both renderings, since an interpolation may ask for either: `!r`
         # takes `repr` and a bare `{x}` takes `str`, and a type can define one
         # by value and inherit the other from `object`.
-        if (str(snapshot), repr(snapshot)) == (str(value), repr(value)):
-            return snapshot
-    return value
+        rendered = (str(value), repr(value))
+        for copied in (copy.copy, copy.deepcopy):
+            candidate = copied(value)
+            if (str(candidate), repr(candidate)) != rendered:
+                break
+            snapshot = candidate
+    return snapshot
 
 
 def case_key[S: Step](case: Scenario[S]) -> NodeId:
