@@ -335,24 +335,3 @@ def try_term_ref(
             f'Drop the spec, or interpolate the underlying value separately.'
         )
     return CapturedTermRef(term_id=value.id, display=display, expression=expression)
-
-
-def resolved_placeholder_part(part: CapturedPlaceholder, value: object) -> CapturedPart:
-    """One title slot resolved against the value bound to its name. A
-    glossary term instance becomes a real term ref, as a t-string interpolation
-    of it does.
-
-    Only an unformatted slot unwraps: a term ref can hold no spec, and the
-    grouped path renders a spec'd slot through `render_interpolation` too, so
-    the two paths agree.
-    """
-    if not part.conversion and not part.format_spec:
-        term_ref = try_term_ref(value, part.name)
-        if term_ref is not None:
-            return term_ref
-    return CapturedValue(
-        rendered=render_interpolation(value, part.conversion, part.format_spec),
-        expression=part.name,
-        format_spec=part.format_spec,
-        conversion=part.conversion,
-    )

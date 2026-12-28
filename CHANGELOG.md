@@ -39,6 +39,7 @@ form `## [x.y.z] - YYYY-MM-DD`.
 - A parametrized case whose setup stops before a later step fixture no longer keeps the whole report from being written.
 - A test that changes something inside a parametrize value, such as a list in a dict, no longer keeps the report from being written or puts the changed value in the parameter table.
 - A test whose parametrize value or fixture closes a resource when it is deleted, such as a connection, no longer finds it closed.
+- With `group_parametrized=False`, a title whose format a value refuses, such as `:.2f` on a string, shows the value plainly instead of ending the run in a traceback.
 - A step text, scenario title or `tags=` of the wrong type raises `PytestGivenError` where it is written, instead of an error at the end of the run that names no test.
 - In a narrow window, the source link on an open Glossary card no longer covers the *Show N scenarios using this term* button.
 - The Glossary search on a delta report also finds a term by its avoided words, as the HTML report's does.

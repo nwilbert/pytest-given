@@ -269,6 +269,15 @@ def param_cell(value: RawParamValue, fmt: Format | None) -> ParamValue:
         return _param_value(value)
 
 
+def slot_text(value: RawParamValue, fmt: Format) -> str:
+    """What a title slot reads for one value: the value plainly where it refuses
+    the slot's format, as `param_cell` has it."""
+    try:
+        return render_interpolation(value, *fmt)
+    except Exception:  # noqa: BLE001 — a value whose own rendering raises
+        return cell_text(_param_value(value))
+
+
 def cell_text(cell: CellValue) -> str:
     """A cell as Python renders it, the terms a step's captured text is in.
     Not `model.print_cell`: its `true` would never match a step's `True`."""

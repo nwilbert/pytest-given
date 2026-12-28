@@ -227,6 +227,37 @@ def test_substitution_applies_format_spec_and_conversion() -> None:
     assert shown_title(result[0]).text == 'Brew 007 ml [7]'
 
 
+@scenario(
+    t'A per-case {pg["scenario title"]} shows a value plainly where its format does '
+    t'not fit',
+    tags=['parametrization'],
+)
+def test_a_title_format_a_value_refuses_leaves_it_plain() -> None:
+    with given(
+        t'a {pg["parametrized scenario"]} titled "costs {{case.price:.2f}}" that '
+        t'declines the {pg["Group"]("grouping")}, over 1.5 and "free"'
+    ):
+        scenarios, param_info = _opted_out_group(
+            t'costs {argument.price:.2f}', values=(1.5, 'free'), names=('price',)
+        )
+    with when(t'each {pg["case"]} becomes a {pg["scenario"]} of its own'):
+        result = group_parametrized(scenarios, param_info)
+    with then('the first title reads "costs 1.50", the second "costs free"'):
+        assert [s.narration.text for s in result] == ['costs 1.50', 'costs free']
+
+
+def test_a_phrased_title_of_a_case_that_did_not_pass_shows_its_value() -> None:
+    """Its fixture may have returned nothing, so the value is the raw param."""
+    scenarios, param_info = _opted_out_group(
+        t'it {argument.pinned:is pinned|is not}',
+        values=(True, 'none'),
+        names=('pinned',),
+        statuses=('passed', 'skipped'),
+    )
+    result = group_parametrized(scenarios, param_info)
+    assert [s.narration.text for s in result] == ['it is pinned', 'it none']
+
+
 def test_failed_and_skipped_cases_are_emitted_with_their_own_outcome() -> None:
     """Regression cover: where the grouped view showed a table row, the report
     now shows one scenario per outcome."""

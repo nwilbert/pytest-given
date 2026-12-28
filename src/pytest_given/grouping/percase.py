@@ -7,13 +7,15 @@ renders as the case's own value.
 
 from dataclasses import replace
 
-from ..capture import resolved_placeholder_part
+from ..capture import try_term_ref
 from ..model import (
     CapturedPart,
     CapturedPlaceholder,
     CapturedScenario,
+    CapturedValue,
 )
 from .checks import check_case_phrase_values
+from .columns import slot_text
 from .narration import rebuilt
 from .raw_params import ParamInfo, RawParamValue, case_key
 
@@ -31,7 +33,8 @@ def _substituted(
     scenario: CapturedScenario, params: dict[str, RawParamValue]
 ) -> CapturedScenario:
     """The case with its title's placeholders filled from its own parameters."""
-    check_case_phrase_values(scenario, params)
+    if scenario.status == 'passed':
+        check_case_phrase_values(scenario, params)
     return replace(
         scenario,
         narration=rebuilt(
@@ -46,4 +49,15 @@ def _substituted_part(
     if not isinstance(part, CapturedPlaceholder):
         return part
     assert part.name in params, f'collection let {part.name!r} through'
-    return resolved_placeholder_part(part, params[part.name])
+    value = params[part.name]
+    # A term ref can hold no format, so only an unformatted slot becomes one.
+    if not part.conversion and not part.format_spec:
+        term_ref = try_term_ref(value, part.name)
+        if term_ref is not None:
+            return term_ref
+    return CapturedValue(
+        rendered=slot_text(value, (part.conversion, part.format_spec)),
+        expression=part.name,
+        format_spec=part.format_spec,
+        conversion=part.conversion,
+    )

@@ -4736,6 +4736,13 @@
 - **then** its title is recorded as "Split", and its case ID as a*b*c
 - **then** the title shows as "Split \[a*b*c\]", the case ID a value part whose asterisks are not read as emphasis
 
+## ✓ A per-case «scenario title» shows a value plainly where its format does not fit
+`tests/unit/grouping/test_percase.py::test_a_title_format_a_value_refuses_leaves_it_plain` · parametrization
+
+- **given** a «parametrized scenario» titled "costs {case.price:.2f}" that declines the «grouping», over 1.5 and "free"
+- **when** each «case» becomes a «scenario» of its own
+- **then** the first title reads "costs 1.50", the second "costs free"
+
 ## ✓ «Narration lint» flags a «step» whose body does nothing
 `tests/unit/lint/test_ast_rules.py::test_empty_step_fires_on_pass_only_body`
 

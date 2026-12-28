@@ -42,7 +42,6 @@ from .story import (
 )
 from .template import (
     case,
-    resolved_placeholder_part,
     try_term_ref,
 )
 from .traceback import is_internal_path, parse_short_repr
@@ -70,7 +69,6 @@ __all__ = [
     'parse_short_repr',
     'registered_glossaries',
     'registered_stories',
-    'resolved_placeholder_part',
     'restore_capture_state',
     'scenario',
     'scenario_marker',

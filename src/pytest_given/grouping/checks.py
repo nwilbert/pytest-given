@@ -284,8 +284,7 @@ def check_phrase_values(group: Group) -> None:
 def check_case_phrase_values(
     case: CapturedScenario, params: dict[str, RawParamValue]
 ) -> None:
-    """Rule 7 for one case. The per-case path holds every case to it, since each
-    one's title has to render."""
+    """Rule 7 for one case."""
     for part in case.narration.parts:
         if isinstance(part, CapturedPlaceholder) and part.phrases is not None:
             _check_phrase_value(part, case, params)
