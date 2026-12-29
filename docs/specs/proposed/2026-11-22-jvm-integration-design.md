@@ -94,11 +94,9 @@ each is defined, and the Java tests follow those definitions case by case.
   But an Allure step is a finished string with no phase, and a `@Step`'s parameters are listed
   beside its name rather than placed in it. The report would have no phases, no holes for grouping
   to match and no term refs.
-- **Converting JGiven's JSON** (a design of its own, not yet decided). A converter reads the JSON
-  JGiven writes and builds a report from it. It asks nothing of a JGiven user, but brings over none
-  of what JGiven lacks. The [JGiven import
-  spec](https://github.com/nwilbert/pytest-given/blob/0f0af194/docs/specs/proposed/2026-12-10-jgiven-import-design.md)
-  on the `jgiven-import` branch designs it.
+- **Converting JGiven's JSON** (a project of its own, in a separate repository). A converter reads
+  the JSON JGiven writes and builds a report from it. It asks nothing of a JGiven user, but brings
+  over none of what JGiven lacks.
 
 **Where the report is built.**
 
@@ -1184,8 +1182,8 @@ ship their own, one for each of pytest-given's five, in Java and Kotlin spelling
   shows in the report. A `tags` element on `@Scenario` would keep the two apart.
 - **One report for a build.** An aggregating task could join the reports of modules that share one
   glossary. Worth it only if users ask, and then for .NET solutions too.
-- **The JGiven converter**: whether, and when. Its spec notes that Java is the better home for it
-  once `given-report` exists.
+- **The JGiven converter**: whether it moves to Java once `given-report` exists, which would be the
+  better home for it.
 - **The Allure bridge**: whether, and when.
 - **A shared conformance corpus.** Given.js asks for one too: report JSON files that pytest-given's
   readers accept or refuse, and grouping cases with their expected tables.
