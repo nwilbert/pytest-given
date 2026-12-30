@@ -6,6 +6,22 @@ The JSON report, which `--given-report report.json` writes, follows a published 
 
 pytest-given also refuses a few reports the schema accepts, since JSON Schema cannot state the rule: two scenarios sharing a slug or a scenario identity, a parameter table repeating a case ID or column ID, a `param` column whose ID starts with `derived:` or `attachment:`, and a `report_url` holding a non-printable character or a host that does not parse, such as `https://[abc]/`. To check a report a recorder in another language wrote, render it with `pytest-given report`.
 
+### Telling variants apart
+
+Where the schema lists several object types under `anyOf`, such as the parts of a narration, the JSON carries no type tag. Each type has a required key that no other type in the same place has:
+
+| Object | Schema type | Key |
+|---|---|---|
+| Literal text | `NarrationLiteral` | `value` |
+| Interpolated value | `NarrationValue` | `rendered` |
+| Placeholder for a parameter column | `NarrationPlaceholder` | `column_id` |
+| Term ref | `NarrationTermRef` | `term_id` |
+| Text or JSON attachment | `Attachment` | `content` |
+| Image attachment | `FileAttachment` | `sha256` |
+| Attachment held in a parameter column | `AttachmentRef` | `column_id` |
+
+`NarrationPlaceholder` and `AttachmentRef` share a key but never a place: one is a part of a narration, the other an entry in a step's `attachments`. A parameter case's value is a string, a Boolean, `null` or an attachment object. The delta JSON uses the same types and keys.
+
 ## Delta
 
 The delta JSON, which `pytest-given delta` writes, follows a published [JSON Schema](schemas/delta-v1.schema.json) and names it under a top-level `$schema` key. `metadata.schema_version` holds the delta's version. `pytest-given delta` re-renders only a delta of its own version. It refuses another with one line saying to build it again from its two reports.
