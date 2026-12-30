@@ -234,9 +234,11 @@ the class, because xUnit builds a new instance for each test.
 `[Scenario(title)]` marks a test for the report. It sits next to the framework's own test
 attribute (`[Fact]`, `[Theory]`, `[Test]`) rather than replacing it, so every framework feature
 (`Skip`, `Timeout`, `Explicit`, data attributes) keeps working unchanged. Each adapter ships its own
-`ScenarioAttribute`, deriving from Core's, because each framework marks tests its own way: the
-xUnit one implements `ITraitAttribute` and adds the trait `given=scenario`, so
-`--filter-trait "given=scenario"` selects the scenarios as `-m pytest_given` does.
+`ScenarioAttribute`, deriving from Core's abstract `ScenarioAttributeBase`, because each framework
+marks tests its own way: the xUnit one implements `ITraitAttribute` and adds the trait
+`given=scenario`, so `--filter-trait "given=scenario"` selects the scenarios as `-m pytest_given`
+does. Core's class has another name because a test file imports both namespaces, and two
+`ScenarioAttribute`s would make `[Scenario]` ambiguous.
 
 Named arguments: `Tags` (`string[]`), `Stories` (`Type[]`, each deriving from `Story`),
 `GroupCases` (`bool`, default `true`). Pins take their own attribute, `[Pin<TStory>("name")]` or
@@ -265,6 +267,9 @@ The analyzer checks every placeholder against the method's parameters and every 
 the glossary at compile time (rules `GIVEN010` and `GIVEN011` below). Placeholders and term refs
 combine freely in one title. A `[GivenFixture]` label takes term refs and no placeholder, since a
 fixture has no case.
+
+With `GroupCases = false` each case's title shows its values. A format string that does not fit a
+value leaves that value unformatted, as in pytest-given.
 
 ### Steps
 
@@ -308,7 +313,8 @@ outer step closing while an inner one is open) raises too. Disposing a scope twi
 
 **`WhenThen(whenText, thenText, body)`** records a `when` around the body and a sibling `then` once
 the body returns normally, the C# shape of `when_then`. The delegate form makes "the body exited
-cleanly" trivial to detect, which a `using` block's `Dispose` cannot do.
+cleanly" trivial to detect, which a `using` block's `Dispose` cannot do. It has the expression
+shape's four overloads, so `Assert.ThrowsAsync` works in it too.
 
 **`Attach(label, content)`** attaches to the innermost open step. Called with no step open, it
 raises.
@@ -343,19 +349,23 @@ call becomes one narration part.
   `AppendFormatted` parameter is established practice (structured-logging handlers name their
   placeholders this way). It gives the expression text pytest-given matches against parametrize
   columns.
-- **`AppendFormatted(TermHandle)`** records a `NarrationTermRef`.
-- **`AppendFormatted<T>(LiteralValue<T>)`**, for `{Literal(name)}`, records a value whose exact
-  characters matter, such as a padded string, as Python's `!r` does. Its placeholder in a grouped
-  scenario sets `literal`. `Literal(...)` takes its own argument's `CallerArgumentExpression`, so
-  the expression is `name` and the hole still matches a theory parameter. *My call*, following
-  Given.js's `literal(…)`.
+- **`AppendFormatted(TermHandle value, …)`** records a `NarrationTermRef`. A format string on a term
+  ref raises.
+- **`AppendFormatted<T>(LiteralValue<T> value, …)`**, for `{Literal(name)}`, records a value whose
+  exact characters matter, such as a padded string, as Python's `!r` does. Its placeholder in a
+  grouped scenario sets `literal`. `Literal(...)` takes its own argument's
+  `CallerArgumentExpression`, so the expression is `name` and the hole still matches a theory
+  parameter. *My call*, following Given.js's `literal(…)`.
+- **All three overloads take the same optional `format` and `expression` parameters.** With
+  different ones the compiler finds the call for a `TermHandle` ambiguous, or gives a hole with a
+  format string to the generic overload, which would print the handle as a value.
 - **A Boolean phrase spec** (`{served:is served|is refused}`) is handled by the handler itself,
   since `bool` has no format strings. A grouped scenario's placeholder keeps both phrases. A
   non-`bool` value with a phrase spec raises, as in Python.
 - **Alignment** (`{x,10}`) does not compile: it pads for a monospaced console and has no meaning in
   a narrated sentence, so `StepText` has no `AppendFormatted` overload that takes one. The
-  compiler's error names only the missing overload, so the analyzer reports the hole as well
-  (`GIVEN012`), with the fix.
+  compiler's error says only that `AppendFormatted` has no parameter named `alignment`, so the
+  analyzer reports the hole as well (`GIVEN012`), with the fix.
 - **Every hole is evaluated.** The handler's constructor takes no `out bool` parameter and its
   `Append` methods return `void`, so the handler never skips the holes after it. A hole's
   expression runs whether or not anything is captured, and a test behaves the same with capture on
@@ -365,8 +375,11 @@ call becomes one narration part.
   since the handler collects its parts in a list on the heap anyway.
 - **Values render with the invariant culture**, so a report reads the same on every machine.
   `IFormattable` values get their format string, a Boolean reads `true` or `false` as it does in the
-  report's tables, `null` renders as `null`, and anything else is its `ToString()`. `[assembly:
-  GivenCulture("de-DE")]` overrides the culture for a suite narrated in another language.
+  report's tables, and `null` renders as `null`. A collection prints its elements, `[1, 2]`, since
+  .NET's `ToString()` on one gives only its type name. Anything else is its `ToString()`, so a
+  record shows its properties. `[assembly: GivenCulture("de-DE")]` overrides the culture for a suite
+  narrated in another language. *My call* on collections, which Given.js prints by their contents
+  too.
 - **Markdown is read within each literal part alone**, as pytest-given reads it. A span whose
   markers sit on either side of a hole (`$"I buy **{n}** coffees"`) would show its markers, so it
   raises.
@@ -386,14 +399,17 @@ format string renders it, in the same culture, a `bool` as a JSON Boolean, and a
 the string `"null"`. The recorder prints them when the case's first step opens, so a test that
 changes an argument later does not change the table.
 
-**Case IDs** are the case's arguments as the runner shows them in its display name, rendered
-with the invariant culture and joined with `, `: `2, True`. A data row's `Label` (xUnit 4, exposed
+**Case IDs** are the case's parameter cells joined with `, `: `2, true`, as Given.js builds them. The
+runner's display name is no source for them: xUnit adds the parameter names and shortens long
+values. A data row's `Label` (xUnit 4, exposed
 as `TestContext.Current.Test.TestLabel`) or TUnit's `DisplayName` is a custom ID and sets
 `custom_id`. A case ID only has to be unique within its test. Duplicates get numeric suffixes
-(`2, True (2)`), so the delta, the rename log and the case's `node_id` can key cases on it.
+(`2, true (2)`), so the delta, the rename log and the case's `node_id` can key cases on it.
 
-**A case that opened no step**, such as a skipped row, never asked for the current test, so the
-recorder has no arguments for it. [Spike 5](#spikes) looks for them elsewhere. Without them, its
+**A case that opened no step** never asked for the current test, so the recorder has no arguments for
+it from there. Where the test ran, the xUnit `ScenarioAttribute` can still hand them over by
+implementing `IBeforeAfterTestAttribute`, whose `Before` gets the test and its arguments. A skipped
+row runs neither, and [spike 5](#spikes) looks for its arguments elsewhere. Without them, its
 cells are `null`, the schema's "no value", and its case ID is the runner's display name for the row.
 A row skipped in one run and not in the other would then be two different cases in a delta.
 
@@ -411,7 +427,8 @@ a column:
 
 - A hole whose expression is a theory parameter's name becomes a placeholder for its `param` column,
   whether or not it varies.
-- A varying hole whose expression is another bare name becomes a `derived` column of that name.
+- A varying hole whose expression is another bare name becomes a `derived` column of that name. Its
+  cells hold the rendered text, or the JSON Boolean where phrases word it.
 - An attachment whose content varies under one label becomes an `attachment` column.
 
 The refusals, each with its C# fix:
@@ -428,7 +445,8 @@ The refusals, each with its C# fix:
 | 8 | Two cases with one case ID. | None needed: the recorder numbers duplicates. |
 
 Which cases a rule compares, and against which baseline, is as in Python: the first passed case is
-the baseline, and a case that failed is held only to the steps it shares with it.
+the baseline, and a case that failed is held only to the steps it shares with it. A case that
+stopped in setup is held to none, since it can lack a step in the middle.
 
 **Rule 3 is settled when the hole renders**, not at the end of the session, since the argument may
 be changed or disposed by then, and a [retry](#retries) builds the report in another process. When a
@@ -499,16 +517,20 @@ project lists the Markdown file as an additional file:
 (term paragraphs, as a `ParagraphGlossary` reads them), and the column properties take what
 `TableGlossary`'s column arguments take.
 
-A source generator in `GivenNet.Analyzers` reads the table and emits `internal static partial class
-Pg` with one `TermHandle` property per term, carrying the definition as its XML doc comment. So
-`Pg.Guest` autocompletes, shows its definition on hover, and a misspelled term is a compile error.
-Property names are the term in PascalCase (`Markdown glossary` becomes `Pg.MarkdownGlossary`), and a
-property reads as the glossary spells the term. A handle offers `.L`, `.S` and `.As("other form")`,
-the C# spelling of `.l`, `.s` and the called form.
+A source generator in `GivenNet.Analyzers` reads the table and emits a class with one `TermHandle`
+property per term, carrying the definition as its XML doc comment. `Pg` is a static property that
+holds its one instance, and a generated `global using static` brings it into every test file. An
+instance, because C# allows no indexer on a static class, which `Pg["guest"]` needs. So `Pg.Guest`
+autocompletes, shows its definition on hover, and a misspelled term is a compile error. Property
+names are the term in PascalCase (`Markdown glossary` becomes `Pg.MarkdownGlossary`), and a property
+reads as the glossary spells the term. A handle offers `.L`, `.S` and `.As("other form")`, the C#
+spelling of `.l`, `.s` and the called form.
 
 `Pg["markdown glossary"]` looks a term up by name. The lookup ignores case and reads as spelled, as
-`g['markdown glossary']` does, and the analyzer checks a constant name against the file. It also
-reaches two terms whose property names collide, which `GIVEN020` reports.
+`g['markdown glossary']` does, and the analyzer checks a constant name against the file. It is also
+the only way to a term that gets no property, which `GIVEN020` reports: two terms whose property
+names collide, a name that makes no C# identifier (`3D model`), and one that every object has
+already (`Equals`).
 
 **The generator embeds the terms it parsed in the assembly**, with their definitions, sections,
 avoided words and lines, and Core builds the report's glossary from them. So a run needs no
@@ -547,12 +569,15 @@ A story is a class, so an attribute can name it with `typeof`:
 
 ```csharp
 public sealed class CheckoutStory() : Story("Checking out",
-    Sentence(Pg.Guest, Pg.Places, "an", Pg.Order, name: "place"),
+    Sentence([Pg.Guest, Pg.Places, "an", Pg.Order], name: "place"),
     Sentence(Clause(Pg.Barista, Pg.Brews, Pg.Coffee), Clause(Pg.Barista, Pg.Serves, Pg.Guest)));
 
 [Fact, Scenario("A guest orders a flat white", Stories = [typeof(CheckoutStory)])]
 public void Ordering() { … }
 ```
+
+A named sentence takes its parts as a collection expression, since C# allows no parameter after a
+`params` one. An unnamed one takes them bare.
 
 Step pins take `Pin.Of<CheckoutStory>("place")` or `Pin.Of<CheckoutStory>(1)`:
 `When("…", pins: [Pin.Of<CheckoutStory>("place")])`. An unknown sentence name raises at the call,
@@ -615,11 +640,13 @@ pytest-given's stray step does, through the platform's warning output.
 state. From each `TestNodeUpdateMessage` it takes:
 
 - the status: passed, failed (`FailedTestNodeStateProperty`, `TimeoutTestNodeStateProperty`), error
-  (`ErrorTestNodeStateProperty`), or skipped (`SkippedTestNodeStateProperty`, whose explanation
+  (`ErrorTestNodeStateProperty`, and `CancelledTestNodeStateProperty` for a test that a stopped run
+  cut off), or skipped (`SkippedTestNodeStateProperty`, whose explanation
   becomes the `reason` of the scenario, or of the case in a grouped one). A test whose exception
   escaped its constructor, `InitializeAsync` or a before-test hook is `error` too, since it never
   reached its body, and so is a passed body whose teardown raised. Spike 8 says whether the platform
-  reports those as an error already or the recorder has to tell. Nothing in xUnit or TUnit maps to
+  reports those as an error already or the recorder has to tell. For xUnit, `Before` on the
+  `ScenarioAttribute` would mark that the body was reached. Nothing in xUnit or TUnit maps to
   `xfailed`, so they never report it.
 - the duration, from `TimingProperty`.
 - the exception, from the failed state's `Exception`.
@@ -638,7 +665,8 @@ test, used when its type and message match the reported failure.
 
 **Failing the run.** An [authoring error](#authoring-errors), a refused grouping and a lint error
 fail the run although every test passed, so the process has to end with a failing exit code. MTP's
-documentation of its extension points names no way to set one. [Spike 10](#spikes) tries the two
+documentation of its extension points names no way to set one: `AfterRunAsync` receives the exit code
+and cannot change it. [Spike 10](#spikes) tries the two
 candidates: publishing a failed test node of the extension's own, which also shows the message where
 failures show, and throwing from the session-finish handler.
 
@@ -656,11 +684,19 @@ report, and the last one stands. An authoring error of an earlier attempt still 
 
 A recorded case is plain data by then: printed cells, rendered text, expressions and the rule 3
 verdicts, never an argument object. The staged file is internal to one GivenNet release and carries
-no version, as pytest-given's pytest-xdist hand-off carries none. Spike 9 finds how a process tells
-which attempt it is and where the staging directory goes.
+no version, as pytest-given's pytest-xdist hand-off carries none. The retry extension numbers its
+attempts in the environment variable `TESTINGPLATFORM_DOTNETTEST_ATTEMPTNUMBER`, which it does not
+document. Spike 9 finds whether that is enough and where the staging directory goes.
 
-**In the same process.** A retry attribute that reruns a test inside one process, such as xRetry's
-`[RetryFact]`, may reuse the test's key, so the recorder would hold every attempt's steps. A step
+MTP also has an experimental hook made for this, `IArtifactPostProcessor`, which gets the files of
+every attempt once the last one has ended. It is not the design's basis, because it is handed
+the run's exit code already settled, so a refused grouping could not fail the run, and because its
+API may still change. *My call.*
+
+**In the same process.** MSTest's `[Retry]` reports each attempt with a `RetryAttemptProperty`, and
+the extension ignores a result that a later attempt supersedes. A retry attribute that reruns a
+test inside one process, such as xRetry's `[RetryFact]`, may reuse the test's key, so the recorder
+would hold every attempt's steps. A step
 call that sees a test class instance other than the one its recorder started with
 (`TestContext.Current.TestClassInstance`) therefore empties the recorder first, its authoring errors
 excepted. Spike 9 checks that signal.
@@ -670,8 +706,14 @@ excepted. Spike 9 checks that signal.
 `dotnet test` on a solution runs each test project as a process of its own, in parallel, and each
 writes a report of its own, into a directory named for its assembly. Nothing merges them.
 
-One report for the solution would need a step after the last process, which nothing inside a test
-process can provide, and one glossary across projects that each declare theirs. A document cites one
+**A project with several target frameworks** also runs as one process per framework, all of one
+assembly name. Its reports go one level deeper, `<assembly>/<framework>/report.json`, so they do not
+overwrite each other. The build knows whether the project sets `TargetFrameworks` and bakes the
+extra level into an assembly attribute.
+
+One report for the solution would need a step after the last process, and one glossary across
+projects that each declare theirs. MTP's experimental `IArtifactPostProcessor` offers such a step to
+`dotnet test`. A document cites one
 project's report at a time, and `pytest-given delta` compares one project's report with its earlier
 one. *My call*, the same as Given.js's one report per Vitest project. See [Open
 questions](#open-questions).
@@ -684,6 +726,10 @@ localizes the "at … in …:line N" wording, so parsing it would break on a Ger
 - **Frames** come from `new StackTrace(exception, fNeedFileInfo: true)`, one `TracebackFrame` per
   frame with file information. `code` is the frame's source line, read from the file, which is on
   disk while tests run. Paths go through the same relativization as source locations.
+- **`func`** is the method as written in the source. An `async` method's frame is its state machine's
+  `<Buy>d__3.MoveNext`, and a lambda's is `<Buying>b__0`, so both are resolved to the method they
+  belong to. Under .NET 11's Runtime Async there may be no state machine to resolve
+  ([spike 11](#spikes)).
 - **`is_internal`** is true for frames in the `GivenNet`, `Xunit`, `TUnit`, `System` and
   `Microsoft` namespaces, and for methods marked `[StackTraceHidden]`.
 - **`message`** is the exception's `Message`. xUnit's assertion exceptions put the expected and
@@ -715,8 +761,8 @@ The identity fields take what a .NET developer already sees:
 | Field | Value | Example |
 |---|---|---|
 | `id` | The test method's fully qualified name, what xUnit's `--filter-method` takes. A nested class reads `Outer+Inner`, as .NET writes it. | `Shop.Tests.CoffeeTests.Paying` |
-| `case_identity.id` | The case ID (see [Theories and parameter tables](#theories-and-parameter-tables)). | `2, True` |
-| `case_identity.node_id` | Built from `id` and the case ID, since two rows with equal values share a display name. | `Shop.Tests.CoffeeTests.Paying[2, True]` |
+| `case_identity.id` | The case ID (see [Theories and parameter tables](#theories-and-parameter-tables)). | `2, true` |
+| `case_identity.node_id` | Built from `id` and the case ID, since two rows with equal values share a display name. | `Shop.Tests.CoffeeTests.Paying[2, true]` |
 | `suite` | The namespace's segments, then the class, then each nested class. | `["Shop", "Tests", "CoffeeTests"]` |
 | `slug` | The class and method: see below. | `CoffeeTests/Paying` |
 
@@ -769,8 +815,8 @@ The rest of `metadata` follows the pytest recorder's:
 - **`commit_sha`** comes from the CI variables pytest-given reads (`GITHUB_SHA`, `CI_COMMIT_SHA`,
   `BUILDKITE_COMMIT`), then `git rev-parse HEAD`, and is `null` outside a Git checkout.
 
-The packages document the lowest `pytest-given` that reads the reports they write. A release that
-writes a v1 addition raises it.
+The packages document the lowest `pytest-given` that reads the reports they write: 0.7.0, or 0.8.0
+for a report with images. A release that writes another v1 addition raises it.
 
 Nothing in pytest-given changes for this design.
 
@@ -785,9 +831,10 @@ rules that read a step body's syntax are Roslyn analyzers.
 `dead-term` run on the built report, with pytest-given's names and defaults and with messages in C#
 spellings. An ignore entry that matches nothing is a `stale-ignore` error.
 
-- **Off by default.** `--given-lint`, or `GIVEN_LINT=true`, turns them on for a run, and a `given`
-  section of MTP's `testconfig.json` for the project. That section also holds what
-  `given_lint_rules` and `given_lint_ignore` hold. *Builder's call:* its keys.
+- **Off by default.** `--given-lint`, or `GIVEN_LINT=true`, turns them on for a run,
+  `GIVEN_LINT=false` turns them off, and a `given` section of MTP's `testconfig.json` for the
+  project. That section also holds what `given_lint_rules` and `given_lint_ignore` hold. *Builder's
+  call:* its keys.
 - **An error finding fails the run** after the report is written (see
   [Outcomes, from the platform](#outcomes-from-the-platform)).
 - **The report is the same** with the lint on or off.
@@ -809,7 +856,7 @@ these rules.
 | `GIVEN011` | error | A term token or `Pg["…"]` lookup naming no glossary term. |
 | `GIVEN012` | error | An alignment component in a step's interpolated text. |
 | `GIVEN013` | warn | Step text built by concatenation or `string.Format` in a `[Theory]`. |
-| `GIVEN020` | warn | Two glossary terms that generate the same handle name. |
+| `GIVEN020` | warn | A glossary term that gets no handle property, because its name collides or makes no C# identifier. |
 | `GIVEN021` | error | A constant pin naming no sentence of its story. |
 | `GIVEN101` | error | `empty-step`: a step body with no statement that does anything, or, for `when` and `then`, only an `Attach` call. |
 | `GIVEN102` | error | `then-without-check`: a `then` with no checking call. |
@@ -834,7 +881,7 @@ adds:
 
 - **`--given-output [DIR]`** writes the report JSON. `DIR` defaults to `given` in MTP's results
   directory, and each test project writes to `<DIR>/<assembly>/report.json`, so the projects of a
-  solution never overwrite each other's.
+  solution never overwrite each other's (see [Several test projects](#several-test-projects)).
 - **`--given-formats html,md`** also renders the report beside the JSON, through pytest-given.
 - **`--given-lint`** turns the runtime lint rules on.
 
@@ -845,7 +892,11 @@ others.
 
 The .NET 10 SDK's `dotnet test` passes extension options on without a `--` once `global.json` names
 Microsoft.Testing.Platform as the test runner, and then every test project of the solution has to
-run on MTP. `dotnet run --project <tests> -- --given-output` works without that setting.
+run on MTP. The .NET 11 SDK also takes the runner from `DOTNET_TEST_RUNNER`. `dotnet run --project
+<tests> -- --given-output` works without that setting.
+
+A project that always writes its report sets the options in `testconfig.json`, whose
+`commandLineOptions` section MTP reads as if they were typed.
 
 Settings that belong to the build (`GivenSourceRoot`, `GivenProject`, `GivenTitle`,
 `GivenReportUrl`) are MSBuild properties.
@@ -894,6 +945,12 @@ The C# code lives in a repository of its own, and this spec moves there when it 
 Given.js's did. One solution holds a project per box of the [Architecture](#architecture). Its CI
 runs on Linux, Windows and macOS.
 
+**Target frameworks.** The packages target `net10.0`, which .NET 11 projects use as well. .NET 8 and 9
+left support in November 2026, and .NET 10 and 11 are both supported until November 2028. The
+analyzers target `netstandard2.0` and the compiler version of the first .NET 10 SDK, since an older
+compiler loads no analyzer built for a newer one. CI runs the tests on .NET 10 and .NET 11, and on
+.NET 11 once more with Runtime Async on. *My call.*
+
 - **Golden reports.** The coffee shop and hotel booking examples, ported to xUnit, write their
   reports into `examples/`. The committed JSON is compared without the fields every run rewrites
   (timestamps, durations, versions), and the Markdown that `pytest-given report` renders from it
@@ -908,8 +965,22 @@ runs on Linux, Windows and macOS.
 - **End-to-end tests** run the example suite under xUnit and TUnit and compare the reports with the
   committed ones. A suite with a flaky test runs under `--retry-failed-tests`, and its report must
   equal that of a run where the test passes at once.
+- **Packed packages.** A test packs the packages, restores them into a project outside the solution
+  and runs the example suite there. Only this sees the `.props` and `.targets` that register the
+  platform extension and copy the pytest-given script.
 - **Self-report.** The C# library's own tests are narrated with GivenNet, as the Python suite
   narrates itself.
+
+**Dependencies.** Every restore is locked and checked by hash: each project commits its
+`packages.lock.json`, and CI restores with `--locked-mode`. A version is taken only once it is 7 days
+old. The .NET 11 SDK holds `dotnet package add` and `update` to that through `minPublishAgeHours` in
+`nuget.config`. A restore does not enforce it for the exact versions and transitive packages, so a
+CI check compares the lock files with the publish dates. NuGet's audit fails the build on an
+advisory.
+
+**Releasing** follows Given.js: a workflow started by hand publishes through NuGet's Trusted
+Publishing, with no stored key. It only stages the packages, and each goes live when its owner
+promotes it on nuget.org. [Spike 12](#spikes) checks that the two work together.
 
 **Skills.** pytest-given's skills say `pytest` and Python spellings throughout, so GivenNet ships
 its own, one for each of pytest-given's five, in `GivenNet.Tool`. `dotnet given skills install`
@@ -922,9 +993,10 @@ does.
 2. **MVP.** Core, the xUnit adapter and the platform extension. Steps in both shapes, the handler
    with values, phrase specs and `Literal`, `Attach` with images, `[Scenario]` with tags, theories,
    grouping, unique slugs, retries and the report writer. Term refs through `Pg["guest"]` against a
-   Markdown glossary. `--given-output`, `--given-formats` and the locked pytest-given.
-3. **The glossary and setup.** Generated handles, code glossaries, `[GivenFixture]`, `[Given]`
-   parameters, and the `GIVEN0xx` analyzers.
+   Markdown glossary, whose terms the source generator embeds. `--given-output`, `--given-formats`
+   and the locked pytest-given.
+3. **The glossary and setup.** A generated property per term, code glossaries, `[GivenFixture]`,
+   `[Given]` parameters, and the `GIVEN0xx` analyzers.
 4. **Stories.** Stories, pins and kind inference, with `GIVEN021`.
 5. **Lint and polish.** The runtime rules, the `GIVEN1xx` analyzers, `GivenNet.Tool` and the skills.
 6. **TUnit**, then MSTest, then NUnit when someone asks.
@@ -941,29 +1013,36 @@ says no.
    the `FirstChanceException` record described above.
 3. **The current test in setup.** Is `TestContext.Current.Test` set in an xUnit test class's
    constructor and `InitializeAsync`, and in TUnit's before-test hooks?
-4. **The handler.** `CallerArgumentExpression` on `AppendFormatted` across net8.0 and net10.0. What
-   the compiler passes when every hole of an interpolated string is a constant. That a hole with an
-   alignment component fails to compile, rather than the string being built the ordinary way and
-   converted. That an `await` inside a hole compiles with a plain-struct handler.
-5. **Arguments and row order.** Which xUnit 4 API exposes the current test's arguments, and does it
-   hand over the instances the method received? Does anything give the arguments of a row that
-   opened no step, such as a skipped one, and a row's position among its theory's rows?
+4. **The handler.** *Done*, on the .NET 10 SDK. `CallerArgumentExpression` gives each hole's source
+   text. An interpolated string whose holes are all constants still goes through the handler. A hole
+   with an alignment component does not compile. An `await` inside a hole does, with a plain-struct
+   handler. The four delegate overloads of a step resolve as intended, `async` lambdas included.
+5. **Arguments and row order.** Does `IXunitTest.TestMethodArguments`, which
+   `TestContext.Current.Test` should offer, hand over the instances the method received? Does
+   anything give the arguments of a row that opened no step, such as a skipped one, and a row's
+   position among its theory's rows?
 6. **Paths.** `[CallerFilePath]` under `PathMap`, `ContinuousIntegrationBuild` and Source Link, and
    finding the repository root when `.git` is a file (a worktree).
 7. **Auto-registration.** A `TestingPlatformBuilderHook` in a NuGet `.props`, picked up by xUnit's
-   and TUnit's generated entry points.
+   and TUnit's generated entry points. Against which directory does a relative `--given-output`
+   resolve when `dotnet test` starts several test projects?
 8. **Errors.** Which state does xUnit report for an exception from a constructor, `InitializeAsync`,
    a class fixture or `Dispose`, and does TUnit's before-test hook failure differ? This decides how
    much of the `error` mapping the platform gives for free and how much the recorder has to infer.
 9. **Retries.** How does a test host process under MTP's `--retry-failed-tests` tell which attempt
    it runs, and which directory do all attempts of one run share for the staged cases? Can the
    extension run in the retry orchestrator instead, and build and render the report once after the
-   last attempt? Does xRetry's `[RetryFact]` reuse the test's key, and does each attempt get a new
-   test class instance?
+   last attempt? Can an `IArtifactPostProcessor` fail the run after all? Does xRetry's `[RetryFact]`
+   reuse the test's key, and does each attempt get a new test class instance?
 10. **Failing the run.** Does a failed test node that the extension publishes at session finish fail
     the run and show its message, under `dotnet test` and `dotnet run`? If not, what does an
     exception thrown from the session-finish handler do? Does the retry extension leave such a node
     alone, which names no test it could rerun?
+11. **Runtime Async.** .NET 11 can run `async` methods without compiler-generated state machines
+    (`<Features>runtime-async=on</Features>`). Do open steps still follow the `AsyncLocal` through
+    `await` and `Task.WhenAll`, and which method does a stack frame name?
+12. **Staged publishing.** Does `dotnet package stage push` take the short-lived key that Trusted
+    Publishing hands out?
 
 ## Risks
 
@@ -980,16 +1059,18 @@ says no.
 - **Version skew** between a NuGet release and a PyPI release. A report that uses a v1 addition
   needs a `pytest-given` that knows it. The pinned script keeps the two in step, and a
   `PYTEST_GIVEN_COMMAND` that names an older one fails with pytest-given's own message.
-- **Native AOT.** TUnit can run AOT-compiled, where reading attributes by reflection at session
-  finish may be trimmed away. The generator can emit the scenario metadata as a table instead. Not
-  in the MVP.
+- **Native AOT.** TUnit and xUnit 4 can both run AOT-compiled, where reading attributes by reflection
+  at session finish may be trimmed away. xUnit's AOT packages also replace `IXunitTest` and
+  `ITraitAttribute`, which its adapter uses, with interfaces of their own. The generator can emit the
+  scenario metadata as a table instead. Not in the MVP.
 
 ## Open questions
 
 - **The name.** NuGet ids and the namespace need a name that is free on NuGet and says "the .NET
   side of pytest-given". `GivenNet` is a placeholder. The repository's name follows from it.
 - **One report for a solution.** `dotnet given merge` could join the reports of several test
-  projects that share one glossary, since no theory spans two of them. Worth it only if users ask.
+  projects that share one glossary, since no theory spans two of them. An `IArtifactPostProcessor`
+  could do the same at the end of `dotnet test`, once its API is stable. Worth it only if users ask.
 - **TUnit before MSTest.** TUnit is the more modern target and the cheaper adapter. MSTest has the
   larger enterprise base. The order in [Phases](#phases) assumes the first matters more.
 - **A shared conformance corpus.** Given.js asks for one too: report JSON files that pytest-given's
@@ -1001,4 +1082,3 @@ says no.
 - The Markdown reader (see [Glossary](#glossary)).
 - The keys of the `given` section in `testconfig.json`.
 - How grouping lays out its comparison.
-- The target frameworks. .NET 8 left support in November 2026.
