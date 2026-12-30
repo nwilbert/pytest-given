@@ -38,7 +38,7 @@ defined, and the C# tests follow those definitions case by case.
 - A C# authoring surface that feels native: attributes for scenario metadata, `using` blocks for
   steps, interpolated strings for step text, typed glossary handles with IntelliSense.
 - First-class support for xUnit.net v3 (4.x), the most widely used .NET test framework, with an
-  adapter seam small enough that TUnit and MSTest each cost one class.
+  adapter seam small enough that NUnit, TUnit and MSTest each cost a few small classes.
 - Parametrized tests (`[Theory]` with `[InlineData]`, `[MemberData]`, `TheoryData<…>`) merged into
   one scenario with a parameter table, under the same rules pytest-given applies.
 - The static half of the narration lint (the rules that read a step body's syntax) as Roslyn
@@ -48,10 +48,10 @@ defined, and the C# tests follow those definitions case by case.
 **Non-goals**
 
 - F# and VB. Their string interpolation offers no handler hook, so typed step text is out of reach.
-- NUnit at first. It reaches Microsoft.Testing.Platform only through the VSTest bridge, and its
-  `TestContext` model differs the most. The adapter seam leaves the door open.
+- xUnit.net v2. It has no `TestContext.Current` and does not host Microsoft.Testing.Platform. Its
+  projects move to v3 first.
 - VSTest. The integration requires Microsoft.Testing.Platform (MTP), which the .NET 10 SDK's
-  `dotnet test` runs natively and which xUnit v3, TUnit and MSTest all host.
+  `dotnet test` runs natively and which xUnit v3, NUnit, TUnit and MSTest all host.
 - Gherkin feature files.
 - One report for a solution's several test projects. Each test project writes its own (see
   [Several test projects](#several-test-projects)).
@@ -94,22 +94,25 @@ pytest gives pytest-given one host with hooks for everything: collection, per-te
 call, the outcome and session finish. .NET splits that across two layers.
 
 - **The test framework** owns discovery, the per-test lifecycle and the *current test*:
-  xUnit.net's `TestContext.Current`, TUnit's `TestContext.Current`, MSTest's `TestContext`.
+  `TestContext.Current` in xUnit.net, TUnit and MSTest, `TestContext.CurrentContext` in NUnit.
 - **Microsoft.Testing.Platform** owns the process: command-line options, the session lifetime and a
   message bus that carries every test result (`TestNodeUpdateMessage`) to in-process extensions.
   xUnit v3 hosts MTP natively (v2 of the platform since xUnit 4.0, August 2026), TUnit is built only
-  on MTP, and MSTest 4 runs on it too.
+  on MTP, MSTest 4 runs on it too, and NUnit's adapter reaches it through the VSTest bridge.
 
 **xUnit.net v3 is the first target.** It is the most widely used framework and the usual pick for
 new projects, and its v3 line added the two things this design needs: `TestContext.Current` to
-reach the running test from anywhere, and native MTP hosting. **TUnit is the second target**: it
-is the modern, source-generated challenger with a `TestContext.Current` of its own, so it costs one
-adapter class. MSTest follows the same pattern later.
+reach the running test from anywhere, and native MTP hosting. **NUnit is the second target**: it is
+used nearly as much as xUnit, and its extension points tell an adapter the most. **TUnit is the
+third**, the modern, source-generated challenger, with few users so far. **MSTest follows** once its
+`TestContext.Current`, still marked experimental in 4.5, is stable.
 
 **The design hooks into both layers, each for what only it can answer.** The framework adapter
-answers "which test is running, with which arguments?". The MTP extension answers "how did each
-test end, and when does the session finish?". No framework-specific results API is used, so most
-of the integration is shared across frameworks.
+answers "which test is running, with which arguments, how far did it get and what did it throw?".
+The MTP extension holds the command-line options, hears of the tests that never started, such as
+skipped ones, and knows when the session finishes. The platform's results alone are not enough:
+every framework replaces the exception with one of its own there, and each has its own idea of which
+failure is an error ([spikes 2, 8 and 13](#spikes)).
 
 ## Architecture
 
@@ -120,10 +123,10 @@ of the integration is shared across frameworks.
 │                      recorder, grouping, glossary, │
 │                      slugs, runtime lint rules,    │     pytest-given report  → HTML / MD
 │                      report writer                 │────▶ pytest-given delta
-│ GivenNet.Xunit       ICurrentTest over             │ JSON pytest-given citations
-│                      TestContext.Current           │     pytest-given coverage
-│ GivenNet.Platform    MTP extension: options,       │
-│                      results, session end          │
+│ GivenNet.Xunit       current test, its arguments,  │ JSON pytest-given citations
+│                      outcome and exception         │     pytest-given coverage
+│ GivenNet.Platform    MTP extension: options, tests │
+│                      not started, session end      │
 │ GivenNet.Analyzers   lint rules, glossary          │
 │                      source generator              │
 └────────────────────────────────────────────────────┘
@@ -133,13 +136,15 @@ of the integration is shared across frameworks.
 Package names are working names. `Given` alone is too generic for a NuGet id and collides with the
 static `Given(...)` method, so the namespace is `GivenNet` (see [Open questions](#open-questions)).
 
-`GivenNet.Core` depends on no test framework. `GivenNet.Xunit` and `GivenNet.TUnit` each reference
-Core and their framework. `GivenNet.Platform` references Core and
-`Microsoft.Testing.Platform` and registers itself through a `TestingPlatformBuilderHook` in the
-package's `.props`, so a project gets it by referencing the adapter, which depends on it.
-`GivenNet.Analyzers` ships inside the Core package as an analyzer asset. `GivenNet.Tool` is a .NET
-tool that runs pytest-given's commands (see [Running pytest-given](#running-pytest-given)). All
-packages are released together under one version.
+`GivenNet.Core` depends on no test framework and not on the platform, so a library of shared test
+helpers references Core alone. A library that references `Microsoft.Testing.Platform` counts as a
+test project, and `dotnet test` on its solution stops at it. `GivenNet.Xunit`, `GivenNet.NUnit`,
+`GivenNet.TUnit` and `GivenNet.MSTest` each reference Core and their framework. `GivenNet.Platform`
+references Core and `Microsoft.Testing.Platform` and registers itself through a
+`TestingPlatformBuilderHook` in the package's `.props`, so a project gets it by referencing the
+adapter, which depends on it. `GivenNet.Analyzers` ships inside the Core package as an analyzer
+asset. `GivenNet.Tool` is a .NET tool that runs pytest-given's commands (see [Running
+pytest-given](#running-pytest-given)). All packages are released together under one version.
 
 The work splits as in the pytest plugin. Tests record steps. At the end of the session the platform
 extension hands every case to Core, which groups them, resolves the glossary, makes the slugs unique
@@ -343,12 +348,11 @@ call becomes one narration part.
 
 - **`AppendLiteral(string)`** records a `NarrationLiteral`.
 - **`AppendFormatted<T>(T value, string? format = null, [CallerArgumentExpression(nameof(value))] string expression = "")`**
-  records a `NarrationValue` with the rendered value and the hole's
-  source text as `expression`. The recorder keeps the expression and the format string for
-  [grouping](#grouping), and the report carries neither. `CallerArgumentExpression` on an
-  `AppendFormatted` parameter is established practice (structured-logging handlers name their
-  placeholders this way). It gives the expression text pytest-given matches against parametrize
-  columns.
+  records a `NarrationValue` with the rendered value and the hole's source text as `expression`. The
+  recorder keeps the expression and the format string for [grouping](#grouping), and the report
+  carries neither. `CallerArgumentExpression` on an `AppendFormatted` parameter is established
+  practice (structured-logging handlers name their placeholders this way). It gives the expression
+  text pytest-given matches against parametrize columns.
 - **`AppendFormatted(TermHandle value, …)`** records a `NarrationTermRef`. A format string on a term
   ref raises.
 - **`AppendFormatted<T>(LiteralValue<T> value, …)`**, for `{Literal(name)}`, records a value whose
@@ -377,9 +381,9 @@ call becomes one narration part.
   `IFormattable` values get their format string, a Boolean reads `true` or `false` as it does in the
   report's tables, and `null` renders as `null`. A collection prints its elements, `[1, 2]`, since
   .NET's `ToString()` on one gives only its type name. Anything else is its `ToString()`, so a
-  record shows its properties. `[assembly: GivenCulture("de-DE")]` overrides the culture for a suite
-  narrated in another language. *My call* on collections, which Given.js prints by their contents
-  too.
+  record shows its properties. A C# 15 union prints the value it holds, since its own `ToString()`
+  is its type name. `[assembly: GivenCulture("de-DE")]` overrides the culture for a suite narrated
+  in another language. *My call* on collections, which Given.js prints by their contents too.
 - **Markdown is read within each literal part alone**, as pytest-given reads it. A span whose
   markers sit on either side of a hole (`$"I buy **{n}** coffees"`) would show its markers, so it
   raises.
@@ -396,22 +400,23 @@ from the framework's current-test context.
 
 **Parameter cells** are what the report's table shows: each argument printed as a hole without a
 format string renders it, in the same culture, a `bool` as a JSON Boolean, and a `null` argument as
-the string `"null"`. The recorder prints them when the case's first step opens, so a test that
+the string `"null"`. The recorder prints them when the case starts, so a test that
 changes an argument later does not change the table.
 
-**Case IDs** are the case's parameter cells joined with `, `: `2, true`, as Given.js builds them. The
-runner's display name is no source for them: xUnit adds the parameter names and shortens long
-values. A data row's `Label` (xUnit 4, exposed
-as `TestContext.Current.Test.TestLabel`) or TUnit's `DisplayName` is a custom ID and sets
-`custom_id`. A case ID only has to be unique within its test. Duplicates get numeric suffixes
-(`2, true (2)`), so the delta, the rename log and the case's `node_id` can key cases on it.
+**Case IDs** are the case's parameter cells joined with `, `: `2, true`, as Given.js builds them.
+The runner's display name is no source for them: xUnit adds the parameter names and shortens long
+values. A data row's `Label` (xUnit 4, exposed as `TestContext.Current.Test.TestLabel`), NUnit's
+`TestName` or the `DisplayName` of TUnit and MSTest is a custom ID and sets `custom_id`. A case ID
+only has to be unique within its test. Duplicates get numeric suffixes (`2, true (2)`), so the
+delta, the rename log and the case's `node_id` can key cases on it.
 
-**A case that opened no step** never asked for the current test, so the recorder has no arguments for
-it from there. Where the test ran, the xUnit `ScenarioAttribute` can still hand them over by
-implementing `IBeforeAfterTestAttribute`, whose `Before` gets the test and its arguments. A skipped
-row runs neither, and [spike 5](#spikes) looks for its arguments elsewhere. Without them, its
-cells are `null`, the schema's "no value", and its case ID is the runner's display name for the row.
-A row skipped in one run and not in the other would then be two different cases in a delta.
+**A skipped row** never starts. NUnit lists it with its arguments all the same. xUnit announces it
+as a test case, with its arguments, before it skips it, so its cells and case ID are the same as in
+a run that does not skip it. The exception is a theory whose rows xUnit cannot serialize, such as
+`[MemberData]` with plain objects. It runs as one test case, and of its skipped rows only the
+display name is known. MSTest reports every skipped row by display name only. Their cells are
+`null`, the schema's "no value", and their case ID is that display name. A row skipped in one run
+and not in the other is then two different cases in a delta.
 
 **`[Given("a {size} cup")] string size`** on a theory parameter is the counterpart of
 `Annotated[str, given(lambda size: t'…')]`. Its placeholders name the method's parameters
@@ -466,13 +471,19 @@ pytest-given turns fixtures into `given` steps. .NET splits setup three ways, an
 mechanism.
 
 - **Per-test setup** (the test class's constructor, xUnit's `IAsyncLifetime.InitializeAsync`,
-  TUnit's `[Before(Test)]`) runs inside the test's context, so ordinary `Given` blocks record
-  directly. Only `given` steps are allowed there (`GIVEN002`, and a runtime check).
+  NUnit's `[SetUp]`, TUnit's `[Before(Test)]`, MSTest's `[TestInitialize]`) runs inside the test's
+  context, so ordinary `Given` blocks record directly. Only `given` steps are allowed there
+  (`GIVEN002`, and a runtime check).
 - **Shared fixtures** (`IClassFixture<T>`, collection fixtures, assembly fixtures) are built once,
   outside any test, so they cannot record per test. Their class takes `[GivenFixture("label")]`
   with a constant label instead, and every scenario whose class consumes the fixture gets that
   `given` step, as a cached pytest fixture does. A `Given(...)` call inside a shared fixture records
   nothing and warns once.
+- **NUnit shares the test class itself.** By default all tests of a class run on one instance, so
+  its constructor is shared setup like `[OneTimeSetUp]`, and a `Given(...)` call in either records
+  nothing and warns once. The warning names the two ways out: `[SetUp]`, or
+  `[FixtureLifeCycle(LifeCycle.InstancePerTestCase)]`, under which the constructor belongs to its
+  test. How `[OneTimeSetUp]` takes a constant label is settled with the NUnit adapter.
 - **Theory parameters** take `[Given(...)]`, as above.
 
 The order in a scenario is shared fixtures (outermost scope first, then declaration order),
@@ -602,26 +613,51 @@ public interface ICurrentTest
 {
     // null outside a test: in a shared fixture, a static constructor, a background thread
     // that outlived its test.
-    TestIdentity? Current { get; }
+    string? Key { get; }
 }
-
-public sealed record TestIdentity(
-    string Key,                 // the id the MTP result for this test carries
-    MethodInfo Method,
-    IReadOnlyList<object?> Arguments,
-    string? Label);
 ```
 
-The xUnit adapter implements it over `TestContext.Current.Test`. The TUnit adapter implements it
-over `TestContext.Current`. Adapters register through an assembly attribute in their package, so a
-test project never wires anything up.
+The adapter also tells Core about each scenario's test as it runs: that it started, with its method,
+arguments and label, that its body was reached, that the body ended and how, and that the test
+ended, with its outcome, duration and exception.
+
+| | xUnit.net v3 | NUnit | TUnit |
+|---|---|---|---|
+| The current test | `TestContext.Current.Test.UniqueID` | `TestContext.CurrentContext.Test.ID` | `TestContext.Current`'s test ID |
+| Started, with arguments | `INotifyTestLifecycle.OnTestStarting`, before the constructor | `IWrapSetUpTearDown`, before `[SetUp]` | the first step, or `ITestStartEventReceiver` |
+| Body reached | `IBeforeAfterTestAttribute.Before` | `ITestAction.BeforeTest` | `ITestStartEventReceiver` |
+| Body passed, a later step failed | `IBeforeAfterTestAttribute.After` sees a passed state | the result's `FailureSite` is `TearDown` | the exception wraps an `AfterTestException` |
+| Ended | `INotifyTestLifecycle.OnTestFinished` | `IWrapSetUpTearDown`, with the result | `ITestEndEventReceiver` |
+| The exception | the first-chance record below | `IWrapTestMethod` catches the body's, the first-chance record has the others | the event's result, the original object |
+
+`ScenarioAttribute` implements the interfaces that sit on a test method.
+
+In an NUnit constructor or `[OneTimeSetUp]` the current context is not null but names the class, so
+the adapter's `Key` is null unless the ID is a test's. NUnit also hands an assembly-level
+`ITestAction` the whole tree of tests before the first one runs, skipped rows included, each with
+its arguments and in the order of the source. The adapter reads the rows from there.
+
+**MSTest** has global hooks, `[GlobalTestInitialize]` and `[GlobalTestCleanup]`, that run around
+every test. The context object itself is the key, since it carries no ID, and `TestException` is the
+original exception. No hook runs between `[TestInitialize]` and the body, so the adapter tells a
+failure in one from a failure in the other by whether the test method is among the exception's
+frames.
+
+xUnit calls the lifecycle interfaces on an assembly fixture. The adapter's `.targets` compile a
+one-line source file with its `[assembly: AssemblyFixture(…)]` into the test project, so a test
+project never wires anything up. NUnit's assembly-level attribute gets there the same way.
+
+**xUnit's exceptions.** xUnit hands out a failure's type names, messages and stack-trace text, never
+the exception. So the adapter listens to `AppDomain.FirstChanceException`, which runs on the
+throwing thread, where the current test is known. It keeps the exceptions of each running test,
+unwraps `TargetInvocationException`, and takes the last one whose type and message match what xUnit
+reports. A timeout has none, since xUnit never throws that one, and gets a message without frames.
 
 ### Recorders
 
 The Core keeps one recorder per running test, in a `ConcurrentDictionary` keyed by
-`TestIdentity.Key`, created lazily by the first step call. A lazy recorder needs no
-before-test hook, which is why constructor steps record without any framework cooperation, and why
-the adapter surface stays one property.
+`ICurrentTest.Key`. It is created when the test starts or by the first step call, whichever comes
+first, so constructor steps record wherever the constructor belongs to one test.
 
 The open steps live in an `AsyncLocal<StepNode?>`, where each node points at its parent and never
 changes. `Given(...)` sets the slot to a new child node, and disposing its scope sets it back to the
@@ -635,40 +671,44 @@ pytest-given's stray step does, through the platform's warning output.
 
 ### Outcomes, from the platform
 
-`GivenNet.Platform` is one class implementing MTP's `IDataConsumer` and
-`ITestSessionLifetimeHandler`, registered through `CompositeExtensionFactory` so both roles share
-state. From each `TestNodeUpdateMessage` it takes:
+**A test that started** takes its outcome from the adapter:
 
-- the status: passed, failed (`FailedTestNodeStateProperty`, `TimeoutTestNodeStateProperty`), error
-  (`ErrorTestNodeStateProperty`, and `CancelledTestNodeStateProperty` for a test that a stopped run
-  cut off), or skipped (`SkippedTestNodeStateProperty`, whose explanation
-  becomes the `reason` of the scenario, or of the case in a grouped one). A test whose exception
-  escaped its constructor, `InitializeAsync` or a before-test hook is `error` too, since it never
-  reached its body, and so is a passed body whose teardown raised. Spike 8 says whether the platform
-  reports those as an error already or the recorder has to tell. For xUnit, `Before` on the
-  `ScenarioAttribute` would mark that the body was reached. Nothing in xUnit or TUnit maps to
-  `xfailed`, so they never report it.
-- the duration, from `TimingProperty`.
-- the exception, from the failed state's `Exception`.
+- `passed` and `skipped` as the framework says, a skip with its reason, which becomes the `reason`
+  of the scenario, or of the case in a grouped one.
+- `error` for a failure before the body was reached (a constructor, `InitializeAsync`, a before-test
+  hook) or after a body that passed (`Dispose`, an after-test hook).
+- `failed` for any other failure, a timeout included.
+
+NUnit and MSTest know two results more. An *inconclusive* test is `skipped`, with its message as the
+reason. A test with an NUnit *warning* is `passed`, since it ran to its end, and the warning's
+message is left out. The platform calls both skipped. *My call.* No framework has a result that maps
+to `xfailed`, so none reports it.
+
+**A test that never started** is known only to the platform. `GivenNet.Platform` is one class
+implementing MTP's `IDataConsumer` and `ITestSessionLifetimeHandler`, registered through
+`CompositeExtensionFactory` so both roles share state. From the `TestNodeUpdateMessage` of a test
+whose end the adapter did not report it takes:
+
+- the status: `skipped` (`SkippedTestNodeStateProperty`, with its explanation as the reason), or
+  `error` for anything else, such as a class fixture that failed, a TUnit constructor that threw, or
+  a run that was stopped (`CancelledTestNodeStateProperty`). Its exception has a message and no
+  frames.
 - the method, from `TestMethodIdentifierProperty`.
 
-At session finish it walks every result. A result whose method carries `[Scenario]` becomes a
-case, with the recorder for its key if one exists and an empty step list otherwise, so a scenario
-that narrates nothing still appears, as in Python. Then Core builds the report.
+A `TestNode.Uid` is xUnit's *test case* ID, not the ID of the test, and the rows of a theory that
+xUnit cannot serialize share one. So the two sides meet on that ID and the display name together. In
+TUnit the test ID is the `Uid`. In NUnit it is the test's full name, which the adapter knows too,
+and which two equal rows share.
 
-Two facts need a spike before this is final (see [Spikes](#spikes)): that the key `ICurrentTest`
-returns equals the `TestNode.Uid` the platform reports for the same test, and that xUnit puts a
-real `Exception` on its failed state rather than a synthesized one. The fallback for the first is
-matching on the method identifier plus the display name. The fallback for the second is a
-`FirstChanceException` handler that remembers, per recorder, the last exception thrown inside the
-test, used when its type and message match the reported failure.
+At session finish every scenario's test becomes a case, with an empty step list where it recorded
+none, so a scenario that narrates nothing still appears, as in Python. Then Core builds the report.
 
 **Failing the run.** An [authoring error](#authoring-errors), a refused grouping and a lint error
-fail the run although every test passed, so the process has to end with a failing exit code. MTP's
-documentation of its extension points names no way to set one: `AfterRunAsync` receives the exit code
-and cannot change it. [Spike 10](#spikes) tries the two
-candidates: publishing a failed test node of the extension's own, which also shows the message where
-failures show, and throwing from the session-finish handler.
+fail the run although every test passed, so the process has to end with a failing exit code. The
+extension publishes a failed test node of its own, named *GivenNet report*, for each such run. The
+run then exits with 2, and the message shows where failures show. The node counts as one more failed
+test in the summary, which a run without such an error does not have. Throwing from the
+session-finish handler fails the run too, but as a crash with a stack trace.
 
 ### Retries
 
@@ -684,9 +724,15 @@ report, and the last one stands. An authoring error of an earlier attempt still 
 
 A recorded case is plain data by then: printed cells, rendered text, expressions and the rule 3
 verdicts, never an argument object. The staged file is internal to one GivenNet release and carries
-no version, as pytest-given's pytest-xdist hand-off carries none. The retry extension numbers its
-attempts in the environment variable `TESTINGPLATFORM_DOTNETTEST_ATTEMPTNUMBER`, which it does not
-document. Spike 9 finds whether that is enough and where the staging directory goes.
+no version, as pytest-given's pytest-xdist hand-off carries none. The retry extension gives each
+attempt a results directory of its own, `Retries/<run>/<attempt>` below the run's, so the staging
+directory is `Retries/<run>`. An attempt's number is in the undocumented environment variable
+`TESTINGPLATFORM_DOTNETTEST_ATTEMPTNUMBER`, and without it a process neither stages nor reads. The
+default report directory is taken from the run's own results directory, never from an attempt's.
+
+The extension reruns the *GivenNet report* node as it reruns any failed test. The next attempt then
+runs no test, builds the report from the staged cases, and publishes the node again if the error is
+still there.
 
 MTP also has an experimental hook made for this, `IArtifactPostProcessor`, which gets the files of
 every attempt once the last one has ended. It is not the design's basis, because it is handed
@@ -694,12 +740,11 @@ the run's exit code already settled, so a refused grouping could not fail the ru
 API may still change. *My call.*
 
 **In the same process.** MSTest's `[Retry]` reports each attempt with a `RetryAttemptProperty`, and
-the extension ignores a result that a later attempt supersedes. A retry attribute that reruns a
-test inside one process, such as xRetry's `[RetryFact]`, may reuse the test's key, so the recorder
-would hold every attempt's steps. A step
-call that sees a test class instance other than the one its recorder started with
-(`TestContext.Current.TestClassInstance`) therefore empties the recorder first, its authoring errors
-excepted. Spike 9 checks that signal.
+the extension ignores a result that a later attempt supersedes. A retry attribute that reruns a test
+inside one process, such as xRetry's `[RetryFact]` or the `[Retry]` of NUnit and TUnit, reuses the
+test's key. Each attempt starts the test anew, and a test that starts again empties its recorder
+first, its authoring errors excepted. TUnit starts the test only after its constructor and hooks, so
+there a new attempt shows by `CurrentRetryAttempt`.
 
 ### Several test projects
 
@@ -708,15 +753,14 @@ writes a report of its own, into a directory named for its assembly. Nothing mer
 
 **A project with several target frameworks** also runs as one process per framework, all of one
 assembly name. Its reports go one level deeper, `<assembly>/<framework>/report.json`, so they do not
-overwrite each other. The build knows whether the project sets `TargetFrameworks` and bakes the
-extra level into an assembly attribute.
+overwrite each other. The build knows whether the project sets `TargetFrameworks` and writes the
+extra level into the settings file (see [Running it](#running-it)).
 
 One report for the solution would need a step after the last process, and one glossary across
 projects that each declare theirs. MTP's experimental `IArtifactPostProcessor` offers such a step to
-`dotnet test`. A document cites one
-project's report at a time, and `pytest-given delta` compares one project's report with its earlier
-one. *My call*, the same as Given.js's one report per Vitest project. See [Open
-questions](#open-questions).
+`dotnet test`. A document cites one project's report at a time, and `pytest-given delta` compares
+one project's report with its earlier one. *My call*, the same as Given.js's one report per Vitest
+project. See [Open questions](#open-questions).
 
 ### Tracebacks
 
@@ -726,15 +770,17 @@ localizes the "at … in …:line N" wording, so parsing it would break on a Ger
 - **Frames** come from `new StackTrace(exception, fNeedFileInfo: true)`, one `TracebackFrame` per
   frame with file information. `code` is the frame's source line, read from the file, which is on
   disk while tests run. Paths go through the same relativization as source locations.
-- **`func`** is the method as written in the source. An `async` method's frame is its state machine's
-  `<Buy>d__3.MoveNext`, and a lambda's is `<Buying>b__0`, so both are resolved to the method they
-  belong to. Under .NET 11's Runtime Async there may be no state machine to resolve
-  ([spike 11](#spikes)).
-- **`is_internal`** is true for frames in the `GivenNet`, `Xunit`, `TUnit`, `System` and
-  `Microsoft` namespaces, and for methods marked `[StackTraceHidden]`.
+- **`func`** is the method as written in the source. An `async` method's frame is its state
+  machine's `<Buy>d__3.MoveNext`, and a lambda's is `<Buying>b__0`, so both are resolved to the
+  method they belong to. Under .NET 11's Runtime Async an `async` method's frame names the method
+  itself.
+- **The runner's own frames** at the end of the trace, below the test method, are internal.
+- **`is_internal`** is true for frames in the `GivenNet`, `Xunit`, `NUnit`, `TUnit`, `System`
+  and `Microsoft` namespaces, and for methods marked `[StackTraceHidden]`.
 - **`message`** is the exception's `Message`. xUnit's assertion exceptions put the expected and
   actual values into it below a first line that says what failed, so for those
-  (`IAssertionException`) it is the first line alone, the headline the schema asks for.
+  (`IAssertionException`) it is the first line alone, the headline the schema asks for. The same
+  holds for NUnit's `AssertionException`, whose first line is the assertion's source text.
 - **`error_tail`** is `ExceptionType: message`, with the whole `Message`, so the values show below
   the frames.
 - **Further errors.** xUnit's `Assert.Multiple` throws one exception carrying several failures, and
@@ -751,10 +797,12 @@ Every source location is a path relative to the source root, POSIX-separated, pl
 what `SourceLocation` holds. The C# compiler bakes absolute paths into `[CallerFilePath]` values,
 and a deterministic CI build maps them through `PathMap` to `/_/…`. The report writer handles both:
 
-- A path under a `PathMap` target is relative already: the writer strips the target prefix.
-- Any other path is made relative to `GivenSourceRoot`, an MSBuild property the package's
-  `.props` defaults to the repository root (the directory holding `.git`) and bakes into an assembly
-  attribute at build time.
+- A path under a `PathMap` target is relative already: the writer strips the target prefix. A stack
+  frame's file name is mapped the same way, so reading a frame's source line puts the source root
+  back in place of the prefix.
+- Any other path is made relative to `GivenSourceRoot`, an MSBuild property. It defaults to the
+  repository's `SourceRoot` item, which the SDK finds in a Git worktree too, together with the
+  prefix it is mapped to. Outside a repository it is the project's directory.
 
 The identity fields take what a .NET developer already sees:
 
@@ -782,8 +830,9 @@ innermost first, until they differ. An ordinal over their sorted identities is t
 
 **Order.** Readers keep the order the JSON lists, and xUnit runs classes in parallel and orders
 tests itself, so the order results arrive in means nothing. Scenarios are listed by source file and
-line. A theory's cases are listed in row order where the framework tells it (spike 5), and otherwise
-by case ID, numbers compared as numbers. The order also decides which passed case is grouping's
+line. A theory's `[InlineData]` cases are listed in the order of the attributes. xUnit tells no
+position for the rows of other data attributes, so those are listed by case ID, numbers compared as
+numbers. The order also decides which passed case is grouping's
 baseline and how duplicate case IDs are numbered, so two runs of one suite write the same report.
 
 ## The report
@@ -798,7 +847,7 @@ images its attachments name in `report.json.attachments/`, laid out as pytest-gi
 |---|---|---|
 | `language` | `C#` | The language version the project compiled with, `null` where the build does not state one. |
 | `runtime` | `.NET` | The runtime the tests ran on. |
-| `runner` | `xunit.v3`, `TUnit` | The framework's. |
+| `runner` | `xunit.v3`, `NUnit`, `TUnit`, `MSTest` | The framework's. |
 | `recorder` | `GivenNet` | The packages'. |
 
 It names no `builder`, since the recorder built the report. The delta's version warnings compare the
@@ -892,14 +941,24 @@ others.
 
 The .NET 10 SDK's `dotnet test` passes extension options on without a `--` once `global.json` names
 Microsoft.Testing.Platform as the test runner, and then every test project of the solution has to
-run on MTP. The .NET 11 SDK also takes the runner from `DOTNET_TEST_RUNNER`. `dotnet run --project
-<tests> -- --given-output` works without that setting.
+run on MTP. The .NET 11 SDK also takes the runner from `DOTNET_TEST_RUNNER`.
+
+`dotnet run --project <tests> -- --given-output` works without that setting. An xUnit project then
+needs `UseMicrosoftTestingPlatformRunner`, since `dotnet run` otherwise starts xUnit's own runner,
+which knows no such option. The adapter's `.props` sets it, unless the project does. NUnit and
+MSTest projects turn the platform on themselves, with `EnableNUnitRunner` or `EnableMSTestRunner`
+and an `OutputType` of `Exe`.
 
 A project that always writes its report sets the options in `testconfig.json`, whose
 `commandLineOptions` section MTP reads as if they were typed.
 
+A relative `DIR` is resolved against the directory `dotnet test` was started in, which every test
+project of a solution runs in.
+
 Settings that belong to the build (`GivenSourceRoot`, `GivenProject`, `GivenTitle`,
-`GivenReportUrl`) are MSBuild properties.
+`GivenReportUrl`) are MSBuild properties. The build writes them to a settings file beside the test
+assembly. An assembly attribute would put the machine's absolute paths into the assembly, which a
+deterministic build must not contain. *My call.*
 
 ### Running pytest-given
 
@@ -945,8 +1004,8 @@ The C# code lives in a repository of its own, and this spec moves there when it 
 Given.js's did. One solution holds a project per box of the [Architecture](#architecture). Its CI
 runs on Linux, Windows and macOS.
 
-**Target frameworks.** The packages target `net10.0`, which .NET 11 projects use as well. .NET 8 and 9
-left support in November 2026, and .NET 10 and 11 are both supported until November 2028. The
+**Target frameworks.** The packages target `net10.0`, which .NET 11 projects use as well. .NET 8 and
+9 left support in November 2026, and .NET 10 and 11 are both supported until November 2028. The
 analyzers target `netstandard2.0` and the compiler version of the first .NET 10 SDK, since an older
 compiler loads no analyzer built for a newer one. CI runs the tests on .NET 10 and .NET 11, and on
 .NET 11 once more with Runtime Async on. *My call.*
@@ -962,9 +1021,9 @@ compiler loads no analyzer built for a newer one. CI runs the tests on .NET 10 a
   recorders can be compared case by case.
 - **Unit tests** cover the handler, the recorder, the report writer and the analyzers (Roslyn's
   analyzer test harness), with no test framework involved.
-- **End-to-end tests** run the example suite under xUnit and TUnit and compare the reports with the
-  committed ones. A suite with a flaky test runs under `--retry-failed-tests`, and its report must
-  equal that of a run where the test passes at once.
+- **End-to-end tests** run the example suite under every supported framework and compare the reports
+  with the committed ones. A suite with a flaky test runs under `--retry-failed-tests`, and its
+  report must equal that of a run where the test passes at once.
 - **Packed packages.** A test packs the packages, restores them into a project outside the solution
   and runs the example suite there. Only this sees the `.props` and `.targets` that register the
   platform extension and copy the pytest-given script.
@@ -972,11 +1031,11 @@ compiler loads no analyzer built for a newer one. CI runs the tests on .NET 10 a
   narrates itself.
 
 **Dependencies.** Every restore is locked and checked by hash: each project commits its
-`packages.lock.json`, and CI restores with `--locked-mode`. A version is taken only once it is 7 days
-old. The .NET 11 SDK holds `dotnet package add` and `update` to that through `minPublishAgeHours` in
-`nuget.config`. A restore does not enforce it for the exact versions and transitive packages, so a
-CI check compares the lock files with the publish dates. NuGet's audit fails the build on an
-advisory.
+`packages.lock.json`, and CI restores with `--locked-mode`. A version is taken only once it is 7
+days old. The .NET 11 SDK holds `dotnet package add` and `update` to that through
+`minPublishAgeHours` in `nuget.config`. A restore does not enforce it for the exact versions and
+transitive packages, so a CI check compares the lock files with the publish dates. NuGet's audit
+fails the build on an advisory.
 
 **Releasing** follows Given.js: a workflow started by hand publishes through NuGet's Trusted
 Publishing, with no stored key. It only stages the packages, and each goes live when its owner
@@ -989,7 +1048,7 @@ does.
 
 ## Phases
 
-1. **Spikes**, in a throwaway xUnit v3 project (below).
+1. **Spikes**, in throwaway projects (below). Done but for the last, which the release answers.
 2. **MVP.** Core, the xUnit adapter and the platform extension. Steps in both shapes, the handler
    with values, phrase specs and `Literal`, `Attach` with images, `[Scenario]` with tags, theories,
    grouping, unique slugs, retries and the report writer. Term refs through `Pg["guest"]` against a
@@ -999,56 +1058,66 @@ does.
    `[Given]` parameters, and the `GIVEN0xx` analyzers.
 4. **Stories.** Stories, pins and kind inference, with `GIVEN021`.
 5. **Lint and polish.** The runtime rules, the `GIVEN1xx` analyzers, `GivenNet.Tool` and the skills.
-6. **TUnit**, then MSTest, then NUnit when someone asks.
+6. **NUnit**, then TUnit, then MSTest once its `TestContext.Current` is stable.
 
 ## Spikes
 
-Each spike answers one question with a running test project. The design changes only where a spike
-says no.
+Run on 2026-12-30 under Windows, with MTP 2.5.3: xUnit 4.0.4 on the .NET 10.0.405 and 11.0.101 SDKs,
+TUnit 1.96.0, NUnit 5.0.0 with its adapter 6.4.0, and MSTest 4.5.3 on the first alone. Spikes 9 and
+10 ran under xUnit only, so each later adapter repeats them.
 
-1. **Correlation.** Does xUnit's `TestContext.Current.Test.UniqueID` equal the `TestNode.Uid` its
-   MTP bridge reports, for facts, pre-enumerated theory rows and non-serializable `[MemberData]`
-   rows? Same question for TUnit's test id. Fallback: the method identifier plus the display name.
-2. **The exception object.** Does xUnit's failed state carry the original `Exception`? Fallback:
-   the `FirstChanceException` record described above.
-3. **The current test in setup.** Is `TestContext.Current.Test` set in an xUnit test class's
-   constructor and `InitializeAsync`, and in TUnit's before-test hooks?
-4. **The handler.** *Done*, on the .NET 10 SDK. `CallerArgumentExpression` gives each hole's source
-   text. An interpolated string whose holes are all constants still goes through the handler. A hole
-   with an alignment component does not compile. An `await` inside a hole does, with a plain-struct
-   handler. The four delegate overloads of a step resolve as intended, `async` lambdas included.
-5. **Arguments and row order.** Does `IXunitTest.TestMethodArguments`, which
-   `TestContext.Current.Test` should offer, hand over the instances the method received? Does
-   anything give the arguments of a row that opened no step, such as a skipped one, and a row's
-   position among its theory's rows?
-6. **Paths.** `[CallerFilePath]` under `PathMap`, `ContinuousIntegrationBuild` and Source Link, and
-   finding the repository root when `.git` is a file (a worktree).
-7. **Auto-registration.** A `TestingPlatformBuilderHook` in a NuGet `.props`, picked up by xUnit's
-   and TUnit's generated entry points. Against which directory does a relative `--given-output`
-   resolve when `dotnet test` starts several test projects?
-8. **Errors.** Which state does xUnit report for an exception from a constructor, `InitializeAsync`,
-   a class fixture or `Dispose`, and does TUnit's before-test hook failure differ? This decides how
-   much of the `error` mapping the platform gives for free and how much the recorder has to infer.
-9. **Retries.** How does a test host process under MTP's `--retry-failed-tests` tell which attempt
-   it runs, and which directory do all attempts of one run share for the staged cases? Can the
-   extension run in the retry orchestrator instead, and build and render the report once after the
-   last attempt? Can an `IArtifactPostProcessor` fail the run after all? Does xRetry's `[RetryFact]`
-   reuse the test's key, and does each attempt get a new test class instance?
-10. **Failing the run.** Does a failed test node that the extension publishes at session finish fail
-    the run and show its message, under `dotnet test` and `dotnet run`? If not, what does an
-    exception thrown from the session-finish handler do? Does the retry extension leave such a node
-    alone, which names no test it could rerun?
-11. **Runtime Async.** .NET 11 can run `async` methods without compiler-generated state machines
-    (`<Features>runtime-async=on</Features>`). Do open steps still follow the `AsyncLocal` through
-    `await` and `Task.WhenAll`, and which method does a stack frame name?
-12. **Staged publishing.** Does `dotnet package stage push` take the short-lived key that Trusted
-    Publishing hands out?
+1. **Correlation.** *Done.* A `TestNode.Uid` is xUnit's `TestCase.UniqueID`, not its
+   `Test.UniqueID`, and rows that xUnit cannot serialize share one. TUnit's test ID is the `Uid`.
+   See [Outcomes, from the platform](#outcomes-from-the-platform).
+2. **The exception object.** *Done.* The failed state carries an exception made by the framework,
+   with no frames, under every framework. The first-chance record finds the original under xUnit,
+   for synchronous and `async` bodies, constructors, `InitializeAsync` and `Dispose`. TUnit's end
+   event hands it over.
+3. **The current test in setup.** *Done.* It is set in xUnit's constructor and `InitializeAsync`, in
+   TUnit's constructor and before-test hooks, and not in an xUnit class fixture.
+4. **The handler.** *Done*, with C# 14 and C# 15. `CallerArgumentExpression` gives each hole's
+   source text. An interpolated string whose holes are all constants still goes through the handler.
+   A hole with an alignment component does not compile. An `await` inside a hole does, with a
+   plain-struct handler. The four delegate overloads of a step resolve as intended, `async` lambdas
+   included.
+5. **Arguments and row order.** *Done.* `IXunitTest.TestMethodArguments` holds the very objects the
+   method receives. `INotifyTestCaseLifecycle` hands over a skipped row's, unless xUnit cannot
+   serialize the theory's rows. Nothing tells a row's position (see
+   [Source locations, identities, suites and slugs](#source-locations-identities-suites-and-slugs)).
+6. **Paths.** *Done.* With `ContinuousIntegrationBuild`, `[CallerFilePath]` and a stack frame's file
+   name both start with `/_/`, in a worktree too, and the `SourceRoot` item names the prefix and the
+   directory.
+7. **Auto-registration.** *Done* from a project file: a `TestingPlatformBuilderHook` item registers
+   the extension under all four frameworks, and its options work under `dotnet test`, from
+   `testconfig.json`, and under `dotnet run` once xUnit's entry point is the platform's. The
+   packed-packages test covers the item in a package.
+8. **Errors.** *Done.* Under xUnit every exception that is no assertion is an error state, from the
+   body too. Under TUnit a failed assertion is one as well. So the adapter tells `error` from
+   `failed` by whether the body was reached and how it ended.
+9. **Retries.** *Done.* See [Retries](#retries). `[RetryFact]` reuses the test's key and gives each
+   attempt a new instance.
+10. **Failing the run.** *Done.* A failed node fails the run and shows its message, also when the
+    retry extension reruns it. See [Outcomes, from the platform](#outcomes-from-the-platform).
+11. **Runtime Async.** *Done.* An `AsyncLocal` behaves the same with it on and off, through `await`
+    and `Task.WhenAll`. A stack frame names the `async` method itself.
+12. **Staged publishing.** Open. Does `dotnet package stage push` take the short-lived key that
+    Trusted Publishing hands out? NuGet's documentation does not say. The first rehearsed release
+    answers it.
+13. **NUnit and MSTest.** *Done.* Under NUnit the current test is set in `[SetUp]`, the body,
+    `[TearDown]` and across `await`, and in the constructor only with an instance per test. The
+    body's exception reaches a command wrapper as the original object, and a failure in `[SetUp]`
+    shows in the first-chance record. `[Retry]` keeps the test's ID. Under MSTest the current test
+    is set from the global initializer to the global cleanup, constructor included. A failed cleanup
+    shows a passed outcome in the global cleanup and a failed result. After a constructor that
+    threw, the global cleanup does not run.
 
 ## Risks
 
-- **Extensibility churn.** xUnit 4.0 broke many extensibility APIs. The design touches only
-  `TestContext.Current` and the platform's message bus, both public and stable, and keeps each
-  adapter to one class.
+- **Extensibility churn.** xUnit 4.0 broke many extensibility APIs, and the lifecycle interfaces the
+  adapter uses are new in it. Each adapter stays a few small classes, and its tests run against the
+  oldest and newest supported version of the framework.
+- **First-chance exceptions** are undocumented as a way to a test's failure. Where none matches, the
+  error keeps xUnit's message and loses its frames.
 - **Another implementation of grouping and the glossary.** The C# rules can drift from
   pytest-given's: a table pytest-given would refuse, or a term ID derived differently. The tests
   follow pytest-given's rule by rule, and reading a report refuses what the schema can see, such as
@@ -1059,20 +1128,25 @@ says no.
 - **Version skew** between a NuGet release and a PyPI release. A report that uses a v1 addition
   needs a `pytest-given` that knows it. The pinned script keeps the two in step, and a
   `PYTEST_GIVEN_COMMAND` that names an older one fails with pytest-given's own message.
-- **Native AOT.** TUnit and xUnit 4 can both run AOT-compiled, where reading attributes by reflection
-  at session finish may be trimmed away. xUnit's AOT packages also replace `IXunitTest` and
-  `ITraitAttribute`, which its adapter uses, with interfaces of their own. The generator can emit the
-  scenario metadata as a table instead. Not in the MVP.
+- **Native AOT.** TUnit and xUnit 4 can both run AOT-compiled, where reading attributes by
+  reflection at session finish may be trimmed away. xUnit's AOT packages also replace `IXunitTest`
+  and `ITraitAttribute`, which its adapter uses, with interfaces of their own. The generator can
+  emit the scenario metadata as a table instead. Not in the MVP.
 
 ## Open questions
 
-- **The name.** NuGet ids and the namespace need a name that is free on NuGet and says "the .NET
-  side of pytest-given". `GivenNet` is a placeholder. The repository's name follows from it.
+- **The name.** Proposed: *Given.NET* for the project, `GivenNet` for the package IDs and the
+  namespace, `given-net` for the repository. The ID is free on NuGet. A dotted `Given.…` namespace
+  is ruled out, since `Given("…")` then fails to compile: C# finds the namespace before the method.
+  The IDs `Given`, `Given.NUnit` and `Given.MSTest` also belong to another BDD framework. The test
+  framework is named by the adapter's package alone.
 - **One report for a solution.** `dotnet given merge` could join the reports of several test
   projects that share one glossary, since no theory spans two of them. An `IArtifactPostProcessor`
   could do the same at the end of `dotnet test`, once its API is stable. Worth it only if users ask.
-- **TUnit before MSTest.** TUnit is the more modern target and the cheaper adapter. MSTest has the
-  larger enterprise base. The order in [Phases](#phases) assumes the first matters more.
+- **NUnit before TUnit.** By use: 45% of the .NET developers who write unit tests named NUnit in
+  JetBrains' 2025 survey, 48% xUnit and 16% MSTest, while TUnit has about 11 million downloads
+  against NUnit's 780 million. TUnit is the cheaper adapter, so the order turns around if effort
+  matters more.
 - **A shared conformance corpus.** Given.js asks for one too: report JSON files that pytest-given's
   readers accept or refuse, and grouping cases with their expected tables. With three
   implementations of the rules, it would replace comparing the test suites by hand.
