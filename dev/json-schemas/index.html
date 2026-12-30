@@ -1245,6 +1245,55 @@
 <h2 id="report">Report<a class="headerlink" href="#report" title="Permanent link">&para;</a></h2>
 <p>The JSON report, which <code>--given-report report.json</code> writes, follows a published <a href="../schemas/report-v1.schema.json">JSON Schema</a>. Every report names it under a top-level <code>$schema</code> key, so an editor can validate and complete the file. <code>metadata.kind</code> is <code>report</code>, where a delta's is <code>delta</code>. <code>metadata.schema_version</code> holds the report's version. pytest-given reads only reports of its own version. <code>pytest-given report</code>, <code>citations</code>, <code>coverage</code> and <code>delta</code> refuse any other with one line saying to regenerate it.</p>
 <p>pytest-given also refuses a few reports the schema accepts, since JSON Schema cannot state the rule: two scenarios sharing a slug or a scenario identity, a parameter table repeating a case ID or column ID, a <code>param</code> column whose ID starts with <code>derived:</code> or <code>attachment:</code>, and a <code>report_url</code> holding a non-printable character or a host that does not parse, such as <code>https://[abc]/</code>. To check a report a recorder in another language wrote, render it with <code>pytest-given report</code>.</p>
+<h3 id="telling-variants-apart">Telling variants apart<a class="headerlink" href="#telling-variants-apart" title="Permanent link">&para;</a></h3>
+<p>Where the schema lists several object types under <code>anyOf</code>, such as the parts of a narration, the JSON carries no type tag. Each type has a required key that no other type in the same place has:</p>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Schema type</th>
+<th>Key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Literal text</td>
+<td><code>NarrationLiteral</code></td>
+<td><code>value</code></td>
+</tr>
+<tr>
+<td>Interpolated value</td>
+<td><code>NarrationValue</code></td>
+<td><code>rendered</code></td>
+</tr>
+<tr>
+<td>Placeholder for a parameter column</td>
+<td><code>NarrationPlaceholder</code></td>
+<td><code>column_id</code></td>
+</tr>
+<tr>
+<td>Term ref</td>
+<td><code>NarrationTermRef</code></td>
+<td><code>term_id</code></td>
+</tr>
+<tr>
+<td>Text or JSON attachment</td>
+<td><code>Attachment</code></td>
+<td><code>content</code></td>
+</tr>
+<tr>
+<td>Image attachment</td>
+<td><code>FileAttachment</code></td>
+<td><code>sha256</code></td>
+</tr>
+<tr>
+<td>Attachment held in a parameter column</td>
+<td><code>AttachmentRef</code></td>
+<td><code>column_id</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>NarrationPlaceholder</code> and <code>AttachmentRef</code> share a key but never a place: one is a part of a narration, the other an entry in a step's <code>attachments</code>. A parameter case's value is a string, a Boolean, <code>null</code> or an attachment object. The delta JSON uses the same types and keys.</p>
 <h2 id="delta">Delta<a class="headerlink" href="#delta" title="Permanent link">&para;</a></h2>
 <p>The delta JSON, which <code>pytest-given delta</code> writes, follows a published <a href="../schemas/delta-v1.schema.json">JSON Schema</a> and names it under a top-level <code>$schema</code> key. <code>metadata.schema_version</code> holds the delta's version. <code>pytest-given delta</code> re-renders only a delta of its own version. It refuses another with one line saying to build it again from its two reports.</p>
 <h2 id="versions">Versions<a class="headerlink" href="#versions" title="Permanent link">&para;</a></h2>
