@@ -4695,6 +4695,14 @@
     when it retries
     ```
 
+## ✓ A failed «case» shows its own values and «attachments» in the «parameter table»
+`tests/unit/grouping/test_grouping.py::test_a_failed_case_shows_its_own_values_and_attachments` · parametrization
+
+- **given** a passed «case» that costs 2.0 and a failed one that costs 9.9, each attaching its receipt
+- **when** the «cases» are «grouped»
+- **then** the price and the receipt each point at a column
+- **then** each row holds what its «case» narrated and attached
+
 ## ✓ A «scenario title» over a glossary term parameter points at its «parameter table» column
 `tests/unit/grouping/test_grouping.py::test_a_title_slot_over_a_term_instance_points_at_its_cell` · parametrization
 

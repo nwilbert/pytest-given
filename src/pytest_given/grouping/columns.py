@@ -36,8 +36,6 @@ from ..model import (
 from .context import Format, Group
 from .raw_params import RawParamValue, case_key
 
-type _SharedDerivedKey = tuple[str, tuple[tuple[NodeId, CellValue], ...]]
-
 
 def _leaves_cell_plain(fmt: Format) -> bool:
     """Whether a slot asks nothing of its cell: it carries no formatting of its
@@ -58,9 +56,7 @@ class ColumnBuilder:
     _cells: dict[ColumnId, dict[NodeId, CellValue]] = field(default_factory=dict)
     _counts: dict[ColumnKind, int] = field(default_factory=dict)
     _taken_names: set[str] = field(default_factory=set)
-    _shared_derived: dict[_SharedDerivedKey, ParameterColumn] = field(
-        default_factory=dict
-    )
+    _shared_derived: dict[str, list[ParameterColumn]] = field(default_factory=dict)
 
     def table(
         self,
@@ -116,11 +112,18 @@ class ColumnBuilder:
         self, name: str, cells: Mapping[NodeId, CellValue]
     ) -> ParameterColumn:
         """The `derived` column with this name and these cells, made on first
-        use, for slots that keep what sets them apart on the slot itself."""
-        key = (name, tuple(cells.items()))
-        if key not in self._shared_derived:
-            self._shared_derived[key] = self.derived(name, cells)
-        return self._shared_derived[key]
+        use, for slots that keep what sets them apart on the slot itself.
+
+        The column may hold more cells: a case that failed between two slots
+        has one for the first only.
+        """
+        columns = self._shared_derived.setdefault(name, [])
+        for column in columns:
+            held = self._cells[column.id]
+            if all(held.get(node_id) == cell for node_id, cell in cells.items()):
+                return column
+        columns.append(self.derived(name, cells))
+        return columns[-1]
 
     @classmethod
     def for_params(cls, group: Group, formats: dict[str, Format]) -> ColumnBuilder:
@@ -165,8 +168,9 @@ class ColumnBuilder:
     def cell(self, column_id: ColumnId, node_id: NodeId) -> CellValue:
         """That case's cell, or None where it has none.
 
-        Absence is ordinary: a `derived` column is filled from the comparable
-        cases only, so a failed or skipped case has no cell in one.
+        Absence is ordinary: a `derived` column is filled from the cases that
+        share its step, which a skipped case does not, nor one that failed
+        before it.
         """
         return self._cells[column_id].get(node_id)
 

@@ -42,6 +42,7 @@ from pytest_given.model import (
     NarrationTermRef,
     NarrationValue,
     NodeId,
+    Phase,
     Pin,
     PytestGivenError,
     ReportData,
@@ -50,14 +51,12 @@ from pytest_given.model import (
     SourceLocation,
     Status,
     Step,
-    StepPath,
     StoryId,
     TermId,
     captured_placeholder,
     narration_of,
     narration_text,
     scenario_identity,
-    walk_steps,
 )
 from pytest_given.plugin.order import in_report_order
 from pytest_given.report.md_renderer import render_md
@@ -691,44 +690,15 @@ def test_with_no_passed_case_the_baseline_is_one_that_recorded_a_tree() -> None:
     assert [s.narration.text for s in grouped.steps] == ['it brews']
 
 
-def _comparable(cases: list[Scenario]) -> list[Scenario]:
-    return build_group(
-        cases, {case_key(case): ParamSpec({}) for case in cases}
-    ).comparable
-
-
-def test_comparable_is_every_passed_case() -> None:
-    """Rule 6 refuses a group whose passed cases differ in shape, so by the
-    time cells are filled every passed case is comparable by construction."""
-    base = captured(
-        id=NodeId('t.py::t[1]'),
-        narration=Narration(text='x'),
-        suite=['m'],
-        status='passed',
-        steps=[Step(phase='given', narration=Narration(text='a'))],
+def test_only_a_passed_case_counts_as_passed() -> None:
+    """Not even a failed one with the baseline's exact step structure: its
+    values are shown, but cannot refuse the group."""
+    steps = [Step(phase='given', narration=Narration(text='a'))]
+    [first, second, failed], info = _with_statuses(
+        _three_case_group(steps, steps, steps), 'passed', 'passed', 'failed'
     )
-    other = dataclasses.replace(base, id=NodeId('t.py::t[2]'))
-    assert _comparable([base, other]) == [base, other]
-
-
-def test_comparable_excludes_a_non_passed_case() -> None:
-    """A failed case with the exact same step structure as the baseline must
-    still drop out — status is now the only thing that disqualifies a case."""
-    base = captured(
-        id=NodeId('t.py::t[1]'),
-        narration=Narration(text='x'),
-        suite=['m'],
-        status='passed',
-        steps=[Step(phase='given', narration=Narration(text='a'))],
-    )
-    other = captured(
-        id=NodeId('t.py::t[2]'),
-        narration=Narration(text='x'),
-        suite=['m'],
-        status='failed',
-        steps=[Step(phase='given', narration=Narration(text='a'))],
-    )
-    assert _comparable([base, other]) == [base]
+    group = build_group([first, second, failed], info)
+    assert list(group.passed.values()) == [first, second]
 
 
 def _two_case_group(
@@ -785,6 +755,16 @@ def _three_case_group(
         nid2: ParamSpec({'cup_size': 350}),
         nid3: ParamSpec({'cup_size': 500}),
     }
+
+
+def _with_statuses(
+    group: tuple[list[Scenario], ParamInfo], *statuses: Status
+) -> tuple[list[Scenario], ParamInfo]:
+    scenarios, info = group
+    return [
+        dataclasses.replace(case, status=status)
+        for case, status in zip(scenarios, statuses, strict=True)
+    ], info
 
 
 @scenario(
@@ -847,8 +827,8 @@ def test_a_constant_str_narration_does_not_raise() -> None:
     )
 
 
-def test_rule_one_checks_every_comparable_case_not_just_an_end_one() -> None:
-    """Rule 1 sweeps `comparable`, and a two-case fixture cannot tell "checks
+def test_rule_one_checks_every_passed_case_not_just_an_end_one() -> None:
+    """Rule 1 sweeps every case, and a two-case fixture cannot tell "checks
     every case" from "checks the last one". Here only the *middle* case renders
     differently: sweeping an end case alone finds nothing and the group ships
     the baseline's text as if it spoke for all three."""
@@ -1956,7 +1936,7 @@ def test_a_same_length_term_ref_with_a_different_part_kind_refuses_the_merge() -
         group_parametrized(scenarios, info)
 
 
-def test_rule_four_checks_every_comparable_case_not_just_an_end_one() -> None:
+def test_rule_four_checks_every_passed_case_not_just_an_end_one() -> None:
     """Only the middle case's term ref varies, so a raise can only come from
     checking it, which a two-case group would not show."""
     nid1, nid2, nid3 = (
@@ -2178,7 +2158,7 @@ def test_rule_five_fires_when_the_extra_label_is_on_the_other_case() -> None:
         group_parametrized(scenarios, info)
 
 
-def test_rule_five_checks_every_comparable_case_not_just_an_end_one() -> None:
+def test_rule_five_checks_every_passed_case_not_just_an_end_one() -> None:
     """Only the middle case carries the extra label, so a raise can only come
     from checking it, which a two-case group would not show."""
     scenarios, info = _three_case_group(
@@ -2979,7 +2959,7 @@ def test_a_failed_case_with_recorded_steps_must_narrate_the_baseline() -> None:
             [_tstring_step('when', ' items load', 'n', '3')],
             [_tstring_step('when', ' things break', 'n', '4')],
         )
-        scenarios[1] = dataclasses.replace(scenarios[1], status='failed')
+        scenarios, info = _with_statuses((scenarios, info), 'passed', 'failed')
     with (
         when_then(
             t'the {pg["case"].s} are {pg["Group"]("grouped")}',
@@ -3022,7 +3002,7 @@ def test_a_failed_case_is_not_held_to_steps_it_does_not_share(retries: bool) -> 
             '\n'.join(f'{step.phase} {step.narration.text}' for step in failed),
         )
         scenarios, info = _two_case_group(passed, failed)
-        scenarios[1] = dataclasses.replace(scenarios[1], status='failed')
+        scenarios, info = _with_statuses((scenarios, info), 'passed', 'failed')
     with when(t'the {pg["case"].s} are {pg["Group"]("grouped")}'):
         grouped = group_parametrized(scenarios, info)[0]
     with then('they make one scenario, with a row for each case'):
@@ -3043,7 +3023,7 @@ def test_failed_cases_aborting_at_different_steps_still_group() -> None:
             Step(phase='then', narration=Narration(text='it is hot')),
         ],
     )
-    scenarios = [dataclasses.replace(case, status='failed') for case in scenarios]
+    scenarios, info = _with_statuses((scenarios, info), 'failed', 'failed')
     grouped = group_parametrized(scenarios, info)[0]
     assert grouped.status == 'failed'
 
@@ -3053,7 +3033,7 @@ def test_a_failed_case_with_a_varying_str_narration_keeps_rule_ones_diagnosis() 
         [Step(phase='when', narration=Narration(text='the machine brews 200 ml'))],
         [Step(phase='when', narration=Narration(text='the machine brews 350 ml'))],
     )
-    scenarios[1] = dataclasses.replace(scenarios[1], status='failed')
+    scenarios, info = _with_statuses((scenarios, info), 'passed', 'failed')
     with pytest.raises(PytestGivenError, match='records no parts'):
         group_parametrized(scenarios, info)
 
@@ -3066,7 +3046,7 @@ def test_a_failed_case_giving_the_shared_step_different_pins_is_refused() -> Non
         [Step(phase='given', narration=Narration(text='a machine'))],
         [Step(phase='given', narration=Narration(text='a machine'), pins=pin)],
     )
-    scenarios[1] = dataclasses.replace(scenarios[1], status='failed')
+    scenarios, info = _with_statuses((scenarios, info), 'passed', 'failed')
     with pytest.raises(PytestGivenError, match='different pins='):
         group_parametrized(scenarios, info)
 
@@ -3076,9 +3056,165 @@ def test_with_no_case_passed_the_others_are_still_held_to_the_first_tree() -> No
         [Step(phase='when', narration=Narration(text='first'))],
         [Step(phase='when', narration=Narration(text='second'))],
     )
-    scenarios = [dataclasses.replace(case, status='failed') for case in scenarios]
+    scenarios, info = _with_statuses((scenarios, info), 'failed', 'failed')
     with pytest.raises(PytestGivenError, match='records no parts'):
         group_parametrized(scenarios, info)
+
+
+@scenario(
+    t'A failed {pg["case"]} shows its own values and {pg["attachment"].s} in the '
+    t'{pg["parameter table"]}',
+    tags=['parametrization'],
+)
+def test_a_failed_case_shows_its_own_values_and_attachments() -> None:
+    with given(
+        t'a passed {pg["case"]} that costs 2.0 and a failed one that costs 9.9, '
+        t'each attaching its receipt'
+    ):
+        passed, failed = (
+            Attachment(label='receipt', content='total 2.0'),
+            Attachment(label='receipt', content='total 9.9'),
+        )
+        scenarios, info = _with_statuses(
+            _two_case_group(
+                [_value_step('2.0'), _att_step(passed)],
+                [_value_step('9.9'), _att_step(failed)],
+            ),
+            'passed',
+            'failed',
+        )
+    with when(t'the {pg["case"].s} are {pg["Group"]("grouped")}'):
+        [grouped] = group_parametrized(scenarios, info)
+    with then(t'the price and the receipt each point at a column'):
+        assert _column_ids(grouped) == ['cup_size', 'derived:0', 'attachment:0']
+        assert _placeholder(grouped.steps[0]).column_id == 'derived:0'
+        assert grouped.steps[1].attachments == [
+            AttachmentRef(
+                label='receipt', content_type='text', column_id='attachment:0'
+            )
+        ]
+    with then(t'each row holds what its {pg["case"]} narrated and attached'):
+        assert _cells(grouped) == [['200', '2.0', passed], ['350', '9.9', failed]]
+
+
+def test_cases_that_all_failed_show_their_own_values() -> None:
+    [grouped] = group_parametrized(
+        *_with_statuses(
+            _two_case_group([_value_step('2.0')], [_value_step('9.9')]),
+            'failed',
+            'xfailed',
+        )
+    )
+    assert _cells(grouped) == [['200', '2.0'], ['350', '9.9']]
+
+
+def test_a_failed_case_has_no_cell_for_a_step_it_does_not_share() -> None:
+    """It stopped before the price, or narrated another step in its place."""
+    elsewhere = dataclasses.replace(_value_step('9.9'), phase='when')
+    first = Step(phase='given', narration=Narration(text='a machine'))
+    [grouped] = group_parametrized(
+        *_with_statuses(
+            _three_case_group(
+                [first, _value_step('2.0')],
+                [first, _value_step('3.5')],
+                [first, elsewhere, _value_step('9.9')],
+            ),
+            'passed',
+            'passed',
+            'failed',
+        )
+    )
+    assert _cells(grouped) == [['200', '2.0'], ['350', '3.5'], ['500', None]]
+
+
+def test_a_compound_expression_only_a_failed_case_varies_stays_inline() -> None:
+    """Rule 2 would refuse it as a column. What only a case that did not pass
+    varies costs nobody the report."""
+    [grouped] = group_parametrized(
+        *_with_statuses(
+            _two_case_group(
+                [_value_step('2.0', 'order.total')], [_value_step('9.9', 'order.total')]
+            ),
+            'passed',
+            'failed',
+        )
+    )
+    assert grouped.steps[0].narration.text == 'the drink costs 2.0 euros'
+    assert _column_ids(grouped) == ['cup_size']
+
+
+def test_a_term_ref_only_a_failed_case_varies_is_not_refused() -> None:
+    [grouped] = group_parametrized(
+        *_with_statuses(
+            _two_case_group(
+                [_term_ref_step('customer', 'Alice')],
+                [_term_ref_step('customer', 'Bob')],
+            ),
+            'passed',
+            'failed',
+        )
+    )
+    assert grouped.steps[0].narration.text == 'Alice places an order'
+
+
+def test_a_failed_case_that_rebinds_a_parameter_shows_what_it_narrated() -> None:
+    """Rule 3 refuses this of a passed case only, so the parameter's column
+    cannot stand for the step."""
+    [grouped] = group_parametrized(
+        *_with_statuses(
+            _two_case_group([_param_value_step('200')], [_param_value_step('999')]),
+            'passed',
+            'failed',
+        )
+    )
+    assert _column_ids(grouped) == ['cup_size', 'derived:0']
+    assert _cells(grouped) == [['200', '200'], ['350', '999']]
+
+
+def test_phrases_share_a_column_a_failed_case_left_halfway() -> None:
+    """The second step has no cell for it, which makes no second column."""
+    served, refused = (
+        _value_step(phrase, 'served', 'is served|is refused')
+        for phrase in ('is served', 'is refused')
+    )
+    [grouped] = group_parametrized(
+        *_with_statuses(
+            _three_case_group([served, served], [refused, refused], [refused]),
+            'passed',
+            'passed',
+            'failed',
+        )
+    )
+    assert _column_ids(grouped) == ['cup_size', 'derived:0']
+    assert _cells(grouped) == [['200', True], ['350', False], ['500', False]]
+
+
+def test_a_failed_case_that_did_not_attach_leaves_the_attachment_inline() -> None:
+    """It stopped before it came to attach."""
+    log = Attachment(label='log', content='same')
+    [grouped] = group_parametrized(
+        *_with_statuses(
+            _two_case_group([_att_step(log)], [_att_step()]), 'passed', 'failed'
+        )
+    )
+    assert grouped.steps[0].attachments == [log]
+    assert _column_ids(grouped) == ['cup_size']
+
+
+def test_a_label_only_a_failed_case_attaches_gets_a_column_without_a_badge() -> None:
+    """Such as the response a test attaches when a call goes wrong."""
+    log = Attachment(label='log', content='same')
+    response = Attachment(label='response', content='500')
+    [grouped] = group_parametrized(
+        *_with_statuses(
+            _two_case_group([_att_step(log)], [_att_step(log, response)]),
+            'passed',
+            'failed',
+        )
+    )
+    assert grouped.steps[0].attachments == [log]
+    assert _column_ids(grouped) == ['cup_size', 'attachment:0']
+    assert _cells(grouped) == [['200', None], ['350', response]]
 
 
 def _term_group(
@@ -3145,53 +3281,25 @@ def test_a_formatted_title_slot_over_a_term_instance_falls_back_to_the_display()
     assert slot.column_id == 'who'
 
 
-def _sig_step(phase: str, text: str, children: list[Step] | None = None) -> Step:
-    return Step(
-        phase=phase,  # type: ignore[arg-type]
-        narration=Narration(text=text),
-        children=children or [],
-    )
+def _bare_step(phase: Phase, *children: Step) -> Step:
+    return Step(phase=phase, narration=Narration(text='a'), children=list(children))
 
 
-def _shape_of(steps: list[Step]) -> list[tuple[StepPath, str, tuple[SentenceId, ...]]]:
-    """`checks.step_shape` over a freshly walked tree, the way `build_group` feeds
-    it."""
-    return checks.step_shape(walk_steps(steps))
-
-
-def _sig_tree() -> list[Step]:
-    return [
-        _sig_step('given', 'a', [_sig_step('given', 'a1'), _sig_step('when', 'a2')]),
-        _sig_step('then', 'b'),
-    ]
-
-
-def test_shape_ignores_narration() -> None:
-    other = [
-        _sig_step(
-            'given', 'different', [_sig_step('given', 'x'), _sig_step('when', 'y')]
-        ),
-        _sig_step('then', 'also different'),
-    ]
-    assert _shape_of(_sig_tree()) == _shape_of(other)
-
-
-def test_shape_separates_different_shapes() -> None:
-    assert _shape_of(_sig_tree()) != _shape_of([_sig_step('given', 'a')])
-
-
-def test_shape_separates_steps_claiming_different_sentences() -> None:
-    """`pins=` is a per-call argument, so one case's step can claim a
-    sentence another's does not — and the grouped tree keeps only one set."""
-    claimed = [_sig_step('given', 'a')]
-    claimed[0] = dataclasses.replace(
-        claimed[0], pins=(Pin(story_id=StoryId('s'), sentence_id=SentenceId(2)),)
-    )
-    assert _shape_of(_sig_tree()[:1]) != _shape_of(claimed)
-
-
-def test_shape_of_an_empty_tree_is_empty() -> None:
-    assert _shape_of([]) == []
+@pytest.mark.parametrize(
+    'steps',
+    [
+        [],
+        [_bare_step('given', _bare_step('given'))],
+        [_bare_step('given', _bare_step('given'), _bare_step('then'))],
+        [_bare_step('given', _bare_step('given')), _bare_step('when')],
+    ],
+    ids=['no-steps', 'stops-sooner', 'other-phase', 'sibling-instead-of-child'],
+)
+def test_a_passed_case_with_another_step_tree_is_refused(steps: list[Step]) -> None:
+    """Unlike a failed one, which is held to the steps it shares only."""
+    baseline = [_bare_step('given', _bare_step('given'), _bare_step('when'))]
+    with pytest.raises(PytestGivenError, match='a different step structure'):
+        group_parametrized(*_two_case_group(baseline, steps))
 
 
 @pytest.mark.parametrize(

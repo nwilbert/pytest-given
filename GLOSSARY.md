@@ -30,7 +30,7 @@ This glossary covers pytest-given's own bounded context. The terminology a *user
 | Parameter table | The per-scenario table of **cases** and columns. A column is a `param` (a parametrize input), a `derived` (a narrated value that varies across cases) or an `attachment` (an **attachment** whose payload varies). |
 | Boolean phrase | Either of the two texts that word a Boolean in a step. Written as a phrase spec, a format spec holding the true phrase, a `\|` and the false phrase: `{pinned:pins it\|does not pin it}`. A grouped step shows both phrases and its **Parameter table** keeps the Boolean. An ungrouped step shows the phrase its value picks. |
 | Group | Collapsing the **cases** of a **parametrized scenario** into one logical scenario carrying a **Parameter table**. Cases group when they share both the same **Scenario title** and the same scenario `id` — one test; two same-titled scenarios of different tests stay separate. `@scenario(group_parametrized=False)` declines the merge, so each case lives on as a **Per-case scenario**. |
-| Templatize | Derive a grouped step's text by comparing the **cases** that passed: what all of them share stays inline, and anything that varies points at a **parameter-table** column. Every passed case must narrate the same template, and a case that did not pass must match it over the steps it shares with it. |
+| Templatize | Derive a grouped step's text by comparing the **cases** that share the step: what all of them narrate alike stays inline, and anything that varies points at a **parameter-table** column. Every passed case must narrate the same template, and a case that did not pass must match it over the steps it shares with it. |
 
 ## Fixtures and recording
 

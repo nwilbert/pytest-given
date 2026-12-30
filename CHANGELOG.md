@@ -13,6 +13,10 @@ form `## [x.y.z] - YYYY-MM-DD`.
 
 ## [Unreleased]
 
+### Fixed
+
+- The parameter table shows the values and attachments of a parametrized case that did not pass, where it left them out or showed another case's.
+
 ## [0.9.0] - 2026-12-28
 
 The [self-report delta](https://nwilbert.github.io/pytest-given/latest/deltas/0.9.0.html) lists the scenarios and glossary terms this release added, removed or changed.

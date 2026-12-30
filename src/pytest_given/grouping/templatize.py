@@ -1,6 +1,6 @@
-"""The baseline walk: what every comparable case shares stays inline, and
-anything that varies becomes a column plus a pointer at it, a placeholder for a
-value and a content-less badge for an attachment payload."""
+"""The baseline walk: what every case that shares a step narrates alike stays
+inline, and anything that varies becomes a column plus a pointer at it, a
+placeholder for a value and a content-less badge for an attachment payload."""
 
 from dataclasses import replace
 
@@ -23,7 +23,8 @@ from ..model import (
 from .attachments import templatize_attachments
 from .checks import (
     check_constant_term_ref,
-    check_promotable_expression,
+    is_promotable,
+    unpromotable_expression_error,
 )
 from .columns import (
     ColumnBuilder,
@@ -69,9 +70,9 @@ def _templatize_step_narration(
 def _templatize_part(
     part: CapturedPart, site: PartSite, builder: ColumnBuilder
 ) -> CapturedPart:
-    """One baseline part, against the same position in every comparable case. A
-    value bound to a parametrize column is compared against its cells instead,
-    since the column already holds every case's."""
+    """One baseline part, against the same position in every case that shares
+    the step. A value bound to a parametrize column is compared against its
+    cells instead, since the column already holds every case's."""
     assert not isinstance(part, CapturedPlaceholder), 'only a title holds slots'
     match part:
         case NarrationLiteral():
@@ -111,23 +112,29 @@ def _templatize_value(
     part: CapturedValue, site: PartSite, builder: ColumnBuilder
 ) -> CapturedPart:
     """An interpolation no parametrize column binds: kept as it is when every
-    case renders it the same, promoted to a `derived` column when they do not."""
+    case renders it the same, promoted to a `derived` column when they do not.
+
+    An expression that cannot head a column is refused when the passed cases
+    render it differently, and kept when only another case does.
+    """
     cells = _case_cells(site, builder)
     baseline_cell = _cell_of(part)
-    if all(cell == baseline_cell for cell in cells.values()):
+    varying = {node_id for node_id, cell in cells.items() if cell != baseline_cell}
+    if not varying:
         return part
-    check_promotable_expression(part, site.phase, builder.group)
+    if not is_promotable(part):
+        if varying & builder.group.passed.keys():
+            raise unpromotable_expression_error(part, site.phase, builder.group)
+        return part
     if boolean_phrases(part.format_spec) is None:
         return _slot(part, builder.derived(part.expression, cells))
     return _slot(part, builder.shared_derived(part.expression, cells))
 
 
 def _case_cells(site: PartSite, builder: ColumnBuilder) -> dict[NodeId, CellValue]:
-    """Each comparable case's cell for the interpolation at `site`.
-
-    Rule 6 pins every passed case to the baseline's template, so the part is
-    present and is an interpolation wherever the baseline's is.
-    """
+    """The cell for the interpolation at `site`, of each case that shares the
+    step. Rule 6 pins the step to the baseline's template, so the part is an
+    interpolation wherever the baseline's is."""
     out: dict[NodeId, CellValue] = {}
     for node_id, part in builder.group.parts_at(site):
         assert isinstance(part, CapturedValue), (

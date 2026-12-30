@@ -21,9 +21,7 @@ from ..model import (
     CapturedValue,
     NarrationLiteral,
     Phase,
-    Pin,
     PytestGivenError,
-    StepPath,
     location_suffix,
     phrase_value_mismatch,
     render_interpolation,
@@ -57,7 +55,7 @@ def check_distinct_case_ids(group: Group) -> None:
 
 
 def check_same_template(group: Group) -> None:
-    """Rules 6 and 1: every comparable case must narrate the baseline's
+    """Rules 6 and 1: every passed case must narrate the baseline's
     template, and a part-less narration must render the same text in each. A
     column carries what varies *within* a sentence; a different sentence has
     nothing a column can hold.
@@ -65,64 +63,30 @@ def check_same_template(group: Group) -> None:
     Runs first: the other rules index a case by the baseline's path without a
     `.get` and read the part there as the baseline's kind, both of which hold
     only because this ran. A non-passed case is held only to the steps it
-    shares with the baseline; see `_check_shared_steps`. One that stopped in
-    setup is held to none: it can lack a step in the middle, so that its later
-    ones stand where the baseline has another.
+    shares with the baseline.
     """
-    baseline = group.baseline
-    # `build_group` already walked and keyed every case. A `walk_steps` mapping
-    # is keyed by DFS pre-order path, which makes the path/shape list below
-    # equivalent to a recursive structure signature.
-    baseline_steps = list(group.indexed[case_key(baseline)].items())
-    signature = step_shape(baseline_steps)
+    baseline_id = case_key(group.baseline)
+    baseline_steps = group.indexed[baseline_id].values()
     baseline_keys = [
-        [part_key(part) for part in step.narration.parts]
-        for _path, step in baseline_steps
+        [part_key(part) for part in step.narration.parts] for step in baseline_steps
     ]
-    for case in group.comparable:
-        if case is baseline:
-            continue
-        case_steps = group.indexed[case_key(case)]
-        case_signature = step_shape(case_steps.items())
-        if step_structure(case_signature) != step_structure(signature):
-            raise _divergence_error(case, 'a different step structure', group)
-        if case_signature != signature:
-            # Only the sentences differ, which `a different step structure`
-            # would misdescribe — and the fix is to pick one sentence, not to
-            # give up on grouping.
-            raise _varying_pins_error(case, group)
-        for (path, step), keys in zip(baseline_steps, baseline_keys, strict=True):
-            # A comparable case has the baseline's exact structure, so every
-            # baseline path exists in it — index, never `.get`.
-            _check_narration(case, step, keys, case_steps[path].narration, group)
     for case in group.cases:
-        if (
-            case.status == 'passed'
-            or case is baseline
-            or case_key(case) in group.stopped_in_setup
-        ):
+        node_id = case_key(case)
+        if node_id == baseline_id:
             continue
-        _check_shared_steps(case, baseline_steps, baseline_keys, group)
-
-
-def _check_shared_steps(
-    case: CapturedScenario,
-    baseline_steps: list[tuple[StepPath, CapturedStep]],
-    baseline_keys: list[list[PartKey]],
-    group: Group,
-) -> None:
-    """Rules 6 and 1 for a non-passed case, up to where its tree parts from
-    the baseline's: from there on it aborted, or failed down another path,
-    and its own error says so."""
-    case_steps = group.indexed[case_key(case)].items()
-    for (path, step), keys, (case_path, case_step) in zip(
-        baseline_steps, baseline_keys, case_steps, strict=False
-    ):
-        if (case_path, case_step.phase) != (path, step.phase):
-            return
-        if case_step.pins != step.pins:
-            raise _varying_pins_error(case, group)
-        _check_narration(case, step, keys, case_step.narration, group)
+        shared = group.shared[node_id]
+        if node_id in group.passed and not (
+            len(shared) == len(baseline_steps) == len(group.indexed[node_id])
+        ):
+            raise _divergence_error(case, 'a different step structure', group)
+        for step, keys, case_step in zip(
+            baseline_steps, baseline_keys, shared.values(), strict=False
+        ):
+            # The grouped tree keeps one step, and `report.coverage` credits
+            # story coverage from its pins.
+            if case_step.pins != step.pins:
+                raise _varying_pins_error(case, group)
+            _check_narration(case, step, keys, case_step.narration, group)
 
 
 def _check_narration(
@@ -187,23 +151,26 @@ def _divergence_error(
     )
 
 
-def check_promotable_expression(
-    part: CapturedValue, phase: Phase, group: Group
-) -> None:
-    """Rule 2: a varying interpolation whose expression is not a bare name. A
-    column headed `cup_size * 0.01` would name no local the test body binds.
+def is_promotable(part: CapturedValue) -> bool:
+    """Whether the interpolation can head a column: one headed
+    `cup_size * 0.01` would name no local the test body binds."""
+    return part.expression.isidentifier()
 
-    Checked where the promotion happens rather than up front: a compound
+
+def unpromotable_expression_error(
+    part: CapturedValue, phase: Phase, group: Group
+) -> PytestGivenError:
+    """Rule 2: a varying interpolation whose expression is not a bare name.
+
+    Raised where the promotion happens rather than up front: a compound
     expression that renders the same in every case has nothing to promote and
     stays inline.
     """
-    if part.expression.isidentifier():
-        return
     fix = 'bind it to a local and narrate that'
     if phase == 'then':
         fix = f'parametrize an expected outcome as its own column; otherwise {fix}'
     slot_format = written_format(part.conversion, part.format_spec)
-    raise _grouping_error(
+    return _grouping_error(
         group,
         f'{part.expression!r} in {group.anchor.id!r} varies across '
         f'parametrize cases — {fix}: '
@@ -226,7 +193,7 @@ def check_rebound_params(group: Group) -> None:
     may have rebound the name, or mutated the value in place before narrating
     it. The message offers both remedies.
     """
-    for scenario in group.comparable:
+    for scenario in group.passed.values():
         _check_case_params(scenario, group)
 
 
@@ -337,7 +304,7 @@ def check_constant_term_ref(
     part: CapturedTermRef, site: PartSite, group: Group
 ) -> None:
     """Rule 4: a term ref must name the same term and read the same in every
-    case, even one a parametrize column binds.
+    passed case, even one a parametrize column binds.
 
     Rejected rather than promoted, because promotion would strip the term ref
     out of the grouped tree, and story coverage matches on term-ref identities.
@@ -358,10 +325,12 @@ def check_constant_term_ref(
 
 
 def _case_term_refs(site: PartSite, group: Group) -> Iterator[CapturedTermRef]:
-    """The term ref at the baseline's position in each comparable case. Rule 6
-    pins them all to the baseline's template, so a term ref here is a term ref
+    """The term ref at the baseline's position in each passed case. Rule 6 pins
+    the step to the baseline's template, so a term ref here is a term ref
     there."""
-    for _node_id, case_part in group.parts_at(site):
+    for node_id, case_part in group.parts_at(site):
+        if node_id not in group.passed:
+            continue
         assert isinstance(case_part, CapturedTermRef), (
             'rule 6 admits only cases shaped like the baseline'
         )
@@ -382,15 +351,6 @@ def _case(scenario: CapturedScenario) -> str:
     return f'[{scenario.case_identity.id}]'
 
 
-class StepSignature(NamedTuple):
-    """What a grouped tree requires every case's step to share: where it sits,
-    its phase, and the sentences it claims."""
-
-    path: StepPath
-    phase: Phase
-    pins: tuple[Pin, ...] | None
-
-
 class PartKey(NamedTuple):
     """What a part contributes to its narration's template: its kind, the text
     a divergence message names it by, and the rendering details that must match
@@ -399,23 +359,6 @@ class PartKey(NamedTuple):
     kind: str
     label: str
     detail: Format | None = None
-
-
-def step_shape(indexed: Iterable[tuple[StepPath, CapturedStep]]) -> list[StepSignature]:
-    """A case's tree reduced to what a grouped tree must share: where each step
-    sits, its phase, and the sentences it claims.
-
-    `pins` is in here because `given(t'…', pins=a if flag else b)` gives two
-    cases different pins at one path, while the grouped tree keeps a single
-    set, the one `report.coverage` credits story coverage from.
-    """
-    return [StepSignature(path, step.phase, step.pins) for path, step in indexed]
-
-
-def step_structure(signature: list[StepSignature]) -> list[tuple[StepPath, Phase]]:
-    """The signature without its sentences — where the steps sit and what
-    phase each is."""
-    return [(step.path, step.phase) for step in signature]
 
 
 def part_key(part: CapturedPart) -> PartKey:

@@ -11,7 +11,6 @@ from ..model import (
 )
 from .checks import check_attachment_labels
 from .columns import ColumnBuilder
-from .raw_params import case_key
 
 # One step's attachments grouped by label, in the order that case recorded
 # them — what `_by_label` builds and the promotion walk pairs by.
@@ -31,16 +30,20 @@ def templatize_attachments(
     Rule 5 checks the label *set* only, so another case may attach a label more
     times than the baseline. Those extra occurrences get a column but no badge,
     since the baseline tree has no slot for them. Their columns follow that
-    label's baseline occurrences, so column ids keep following the walk.
+    label's baseline occurrences, so column ids keep following the walk. A label
+    that only a case that did not pass attaches is treated the same.
     """
     baseline = _by_label(step)
     others = {
-        case_key(case): _by_label(builder.group.indexed[case_key(case)][path])
-        for case in builder.group.comparable
+        node_id: _by_label(case_step)
+        for node_id, case_step in builder.group.steps_at(path).items()
     }
     check_attachment_labels(
         baseline.keys(),
-        [(case, others[case_key(case)].keys()) for case in builder.group.comparable],
+        [
+            (case, others[node_id].keys())
+            for node_id, case in builder.group.passed.items()
+        ],
         builder.group,
     )
 
@@ -55,6 +58,9 @@ def templatize_attachments(
         out.append(_promote_occurrence(attachment, occurrence, others, builder))
         if occurrence == len(baseline[attachment.label]) - 1:
             _promote_extra_occurrences(attachment.label, baseline, others, builder)
+    for label in dict.fromkeys(label for theirs in others.values() for label in theirs):
+        if label not in baseline:
+            _promote_extra_occurrences(label, baseline, others, builder)
     return out
 
 
@@ -76,14 +82,18 @@ def _promote_occurrence(
     builder: ColumnBuilder,
 ) -> StepAttachment:
     """The baseline's `occurrence`-th attachment of `attachment.label`: stays
-    inline when every comparable case's occurrence is the same payload,
-    otherwise promoted to a column with a content-less badge left in its place.
+    inline when every case's occurrence is the same payload, otherwise promoted
+    to a column with a content-less badge left in its place. One missing from a
+    case that did not pass is no difference: it failed before it came to attach.
     """
     theirs = {
         node_id: _occurrence(by_label, attachment.label, occurrence)
         for node_id, by_label in others.items()
     }
-    if all(other == attachment for other in theirs.values()):
+    if all(
+        other == attachment or (other is None and node_id not in builder.group.passed)
+        for node_id, other in theirs.items()
+    ):
         return attachment
     column = builder.new_column('attachment', attachment.label)
     for node_id, other in theirs.items():
@@ -102,13 +112,8 @@ def _promote_extra_occurrences(
     builder: ColumnBuilder,
 ) -> None:
     """Occurrences of `label` past the baseline's own count: one column each,
-    with the baseline's cell left `None`.
-
-    The count comes from `baseline`, never from `others[first case]`: the
-    baseline is the first *passed* case, so a skipped first case would put the
-    range at 0 and re-promote occurrences that already carry a badge.
-    """
-    for occurrence in range(len(baseline[label]), _max_count(label, others)):
+    with the baseline's cell left `None`."""
+    for occurrence in range(len(baseline.get(label, [])), _max_count(label, others)):
         column = builder.new_column('attachment', label)
         for node_id, by_label in others.items():
             builder.set_cell(
@@ -117,7 +122,7 @@ def _promote_extra_occurrences(
 
 
 def _max_count(label: AttachmentLabel, others: dict[NodeId, LabeledAttachments]) -> int:
-    """The greatest number of times any comparable case attaches `label`."""
+    """The greatest number of times any case attaches `label`."""
     return max(
         (len(by_label.get(label, [])) for by_label in others.values()), default=0
     )

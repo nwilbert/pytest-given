@@ -2,12 +2,12 @@
   "$schema": "https://nwilbert.github.io/pytest-given/latest/schemas/report-v1.schema.json",
   "metadata": {
     "project": "pytest-given",
-    "timestamp": "2026-12-28T15:26:29.308496+00:00",
+    "timestamp": "2026-12-30T21:56:55.319326+00:00",
     "tools": [
       {
         "role": "language",
         "name": "Python",
-        "version": "3.14.11"
+        "version": "3.15.3"
       },
       {
         "role": "runner",
@@ -20,7 +20,7 @@
         "version": "0.9.0"
       }
     ],
-    "commit_sha": "920df9393914f1045f94a4f3744520d4bbe46458",
+    "commit_sha": "1fd991c5da21d3b7adcfe516f79ea46fbc1625da",
     "title": "pytest-given Self-Report",
     "report_url": "https://nwilbert.github.io/pytest-given/dev/examples/self-report.html",
     "kind": "report",
@@ -55,7 +55,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 64,
+      "duration_ms": 298,
       "steps": [
         {
           "phase": "given",
@@ -151,7 +151,7 @@
         "diagnostics"
       ],
       "status": "passed",
-      "duration_ms": 5,
+      "duration_ms": 37,
       "steps": [
         {
           "phase": "given",
@@ -300,7 +300,7 @@
         "spec/report-schema-validation"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 7,
       "steps": [
         {
           "phase": "given",
@@ -393,7 +393,7 @@
         "diagnostics"
       ],
       "status": "passed",
-      "duration_ms": 2,
+      "duration_ms": 36,
       "steps": [
         {
           "phase": "given",
@@ -540,7 +540,7 @@
       "slug": "cli/cli_glossary_only_renders_just_the_glossary",
       "tags": [],
       "status": "passed",
-      "duration_ms": 52,
+      "duration_ms": 297,
       "steps": [
         {
           "phase": "given",
@@ -684,7 +684,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 53,
+      "duration_ms": 310,
       "steps": [
         {
           "phase": "given",
@@ -784,7 +784,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 55,
+      "duration_ms": 293,
       "steps": [
         {
           "phase": "given",
@@ -874,7 +874,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 2,
+      "duration_ms": 22,
       "steps": [
         {
           "phase": "given",
@@ -970,7 +970,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 9,
+      "duration_ms": 123,
       "steps": [
         {
           "phase": "given",
@@ -1277,7 +1277,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 18,
       "steps": [
         {
           "phase": "given",
@@ -1402,7 +1402,7 @@
       "slug": "cli_citations/citations_without_report_reads_the_default_json_report",
       "tags": [],
       "status": "passed",
-      "duration_ms": 2,
+      "duration_ms": 19,
       "steps": [
         {
           "phase": "given",
@@ -1534,7 +1534,7 @@
         "spec/citations-list"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 13,
       "steps": [
         {
           "phase": "given",
@@ -1679,7 +1679,7 @@
         "spec/citations-list"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 8,
       "steps": [
         {
           "phase": "given",
@@ -1835,7 +1835,7 @@
         "spec/report-schema-validation"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 5,
       "steps": [
         {
           "phase": "given",
@@ -1965,7 +1965,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 161,
+      "duration_ms": 483,
       "steps": [
         {
           "phase": "given",
@@ -2145,7 +2145,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 71,
+      "duration_ms": 190,
       "steps": [
         {
           "phase": "given",
@@ -2239,7 +2239,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 140,
+      "duration_ms": 362,
       "steps": [
         {
           "phase": "given",
@@ -2358,7 +2358,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 73,
+      "duration_ms": 193,
       "steps": [
         {
           "phase": "given",
@@ -2477,7 +2477,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 95,
+      "duration_ms": 261,
       "steps": [
         {
           "phase": "given",
@@ -2607,7 +2607,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 162,
+      "duration_ms": 334,
       "steps": [
         {
           "phase": "given",
@@ -2770,7 +2770,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 156,
+      "duration_ms": 254,
       "steps": [
         {
           "phase": "given",
@@ -2925,7 +2925,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 78,
+      "duration_ms": 242,
       "steps": [
         {
           "phase": "given",
@@ -3058,7 +3058,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 76,
+      "duration_ms": 135,
       "steps": [
         {
           "phase": "given",
@@ -3141,7 +3141,7 @@
       "slug": "cli_skills/install_prunes_directories_emptied_by_stale_file_removal",
       "tags": [],
       "status": "passed",
-      "duration_ms": 9,
+      "duration_ms": 30,
       "steps": [
         {
           "phase": "given",
@@ -3224,7 +3224,7 @@
       "slug": "cli_skills/install_removes_a_link_where_a_skill_directory_goes",
       "tags": [],
       "status": "passed",
-      "duration_ms": 5,
+      "duration_ms": 16,
       "steps": [
         {
           "phase": "given",
@@ -3336,7 +3336,7 @@
       "slug": "plugin/a_scenario_reaches_the_report_with_its_tags_and_term_refs",
       "tags": [],
       "status": "passed",
-      "duration_ms": 30,
+      "duration_ms": 86,
       "steps": [
         {
           "phase": "given",
@@ -3518,7 +3518,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 27,
+      "duration_ms": 90,
       "steps": [
         {
           "phase": "given",
@@ -3604,7 +3604,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 43,
+      "duration_ms": 201,
       "steps": [
         {
           "phase": "given",
@@ -3700,7 +3700,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 19,
+      "duration_ms": 48,
       "steps": [
         {
           "phase": "given",
@@ -3798,7 +3798,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 28,
+      "duration_ms": 84,
       "steps": [
         {
           "phase": "given",
@@ -3878,7 +3878,7 @@
       "slug": "plugin/unannotated_test_not_in_report",
       "tags": [],
       "status": "passed",
-      "duration_ms": 25,
+      "duration_ms": 77,
       "steps": [
         {
           "phase": "given",
@@ -3987,7 +3987,7 @@
       "slug": "plugin/step_fixture_appears_as_given_step",
       "tags": [],
       "status": "passed",
-      "duration_ms": 27,
+      "duration_ms": 75,
       "steps": [
         {
           "phase": "given",
@@ -4116,7 +4116,7 @@
       "slug": "plugin/a_scenario_is_timed_from_past_its_step_fixture_setup",
       "tags": [],
       "status": "passed",
-      "duration_ms": 555,
+      "duration_ms": 580,
       "steps": [
         {
           "phase": "given",
@@ -4243,7 +4243,7 @@
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 37,
+      "duration_ms": 85,
       "steps": [
         {
           "phase": "given",
@@ -4427,7 +4427,7 @@
         "spec/parameter-table-case-ids"
       ],
       "status": "passed",
-      "duration_ms": 54,
+      "duration_ms": 150,
       "steps": [
         {
           "phase": "given",
@@ -4617,7 +4617,7 @@
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 28,
+      "duration_ms": 74,
       "steps": [
         {
           "phase": "given",
@@ -4737,7 +4737,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 18,
+      "duration_ms": 42,
       "steps": [
         {
           "phase": "given",
@@ -4808,7 +4808,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 17,
+      "duration_ms": 44,
       "steps": [
         {
           "phase": "given",
@@ -4921,7 +4921,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 24,
+      "duration_ms": 53,
       "steps": [
         {
           "phase": "given",
@@ -5042,7 +5042,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 25,
+      "duration_ms": 52,
       "steps": [
         {
           "phase": "given",
@@ -5166,7 +5166,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 16,
+      "duration_ms": 42,
       "steps": [
         {
           "phase": "given",
@@ -5319,7 +5319,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 7,
+      "duration_ms": 25,
       "steps": [
         {
           "phase": "given",
@@ -5393,7 +5393,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 17,
+      "duration_ms": 109,
       "steps": [
         {
           "phase": "given",
@@ -5516,7 +5516,7 @@
         "spec/language-neutral-schema"
       ],
       "status": "passed",
-      "duration_ms": 55,
+      "duration_ms": 150,
       "steps": [
         {
           "phase": "given",
@@ -5707,7 +5707,7 @@
       "slug": "plugin/given_and_pytest_fixture_stack_in_either_order",
       "tags": [],
       "status": "passed",
-      "duration_ms": 104,
+      "duration_ms": 287,
       "steps": [
         {
           "phase": "given",
@@ -5926,7 +5926,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 50,
+      "duration_ms": 116,
       "steps": [
         {
           "phase": "given",
@@ -6062,7 +6062,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 41,
+      "duration_ms": 91,
       "steps": [
         {
           "phase": "given",
@@ -6201,7 +6201,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 30,
+      "duration_ms": 75,
       "steps": [
         {
           "phase": "given",
@@ -6373,7 +6373,7 @@
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 32,
+      "duration_ms": 73,
       "steps": [
         {
           "phase": "given",
@@ -6511,7 +6511,7 @@
       "slug": "plugin/marked_expected_failure_is_xfailed",
       "tags": [],
       "status": "passed",
-      "duration_ms": 27,
+      "duration_ms": 67,
       "steps": [
         {
           "phase": "given",
@@ -6629,7 +6629,7 @@
       "slug": "plugin/a_rerun_scenario_is_reported_as_its_last_attempt",
       "tags": [],
       "status": "passed",
-      "duration_ms": 28,
+      "duration_ms": 67,
       "steps": [
         {
           "phase": "given",
@@ -6749,7 +6749,7 @@
         "spec/lambda-text"
       ],
       "status": "passed",
-      "duration_ms": 26,
+      "duration_ms": 67,
       "steps": [
         {
           "phase": "given",
@@ -6859,7 +6859,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 128,
+      "duration_ms": 143,
       "steps": [
         {
           "phase": "given",
@@ -7066,7 +7066,7 @@
         "spec/definition-refs"
       ],
       "status": "passed",
-      "duration_ms": 28,
+      "duration_ms": 69,
       "steps": [
         {
           "phase": "given",
@@ -7197,7 +7197,7 @@
       "slug": "plugin/editor_source_link_resolves_against_the_rootdir",
       "tags": [],
       "status": "passed",
-      "duration_ms": 79,
+      "duration_ms": 210,
       "steps": [
         {
           "phase": "given",
@@ -7273,7 +7273,7 @@
       "slug": "plugin/scenario_matched_against_two_stories",
       "tags": [],
       "status": "passed",
-      "duration_ms": 27,
+      "duration_ms": 72,
       "steps": [
         {
           "phase": "given",
@@ -7433,7 +7433,7 @@
       "slug": "plugin/a_declared_story_no_scenario_covers_appears",
       "tags": [],
       "status": "passed",
-      "duration_ms": 27,
+      "duration_ms": 70,
       "steps": [
         {
           "phase": "given",
@@ -7569,7 +7569,7 @@
       "slug": "plugin/a_pinned_scenario_still_counts_its_step_pins",
       "tags": [],
       "status": "passed",
-      "duration_ms": 28,
+      "duration_ms": 68,
       "steps": [
         {
           "phase": "given",
@@ -7711,7 +7711,7 @@
       "slug": "plugin/a_step_pin_into_a_story_outside_stories_covers_it",
       "tags": [],
       "status": "passed",
-      "duration_ms": 28,
+      "duration_ms": 70,
       "steps": [
         {
           "phase": "given",
@@ -7860,7 +7860,7 @@
       "slug": "plugin/a_wide_fixture_pin_counts_in_every_scenario_it_reaches",
       "tags": [],
       "status": "passed",
-      "duration_ms": 32,
+      "duration_ms": 72,
       "steps": [
         {
           "phase": "given",
@@ -8002,7 +8002,7 @@
       "slug": "plugin/a_pin_on_a_given_annotation_pins_its_step",
       "tags": [],
       "status": "passed",
-      "duration_ms": 29,
+      "duration_ms": 64,
       "steps": [
         {
           "phase": "given",
@@ -8145,7 +8145,7 @@
       "slug": "plugin/a_given_annotation_retells_the_step_fixture_pins",
       "tags": [],
       "status": "passed",
-      "duration_ms": 94,
+      "duration_ms": 194,
       "steps": [
         {
           "phase": "given",
@@ -8372,7 +8372,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 308,
+      "duration_ms": 560,
       "steps": [
         {
           "phase": "given",
@@ -8499,7 +8499,7 @@
       "slug": "plugin/glossary_in_a_test_module_is_discovered_without_a_story",
       "tags": [],
       "status": "passed",
-      "duration_ms": 28,
+      "duration_ms": 65,
       "steps": [
         {
           "phase": "given",
@@ -8614,7 +8614,7 @@
       "slug": "plugin/a_glossary_constructed_in_a_test_does_not_count",
       "tags": [],
       "status": "passed",
-      "duration_ms": 26,
+      "duration_ms": 69,
       "steps": [
         {
           "phase": "given",
@@ -8717,7 +8717,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 17,
+      "duration_ms": 41,
       "steps": [
         {
           "phase": "given",
@@ -8829,7 +8829,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 52,
+      "duration_ms": 91,
       "steps": [
         {
           "phase": "given",
@@ -8947,7 +8947,7 @@
       "slug": "plugin/a_given_annotation_survives_a_type_only_import",
       "tags": [],
       "status": "passed",
-      "duration_ms": 30,
+      "duration_ms": 63,
       "steps": [
         {
           "phase": "given",
@@ -9060,7 +9060,7 @@
         "spec/lambda-text"
       ],
       "status": "passed",
-      "duration_ms": 28,
+      "duration_ms": 69,
       "steps": [
         {
           "phase": "given",
@@ -9184,7 +9184,7 @@
         "spec/lambda-text"
       ],
       "status": "passed",
-      "duration_ms": 30,
+      "duration_ms": 66,
       "steps": [
         {
           "phase": "given",
@@ -9325,7 +9325,7 @@
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 34,
+      "duration_ms": 78,
       "steps": [
         {
           "phase": "given",
@@ -9486,7 +9486,7 @@
       "slug": "plugin/no_output_flags_writes_nothing",
       "tags": [],
       "status": "passed",
-      "duration_ms": 17,
+      "duration_ms": 37,
       "steps": [
         {
           "phase": "given",
@@ -9583,7 +9583,7 @@
       "slug": "plugin/a_dash_prints_a_fenced_block",
       "tags": [],
       "status": "passed",
-      "duration_ms": 24,
+      "duration_ms": 58,
       "steps": [
         {
           "phase": "given",
@@ -9665,7 +9665,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 126,
+      "duration_ms": 317,
       "steps": [
         {
           "phase": "given",
@@ -9852,7 +9852,7 @@
       "slug": "plugin/given_md_lines_ini_drops_the_anchor_line",
       "tags": [],
       "status": "passed",
-      "duration_ms": 25,
+      "duration_ms": 61,
       "steps": [
         {
           "phase": "given",
@@ -9942,7 +9942,7 @@
       "slug": "plugin/given_md_source_shows_the_test_function",
       "tags": [],
       "status": "passed",
-      "duration_ms": 25,
+      "duration_ms": 64,
       "steps": [
         {
           "phase": "given",
@@ -10032,7 +10032,7 @@
       "slug": "plugin/each_report_path_writes_the_format_of_its_suffix",
       "tags": [],
       "status": "passed",
-      "duration_ms": 78,
+      "duration_ms": 230,
       "steps": [
         {
           "phase": "given",
@@ -10142,7 +10142,7 @@
       "slug": "plugin/an_html_path_alone_writes_no_json",
       "tags": [],
       "status": "passed",
-      "duration_ms": 78,
+      "duration_ms": 137,
       "steps": [
         {
           "phase": "given",
@@ -10217,7 +10217,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 9,
+      "duration_ms": 21,
       "steps": [
         {
           "phase": "given",
@@ -10323,7 +10323,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 17,
+      "duration_ms": 45,
       "steps": [
         {
           "phase": "given",
@@ -10412,7 +10412,7 @@
       "slug": "plugin/given_title_cli_flag_names_the_report",
       "tags": [],
       "status": "passed",
-      "duration_ms": 26,
+      "duration_ms": 75,
       "steps": [
         {
           "phase": "given",
@@ -10514,7 +10514,7 @@
       "slug": "plugin/given_theme_cli_flag_sets_the_report_default",
       "tags": [],
       "status": "passed",
-      "duration_ms": 81,
+      "duration_ms": 224,
       "steps": [
         {
           "phase": "given",
@@ -10605,7 +10605,7 @@
       "slug": "plugin/md_on_stdout_is_utf8_on_a_codepage_console",
       "tags": [],
       "status": "passed",
-      "duration_ms": 319,
+      "duration_ms": 690,
       "steps": [
         {
           "phase": "given",
@@ -10679,7 +10679,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 9,
+      "duration_ms": 21,
       "steps": [
         {
           "phase": "given",
@@ -10782,7 +10782,7 @@
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 29,
+      "duration_ms": 79,
       "steps": [
         {
           "phase": "given",
@@ -10946,7 +10946,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 20,
+      "duration_ms": 44,
       "steps": [
         {
           "phase": "given",
@@ -11024,7 +11024,7 @@
       "slug": "plugin/the_marker_selects_the_scenarios_alone",
       "tags": [],
       "status": "passed",
-      "duration_ms": 31,
+      "duration_ms": 43,
       "steps": [
         {
           "phase": "given",
@@ -11162,7 +11162,7 @@
         "spec/boolean-phrases"
       ],
       "status": "passed",
-      "duration_ms": 43,
+      "duration_ms": 70,
       "steps": [
         {
           "phase": "given",
@@ -11329,7 +11329,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 39,
+      "duration_ms": 56,
       "steps": [
         {
           "phase": "given",
@@ -11479,7 +11479,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 23,
+      "duration_ms": 47,
       "steps": [
         {
           "phase": "given",
@@ -11607,7 +11607,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 20,
+      "duration_ms": 43,
       "steps": [
         {
           "phase": "given",
@@ -11736,7 +11736,7 @@
       "slug": "plugin_file_glossary/file_glossary_kinds_resolved_in_report",
       "tags": [],
       "status": "passed",
-      "duration_ms": 503,
+      "duration_ms": 710,
       "steps": [
         {
           "phase": "given",
@@ -11914,7 +11914,7 @@
         "spec/glossary-sections"
       ],
       "status": "passed",
-      "duration_ms": 426,
+      "duration_ms": 738,
       "steps": [
         {
           "phase": "given",
@@ -12118,7 +12118,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 100,
+      "duration_ms": 234,
       "steps": [
         {
           "phase": "given",
@@ -12225,7 +12225,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 90,
+      "duration_ms": 232,
       "steps": [
         {
           "phase": "given",
@@ -12321,7 +12321,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 29,
+      "duration_ms": 60,
       "steps": [
         {
           "phase": "given",
@@ -12400,7 +12400,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 71,
+      "duration_ms": 159,
       "steps": [
         {
           "phase": "given",
@@ -12551,7 +12551,7 @@
       "slug": "plugin_lint/disabled_by_default_records_no_sources_and_reports_nothing",
       "tags": [],
       "status": "passed",
-      "duration_ms": 16,
+      "duration_ms": 39,
       "steps": [
         {
           "phase": "given",
@@ -12655,7 +12655,7 @@
       "slug": "plugin_lint/enabled_error_finding_fails_the_run",
       "tags": [],
       "status": "passed",
-      "duration_ms": 16,
+      "duration_ms": 39,
       "steps": [
         {
           "phase": "given",
@@ -12762,7 +12762,7 @@
       "slug": "plugin_lint/enabled_clean_suite_exits_zero_and_captures_sources",
       "tags": [],
       "status": "passed",
-      "duration_ms": 18,
+      "duration_ms": 39,
       "steps": [
         {
           "phase": "given",
@@ -12884,7 +12884,7 @@
       "slug": "plugin_lint/warn_override_prints_but_does_not_fail",
       "tags": [],
       "status": "passed",
-      "duration_ms": 17,
+      "duration_ms": 44,
       "steps": [
         {
           "phase": "given",
@@ -13015,7 +13015,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 67,
+      "duration_ms": 160,
       "steps": [
         {
           "phase": "given",
@@ -13256,7 +13256,7 @@
       "slug": "plugin_lint/the_flag_overrides_the_ini_in_both_directions",
       "tags": [],
       "status": "passed",
-      "duration_ms": 35,
+      "duration_ms": 84,
       "steps": [
         {
           "phase": "given",
@@ -13371,7 +13371,7 @@
       "slug": "plugin_lint/lint_error_does_not_mask_a_more_specific_exit_code",
       "tags": [],
       "status": "passed",
-      "duration_ms": 17,
+      "duration_ms": 115,
       "steps": [
         {
           "phase": "given",
@@ -13470,7 +13470,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 89,
+      "duration_ms": 138,
       "steps": [
         {
           "phase": "given",
@@ -13562,7 +13562,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 56,
+      "duration_ms": 108,
       "steps": [
         {
           "phase": "given",
@@ -13715,7 +13715,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 26,
+      "duration_ms": 56,
       "steps": [
         {
           "phase": "given",
@@ -13870,7 +13870,7 @@
         "spec/xdist-reports"
       ],
       "status": "passed",
-      "duration_ms": 502,
+      "duration_ms": 1055,
       "steps": [
         {
           "phase": "given",
@@ -15438,7 +15438,7 @@
       "slug": "file_glossary/lookup_is_case_insensitive",
       "tags": [],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -15539,7 +15539,7 @@
       "slug": "file_glossary/lookup_reads_as_spelled",
       "tags": [],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 10,
       "steps": [
         {
           "phase": "given",
@@ -15732,7 +15732,7 @@
       "slug": "file_glossary/handles_are_memoized",
       "tags": [],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -15837,7 +15837,7 @@
       "slug": "file_glossary/terms_start_uncategorized",
       "tags": [],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -15955,7 +15955,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -16053,7 +16053,7 @@
       "slug": "file_glossary/usable_inline_in_sentence",
       "tags": [],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -16257,7 +16257,7 @@
       "slug": "file_glossary/explicit_kind_column",
       "tags": [],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 2,
       "steps": [
         {
           "phase": "given",
@@ -16348,7 +16348,7 @@
       "slug": "file_glossary/kind_column_by_integer_index",
       "tags": [],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -16438,7 +16438,7 @@
       "slug": "file_glossary/work_object_underscore_alias",
       "tags": [],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -16535,7 +16535,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -16714,7 +16714,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -16818,7 +16818,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 3,
       "steps": [
         {
           "phase": "given",
@@ -17012,7 +17012,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 5,
       "steps": [
         {
           "phase": "given",
@@ -17194,7 +17194,7 @@
       "slug": "file_glossary/blank_definition_cell_normalizes_to_none",
       "tags": [],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 4,
       "steps": [
         {
           "phase": "given",
@@ -17305,7 +17305,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -17448,7 +17448,7 @@
         "spec/glossary-sections"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -17558,7 +17558,7 @@
         "spec/glossary-sections"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -17654,7 +17654,7 @@
         "spec/glossary-sections"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -19833,7 +19833,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 8,
       "steps": [
         {
           "phase": "given",
@@ -26783,7 +26783,7 @@
         "validation"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 4,
       "steps": [
         {
           "phase": "given",
@@ -28471,7 +28471,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 3,
       "steps": [
         {
           "phase": "given",
@@ -28586,7 +28586,7 @@
       "slug": "check/update_refuses_a_document_that_changed_while_it_ran",
       "tags": [],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 3,
       "steps": [
         {
           "phase": "given",
@@ -28689,7 +28689,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 2,
       "steps": [
         {
           "phase": "given",
@@ -28817,7 +28817,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 6,
       "steps": [
         {
           "phase": "given",
@@ -28988,7 +28988,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 3,
       "steps": [
         {
           "phase": "given",
@@ -29155,7 +29155,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 4,
       "steps": [
         {
           "phase": "given",
@@ -29286,7 +29286,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 5,
       "steps": [
         {
           "phase": "given",
@@ -29472,7 +29472,7 @@
         "spec/citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 4,
       "steps": [
         {
           "phase": "given",
@@ -29610,7 +29610,7 @@
         "spec/citations-list"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 76,
       "steps": [
         {
           "phase": "given",
@@ -29878,7 +29878,7 @@
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 9,
       "steps": [
         {
           "phase": "given",
@@ -30020,7 +30020,7 @@
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 2,
       "steps": [
         {
           "phase": "given",
@@ -30161,7 +30161,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 5,
       "steps": [
         {
           "phase": "given",
@@ -30278,7 +30278,7 @@
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 4,
       "steps": [
         {
           "phase": "given",
@@ -30491,7 +30491,7 @@
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 16,
       "steps": [
         {
           "phase": "given",
@@ -30715,7 +30715,7 @@
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 6,
       "steps": [
         {
           "phase": "given",
@@ -30868,7 +30868,7 @@
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 3,
       "steps": [
         {
           "phase": "given",
@@ -31006,7 +31006,7 @@
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 4,
+      "duration_ms": 37,
       "steps": [
         {
           "phase": "given",
@@ -31216,7 +31216,7 @@
         "spec/narrated-citations"
       ],
       "status": "passed",
-      "duration_ms": 2,
+      "duration_ms": 18,
       "steps": [
         {
           "phase": "given",
@@ -31407,7 +31407,7 @@
         "spec/term-citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 4,
       "steps": [
         {
           "phase": "given",
@@ -31570,7 +31570,7 @@
         "spec/term-citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 4,
       "steps": [
         {
           "phase": "given",
@@ -31736,7 +31736,7 @@
         "spec/term-citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 4,
       "steps": [
         {
           "phase": "given",
@@ -31888,7 +31888,7 @@
         "spec/term-citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 4,
       "steps": [
         {
           "phase": "given",
@@ -32030,7 +32030,7 @@
         "spec/term-citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 7,
       "steps": [
         {
           "phase": "given",
@@ -32194,7 +32194,7 @@
         "spec/term-citations"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 12,
       "steps": [
         {
           "phase": "given",
@@ -32347,7 +32347,7 @@
         "spec/term-citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 2,
       "steps": [
         {
           "phase": "given",
@@ -32482,7 +32482,7 @@
         "spec/term-citations"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 4,
       "steps": [
         {
           "phase": "given",
@@ -33679,7 +33679,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -35197,7 +35197,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 2,
+      "duration_ms": 0,
       "steps": [
         {
           "phase": "given",
@@ -35411,7 +35411,7 @@
         "spec/language-neutral-schema"
       ],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 5,
       "steps": [
         {
           "phase": "given",
@@ -36506,7 +36506,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 146
+        "line": 145
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -36750,7 +36750,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 200
+        "line": 199
       },
       "story_ids": [],
       "pins": null
@@ -36896,7 +36896,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 233
+        "line": 232
       },
       "story_ids": [],
       "pins": null
@@ -37023,7 +37023,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 333
+        "line": 332
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -37137,7 +37137,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 366
+        "line": 365
       },
       "story_ids": [],
       "pins": null
@@ -37304,7 +37304,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 398
+        "line": 397
       },
       "story_ids": [],
       "pins": null
@@ -37413,7 +37413,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 570
+        "line": 569
       },
       "story_ids": [],
       "pins": null
@@ -37555,7 +37555,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 790
+        "line": 770
       },
       "story_ids": [],
       "pins": null
@@ -37686,7 +37686,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 911
+        "line": 891
       },
       "story_ids": [],
       "pins": null
@@ -37825,7 +37825,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1012
+        "line": 992
       },
       "story_ids": [],
       "pins": null
@@ -37932,7 +37932,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1029
+        "line": 1009
       },
       "story_ids": [],
       "pins": null
@@ -38039,7 +38039,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1096
+        "line": 1076
       },
       "story_ids": [],
       "pins": null
@@ -38147,7 +38147,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1373
+        "line": 1353
       },
       "story_ids": [],
       "pins": null
@@ -38255,7 +38255,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1389
+        "line": 1369
       },
       "story_ids": [],
       "pins": null
@@ -38363,7 +38363,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1419
+        "line": 1399
       },
       "story_ids": [],
       "pins": null
@@ -38476,7 +38476,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1505
+        "line": 1485
       },
       "story_ids": [],
       "pins": null
@@ -38614,7 +38614,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1845
+        "line": 1825
       },
       "story_ids": [],
       "pins": null
@@ -38745,7 +38745,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 1902
+        "line": 1882
       },
       "story_ids": [],
       "pins": null
@@ -38883,7 +38883,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 2053
+        "line": 2033
       },
       "story_ids": [],
       "pins": null
@@ -39021,7 +39021,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 2085
+        "line": 2065
       },
       "story_ids": [],
       "pins": null
@@ -39155,7 +39155,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 2140
+        "line": 2120
       },
       "story_ids": [],
       "pins": null
@@ -39276,7 +39276,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 2691
+        "line": 2671
       },
       "story_ids": [
         "adopt-pytest-given"
@@ -39406,7 +39406,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 2851
+        "line": 2831
       },
       "story_ids": [],
       "pins": null
@@ -39533,7 +39533,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 2968
+        "line": 2948
       },
       "story_ids": [],
       "pins": null
@@ -39723,7 +39723,145 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 2998
+        "line": 2978
+      },
+      "story_ids": [],
+      "pins": null
+    },
+    {
+      "id": "tests/unit/grouping/test_grouping.py::test_a_failed_case_shows_its_own_values_and_attachments",
+      "narration": {
+        "text": "A failed case shows its own values and attachments in the parameter table",
+        "parts": [
+          {
+            "value": "A failed "
+          },
+          {
+            "term_id": "case",
+            "display": "case"
+          },
+          {
+            "value": " shows its own values and "
+          },
+          {
+            "term_id": "attachment",
+            "display": "attachments"
+          },
+          {
+            "value": " in the "
+          },
+          {
+            "term_id": "parameter-table",
+            "display": "parameter table"
+          }
+        ]
+      },
+      "suite": [
+        "tests",
+        "unit",
+        "grouping",
+        "test_grouping"
+      ],
+      "case_identity": null,
+      "slug": "grouping/a_failed_case_shows_its_own_values_and_attachments",
+      "tags": [
+        "parametrization"
+      ],
+      "status": "passed",
+      "duration_ms": 0,
+      "steps": [
+        {
+          "phase": "given",
+          "narration": {
+            "text": "a passed case that costs 2.0 and a failed one that costs 9.9, each attaching its receipt",
+            "parts": [
+              {
+                "value": "a passed "
+              },
+              {
+                "term_id": "case",
+                "display": "case"
+              },
+              {
+                "value": " that costs 2.0 and a failed one that costs 9.9, each attaching its receipt"
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "when",
+          "narration": {
+            "text": "the cases are grouped",
+            "parts": [
+              {
+                "value": "the "
+              },
+              {
+                "term_id": "case",
+                "display": "cases"
+              },
+              {
+                "value": " are "
+              },
+              {
+                "term_id": "group",
+                "display": "grouped"
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "the price and the receipt each point at a column",
+            "parts": [
+              {
+                "value": "the price and the receipt each point at a column"
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        },
+        {
+          "phase": "then",
+          "narration": {
+            "text": "each row holds what its case narrated and attached",
+            "parts": [
+              {
+                "value": "each row holds what its "
+              },
+              {
+                "term_id": "case",
+                "display": "case"
+              },
+              {
+                "value": " narrated and attached"
+              }
+            ]
+          },
+          "children": [],
+          "attachments": [],
+          "pins": null,
+          "fixture_name": null
+        }
+      ],
+      "parameters": null,
+      "error": null,
+      "reason": null,
+      "source": {
+        "relpath": "tests/unit/grouping/test_grouping.py",
+        "line": 3064
       },
       "story_ids": [],
       "pins": null
@@ -39853,7 +39991,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 3104
+        "line": 3240
       },
       "story_ids": [],
       "pins": null
@@ -39984,7 +40122,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 3331
+        "line": 3439
       },
       "story_ids": [],
       "pins": null
@@ -40115,7 +40253,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 3398
+        "line": 3506
       },
       "story_ids": [],
       "pins": null
@@ -40239,7 +40377,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/grouping/test_grouping.py",
-        "line": 3422
+        "line": 3530
       },
       "story_ids": [],
       "pins": null
@@ -40513,7 +40651,7 @@
       "slug": "ast_rules/empty_step_fires_on_pass_only_body",
       "tags": [],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -40665,7 +40803,7 @@
       "slug": "ast_rules/then_without_check_fires",
       "tags": [],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "steps": [
         {
           "phase": "given",
@@ -40788,7 +40926,7 @@
       "slug": "ast_rules/conditional_check_fires_on_assert_only_under_an_if",
       "tags": [],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 2,
       "steps": [
         {
           "phase": "given",
@@ -40930,7 +41068,7 @@
       "slug": "ast_rules/check_outside_then_flags_an_assert_only_outside_a_then",
       "tags": [],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 3,
       "steps": [
         {
           "phase": "given",
@@ -41139,7 +41277,7 @@
       "slug": "ast_rules/action_in_then_fires_when_no_when_exists",
       "tags": [],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 2,
       "steps": [
         {
           "phase": "given",
@@ -41262,7 +41400,7 @@
       "slug": "ast_rules/unused_interpolation_fires_on_unused_bare_identifier",
       "tags": [],
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 2,
       "steps": [
         {
           "phase": "given",
@@ -43648,7 +43786,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 1,
+      "duration_ms": 2,
       "steps": [
         {
           "phase": "given",
@@ -43784,7 +43922,7 @@
         "spec/delta-report"
       ],
       "status": "passed",
-      "duration_ms": 69,
+      "duration_ms": 102,
       "steps": [
         {
           "phase": "given",
@@ -45754,7 +45892,7 @@
         "parametrization"
       ],
       "status": "passed",
-      "duration_ms": 75,
+      "duration_ms": 206,
       "steps": [
         {
           "phase": "given",
@@ -45985,7 +46123,7 @@
       "slug": "html_renderer/a_report_without_scenarios_opens_on_its_glossary",
       "tags": [],
       "status": "passed",
-      "duration_ms": 50,
+      "duration_ms": 67,
       "steps": [
         {
           "phase": "given",
@@ -46272,7 +46410,7 @@
         "spec/image-attachments"
       ],
       "status": "passed",
-      "duration_ms": 103,
+      "duration_ms": 157,
       "steps": [
         {
           "phase": "given",
@@ -46346,7 +46484,7 @@
       "reason": null,
       "source": {
         "relpath": "tests/unit/report/test_images.py",
-        "line": 97
+        "line": 99
       },
       "story_ids": [],
       "pins": null
@@ -49811,7 +49949,7 @@
         "kind": null,
         "canonical": "Templatize",
         "definition": {
-          "text": "Derive a grouped step's text by comparing the **cases** that passed: what all of them share stays inline, and anything that varies points at a **parameter-table** column. Every passed case must narrate the same template, and a case that did not pass must match it over the steps it shares with it.",
+          "text": "Derive a grouped step's text by comparing the **cases** that share the step: what all of them narrate alike stays inline, and anything that varies points at a **parameter-table** column. Every passed case must narrate the same template, and a case that did not pass must match it over the steps it shares with it.",
           "parts": [
             {
               "value": "Derive a grouped step's text by comparing the "
@@ -49821,7 +49959,7 @@
               "display": "cases"
             },
             {
-              "value": " that passed: what all of them share stays inline, and anything that varies points at a "
+              "value": " that share the step: what all of them narrate alike stays inline, and anything that varies points at a "
             },
             {
               "term_id": "parameter-table",
