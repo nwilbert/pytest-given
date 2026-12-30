@@ -2389,23 +2389,23 @@ ins.delta-words { --words-tint: var(--added-tint-strong); --words-line: var(--ad
       <span class="run-tip-row"> <span>Report</span> <span>Delta Example, 7 scenarios</span></span>
       <span class="run-tip-row"> <span>Project</span> <span>delta-example</span></span>
       <span class="run-tip-row"> <span>Commit</span> <span class="run-tip-code">e13e037f15df9e15ad79727d874f8457819b872c</span></span>
-      <span class="run-tip-row"> <span>Ran</span> <span><time datetime="2026-12-28T16:02:03.687010+00:00" data-local-time="zoned">2026-12-28 16:02 UTC</time></span></span>
+      <span class="run-tip-row"> <span>Ran</span> <span><time datetime="2026-12-30T21:43:17.165781+00:00" data-local-time="zoned">2026-12-30 21:43 UTC</time></span></span>
       <span class="run-tip-row"> <span>File</span> <span>before.json</span></span><span class="run-tip-rule"></span>
-      <span class="run-tip-row"> <span>Language</span> <span>Python 3.14.11</span></span>
+      <span class="run-tip-row"> <span>Language</span> <span>Python 3.15.3</span></span>
       <span class="run-tip-row"> <span>Runner</span> <span>pytest 9.2.0</span></span>
       <span class="run-tip-row"> <span>Recorder</span> <span>pytest-given 0.9.0</span></span></span></span><span class="delta-range-to"> to </span><span class="run-trigger delta-range-side" tabindex="0" aria-describedby="range-tip-after"><span class="delta-range-name">v2</span>
           <span class="run-tip" id="range-tip-after" role="tooltip"><span class="run-tip-head"><span class="run-tip-name">v2</span> <span>after</span></span>
       <span class="run-tip-row"> <span>Report</span> <span>Delta Example, 7 scenarios</span></span>
       <span class="run-tip-row"> <span>Project</span> <span>delta-example</span></span>
       <span class="run-tip-row"> <span>Commit</span> <span class="run-tip-code">f801e68a529717ed6f9f00492be6753acc62e9c0</span></span>
-      <span class="run-tip-row"> <span>Ran</span> <span><time datetime="2026-12-28T16:02:04.035135+00:00" data-local-time="zoned">2026-12-28 16:02 UTC</time></span></span>
+      <span class="run-tip-row"> <span>Ran</span> <span><time datetime="2026-12-30T21:43:17.649072+00:00" data-local-time="zoned">2026-12-30 21:43 UTC</time></span></span>
       <span class="run-tip-row"> <span>File</span> <span>after.json</span></span><span class="run-tip-rule"></span>
-      <span class="run-tip-row"> <span>Language</span> <span>Python 3.14.11</span></span>
+      <span class="run-tip-row"> <span>Language</span> <span>Python 3.15.3</span></span>
       <span class="run-tip-row"> <span>Runner</span> <span>pytest 9.2.0</span></span>
       <span class="run-tip-row"> <span>Recorder</span> <span>pytest-given 0.9.0</span></span></span></span>
       </p>
       <span class="run-trigger topbar-version" tabindex="0" aria-describedby="built-tip">pytest-given 0.9.0<span class="run-tip" id="built-tip" role="tooltip">
-      <span class="run-tip-row"> <span>Built</span> <span><time datetime="2026-12-28T16:02:04.268966+00:00" data-local-time="zoned">2026-12-28 16:02 UTC</time></span></span>
+      <span class="run-tip-row"> <span>Built</span> <span><time datetime="2026-12-30T21:43:18.027083+00:00" data-local-time="zoned">2026-12-30 21:43 UTC</time></span></span>
       <span class="run-tip-row"> <span>Builder</span> <span>pytest-given 0.9.0</span></span></span></span>
       <div class="seg-toggle" role="group" aria-label="Theme">
         <button type="button" class="btn-reset seg-btn" :class="{ active: themeChoice === 'light' }" :aria-pressed="themeChoice === 'light'" @click="setTheme('light')">Light</button>
@@ -2921,7 +2921,7 @@ Rate: unchanged</pre></div>
         <span class="delta-change-label" data-change="changed">changed</span>
         <button type="button" class="btn-reset scenario-tag" data-tag="error-handling" :class="{ 'active-tag': tagFilters.includes($el.dataset.tag) }" :aria-pressed="tagFilters.includes($el.dataset.tag)" @click.stop="filterByTag($el.dataset.tag)">error-handling</button>
         <span class="scenario-status delta-status">⊗ expected failure → ✗ failed</span>
-        <span class="scenario-duration">13ms</span>
+        <span class="scenario-duration">36ms</span>
       </span>
     </div>
 
@@ -3101,9 +3101,14 @@ Status: pending</pre></div>
                   <span class="delta-row-lead">~</span>gift-card</th>
                 <td data-param="attachment:0" data-block="0">
               
+              
+              <button type="button" class="btn-reset attachment-badge"
+            :aria-expanded="!!expandedAttachments['s6_before_case3_col0']"
+            @click="toggleAttachment('s6_before_case3_col0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s6_before_case3_col0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>booking</button>
+              
             </td>
                 <td data-param="payment_method" data-block="1" data-subst="payment_method">gift card</td>
-                <td data-param="before:derived:0" data-block="1" data-change="removed"></td>
+                <td data-param="before:derived:0" data-block="1" data-subst="before:derived:0" data-change="removed">25</td>
                 <td data-param="reason" data-block="2" data-subst="reason">partial balance</td>
                 <td data-param="amount" data-block="2" data-subst="amount">50</td>
                 <td class="param-status" data-block="frame" data-change="removed"><span class="status-dot xfailed">⊗</span><span class="param-reason">gift cards are not wired in yet</span></td>
@@ -3124,6 +3129,21 @@ Status: pending</pre></div>
             </td>
           </tr>
           
+          
+          
+          <tr class="attachment-panel-row">
+            <td class="attachment-panel" colspan="7">
+              <div class="attachment-expand" :class="{ expanded: expandedAttachments['s6_before_case3_col0'] }">
+                <div class="attachment-expand-inner">
+                  <div class="attachment-panel-body"><div class="attachment-panel-label">booking</div>
+                    <div class="attachment-content"><pre>Guest: Alice
+Amount due: 50
+Status: pending</pre></div>
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>
           
           
           
@@ -3246,9 +3266,14 @@ Status: pending</pre></div>
                   <span class="delta-row-lead">~</span>gift-card</th>
                 <td data-param="attachment:0" data-block="0">
               
+              
+              <button type="button" class="btn-reset attachment-badge"
+            :aria-expanded="!!expandedAttachments['s6_after_case3_col0']"
+            @click="toggleAttachment('s6_after_case3_col0')"><span class="step-chevron" :class="{ 'step-chevron-open': expandedAttachments['s6_after_case3_col0'] }"></span><svg class="attachment-badge-icon" aria-hidden="true"><use href="#icon-text"/></svg>booking</button>
+              
             </td>
                 <td data-param="payment_method" data-block="1" data-subst="payment_method">gift card</td>
-                <td data-param="derived:0" data-block="1" data-change="added"></td>
+                <td data-param="derived:0" data-block="1" data-subst="derived:0" data-change="added">5</td>
                 <td data-param="reason" data-block="2" data-subst="reason">partial balance</td>
                 <td data-param="amount" data-block="2" data-subst="amount">50</td>
                 <td class="param-status" data-block="frame" data-change="added"><span class="status-dot failed">✗</span></td>
@@ -3269,6 +3294,21 @@ Status: pending</pre></div>
             </td>
           </tr>
           
+          
+          
+          <tr class="attachment-panel-row">
+            <td class="attachment-panel" colspan="7">
+              <div class="attachment-expand" :class="{ expanded: expandedAttachments['s6_after_case3_col0'] }">
+                <div class="attachment-expand-inner">
+                  <div class="attachment-panel-body"><div class="attachment-panel-label">booking</div>
+                    <div class="attachment-content"><pre>Guest: Alice
+Amount due: 50
+Status: pending</pre></div>
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>
           
           
           
