@@ -16,7 +16,7 @@ it as they read a pytest report.
 
 [Given.js](https://github.com/nwilbert/given-js/blob/main/docs/specs/2026-11-22-typescript-integration-design.md)
 is the first recorder built this way, and the [.NET
-integration](2026-11-10-dotnet-integration-design.md) is designed the same. Where they settled a
+integration](https://github.com/nwilbert/given-net/blob/main/docs/specs/proposed/2026-11-10-dotnet-integration-design.md) is designed the same. Where they settled a
 question that the JVM shares, this spec takes their answer.
 
 ## Intent
