@@ -2,6 +2,7 @@
 
 import json
 from dataclasses import replace
+from os import PathLike
 from pathlib import Path, PurePosixPath
 
 import pytest
@@ -17,6 +18,7 @@ from pytest_given.model import (
     report_to_dict,
 )
 from pytest_given.report.html_renderer import render_html_string
+from pytest_given.report.images import find_images
 from pytest_given.report.md_renderer import narration_body_md, render_md
 from pytest_given.report.sinks import RenderedSinks, SinkConfig, emit_sinks
 from tests.image_files import (
@@ -307,6 +309,34 @@ def test_a_copy_beside_the_real_document_stands_in_for_a_lost_image(shots, linke
     (_beside(link) / image_name(PNG)).unlink()
     assert _emit(report, shots, html_path=link).warnings == ()
     assert (_beside(link) / image_name(PNG)).read_bytes() == PNG
+
+
+class _LinkTo(Path):
+    """Stands in for a symlink, which Windows lets only some users create."""
+
+    def __init__(self, link: Path, real: Path) -> None:
+        super().__init__(link)
+        self._real = real
+
+    def with_segments(self, *segments: str | PathLike[str]) -> Path:
+        """Paths made from the link, such as its parent, are ordinary ones."""
+        return Path(*segments)
+
+    def resolve(self, strict: bool = False) -> Path:
+        return self._real
+
+
+@pytest.mark.parametrize('end', ['out', 'site'])
+def test_a_lost_images_copy_is_found_at_either_end_of_a_link(shots, tmp_path, end):
+    """Covers both ends where the symlink tests here are skipped."""
+    lost = _in_shots(shots, PNG)
+    link = _LinkTo(tmp_path / 'out' / 'report.html', tmp_path / 'site' / 'page.html')
+    folder = tmp_path / end / 'report.html.page.html.attachments'
+    folder.mkdir(parents=True)
+    copy = (shots / lost.path).rename(folder / image_name(PNG))
+    files = find_images([(lost, shots)], [link])
+    assert files.found == {image_name(PNG): copy}
+    assert files.warnings == ()
 
 
 def test_a_document_in_a_symlinked_directory_has_one_folder(shots, out, tmp_path):
